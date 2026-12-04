@@ -10,6 +10,25 @@ toc_max_heading_level: 2
 
 Todas as versões v6 do UAVcast-Pro, da mais recente para a mais antiga. Atualize em **Aplicação → Atualizar Aplicação** ou execute o instalador novamente.
 
+## v6.5.3 (4 dez 2026) {/* #v6-5-3 */}
+
+**Novidades**
+
+- Chave **Transmissão RTSP** na página Câmera, com nome de usuário e senha opcionais. Outros dispositivos só podem obter o vídeo por RTSP (porta 8554) enquanto a chave estiver ativada e, com um nome de usuário definido, precisam fazer login. A visualização ao vivo no navegador não é afetada. **O RTSP fica desativado após a atualização**: se um PC de gravação, um player de vídeo ou uma estação de controle terrestre obtém o vídeo por RTSP, ative **Transmissão RTSP**.
+- **Alarme de failsafe no Fleet Manager**: quando a controladora de voo aciona um failsafe, o drone informa isso e o Fleet Manager mostra **Failsafe active** com o motivo, por exemplo *Radio Failsafe*. O alarme some quando a controladora de voo encerra o failsafe.
+- **Velocidade do ar para aviões e VTOLs**: a visão de cockpit e o player de revisão de voo mostram primeiro a velocidade do ar, com a velocidade em relação ao solo abaixo. Sem um fix GPS 3D, a velocidade em relação ao solo é marcada como não confiável.
+
+**Melhorias**
+
+- Estações de controle terrestre **Somente leitura** não podem mais alterar nada no veículo: escritas de parâmetros, envios de missões, comandos e RC override vindos delas são bloqueados. Antes, Somente leitura não bloqueava escritas de parâmetros.
+- O instalador agora funciona em **qualquer placa arm64** (Jetson, Orange Pi, Banana Pi e outras), não só em um Raspberry Pi. Os pacotes de câmera do Raspberry Pi e a configuração da porta serial só são aplicados em um Pi.
+- Uma **Porta do Servidor** personalizada na página Aplicação é mantida quando você atualiza (versões anteriores a redefiniam para 80). Só são aceitos números de porta inteiros de 80 a 65535.
+- **Desinstalar** voltou a funcionar. Pede confirmação e mantém suas gravações de voo, a menos que você adicione `--delete-recordings`.
+- **RTK**: mensagens de correção grandes (como MSM7 com muitos satélites) agora são passadas ao GPS em vez de descartadas.
+- Quando sua sessão expira, o UAVcast-Pro agora informa que **a sua sessão terminou**, abre a página de login e depois volta para a página em que você estava. Antes apareciam erros sem relação, como *Permissões insuficientes*.
+- Uma porta de vídeo da câmera 2 definida manualmente é mantida quando o Fleet Manager atualiza os destinos das estações de controle terrestre.
+- Links para a documentação corrigidos.
+
 ## v6.5.2 (21 nov 2026) {/* #v6-5-2 */}
 
 - Corrigido: ativar a câmera podia exibir **"Permissões insuficientes"**.

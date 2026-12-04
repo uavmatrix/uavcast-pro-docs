@@ -10,6 +10,25 @@ toc_max_heading_level: 2
 
 Wszystkie wydania UAVcast-Pro v6, od najnowszego. Zaktualizuj z **Aplikacja → Aktualizacja Aplikacji** lub uruchom instalator ponownie.
 
+## v6.5.3 (4 gru 2026) {/* #v6-5-3 */}
+
+**Nowe**
+
+- Przełącznik **Strumień RTSP** na stronie Kamera, z opcjonalną nazwą użytkownika i hasłem. Inne urządzenia mogą pobierać wideo przez RTSP (port 8554) tylko wtedy, gdy przełącznik jest włączony, a gdy ustawiono nazwę użytkownika, muszą się zalogować. Nie wpływa to na podgląd na żywo w przeglądarce. **Po aktualizacji RTSP jest wyłączony**: jeśli komputer nagrywający, odtwarzacz wideo lub stacja naziemna pobiera wideo przez RTSP, włącz **Strumień RTSP**.
+- **Alarm failsafe we Fleet Manager**: gdy kontroler lotu uruchomi failsafe, dron to zgłasza, a Fleet Manager pokazuje **Failsafe active** wraz z przyczyną, na przykład *Radio Failsafe*. Alarm znika, gdy kontroler lotu wyłączy failsafe.
+- **Prędkość powietrzna dla samolotów i VTOL**: widok kokpitu i odtwarzacz przeglądu lotu pokazują najpierw prędkość powietrzną, a pod nią prędkość względem ziemi. Bez fixu GPS 3D prędkość względem ziemi jest oznaczona jako niepewna.
+
+**Ulepszone**
+
+- Stacje naziemne **Read Only** nie mogą już niczego zmienić w pojeździe: zapisy parametrów, wysyłanie misji, polecenia i RC override z nich są blokowane. Wcześniej Read Only nie blokował zapisów parametrów.
+- Instalator działa teraz na **dowolnej płytce arm64** (Jetson, Orange Pi, Banana Pi i inne), nie tylko na Raspberry Pi. Pakiety kamery Raspberry Pi i konfiguracja portu szeregowego są stosowane tylko na Pi.
+- Własny **Port Serwera** na stronie Aplikacja jest zachowywany podczas aktualizacji (wcześniejsze wersje przywracały port 80). Akceptowane są tylko całkowite numery portów od 80 do 65535.
+- **Odinstalowanie** znów działa. Prosi o potwierdzenie i zachowuje nagrania lotów, chyba że dodasz `--delete-recordings`.
+- **RTK**: duże wiadomości korekcyjne (np. MSM7 z wieloma satelitami) są teraz przekazywane do GPS zamiast odrzucane.
+- Gdy sesja wygaśnie, UAVcast-Pro informuje teraz, że **zostałeś wylogowany**, otwiera stronę logowania, a potem wraca do strony, na której byłeś. Wcześniej pokazywały się niezwiązane błędy, takie jak *Insufficient permissions*.
+- Ręcznie ustawiony port wideo kamery 2 jest zachowywany, gdy Fleet Manager aktualizuje miejsca docelowe stacji naziemnych.
+- Poprawiono linki do dokumentacji.
+
 ## v6.5.2 (21 lis 2026) {/* #v6-5-2 */}
 
 - Naprawiono: włączenie kamery mogło pokazać **"Insufficient permissions"**.

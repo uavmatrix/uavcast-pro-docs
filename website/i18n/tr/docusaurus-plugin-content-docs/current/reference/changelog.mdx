@@ -10,6 +10,25 @@ toc_max_heading_level: 2
 
 Tüm UAVcast-Pro v6 sürümleri, en yenisi en üstte. **Uygulama → Uygulamayı Güncelle** üzerinden güncelleyin veya yükleyiciyi yeniden çalıştırın.
 
+## v6.5.3 (4 Ara 2026) {/* #v6-5-3 */}
+
+**Yeni**
+
+- Kamera sayfasında isteğe bağlı kullanıcı adı ve parolayla **RTSP yayını** anahtarı. Diğer cihazlar videoyu RTSP üzerinden (port 8554) yalnızca anahtar açıkken alabilir; kullanıcı adı ayarlanmışsa giriş yapmaları gerekir. Tarayıcıdaki canlı önizleme etkilenmez. **Güncellemeden sonra RTSP kapalıdır**: bir kayıt bilgisayarı, video oynatıcı veya yer kontrol istasyonu videoyu RTSP üzerinden alıyorsa **RTSP yayını**'nı açın.
+- **Fleet Manager'da failsafe alarmı**: uçuş kontrolcüsü bir failsafe tetiklediğinde drone bunu bildirir ve Fleet Manager nedeniyle birlikte **Failsafe active** gösterir, örneğin *Radio Failsafe*. Uçuş kontrolcüsü failsafe'i kaldırdığında alarm kaybolur.
+- **Uçaklar ve VTOL'lar için hava hızı**: kokpit görünümü ve uçuş inceleme oynatıcısı önce hava hızını, altında yer hızını gösterir. 3D GPS fix yoksa yer hızı güvenilmez olarak işaretlenir.
+
+**İyileştirildi**
+
+- **Read Only** yer kontrol istasyonları artık araç üzerinde hiçbir şeyi değiştiremez: bunlardan gelen parametre yazmaları, görev yüklemeleri, komutlar ve RC override engellenir. Önceden Read Only parametre yazmalarını engellemiyordu.
+- Kurulum programı artık yalnızca Raspberry Pi'de değil, **herhangi bir arm64 kartta** (Jetson, Orange Pi, Banana Pi ve diğerleri) çalışır. Raspberry Pi kamera paketleri ve seri port ayarı yalnızca Pi'de uygulanır.
+- Uygulama sayfasındaki özel bir **Sunucu Portu** güncelleme yaptığınızda korunur (önceki sürümler bunu 80'e sıfırlıyordu). Yalnızca 80 ile 65535 arasındaki tam sayı port numaraları kabul edilir.
+- **Kaldırma** yeniden çalışıyor. Onay ister ve `--delete-recordings` eklemediğiniz sürece uçuş kayıtlarınızı korur.
+- **RTK**: büyük düzeltme mesajları (çok sayıda uydulu MSM7 gibi) artık atılmak yerine GPS'e iletilir.
+- Oturumunuzun süresi dolduğunda UAVcast-Pro artık **oturumunuzun kapandığını** söyler, giriş sayfasını açar ve ardından sizi bulunduğunuz sayfaya geri götürür. Önceden *Insufficient permissions* gibi ilgisiz hatalar görünüyordu.
+- Elle ayarlanmış bir kamera 2 video portu, Fleet Manager yer kontrol istasyonu hedeflerini güncellediğinde korunur.
+- Belgelere giden bağlantılar düzeltildi.
+
 ## v6.5.2 (21 Kas 2026) {/* #v6-5-2 */}
 
 - Düzeltildi: kamerayı etkinleştirmek **"Insufficient permissions"** mesajını gösterebiliyordu.

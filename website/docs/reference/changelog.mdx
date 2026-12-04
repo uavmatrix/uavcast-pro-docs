@@ -10,6 +10,25 @@ toc_max_heading_level: 2
 
 All UAVcast-Pro v6 releases, newest first. Update from **Application → Update Application**, or run the installer again.
 
+## v6.5.3 (4 Dec 2026) {/* #v6-5-3 */}
+
+**New**
+
+- **RTSP stream** switch on the Camera page, with an optional username and password. Other devices can pull the video over RTSP (port 8554) only while the switch is on, and with a username set they must log in. The live preview in the browser is not affected. **RTSP is off after updating**: if a recording PC, video player or ground station pulls the video over RTSP, turn **RTSP stream** on.
+- **Failsafe alarm in Fleet Manager**: when the flight controller triggers a failsafe, the drone reports it and Fleet Manager shows **Failsafe active** with the reason, for example *Radio Failsafe*. The alarm clears when the flight controller clears the failsafe.
+- **Airspeed for planes and VTOLs**: the cockpit view and the flight review player show airspeed first, with ground speed below it. Ground speed is marked as unreliable without a 3D GPS fix.
+
+**Improved**
+
+- **Read Only** ground stations can no longer change anything on the vehicle: parameter writes, mission uploads, commands and RC override from them are blocked. Before, Read Only did not block parameter writes.
+- The installer now works on **any arm64 board** (Jetson, Orange Pi, Banana Pi and others), not only on a Raspberry Pi. Raspberry Pi camera packages and serial port setup are only applied on a Pi.
+- A custom **Server Port** on the Application page is kept when you update (earlier versions reset it to 80). Only whole port numbers from 80 to 65535 are accepted.
+- **Uninstall** works again. It asks for confirmation, and keeps your flight recordings unless you add `--delete-recordings`.
+- **RTK**: large correction messages (such as MSM7 with many satellites) are now passed to the GPS instead of being dropped.
+- When your login has expired, UAVcast-Pro now says **you have been signed out** and opens the login page, then returns you to the page you were on. Before, this showed unrelated errors such as *Insufficient permissions*.
+- A Camera 2 video port set by hand is kept when Fleet Manager updates the ground station destinations.
+- Fixed links to the documentation.
+
 ## v6.5.2 (21 Nov 2026) {/* #v6-5-2 */}
 
 - Fixed: enabling the camera could show **"Insufficient permissions"**.

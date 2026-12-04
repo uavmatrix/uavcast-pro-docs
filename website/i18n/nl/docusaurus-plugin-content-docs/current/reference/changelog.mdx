@@ -10,6 +10,25 @@ toc_max_heading_level: 2
 
 Alle UAVcast-Pro v6-releases, nieuwste eerst. Werk bij via **Applicatie → Applicatie Bijwerken**, of voer het installatieprogramma opnieuw uit.
 
+## v6.5.3 (4 dec 2026) {/* #v6-5-3 */}
+
+**Nieuw**
+
+- **RTSP-stream**-schakelaar op de pagina Camera, met een optionele gebruikersnaam en wachtwoord. Andere apparaten kunnen de video alleen via RTSP (poort 8554) ophalen zolang de schakelaar aan staat, en met een ingestelde gebruikersnaam moeten ze inloggen. De live voorvertoning in de browser verandert niet. **RTSP staat uit na het bijwerken**: als een opname-pc, videospeler of grondstation de video via RTSP ophaalt, zet dan **RTSP-stream** aan.
+- **Failsafe-alarm in Fleet Manager**: wanneer de vluchtcontroller een failsafe activeert, meldt de drone dit en toont Fleet Manager **Failsafe active** met de reden, bijvoorbeeld *Radio Failsafe*. Het alarm verdwijnt wanneer de vluchtcontroller de failsafe opheft.
+- **Luchtsnelheid voor vliegtuigen en VTOL's**: de cockpitweergave en de vluchtterugblikspeler tonen eerst de luchtsnelheid, met de grondsnelheid eronder. Zonder 3D GPS-fix wordt de grondsnelheid als onbetrouwbaar gemarkeerd.
+
+**Verbeterd**
+
+- **Read Only**-grondstations kunnen niets meer op het voertuig wijzigen: parameterschrijfacties, missie-uploads, commando's en RC-override vanaf die stations worden geblokkeerd. Voorheen blokkeerde Read Only geen parameterschrijfacties.
+- Het installatieprogramma werkt nu op **elk arm64-bord** (Jetson, Orange Pi, Banana Pi en andere), niet alleen op een Raspberry Pi. Raspberry Pi-camerapakketten en de instelling van de seriële poort worden alleen op een Pi toegepast.
+- Een aangepaste **Serverpoort** op de pagina Applicatie blijft behouden wanneer u bijwerkt (eerdere versies zetten hem terug op 80). Alleen hele poortnummers van 80 tot 65535 worden geaccepteerd.
+- **Verwijderen** werkt weer. Het vraagt om bevestiging en bewaart uw vluchtopnames, tenzij u `--delete-recordings` toevoegt.
+- **RTK**: grote correctieberichten (zoals MSM7 met veel satellieten) worden nu aan de GPS doorgegeven in plaats van weggegooid.
+- Wanneer uw sessie is verlopen, meldt UAVcast-Pro nu dat **u bent afgemeld**, opent het de inlogpagina en brengt het u daarna terug naar de pagina waar u was. Voorheen verschenen er ongerelateerde fouten zoals *Onvoldoende rechten*.
+- Een handmatig ingestelde videopoort voor camera 2 blijft behouden wanneer Fleet Manager de grondstationbestemmingen bijwerkt.
+- Links naar de documentatie hersteld.
+
 ## v6.5.2 (21 nov 2026) {/* #v6-5-2 */}
 
 - Opgelost: het inschakelen van de camera kon **"Onvoldoende rechten"** tonen.
