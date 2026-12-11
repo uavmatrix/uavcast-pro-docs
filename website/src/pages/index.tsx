@@ -8,12 +8,13 @@ import Translate, {translate} from '@docusaurus/Translate';
 import Layout from '@theme/Layout';
 import {openSearch} from '@site/src/theme/SearchBar';
 import Icon from '@site/src/components/Icon';
-import {DataPath, FleetMini, GoalArt, UavcastMini} from '@site/src/components/Home/Illustrations';
+import {GoalArt} from '@site/src/components/Home/Illustrations';
 import {AREA_BY_KEY, AREA_HOME} from '@site/src/data/navigation';
-import {FEATURES, GOALS, POPULAR, PRODUCT_LINKS, RECENT, START_HERE, SUGGESTED_QUERIES, TROUBLESHOOTING, type HomeLink} from '@site/src/data/home';
+import {FEATURES, GOALS, POPULAR, PRODUCT_LINKS, RECENT, START_HERE, SUGGESTED_QUERIES, TROUBLESHOOTING} from '@site/src/data/home';
 import {useDocResolver} from '@site/src/hooks/useDocResolver';
 import {InstallHero} from '@site/src/components/InstallCommand';
-import {BuyHero, useStoreLinks} from '@site/src/components/BuyLicense';
+import {useStoreLinks} from '@site/src/components/BuyLicense';
+import {MAVCRAFT_REPO} from '@site/src/data/store';
 
 function useResolved<T extends {to: readonly string[]}>(items: T[]) {
   const {resolve} = useDocResolver();
@@ -24,48 +25,153 @@ function SearchKbd() {
   return <kbd className="uvm-searchbtn__kbd">⌘K</kbd>;
 }
 
+type CardLink = {key: string; label: string; href: string; external?: boolean};
+
+function CardLinks({links}: {links: CardLink[]}) {
+  return (
+    <ul className="uvm-hcard__links">
+      {links.map((l) => (
+        <li key={l.key}>
+          {l.external ? (
+            <a href={l.href} target="_blank" rel="noopener">
+              {l.label}
+              <Icon name="ext" size={12} />
+            </a>
+          ) : (
+            <Link to={l.href}>
+              {l.label}
+              <Icon name="arrow" size={13} />
+            </Link>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Start page hero, built like the UAVmatrix Store landing (uavmatrix.com): centred
+ * headline on a grid with an orange glow, then one card per app. The MavCraft card
+ * is always dark, as on the Store, and links out because MavCraft has no docs here yet.
+ */
 function Hero() {
   const {siteConfig} = useDocusaurusContext();
   const version = siteConfig.customFields?.uavcastVersion as string;
+  const {resolve} = useDocResolver();
+  const store = useStoreLinks();
+  const uavcast = resolve(['/uavcast-pro/'], {areaFallback: 'uavcast-pro'});
+  const fleet = resolve(['/fleet-manager/'], {areaFallback: 'fleet-manager'});
+  const img = {
+    uavcast: useBaseUrl('/img/home/uavcast-pro.webp'),
+    mavcraft: useBaseUrl('/img/home/mavcraft.webp'),
+    fleet: useBaseUrl('/img/home/fleet-manager.webp'),
+  };
+  const uavcastLinks: CardLink[] = [
+    ...useResolved(PRODUCT_LINKS.uavcast.slice(0, 2)).map((l) => ({key: l.id, label: l.label, href: l.href})),
+    {key: 'buy', label: translate({id: 'buy.license', message: 'Buy a license'}), href: store.buy, external: true},
+  ];
+  const fleetLinks: CardLink[] = useResolved(PRODUCT_LINKS.fleet.slice(0, 3)).map((l) => ({key: l.id, label: l.label, href: l.href}));
+  const mavcraftLinks: CardLink[] = [
+    {key: 'download', label: translate({id: 'home.mavcraft.download', message: 'Download for Windows, macOS and Linux'}), href: store.mavcraft, external: true},
+    {key: 'compare', label: translate({id: 'home.mavcraft.compare', message: 'Compare with Mission Planner'}), href: store.mavcraftCompare, external: true},
+    {key: 'source', label: translate({id: 'home.mavcraft.source', message: 'Source code on GitHub'}), href: MAVCRAFT_REPO, external: true},
+  ];
   return (
     <section className="uvm-hero">
-      <div className="uvm-wrap uvm-hero__grid">
-        <div>
-          <div className="uvm-eyebrow">
-            <span className="uvm-eyebrow__dot" />
-            <Translate id="home.eyebrow" values={{version}}>
-              {'UAVmatrix documentation · UAVcast-Pro {version}'}
-            </Translate>
-          </div>
-          <h1 className="uvm-hero__title">
-            <Translate id="home.title">Build, fly and manage connected drones.</Translate>
-          </h1>
-          <p className="uvm-hero__sub">
-            <Translate id="home.sub">
-              Guides and reference for UAVcast-Pro on the drone’s companion computer and Fleet Manager in the browser, from first boot to a fleet streaming video and telemetry over 4G.
-            </Translate>
-          </p>
-          <button type="button" className="uvm-bigsearch" onClick={() => openSearch()}>
-            <Icon name="search" size={18} />
-            <span className="uvm-bigsearch__ph">
-              <Translate id="home.searchPlaceholder">Search guides, settings and error messages</Translate>
-            </span>
-            <SearchKbd />
-          </button>
-          <div className="uvm-chips">
-            <span>
-              <Translate id="home.popular">Popular:</Translate>
-            </span>
-            {SUGGESTED_QUERIES.slice(0, 4).map((s) => (
-              <button key={s.q} type="button" className="uvm-chip" onClick={() => openSearch(s.q)}>
-                {s.label}
-              </button>
-            ))}
-          </div>
-          <InstallHero />
-          <BuyHero />
+      <div className="uvm-wrap uvm-hero__inner">
+        <div className="uvm-hero__chip">
+          <span className="uvm-hero__chipdot" />
+          <Translate id="home.chip" values={{version}}>
+            {'UAVmatrix Docs · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager'}
+          </Translate>
         </div>
-        <DataPath version={version} />
+        <h1 className="uvm-hero__title">
+          <Translate id="home.titleLine1">Set up, fly and manage.</Translate>{' '}
+          <span className="uvm-hero__accent">
+            <Translate id="home.titleLine2">Find the answer fast.</Translate>
+          </span>
+        </h1>
+        <p className="uvm-hero__sub">
+          <Translate id="home.subApps">
+            Guides and reference for every UAVmatrix app, from first boot to a fleet streaming live video and telemetry over 4G/5G.
+          </Translate>
+        </p>
+        <button type="button" className="uvm-bigsearch" onClick={() => openSearch()}>
+          <Icon name="search" size={18} />
+          <span className="uvm-bigsearch__ph">
+            <Translate id="home.searchPlaceholder">Search guides, settings and error messages</Translate>
+          </span>
+          <SearchKbd />
+        </button>
+        <div className="uvm-chips">
+          <span>
+            <Translate id="home.popular">Popular:</Translate>
+          </span>
+          {SUGGESTED_QUERIES.slice(0, 4).map((s) => (
+            <button key={s.q} type="button" className="uvm-chip" onClick={() => openSearch(s.q)}>
+              {s.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="uvm-hcards">
+          <article className="uvm-hcard">
+            <div className="uvm-hcard__top">
+              <span className="uvm-hcard__kicker">
+                <Translate id="home.uavcast.kicker">On the drone</Translate>
+              </span>
+              <span className="uvm-hcard__pill">v{version}</span>
+            </div>
+            <h2 className="uvm-hcard__title">{uavcast ? <Link to={uavcast}>UAVcast-Pro</Link> : 'UAVcast-Pro'}</h2>
+            <p className="uvm-hcard__body">
+              <Translate id="home.uavcast.short">4G/5G link, two live cameras and MAVLink telemetry from a Raspberry Pi or Jetson on the drone.</Translate>
+            </p>
+            <img className="uvm-hcard__img" src={img.uavcast} alt={translate({id: 'home.uavcast.imgAlt', message: 'UAVcast-Pro flight map with two live cameras'})} width={960} height={631} loading="eager" decoding="async" />
+            <CardLinks links={uavcastLinks} />
+          </article>
+
+          <article className="uvm-hcard uvm-hcard--mavcraft">
+            <div className="uvm-hcard__top">
+              <span className="uvm-hcard__kicker">
+                <Translate id="home.mavcraft.kicker">On your computer</Translate>
+              </span>
+              <span className="uvm-hcard__pill uvm-hcard__pill--free">
+                <Translate id="home.mavcraft.free">Free · open source</Translate>
+              </span>
+            </div>
+            <h2 className="uvm-hcard__title">
+              <a href={store.mavcraft} target="_blank" rel="noopener">
+                Mav<span className="uvm-hcard__craft">Craft</span> GCS
+              </a>
+              <span className="uvm-hcard__tag">
+                <Translate id="home.mavcraft.alpha">Alpha</Translate>
+              </span>
+            </h2>
+            <p className="uvm-hcard__body">
+              <Translate id="home.mavcraft.short">A modern ground station for ArduPilot and PX4 drones. Connects straight to UAVcast-Pro, with no VPN to set up.</Translate>
+            </p>
+            <img className="uvm-hcard__img" src={img.mavcraft} alt={translate({id: 'home.mavcraft.imgAlt', message: 'MavCraft GCS connected to UAVcast-Pro'})} width={960} height={600} loading="eager" decoding="async" />
+            <CardLinks links={mavcraftLinks} />
+          </article>
+
+          <article className="uvm-hcard">
+            <div className="uvm-hcard__top">
+              <span className="uvm-hcard__kicker">
+                <Translate id="home.fleet.kicker">In the browser</Translate>
+              </span>
+            </div>
+            <h2 className="uvm-hcard__title">{fleet ? <Link to={fleet}>Fleet Manager</Link> : 'Fleet Manager'}</h2>
+            <p className="uvm-hcard__body">
+              <Translate id="home.fleet.short">Drones, ground stations and people in one organization, with every flight on a live map.</Translate>
+            </p>
+            <img className="uvm-hcard__img" src={img.fleet} alt={translate({id: 'home.fleet.imgAlt', message: 'Fleet Manager live map'})} width={960} height={516} loading="lazy" decoding="async" />
+            <CardLinks links={fleetLinks} />
+          </article>
+        </div>
+
+        <div className="uvm-hero__install">
+          <InstallHero />
+        </div>
       </div>
     </section>
   );
@@ -139,123 +245,28 @@ function Goals() {
   );
 }
 
-function ProductLinks({items}: {items: HomeLink[]}) {
-  const links = useResolved(items);
-  return (
-    <ul className="uvm-plinks">
-      {links.map((l) => (
-        <li key={l.id}>
-          <Link to={l.href}>
-            <Icon name="right" size={13} />
-            {l.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Products() {
-  const store = useStoreLinks();
-  const {siteConfig} = useDocusaurusContext();
-  const {resolve} = useDocResolver();
-  const uavcast = resolve(['/uavcast-pro/'], {areaFallback: 'uavcast-pro'});
-  const fleet = resolve(['/fleet-manager/'], {areaFallback: 'fleet-manager'});
+/** UAVcast-Pro feature shortcuts (the product cards themselves are in the hero). */
+function Features() {
   const features = useResolved(FEATURES);
-  const version = siteConfig.customFields?.uavcastVersion as string;
+  if (features.length === 0) return null;
   return (
     <section className="uvm-section">
       <div className="uvm-wrap">
         <SectionHead
-          kicker={translate({id: 'home.products.kicker', message: 'Products'})}
-          title={translate({id: 'home.products.title', message: 'Browse by product'})}
+          kicker={translate({id: 'home.features.kicker', message: 'UAVcast-Pro'})}
+          title={translate({id: 'home.features.title', message: 'Browse by feature'})}
         />
-        <div className="uvm-products">
-          <div className="uvm-pcard uvm-area--uavcast-pro">
-            <div className="uvm-pcard__preview">
-              <UavcastMini />
-            </div>
-            <div className="uvm-pcard__body">
-              <div className="uvm-pcard__kicker">
-                <span className="uvm-dot" />
-                <Translate id="home.uavcast.kicker">On the drone</Translate>
-              </div>
-              <h3>
-                {uavcast ? (
-                  <Link to={uavcast} className="uvm-stretch">
-                    UAVcast-Pro
-                  </Link>
-                ) : (
-                  'UAVcast-Pro'
-                )}
-                <span className="uvm-badge">v{version}</span>
-              </h3>
-              <p>
-                <Translate id="home.uavcast.body">
-                  Runs on the drone’s companion computer, such as a Raspberry Pi. Streams low-latency H.264 video and MAVLink telemetry to Mission Planner or QGroundControl over 4G/5G, Wi-Fi or a VPN.
-                </Translate>
-              </p>
-              <ProductLinks items={PRODUCT_LINKS.uavcast} />
-              <a href={store.buy} className="uvm-pcard__buy" target="_blank" rel="noopener">
-                <Icon name="key" size={13} />
-                {translate({id: 'buy.license', message: 'Buy a license'})}
-                <Icon name="ext" size={12} />
-              </a>
-              {uavcast && (
-                <span className="uvm-pcard__go">
-                  <Translate id="home.uavcast.go">Explore UAVcast-Pro</Translate> <Icon name="arrow" size={14} />
-                </span>
-              )}
-            </div>
-          </div>
-          <div className="uvm-pcard uvm-area--fleet-manager">
-            <div className="uvm-pcard__preview">
-              <FleetMini />
-            </div>
-            <div className="uvm-pcard__body">
-              <div className="uvm-pcard__kicker">
-                <span className="uvm-dot" />
-                <Translate id="home.fleet.kicker">In the browser</Translate>
-              </div>
-              <h3>
-                {fleet ? (
-                  <Link to={fleet} className="uvm-stretch">
-                    Fleet Manager
-                  </Link>
-                ) : (
-                  'Fleet Manager'
-                )}
-                <span className="uvm-badge uvm-badge--new">
-                  <Translate id="home.fleet.badge">New docs</Translate>
-                </span>
-              </h3>
-              <p>
-                <Translate id="home.fleet.body">
-                  One place for your organization: pair drones with an 8-digit code, follow every flight on the live map, bind video and telemetry to ground stations and manage your team.
-                </Translate>
-              </p>
-              <ProductLinks items={PRODUCT_LINKS.fleet} />
-              {fleet && (
-                <span className="uvm-pcard__go">
-                  <Translate id="home.fleet.go">Explore Fleet Manager</Translate> <Icon name="arrow" size={14} />
-                </span>
-              )}
-            </div>
-          </div>
+        <div className="uvm-features">
+          {features.map((f) => (
+            <Link key={f.id} to={f.href} className="uvm-feature">
+              <span className="uvm-feature__ico">
+                <Icon name={f.icon} />
+              </span>
+              <span className="uvm-feature__t">{f.label}</span>
+              <span className="uvm-feature__d">{f.desc}</span>
+            </Link>
+          ))}
         </div>
-        {features.length > 0 && (
-          <div className="uvm-features">
-            {features.map((f) => (
-              <Link key={f.id} to={f.href} className="uvm-feature">
-                <span className="uvm-feature__ico">
-                  <Icon name={f.icon} />
-                </span>
-                <span className="uvm-feature__t">{f.label}</span>
-                <span className="uvm-feature__d">{f.desc}</span>
-              </Link>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );
@@ -573,7 +584,7 @@ function JsonLd() {
 }
 
 export default function Home() {
-  const title = translate({id: 'home.metaTitle', message: 'UAVmatrix Docs: UAVcast-Pro and Fleet Manager documentation'});
+  const title = translate({id: 'home.metaTitleApps', message: 'UAVmatrix Docs: UAVcast-Pro, MavCraft GCS and Fleet Manager documentation'});
   const description = translate({
     id: 'home.metaDescription',
     message:
@@ -589,7 +600,7 @@ export default function Home() {
       <main>
         <Hero />
         <Goals />
-        <Products />
+        <Features />
         <StartHere />
         <section className="uvm-section">
           <div className="uvm-wrap uvm-split">

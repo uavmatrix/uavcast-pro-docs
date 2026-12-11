@@ -51,13 +51,13 @@
 }
 .uvm-prose strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 .uvm-prose h1 {
   font-size: clamp(30px, 3.4vw, 40px);
   line-height: 1.1;
   letter-spacing: -0.035em;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
   margin: 0;
   text-wrap: balance;
@@ -66,7 +66,7 @@
   font-size: 24px;
   line-height: 1.25;
   letter-spacing: -0.024em;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
   text-wrap: balance;
   scroll-margin-top: calc(var(--bar-h) + 24px);
@@ -78,7 +78,7 @@
   font-size: 18px;
   line-height: 1.35;
   letter-spacing: -0.014em;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
   text-wrap: balance;
   scroll-margin-top: calc(var(--bar-h) + 24px);
@@ -88,7 +88,7 @@
 }
 .uvm-prose h4 {
   font-size: 15.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.01em;
 }

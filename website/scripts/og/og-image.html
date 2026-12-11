@@ -1,25 +1,26 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:Geist;src:url(../../static/fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Nunito Sans';src:url(../../static/fonts/nunito-sans-latin-wght-normal.woff2) format('woff2');font-weight:200 1000}
 @font-face{font-family:'Geist Mono';src:url(../../static/fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
-:root{--ink:#0a1222;--ink2:#344054;--muted:#5d687e;--line:#e7eaf0;--line2:#d6dbe4;--accent:#1747cf;--soft:#eff3fe;--aline:#cbd8fa;--sub:#f7f8fa;--ok:#0f7a55}
+:root{--ink:#0a0a0a;--ink2:#262626;--muted:#666666;--line:#e5e5e5;--line2:#d4d4d4;--accent:#c93a00;--brand:#f54900;--soft:#fff4ec;--aline:#ffd2b3;--sub:#fafafa;--ok:#0f7a55}
 *{box-sizing:border-box;margin:0}
-html,body{width:1200px;height:630px;overflow:hidden;background:#fff;font-family:Geist,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{width:1200px;height:630px;overflow:hidden;background:#fff;font-family:'Nunito Sans',sans-serif;-webkit-font-smoothing:antialiased}
 .bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px;-webkit-mask-image:radial-gradient(ellipse 60% 85% at 78% 45%,#000,transparent 72%)}
 .wrap{position:absolute;inset:0;padding:48px 64px 96px;display:grid;grid-template-columns:540px 1fr;gap:20px;align-items:center}
-.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:26px;letter-spacing:-.02em;color:var(--ink)}
-.brand img{width:36px;height:36px}.brand span{color:var(--muted);font-weight:500}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--ink)}
+.brand img{width:36px;height:36px}.brand span{color:var(--accent);background:var(--soft);border:1px solid var(--aline);border-radius:999px;font-size:16px;font-weight:700;padding:2px 12px;letter-spacing:0}
 .eyebrow{margin-top:40px;font-family:'Geist Mono';font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--soft)}
-h1{margin-top:18px;font-size:58px;line-height:1.02;letter-spacing:-.045em;font-weight:600;color:var(--ink)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--soft)}
+h1{margin-top:18px;font-size:50px;line-height:1.02;letter-spacing:-.035em;font-weight:700;color:var(--ink)}
+h1 em{font-style:normal;color:var(--brand);display:block}
 p{margin-top:20px;font-size:21px;line-height:1.5;color:var(--ink2);max-width:30ch}
 .foot{position:absolute;left:64px;right:64px;bottom:36px;display:flex;justify-content:space-between;font-family:'Geist Mono';font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
 .foot b{color:var(--accent);font-weight:500}
 svg .node{fill:#fff;stroke:var(--line2)}svg .chipr{fill:var(--sub);stroke:var(--line)}
 svg .t-lbl{font-family:'Geist Mono';font-size:9.5px;letter-spacing:.08em;fill:var(--muted)}
-svg .t-h{font-family:Geist;font-size:14px;font-weight:600;fill:var(--ink)}
-svg .t-s{font-family:Geist;font-size:11.5px;fill:var(--muted)}
+svg .t-h{font-family:'Nunito Sans';font-size:14px;font-weight:600;fill:var(--ink)}
+svg .t-s{font-family:'Nunito Sans';font-size:11.5px;fill:var(--muted)}
 svg .t-m{font-family:'Geist Mono';font-size:10.5px;fill:var(--ink2)}
 svg .t-a{font-family:'Geist Mono';font-size:10px;fill:var(--accent)}
 svg .wire{fill:none;stroke:var(--line2);stroke-width:1.2}
@@ -30,8 +31,8 @@ svg .pill{fill:var(--soft);stroke:var(--aline)}
 <div class="wrap">
   <div>
     <div class="brand"><img src="../../static/img/logo.webp" alt="">UAVmatrix <span>Docs</span></div>
-    <div class="eyebrow"><i></i>UAVcast-Pro · Fleet Manager</div>
-    <h1>Build, fly and manage connected drones.</h1>
+    <div class="eyebrow"><i></i>UAVcast-Pro · MavCraft GCS · Fleet Manager</div>
+    <h1>Set up, fly and manage. <em>Find the answer fast.</em></h1>
     <p>Video and MAVLink telemetry over 4G/LTE, from the companion computer to your ground station.</p>
   </div>
   <svg viewBox="0 0 560 384" width="500">

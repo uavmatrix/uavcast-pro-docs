@@ -28,6 +28,12 @@ export const STORE_LOCALE: Record<string, string> = {
 
 export const STORE_BUY_PATH = '/checkout';
 export const STORE_PLANS_PATH = '/products';
+/** MavCraft GCS product page: downloads for Windows, macOS and Linux. */
+export const STORE_MAVCRAFT_PATH = '/mavcraft';
+export const STORE_MAVCRAFT_COMPARE_PATH = '/mavcraft/compare';
+export const STORE_SIGN_IN_PATH = '/sign-in';
+/** MavCraft GCS source code (public, GPLv3). */
+export const MAVCRAFT_REPO = 'https://github.com/uavmatrix/mavcraft';
 
 export function storeUrl(locale: string, path: string): string {
   const prefix = STORE_LOCALE[locale] ?? '';

@@ -151,9 +151,9 @@ const config: Config = {
     // Inlined so the URLs stay /fonts/… and match the preload below (CSS
     // processed by the bundler would get hashed asset URLs instead).
     {tagName: 'style', attributes: {}, innerHTML: fs.readFileSync(path.join(__dirname, 'src/css/fonts.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')},
-    {tagName: 'link', attributes: {rel: 'preload', href: '/fonts/geist-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous'}},
+    {tagName: 'link', attributes: {rel: 'preload', href: '/fonts/nunito-sans-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous'}},
     {tagName: 'meta', attributes: {name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)'}},
-    {tagName: 'meta', attributes: {name: 'theme-color', content: '#0a0d13', media: '(prefers-color-scheme: dark)'}},
+    {tagName: 'meta', attributes: {name: 'theme-color', content: '#171717', media: '(prefers-color-scheme: dark)'}},
   ],
 
   presets: [

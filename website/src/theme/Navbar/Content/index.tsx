@@ -11,7 +11,7 @@ import SearchBar from '@theme/SearchBar';
 import Icon from '@site/src/components/Icon';
 import {track} from '@site/src/analytics';
 import Menu from '@site/src/components/Menu';
-import {PRODUCTS, TOP_NAV} from '@site/src/data/navigation';
+import {APPS, PRODUCTS, TOP_NAV} from '@site/src/data/navigation';
 import {useDocResolver} from '@site/src/hooks/useDocResolver';
 import {useLocales} from '@site/src/hooks/useLocales';
 import {useInstallLinks} from '@site/src/components/InstallCommand';
@@ -22,7 +22,7 @@ export function Brand({onClick}: {onClick?: () => void}) {
   const logo = useBaseUrl('/img/logo.webp');
   return (
     <Link to={home} className="uvm-brand" onClick={onClick} aria-label={translate({id: 'nav.homeAria', message: 'UAVmatrix Docs home'})}>
-      <img src={logo} alt="" width={22} height={22} decoding="async" />
+      <img src={logo} alt="" width={28} height={28} decoding="async" />
       <span>UAVmatrix</span>
       <span className="uvm-brand__docs">{translate({id: 'nav.brandDocs', message: 'Docs'})}</span>
     </Link>
@@ -39,43 +39,68 @@ function useCurrentArea(): string | undefined {
 function ProductMenu() {
   const {resolve} = useDocResolver();
   const area = useCurrentArea();
-  const current = PRODUCTS.find((p) => p.key === area) ?? PRODUCTS[2];
-  const label =
-    current.key === 'all' ? translate({id: 'product.allShort', message: 'All products'}) : current.label;
+  const {siteConfig} = useDocusaurusContext();
+  const store = useStoreLinks();
+  const current = PRODUCTS.find((p) => p.key === area)?.key;
+  const appHref: Record<(typeof APPS)[number]['key'], string> = {
+    mavcraft: store.mavcraft,
+    'fleet-app': siteConfig.customFields?.fleetManagerUrl as string,
+  };
   return (
     <Menu
       label={translate({id: 'product.menuLabel', message: 'Products'})}
       className="uvm-product"
       button={
         <>
-          <span>{label}</span>
+          <span>{translate({id: 'product.menuLabel', message: 'Products'})}</span>
           <Icon name="down" className="uvm-ghost__chev" />
         </>
       }>
-      {(close) =>
-        PRODUCTS.map((p) => {
-          const to = resolve(p.to, {areaFallback: p.key === 'all' ? undefined : p.key});
-          if (!to) return null;
-          return (
-            <Link
-              key={p.key}
-              to={to}
-              role="menuitemradio"
-              aria-checked={p.key === current.key}
-              className="uvm-mi"
+      {(close) => (
+        <>
+          {PRODUCTS.map((p) => {
+            const to = resolve(p.to, {areaFallback: p.key === 'all' ? undefined : p.key});
+            if (!to) return null;
+            return (
+              <Link
+                key={p.key}
+                to={to}
+                role="menuitemradio"
+                aria-checked={p.key === current}
+                className="uvm-mi"
+                onClick={close}>
+                <span className="uvm-glyph">
+                  <Icon name={p.icon} />
+                </span>
+                <span>
+                  <span className="uvm-mi__title">{p.label}</span>
+                  <span className="uvm-mi__sub">{p.sub}</span>
+                </span>
+                <Icon name="check" className="uvm-mi__tick" />
+              </Link>
+            );
+          })}
+          <div className="uvm-menu__sep" role="separator" />
+          {APPS.map((a) => (
+            <a
+              key={a.key}
+              href={appHref[a.key]}
+              target="_blank"
+              rel="noopener"
+              role="menuitem"
+              className={clsx('uvm-mi', `uvm-mi--${a.key}`)}
               onClick={close}>
               <span className="uvm-glyph">
-                <Icon name={p.icon} />
+                <Icon name={a.icon} />
               </span>
               <span>
-                <span className="uvm-mi__title">{p.label}</span>
-                <span className="uvm-mi__sub">{p.sub}</span>
+                <span className="uvm-mi__title">{a.label}</span>
+                <span className="uvm-mi__sub">{a.sub}</span>
               </span>
-              <Icon name="check" className="uvm-mi__tick" />
-            </Link>
-          );
-        })
-      }
+            </a>
+          ))}
+        </>
+      )}
     </Menu>
   );
 }
@@ -89,8 +114,8 @@ function localeCode(locale: string): string {
 
 /**
  * Keeps the top bar on one row in every language: when the items don't fit,
- * first drop the "Docs" label and narrow the search box, then hide the text
- * links, then the "Buy" label, then the "Install" label, then the product switcher. Measured on the real DOM (no fixed breakpoints), on resize,
+ * first drop the "Docs" pill and Sign In and narrow the search box, then hide the text
+ * links, then tighten "Buy now", then the "Install" label, then the Products menu. Measured on the real DOM (no fixed breakpoints), on resize,
  * after web fonts load and when the route changes the product label.
  */
 const COLLAPSE_LEVELS = 5;
@@ -195,9 +220,7 @@ export function useTopNav() {
 export default function NavbarContent() {
   const mobileSidebar = useNavbarMobileSidebar();
   const nav = useTopNav();
-  const {siteConfig} = useDocusaurusContext();
   const area = useCurrentArea();
-  const fleetUrl = siteConfig.customFields?.fleetManagerUrl as string;
   const install = useInstallLinks();
   const store = useStoreLinks();
   const {pathname} = useLocation();
@@ -215,10 +238,6 @@ export default function NavbarContent() {
         <Icon name="menu" />
       </button>
       <Brand />
-      <span className="uvm-slash" aria-hidden="true">
-        /
-      </span>
-      <ProductMenu />
       <nav className="uvm-navlinks" aria-label={translate({id: 'nav.primary', message: 'Primary'})}>
         {nav.map((l) => (
           <Link
@@ -230,6 +249,7 @@ export default function NavbarContent() {
           </Link>
         ))}
       </nav>
+      <ProductMenu />
       <div className="uvm-spacer" />
       <Link
         to={install.command}
@@ -242,7 +262,6 @@ export default function NavbarContent() {
       <SearchBar />
       <LocaleMenu />
       <ThemeToggle />
-      <span className="uvm-vsep uvm-hide-md" />
       <a
         className="uvm-btn uvm-btn--primary uvm-navbuy uvm-hide-md"
         href={store.buy}
@@ -250,12 +269,10 @@ export default function NavbarContent() {
         rel="noopener"
         title={translate({id: 'nav.buyTitle', message: 'Buy UAVcast-Pro in the UAVmatrix store'})}
         aria-label={translate({id: 'nav.buyTitle', message: 'Buy UAVcast-Pro in the UAVmatrix store'})}>
-        <Icon name="key" size={13} />
-        <span className="uvm-navbuy__label">{translate({id: 'nav.buy', message: 'Buy'})}</span>
+        <span className="uvm-navbuy__label">{translate({id: 'nav.buyNow', message: 'Buy now'})}</span>
       </a>
-      <a className="uvm-btn uvm-btn--outline uvm-hide-md" href={fleetUrl} target="_blank" rel="noopener">
-        {translate({id: 'nav.openFleet', message: 'Open Fleet Manager'})}
-        <Icon name="ext" size={13} className="uvm-faint" />
+      <a className="uvm-navsignin uvm-hide-md" href={store.signIn} target="_blank" rel="noopener">
+        {translate({id: 'nav.signIn', message: 'Sign In'})}
       </a>
     </div>
   );

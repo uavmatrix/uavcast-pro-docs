@@ -3,15 +3,22 @@ import clsx from 'clsx';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Translate, {translate} from '@docusaurus/Translate';
 import Icon from '@site/src/components/Icon';
-import {STORE_BUY_PATH, STORE_PLANS_PATH, storeUrl} from '@site/src/data/store';
+import {STORE_BUY_PATH, STORE_MAVCRAFT_COMPARE_PATH, STORE_MAVCRAFT_PATH, STORE_PLANS_PATH, STORE_SIGN_IN_PATH, storeUrl} from '@site/src/data/store';
 
 /**
  * Locale-aware store links. Clicks are tracked site-wide as docs_outbound_click
  * with destination 'store' (src/analytics: any link to uavmatrix.com).
  */
-export function useStoreLinks(): {buy: string; plans: string} {
+export function useStoreLinks(): {buy: string; plans: string; mavcraft: string; mavcraftCompare: string; signIn: string} {
   const {i18n} = useDocusaurusContext();
-  return {buy: storeUrl(i18n.currentLocale, STORE_BUY_PATH), plans: storeUrl(i18n.currentLocale, STORE_PLANS_PATH)};
+  const l = i18n.currentLocale;
+  return {
+    buy: storeUrl(l, STORE_BUY_PATH),
+    plans: storeUrl(l, STORE_PLANS_PATH),
+    mavcraft: storeUrl(l, STORE_MAVCRAFT_PATH),
+    mavcraftCompare: storeUrl(l, STORE_MAVCRAFT_COMPARE_PATH),
+    signIn: storeUrl(l, STORE_SIGN_IN_PATH),
+  };
 }
 
 const buyLabel = () => translate({id: 'buy.cta', message: 'Buy UAVcast-Pro'});
