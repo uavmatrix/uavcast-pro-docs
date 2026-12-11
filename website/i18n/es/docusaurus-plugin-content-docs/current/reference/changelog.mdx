@@ -10,6 +10,39 @@ toc_max_heading_level: 2
 
 Todas las versiones de UAVcast-Pro v6, de la más reciente a la más antigua. Actualiza desde **Aplicación → Actualizar Aplicación**, o vuelve a ejecutar el instalador.
 
+## v6.6.0 (11 dic 2026) {/* #v6-6-0 */}
+
+**Novedades**
+
+- **Direct link**: vuela con MavCraft por 4G/5G desde cualquier lugar, sin configurar ninguna VPN. Actívalo en **Control en Tierra → Direct link**, pega el **Connect ID** del dron en MavCraft y luego aprueba la estación de tierra escribiendo el código de seis dígitos que muestra. El enlace va cifrado de extremo a extremo (con intercambio de claves poscuántico) y va de punto a punto; el servidor de UAVmatrix solo presenta los dos extremos y retransmite el tráfico cuando una ruta directa está bloqueada. Activarlo requiere una cuenta de administrador, y el enlace permanece apagado en un dron que no tenga una.
+- **Control en Tierra** rediseñado: destinos IP en una sola tabla con un interruptor de encendido y apagado en cada fila, y un panel lateral para añadir o editar uno con preajustes para Mission Planner, QGroundControl y MavCraft. **¿Cuál necesito?** abre un diagrama animado que explica los destinos IP y Direct link.
+- **Tablero** rediseñado como una ruta de enlace en vivo: controlador de vuelo y cámara, este dispositivo, cada red (celular, Ethernet, Wi-Fi, VPN), luego las estaciones de control en tierra y RTK, con el estado de cada una y lo que fluye entre ellas. Debajo aparecen el tráfico de red por interfaz, la memoria y el almacenamiento.
+- **Interfaces para transmisión** en la página Redes: elige el orden de Ethernet, Wi-Fi y celular, apaga una interfaz y usa **Conmutación automática** para omitir una interfaz que no tenga internet. Sin un orden guardado, Ethernet y el módem ahora van antes que Wi-Fi, así que la transmisión ya no se queda en el Wi-Fi de casa cuando se conecta un módem.
+- **VPN** tiene su propia página en **Redes → VPN**, con una configuración en 1-2-3 para ZeroTier o Tailscale y la dirección VPN del dron con un botón de copiar.
+- Página **Cámara** rediseñada: todos los ajustes en una sola lista, con la vista previa en vivo, el estado de la transmisión y el destino del video fijados a la derecha.
+- **Codificación de video por hardware**: la cámara codifica H.264 en la GPU o el codificador de video de la placa cuando la tiene (VA-API de Intel/AMD, NVIDIA, Jetson, Rockchip, cámaras USB de Raspberry Pi 4 y otros codificadores V4L2), lo que usa mucha menos CPU. UAVcast-Pro comprueba que el codificador sigue el ritmo de cuadros y, si no, pasa al software. Elígelo con el nuevo ajuste **Codificador**; la página Cámara indica cuál está en uso y por qué.
+- **Diagnóstico en vivo** en la página Cámara: CPU de la cámara, cuadros por segundo y tasa de bits frente a los ajustes, lo que envía la cámara, cuadros descartados, el codificador en uso y el estado de envío de cada estación de control en tierra.
+- Reproductor de **Vista Previa en Vivo** con menos retardo: muestra el retardo actual y se pone al día solo cuando se queda atrás.
+- **Nombre de la placa**: pon nombre a cada dron en **Aplicación → Nombre de la placa**. El nombre aparece en la barra superior y en la pestaña del navegador, y se envía a Fleet Manager y a MavCraft.
+- Página **Aplicación** rediseñada, con mensajes de licencia claros: cada problema (clave desconocida, todos los drones en uso, caducada, sin internet) explica qué ha pasado y muestra el botón que lo soluciona. **Cambiar clave** parte de la clave completa actual (solo administradores).
+- Nueva **página de inicio de sesión**: Tab pasa del nombre de usuario directamente a la contraseña, **Alt+F8** muestra u oculta la contraseña, y una instalación nueva pide crear la cuenta de administrador.
+- **Mapa de Vuelo**: cada vehículo tiene un icono para su chasis (quad, hexa, octo, heli, avión, VTOL, rover, barco, sub y más), y un vehículo que pierde el enlace aparece atenuado en su última posición y marcado como **Sin enlace**.
+
+**Mejoras**
+
+- La **cámara se inicia sola** tras un reinicio o una actualización. **Stop** se recuerda hasta que pulsas **Start**, y los cambios en los ajustes de la cámara se aplican sin reiniciar a mano.
+- Una estación de control en tierra lenta ya no puede retener el video de las demás ni la vista previa en vivo.
+- **Cámaras USB**: los modos que la cámara solo ofrece como MJPEG ahora funcionan, y se pueden elegir 5, 10 y 15 fps.
+- **Controladores de vuelo con cables USB a serie** (FTDI, CP210x, CH340, PL2303) funcionan con más fiabilidad: el instalador evita que el gestor de módems y los controladores braille los ocupen, y fija una latencia FTDI más baja. En ordenadores x86, **Serie automático** prueba primero los cables USB a serie, y ya no se ofrecen puertos serie vacíos.
+- UAVcast-Pro ahora funciona **completamente en Rust** en el dron (sin Node.js, Redis ni Python), y la descarga pesa unos 25 MB menos.
+- Nuevo aspecto del instalador en la terminal: una lista de pasos con progreso, un resumen con la dirección web al final y una tarjeta de error clara si algo falla.
+- Volver a una versión anterior, desde la página Aplicación o con el instalador, vuelve a funcionar.
+- Los botones **Copiar** funcionan cuando UAVcast-Pro se abre con `http://` simple. Si el navegador sigue bloqueando la copia, el texto queda seleccionado para ti.
+- El ajuste **Idioma** ya no aparece vacío en una instalación nueva cuando el idioma del navegador no es uno de los diez compatibles.
+- El archivo de diagnóstico de las descargas de registros incluye más datos del sistema, USB, dispositivos de video y SSH para soporte.
+- Las páginas rediseñadas muestran una etiqueta **Nuevo** en la barra lateral hasta que las abres.
+- Se ha eliminado el tour guiado.
+
 ## v6.5.3 (4 dic 2026) {/* #v6-5-3 */}
 
 **Novedades**
