@@ -8,6 +8,7 @@ import {useLocales} from '@site/src/hooks/useLocales';
 import {INSTALL_ANCHOR, INSTALL_DOC} from '@site/src/data/install';
 import {useStoreLinks} from '@site/src/components/BuyLicense';
 import {track} from '@site/src/analytics';
+import {MAVCRAFT_REPO} from '@site/src/data/store';
 
 type Item = {label: string; to?: string; href?: string};
 
@@ -46,6 +47,8 @@ export default function Footer() {
   };
   const products = [
     r('UAVcast-Pro', ['/uavcast-pro/'], 'uavcast-pro'),
+    {label: translate({id: 'product.mavcraft', message: 'MavCraft GCS'}), href: store.mavcraft},
+    {label: translate({id: 'footer.mavcraftSource', message: 'MavCraft on GitHub'}), href: MAVCRAFT_REPO},
     r('Fleet Manager', ['/fleet-manager/'], 'fleet-manager'),
     {label: translate({id: 'footer.store', message: 'UAVmatrix store'}), href: store.plans},
     {label: translate({id: 'buy.cta', message: 'Buy UAVcast-Pro'}), href: store.buy},
@@ -70,12 +73,12 @@ export default function Footer() {
       <div className="uvm-wrap uvm-foot__grid">
         <div className="uvm-foot__brand">
           <Link to={home} className="uvm-brand">
-            <img src={logo} alt="" width={22} height={22} loading="lazy" decoding="async" />
+            <img src={logo} alt="" width={32} height={32} loading="lazy" decoding="async" />
             <span>UAVmatrix</span>
             <span className="uvm-brand__docs">{translate({id: 'nav.brandDocs', message: 'Docs'})}</span>
           </Link>
           <p>
-            <Translate id="footer.tagline">Connectivity software for professional drone operators: UAVcast-Pro on the aircraft, Fleet Manager in the browser.</Translate>
+            <Translate id="footer.taglineApps">Drone connectivity for professional operators: UAVcast-Pro on the drone, MavCraft GCS on your computer and Fleet Manager in the browser.</Translate>
           </p>
         </div>
         <Col title={translate({id: 'footer.products', message: 'Products'})} items={products} />

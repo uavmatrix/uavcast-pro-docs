@@ -10,7 +10,7 @@ import {useDocResolver} from '@site/src/hooks/useDocResolver';
 import {useLocales} from '@site/src/hooks/useLocales';
 import {useTopNav} from '@site/src/theme/Navbar/Content';
 import {InstallCommandBox, useInstallLinks} from '@site/src/components/InstallCommand';
-import {BuyButton, PlansLink} from '@site/src/components/BuyLicense';
+import {BuyButton, PlansLink, useStoreLinks} from '@site/src/components/BuyLicense';
 
 export default function NavbarMobilePrimaryMenu() {
   const mobileSidebar = useNavbarMobileSidebar();
@@ -20,6 +20,7 @@ export default function NavbarMobilePrimaryMenu() {
   const {siteConfig} = useDocusaurusContext();
   const close = () => mobileSidebar.toggle();
   const install = useInstallLinks();
+  const store = useStoreLinks();
   const areas = AREAS.map((a) => ({...a, href: resolve(AREA_HOME[a.key], {areaFallback: a.key})})).filter((a) => a.href);
   return (
     <div className="uvm-drawer">
@@ -77,6 +78,11 @@ export default function NavbarMobilePrimaryMenu() {
           ),
         )}
       </div>
+      <a className="uvm-btn uvm-btn--outline uvm-drawer__cta" href={store.mavcraft} target="_blank" rel="noopener">
+        <Icon name="desktop" size={14} />
+        {translate({id: 'drawer.mavcraft', message: 'Get MavCraft GCS, free'})}
+        <Icon name="ext" size={13} />
+      </a>
       <a className="uvm-btn uvm-btn--outline uvm-drawer__cta" href={siteConfig.customFields?.fleetManagerUrl as string} target="_blank" rel="noopener">
         {translate({id: 'nav.openFleet', message: 'Open Fleet Manager'})}
         <Icon name="ext" size={13} />

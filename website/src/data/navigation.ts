@@ -52,9 +52,15 @@ export const TOP_NAV: NavLink[] = [
   },
 ];
 
-/** Product switcher entries. */
+/** Products menu: the product docs in this site, then the other UAVmatrix apps (external). */
 export const PRODUCTS = [
   {key: 'uavcast-pro', id: 'product.uavcast', label: translate({id: 'product.uavcast', message: 'UAVcast-Pro'}), sub: translate({id: 'product.uavcast.sub', message: 'Software for the drone’s companion computer'}), icon: 'chip', to: ['/uavcast-pro/']},
   {key: 'fleet-manager', id: 'product.fleet', label: translate({id: 'product.fleet', message: 'Fleet Manager'}), sub: translate({id: 'product.fleet.sub', message: 'Drones, licenses and people in one place'}), icon: 'map', to: ['/fleet-manager/']},
   {key: 'all', id: 'product.all', label: translate({id: 'product.all', message: 'All documentation'}), sub: translate({id: 'product.all.sub', message: 'Start page, guides and reference'}), icon: 'book', to: ['/']},
+] as const;
+
+/** Other UAVmatrix apps in the Products menu. `href` keys are filled in at render time. */
+export const APPS = [
+  {key: 'mavcraft', id: 'product.mavcraft', label: translate({id: 'product.mavcraft', message: 'MavCraft GCS'}), sub: translate({id: 'product.mavcraft.sub', message: 'Free ground station for Windows, macOS and Linux'}), icon: 'desktop'},
+  {key: 'fleet-app', id: 'product.fleetApp', label: translate({id: 'product.fleetApp', message: 'Open Fleet Manager'}), sub: translate({id: 'product.fleetApp.sub', message: 'Sign in to your organization'}), icon: 'ext'},
 ] as const;

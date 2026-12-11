@@ -1,7 +1,7 @@
 /*
- * UAVmatrix Docs design system ("Precision").
- * Light-first, hairline borders instead of fills, one aviation-blue accent,
- * Geist + Geist Mono, mono uppercase micro-labels, ~68ch measure.
+ * UAVmatrix Docs design system, matched to the UAVmatrix Store (uavmatrix.com).
+ * Light-first, hairline borders instead of fills, the Store's orange accent and
+ * neutral greys, Nunito Sans + Geist Mono, mono uppercase micro-labels, ~68ch measure.
  * Area colours (from the product hub) are used only as small dots and tints.
  *
  * Tokens first, then Infima mapping, then base elements. Component styles live
@@ -9,21 +9,24 @@
  */
 
 :root {
+  /* Neutral greys and orange from the UAVmatrix Store (uavmatrix-store app/globals.css). */
   --bg: #ffffff;
-  --bg-subtle: #f7f8fa;
+  --bg-subtle: #fafafa;
   --surface: #ffffff;
-  --ink: #0a1222;
-  --ink-2: #344054;
-  --muted: #5d687e;
-  --faint: #8b95a8;
-  --line: #e7eaf0;
-  --line-strong: #d6dbe4;
-  --accent: #1747cf;
-  --accent-hover: #0f39ab;
-  --accent-soft: #eff3fe;
-  --accent-line: #cbd8fa;
+  --ink: #0a0a0a;
+  --ink-2: #262626;
+  --muted: #666666;
+  --faint: #8f8f8f;
+  --line: #e5e5e5;
+  --line-strong: #d4d4d4;
+  /* Store --landing-cta: the darker brand shade, so white text and orange links pass WCAG AA. */
+  --accent: #c93a00;
+  --accent-hover: #a83000;
+  --accent-soft: #fff4ec;
+  --accent-line: #ffd2b3;
   --on-accent: #ffffff;
-  --brand: #d2601a;
+  /* Store --primary: the bright brand orange, for dots, marks and large display text. */
+  --brand: #f54900;
   --ok: #0f7a55;
   --ok-soft: #e8f6ef;
   --ok-line: #bfe3d1;
@@ -33,55 +36,55 @@
   --danger: #b42318;
   --danger-soft: #fef1f0;
   --danger-line: #f6c9c4;
-  --code-bg: #f7f9fc;
-  --code-ink: #1b2433;
+  --code-bg: #fafafa;
+  --code-ink: #1f1f1f;
   --code-str: #0f6b4f;
-  --code-kw: #1747cf;
+  --code-kw: #c2410c;
   --code-fn: #7a3fc4;
   --code-num: #b5470f;
-  --code-com: #8b95a8;
+  --code-com: #8f8f8f;
   --mark: #fff1b8;
-  --scrim: rgba(10, 18, 34, 0.28);
+  --scrim: rgba(10, 10, 10, 0.28);
   --glass: rgba(255, 255, 255, 0.82);
-  --shadow-sm: 0 1px 2px rgba(10, 18, 34, 0.05);
-  --shadow: 0 1px 2px rgba(10, 18, 34, 0.04), 0 8px 24px -8px rgba(10, 18, 34, 0.1);
-  --shadow-lg: 0 2px 4px rgba(10, 18, 34, 0.04), 0 24px 64px -16px rgba(10, 18, 34, 0.22);
+  --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.05);
+  --shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 8px 24px -8px rgba(10, 10, 10, 0.1);
+  --shadow-lg: 0 2px 4px rgba(10, 10, 10, 0.04), 0 24px 64px -16px rgba(10, 10, 10, 0.22);
 
   /* Product areas: dots and tints only. */
-  --area-start: #1747cf;
-  --area-uavcast: #d2601a;
+  --area-start: #f54900;
+  --area-uavcast: #ea580c;
   --area-fleet: #0b7f73;
   --area-guides: #6941c6;
   --area-trouble: #c3264f;
   --area-reference: #5d687e;
 
   /* Illustration (mock UI) palette. */
-  --m-bg: #f4f6f9;
+  --m-bg: #f5f5f5;
   --m-panel: #ffffff;
-  --m-line: #e3e7ee;
-  --m-text: #1b2433;
-  --m-dim: #c9d0dc;
-  --m-side: #fbfcfd;
+  --m-line: #e5e5e5;
+  --m-text: #262626;
+  --m-dim: #d4d4d4;
+  --m-side: #fafafa;
 
-  --font-sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+  --font-sans: 'Nunito Sans', 'Nunito Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, 'PingFang SC', 'PingFang TC', 'Hiragino Sans GB', 'Microsoft YaHei',
     'Microsoft JhengHei', 'Noto Sans CJK SC', sans-serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas,
     'Liberation Mono', monospace;
-  --bar-h: 60px;
-  --radius: 10px;
+  --bar-h: 64px;
+  --radius: 8px;
   --radius-lg: 12px;
   --sidebar-w: 280px;
   --toc-w: 232px;
 
   /* Infima mapping */
   --ifm-color-primary: var(--accent);
-  --ifm-color-primary-dark: #1540ba;
-  --ifm-color-primary-darker: #133caf;
-  --ifm-color-primary-darkest: #0f39ab;
-  --ifm-color-primary-light: #2a58db;
-  --ifm-color-primary-lighter: #3561dd;
-  --ifm-color-primary-lightest: #557be3;
+  --ifm-color-primary-dark: #b53400;
+  --ifm-color-primary-darker: #a83000;
+  --ifm-color-primary-darkest: #8a2800;
+  --ifm-color-primary-light: #dd4000;
+  --ifm-color-primary-lighter: #f54900;
+  --ifm-color-primary-lightest: #ff7a3d;
   --ifm-background-color: var(--bg);
   --ifm-background-surface-color: var(--surface);
   --ifm-font-color-base: var(--ink-2);
@@ -93,8 +96,8 @@
   --ifm-heading-font-family: var(--font-sans);
   --ifm-font-size-base: 15px;
   --ifm-line-height-base: 1.6;
-  --ifm-heading-font-weight: 600;
-  --ifm-font-weight-bold: 600;
+  --ifm-heading-font-weight: 700;
+  --ifm-font-weight-bold: 700;
   --ifm-link-color: var(--accent);
   --ifm-link-hover-color: var(--accent-hover);
   --ifm-link-hover-decoration: none;
@@ -130,26 +133,27 @@
   --ifm-footer-background-color: var(--bg-subtle);
   --ifm-scrollbar-size: 8px;
   --ifm-transition-fast: 150ms;
-  --docusaurus-highlighted-code-line-bg: rgba(23, 71, 207, 0.08);
+  --docusaurus-highlighted-code-line-bg: rgba(245, 73, 0, 0.07);
   --doc-sidebar-width: var(--sidebar-w);
 }
 
 [data-theme='dark'] {
-  --bg: #0a0d13;
-  --bg-subtle: #0e1219;
-  --surface: #10151d;
-  --ink: #e8ecf3;
-  --ink-2: #b9c2d0;
-  --muted: #8f99ad;
-  --faint: #667086;
-  --line: #1c222d;
-  --line-strong: #2a3140;
-  --accent: #86a9ff;
-  --accent-hover: #a9c2ff;
-  --accent-soft: rgba(134, 169, 255, 0.09);
-  --accent-line: rgba(134, 169, 255, 0.28);
-  --on-accent: #0a0d13;
-  --brand: #ff8a4c;
+  --bg: #171717;
+  --bg-subtle: #1c1c1c;
+  --surface: #212121;
+  --ink: #fafafa;
+  --ink-2: #d4d4d4;
+  --muted: #a1a1a1;
+  --faint: #7a7a7a;
+  --line: #2b2b2b;
+  --line-strong: #383838;
+  /* Store dark --primary with dark text, as on the Store's dark buttons. */
+  --accent: #ff6900;
+  --accent-hover: #ff8a3d;
+  --accent-soft: rgba(255, 105, 0, 0.1);
+  --accent-line: rgba(255, 105, 0, 0.32);
+  --on-accent: #171717;
+  --brand: #ff6900;
   --ok: #52c995;
   --ok-soft: rgba(82, 201, 149, 0.1);
   --ok-line: rgba(82, 201, 149, 0.26);
@@ -159,42 +163,42 @@
   --danger: #ff8d8d;
   --danger-soft: rgba(255, 120, 120, 0.07);
   --danger-line: rgba(255, 120, 120, 0.26);
-  --code-bg: #0d1118;
-  --code-ink: #dfe5ee;
+  --code-bg: #1c1c1c;
+  --code-ink: #e5e5e5;
   --code-str: #7fd6b2;
-  --code-kw: #9db9ff;
+  --code-kw: #ff9a5c;
   --code-fn: #c9a7ff;
   --code-num: #ffb384;
-  --code-com: #66718a;
+  --code-com: #7a7a7a;
   --mark: rgba(255, 214, 102, 0.22);
   --scrim: rgba(0, 0, 0, 0.55);
-  --glass: rgba(10, 13, 19, 0.78);
+  --glass: rgba(23, 23, 23, 0.78);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 64px -16px rgba(0, 0, 0, 0.8);
 
-  --area-start: #86a9ff;
-  --area-uavcast: #ff8a4c;
+  --area-start: #ff6900;
+  --area-uavcast: #ff8a3d;
   --area-fleet: #4fd1c1;
   --area-guides: #b69cff;
   --area-trouble: #ff7ea5;
   --area-reference: #8f99ad;
 
-  --m-bg: #0c1016;
-  --m-panel: #121821;
-  --m-line: #222a36;
-  --m-text: #dfe5ee;
-  --m-dim: #2d3644;
-  --m-side: #0f141b;
+  --m-bg: #1a1a1a;
+  --m-panel: #212121;
+  --m-line: #2e2e2e;
+  --m-text: #e5e5e5;
+  --m-dim: #3a3a3a;
+  --m-side: #1c1c1c;
 
   --ifm-color-primary: var(--accent);
-  --ifm-color-primary-dark: #6f97ff;
-  --ifm-color-primary-darker: #648fff;
-  --ifm-color-primary-darkest: #4176ff;
-  --ifm-color-primary-light: #9db9ff;
-  --ifm-color-primary-lighter: #a9c2ff;
-  --ifm-color-primary-lightest: #cbdaff;
-  --docusaurus-highlighted-code-line-bg: rgba(134, 169, 255, 0.1);
+  --ifm-color-primary-dark: #f55f00;
+  --ifm-color-primary-darker: #e85a00;
+  --ifm-color-primary-darkest: #c94e00;
+  --ifm-color-primary-light: #ff7a1f;
+  --ifm-color-primary-lighter: #ff8a3d;
+  --ifm-color-primary-lightest: #ffab70;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 105, 0, 0.1);
   color-scheme: dark;
 }
 
@@ -228,7 +232,7 @@ body {
   color: var(--ink);
 }
 [data-theme='dark'] ::selection {
-  background: rgba(134, 169, 255, 0.25);
+  background: rgba(255, 105, 0, 0.25);
 }
 a {
   transition: color 0.15s;
