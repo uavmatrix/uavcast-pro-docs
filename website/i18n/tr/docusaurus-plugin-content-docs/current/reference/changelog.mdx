@@ -10,6 +10,39 @@ toc_max_heading_level: 2
 
 Tüm UAVcast-Pro v6 sürümleri, en yenisi en üstte. **Uygulama → Uygulamayı Güncelle** üzerinden güncelleyin veya yükleyiciyi yeniden çalıştırın.
 
+## v6.6.0 (11 Ara 2026) {/* #v6-6-0 */}
+
+**Yeni**
+
+- **Direct link**: 4G/5G üzerinden her yerden MavCraft ile uçun, VPN kurmanıza gerek yok. **Ground Control Stations → Direct link** altından açın, drone'un **Connect ID** değerini MavCraft'a yapıştırın, ardından yer istasyonunun gösterdiği altı haneli kodu yazarak onaylayın. Bağlantı uçtan uca şifrelidir (kuantum sonrası anahtar değişimiyle) ve eşler arası çalışır; UAVmatrix sunucusu yalnızca iki ucu birbiriyle tanıştırır ve doğrudan yol engellendiğinde trafiği iletir. Açmak için yönetici hesabı gerekir; yönetici hesabı olmayan drone'da bağlantı kapalı kalır.
+- **Ground Control Stations** yeniden tasarlandı: IP hedefleri tek tabloda, her satırda ayrı bir açma/kapama anahtarıyla; bir hedef eklemek veya düzenlemek için Mission Planner, QGroundControl ve MavCraft ön ayarlarının bulunduğu bir yan panel. **Hangisine ihtiyacım var?** IP hedeflerini ve Direct link'i anlatan animasyonlu bir şema açar.
+- **Dashboard** canlı bir bağlantı yolu olarak yeniden tasarlandı: uçuş kontrolcüsü ve kamera, bu cihaz, her ağ (hücresel, Ethernet, Wi-Fi, VPN), ardından yer istasyonları ve RTK; her birinin durumu ve aralarında akan veri gösterilir. Arayüz başına ağ trafiği, bellek ve depolama bunun altındadır.
+- **Yayın arayüzleri** Ağlar sayfasında: Ethernet, Wi-Fi ve hücresel ağın sırasını seçin, bir arayüzü kapatın ve internet bağlantısı olmayan bir arayüzü atlamak için **Otomatik yedekleme**yi kullanın. Kayıtlı bir sıra yoksa Ethernet ve modem artık Wi-Fi'dan önce gelir; böylece modem takıldığında yayın ev Wi-Fi'ında kalmaz.
+- **VPN** kendi sayfasına kavuştu: **Ağlar → VPN** altında, ZeroTier veya Tailscale için 1-2-3 kurulum adımları ve drone'un VPN adresi kopyalama düğmesiyle.
+- **Kamera** sayfası yeniden tasarlandı: tüm ayarlar tek bir listede; canlı önizleme, yayın durumu ve videonun nereye gittiği sağda sabitlenmiş.
+- **Donanımsal video kodlama**: kamera, kartın GPU'sunda veya video kodlayıcısında (varsa) H.264 kodlar (Intel/AMD VA-API, NVIDIA, Jetson, Rockchip, Raspberry Pi 4 USB kameraları ve diğer V4L2 kodlayıcıları). Bu, CPU kullanımını çok daha azaltır. UAVcast-Pro, kodlayıcının kare hızına yetişip yetişmediğini denetler, yetişmezse yazılıma döner. Yeni **Kodlayıcı** ayarıyla seçin; Kamera sayfası hangisinin kullanıldığını ve nedenini gösterir.
+- **Canlı tanılama** Kamera sayfasında: kamera CPU'su, kare hızı ve bit hızı ayarlarla karşılaştırmalı olarak, kameranın gönderdikleri, düşürülen kamera kareleri, kullanılan kodlayıcı ve her yer istasyonunun gönderim durumu.
+- Daha düşük gecikmeli **Canlı Önizleme** oynatıcısı: mevcut gecikmeyi gösterir ve geride kaldığında kendiliğinden yetişir.
+- **Kart adı**: her drone'a **Uygulama → Kart adı** altından ad verin. Ad üst çubukta ve tarayıcı sekmesinde görünür, Fleet Manager ve MavCraft'a gönderilir.
+- **Uygulama** sayfası, net lisans mesajlarıyla yeniden tasarlandı: her sorun (bilinmeyen anahtar, tüm drone'ların kullanılmış olması, süresi dolmuş, internet yok) neyin olduğunu söyler ve onu düzelten düğmeyi gösterir. **Anahtarı değiştir** mevcut tam anahtarla başlar (yalnızca yöneticiler).
+- Yeni **oturum açma sayfası**: Tab tuşu kullanıcı adından doğrudan parolaya geçirir, **Alt+F8** parolayı gösterir veya gizler, temiz bir kurulumda ise yönetici hesabını oluşturmanız istenir.
+- **Uçuş Haritası**: her aracın gövde tipi için bir simge var (quad, hexa, octo, heli, plane, VTOL, rover, boat, sub ve daha fazlası). Bağlantısını kaybeden araç son konumunda gri gösterilir ve **Bağlantı yok** olarak işaretlenir.
+
+**İyileştirildi**
+
+- Yeniden başlatmadan veya güncellemeden sonra **kamera kendiliğinden başlar**. **Durdur** ile durdurulan kamera, **Başlat**'a basılana kadar durumunu korur; kamera ayarı değişiklikleri elle yeniden başlatmaya gerek kalmadan uygulanır.
+- Yavaş çalışan bir yer istasyonu artık diğerlerinin videosunu veya canlı önizlemeyi geciktiremez.
+- **USB kameralar**: kameranın yalnızca MJPEG olarak sunduğu modlar artık çalışır ve 5, 10 ve 15 fps seçilebilir.
+- **USB-seri kablolu uçuş kontrolcüleri** (FTDI, CP210x, CH340, PL2303) daha güvenilir çalışır: kurulum programı modem yöneticisinin ve braille sürücülerinin bunları kapmasını durdurur ve FTDI gecikmesini düşürür. x86 bilgisayarlarda **Seri Otomatik** önce USB-seri kablolarını dener ve boş seri portlar artık sunulmaz.
+- UAVcast-Pro artık drone'da **tamamen Rust ile** çalışır (Node.js, Redis veya Python gerekmez) ve indirme yaklaşık 25 MB küçüldü.
+- Terminaldeki yeni kurulum programı görünümü: ilerleme göstergeli bir adım listesi, sonunda web adresinin olduğu bir özet ve bir şey başarısız olursa net bir hata kartı.
+- Uygulama sayfasından veya kurulum programıyla eski bir sürüme dönmek yeniden çalışıyor.
+- UAVcast-Pro düz `http://` üzerinden açıldığında **Kopyala** düğmeleri çalışır. Tarayıcı kopyalamayı yine engellerse metin sizin için seçilir.
+- Tarayıcı dili desteklenen on dilden biri değilse **Dil** ayarı, yeni kurulumda artık boş kalmaz.
+- Günlük indirmelerindeki tanılama dosyası, destek için daha fazla sistem, USB, video aygıtı ve SSH ayrıntısı içerir.
+- Yeniden tasarlanan sayfalar, açılana kadar kenar çubuğunda bir **Yeni** etiketi taşır.
+- Rehberli tur kaldırıldı.
+
 ## v6.5.3 (4 Ara 2026) {/* #v6-5-3 */}
 
 **Yeni**

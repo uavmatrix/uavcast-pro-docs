@@ -10,6 +10,39 @@ toc_max_heading_level: 2
 
 Alle UAVcast-Pro v6-releases, nieuwste eerst. Werk bij via **Applicatie → Applicatie Bijwerken**, of voer het installatieprogramma opnieuw uit.
 
+## v6.6.0 (11 dec 2026) {/* #v6-6-0 */}
+
+**Nieuw**
+
+- **Direct link**: vlieg met MavCraft via 4G/5G vanaf overal, zonder VPN om in te stellen. Zet het aan onder **Grondcontrolestations → Direct link**, plak het **Connect ID** van de drone in MavCraft en keur daarna het grondstation goed door de zescijferige code in te typen die het toont. De verbinding is end-to-end versleuteld (met post-quantum sleuteluitwisseling) en loopt peer-to-peer; de UAVmatrix-server brengt de twee uiteinden alleen met elkaar in contact en stuurt het verkeer door wanneer een directe route is geblokkeerd. Aanzetten vereist een beheerdersaccount, en de link blijft uit op een drone zonder beheerdersaccount.
+- **Grondcontrolestations** opnieuw ontworpen: IP-bestemmingen in één tabel met een aan/uit-schakelaar per rij, en een zijpaneel om er een toe te voegen of te bewerken met presets voor Mission Planner, QGroundControl en MavCraft. **Welke heb ik nodig?** opent een geanimeerd diagram dat IP-bestemmingen en Direct link uitlegt.
+- **Dashboard** opnieuw ontworpen als een live linkpad: vluchtcontroller en camera, dit apparaat, elk netwerk (mobiel, Ethernet, Wi-Fi, VPN), daarna grondstations en RTK, met de status van elk en wat er tussen hen stroomt. Netwerkverkeer per interface, geheugen en opslag staan eronder.
+- **Interfaces voor streaming** op de pagina Netwerken: kies de volgorde van Ethernet, Wi-Fi en mobiel, schakel een interface uit en gebruik **Automatische failover** om een interface zonder internet over te slaan. Zonder opgeslagen volgorde komen Ethernet en de modem nu vóór Wi-Fi, zodat de stream niet meer op thuis-Wi-Fi blijft hangen wanneer er een modem is aangesloten.
+- **VPN** heeft een eigen pagina onder **Netwerken → VPN**, met een installatie in 1-2-3 voor ZeroTier of Tailscale en het VPN-adres van de drone met een kopieerknop.
+- Pagina **Camera** opnieuw ontworpen: alle instellingen in één lijst, met de live voorvertoning, streamstatus en videobestemming rechts vastgezet.
+- **Hardwarematige videocodering**: de camera codeert H.264 op de GPU of videoencoder van het bord, als die er is (Intel/AMD VA-API, NVIDIA, Jetson, Rockchip, Raspberry Pi 4 USB-camera's en andere V4L2-encoders). Dat gebruikt veel minder CPU. UAVcast-Pro controleert of de encoder het frame rate bijhoudt en schakelt anders terug naar software. Kies deze met de nieuwe instelling **Encoder**; de pagina Camera laat zien welke in gebruik is en waarom.
+- **Live diagnose** op de pagina Camera: CPU van de camera, frame rate en bitrate ten opzichte van de instellingen, wat de camera verstuurt, weggevallen cameraframes, de gebruikte encoder en de verzendstatus van elk grondstation.
+- **Live voorvertoning**-speler met minder vertraging: die toont de huidige vertraging en haalt zichzelf in wanneer hij achterloopt.
+- **Bordnaam**: geef elke drone een naam onder **Applicatie → Bordnaam**. De naam verschijnt in de bovenbalk en op het browsertabblad, en wordt naar Fleet Manager en MavCraft gestuurd.
+- Pagina **Applicatie** opnieuw ontworpen, met duidelijke licentiemeldingen: elk probleem (onbekende sleutel, alle drones in gebruik, verlopen, geen internet) zegt wat er is gebeurd en geeft de knop die het oplost. **Sleutel wijzigen** begint bij de volledige huidige sleutel (alleen beheerders).
+- Nieuwe **inlogpagina**: Tab springt van gebruikersnaam direct naar wachtwoord, **Alt+F8** toont of verbergt het wachtwoord, en een nieuwe installatie vraagt om het beheerdersaccount aan te maken.
+- **Vluchtkaart**: elk voertuig heeft een pictogram voor zijn frame (quad, hexa, octo, heli, vliegtuig, VTOL, rover, boot, sub en meer), en een voertuig dat de verbinding verliest wordt grijs op zijn laatste positie getoond en gemarkeerd als **Geen link**.
+
+**Verbeterd**
+
+- De **camera start vanzelf** na een herstart of update. **Stop** blijft onthouden tot u op **Start** drukt, en wijzigingen in de camera-instellingen worden toegepast zonder handmatige herstart.
+- Eén trage grondstation kan de video voor de andere of de live voorvertoning niet langer ophouden.
+- **USB-camera's**: modi die de camera alleen als MJPEG aanbiedt werken nu, en 5, 10 en 15 fps kunnen worden gekozen.
+- **Vluchtcontrollers op USB-naar-seriële kabels** (FTDI, CP210x, CH340, PL2303) werken betrouwbaarder: het installatieprogramma houdt de modemmanager en braille-stuurprogramma's ervan af en zet een lagere FTDI-latentie. Op x86-computers probeert **Serial Auto** eerst USB-naar-seriële kabels, en lege seriële poorten worden niet meer aangeboden.
+- UAVcast-Pro draait nu **volledig in Rust** op de drone (geen Node.js, Redis of Python), en de download is ongeveer 25 MB kleiner.
+- Nieuwe look van het installatieprogramma in de terminal: een stappenlijst met voortgang, een samenvatting met het webadres aan het eind en een duidelijke foutmelding als er iets misgaat.
+- Teruggaan naar een oudere versie, vanaf de pagina Applicatie of met het installatieprogramma, werkt weer.
+- **Kopiëren**-knoppen werken wanneer UAVcast-Pro via gewoon `http://` wordt geopend. Als de browser het kopiëren nog blokkeert, is de tekst voor u geselecteerd.
+- De instelling **Taal** staat niet langer leeg op een nieuwe installatie wanneer de browsertaal niet een van de tien ondersteunde talen is.
+- Het diagnosebestand in logdownloads bevat meer systeem-, USB-, videoapparaat- en SSH-gegevens voor support.
+- Opnieuw ontworpen pagina's tonen een **Nieuw**-label in de zijbalk totdat u ze opent.
+- De begeleide rondleiding is verwijderd.
+
 ## v6.5.3 (4 dec 2026) {/* #v6-5-3 */}
 
 **Nieuw**
