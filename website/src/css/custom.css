@@ -57,7 +57,6 @@
   --area-guides: #6941c6;
   --area-trouble: #c3264f;
   --area-reference: #5d687e;
-  --area-mavcraft: #2f7fd1;
 
   /* Illustration (mock UI) palette. */
   --m-bg: #f5f5f5;
@@ -184,7 +183,6 @@
   --area-guides: #b69cff;
   --area-trouble: #ff7ea5;
   --area-reference: #8f99ad;
-  --area-mavcraft: #6aa8ea;
 
   --m-bg: #1a1a1a;
   --m-panel: #212121;
@@ -415,9 +413,6 @@ kbd,
 }
 .uvm-area--reference {
   --dot: var(--area-reference);
-}
-.uvm-area--mavcraft {
-  --dot: var(--area-mavcraft);
 }
 
 @keyframes uvm-pop {
