@@ -1,0 +1,43 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+  margin: 1.75rem 0;
+}
+
+.reverse .figure {
+  order: 2;
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.text > :first-child {
+  margin-top: 0;
+}
+
+.text > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .row,
+  .reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .reverse .figure {
+    order: 0;
+  }
+}
