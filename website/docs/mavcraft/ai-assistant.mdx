@@ -1,0 +1,104 @@
+---
+title: "MavCraft GCS AI assistant: ask about parameters and settings"
+description: "How the optional MavCraft GCS AI assistant works: your own API key for Anthropic, OpenAI or a local model, what it can read, and why it never sends anything to the flight controller."
+sidebar_position: 9
+sidebar_label: "AI assistant"
+---
+
+# AI assistant
+
+The AI assistant answers questions about your vehicle's parameters and MavCraft GCS settings in plain language. Ask "set serial0 baud to 57600", "why won't it arm?" or "where do I change the map type?", and it looks up the answer and suggests the change.
+
+The assistant is **off by default**. You turn it on, choose the AI provider and enter your own API key. Nothing is sent to a provider while it is off.
+
+:::tip It never sends commands to the flight controller
+The assistant can only read and suggest. A suggested parameter change goes into the Params page as an unsaved edit, and it reaches the vehicle only when **you** press **Write** there, the same as a change you typed yourself. The assistant cannot arm, change modes, write parameters, upload missions or send any other command.
+:::
+
+![The AI assistant drawer suggesting a new SERIAL0_BAUD value on the Fly view](/img/mavcraft/ai-assistant-drawer.webp)
+
+## Turn it on
+
+1. Open the **App** drawer in the left rail and find the **AI assistant** section.
+2. Set **Assistant** to **On**.
+3. Pick a **Provider**:
+   - **Anthropic** for Claude models. Create a key at [console.anthropic.com](https://console.anthropic.com/).
+   - **OpenAI** for GPT models. Create a key at [platform.openai.com](https://platform.openai.com/api-keys).
+   - **Own server** for any OpenAI-compatible server, such as Ollama, LM Studio or vLLM, on your computer or your network.
+4. Check the **Model**. MavCraft fills in a default for each provider. **Test connection** loads the models your key can use, so you can pick another from the list.
+5. Paste your **API key** and press **Save key**. A local server often needs no key.
+6. For **Own server**, enter the **Server URL**, for example `http://localhost:11434/v1` for Ollama.
+7. Press **Test connection** to check that the key and URL work.
+
+The **Assistant** tab, with a sparkle icon, now appears on the right edge of the Fly view. Press **Ctrl+K** (**Cmd+K** on macOS) and type "assistant" to open it from anywhere.
+
+![The AI assistant section in the App drawer, with the safety note at the top](/img/mavcraft/ai-assistant-settings.webp)
+
+### Your API key
+
+The key is yours and the provider bills you for what you ask. MavCraft stores it in your system keychain: Windows Credential Manager, the macOS Keychain or the Linux Secret Service. If no keychain is available, the key is kept only until you close MavCraft, and the settings say so. Press **Remove key** (the **×** beside it) to delete it.
+
+The key is sent only to the provider you picked, and only when you ask a question.
+
+## Ask a question
+
+Type in the box at the bottom of the drawer and press **Enter**. **Shift+Enter** adds a new line. The examples under an empty conversation are a good start.
+
+While it works, the assistant looks things up in MavCraft: parameter names and their documentation, serial ports, recent vehicle messages and where each setting lives. Under each answer, **Looked at** lists what it checked. Press **Stop** to cancel, and **New conversation** to start over.
+
+The assistant answers in the language you write in. It knows ArduPilot and PX4 parameter names, including the ones ArduPilot 4.7 renamed.
+
+## Suggested changes
+
+When the answer is a change, the assistant shows it as a card marked **Suggested change · not sent**:
+
+- the parameter, its current value and the suggested one, with what each value means
+- the unit, and **Reboot required** when the vehicle only uses the new value after a reboot
+- why it suggests the change
+- warnings when they matter: the vehicle is armed, the value is a calibration result, the port is the USB port, or the change would turn off MAVLink on the port you are connected through
+
+MavCraft checks every suggestion before it shows the card. The parameter must exist on your vehicle, must not be read-only, and the value must be in range and one of the allowed options. For example, ArduPilot has no 57000 baud rate, so the assistant suggests 57600 (stored as `57`) and says why.
+
+### Review and write
+
+Press **Review in Params** on the card. MavCraft opens the Params page filtered to the parameter, with the suggested value as an unsaved edit marked **from assistant**.
+
+![The Params page with the suggested value staged as an unsaved edit, marked from assistant, and the Write button](/img/mavcraft/ai-assistant-params.webp)
+
+Check the value, then press **Write** to send it to the vehicle. Press the **×** in the value to drop it instead. Nothing is written until you press **Write**. **Dismiss** on the card ignores the suggestion.
+
+### MavCraft settings
+
+Some answers are about MavCraft itself, not the vehicle, such as the map, units or video. The card then offers **Apply**, which changes the setting on this computer only, or a button such as **Open Map**, which opens the drawer where the setting lives and points at it.
+
+## What it can read
+
+Under **What it may read** in the AI assistant settings you choose what MavCraft may share with the provider:
+
+| Item | Default | What is shared |
+|---|---|---|
+| Vehicle type, firmware and parameters | On | Parameter names, values and their documentation, serial ports |
+| MavCraft GCS settings | On | Map, video, units, gadgets, and which drawer each setting lives in |
+| Vehicle messages and PreArm reasons | On | Recent status texts, so it can explain a PreArm failure |
+| Live telemetry and position | Off | Mode, attitude, speeds, altitude, position, GPS, battery and link quality |
+
+The assistant only sees what is ticked. It gets a copy of the values when you ask, not a live connection to the vehicle. Your questions and the shared values go to the provider you picked, under that provider's privacy terms. With **Own server**, nothing leaves your network.
+
+## How MavCraft keeps it from flying your drone
+
+The rule that the assistant never sends anything to the flight controller is built into MavCraft, not left to the AI model:
+
+- The assistant has two kinds of tools: tools that **read** a copy of MavCraft's state, and tools that **propose** a change as a card. There is no tool that writes a parameter or sends a command.
+- The part of MavCraft that talks to the AI provider has no access to the vehicle link.
+- A suggested parameter only becomes an unsaved edit on the Params page when you press **Review in Params**. Writing it still needs your press on **Write**, with the same checks as any other parameter change.
+- Automated tests check every release that none of the assistant's code can reach the parts of MavCraft that send to a vehicle.
+
+Even so, AI answers can be wrong. Read each suggestion before you write it, especially for failsafes, serial ports and calibration values, and test changes on the ground.
+
+## Troubleshooting
+
+- **No key saved:** paste your key in the AI assistant settings and press **Save key**.
+- **The key was refused:** check that you copied the whole key and that it belongs to the provider you picked.
+- **Model not found:** press **Test connection** and pick a model from the list.
+- **Rate limited or out of credit:** wait a moment, or check the billing page of your provider.
+- **Own server does not answer:** check the Server URL, including the `/v1` at the end, and that the server is running and reachable from this computer.
