@@ -1,14 +1,24 @@
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
+.dialog {
+  max-width: 100vw;
+  max-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 2.5rem 1rem 1rem;
+  border: 0;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem 1rem 1rem;
+  box-sizing: border-box;
+}
+
+.dialog[open] {
+  display: flex;
+}
+
+.dialog::backdrop {
   background: rgba(10, 10, 12, 0.86);
-  cursor: zoom-out;
-  animation: fade 0.15s ease-out;
 }
 
 .image {
@@ -17,8 +27,8 @@
   width: auto;
   height: auto;
   border-radius: 10px;
-  cursor: default;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  cursor: default;
 }
 
 .close {
@@ -39,13 +49,4 @@
 .close:hover,
 .close:focus-visible {
   background: rgba(255, 255, 255, 0.24);
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
