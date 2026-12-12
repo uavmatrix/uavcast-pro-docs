@@ -39,7 +39,9 @@ function docFiles(dir: string): string[] {
     .map((f) => f.split(path.sep).join('/'));
 }
 
-const SOURCE_DOCS = docFiles(path.join(__dirname, 'docs'));
+// MavCraft GCS docs are English-only for now, so they don't count toward the
+// completeness gate that decides which locales are published.
+const SOURCE_DOCS = docFiles(path.join(__dirname, 'docs')).filter((f) => !f.startsWith('mavcraft/'));
 
 /**
  * Source docs that have no translation for this locale yet. A file that is
