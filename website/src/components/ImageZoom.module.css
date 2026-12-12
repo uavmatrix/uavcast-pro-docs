@@ -7,14 +7,14 @@
   padding: 2.5rem 1rem 1rem;
   border: 0;
   background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   box-sizing: border-box;
 }
 
+/* Only shown while open; a closed dialog must stay out of the layout. */
 .dialog[open] {
   display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .dialog::backdrop {
