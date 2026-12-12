@@ -20,17 +20,16 @@ The assistant can only read and suggest. A suggested parameter change goes into 
 ## Turn it on
 
 1. Open the **App** drawer in the left rail and find the **AI assistant** section.
-2. Set **Assistant** to **On**.
-3. Pick a **Provider**:
+2. Pick a **Provider**:
    - **Anthropic** for Claude models. Create a key at [console.anthropic.com](https://console.anthropic.com/).
    - **OpenAI** for GPT models. Create a key at [platform.openai.com](https://platform.openai.com/api-keys).
    - **Own server** for any OpenAI-compatible server, such as Ollama, LM Studio or vLLM, on your computer or your network.
-4. Check the **Model**. MavCraft fills in a default for each provider. **Test connection** loads the models your key can use, so you can pick another from the list.
-5. Paste your **API key** and press **Save key**. A local server often needs no key.
-6. For **Own server**, enter the **Server URL**, for example `http://localhost:11434/v1` for Ollama.
-7. Press **Test connection** to check that the key and URL work.
+3. Check the **Model**. MavCraft fills in a default for each provider. **Test connection** loads the models your key can use, so you can pick another from the list.
+4. Paste your **API key** and press **Save key**. Saving a key turns **Assistant** on. A local server often needs no key: set **Assistant** to **On** yourself.
+5. For **Own server**, enter the **Server URL**, for example `http://localhost:11434/v1` for Ollama.
+6. Press **Test connection** to check that the key and URL work.
 
-The **Assistant** tab, with a sparkle icon, now appears on the right edge of the Fly view. Press **Ctrl+K** (**Cmd+K** on macOS) and type "assistant" to open it from anywhere.
+The **Assistant** tab, with a sparkle icon, now appears at the bottom of the right edge of the Fly view. It shows only while **Assistant** is on. Press **Ctrl+K** (**Cmd+K** on macOS) and type "assistant" to open it from anywhere.
 
 ![The AI assistant section in the App drawer, with the safety note at the top](/img/mavcraft/ai-assistant-settings.webp)
 
