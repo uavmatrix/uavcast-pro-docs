@@ -1,18 +1,18 @@
 ---
-title: "MavCraft GCS AI assistant: ask about parameters and settings"
-description: "How the optional MavCraft GCS AI assistant works: your own API key for Anthropic, OpenAI or a local model, what it can read, and why it never sends anything to the flight controller."
+title: "MavCraft GCS AI assistant: how-to answers, parameters and mission drafts"
+description: "How the optional MavCraft GCS AI assistant works: how-to answers with links to the right page, parameters, flight modes and mission drafts, your own API key, and why it never sends anything to the flight controller."
 sidebar_position: 9
 sidebar_label: "AI assistant"
 ---
 
 # AI assistant
 
-The AI assistant answers questions about your vehicle's parameters and MavCraft GCS settings in plain language. Ask "set serial0 baud to 57600", "why won't it arm?" or "where do I change the map type?", and it looks up the answer and suggests the change.
+The AI assistant answers questions about MavCraft GCS and your vehicle in plain language. Ask "how do I make a joystick button change flight mode?", "set serial0 baud to 57600", "why won't it arm?" or "survey the field on the map at 60 m", and it looks up the answer, points you to the right page with a button, suggests the change or drafts the mission.
 
 The assistant is **off by default**. You turn it on, choose the AI provider and enter your own API key. Nothing is sent to a provider while it is off.
 
 :::tip It never sends commands to the flight controller
-The assistant can only read and suggest. A suggested parameter change goes into the Params page as an unsaved edit, and it reaches the vehicle only when **you** press **Write** there, the same as a change you typed yourself. The assistant cannot arm, change modes, write parameters, upload missions or send any other command.
+The assistant can only read and suggest. A suggested parameter change goes into the Params page as an unsaved edit, and it reaches the vehicle only when **you** press **Write** there, the same as a change you typed yourself. A drafted mission goes into the Plan view as unsaved edits, and it reaches the vehicle only when **you** press **Write** there. The assistant cannot arm, change modes, write parameters, upload missions or send any other command.
 :::
 
 ![The AI assistant drawer suggesting a new SERIAL0_BAUD value on the Fly view](/img/mavcraft/ai-assistant-drawer.webp)
@@ -43,9 +43,17 @@ The key is sent only to the provider you picked, and only when you ask a questio
 
 Type in the box at the bottom of the drawer and press **Enter**. **Shift+Enter** adds a new line. The examples under an empty conversation are a good start.
 
-While it works, the assistant looks things up in MavCraft: parameter names and their documentation, serial ports, recent vehicle messages and where each setting lives. Under each answer, **Looked at** lists what it checked. Press **Stop** to cancel, and **New conversation** to start over.
+While it works, the assistant looks things up in MavCraft: every page, drawer, gadget and Plan tool and how each is used, your vehicle's own flight modes, parameter names and their documentation, serial ports, recent vehicle messages and where each setting lives. Under each answer, **Looked at** lists what it checked. Press **Stop** to cancel, and **New conversation** to start over.
 
-The assistant answers in the language you write in. It knows ArduPilot and PX4 parameter names, including the ones ArduPilot 4.7 renamed.
+The assistant answers in the language you write in. It knows ArduPilot and PX4 parameter names, including the ones ArduPilot 4.7 renamed, and the parameters MavCraft knows on ACFLY flight controllers.
+
+### How do I...?
+
+Ask where something is or how to do it, and the answer gives the path and the steps, for example **Setup › Radio › Joystick** with how to give a button the **Mode** action. A button under the answer, such as **Open Setup › Radio › Joystick**, takes you there.
+
+### Flight modes
+
+Modes differ between autopilots: ArduPilot has **Loiter** and, on planes, **Cruise**, while PX4 and ACFLY have **Position**. The assistant reads your vehicle's own list of modes. If you ask for a mode your vehicle doesn't have, such as Cruise on a multicopter, it says so and names the closest of its own modes.
 
 ## Suggested changes
 
@@ -70,6 +78,18 @@ Check the value, then press **Write** to send it to the vehicle. Press the **×*
 
 Some answers are about MavCraft itself, not the vehicle, such as the map, units or video. The card then offers **Apply**, which changes the setting on this computer only, or a button such as **Open Map**, which opens the drawer where the setting lives and points at it.
 
+## Draft a mission
+
+Ask for waypoints or a survey, for example:
+
+- "Survey the field on the map at 60 m"
+- "Add 6 waypoints in a 40 m circle around home"
+- "Fly a corridor along this road, 50 m wide"
+
+The assistant can't see the map. It places the mission where the Plan map is centred (or around home, or at coordinates you give), and builds surveys with the same survey tool as the Plan view. The card marked **Drafted mission · not sent** shows the number of rows, distance, flight time, height and photos, and warns about airspace the route enters or airports nearby, from the same check as the Plan toolbar.
+
+Press **Put in Plan**. The rows appear in the Plan view as unsaved edits. A survey stays editable: drag its corners onto the real field and press **Update** in the survey panel. Check the mission, then press **Write** to send it to the vehicle.
+
 ## What it can read
 
 Under **What it may read** in the AI assistant settings you choose what MavCraft may share with the provider:
@@ -79,6 +99,7 @@ Under **What it may read** in the AI assistant settings you choose what MavCraft
 | Vehicle type, firmware and parameters | On | Parameter names, values and their documentation, serial ports |
 | MavCraft GCS settings | On | Map, video, units, gadgets, and which drawer each setting lives in |
 | Vehicle messages and PreArm reasons | On | Recent status texts, so it can explain a PreArm failure |
+| The mission being edited and the map area | On | Waypoints, home and the map's centre, so it can draft missions |
 | Live telemetry and position | Off | Mode, attitude, speeds, altitude, position, GPS, battery and link quality |
 
 The assistant only sees what is ticked. It gets a copy of the values when you ask, not a live connection to the vehicle. Your questions and the shared values go to the provider you picked, under that provider's privacy terms. With **Own server**, nothing leaves your network.
@@ -87,9 +108,9 @@ The assistant only sees what is ticked. It gets a copy of the values when you as
 
 The rule that the assistant never sends anything to the flight controller is built into MavCraft, not left to the AI model:
 
-- The assistant has two kinds of tools: tools that **read** a copy of MavCraft's state, and tools that **propose** a change as a card. There is no tool that writes a parameter or sends a command.
+- The assistant has two kinds of tools: tools that **read** a copy of MavCraft's state, and tools that **propose** a change as a card. There is no tool that writes a parameter, uploads a mission or sends a command.
 - The part of MavCraft that talks to the AI provider has no access to the vehicle link.
-- A suggested parameter only becomes an unsaved edit on the Params page when you press **Review in Params**. Writing it still needs your press on **Write**, with the same checks as any other parameter change.
+- A suggested parameter only becomes an unsaved edit on the Params page when you press **Review in Params**. Writing it still needs your press on **Write**, with the same checks as any other parameter change. A drafted mission works the same way in the Plan view.
 - Automated tests check every release that none of the assistant's code can reach the parts of MavCraft that send to a vehicle.
 
 Even so, AI answers can be wrong. Read each suggestion before you write it, especially for failsafes, serial ports and calibration values, and test changes on the ground.
