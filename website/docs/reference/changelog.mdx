@@ -10,6 +10,16 @@ toc_max_heading_level: 2
 
 All UAVcast-Pro v6 releases, newest first. Update from **Application → Update Application**, or run the installer again.
 
+## v6.6.1 (13 Dec 2026) {/* #v6-6-1 */}
+
+**New**
+
+- **Signed updates**: every UAVcast-Pro update is now signed by UAVmatrix, and the drone checks the signature before it removes or unpacks anything. An update that fails the check, or that was made for another channel, board type or version, is refused, and the drone keeps running the version it has. The install command checks the signature too.
+
+**Improved**
+
+- When an update fails, the Application page now says why: the download failed, the package did not pass the signature check, or the install stopped part way.
+
 ## v6.6.0 (11 Dec 2026) {/* #v6-6-0 */}
 
 **New**
