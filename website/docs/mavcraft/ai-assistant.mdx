@@ -19,7 +19,7 @@ The assistant can only read and suggest. A suggested parameter change goes into 
 
 ## Turn it on
 
-1. Open the **App** drawer in the left rail and find the **AI assistant** section.
+1. Open the **Assistant** drawer: the sparkle tab at the bottom of the right edge of the Fly view. Until a key is saved it opens on its **Settings** tab. (**App** › **AI assistant** has a button that takes you there too.)
 2. Pick a **Provider**:
    - **Anthropic** for Claude models. Create a key at [console.anthropic.com](https://console.anthropic.com/).
    - **OpenAI** for GPT models. Create a key at [platform.openai.com](https://platform.openai.com/api-keys).
@@ -29,9 +29,9 @@ The assistant can only read and suggest. A suggested parameter change goes into 
 5. For **Own server**, enter the **Server URL**, for example `http://localhost:11434/v1` for Ollama.
 6. Press **Test connection** to check that the key and URL work.
 
-The **Assistant** tab, with a sparkle icon, now appears at the bottom of the right edge of the Fly view. It shows only while **Assistant** is on. Press **Ctrl+K** (**Cmd+K** on macOS) and type "assistant" to open it from anywhere.
+Once the key is saved the drawer switches to its **Chat** tab, and you can start asking. Switch between **Chat** and **Settings** at the top of the drawer at any time. Press **Ctrl+K** (**Cmd+K** on macOS) and type "assistant" or "api key" to open it from anywhere.
 
-![The AI assistant section in the App drawer, with the safety note at the top](/img/mavcraft/ai-assistant-settings.webp)
+![The Settings tab of the Assistant drawer, with the safety note at the top](/img/mavcraft/ai-assistant-settings.webp)
 
 ### Your API key
 
@@ -92,7 +92,7 @@ Press **Put in Plan**. The rows appear in the Plan view as unsaved edits. A surv
 
 ## What it can read
 
-Under **What it may read** in the AI assistant settings you choose what MavCraft may share with the provider:
+Under **What it may read** on the assistant's **Settings** tab you choose what MavCraft may share with the provider:
 
 | Item | Default | What is shared |
 |---|---|---|
@@ -117,7 +117,7 @@ Even so, AI answers can be wrong. Read each suggestion before you write it, espe
 
 ## Troubleshooting
 
-- **No key saved:** paste your key in the AI assistant settings and press **Save key**.
+- **No key saved:** paste your key on the assistant's **Settings** tab and press **Save key**.
 - **The key was refused:** check that you copied the whole key and that it belongs to the provider you picked.
 - **Model not found:** press **Test connection** and pick a model from the list.
 - **Rate limited or out of credit:** wait a moment, or check the billing page of your provider.
