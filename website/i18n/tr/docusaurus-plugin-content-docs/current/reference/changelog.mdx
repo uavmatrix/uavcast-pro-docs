@@ -10,6 +10,14 @@ toc_max_heading_level: 2
 
 Tüm UAVcast-Pro v6 sürümleri, en yenisi en üstte. **Uygulama → Uygulamayı Güncelle** üzerinden güncelleyin veya yükleyiciyi yeniden çalıştırın.
 
+## v6.6.2 (14 Ara 2026) {/* #v6-6-2 */}
+
+**Düzeltildi**
+
+- **Raspberry Pi'de canlı önizleme**: Raspberry Pi ve diğer arm64 kartlarda Camera sayfasındaki önizleme "could not load reader.js" gösteriyor ve hiçbir şey oynatmıyordu. Yeniden çalışıyor; oynatıcı ilk seferde yüklenemezse önizleme artık kendiliğinden yeniden deniyor, eski hatayı önbelleğe almış bir pencerede de.
+- **Frame rate Auto iken USB kameralardan akıcı video**: Auto, kameranın yalnızca 5 fps verdiği sıkıştırılmamış bir modu seçebiliyordu (USB 2.0 üzerinden 1080p'de yaygın), bu yüzden video takılıyor ve kaybolan her paketten sonra birkaç saniye donuyordu. Auto artık aynı boyutta MJPEG'i 30 fps'ye kadar en iyi hızda kullanıyor ve görüntü hızla toparlansın diye her saniye bir anahtar kare gönderiyor.
+- Camera sayfasındaki **canlı tanılama** her yer istasyonu için gerçek bit hızını ve gönderim durumunu gösteriyor. Önceden video giderken istasyonlar yaklaşık 1 kbit/s ve **Not sending** gösterebiliyordu.
+
 ## v6.6.1 (13 Ara 2026) {/* #v6-6-1 */}
 
 **Yeni**
