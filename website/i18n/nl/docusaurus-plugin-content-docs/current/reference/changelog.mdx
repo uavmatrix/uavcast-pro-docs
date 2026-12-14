@@ -10,6 +10,14 @@ toc_max_heading_level: 2
 
 Alle UAVcast-Pro v6-releases, nieuwste eerst. Werk bij via **Applicatie → Applicatie Bijwerken**, of voer het installatieprogramma opnieuw uit.
 
+## v6.6.2 (14 dec 2026) {/* #v6-6-2 */}
+
+**Opgelost**
+
+- **Livevoorbeeld op Raspberry Pi**: het voorbeeld op de pagina Camera op Raspberry Pi en andere arm64-boards toonde "could not load reader.js" en speelde niets af. Het werkt weer, en het voorbeeld probeert het nu zelf opnieuw als de speler eerst niet laadt, ook in een venster dat de oude fout in de cache had.
+- **Vloeiende video van USB-camera's met Frame rate op Auto**: Auto kon een ongecomprimeerde modus kiezen die de camera alleen op 5 fps levert (gebruikelijk bij 1080p over USB 2.0), waardoor de video schokte en na elk verloren pakket enkele seconden bevroor. Auto gebruikt nu MJPEG op dezelfde grootte, op de beste snelheid tot 30 fps, en stuurt elke seconde een keyframe zodat het beeld snel herstelt.
+- **Live diagnostiek** op de pagina Camera toont de echte bitrate en verzendstatus per grondstation. Eerder konden stations ongeveer 1 kbit/s en **Not sending** tonen terwijl er wel video werd verzonden.
+
 ## v6.6.1 (13 dec 2026) {/* #v6-6-1 */}
 
 **Nieuw**
