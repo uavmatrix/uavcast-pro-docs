@@ -10,6 +10,19 @@ toc_max_heading_level: 2
 
 Todas as versões v6 do UAVcast-Pro, da mais recente para a mais antiga. Atualize em **Aplicação → Atualizar Aplicação** ou execute o instalador novamente.
 
+## v6.6.3 (17 dez 2026) {/* #v6-6-3 */}
+
+**Melhorias**
+
+- **O fluxo duplo continua quando uma câmara falha**: com duas câmaras USB, desligar uma (ou um conector solto em voo) parava as duas, e a primeira só voltava depois de retirar a segunda à mão. Agora só para a câmara perdida. A outra continua a enviar vídeo para todas as estações de terra e para a sua pré-visualização, e o áudio não é interrompido. A câmara perdida volta sozinha quando é ligada de novo, também se voltar como outro dispositivo `/dev/video`. Uma câmara que falta ou não abre no arranque já não impede a outra de arrancar.
+- **Lista de câmaras sempre atualizada**: a lista de câmaras da página Camera atualiza-se ao abrir um menu de câmara e a cada 15 segundos, por isso uma câmara ligada mais tarde aparece em **Add camera**.
+- **Inverter para câmaras USB**: **Horizontal Flip** e **Vertical Flip** estão agora na página Camera (e nas definições do fluxo duplo) também para câmaras USB, não só para câmaras Raspberry Pi. Se a imagem aparecer espelhada e o texto se ler ao contrário, ative **Horizontal Flip**.
+- **Rotação mais clara**: os botões de **Rotation** indicam agora como a câmara está montada, vista de trás: **Upright**, **Turned right**, **Upside down** ou **Turned left**, com um pequeno desenho. O vídeo é posto de novo direito.
+
+**Correções**
+
+- Com o processamento de vídeo por hardware (GPU), a rotação perdia-se quando também havia uma inversão, por isso 180° mais **Horizontal Flip** dava só a inversão. Agora aplicam-se as duas, tal como no processamento por software.
+
 ## v6.6.2 (14 dez 2026) {/* #v6-6-2 */}
 
 **Correções**

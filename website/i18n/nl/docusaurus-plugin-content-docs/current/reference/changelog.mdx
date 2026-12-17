@@ -10,6 +10,19 @@ toc_max_heading_level: 2
 
 Alle UAVcast-Pro v6-releases, nieuwste eerst. Werk bij via **Applicatie → Applicatie Bijwerken**, of voer het installatieprogramma opnieuw uit.
 
+## v6.6.3 (17 dec 2026) {/* #v6-6-3 */}
+
+**Verbeterd**
+
+- **Dual stream blijft werken als één camera wegvalt**: met twee USB-camera's stopte het loskoppelen van één camera (of een losse connector tijdens de vlucht) beide, en de eerste camera kwam pas terug als de tweede met de hand was verwijderd. Nu stopt alleen de weggevallen camera. De andere blijft streamen naar elk grondstation en naar zijn voorbeeld, en de audio valt niet weg. De weggevallen camera komt vanzelf terug als hij weer wordt aangesloten, ook als hij terugkomt als een ander `/dev/video`-apparaat. Een camera die bij het starten ontbreekt of niet te openen is, houdt de andere niet meer tegen.
+- **Cameralijst blijft actueel**: de cameralijst op de pagina Camera ververst als je een cameramenu opent en elke 15 seconden, zodat een later aangesloten camera in **Add camera** verschijnt.
+- **Spiegelen voor USB-camera's**: **Horizontal Flip** en **Vertical Flip** staan nu op de pagina Camera (en in de dual-stream-instellingen) ook voor USB-camera's, niet alleen voor Raspberry Pi-camera's. Is het beeld gespiegeld en lees je tekst achterstevoren, zet dan **Horizontal Flip** aan.
+- **Duidelijkere rotatie**: de knoppen bij **Rotation** zeggen nu hoe de camera gemonteerd is, van achteren gezien: **Upright**, **Turned right**, **Upside down** of **Turned left**, met een klein plaatje. De video wordt weer rechtop gezet.
+
+**Opgelost**
+
+- Bij videoverwerking op de hardware (GPU) viel de rotatie weg als er ook gespiegeld werd, dus 180° plus **Horizontal Flip** gaf alleen de spiegeling. Nu worden rotatie en spiegeling allebei toegepast, net als bij verwerking in software.
+
 ## v6.6.2 (14 dec 2026) {/* #v6-6-2 */}
 
 **Opgelost**

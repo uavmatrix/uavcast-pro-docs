@@ -10,6 +10,19 @@ toc_max_heading_level: 2
 
 Tüm UAVcast-Pro v6 sürümleri, en yenisi en üstte. **Uygulama → Uygulamayı Güncelle** üzerinden güncelleyin veya yükleyiciyi yeniden çalıştırın.
 
+## v6.6.3 (17 Ara 2026) {/* #v6-6-3 */}
+
+**İyileştirildi**
+
+- **Bir kamera düştüğünde çift akış devam ediyor**: iki USB kamerayla birini çıkarmak (ya da uçuşta gevşeyen bir konnektör) ikisini de durduruyordu ve ilk kamera ancak ikincisi elle kaldırılınca geri geliyordu. Artık yalnızca kaybolan kamera duruyor. Diğeri her yer istasyonuna ve kendi önizlemesine yayına devam ediyor, ses de kesilmiyor. Kaybolan kamera yeniden takıldığında, başka bir `/dev/video` aygıtı olarak gelse bile kendiliğinden geri geliyor. Başlangıçta eksik olan ya da açılamayan bir kamera artık diğerinin başlamasını engellemiyor.
+- **Kamera listesi güncel kalıyor**: Camera sayfasındaki kamera listesi bir kamera menüsü açıldığında ve her 15 saniyede bir yenileniyor, böylece sonradan takılan kamera **Add camera** içinde görünüyor.
+- **USB kameralar için çevirme**: **Horizontal Flip** ve **Vertical Flip** artık yalnızca Raspberry Pi kameraları için değil, USB kameralar için de Camera sayfasında (ve çift akış ayarlarında) var. Görüntü aynalanmışsa ve yazılar ters okunuyorsa **Horizontal Flip**'i açın.
+- **Daha anlaşılır döndürme**: **Rotation** düğmeleri artık kameranın arkadan bakıldığında nasıl takıldığını söylüyor: **Upright**, **Turned right**, **Upside down** ya da **Turned left**, küçük bir resimle. Video yeniden dik hale getiriliyor.
+
+**Düzeltildi**
+
+- Donanımsal (GPU) video işlemede, çevirme de açıksa döndürme kayboluyordu; yani 180° artı **Horizontal Flip** yalnızca çevirmeyi veriyordu. Artık yazılımsal işlemede olduğu gibi ikisi de uygulanıyor.
+
 ## v6.6.2 (14 Ara 2026) {/* #v6-6-2 */}
 
 **Düzeltildi**
