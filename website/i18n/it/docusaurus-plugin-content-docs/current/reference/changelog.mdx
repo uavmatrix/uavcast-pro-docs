@@ -10,6 +10,19 @@ toc_max_heading_level: 2
 
 Tutti i rilasci di UAVcast-Pro v6, dal più recente. Aggiorna da **Applicazione → Aggiorna Applicazione**, oppure esegui di nuovo l'installer.
 
+## v6.6.3 (17 dic 2026) {/* #v6-6-3 */}
+
+**Miglioramenti**
+
+- **Il doppio flusso continua se una telecamera si scollega**: con due telecamere USB, scollegarne una (o un connettore allentato in volo) fermava entrambe, e la prima tornava solo dopo aver rimosso a mano la seconda. Ora si ferma solo la telecamera persa. L'altra continua a trasmettere a tutte le stazioni di terra e alla sua anteprima, e l'audio non si interrompe. La telecamera persa torna da sola quando viene ricollegata, anche se ricompare come un altro dispositivo `/dev/video`. Una telecamera assente o che non si apre all'avvio non impedisce più all'altra di partire.
+- **Elenco telecamere sempre aggiornato**: l'elenco delle telecamere nella pagina Camera si aggiorna quando apri un menu telecamera e ogni 15 secondi, così una telecamera collegata dopo compare in **Add camera**.
+- **Capovolgimento per telecamere USB**: **Horizontal Flip** e **Vertical Flip** sono ora nella pagina Camera (e nelle impostazioni del doppio flusso) anche per le telecamere USB, non solo per quelle Raspberry Pi. Se l'immagine è speculare e il testo si legge al contrario, attiva **Horizontal Flip**.
+- **Rotazione più chiara**: i pulsanti **Rotation** ora dicono come è montata la telecamera, vista da dietro: **Upright**, **Turned right**, **Upside down** o **Turned left**, con un piccolo disegno. Il video viene raddrizzato.
+
+**Correzioni**
+
+- Con l'elaborazione video hardware (GPU), la rotazione andava persa se era attivo anche un capovolgimento, quindi 180° più **Horizontal Flip** dava solo il capovolgimento. Ora si applicano entrambi, come con l'elaborazione software.
+
 ## v6.6.2 (14 dic 2026) {/* #v6-6-2 */}
 
 **Correzioni**

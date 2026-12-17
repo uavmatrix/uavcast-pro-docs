@@ -10,6 +10,19 @@ toc_max_heading_level: 2
 
 All UAVcast-Pro v6 releases, newest first. Update from **Application → Update Application**, or run the installer again.
 
+## v6.6.3 (17 Dec 2026) {/* #v6-6-3 */}
+
+**Improved**
+
+- **Dual stream keeps going when one camera drops out**: with two USB cameras, unplugging one (or a loose connector shaking in flight) stopped both, and the first camera only came back after the second was removed by hand. Now only the lost camera stops. The other keeps streaming to every ground station and to its preview, and audio does not pause. The lost camera comes back by itself when it is plugged in again, also when it returns as another `/dev/video` device. A camera that is missing or can't be opened at start no longer stops the other one from starting.
+- **Camera list stays up to date**: the camera list on the Camera page refreshes when you open a camera menu and every 15 seconds, so a camera plugged in later shows up in **Add camera**.
+- **Flip for USB cameras**: **Horizontal Flip** and **Vertical Flip** are now on the Camera page (and in dual stream settings) for USB cameras too, not only for Raspberry Pi cameras. If the picture is mirrored and text reads backwards, turn on **Horizontal Flip**.
+- **Clearer rotation**: the **Rotation** buttons now say how the camera is mounted, seen from behind it: **Upright**, **Turned right**, **Upside down** or **Turned left**, with a small picture. The video is turned back upright.
+
+**Fixed**
+
+- With hardware (GPU) video processing, rotation was dropped when a flip was also on, so 180° plus **Horizontal Flip** gave only the flip. Rotation and flip now both apply, the same as with software processing.
+
 ## v6.6.2 (14 Dec 2026) {/* #v6-6-2 */}
 
 **Fixed**

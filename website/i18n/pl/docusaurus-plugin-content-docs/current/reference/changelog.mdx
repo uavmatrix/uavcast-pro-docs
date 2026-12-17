@@ -10,6 +10,19 @@ toc_max_heading_level: 2
 
 Wszystkie wydania UAVcast-Pro v6, od najnowszego. Zaktualizuj z **Aplikacja → Aktualizacja Aplikacji** lub uruchom instalator ponownie.
 
+## v6.6.3 (17 gru 2026) {/* #v6-6-3 */}
+
+**Ulepszone**
+
+- **Podwójny strumień działa dalej, gdy jedna kamera odpadnie**: przy dwóch kamerach USB odłączenie jednej (albo luźne złącze w locie) zatrzymywało obie, a pierwsza wracała dopiero po ręcznym usunięciu drugiej. Teraz zatrzymuje się tylko utracona kamera. Druga dalej wysyła obraz do każdej stacji naziemnej i do swojego podglądu, a dźwięk się nie przerywa. Utracona kamera wraca sama po ponownym podłączeniu, także gdy pojawi się jako inne urządzenie `/dev/video`. Kamera, której brak przy starcie albo której nie da się otworzyć, nie blokuje już startu drugiej.
+- **Aktualna lista kamer**: lista kamer na stronie Camera odświeża się po otwarciu menu kamery i co 15 sekund, więc kamera podłączona później pojawia się w **Add camera**.
+- **Odbicie dla kamer USB**: **Horizontal Flip** i **Vertical Flip** są teraz na stronie Camera (i w ustawieniach podwójnego strumienia) także dla kamer USB, nie tylko dla kamer Raspberry Pi. Jeśli obraz jest lustrzany i tekst czyta się od tyłu, włącz **Horizontal Flip**.
+- **Czytelniejszy obrót**: przyciski **Rotation** mówią teraz, jak zamontowana jest kamera, patrząc od tyłu: **Upright**, **Turned right**, **Upside down** lub **Turned left**, z małym rysunkiem. Obraz jest obracany z powrotem do pionu.
+
+**Poprawki**
+
+- Przy sprzętowym (GPU) przetwarzaniu obrazu obrót był pomijany, gdy włączone było też odbicie, więc 180° plus **Horizontal Flip** dawało tylko odbicie. Teraz działają oba, tak jak przy przetwarzaniu programowym.
+
 ## v6.6.2 (14 gru 2026) {/* #v6-6-2 */}
 
 **Poprawki**
