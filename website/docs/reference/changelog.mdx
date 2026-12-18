@@ -10,6 +10,35 @@ toc_max_heading_level: 2
 
 All UAVcast-Pro v6 releases, newest first. Update from **Application → Update Application**, or run the installer again.
 
+## v6.6.4 (18 Dec 2026) {/* #v6-6-4 */}
+
+**New**
+
+- **Camera sound over the direct link**: when a camera's audio is on and **Direct link** is on, MavCraft now gets the sound too, even with **Send audio to ground stations** off. MavCraft plays it when you turn sound on for that video. Only ground stations you approved for video get the sound.
+- **Audio for camera 2**: in dual stream, the Audio section now has **Audio with camera 1** and **Audio with camera 2**. Camera 2 can use its own microphone, any other capture device, the test tone, or **Same audio as camera 1**. Its sound plays in camera 2's preview and goes to each ground station on camera 2's video port + 2 (5603 by default). Each preview shows its own audio level.
+- **Flip and rotation for both cameras** in switcher mode (two cameras, one sent at a time): the Camera page lists the settings of both cameras, with a **LIVE** tag on the one being sent, so camera 2 can be flipped without switching to it first.
+- **Every page in your language**: about 530 texts per language were still in English (camera, dashboard, flight controller, ground stations, VPN, Application and sign-in pages). They are now translated into all ten languages, and so are the flight mode names, descriptions and confirm dialogs on the flight map. After an update, the browser loads the new translations right away.
+
+**Improved**
+
+- **Updates no longer freeze the page**: the update screen stopped at "Stopping UAVcast services..." (14%) until the install was done, and a failed install left the web page and the flight controller link down. Now everything keeps running while the update installs, and each service restarts once on the new version at the end, so telemetry and video pause for only a few seconds. The progress catches up if the page missed some of it.
+- **No camera attached**: the camera now waits for a camera instead of restarting every 10 seconds, so the Camera page and the dashboard no longer flip between **LIVE** and stopped. The Camera page says **Waiting for a camera**, the dashboard shows **No camera found**, and streaming starts by itself when a camera is plugged in.
+- **Dashboard**: no false **Link stopped** and **1 problem** for the first seconds after opening it with the flight controller connected. Uptime is shown in your language and reads "1 h 44 min" instead of "0 days 1 hours 44 minutes". The CPU name no longer repeats the maker ("Intel Intel(R) …").
+- **Flight modes**: ArduPlane now lists **Manual** and **Training**, ArduSub lists **Manual**, and decacopters get a mode list.
+- **Networks**: when **Interfaces for streaming** is empty, the page explains why: NetworkManager does not control any interface on this board, so video and telemetry use the system's default route.
+- The **Action Logs** on the Flight Controller page are no longer filled with mission file messages every time the flight map opens.
+- The installer no longer stops at the first step on systems without the `ping` command.
+
+**Fixed**
+
+- ArduPilot showed "No ap_message for mavlink id (252)" on every connect, and the message was passed on to every ground station. UAVcast-Pro no longer asks for streams ArduPilot doesn't have.
+- **RTL** on a sub was always rejected; it now switches to Surface mode. **Loiter Unl** on a rover was always rejected; it now switches to Loiter mode.
+- HDOP and VDOP were shown 100 times too large (for example 121.00 instead of 1.21), and the map card labelled HDOP in metres.
+- Altitude and climb rate on the ground could show "-0.0".
+- On planes, the airspeed box on the HUD was off the centre line and "GS" was drawn over the tape.
+- The flight controller connection check showed the port name twice, for example "Hardware UART (ttyS0) (ttyS0)".
+- The **supported devices** link on the Modem page did nothing, and the PPP fields were cramped.
+
 ## v6.6.3 (17 Dec 2026) {/* #v6-6-3 */}
 
 **Improved**

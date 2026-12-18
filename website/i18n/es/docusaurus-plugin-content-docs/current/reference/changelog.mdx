@@ -10,6 +10,35 @@ toc_max_heading_level: 2
 
 Todas las versiones de UAVcast-Pro v6, de la más reciente a la más antigua. Actualiza desde **Aplicación → Actualizar Aplicación**, o vuelve a ejecutar el instalador.
 
+## v6.6.4 (18 dic 2026) {/* #v6-6-4 */}
+
+**Novedades**
+
+- **Sonido de la cámara por el enlace directo**: cuando el audio de una cámara está activado y **Direct link** también, MavCraft recibe ahora el sonido, incluso con **Send audio to ground stations** desactivado. MavCraft lo reproduce cuando activas el sonido de ese vídeo. Solo las estaciones de tierra que aprobaste para vídeo reciben el sonido.
+- **Audio para la cámara 2**: en doble cámara, la sección Audio tiene ahora **Audio with camera 1** y **Audio with camera 2**. La cámara 2 puede usar su propio micrófono, cualquier otro dispositivo de captura, el tono de prueba o **Same audio as camera 1**. Su sonido se oye en la vista previa de la cámara 2 y va a cada estación de tierra al puerto de vídeo de la cámara 2 + 2 (5603 por defecto). Cada vista previa muestra su propio nivel de audio.
+- **Volteo y rotación para las dos cámaras** en modo conmutador (dos cámaras, se envía una cada vez): la página Camera muestra los ajustes de ambas cámaras, con una etiqueta **LIVE** en la que se está enviando, así que la cámara 2 se puede voltear sin cambiar antes a ella.
+- **Todas las páginas en tu idioma**: unos 530 textos por idioma seguían en inglés (cámara, panel, controladora de vuelo, estaciones de tierra, VPN, página Application e inicio de sesión). Ahora están traducidos a los diez idiomas, igual que los nombres, descripciones y diálogos de confirmación de los modos de vuelo en el mapa de vuelo. Tras una actualización, el navegador carga las nuevas traducciones de inmediato.
+
+**Mejoras**
+
+- **Las actualizaciones ya no congelan la página**: la pantalla de actualización se quedaba en "Stopping UAVcast services..." (14 %) hasta que terminaba la instalación, y una instalación fallida dejaba caídos la página web y el enlace con la controladora de vuelo. Ahora todo sigue funcionando mientras se instala la actualización, y cada servicio se reinicia una vez con la nueva versión al final, así que la telemetría y el vídeo solo se detienen unos segundos. El progreso se pone al día si la página se perdió una parte.
+- **Sin cámara conectada**: el servicio de cámara ahora espera a que haya una cámara en lugar de reiniciarse cada 10 segundos, así que la página Camera y el panel ya no alternan entre **LIVE** y detenido. La página Camera dice **Waiting for a camera**, el panel muestra **No camera found** y la transmisión empieza sola al conectar una cámara.
+- **Panel**: ya no aparece un falso **Link stopped** con **1 problem** en los primeros segundos al abrirlo con la controladora conectada. El tiempo encendido se muestra en tu idioma, como "1 h 44 min" en lugar de "0 days 1 hours 44 minutes". El nombre de la CPU ya no repite el fabricante ("Intel Intel(R) …").
+- **Modos de vuelo**: ArduPlane muestra ahora **Manual** y **Training**, ArduSub muestra **Manual**, y los decacópteros tienen lista de modos.
+- **Redes**: cuando **Interfaces for streaming** está vacía, la página explica por qué: NetworkManager no controla ninguna interfaz en esta placa, así que el vídeo y la telemetría usan la ruta por defecto del sistema.
+- Los **Action Logs** de la página Flight Controller ya no se llenan de mensajes del archivo de misión cada vez que se abre el mapa de vuelo.
+- El instalador ya no se detiene en el primer paso en sistemas sin el comando `ping`.
+
+**Correcciones**
+
+- ArduPilot mostraba "No ap_message for mavlink id (252)" en cada conexión, y el mensaje llegaba a todas las estaciones de tierra. UAVcast-Pro ya no pide flujos que ArduPilot no tiene.
+- **RTL** en un submarino siempre se rechazaba; ahora cambia al modo Surface. **Loiter Unl** en un rover siempre se rechazaba; ahora cambia al modo Loiter.
+- HDOP y VDOP se mostraban 100 veces más grandes (por ejemplo 121.00 en lugar de 1.21), y la tarjeta del mapa daba el HDOP en metros.
+- La altitud y la velocidad de ascenso en tierra podían mostrar "-0.0".
+- En aviones, el recuadro de velocidad del HUD no estaba en la línea central y "GS" se dibujaba encima de la escala.
+- La comprobación de conexión con la controladora mostraba el nombre del puerto dos veces, por ejemplo "Hardware UART (ttyS0) (ttyS0)".
+- El enlace de **dispositivos compatibles** de la página Modem no hacía nada, y los campos PPP estaban apretados.
+
 ## v6.6.3 (17 dic 2026) {/* #v6-6-3 */}
 
 **Mejoras**
