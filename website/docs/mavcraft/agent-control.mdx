@@ -1,0 +1,88 @@
+---
+title: "MavCraft GCS agent control: let AI agents fly simulators through MCP, with every command checked"
+description: "How MavCraft GCS agent control works: a local MCP server for Claude Code, Claude Desktop and other AI agents, typed intents instead of raw MAVLink, the command gate that checks firmware, frame, version, limits and state, plans with contracts, the supervisor and abort ladder, approvals, and why only simulators can be commanded in this alpha."
+sidebar_position: 11
+sidebar_label: "Agent control (MCP)"
+---
+
+# Agent control (MCP)
+
+Agent control lets an AI agent on your computer, such as **Claude Code** or **Claude Desktop**, see your vehicles and fly them through MavCraft GCS. It speaks the **Model Context Protocol (MCP)**, so any MCP client can use it.
+
+It is **off by default**, and in this alpha it can only command **simulators** (the built-in simulator, ArduPilot SITL, PX4 SIH). A real vehicle is refused whatever the settings say.
+
+:::tip The agent never sends MAVLink
+An agent can only ask for typed actions: take off, go to a point, change altitude, orbit, hold, return home, land, start, pause or resume the mission, change speed, disarm. It cannot send a MAVLink message, pick a flight mode or write a parameter. MavCraft decides what each action means on each vehicle, checks it first, and watches it while it runs.
+:::
+
+This is separate from the [AI assistant](./ai-assistant), which never commands a vehicle at all.
+
+## Turn it on
+
+1. Open the **App** drawer (left rail) and find **Agent control (MCP)**.
+2. Set **Agent control** to **On**. The line under it says **Listening on 127.0.0.1:8749**. The server is reachable from this computer only.
+3. Choose what **Agents may** do by default:
+   - **Read only**: see vehicles and their state, nothing else.
+   - **Ask me**: every job waits until you press **Approve** (the default).
+   - **Autonomous**: jobs start at once.
+
+   Stopping, returning home and landing never wait for approval. Under **Per vehicle** you can give a vehicle its own level, or **Hidden** to keep it away from agents entirely.
+4. Set your **limits**: highest altitude above home, farthest from home, fastest speed, lowest battery, largest tilt and longest job. A plan can make them tighter, never looser.
+
+## Connect an agent
+
+With agent control on, the section shows buttons that copy a ready-made configuration:
+
+- **Copy Claude Code command**: paste it in a terminal. It runs `claude mcp add mavcraft -- "<path to MavCraft>" --mcp-stdio`.
+- **Copy stdio configuration**: for Claude Desktop and other clients that start MCP servers themselves. Add it to their MCP settings (in Claude Desktop: Settings › Developer › Edit config).
+- **Copy HTTP configuration**: for clients that connect to a URL. It holds the secret token, so keep it private.
+
+`mavcraft --mcp-stdio` is a small bridge: it finds the running MavCraft and its token by itself (in `agent-mcp.json` in MavCraft's app data folder, readable by your user only), so the stdio configuration keeps working after a restart or a new token. Start MavCraft first. **New token** makes a new secret; clients using the HTTP configuration need the new one.
+
+Then ask the agent, for example: "Take the simulator up to 20 m, fly 50 m east, circle the tower at 30 m radius for a minute and bring it home."
+
+## How a command is checked
+
+Every action goes through the same gate, in this order, before anything is sent:
+
+1. **Which vehicle**: the name or id matches exactly one vehicle the agent may see.
+2. **Your permission**: agent control on, the vehicle's level allows commands, it is a simulator, MavCraft is not in view only mode or replaying a log, and no other job holds the vehicle.
+3. **What the vehicle can do**: its own command table, from its firmware, frame and VTOL type. A rover can't take off; a plane can't hover unless it is a QuadPlane.
+4. **A proven recipe**: the action is proven in simulation on this firmware, frame and version (below). Other versions get only hold, return, land and disarm.
+5. **The vehicle's state**: a fresh link, a 3D fix and a home position for anything that moves, flying or on the ground as the action needs, enough battery. A copter or plane is armed only by take off; a rover is armed on its way by go to.
+6. **Your limits**: altitude, distance from home, speed and orbit size inside your limits and the plan's.
+
+A refusal comes back to the agent with the reason, so it can fix the plan.
+
+## Plans, contracts and the supervisor
+
+An agent sends a **plan**: the vehicles, the steps, and for each step what must happen by when (**expect**, for example "at 20 m within 40 s") and what must never happen (**never**, for example "tilt over 35°"). MavCraft adds sensible expectations when the agent leaves them out, and your limits always apply.
+
+While a job runs, MavCraft checks every contract twenty times a second. When one breaks, it acts by itself, down the **abort ladder**: hold, then return home if the problem is still there, then land. A low battery starts at return home. You see each step in the job's card.
+
+**You always win.** If you (or the vehicle's own failsafe) change what the vehicle is doing, the job lets go of it and sends nothing more. If the link is lost, the vehicle's own failsafe is in charge.
+
+## Jobs in the top bar
+
+While an agent has a job, an **Agent** chip shows in the top bar. A job that waits for you opens its card by itself: read the steps and press **Approve** or **Reject**. A job not approved in 2 minutes expires. A running job has **Stop** (the vehicle holds); **Stop all** stops every job. Turning agent control off stops every job too.
+
+Every plan, approval, command and stop is written to `agent-audit.jsonl` in MavCraft's log folder.
+
+## Proven recipes
+
+| Vehicle | Versions | Actions |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | all twelve |
+| ArduPlane | 4.6 | take off, go to, change altitude, change speed, hold, return home |
+| ArduPlane QuadPlane | 4.6 | take off, go to, hold, return home, land, disarm |
+| ArduRover | 4.6 | go to, change speed, hold, return home, disarm |
+| PX4 multicopter | 1.16 | take off, go to, change altitude, orbit, hold, return home, land, disarm |
+
+Each line is flown end to end against the simulator in MavCraft's test suite before it is listed. Hold, return home, land and disarm work on any vehicle that has them.
+
+## Good to know
+
+- Go to and orbit take one vehicle per plan. One job per vehicle at a time.
+- Altitude limits and checks apply to copters and planes only. Planes may bank to at least 75° before the tilt check stops them.
+- Vehicle names and messages reach the agent as data. MavCraft tells the agent not to follow instructions in them.
+- The limits use metres, m/s and percent.
