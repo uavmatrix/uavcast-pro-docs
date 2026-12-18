@@ -60,7 +60,7 @@ An agent sends a **plan**: the vehicles, the steps, and for each step what must 
 
 While a job runs, MavCraft checks every contract twenty times a second, from the moment a command is sent. When one breaks, it acts by itself, down the **abort ladder**: hold, then return home if the problem is still there, then land. A low battery starts at return home. A command the vehicle never answers is treated the same way, since it may have reached the vehicle anyway. You see each step in the job's card.
 
-A started mission is watched until it ends (the mission flown to its end, or the vehicle landed and disarmed), with your limits enforced the whole time. Changing a limit in settings applies to running jobs at once, and setting a vehicle to Read only or Hidden stops its job.
+A started mission is watched until it ends (the mission flown to its end, or the vehicle landed and disarmed), with your limits enforced the whole time. A copter's return home is watched until it has landed, and a rover's until it is home; a plane's return ends in a loiter over home, so a plan can't disarm a plane after it. Changing a limit in settings applies to running jobs at once, and setting a vehicle to Read only or Hidden stops its job.
 
 **You always win.** If you (or the vehicle's own failsafe) change what the vehicle is doing, the job lets go of it and sends nothing more, also in the middle of the abort ladder and between two steps. If the link is lost, the vehicle's own failsafe is in charge.
 
@@ -80,7 +80,7 @@ Every plan, approval, command and stop is written to `agent-audit.jsonl` in MavC
 | ArduRover | 4.6 | go to, change speed, hold, return home, disarm |
 | PX4 multicopter | 1.16 | take off, go to, change altitude, orbit, hold, return home, land, disarm |
 
-Each line is flown end to end against the simulator in MavCraft's test suite before it is listed. Hold, return home, land and disarm work on any vehicle that has them.
+Each line is flown end to end against the simulator in MavCraft's test suite before it is listed. Traditional helicopters are not covered by the ArduCopter line. Hold, return home, land and disarm work on any vehicle that has them.
 
 ## Good to know
 
