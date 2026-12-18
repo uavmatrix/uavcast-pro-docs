@@ -10,6 +10,35 @@ toc_max_heading_level: 2
 
 Alle UAVcast-Pro v6-releases, nieuwste eerst. Werk bij via **Applicatie → Applicatie Bijwerken**, of voer het installatieprogramma opnieuw uit.
 
+## v6.6.4 (18 dec 2026) {/* #v6-6-4 */}
+
+**Nieuw**
+
+- **Camerageluid via de directe verbinding**: als de audio van een camera aan staat en **Direct link** ook, krijgt MavCraft nu ook het geluid, zelfs met **Send audio to ground stations** uit. MavCraft speelt het af als je het geluid van die video aanzet. Alleen grondstations die je voor video hebt goedgekeurd krijgen het geluid.
+- **Audio voor camera 2**: in dual stream heeft het onderdeel Audio nu **Audio with camera 1** en **Audio with camera 2**. Camera 2 kan een eigen microfoon gebruiken, een ander opnameapparaat, de testtoon of **Same audio as camera 1**. Het geluid speelt in de preview van camera 2 en gaat naar elk grondstation op de videopoort van camera 2 + 2 (standaard 5603). Elke preview toont zijn eigen audioniveau.
+- **Spiegelen en draaien voor beide camera's** in schakelmodus (twee camera's, er wordt er één tegelijk verzonden): de Camera-pagina toont de instellingen van beide camera's, met een **LIVE**-label bij de camera die wordt verzonden, zodat camera 2 gespiegeld kan worden zonder er eerst naar over te schakelen.
+- **Elke pagina in jouw taal**: ongeveer 530 teksten per taal stonden nog in het Engels (camera, dashboard, vluchtcontroller, grondstations, VPN, Application-pagina en inloggen). Ze zijn nu vertaald in alle tien talen, net als de namen, beschrijvingen en bevestigingsvensters van de vliegmodi op de vluchtkaart. Na een update laadt de browser de nieuwe vertalingen meteen.
+
+**Verbeterd**
+
+- **Updates bevriezen de pagina niet meer**: het updatescherm bleef op "Stopping UAVcast services..." (14%) staan tot de installatie klaar was, en een mislukte installatie liet de webpagina en de verbinding met de vluchtcontroller plat. Nu blijft alles draaien terwijl de update wordt geïnstalleerd, en aan het eind herstart elke service één keer op de nieuwe versie, dus telemetrie en video pauzeren maar een paar seconden. De voortgang haalt in als de pagina een deel heeft gemist.
+- **Geen camera aangesloten**: de cameraservice wacht nu op een camera in plaats van elke 10 seconden te herstarten, dus de Camera-pagina en het dashboard wisselen niet meer tussen **LIVE** en gestopt. De Camera-pagina meldt **Waiting for a camera**, het dashboard toont **No camera found**, en streamen begint vanzelf zodra er een camera wordt aangesloten.
+- **Dashboard**: geen onterecht **Link stopped** en **1 problem** meer in de eerste seconden na het openen met een aangesloten vluchtcontroller. De uptime staat in jouw taal, als "1 h 44 min" in plaats van "0 days 1 hours 44 minutes". De CPU-naam herhaalt de fabrikant niet meer ("Intel Intel(R) …").
+- **Vliegmodi**: ArduPlane toont nu **Manual** en **Training**, ArduSub toont **Manual**, en decacopters krijgen een lijst met modi.
+- **Netwerken**: als **Interfaces for streaming** leeg is, legt de pagina uit waarom: NetworkManager beheert geen enkele interface op dit board, dus video en telemetrie gebruiken de standaardroute van het systeem.
+- De **Action Logs** op de Flight Controller-pagina lopen niet meer vol met meldingen over het missiebestand telkens als de vluchtkaart opent.
+- Het installatieprogramma stopt niet meer bij de eerste stap op systemen zonder het commando `ping`.
+
+**Opgelost**
+
+- ArduPilot toonde bij elke verbinding "No ap_message for mavlink id (252)", en die melding ging naar elk grondstation. UAVcast-Pro vraagt niet meer om streams die ArduPilot niet heeft.
+- **RTL** op een onderwatervoertuig werd altijd geweigerd; het schakelt nu naar de Surface-modus. **Loiter Unl** op een rover werd altijd geweigerd; het schakelt nu naar de Loiter-modus.
+- HDOP en VDOP werden 100 keer te groot getoond (bijvoorbeeld 121.00 in plaats van 1.21), en het infovak op de kaart gaf HDOP in meters.
+- Hoogte en stijgsnelheid op de grond konden "-0.0" tonen.
+- Bij vliegtuigen stond het snelheidsvak in de HUD niet op de middellijn en werd "GS" over de schaal getekend.
+- De verbindingscheck van de vluchtcontroller toonde de poortnaam twee keer, bijvoorbeeld "Hardware UART (ttyS0) (ttyS0)".
+- De link naar **ondersteunde apparaten** op de Modem-pagina deed niets, en de PPP-velden stonden te krap.
+
 ## v6.6.3 (17 dec 2026) {/* #v6-6-3 */}
 
 **Verbeterd**

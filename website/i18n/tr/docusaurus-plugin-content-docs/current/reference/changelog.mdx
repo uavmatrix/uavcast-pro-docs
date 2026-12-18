@@ -10,6 +10,35 @@ toc_max_heading_level: 2
 
 Tüm UAVcast-Pro v6 sürümleri, en yenisi en üstte. **Uygulama → Uygulamayı Güncelle** üzerinden güncelleyin veya yükleyiciyi yeniden çalıştırın.
 
+## v6.6.4 (18 Ara 2026) {/* #v6-6-4 */}
+
+**Yeni**
+
+- **Doğrudan bağlantı üzerinden kamera sesi**: bir kameranın sesi açıkken **Direct link** de açıksa, MavCraft artık sesi de alıyor; **Send audio to ground stations** kapalı olsa bile. MavCraft, o video için sesi açtığınızda çalar. Sesi yalnızca video için onayladığınız yer istasyonları alır.
+- **Kamera 2 için ses**: çift akışta Audio bölümünde artık **Audio with camera 1** ve **Audio with camera 2** var. Kamera 2 kendi mikrofonunu, başka herhangi bir yakalama cihazını, test tonunu ya da **Same audio as camera 1** seçeneğini kullanabilir. Sesi kamera 2'nin önizlemesinde çalar ve her yer istasyonuna kamera 2'nin video portu + 2'ye (varsayılan 5603) gider. Her önizleme kendi ses seviyesini gösterir.
+- **İki kamera için de çevirme ve döndürme** anahtarlama modunda (iki kamera, bir seferde biri gönderilir): Camera sayfası iki kameranın da ayarlarını listeler, gönderilen kamerada **LIVE** etiketi olur; böylece kamera 2 önce ona geçmeden çevrilebilir.
+- **Her sayfa kendi dilinizde**: dil başına yaklaşık 530 metin hâlâ İngilizceydi (kamera, gösterge paneli, uçuş kontrolcüsü, yer istasyonları, VPN, Application sayfası ve giriş). Artık on dilin hepsine çevrildi; uçuş haritasındaki uçuş modu adları, açıklamaları ve onay pencereleri de öyle. Bir güncellemeden sonra tarayıcı yeni çevirileri hemen yükler.
+
+**İyileştirildi**
+
+- **Güncellemeler artık sayfayı dondurmuyor**: güncelleme ekranı kurulum bitene kadar "Stopping UAVcast services..." (%14) aşamasında kalıyordu ve başarısız bir kurulum web sayfasını ve uçuş kontrolcüsü bağlantısını kapalı bırakıyordu. Artık güncelleme kurulurken her şey çalışmaya devam ediyor ve sonunda her servis yeni sürümde bir kez yeniden başlıyor; telemetri ve video yalnızca birkaç saniye duraklıyor. Sayfa bir kısmını kaçırdıysa ilerleme yetişiyor.
+- **Bağlı kamera yok**: kamera servisi artık her 10 saniyede yeniden başlamak yerine bir kamera bekliyor; Camera sayfası ve gösterge paneli artık **LIVE** ile durmuş arasında gidip gelmiyor. Camera sayfası **Waiting for a camera**, gösterge paneli **No camera found** gösteriyor ve bir kamera takıldığında yayın kendiliğinden başlıyor.
+- **Gösterge paneli**: uçuş kontrolcüsü bağlıyken açıldıktan sonraki ilk saniyelerde yanlış **Link stopped** ve **1 problem** artık yok. Çalışma süresi kendi dilinizde, "0 days 1 hours 44 minutes" yerine "1 sa 44 dk" gibi gösteriliyor. İşlemci adı artık üreticiyi tekrarlamıyor ("Intel Intel(R) …").
+- **Uçuş modları**: ArduPlane artık **Manual** ve **Training**, ArduSub **Manual** listeliyor ve dekakopterlerin bir mod listesi var.
+- **Ağlar**: **Interfaces for streaming** boş olduğunda sayfa nedenini açıklıyor: NetworkManager bu kartta hiçbir arayüzü yönetmiyor, bu yüzden video ve telemetri sistemin varsayılan rotasını kullanıyor.
+- Flight Controller sayfasındaki **Action Logs** artık uçuş haritası her açıldığında görev dosyası mesajlarıyla dolmuyor.
+- Kurulum programı artık `ping` komutu olmayan sistemlerde ilk adımda durmuyor.
+
+**Düzeltildi**
+
+- ArduPilot her bağlantıda "No ap_message for mavlink id (252)" gösteriyordu ve bu mesaj her yer istasyonuna iletiliyordu. UAVcast-Pro artık ArduPilot'ta olmayan akışları istemiyor.
+- Bir denizaltında **RTL** her zaman reddediliyordu; artık Surface moduna geçiyor. Bir roverda **Loiter Unl** her zaman reddediliyordu; artık Loiter moduna geçiyor.
+- HDOP ve VDOP 100 kat büyük gösteriliyordu (örneğin 1.21 yerine 121.00) ve harita kartı HDOP'u metre olarak veriyordu.
+- Yerdeyken irtifa ve tırmanma hızı "-0.0" gösterebiliyordu.
+- Uçaklarda HUD'daki hız kutusu orta çizgide değildi ve "GS" ölçeğin üzerine çiziliyordu.
+- Uçuş kontrolcüsü bağlantı denetimi port adını iki kez gösteriyordu, örneğin "Hardware UART (ttyS0) (ttyS0)".
+- Modem sayfasındaki **desteklenen cihazlar** bağlantısı hiçbir şey yapmıyordu ve PPP alanları sıkışıktı.
+
 ## v6.6.3 (17 Ara 2026) {/* #v6-6-3 */}
 
 **İyileştirildi**
