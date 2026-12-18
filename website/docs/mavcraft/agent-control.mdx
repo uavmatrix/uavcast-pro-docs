@@ -9,7 +9,7 @@ sidebar_label: "Agent control (MCP)"
 
 Agent control lets an AI agent on your computer, such as **Claude Code** or **Claude Desktop**, see your vehicles and fly them through MavCraft GCS. It speaks the **Model Context Protocol (MCP)**, so any MCP client can use it.
 
-It is **off by default**, and in this alpha it can only command **simulators** (the built-in simulator, ArduPilot SITL, PX4 SIH). A real vehicle is refused whatever the settings say.
+It is **off by default**, and in this alpha it can only command **simulators** (the built-in simulator, ArduPilot SITL, PX4 SITL with SIH or Gazebo). PX4 counts as a simulator only while its simulation is switched on, not because a board has the simulator built in. A real vehicle is refused whatever the settings say.
 
 :::tip The agent never sends MAVLink
 An agent can only ask for typed actions: take off, go to a point, change altitude, orbit, hold, return home, land, start, pause or resume the mission, change speed, disarm. It cannot send a MAVLink message, pick a flight mode or write a parameter. MavCraft decides what each action means on each vehicle, checks it first, and watches it while it runs.
@@ -58,9 +58,11 @@ A refusal comes back to the agent with the reason, so it can fix the plan.
 
 An agent sends a **plan**: the vehicles, the steps, and for each step what must happen by when (**expect**, for example "at 20 m within 40 s") and what must never happen (**never**, for example "tilt over 35°"). MavCraft adds sensible expectations when the agent leaves them out, and your limits always apply.
 
-While a job runs, MavCraft checks every contract twenty times a second. When one breaks, it acts by itself, down the **abort ladder**: hold, then return home if the problem is still there, then land. A low battery starts at return home. You see each step in the job's card.
+While a job runs, MavCraft checks every contract twenty times a second, from the moment a command is sent. When one breaks, it acts by itself, down the **abort ladder**: hold, then return home if the problem is still there, then land. A low battery starts at return home. A command the vehicle never answers is treated the same way, since it may have reached the vehicle anyway. You see each step in the job's card.
 
-**You always win.** If you (or the vehicle's own failsafe) change what the vehicle is doing, the job lets go of it and sends nothing more. If the link is lost, the vehicle's own failsafe is in charge.
+A started mission is watched until it ends (the mission flown to its end, or the vehicle landed and disarmed), with your limits enforced the whole time. Changing a limit in settings applies to running jobs at once, and setting a vehicle to Read only or Hidden stops its job.
+
+**You always win.** If you (or the vehicle's own failsafe) change what the vehicle is doing, the job lets go of it and sends nothing more, also in the middle of the abort ladder and between two steps. If the link is lost, the vehicle's own failsafe is in charge.
 
 ## Jobs in the top bar
 
