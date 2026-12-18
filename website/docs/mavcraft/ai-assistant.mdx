@@ -1,13 +1,13 @@
 ---
-title: "MavCraft GCS AI assistant: how-to answers, parameters and mission drafts"
-description: "How the optional MavCraft GCS AI assistant works: how-to answers with links to the right page, parameters, flight modes and mission drafts, your own API key, and why it never sends anything to the flight controller."
+title: "MavCraft GCS AI assistant: how-to answers, problem diagnosis, flight logs, parameters and mission drafts"
+description: "How the optional MavCraft GCS AI assistant works: how-to answers with links to the right page, diagnosing arming problems and crashes from flight logs, parameters, flight modes and mission drafts, your own API key, and why it never sends anything to the flight controller."
 sidebar_position: 9
 sidebar_label: "AI assistant"
 ---
 
 # AI assistant
 
-The AI assistant answers questions about MavCraft GCS and your vehicle in plain language. Ask "how do I make a joystick button change flight mode?", "set serial0 baud to 57600", "why won't it arm?" or "survey the field on the map at 60 m", and it looks up the answer, points you to the right page with a button, suggests the change or drafts the mission.
+The AI assistant answers questions about MavCraft GCS and your vehicle in plain language. Ask "how do I make a joystick button change flight mode?", "set serial0 baud to 57600", "why won't it arm?", "why did it crash on the last flight?" or "survey the field on the map at 60 m", and it looks up the answer, reads the vehicle's health and flight logs, points you to the right page with a button, suggests the change or drafts the mission.
 
 The assistant is **off by default**. You turn it on, choose the AI provider and enter your own API key. Nothing is sent to a provider while it is off.
 
@@ -83,6 +83,30 @@ Some requests are about MavCraft itself, not the vehicle: "move alarms to the to
 
 Settings it can't change, such as map keys or connection addresses, get a button that opens the drawer where the setting lives and points at it. None of these settings reach the vehicle.
 
+## Diagnose problems
+
+Ask the assistant what went wrong, for example:
+
+- "Why won't it arm?"
+- "Why did it crash on the last flight?"
+- "Why did it go into RTL?"
+- "Is the vibration on my last flight too high?"
+- "It toilet-bowls in Loiter, what should I check?"
+
+It answers from evidence, not guesses. It names the times, values and messages it found, says what they mean, and suggests the next step with a button to the right page. When the evidence is not enough, it says so and tells you what to check.
+
+### What it looks at
+
+- **Vehicle health:** the same arming and sensor checks as the Preflight list and the top bar, plus the latest PreArm messages, for every connected vehicle.
+- **Flight logs:** the `.bin` and `.ulg` logs on the **Logs** page, and the log open in **Log review**. It reads a summary of the flight first (modes, errors, failsafes, events, vibration, battery, GPS, EKF, motor outputs, how the flight ended), then looks closer at the moment that matters, for example the seconds before a crash. A `.tlog` telemetry log has only what was sent over the link, so it can say less.
+- **The app log:** MavCraft's own recent log, for link, video and connection problems.
+- **Changed parameters:** the parameters that differ from their defaults, with calibration values kept apart.
+- **A troubleshooting guide** for common problems (arming, compass, GPS, EKF, vibration, crashes, failsafes, battery, power, motors, tuning, radio, link, video, missions), with the parameters and pages that fix them.
+
+To let it read the log of a flight that is still on the vehicle, download it first: open **Logs**, then **On the vehicle**, and download the flight. The assistant reads logs on this computer only.
+
+Log positions (latitude and longitude) are never sent to the provider. It gets events, errors and readings such as height, speed, attitude, vibration and battery.
+
 ## Draft a mission
 
 Ask for waypoints or a survey, for example:
@@ -103,7 +127,8 @@ Under **What it may read** on the assistant's **Settings** tab you choose what M
 |---|---|---|
 | Vehicle type, firmware and parameters | On | Parameter names, values and their documentation, serial ports |
 | MavCraft GCS settings | On | Map, video, units, pop-ups, alerts and other app settings with their current values, and which drawer each lives in. Off also stops it changing them |
-| Vehicle messages and PreArm reasons | On | Recent status texts, so it can explain a PreArm failure |
+| Vehicle messages, PreArm reasons and health | On | Recent status texts and the arming and sensor checks, so it can explain a PreArm failure |
+| Flight logs and the app log | On | Events, errors and readings from flight logs on this computer (never positions), and MavCraft's recent app log |
 | The mission being edited and the map area | On | Waypoints, home and the map's centre, so it can draft missions |
 | Live telemetry and position | Off | Mode, attitude, speeds, altitude, position, GPS, battery and link quality |
 
@@ -126,4 +151,5 @@ Even so, AI answers can be wrong. Read each suggestion before you write it, espe
 - **The key was refused:** check that you copied the whole key and that it belongs to the provider you picked.
 - **Model not found:** press **Test connection** and pick a model from the list.
 - **Rate limited or out of credit:** wait a moment, or check the billing page of your provider.
+- **It can't find my log:** download the flight from the vehicle on **Logs** › **On the vehicle**, or open it in **Log review**, then ask again.
 - **Own server does not answer:** check the Server URL, including the `/v1` at the end, and that the server is running and reachable from this computer.
