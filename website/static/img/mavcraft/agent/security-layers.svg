@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
   <title id="t">The layers that guard a commanded drone, from the agent to the autopilot</title>
-  <desc id="d">Six nested layers. The outer layer is the AI agent, which is untrusted. Next come local-only access with a bearer token, Host and Origin checks, and the audit log. Then the command gate, which accepts typed intents only, binds each action to one vehicle, and needs a proven recipe for its firmware and version. Then the supervisor, with contracts, envelopes and the abort ladder, where a pilot takeover always wins. Then MavCraft's command safety and MAVLink signing. At the centre is the autopilot, with its own fence, failsafes and pre-arm checks, which MavCraft never bypasses. Only simulators are accepted: ArduPilot SITL, and PX4 SITL with SIH or Gazebo. Real drones are refused in this version.</desc>
+  <desc id="d">Six nested layers. The outer layer is the AI agent, which is untrusted. Next come local-only access with a bearer token, Host and Origin checks, and the audit log. Then the command gate, which checks each vehicle's level (Hidden, Read only, Ask me or Autonomous), accepts typed intents only, and needs a proven recipe for the vehicle's firmware and version. Then the supervisor, with contracts, envelopes and the abort ladder, where a pilot takeover always wins. Then MavCraft's command safety and MAVLink signing. At the centre is the autopilot, with its own fence, failsafes and pre-arm checks, which MavCraft never bypasses. Only simulators are accepted: ArduPilot SITL, and PX4 SITL with SIH or Gazebo. Real drones are refused in this version.</desc>
   <rect x="0" y="0" width="1000" height="690" rx="16" fill="#0f172a"/>
 
   <text x="30" y="34" fill="#f8fafc" font-size="20" font-weight="700">Six layers stand between the agent and the autopilot</text>
@@ -18,7 +18,7 @@
   <!-- Ring 2: command gate -->
   <rect x="116" y="146" width="768" height="408" rx="16" fill="none" stroke="#a5b4fc" stroke-width="2"/>
   <text x="134" y="170" fill="#f8fafc" font-size="15" font-weight="700">3. Command gate</text>
-  <text x="134" y="188" fill="#cbd5e1" font-size="12.5">Typed intents only, no raw MAVLink. Each action goes to one vehicle, by system id. Proven recipe per firmware and version.</text>
+  <text x="134" y="188" fill="#cbd5e1" font-size="12.5">Level per vehicle: Hidden, Read only, Ask me or Autonomous. Typed intents only. Proven recipe per firmware.</text>
 
   <!-- Ring 3: supervisor -->
   <rect x="164" y="194" width="672" height="312" rx="14" fill="none" stroke="#fdba74" stroke-width="2"/>

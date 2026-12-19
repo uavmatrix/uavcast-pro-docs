@@ -121,7 +121,7 @@ Once connected, ask the agent something like: "Take the simulator up to 20 m, fl
 
 Six layers stand between an agent and a vehicle. Each one checks on its own, and a failure in any layer stops the action.
 
-![Six nested layers, from the outside in: the untrusted AI agent, local access only, the command gate, the supervisor, MavCraft command safety and signing, and at the centre the autopilot with its own fence, failsafes and pre-arm checks.](/img/mavcraft/agent/security-layers.svg)
+![Six nested layers, from the outside in: the untrusted AI agent, local access only, the command gate (which checks each vehicle's level), the supervisor, MavCraft command safety and signing, and at the centre the autopilot with its own fence, failsafes and pre-arm checks.](/img/mavcraft/agent/security-layers.svg)
 
 *The outer layers are the least trusted. The agent is treated as untrusted, so the layers inside it do not depend on what it says. Only simulators are commanded in this version: real drones are refused.*
 
@@ -132,6 +132,7 @@ Six layers stand between an agent and a vehicle. Each one checks on its own, and
 - **Only the MCP path.** The server answers on `/mcp` and nowhere else.
 - **Token file.** `agent-mcp.json` is written so that only your user can read it on Unix-like systems. On Windows it sits in your user's application data folder.
 - **Gating.** The server runs only while agent control and the Agent MCP plugin are on. Turning either off, removing the plugin, pressing **All plugins off** or closing MavCraft stops the server and every running job; the vehicles hold.
+- **Level per vehicle.** Each drone has its own level in **Per vehicle**: **Hidden** (agents cannot see it), **Read only**, **Ask me** or **Autonomous**. The gate reads the level before it accepts any command for that vehicle, and turning a vehicle to Read only or Hidden stops its running job.
 - **Simulators only.** A real vehicle is refused in this version, whatever the level. A vehicle that has not yet been confirmed as a simulator is refused too.
 - **No raw MAVLink.** The server offers typed actions only. See the command gate below.
 - **Audit log.** Every plan that is run, including refused ones and single actions, every command sent, every approval, abort and contract event, and the end of each job is written to `agent-audit.jsonl`. Read-only queries and plan checks that do not run anything, such as listing vehicles, reading a job's status or validating a plan, are not logged.
