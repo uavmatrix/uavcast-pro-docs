@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">How agent control connects AI agents to simulated drones</title>
+  <desc id="d">AI agents such as Claude Desktop, Claude Code and other MCP clients talk to the MCP server inside MavCraft, either over stdio or on 127.0.0.1 with a bearer token. Requests pass the command gate, then the supervisor, then the MavCraft core, which sends commands to simulated vehicles: ArduCopter, ArduPlane with QuadPlane, ArduRover and PX4 in their simulators. Telemetry flows back to the supervisor at 20 times a second. Events and results flow back to the agent through the MCP server. Real vehicles are refused.</desc>
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f97316"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22c55e"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" rx="16" fill="#0f172a"/>
+
+  <!-- AI agents (outside MavCraft) -->
+  <text x="145" y="80" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">AI agents</text>
+  <rect x="30" y="96" width="230" height="64" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="145" y="122" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Claude Desktop</text>
+  <text x="145" y="142" text-anchor="middle" fill="#94a3b8" font-size="12">stdio bridge</text>
+  <rect x="30" y="186" width="230" height="64" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="145" y="212" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Claude Code</text>
+  <text x="145" y="232" text-anchor="middle" fill="#94a3b8" font-size="12">stdio bridge or HTTP</text>
+  <rect x="30" y="276" width="230" height="64" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="145" y="302" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Other MCP clients</text>
+  <text x="145" y="322" text-anchor="middle" fill="#94a3b8" font-size="12">stdio, or HTTP with a token</text>
+  <text x="145" y="366" text-anchor="middle" fill="#94a3b8" font-size="12">Not the in-app assistant,</text>
+  <text x="145" y="382" text-anchor="middle" fill="#94a3b8" font-size="12">which never commands a vehicle.</text>
+
+  <!-- Bracket joining the agents to the MCP server -->
+  <path d="M260 128 H272 M260 218 H272 M260 308 H272 M272 128 V308" stroke="#475569" stroke-width="2" fill="none"/>
+
+  <!-- MavCraft on this computer -->
+  <rect x="300" y="60" width="400" height="440" rx="14" fill="#111c33" stroke="#f97316" stroke-width="1.5"/>
+  <text x="500" y="84" text-anchor="middle" fill="#fdba74" font-size="15" font-weight="700">MavCraft on this computer</text>
+
+  <rect x="330" y="100" width="340" height="78" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="124" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">MCP server</text>
+  <text x="500" y="144" text-anchor="middle" fill="#94a3b8" font-size="12">stdio bridge, or 127.0.0.1 with a bearer token</text>
+  <text x="500" y="162" text-anchor="middle" fill="#94a3b8" font-size="12">typed actions only, never raw MAVLink</text>
+
+  <rect x="330" y="206" width="340" height="62" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="230" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Command gate</text>
+  <text x="500" y="250" text-anchor="middle" fill="#94a3b8" font-size="12">six checks, the first failure refuses</text>
+
+  <rect x="330" y="296" width="340" height="62" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="320" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Supervisor</text>
+  <text x="500" y="340" text-anchor="middle" fill="#94a3b8" font-size="12">contracts checked 20 times a second, abort ladder</text>
+
+  <rect x="330" y="386" width="340" height="72" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="410" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">MavCraft core</text>
+  <text x="500" y="430" text-anchor="middle" fill="#94a3b8" font-size="12">command table, proven recipes, sysid bound,</text>
+  <text x="500" y="448" text-anchor="middle" fill="#94a3b8" font-size="12">MAVLink signing when on, link health</text>
+
+  <!-- Requests down (orange) -->
+  <path d="M272 140 H330" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+  <path d="M500 178 V206" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+  <path d="M500 268 V296" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+  <path d="M500 358 V386" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+
+  <!-- Events and results back to the agent (green, slow loop) -->
+  <path d="M330 340 H318 V176 H276" stroke="#22c55e" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+
+  <!-- Telemetry up to the supervisor (slate, fast loop) -->
+  <path d="M640 386 V358" stroke="#94a3b8" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#as)"/>
+
+  <!-- Simulated vehicles -->
+  <rect x="760" y="60" width="220" height="440" rx="14" fill="#111c33" stroke="#475569" stroke-width="1.5"/>
+  <text x="870" y="84" text-anchor="middle" fill="#cbd5e1" font-size="14" font-weight="700">Simulators only, in this alpha</text>
+
+  <rect x="774" y="100" width="192" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="870" y="124" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">ArduCopter</text>
+  <text x="870" y="142" text-anchor="middle" fill="#94a3b8" font-size="12">SITL</text>
+
+  <rect x="774" y="170" width="192" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="870" y="194" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">ArduPlane and QuadPlane</text>
+  <text x="870" y="212" text-anchor="middle" fill="#94a3b8" font-size="12">SITL</text>
+
+  <rect x="774" y="240" width="192" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="870" y="264" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">ArduRover</text>
+  <text x="870" y="282" text-anchor="middle" fill="#94a3b8" font-size="12">SITL</text>
+
+  <rect x="774" y="310" width="192" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="870" y="334" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">PX4 multicopter</text>
+  <text x="870" y="352" text-anchor="middle" fill="#94a3b8" font-size="12">SITL with SIH or Gazebo</text>
+
+  <rect x="774" y="392" width="192" height="56" rx="10" fill="#2a0f14" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="870" y="416" text-anchor="middle" fill="#fecaca" font-size="14" font-weight="700">Real vehicles</text>
+  <text x="870" y="434" text-anchor="middle" fill="#fca5a5" font-size="12">refused in this version</text>
+
+  <!-- Command bus from the core to the simulators (orange) -->
+  <path d="M670 420 H735 V128" stroke="#f97316" stroke-width="2" fill="none"/>
+  <path d="M735 128 H772" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+  <path d="M735 198 H772" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+  <path d="M735 268 H772" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+  <path d="M735 338 H772" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+
+  <!-- Telemetry from the simulators back to the core (slate, fast loop) -->
+  <path d="M800 448 V480 H620 V460" stroke="#94a3b8" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#as)"/>
+
+  <!-- Legend -->
+  <path d="M30 530 H70" stroke="#f97316" stroke-width="2" fill="none"/>
+  <text x="80" y="534" fill="#e2e8f0" font-size="13">Requests and commands, down</text>
+  <path d="M330 530 H370" stroke="#22c55e" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+  <text x="380" y="534" fill="#e2e8f0" font-size="13">Events and results back to the agent (slow loop, read with job_status)</text>
+  <path d="M30 558 H70" stroke="#94a3b8" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+  <text x="80" y="562" fill="#e2e8f0" font-size="13">Telemetry back to the supervisor (fast loop, 20 times a second)</text>
+  <text x="30" y="588" fill="#94a3b8" font-size="13">Each autopilot keeps its own fence, failsafes and pre-arm checks. MavCraft never bypasses them.</text>
+</svg>

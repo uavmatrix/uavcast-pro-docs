@@ -47,6 +47,12 @@ firmware = ["ardupilot", "px4"]
 
 A `native` plugin is compiled into MavCraft, so it has no package to download. For the other kinds, see [Build a plugin](./developers/index.mdx).
 
+## How it fits together
+
+![Diagram of agent control: AI agents connect to the MCP server inside MavCraft, which passes requests through the command gate, the supervisor and the MavCraft core to simulated drones. Telemetry returns to the supervisor, and events return to the agent.](/img/mavcraft/agent/architecture.svg)
+
+*Agents reach MavCraft only through its MCP server, on this computer. Commands go down through the gate, the supervisor and the core to the simulators. Telemetry returns to the supervisor 20 times a second. Events and results return to the agent, which reads them with `job_status`.*
+
 ## Turn it on
 
 1. Open **Plugins** from the left rail, pick **Agent MCP** and click **Install**. Agree to its permissions and tick the **Flies the drone** box. It is a built-in plugin, so nothing is downloaded.
@@ -113,6 +119,12 @@ Once connected, ask the agent something like: "Take the simulator up to 20 m, fl
 
 ## Security model
 
+Six layers stand between an agent and a vehicle. Each one checks on its own, and a failure in any layer stops the action.
+
+![Six nested layers, from the outside in: the untrusted AI agent, local access only, the command gate, the supervisor, MavCraft command safety and signing, and at the centre the autopilot with its own fence, failsafes and pre-arm checks.](/img/mavcraft/agent/security-layers.svg)
+
+*The outer layers are the least trusted. The agent is treated as untrusted, so the layers inside it do not depend on what it says. Only simulators are commanded in this version: real drones are refused.*
+
 - **Local only.** The server listens on `127.0.0.1`. It cannot be reached from another computer or from your network.
 - **Bearer token.** Every request must carry `Authorization: Bearer <token>`. A request without the right token gets `401`. The token is compared without revealing how much of it matched.
 - **Host check.** The `Host` header must name this server's loopback address and port (`127.0.0.1`, `localhost` or `[::1]`, with the port). Anything else gets `403`. This blocks DNS-rebinding attacks from a web page.
@@ -122,6 +134,9 @@ Once connected, ask the agent something like: "Take the simulator up to 20 m, fl
 - **Gating.** The server runs only while agent control and the Agent MCP plugin are on. Turning either off, removing the plugin, pressing **All plugins off** or closing MavCraft stops the server and every running job; the vehicles hold.
 - **Simulators only.** A real vehicle is refused in this version, whatever the level. A vehicle that has not yet been confirmed as a simulator is refused too.
 - **No raw MAVLink.** The server offers typed actions only. See the command gate below.
+- **Audit log.** Every plan that is run, including refused ones and single actions, every command sent, every approval, abort and contract event, and the end of each job is written to `agent-audit.jsonl`. Read-only queries and plan checks that do not run anything, such as listing vehicles, reading a job's status or validating a plan, are not logged.
+
+**Planned, not built yet:** a digital twin, a capability atlas, a *suggest* level between Read only and Ask me for each vehicle, an operator-present heartbeat, and commanding INAV boards. None of these is in this version, so none is part of the layers above.
 
 Then ask the agent, for example: "Take the simulator up to 20 m, fly 50 m east, circle the tower at 30 m radius for a minute and bring it home."
 
@@ -138,15 +153,23 @@ Every action goes through the same gate, in this order, before anything is sent:
 
 A refusal comes back to the agent with the reason, so it can fix the plan.
 
+![Diagram of the six checks in order: which vehicle, your permission, what the vehicle can do, a proven recipe, the vehicle's state, and your limits. Each failing check refuses the request with a code.](/img/mavcraft/agent/gate.svg)
+
+*A request stops at the first check it fails, and the reason goes back to the agent. A request that passes all six becomes one command for one vehicle, which the supervisor then watches.*
+
 ## Plans, contracts and the supervisor
 
 An agent sends a **plan**: the vehicles, the steps, and for each step what must happen by when (**expect**, for example "at 20 m within 40 s") and what must never happen (**never**, for example "tilt over 35°"). MavCraft adds sensible expectations when the agent leaves them out, and your limits always apply.
 
-While a job runs, MavCraft checks every contract twenty times a second, from the moment a command is sent. When one breaks, it acts by itself, down the **abort ladder**: hold, then return home if the problem is still there, then land. A low battery starts at return home. A command the vehicle never answers is treated the same way, since it may have reached the vehicle anyway. You see each step in the job's card.
+While a job runs, MavCraft checks every contract twenty times a second, from the moment the vehicle accepts a command. Your limits are watched from the moment a command is sent. When a contract breaks, it acts by itself, down the **abort ladder**: hold, then return home if the problem is still there, then land. A low battery starts at return home. After a return home for a tilt or climb-rate problem, the vehicle lands if it is still out of contract; for any other problem, the job hands the return home to the autopilot's own RTL and lets go. A command the vehicle never answers is treated the same way, since it may have reached the vehicle anyway. You see each step in the job's card.
 
 A started mission is watched until it ends (the mission flown to its end, or the vehicle landed and disarmed), with your limits enforced the whole time. A copter's return home is watched until it has landed, and a rover's until it is home; a plane's return ends in a loiter over home, so a plan can't disarm a plane after it. Changing a limit in settings applies to running jobs at once, and setting a vehicle to Read only or Hidden stops its job.
 
 **You always win.** If you (or the vehicle's own failsafe) change what the vehicle is doing, the job lets go of it and sends nothing more, also in the middle of the abort ladder and between two steps. If the link is lost, the vehicle's own failsafe is in charge.
+
+![Diagram of the supervisor's states for one vehicle: Arming, Commanding, Watching and Done, with a pilot takeover that lets the job go of the vehicle, the abort ladder of hold, return home and land, and the Held, Overridden and Lost outcomes.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*The path of one vehicle through a job. A mode outside the job's own modes, such as STABILIZE, MANUAL or POSCTL, is treated as the pilot taking over: the job lets go of the vehicle, and the pilot always wins.*
 
 ## Jobs in the top bar
 
@@ -172,3 +195,4 @@ Each line is flown end to end against the simulator in MavCraft's test suite bef
 - Altitude limits and checks apply to copters and planes only. Planes may bank to at least 75° before the tilt check stops them.
 - Vehicle names and messages reach the agent as data. MavCraft tells the agent not to follow instructions in them.
 - The limits use metres, m/s and percent.
+- INAV and Betaflight boards are read over MSP, not commanded: they are not simulators, so the gate refuses every agent request on them.
