@@ -1,7 +1,7 @@
 ---
 title: "Test a MavCraft GCS plugin locally: load an unverified plugin from a folder, run it with a simulator, and the debug variables"
 description: "How to test a MavCraft GCS plugin on your computer: validate it with mavcraft-plugin, load it from a folder as an unverified plugin, run it only with simulators, demo mode or a replay, reload it, debug it, and use the debug-build environment variables."
-sidebar_position: 5
+sidebar_position: 10
 sidebar_label: "Test locally"
 ---
 
@@ -17,7 +17,7 @@ Install the `mavcraft-plugin` tool. It needs [Rust](https://rustup.rs):
 cargo install --locked --git https://github.com/uavmatrix/mavcraft mavcraft-plugins --bin mavcraft-plugin
 ```
 
-Then check the folder. The check reads `plugin.toml`, confirms that `entry` and `icon` exist in the folder, and prints a one-line summary:
+Then check the folder. The check reads `plugin.toml`, confirms that every file it names exists, reads those files, and prints a one-line summary. It reads theme style sheets, HUD layouts, GeoJSON and Lua scripts, loads a driver's `.wasm` and checks its imports and exports, and checks that each full-access program is there and built for its computer.
 
 ```sh
 mavcraft-plugin check my-plugin
@@ -29,7 +29,8 @@ The other commands are:
 | Command | What it does |
 | --- | --- |
 | `mavcraft-plugin manifest <dir>` | Prints `plugin.toml` as JSON, after the check. |
-| `mavcraft-plugin pack <dir> <out.mcplugin>` | Builds the package and prints its SHA-256 and size in bytes. |
+| `mavcraft-plugin pack <dir> <out.mcplugin>` | Builds the package and prints its SHA-256 and size in bytes. It also writes `<out.mcplugin>.files.json`, the SHA-256 of every file in the package. |
+| `mavcraft-plugin files <dir>` | Prints the SHA-256 of every file a package would hold. |
 
 The [Publish](./publishing.mdx) page covers the signing commands, which only the registry uses.
 
@@ -52,7 +53,7 @@ The plugin is listed with the **Unverified** label. The install dialog is not sh
 
 Some rules apply to a folder load:
 
-- A `native` plugin cannot be loaded from a folder.
+- A `native` plugin without `[native] program` (built into MavCraft) cannot be loaded from a folder. A full-access plugin can; it needs the program for this computer only.
 - If a plugin with the same id is already installed from the registry, the load is refused. Remove the installed copy first.
 - Loading the same id again from a folder replaces the earlier folder. That is how you pick up changes to `plugin.toml`.
 
@@ -69,9 +70,19 @@ MavCraft runs an unverified plugin's gadgets only when one of these is true:
 
 When a real drone connects, the gadget stops with an **Unverified** notice, unless the pilot has allowed unverified plugins on real drones. You can therefore test your page with no drone at all, and the simulator tests the flying-state behaviour.
 
+The same rule holds for drivers, service pages and replaced views. Some kinds have stricter rules:
+
+| Kind | Loaded from a folder |
+| --- | --- |
+| Flying plugin | Grant a simulator on the plugin's page under **Flight access** first. It may only ever fly simulators, whatever the switch says. |
+| Full-access plugin | Its program starts only when you turn on **App › Plugins › Run unverified full-access plugins**, and never while a real drone is connected. Build the program for your computer first. |
+| Driver | Pick the port on the plugin's page and press **Start**. Without the device, use a virtual serial pair or a loopback adapter. |
+| Pack | Use each item from **What it adds** on the plugin's page. |
+
 ## 5. Edit and reload
 
 - Change `main.js`, `index.html` or `style.css`, then open the gadget's menu and choose **Reload**. The page loads again from the folder.
+- Rebuild a driver's `.wasm` or a full-access program, then press **Stop** and **Start** on the plugin's page.
 - Change `plugin.toml` and load the folder again. Reload alone does not re-read the manifest.
 - Check that every changed permission still matches what your code calls. A call without its permission is refused with an error that names the permission.
 

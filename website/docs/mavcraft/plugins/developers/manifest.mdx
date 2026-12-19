@@ -1,6 +1,6 @@
 ---
 title: "plugin.toml reference for MavCraft GCS plugins: every field, the validation rules and an annotated example"
-description: "The plugin.toml manifest for MavCraft GCS plugins (host API 1): each field with its type and rule, the kind-specific rules, the net, gadgets and i18n tables, and a complete annotated example with placeholder names."
+description: "The plugin.toml manifest for MavCraft GCS plugins (host API 1): each field with its type and rule, the kind-specific rules for ui, pack, driver and full-access plugins, the net, gadgets, adds, commands, replaces, pack contents, driver, native and i18n tables, and a complete annotated example with placeholder names."
 sidebar_position: 2
 sidebar_label: "plugin.toml"
 ---
@@ -27,7 +27,7 @@ name = "Acme wind board"            # the store and install dialog name, 1 to 40
 version = "1.2.0"                   # semantic version. Every published version must be new.
 api = 1                             # host API the plugin was written for. Must be 1 today.
 mavcraft = ">=0.2"                  # optional: MavCraft versions it works with (a semver requirement)
-kind = "ui"                         # "ui" (a web page), "pack" (data only) or "native" (UAVmatrix only)
+kind = "ui"                         # "ui" (a web page), "pack" (data only), "driver" (WebAssembly) or "native" (full access)
 author = "Acme Robotics"            # 1 to 60 characters
 license = "MIT"                     # the licence of your code, as an SPDX identifier
 description = "Wind speed and direction at the drone, with a warning for gusts."   # 1 to 300 characters
@@ -35,6 +35,7 @@ category = "weather"                # one of: maps planning hardware marine weat
 source = "https://github.com/acme/wind-board"   # optional: where the source code is (https)
 icon = "icon.svg"                   # optional: an SVG or PNG inside the package, shown in the store
 entry = "index.html"                # required for ui: the page the gadgets load, inside the package
+# service = "service.html"          # optional, ui only, with the service permission: a page with no window
 permissions = ["telemetry.read", "gadget", "net", "storage", "notify"]   # see the Permissions page
 vehicles = ["copter", "plane"]      # optional: copter, plane, vtol, heli, rover, boat, sub, tracker, other. Empty means all.
 firmware = ["ardupilot", "px4"]     # optional: ardupilot, px4, inav, betaflight. Empty means all.
@@ -54,10 +55,24 @@ name = "Gust alarm"
 width = 200
 height = 80
 
-[i18n.de]                           # optional: translated store text and gadget names, one table per language
+[[adds]]                            # optional: anything else it adds, listed on its page with a button
+id = "gust-warning"
+kind = "action"                     # settings gadget chip menu view map server action other
+name = "Gust warning before take-off"
+open = "gadget:gust-alarm"          # optional link: gadget:<id>, view:<view> or drawer:<drawer>
+
+[[commands]]                        # optional: entries in Ctrl+K, the map menu and the vehicle menu
+id = "wind-here"
+name = "Wind at this spot"
+places = ["palette", "map"]         # palette, map, vehicle; empty means palette
+keywords = "gust breeze"
+
+[i18n.de]                           # optional: translated store text and names, one table per language
 name = "Windbrett"
 description = "Windgeschwindigkeit und Richtung am Drohnenstandort, mit Böenwarnung."
 gadgets = { wind = "Wind", gust-alarm = "Böenalarm" }
+adds = { gust-warning = "Böenwarnung vor dem Start" }
+commands = { wind-here = "Wind an dieser Stelle" }
 ```
 
 ## Fields
@@ -69,7 +84,7 @@ gadgets = { wind = "Wind", gust-alarm = "Böenalarm" }
 | `version` | yes | string | A semantic version, such as `1.2.0`. |
 | `api` | yes | integer | Must be `1` in this MavCraft. |
 | `mavcraft` | no | string | A semver requirement such as `>=0.2`. MavCraft versions that do not match do not run it. |
-| `kind` | yes | string | `ui`, `pack` or `native`. See below. |
+| `kind` | yes | string | `ui`, `pack`, `driver` or `native`. See below. |
 | `author` | yes | string | 1 to 60 characters. |
 | `license` | yes | string | Present, at most 60 characters. Use an SPDX identifier such as `MIT` or `GPL-3.0-or-later`. |
 | `description` | yes | string | 1 to 300 characters. |
@@ -77,12 +92,19 @@ gadgets = { wind = "Wind", gust-alarm = "Böenalarm" }
 | `source` | no | string | An `https://` URL. |
 | `icon` | no | string | A relative path inside the package. The file must exist. |
 | `entry` | ui only | string | A relative path inside the package, such as `index.html`. |
+| `service` | no, ui only | string | A page with no window, such as `service.html`. Needs the `service` permission, and the permission needs it. |
 | `permissions` | no | array of strings | Known permission names, each listed once. See [Permissions](./permissions.mdx). |
 | `vehicles` | no | array of strings | Vehicle classes from the list above. Empty means every vehicle. |
 | `firmware` | no | array of strings | Firmware names from the list above. Empty means every firmware. |
 | `[net] domains` | with `net` | array of strings | Plain host names. Required when `net` is listed, and not allowed without it. |
 | `[[gadgets]]` | ui, with `gadget` | tables | Each gadget needs an `id`, a `name`, and optionally `width` and `height`. |
-| `[i18n.<lang>]` | no | table | `name`, `description` and a `gadgets` table that maps gadget ids to translated names. The language code is up to 8 characters. |
+| `[[adds]]` | no | tables | Up to 32. `id`, `kind`, `name`, and `open` or `place`. See [What it adds](./commands-and-views.mdx#what-it-adds). |
+| `[[commands]]` | no | tables | Up to 16. `id`, `name`, `places`, `keywords`, and optionally `open`. See [Commands](./commands-and-views.mdx#commands). |
+| `[[replaces]]` | ui, with `ui.replace` | tables | `view`, `gadget`, optionally `name`. See [Replacing a view](./commands-and-views.mdx#replacing-a-view). |
+| `[[themes]]`, `[[hud_layouts]]`, `[[map_layers]]`, `[[checklists]]`, `[[scripts]]` | no | tables | Pack contents. Any kind but drivers and full-access plugins may carry them. See [Packs and themes](./packs.mdx). |
+| `[driver]` | driver only | table | `wasm`, `port`, `baud`, `values`. See [Device drivers](./drivers.mdx). |
+| `[native]` | full access only | table | `program` (one file per target) and `args`. See [Full-access plugins](./full-access.mdx). |
+| `[i18n.<lang>]` | no | table | `name`, `description`, and tables that map ids to translated names: `gadgets`, `adds`, `commands`, `contents` (pack contents), `checklists` (item lists, as many as the checklist) and `values` (driver values). The language code is up to 8 characters. |
 
 Paths are relative to the package root. A path with `..`, a leading `/`, a backslash, a colon or an empty part is refused. So are file names that the packer cannot store safely.
 
@@ -90,20 +112,23 @@ Paths are relative to the package root. A path with `..`, a leading `/`, a backs
 
 | Kind | Rules |
 | --- | --- |
-| `ui` | Needs `entry`. Gadgets need the `gadget` permission, and a `gadget` permission needs at least one `[[gadgets]]` table. |
-| `pack` | Data only. It may not have `entry`, `permissions` or `[[gadgets]]`. |
-| `native` | Compiled into MavCraft. Only UAVmatrix ships these, and `mavcraft-plugin check` refuses to pack one. |
+| `ui` | Needs `entry`. Gadgets need the `gadget` permission, and a `gadget` permission needs at least one `[[gadgets]]` table. `service` and the `service` permission go together, and so do `[[replaces]]` and `ui.replace`. |
+| `pack` | Data only. No `entry`, `service` or `[[gadgets]]`. The only permissions it may ask for are `net` (map tiles) and `vehicle.scripts` (Lua scripts). It needs at least one of `[[themes]]`, `[[hud_layouts]]`, `[[map_layers]]`, `[[checklists]]` or `[[scripts]]`. |
+| `driver` | Needs `[driver]`. No `entry`, `service`, gadgets or pack contents, and no permission but `device.port`. |
+| `native` with `[native]` | A full-access plugin. Needs `system.full` and `source`. No `entry`, `service`, gadgets, pack contents or driver. Besides `system.full` it may ask for `telemetry.read`, `notify`, `storage`, `params.propose`, `mission.propose`, `flight.command` and `local.server`. |
+| `native` without `[native]` | Compiled into MavCraft. Only UAVmatrix ships these, and `mavcraft-plugin check` refuses to pack one. |
 
 ## Other rules
 
 - `permissions` and `[net]` must agree. The `net` permission needs at least one domain, and domains need the `net` permission.
-- A `[i18n.<lang>].gadgets` key must name a gadget that exists in this manifest.
+- An `[i18n.<lang>]` key must name a gadget, add, command, content, checklist or value that exists in this manifest.
+- `system.full` is only for `kind = "native"` with `[native]`, and `[native]` needs `system.full`.
 - The gadget ids must be unique within the plugin.
 - `version` is compared when you publish. A version that is already published with other contents cannot be published again. Raise `version` for every change. See [Publish](./publishing.mdx).
 
 ## A minimal manifest
 
-A pack, which is data only, needs very little. This is a valid `pack` manifest:
+A pack, which is data only, needs very little. This is a valid `pack` manifest with one theme:
 
 ```toml
 id = "dev.acme.night-hud"
@@ -115,10 +140,17 @@ author = "Acme Robotics"
 license = "MIT"
 description = "Red on black."
 category = "themes"
+
+[[themes]]
+id = "night"
+name = "Night"
+base = "dark"
+colors = { primary = "#e11d48", bg = "#000000" }
 ```
 
 ## Related
 
 - [Permissions](./permissions.mdx): what each permission allows.
 - [SDK API](./sdk.mdx): the calls the permissions unlock.
+- [Packs and themes](./packs.mdx), [Device drivers](./drivers.mdx), [Full-access plugins](./full-access.mdx): the kind-specific sections.
 - [Test locally](./testing.mdx): running the manifest in MavCraft.

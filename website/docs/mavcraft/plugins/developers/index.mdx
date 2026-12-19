@@ -1,27 +1,33 @@
 ---
-title: "Build a MavCraft GCS plugin: package layout, the hello-gadget template and the example to start from"
-description: "How to build a MavCraft GCS plugin: what a plugin package contains, the three plugin kinds, the hello-gadget template and the Rain watch example, and where to find the manifest, SDK, testing and publishing guides."
+title: "Build a MavCraft GCS plugin: plugin kinds, package layout, templates and examples"
+description: "How to build a MavCraft GCS plugin: the four plugin kinds (pack, UI plugin, driver, full-access program), what a package contains, the templates and an example for each kind, and where to find the manifest, permissions, SDK, packs, commands, flying, drivers, full-access, testing and publishing guides."
 sidebar_position: 1
 sidebar_label: "Overview"
 ---
 
 # Build a plugin
 
-A MavCraft GCS plugin adds a gadget, a data pack or other behaviour without changing the app. Most plugins are a small web page: plain HTML, CSS and JavaScript that MavCraft shows in a gadget on the Fly view. This section explains how to write one, test it on your computer and list it in the [plugin registry](https://github.com/uavmatrix/mavcraft-plugins).
+A MavCraft GCS plugin adds gadgets, themes, map data, commands, device drivers or other behaviour without changing the app. This section explains how to write each kind, test it on your computer and list it in the [plugin registry](https://github.com/uavmatrix/mavcraft-plugins).
 
 :::note Host API 1
-These pages describe plugin API version 1, which is what MavCraft speaks today. A plugin declares `api = 1` in its manifest. MavCraft refuses a manifest whose `api` it does not support.
+These pages describe plugin API version 1, which is what MavCraft speaks today. A plugin declares `api = 1` in its manifest. MavCraft refuses a manifest whose `api` it does not support, and a manifest with a key or permission it does not know. Set `mavcraft` in `plugin.toml` to the MavCraft version you tested with.
 :::
 
 ## Kinds of plugin
 
-| Kind | What it is | Status |
-| --- | --- | --- |
-| `ui` | A web page shown as one or more gadgets. Runs in a sandboxed frame and reaches MavCraft only through the SDK. | Available |
-| `pack` | Data only: themes, layouts, map layers, checklists. Nothing runs. | The manifest accepts it. The registry guide lists packs as coming. |
-| `native` | Compiled into MavCraft by UAVmatrix, such as the Agent MCP. | UAVmatrix only. Community plugins cannot be native. |
+Pick the first kind that can do the job. The less a plugin can do, the easier it is to review and the more pilots will trust it.
 
-This section covers `ui` plugins, the kind that community authors write.
+| Kind | What it is | Runs | Guide |
+| --- | --- | --- | --- |
+| `pack` | Data only: colour themes (with an optional style sheet), HUD layouts, map layers, preflight checklists, Lua scripts for the flight controller. | Nothing of its own. | [Packs and themes](./packs.mdx) |
+| `ui` | A web page: gadgets, commands in Ctrl+K and the map and vehicle menus, a service page with no window, parameter and mission proposals, a page that stands in for a built-in view. | In a sandboxed frame. It reaches MavCraft only through the SDK. | [SDK API](./sdk.mdx), [Commands, proposals and views](./commands-and-views.mdx) |
+| `ui` with `flight.command` | A UI plugin that flies the drone through the command gate. Simulators only for now. | As a UI plugin. | [Flying plugins](./flying.mdx) |
+| `driver` | WebAssembly that reads one device on the port the pilot assigns and publishes named values. | In MavCraft's core, in an interpreter with fuel and memory limits. Desktop only. | [Device drivers](./drivers.mdx) |
+| `native` with `[native] program` | A full-access plugin: its own program, with the `system.full` permission. | As a separate program with the user's full rights, talking to MavCraft over stdin and stdout. Desktop only. | [Full-access plugins](./full-access.mdx) |
+
+A `native` plugin without `[native] program` is compiled into MavCraft, such as the Agent MCP. Only UAVmatrix ships those.
+
+**Packs are listed in the registry as soon as their checks pass.** Everything else waits for a maintainer's review. See [Publish](./publishing.mdx#review).
 
 ## What a package contains
 
@@ -41,17 +47,24 @@ Files are packed in sorted order with fixed timestamps, so the same source alway
 
 - anything whose name starts with a dot, such as `.git` or `.env`;
 - any `node_modules` folder;
-- symbolic links.
+- symbolic links;
+- a Rust `target/` folder.
 
-A package may be at most 25 MB and hold at most 1,000 files. On install, MavCraft unpacks it into a fresh folder and refuses any path that would land outside that folder.
+A package may be at most 25 MB and hold at most 1,000 files. A full-access plugin's package may be up to 160 MB. On install, MavCraft unpacks it into a fresh folder and refuses any path that would land outside that folder.
 
 :::tip Keep secrets out
 Everything in the package is readable by anyone who installs it. Do not ship API keys or passwords.
 :::
 
-## Start from the template
+## Start from a template
 
-The registry repository has a template called `hello-gadget`. It is the smallest working plugin: a gadget that shows the drone's height and flight mode.
+The registry repository has three templates:
+
+| Template | What it is |
+| --- | --- |
+| `hello-gadget` | The smallest UI plugin: a gadget that shows the drone's height and flight mode. |
+| `hello-pack` | The smallest pack: a theme, a map layer and a checklist. |
+| `hello-command` | A command in Ctrl+K and the map menu, answered by a service page. |
 
 ```sh
 git clone https://github.com/uavmatrix/mavcraft-plugins
@@ -81,9 +94,19 @@ mc.ready.then(function (info) {
 });
 ```
 
-## Example to read
+## Examples to read
 
-[Rain watch](../rain-watch.mdx) is a complete official plugin. It uses every UI permission except `flight.command`: telemetry, one network host, storage, pop-up warnings and gadget settings. It also keeps its logic in a file with no MavCraft calls, so the logic can be tested with `node --test`. Its source is in [examples/rain-watch](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples/rain-watch).
+The registry repository has a complete example of each kind under [`examples/`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples). Each has a README that says what it shows, how to load it and what to try.
+
+| Example | Kind | Shows |
+| --- | --- | --- |
+| [rain-watch](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples/rain-watch) | `ui` | A gadget with telemetry, one network host, storage, pop-ups and gadget settings, and logic tested with `node --test`. See [Rain watch](../rain-watch.mdx). |
+| [field-pack](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples/field-pack) | `pack` | A theme with a style sheet, a HUD layout, a GeoJSON layer and a tile layer, a checklist and a Lua script. |
+| [quick-commands](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples/quick-commands) | `ui` | Commands, a service page, and parameter and mission proposals. |
+| [simple-cockpit](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples/simple-cockpit) | `ui` | A gadget that can stand in for the Fly view (`ui.replace`). |
+| [orbit-here](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples/orbit-here) | `ui` | Flying a simulator through the command gate (`flight.command`). |
+| [line-sensor](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples/line-sensor) | `driver` | A Rust driver compiled to WebAssembly for a serial distance sensor. |
+| [native-hello](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples/native-hello) | `native` | A full-access program on the host API. Source and build script only. |
 
 ## Guides in this section
 
@@ -92,6 +115,11 @@ mc.ready.then(function (info) {
 | [plugin.toml](./manifest.mdx) | Every manifest field, the validation rules and a complete annotated example. |
 | [Permissions](./permissions.mdx) | Each permission, what it allows and what it never allows. |
 | [SDK API](./sdk.mdx) | Every call on `window.mavcraft`, the telemetry fields, the limits and the look. |
+| [Packs and themes](./packs.mdx) | Themes and their style sheets, HUD layouts, map layers, checklists and Lua scripts. |
+| [Commands, proposals and views](./commands-and-views.mdx) | Commands, service pages, parameter and mission proposals, replacing a built-in view, and the safety strip. |
+| [Flying plugins](./flying.mdx) | `flight.command`: typed plans, grants, the command gate and what stops a job. |
+| [Device drivers](./drivers.mdx) | `kind = "driver"`: the WebAssembly interface, the port, values and limits. |
+| [Full-access plugins](./full-access.mdx) | `system.full`: the helper program, the host API over stdin and stdout, and the registry's rules. |
 | [Test locally](./testing.mdx) | Loading an unverified plugin, running it with simulators or a replay, and the debug variables. |
 | [Publish](./publishing.mdx) | The listing file, the pull request, the checks, signing and the release assets. |
 
@@ -106,4 +134,4 @@ mc.ready.then(function (info) {
 ## Related
 
 - [Plugins](../index.mdx): how pilots install and manage plugins.
-- [Agent control (MCP)](../agent-control.mdx): the built-in Agent MCP, which shows how a native plugin is built into MavCraft.
+- [Agent control (MCP)](../agent-control.mdx): the built-in Agent MCP, which uses the same command gate as flying plugins.
