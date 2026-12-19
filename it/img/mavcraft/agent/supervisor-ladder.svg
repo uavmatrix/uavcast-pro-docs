@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">The supervisor's states for one vehicle, and the abort ladder</title>
+  <desc id="d">For each vehicle of a job the supervisor moves from Arming (ground vehicles only) to Commanding, then Watching, then Done. A pilot takeover, meaning a mode outside the job's own modes, lets the job go of the vehicle; the pilot always wins. The abort ladder, when a contract breaks, runs hold, then return home, then land, one rung at a time, and stops early once the problem clears. Held means another vehicle of the plan failed and every vehicle is told to hold. Overridden, Lost and Failed vehicles leave the job.</desc>
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f97316"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="540" rx="16" fill="#0f172a"/>
+
+  <text x="30" y="40" fill="#f8fafc" font-size="20" font-weight="700">The supervisor, one vehicle at a time</text>
+
+  <!-- Main path -->
+  <rect x="30" y="62" width="214" height="70" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="137" y="90" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Arming</text>
+  <text x="137" y="112" text-anchor="middle" fill="#94a3b8" font-size="12">ground vehicles only</text>
+
+  <rect x="268" y="62" width="214" height="70" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="375" y="90" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Commanding</text>
+  <text x="375" y="112" text-anchor="middle" fill="#94a3b8" font-size="12">waiting for the core</text>
+
+  <rect x="506" y="62" width="214" height="70" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="613" y="90" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Watching</text>
+  <text x="613" y="112" text-anchor="middle" fill="#94a3b8" font-size="12">checked 20 times a second</text>
+
+  <rect x="744" y="62" width="214" height="70" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="851" y="90" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Done</text>
+  <text x="851" y="112" text-anchor="middle" fill="#94a3b8" font-size="12">its part of the step is done</text>
+
+  <path d="M244 97 H268 M482 97 H506 M720 97 H744" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+  <text x="30" y="152" fill="#94a3b8" font-size="13">Done is still watched for takeovers and limits until every vehicle has finished the step. Then comes the next step, or the job is Done.</text>
+
+  <!-- Pilot takeover -->
+  <rect x="30" y="166" width="940" height="52" rx="10" fill="#2a0f14" stroke="#f87171" stroke-width="1.5"/>
+  <text x="500" y="188" text-anchor="middle" fill="#fecaca" font-size="14" font-weight="700">Pilot takeover, at any point while a vehicle is in the job</text>
+  <text x="500" y="206" text-anchor="middle" fill="#fca5a5" font-size="13">A mode outside the job's own (for example STABILIZE, MANUAL or POSCTL) lets the job go of that vehicle. The pilot always wins.</text>
+
+  <!-- Abort ladder -->
+  <rect x="30" y="234" width="940" height="156" rx="12" fill="#111c33" stroke="#f97316" stroke-width="1.5"/>
+  <text x="52" y="258" fill="#fdba74" font-size="15" font-weight="700">Recovering: the abort ladder, one rung per tick</text>
+
+  <rect x="52" y="272" width="262" height="84" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="66" y="296" fill="#f8fafc" font-size="15" font-weight="700">1. Hold</text>
+  <text x="66" y="318" fill="#cbd5e1" font-size="12.5">waits 5 s, then re-checks</text>
+  <text x="66" y="336" fill="#cbd5e1" font-size="12.5">still breaching: next rung</text>
+
+  <rect x="369" y="272" width="262" height="84" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="383" y="296" fill="#f8fafc" font-size="15" font-weight="700">2. Return home</text>
+  <text x="383" y="318" fill="#cbd5e1" font-size="12.5">tilt or climb rate: waits 10 s</text>
+  <text x="383" y="336" fill="#cbd5e1" font-size="12.5">other breaches: autopilot RTL</text>
+
+  <rect x="686" y="272" width="262" height="84" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="700" y="296" fill="#f8fafc" font-size="15" font-weight="700">3. Land</text>
+  <text x="700" y="318" fill="#cbd5e1" font-size="12.5">the last rung</text>
+  <text x="700" y="336" fill="#cbd5e1" font-size="12.5">then the job lets go</text>
+
+  <path d="M314 314 H369 M631 314 H686" stroke="#f97316" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+  <text x="52" y="378" fill="#cbd5e1" font-size="12.5">Starts at hold, the plan's default. A battery breach starts at return home. The ladder stops early once the problem clears.</text>
+
+  <!-- Side states -->
+  <rect x="30" y="408" width="300" height="66" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="46" y="430" fill="#f8fafc" font-size="15" font-weight="700">Held</text>
+  <text x="46" y="450" fill="#cbd5e1" font-size="12.5">another vehicle failed and the plan</text>
+  <text x="46" y="466" fill="#cbd5e1" font-size="12.5">says hold all: all vehicles hold</text>
+
+  <rect x="350" y="408" width="300" height="66" rx="10" fill="#2a0f14" stroke="#f87171" stroke-width="1.5"/>
+  <text x="366" y="430" fill="#fecaca" font-size="15" font-weight="700">Out: Overridden</text>
+  <text x="366" y="450" fill="#fca5a5" font-size="12.5">the pilot or a failsafe changed the mode:</text>
+  <text x="366" y="466" fill="#fca5a5" font-size="12.5">the job lets go and sends nothing more</text>
+
+  <rect x="670" y="408" width="300" height="66" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="686" y="430" fill="#f8fafc" font-size="15" font-weight="700">Out: Lost</text>
+  <text x="686" y="450" fill="#cbd5e1" font-size="12.5">no telemetry for 5 s: the vehicle's own</text>
+  <text x="686" y="466" fill="#cbd5e1" font-size="12.5">failsafe is in charge</text>
+
+  <text x="30" y="500" fill="#94a3b8" font-size="13">Stop, and the job's time limit, hold every vehicle the job still owns. Turning agent control off stops the job at once.</text>
+  <text x="30" y="520" fill="#94a3b8" font-size="13">Out: Failed covers a vehicle that did not arm, or a ladder that ended. Each vehicle moves through these states on its own.</text>
+</svg>

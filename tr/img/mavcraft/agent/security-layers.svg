@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">The layers that guard a commanded drone, from the agent to the autopilot</title>
+  <desc id="d">Six nested layers. The outer layer is the AI agent, which is untrusted. Next come local-only access with a bearer token, Host and Origin checks, and the audit log. Then the command gate, which checks each vehicle's level (Hidden, Read only, Ask me or Autonomous), accepts typed intents only, and needs a proven recipe for the vehicle's firmware and version. Then the supervisor, with contracts, envelopes and the abort ladder, where a pilot takeover always wins. Then MavCraft's command safety and MAVLink signing. At the centre is the autopilot, with its own fence, failsafes and pre-arm checks, which MavCraft never bypasses. Only simulators are accepted: ArduPilot SITL, and PX4 SITL with SIH or Gazebo. Real drones are refused in this version.</desc>
+  <rect x="0" y="0" width="1000" height="690" rx="16" fill="#0f172a"/>
+
+  <text x="30" y="34" fill="#f8fafc" font-size="20" font-weight="700">Six layers stand between the agent and the autopilot</text>
+
+  <!-- Ring 0: the agent -->
+  <rect x="20" y="50" width="960" height="600" rx="20" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <text x="38" y="74" fill="#f8fafc" font-size="15" font-weight="700">1. The AI agent is untrusted</text>
+  <text x="38" y="92" fill="#cbd5e1" font-size="12.5">It can be fooled by text in telemetry, drone names or parameter docs, so vehicle names reach it as data.</text>
+
+  <!-- Ring 1: local access -->
+  <rect x="68" y="98" width="864" height="504" rx="18" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="86" y="122" fill="#f8fafc" font-size="15" font-weight="700">2. Local access only</text>
+  <text x="86" y="140" fill="#cbd5e1" font-size="12.5">stdio, or 127.0.0.1 with a bearer token. Host and Origin checks. Plans, commands and approvals go to the audit log.</text>
+
+  <!-- Ring 2: command gate -->
+  <rect x="116" y="146" width="768" height="408" rx="16" fill="none" stroke="#a5b4fc" stroke-width="2"/>
+  <text x="134" y="170" fill="#f8fafc" font-size="15" font-weight="700">3. Command gate</text>
+  <text x="134" y="188" fill="#cbd5e1" font-size="12.5">Level per vehicle: Hidden, Read only, Ask me or Autonomous. Typed intents only. Proven recipe per firmware.</text>
+
+  <!-- Ring 3: supervisor -->
+  <rect x="164" y="194" width="672" height="312" rx="14" fill="none" stroke="#fdba74" stroke-width="2"/>
+  <text x="182" y="218" fill="#f8fafc" font-size="15" font-weight="700">4. Supervisor</text>
+  <text x="182" y="236" fill="#cbd5e1" font-size="12.5">Contracts, envelopes, the abort ladder. A pilot takeover or a failsafe always wins.</text>
+
+  <!-- Ring 4: command safety and signing -->
+  <rect x="212" y="242" width="576" height="216" rx="12" fill="none" stroke="#fb923c" stroke-width="2"/>
+  <text x="230" y="266" fill="#f8fafc" font-size="15" font-weight="700">5. MavCraft command safety and signing</text>
+  <text x="230" y="284" fill="#cbd5e1" font-size="12.5">A command table per vehicle. MAVLink signing when it is turned on.</text>
+
+  <!-- Ring 5: the autopilot (core) -->
+  <rect x="260" y="290" width="480" height="120" rx="10" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+  <text x="278" y="314" fill="#f8fafc" font-size="15" font-weight="700">6. The autopilot</text>
+  <text x="278" y="338" fill="#cbd5e1" font-size="12.5">Its own fence, failsafes and pre-arm checks. MavCraft never bypasses them.</text>
+  <text x="278" y="358" fill="#cbd5e1" font-size="12.5">Simulators only: ArduPilot SITL, and PX4 SITL with SIH or Gazebo.</text>
+  <text x="278" y="378" fill="#fca5a5" font-size="12.5">Real drones are refused in this version.</text>
+
+  <text x="30" y="676" fill="#94a3b8" font-size="13">Each layer checks on its own. A failure in any layer stops the action.</text>
+</svg>

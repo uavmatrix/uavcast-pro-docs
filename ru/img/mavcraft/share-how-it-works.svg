@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">How a MavCraft share link works</title>
+  <desc id="d">MavCraft encrypts the view on your computer and sends only locked data to the UAVmatrix relay at view.uavmatrix.com. The relay passes it on to the browsers that open the link. The key travels only inside the link you send yourself, after the # sign, and never reaches the relay. Viewers can only send a keep-alive ping back.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f97316"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+    <marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="380" rx="16" fill="#0f172a"/>
+
+  <!-- MavCraft -->
+  <rect x="24" y="96" width="220" height="150" rx="12" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+  <text x="134" y="128" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700">MavCraft</text>
+  <text x="134" y="150" text-anchor="middle" fill="#94a3b8" font-size="13">on your computer</text>
+  <text x="134" y="186" text-anchor="middle" fill="#e2e8f0" font-size="13">Makes the secret</text>
+  <text x="134" y="206" text-anchor="middle" fill="#e2e8f0" font-size="13">Encrypts everything here</text>
+  <text x="134" y="226" text-anchor="middle" fill="#e2e8f0" font-size="13">(AES-256-GCM)</text>
+
+  <!-- Relay -->
+  <rect x="330" y="96" width="220" height="150" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <text x="440" y="128" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700">UAVmatrix relay</text>
+  <text x="440" y="150" text-anchor="middle" fill="#94a3b8" font-size="13">view.uavmatrix.com</text>
+  <text x="440" y="186" text-anchor="middle" fill="#e2e8f0" font-size="13">Passes on locked data</text>
+  <text x="440" y="206" text-anchor="middle" fill="#e2e8f0" font-size="13">Has no key, can't read it</text>
+  <text x="440" y="226" text-anchor="middle" fill="#e2e8f0" font-size="13">Ends the link on time</text>
+
+  <!-- Viewers -->
+  <rect x="636" y="96" width="220" height="150" rx="12" fill="#1e293b" stroke="#16a34a" stroke-width="2"/>
+  <text x="746" y="128" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700">People watching</text>
+  <text x="746" y="150" text-anchor="middle" fill="#94a3b8" font-size="13">any web browser</text>
+  <text x="746" y="186" text-anchor="middle" fill="#e2e8f0" font-size="13">Unlock with the key</text>
+  <text x="746" y="206" text-anchor="middle" fill="#e2e8f0" font-size="13">from the link</text>
+  <text x="746" y="226" text-anchor="middle" fill="#e2e8f0" font-size="13">View only, no controls</text>
+
+  <!-- data arrows -->
+  <line x1="248" y1="150" x2="324" y2="150" stroke="#f97316" stroke-width="3" marker-end="url(#a)"/>
+  <text x="286" y="140" text-anchor="middle" fill="#fdba74" font-size="12">locked</text>
+  <line x1="554" y1="150" x2="630" y2="150" stroke="#f97316" stroke-width="3" marker-end="url(#a)"/>
+  <text x="592" y="140" text-anchor="middle" fill="#fdba74" font-size="12">locked</text>
+  <line x1="630" y1="200" x2="554" y2="200" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <text x="592" y="220" text-anchor="middle" fill="#94a3b8" font-size="12">ping only</text>
+
+  <!-- key path -->
+  <path d="M134 250 V316 H746 V250" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#k)"/>
+  <rect x="250" y="300" width="380" height="32" rx="16" fill="#052e16" stroke="#16a34a"/>
+  <text x="440" y="321" text-anchor="middle" fill="#bbf7d0" font-size="13">You send the link yourself: view.uavmatrix.com/#<tspan font-weight="700">key</tspan></text>
+  <text x="440" y="356" text-anchor="middle" fill="#94a3b8" font-size="12">Browsers never send the part after # to a server, so the key never reaches the relay.</text>
+
+  <text x="440" y="48" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">How a share link works</text>
+  <text x="440" y="72" text-anchor="middle" fill="#94a3b8" font-size="13">Cloudflare sits in front of the relay and, like the relay, only ever sees locked data.</text>
+</svg>
