@@ -25,7 +25,7 @@ Pick the first kind that can do the job. The less a plugin can do, the easier it
 | `driver` | WebAssembly that reads one device on the port the pilot assigns and publishes named values. | In MavCraft's core, in an interpreter with fuel and memory limits. Desktop only. | [Device drivers](./drivers.mdx) |
 | `native` with `[native] program` | A full-access plugin: its own program, with the `system.full` permission. | As a separate program with the user's full rights, talking to MavCraft over stdin and stdout. Desktop only. | [Full-access plugins](./full-access.mdx) |
 
-A `native` plugin without `[native] program` is compiled into MavCraft, such as the Agent MCP. Only UAVmatrix ships those.
+A `native` plugin without `[native] program` is compiled into MavCraft. Only UAVmatrix can ship those; the Agent MCP is a full-access plugin with its own program.
 
 **Packs are listed in the registry as soon as their checks pass.** Everything else waits for a maintainer's review. See [Publish](./publishing.mdx#review).
 
@@ -134,4 +134,4 @@ The registry repository has a complete example of each kind under [`examples/`](
 ## Related
 
 - [Plugins](../index.mdx): how pilots install and manage plugins.
-- [Agent control (MCP)](../agent-control.mdx): the built-in Agent MCP, which uses the same command gate as flying plugins.
+- [Agent control (MCP)](../agent-control.mdx): the Agent MCP, a full-access plugin that uses the same command gate as flying plugins.

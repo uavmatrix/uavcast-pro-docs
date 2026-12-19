@@ -89,7 +89,7 @@ Keep the list short. List only the services the plugin needs, and say in the des
 
 ### `local.server`
 
-- Is used by the built-in Agent MCP, which listens on 127.0.0.1 only.
+- Is used by the Agent MCP, whose program listens on 127.0.0.1 only.
 - For a full-access plugin it is a statement that its program listens on this computer, so the pilot knows. MavCraft can't hold a full-access program to it.
 - A UI plugin cannot open a listening socket: its frame has no network access, and the SDK has no call that uses this permission.
 

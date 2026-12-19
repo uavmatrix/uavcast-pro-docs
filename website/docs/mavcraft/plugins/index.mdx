@@ -7,7 +7,7 @@ sidebar_label: "Plugins"
 
 # Plugins
 
-Plugins add gadgets, themes, map data, commands, device drivers and other features to MavCraft GCS without changing the app. You install them from the **Plugins** page. Some plugins are built into MavCraft by UAVmatrix and are only turned on by installing them. The **Agent MCP** is one of these; see [Agent control (MCP)](./agent-control.mdx).
+Plugins add gadgets, themes, map data, commands, device drivers and other features to MavCraft GCS without changing the app. You install them from the **Plugins** page. UAVmatrix's own plugins, such as the **Agent MCP** (see [Agent control (MCP)](./agent-control.mdx)), are listed under **By UAVmatrix**.
 
 ## Kinds of plugin
 
@@ -19,7 +19,6 @@ The plugin's page says which kind it is.
 | **Gadgets and pages** (UI plugin) | A small web page: gadgets, commands, a page that runs in the background, or a page that stands in for a built-in view. | Its code runs in a sandbox. It reaches MavCraft only through the SDK. See [The sandbox](#the-sandbox). |
 | **Device driver** | Reads a device, such as a sonar or a gas sensor, on one port you pick, and shows its values. | In a sandbox inside MavCraft, with limited CPU and memory. It gets only that port. Desktop only. |
 | **Full-access program** | Its own program on your computer, for things a sandbox can't do, such as a vendor's camera or radio software. | A separate program with your user account's full rights. See [Full access](#full-access-to-this-computer). Desktop only. |
-| **Built into MavCraft** | Ships inside MavCraft. Installing it turns it on. | Inside MavCraft. Only UAVmatrix ships these, such as the Agent MCP. |
 
 ## Install a plugin
 
@@ -106,7 +105,6 @@ Every plugin carries one of these labels.
 | **Community** | Made by someone else and listed in the registry by pull request. UAVmatrix has not tested it fully. Its installer asks you to tick a risk box. Test it in the simulator first. |
 | **Reviewed** | A community plugin whose current version a maintainer has read. It is not a promise that it is safe to fly with. |
 | **Unverified** | Loaded from a folder on your computer, not from the registry. See [Unverified plugins](#unverified-plugins). |
-| **Built in** | Ships inside MavCraft, such as the Agent MCP. |
 
 Two red labels warn you about what a plugin can do:
 
@@ -146,7 +144,7 @@ A plugin with the `flight.command` permission carries a red **Flies the drone** 
 - **You always take over.** If you change the mode, move the sticks or press Return, the job lets go of that drone at once.
 - **Simulators only.** In this version every real drone is refused, whatever you allow. An unverified plugin may only ever fly simulators.
 
-The limits a plugin must keep to, such as the highest altitude and the farthest distance, are the ones under **App › Agent control**. They apply to the Agent MCP and to every flying plugin. Every request, refusal and command is written to `plugin-flight-audit.jsonl` in the log folder.
+The limits a plugin must keep to, such as the highest altitude and the farthest distance, are the ones under **App › Plugins › Limits for flying plugins**. They apply to every flying plugin, the Agent MCP included. Every request, refusal and command is written to `plugin-flight-audit.jsonl` in the log folder.
 
 For the Agent MCP, see [Agent control (MCP)](./agent-control.mdx).
 
@@ -237,6 +235,6 @@ The [plugin registry](https://github.com/uavmatrix/mavcraft-plugins/tree/main/ex
 
 ## Pages in this section
 
-- [Agent control (MCP)](./agent-control.mdx): the built-in Agent MCP plugin.
+- [Agent control (MCP)](./agent-control.mdx): the Agent MCP plugin, which lets AI agents fly simulators.
 - [Rain watch](./rain-watch.mdx): the official example plugin.
 - [Build a plugin](./developers/index.mdx): how to write a plugin of each kind, test it, and list it in the registry.
