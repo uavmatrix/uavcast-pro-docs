@@ -1,7 +1,7 @@
 ---
 title: "MavCraft GCS agent control: let AI agents fly simulators through MCP, with every command checked"
 description: "How MavCraft GCS agent control works: the Agent MCP plugin, a local MCP server for Claude Code, Claude Desktop and other AI agents, Claude Desktop configuration, the HTTP option and bearer token, typed intents instead of raw MAVLink, the command gate, plans with contracts, approvals, and why only simulators can be commanded in this alpha."
-sidebar_position: 11
+sidebar_position: 2
 sidebar_label: "Agent control (MCP)"
 ---
 
@@ -9,7 +9,7 @@ sidebar_label: "Agent control (MCP)"
 
 Agent control lets an AI agent on your computer, such as **Claude Code** or **Claude Desktop**, see your vehicles and fly them through MavCraft GCS. It speaks the **Model Context Protocol (MCP)**, so any MCP client can use it.
 
-Agent control is provided by the **Agent MCP** plugin (`com.uavmatrix.agent-mcp`). It is built into MavCraft: installing it from the [Plugins](./plugins.mdx) page turns it on, and removing it stops its server and every agent job. The plugin asks for three permissions: `telemetry.read`, `local.server` and `flight.command`. The last one carries the red **Flies the drone** badge; see [Flies the drone](./plugins.mdx#flies-the-drone).
+Agent control is provided by the **Agent MCP** plugin (`com.uavmatrix.agent-mcp`). It is built into MavCraft: installing it from the [Plugins](./index.mdx) page turns it on, and removing it stops its server and every agent job. The plugin asks for three permissions: `telemetry.read`, `local.server` and `flight.command`. The last one carries the red **Flies the drone** badge; see [Flies the drone](./index.mdx#flies-the-drone).
 
 It is **off by default**, and in this alpha it can only command **simulators** (the built-in simulator, ArduPilot SITL, PX4 SITL with SIH or Gazebo). PX4 counts as a simulator only while its simulation is switched on, not because a board has the simulator built in. A real vehicle is refused whatever the settings say.
 
@@ -17,7 +17,35 @@ It is **off by default**, and in this alpha it can only command **simulators** (
 An agent can only ask for typed actions: take off, go to a point, change altitude, orbit, hold, return home, land, start, pause or resume the mission, change speed, disarm. It cannot send a MAVLink message, pick a flight mode or write a parameter. MavCraft decides what each action means on each vehicle, checks it first, and watches it while it runs.
 :::
 
-This is separate from the [AI assistant](./ai-assistant.mdx), which never commands a vehicle at all.
+This is separate from the [AI assistant](../ai-assistant.mdx), which never commands a vehicle at all.
+
+## At a glance
+
+| | |
+| --- | --- |
+| **Plugin id** | `com.uavmatrix.agent-mcp` |
+| **Label** | **Built in**. It ships inside MavCraft and is not in the plugin registry. |
+| **Flies the drone** | Yes. It has `flight.command`, so it carries the red badge. |
+| **Permissions** | `telemetry.read`, `local.server`, `flight.command` |
+| **Vehicles** | Copter, plane, VTOL, rover and boat, as its manifest lists. Only simulators in this alpha. |
+| **Install** | **Plugins** › **Agent MCP** › **Install**, then set **Agent control** to **On** |
+
+The manifest, from `plugins/mcp/plugin.toml` in the MavCraft repository:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.1.0"
+api = 1
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["telemetry.read", "local.server", "flight.command"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+A `native` plugin is compiled into MavCraft, so it has no package to download. For the other kinds, see [Build a plugin](./developers/index.mdx).
 
 ## Turn it on
 
