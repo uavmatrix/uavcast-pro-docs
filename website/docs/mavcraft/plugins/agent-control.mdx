@@ -9,12 +9,16 @@ sidebar_label: "Agent control (MCP)"
 
 Agent control lets an AI agent on your computer, such as **Claude Code** or **Claude Desktop**, see your vehicles and fly them through MavCraft GCS. It speaks the **Model Context Protocol (MCP)**, so any MCP client can use it.
 
-Agent control is provided by the **Agent MCP** plugin (`com.uavmatrix.agent-mcp`). It is built into MavCraft: installing it from the [Plugins](./index.mdx) page turns it on, and removing it stops its server and every agent job. The plugin asks for three permissions: `telemetry.read`, `local.server` and `flight.command`. The last one carries the red **Flies the drone** badge; see [Flies the drone](./index.mdx#flies-the-drone).
+Agent control is provided by the **Agent MCP** plugin (`com.uavmatrix.agent-mcp`), an official plugin in the **By UAVmatrix** section of the [Plugins](./index.mdx) page. It is a full-access plugin: a small program that runs next to MavCraft, serves MCP on this computer and reaches MavCraft only through the plugin host API. Every flight command it passes on goes through the same command gate and supervisor as any other flying plugin's. Removing it, or turning it off, stops its server and every job it started. It carries the red **Flies the drone** badge; see [Flies the drone](./index.mdx#flies-the-drone).
 
-It is **off by default**, and in this alpha it can only command **simulators** (the built-in simulator, ArduPilot SITL, PX4 SITL with SIH or Gazebo). PX4 counts as a simulator only while its simulation is switched on, not because a board has the simulator built in. A real vehicle is refused whatever the settings say.
+It can only command **simulators** in this alpha (the built-in simulator, ArduPilot SITL, PX4 SITL with SIH or Gazebo). PX4 counts as a simulator only while its simulation is switched on, not because a board has the simulator built in. A real vehicle is refused whatever you allow.
+
+:::info It used to be built in
+Earlier versions of MavCraft had the Agent MCP built into the app, with its settings in **App** › **Agent control (MCP)**. It is now a plugin from the registry. The first time the new version starts, MavCraft says once where it went. Your limits are kept, as **App** › **Plugins** › **Limits for flying plugins**. The old port, default level and per-vehicle levels are not carried over: set the port on the plugin's page and allow each drone again under **Flight access**. Clients set up with `mavcraft --mcp-stdio` or the old token must be set up again with the copy buttons on the plugin's page.
+:::
 
 :::tip The agent never sends MAVLink
-An agent can only ask for typed actions: take off, go to a point, change altitude, orbit, hold, return home, land, start, pause or resume the mission, change speed, disarm. It cannot send a MAVLink message, pick a flight mode or write a parameter. MavCraft decides what each action means on each vehicle, checks it first, and watches it while it runs.
+An agent can only ask for typed actions: take off, go to a point, change altitude, orbit, hold, return home, land, start, pause or resume the mission, change speed, disarm. It cannot send a MAVLink message, pick a flight mode or write a parameter, and the host API has no way to do so either. MavCraft decides what each action means on each vehicle, checks it first, and watches it while it runs.
 :::
 
 This is separate from the [AI assistant](../ai-assistant.mdx), which never commands a vehicle at all.
@@ -24,77 +28,68 @@ This is separate from the [AI assistant](../ai-assistant.mdx), which never comma
 | | |
 | --- | --- |
 | **Plugin id** | `com.uavmatrix.agent-mcp` |
-| **Label** | **Built in**. It ships inside MavCraft and is not in the plugin registry. |
+| **Section** | **By UAVmatrix**. Built from source and signed by the plugin registry. |
 | **Flies the drone** | Yes. It has `flight.command`, so it carries the red badge. |
-| **Permissions** | `telemetry.read`, `local.server`, `flight.command` |
+| **Permissions** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
 | **Vehicles** | Copter, plane, VTOL, rover and boat, as its manifest lists. Only simulators in this alpha. |
-| **Install** | **Plugins** › **Agent MCP** › **Install**, then set **Agent control** to **On** |
+| **Install** | **Plugins** › **By UAVmatrix** › **Agent MCP** › **Install**, then allow each drone under **Flight access** |
+| **Source** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) in the plugin registry |
 
-The manifest, from `plugins/mcp/plugin.toml` in the MavCraft repository:
+Its manifest starts like this:
 
 ```toml
 id = "com.uavmatrix.agent-mcp"
 name = "Agent MCP"
-version = "0.1.0"
-api = 1
+version = "0.2.0"
 kind = "native"
 license = "GPL-3.0-or-later"
 category = "ai"
-permissions = ["telemetry.read", "local.server", "flight.command"]
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
 vehicles = ["copter", "plane", "vtol", "rover", "boat"]
 firmware = ["ardupilot", "px4"]
 ```
 
-A `native` plugin is compiled into MavCraft, so it has no package to download. For the other kinds, see [Build a plugin](./developers/index.mdx).
+`system.full` means its program runs with your user account's rights, which is why it is open source and built by the registry rather than uploaded. See [Full-access plugins](./developers/full-access.mdx).
 
 ## How it fits together
 
-![Diagram of agent control: AI agents connect to the MCP server inside MavCraft, which passes requests through the command gate, the supervisor and the MavCraft core to simulated drones. Telemetry returns to the supervisor, and events return to the agent.](/img/mavcraft/agent/architecture.svg)
+![Diagram of agent control: AI agents connect to the Agent MCP plugin's server on this computer, which passes requests through the command gate, the supervisor and the MavCraft core to simulated drones. Telemetry returns to the supervisor, and events return to the agent.](/img/mavcraft/agent/architecture.svg)
 
-*Agents reach MavCraft only through its MCP server, on this computer. Commands go down through the gate, the supervisor and the core to the simulators. Telemetry returns to the supervisor 20 times a second. Events and results return to the agent, which reads them with `job_status`.*
+*Agents reach MavCraft only through the plugin's MCP server, on this computer, and the plugin reaches MavCraft only through the host API. Commands go down through the gate, the supervisor and the core to the simulators. Telemetry returns to the supervisor 20 times a second. Events and results return to the agent, which reads them with `job_status`.*
 
 ## Turn it on
 
-1. Open **Plugins** from the left rail, pick **Agent MCP** and click **Install**. Agree to its permissions and tick the **Flies the drone** box. It is a built-in plugin, so nothing is downloaded.
-2. Open the **App** drawer (left rail) and find **Agent control (MCP)**. The server runs only while the Agent MCP plugin is installed and switched on.
-3. Set **Agent control** to **On**. The line under it says **Listening on 127.0.0.1:8749**. The server is reachable from this computer only.
-4. Choose what **Agents may** do by default:
-   - **Read only**: see vehicles and their state, nothing else.
-   - **Ask me**: every job waits until you press **Approve** (the default).
-   - **Autonomous**: jobs start at once.
+1. Open **Plugins** from the left rail, pick **Agent MCP** under **By UAVmatrix** and click **Install**. Agree to its permissions and tick the **Flies the drone** box.
+2. On the plugin's page, under **Flight access**, choose for each drone what the plugin may do: **No (see only)**, **Ask each job** (every job waits until you press **Approve**) or **Without asking**, and **How long**: **This session** or **Always**. Real drones show as refused in this version. Stopping, returning home and landing never wait for approval.
+3. The page shows **MCP server on http://127.0.0.1:8749/mcp**. The server is reachable from this computer only. To use another port, change **Port** in the plugin's settings on the same page.
+4. Set your limits in **App** › **Plugins** › **Limits for flying plugins**: highest altitude above home, farthest from home, fastest speed, lowest battery, largest tilt and longest job. They apply to every flying plugin. A plan can make them tighter, never looser.
 
-   Stopping, returning home and landing never wait for approval. Under **Per vehicle** you can give a vehicle its own level, or **Hidden** to keep it away from agents entirely.
-5. Set your **limits**: highest altitude above home, farthest from home, fastest speed, lowest battery, largest tilt and longest job. A plan can make them tighter, never looser.
+## Connect Claude Code or Claude Desktop (stdio)
 
-## Connect Claude Desktop (stdio)
+Clients that start a process use the plugin's stdio bridge. The bridge forwards each request to the plugin's running server, so **start MavCraft first**, with the plugin on.
 
-Claude Desktop starts MavCraft's stdio bridge as a process. The bridge forwards each request to the running MavCraft, so **start MavCraft first**.
-
-Add this to the Claude Desktop configuration file (`claude_desktop_config.json`), or use **Copy stdio configuration** in the Agent control section, which fills in the exact path of your copy of MavCraft:
+- **Claude Code**: on the plugin's page, click **Claude Code command** and paste it into a terminal. It runs `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** and other stdio clients: click **Client config (stdio)** and add it to the client's configuration (for Claude Desktop, `claude_desktop_config.json`). It has this shape, with the exact paths filled in:
 
 ```json
 {
   "mcpServers": {
     "mavcraft": {
-      "command": "C:\\Users\\<you>\\AppData\\Local\\MavCraft GCS\\mavcraft.exe",
-      "args": ["--mcp-stdio"]
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
     }
   }
 }
 ```
 
-Replace `<you>` with your Windows user name. The path above is the default install location on Windows. If you installed MavCraft elsewhere, use the path that **Copy stdio configuration** gives you. In JSON, each backslash is written twice, as shown. Restart Claude Desktop after you save the file.
-
-The bridge reads the port and token from `agent-mcp.json` in MavCraft's app data folder (on Windows, `%APPDATA%\com.uavmatrix.oxide\`). The file is readable by your Windows user only. You do not need to put the token in the configuration. If you press **New token**, the bridge reads the new token the next time it starts; if an agent reports that the token was refused, restart that MCP server.
-
-For Claude Code, paste **Copy Claude Code command** into a terminal. It runs `claude mcp add mavcraft -- "<path to MavCraft>" --mcp-stdio`.
+The program copies itself into its data folder, so this path stays the same when the plugin updates. The plugin's data folder is `plugins/data/com.uavmatrix.agent-mcp` in MavCraft's app data folder (on Windows, under `%APPDATA%\com.uavmatrix.oxide\`). Restart the client after you change its configuration.
 
 ## Connect an HTTP client
 
-Clients that connect to a URL use the HTTP option. The server listens on `http://127.0.0.1:8749/mcp` and every request must carry the bearer token.
+Clients that connect to a URL use the HTTP option. The server listens on `http://127.0.0.1:8749/mcp` (or the port you set) and every request must carry the bearer token.
 
-1. Open **App** › **Agent control (MCP)** with agent control on and the server running.
-2. Click **Copy HTTP configuration**. The button copies a JSON block with the URL and the token. The token is not shown on screen, so copy it straight into your client.
+1. Open the Agent MCP plugin's page with the plugin on.
+2. Click **Client config (HTTP)**. It copies a JSON block with the URL and the token. The token is never shown on the page, so copy it straight into your client.
 3. Paste it into the client's MCP settings. It has this shape, with your token in place of the placeholder:
 
 ```json
@@ -104,16 +99,16 @@ Clients that connect to a URL use the HTTP option. The server listens on `http:/
       "type": "http",
       "url": "http://127.0.0.1:8749/mcp",
       "headers": {
-        "Authorization": "Bearer <token from Copy HTTP configuration>"
+        "Authorization": "Bearer <token from Client config (HTTP)>"
       }
     }
   }
 }
 ```
 
-The token is 64 random hexadecimal characters, created the first time agent control starts and kept in `agent-mcp.json`. Clicking **New token** replaces it. The server then accepts only the new token, so update every HTTP client that uses the old one.
+The token is made the first time the plugin starts and kept with the port in `server.json` in the plugin's data folder, readable by your user only. To get a new token, turn the plugin off, delete `server.json` and turn it on again. The server then accepts only the new token, so update every client.
 
-Keep the token private. Anyone who has it, and can reach `127.0.0.1` from this computer, can ask the agent gate for the actions your settings allow.
+Keep the token private. Anyone who has it, and can reach `127.0.0.1` from this computer, can ask for the actions you allowed under Flight access.
 
 Once connected, ask the agent something like: "Take the simulator up to 20 m, fly 50 m east, circle the tower at 30 m radius for a minute and bring it home."
 
@@ -130,14 +125,14 @@ Six layers stand between an agent and a vehicle. Each one checks on its own, and
 - **Host check.** The `Host` header must name this server's loopback address and port (`127.0.0.1`, `localhost` or `[::1]`, with the port). Anything else gets `403`. This blocks DNS-rebinding attacks from a web page.
 - **Origin check.** A request with no `Origin` header, such as one from a desktop client, is allowed. A request from a browser must come from a loopback origin. Any other site gets `403`.
 - **Only the MCP path.** The server answers on `/mcp` and nowhere else.
-- **Token file.** `agent-mcp.json` is written so that only your user can read it on Unix-like systems. On Windows it sits in your user's application data folder.
-- **Gating.** The server runs only while agent control and the Agent MCP plugin are on. Turning either off, removing the plugin, pressing **All plugins off** or closing MavCraft stops the server and every running job; the vehicles hold.
-- **Level per vehicle.** Each drone has its own level in **Per vehicle**: **Hidden** (agents cannot see it), **Read only**, **Ask me** or **Autonomous**. The gate reads the level before it accepts any command for that vehicle, and turning a vehicle to Read only or Hidden stops its running job.
+- **Token file.** `server.json` sits in the plugin's own data folder, readable by your user only on Unix-like systems. On Windows it sits in your user's application data folder.
+- **Gating.** The server runs only while the Agent MCP plugin is on. Turning it off, removing it, pressing **All plugins off** or closing MavCraft stops the server and every running job; the vehicles hold.
+- **Flight access per drone.** Each drone has its own grant under **Flight access** on the plugin's page: **No (see only)**, **Ask each job** or **Without asking**, for this session or always. Without a grant the plugin sees the drone but cannot command it. The gate reads the grant before it accepts any command for that drone, and **Revoke** stops its running job (the drone holds).
 - **Simulators only.** A real vehicle is refused in this version, whatever the level. A vehicle that has not yet been confirmed as a simulator is refused too.
 - **No raw MAVLink.** The server offers typed actions only. See the command gate below.
-- **Audit log.** Every plan that is run, including refused ones and single actions, every command sent, every approval, abort and contract event, and the end of each job is written to `agent-audit.jsonl`. Read-only queries and plan checks that do not run anything, such as listing vehicles, reading a job's status or validating a plan, are not logged.
+- **Audit log.** Every plan that is run, including refused ones and single actions, every command sent, every approval, abort and contract event, and the end of each job is written to `plugin-flight-audit.jsonl` in MavCraft's log folder, with the plugin's id. Read-only queries and plan checks that do not run anything, such as listing vehicles, reading a job's status or validating a plan, are not logged.
 
-**Planned, not built yet:** a digital twin, a capability atlas, a *suggest* level between Read only and Ask me for each vehicle, an operator-present heartbeat, and commanding INAV boards. None of these is in this version, so none is part of the layers above.
+**Planned, not built yet:** a digital twin, a capability atlas, a *suggest* level between see only and Ask each job for each drone, an operator-present heartbeat, and commanding INAV boards. None of these is in this version, so none is part of the layers above.
 
 Then ask the agent, for example: "Take the simulator up to 20 m, fly 50 m east, circle the tower at 30 m radius for a minute and bring it home."
 
@@ -146,7 +141,7 @@ Then ask the agent, for example: "Take the simulator up to 20 m, fly 50 m east, 
 Every action goes through the same gate, in this order, before anything is sent:
 
 1. **Which vehicle**: the name or id matches exactly one vehicle the agent may see.
-2. **Your permission**: agent control on, the vehicle's level allows commands, it is a simulator, MavCraft is not in view only mode or replaying a log, and no other job holds the vehicle.
+2. **Your permission**: the plugin is on, its Flight access for the vehicle allows commands, it is a simulator, MavCraft is not in view only mode or replaying a log, and no other job holds the vehicle.
 3. **What the vehicle can do**: its own command table, from its firmware, frame and VTOL type. A rover can't take off; a plane can't hover unless it is a QuadPlane.
 4. **A proven recipe**: the action is proven in simulation on this firmware, frame and version (below). Other versions get only hold, return, land and disarm.
 5. **The vehicle's state**: a fresh link, a 3D fix and a home position for anything that moves, flying or on the ground as the action needs, enough battery. A copter or plane is armed only by take off; a rover is armed on its way by go to.
@@ -164,7 +159,7 @@ An agent sends a **plan**: the vehicles, the steps, and for each step what must 
 
 While a job runs, MavCraft checks every contract twenty times a second, from the moment the vehicle accepts a command. Your limits are watched from the moment a command is sent. When a contract breaks, it acts by itself, down the **abort ladder**: hold, then return home if the problem is still there, then land. A low battery starts at return home. After a return home for a tilt or climb-rate problem, the vehicle lands if it is still out of contract; for any other problem, the job hands the return home to the autopilot's own RTL and lets go. A command the vehicle never answers is treated the same way, since it may have reached the vehicle anyway. You see each step in the job's card.
 
-A started mission is watched until it ends (the mission flown to its end, or the vehicle landed and disarmed), with your limits enforced the whole time. A copter's return home is watched until it has landed, and a rover's until it is home; a plane's return ends in a loiter over home, so a plan can't disarm a plane after it. Changing a limit in settings applies to running jobs at once, and setting a vehicle to Read only or Hidden stops its job.
+A started mission is watched until it ends (the mission flown to its end, or the vehicle landed and disarmed), with your limits enforced the whole time. A copter's return home is watched until it has landed, and a rover's until it is home; a plane's return ends in a loiter over home, so a plan can't disarm a plane after it. Changing a limit in settings applies to running jobs at once, and revoking a drone's Flight access stops its job.
 
 **You always win.** If you (or the vehicle's own failsafe) change what the vehicle is doing, the job lets go of it and sends nothing more, also in the middle of the abort ladder and between two steps. If the link is lost, the vehicle's own failsafe is in charge.
 
@@ -174,9 +169,9 @@ A started mission is watched until it ends (the mission flown to its end, or the
 
 ## Jobs in the top bar
 
-While an agent has a job, an **Agent** chip shows in the top bar. A job that waits for you opens its card by itself: read the steps and press **Approve** or **Reject**. A job not approved in 2 minutes expires. A running job has **Stop** (the vehicle holds); **Stop all** stops every job. Turning agent control off stops every job too.
+While the plugin has a job, a chip such as **Agent MCP flying DF3** shows in the top bar. A job that waits for you opens its card by itself: read the steps and press **Approve** or **Reject**. A job not approved in 2 minutes expires. A running job has **Stop** (the vehicle holds); **Stop all** stops every job. Turning the plugin off stops every job too.
 
-Every plan, approval, command and stop is written to `agent-audit.jsonl` in MavCraft's log folder.
+Every plan, approval, command and stop is written to `plugin-flight-audit.jsonl` in MavCraft's log folder.
 
 ## Proven recipes
 
