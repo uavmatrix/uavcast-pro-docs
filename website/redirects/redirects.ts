@@ -162,6 +162,11 @@ export const targets = {
     '/uavcast-pro/',
   ],
   updating: ['/get-started/updating/', '/uavcast-pro/application-settings/', '/get-started/'],
+  mavcraftAgentControl: [
+    '/mavcraft/plugins/agent-control/',
+    '/mavcraft/plugins/',
+    '/mavcraft/',
+  ],
   search: ['/search/'],
 } as const satisfies Record<string, readonly string[]>;
 
@@ -256,6 +261,9 @@ const otherRedirects: Record<string, TargetKey> = {
   '/markdown-page/': 'home',
   // Renamed guide slug (docs v2 preview): the 4G guide no longer centres on UAVnet/ZeroTier.
   '/guides/bvlos-4g-zerotier/': 'bvlos4g',
+  // Agent control moved into the Plugins folder (mavcraft/plugins/agent-control).
+  '/mavcraft/agent-control/': 'mavcraftAgentControl',
+  '/docs/mavcraft/agent-control/': 'mavcraftAgentControl',
 };
 
 export type RedirectRule = {from: string; to: TargetKey};
