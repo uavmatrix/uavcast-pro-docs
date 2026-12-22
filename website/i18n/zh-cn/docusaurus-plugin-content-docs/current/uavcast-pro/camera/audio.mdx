@@ -37,12 +37,36 @@ gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, cl
 
 该流为 48 kHz 的 Opus 格式，RTP 负载类型为 97。VLC 可以使用描述这些参数的 SDP 文件来播放该流。
 
+## 选择 Opus 或 AAC {/* #aac */}
+
+:::note
+**格式**设置需要高于 v6.6.4 的 UAVcast-Pro 版本。
+:::
+
+**格式**决定声音的编码方式。除非接收端不支持 Opus，否则请保留 **Opus**。许多流媒体服务器不支持 Opus，此时请选择 **AAC**。它的延迟略高。
+
+流媒体服务器可以通过 RTSP 在同一个流中获取画面和声音。以下命令将 H.264 视频和 AAC 音频转发到 RTMP 服务器，无需重新编码：
+
+```bash
+ffmpeg -rtsp_transport tcp -i rtsp://<drone-ip>:8554/camera -c copy -f flv rtmp://<server>/<path>
+```
+
+开启向地面站发送音频后，AAC 使用与 Opus 相同的端口，负载类型为 98。使用 GStreamer 播放：
+
+```bash title="在地面站上"
+gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, clock-rate=(int)48000, encoding-name=(string)MPEG4-GENERIC, payload=(int)98, mode=(string)AAC-hbr, sizelength=(string)13, indexlength=(string)3, indexdeltalength=(string)3, config=(string)1190" ! rtpjitterbuffer ! rtpmp4gdepay ! decodebin ! audioconvert ! autoaudiosink
+```
+
+- MavCraft 可以播放这两种格式。请先更新：旧版本无法识别通过 UDP 或直连链路传输的 AAC。
+- 摄像头页面上的预览在两种格式下都有声音。媒体服务器自带的页面（端口 8889）在使用 AAC 时没有声音。
+
 ## 设置参考 {/* #settings-reference */}
 
 | 设置 | 默认值 | 可选值 | 说明 |
 |---|---|---|---|
 | **音频** | 禁用 | 启用、禁用 | 更改任何音频设置都会重启摄像头服务。 |
 | **音频设备** | **自动（如有摄像头麦克风则使用）** | 自动、已检测到的采集设备、**测试音（无需麦克风）** | 已保存但被拔出的设备会显示为 *（未连接）*。 |
+| **格式** | **Opus** | Opus, AAC | AAC 适用于不支持 Opus 的流媒体服务器和播放器。需要高于 v6.6.4 的版本。 |
 | **比特率** | `64 kbps` | 24、32、48、64、96、128 kbps | 32–64 kbps 足以满足语音和引擎噪声的需要。 |
 | **将音频发送到地面站** | 禁用 | 启用、禁用 | 将 RTP/Opus 发送到每个已启用视频的目标地址的视频端口 + 2。 |
 

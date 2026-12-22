@@ -37,12 +37,36 @@ gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, cl
 
 De stream is Opus bij 48 kHz, RTP-payloadtype 97. VLC kan deze afspelen met een SDP-bestand dat die waarden beschrijft.
 
+## Opus of AAC kiezen {/* #aac */}
+
+:::note
+De instelling **Formaat** vereist een UAVcast-Pro-versie nieuwer dan v6.6.4.
+:::
+
+**Formaat** bepaalt hoe het geluid wordt gecodeerd. Houd **Opus** aan, tenzij de ontvanger dat niet ondersteunt. Veel streamingservers ondersteunen Opus niet; kies dan **AAC**. Dat geeft iets meer vertraging.
+
+Streamingservers krijgen beeld en geluid in één stream via RTSP. Hiermee stuur je de H.264-video en het AAC-geluid door naar een RTMP-server zonder opnieuw te coderen:
+
+```bash
+ffmpeg -rtsp_transport tcp -i rtsp://<drone-ip>:8554/camera -c copy -f flv rtmp://<server>/<path>
+```
+
+Als audio naar grondstations sturen aan staat, gaat AAC naar dezelfde poort als Opus, met payloadtype 98. Speel het af met GStreamer:
+
+```bash title="Op het grondstation"
+gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, clock-rate=(int)48000, encoding-name=(string)MPEG4-GENERIC, payload=(int)98, mode=(string)AAC-hbr, sizelength=(string)13, indexlength=(string)3, indexdeltalength=(string)3, config=(string)1190" ! rtpjitterbuffer ! rtpmp4gdepay ! decodebin ! audioconvert ! autoaudiosink
+```
+
+- MavCraft speelt beide formaten af. Werk het eerst bij: oudere versies herkennen AAC via UDP of de directe verbinding niet.
+- De livepreview op de camerapagina heeft geluid met beide formaten. De eigen pagina van de mediaserver op poort 8889 is stil met AAC.
+
 ## Instellingenoverzicht {/* #settings-reference */}
 
 | Instelling | Standaard | Waarden | Opmerkingen |
 |---|---|---|---|
 | **Audio** | Uit | Aan, uit | Elke wijziging van een audio-instelling herstart de cameraservice. |
 | **Audioapparaat** | **Automatisch (cameramicrofoon indien aanwezig)** | Automatisch, gedetecteerde opnameapparaten, **Testtoon (geen microfoon nodig)** | Een opgeslagen apparaat dat is losgekoppeld, wordt getoond als *(niet verbonden)*. |
+| **Formaat** | **Opus** | Opus, AAC | AAC is voor streamingservers en spelers zonder Opus-ondersteuning. Vereist een versie nieuwer dan v6.6.4. |
 | **Bitrate** | `64 kbps` | 24, 32, 48, 64, 96, 128 kbps | 32–64 kbps is ruim voldoende voor spraak en motorgeluid. |
 | **Audio naar grondstations sturen** | Uit | Aan, uit | RTP/Opus naar Videopoort + 2 op elke bestemming met ingeschakelde video. |
 

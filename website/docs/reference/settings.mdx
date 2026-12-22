@@ -80,10 +80,11 @@ One card per destination.
 | **RC Channel** | 7 | PWM < 1500 = Camera 1, PWM > 1500 = Camera 2. |
 | **Match Camera 1 Resolution** | Off | Camera 2 captures at camera 1's resolution. |
 | **Dual stream** | Off | Streams both cameras at once. |
-| **Audio** | Off | Opus audio in the preview. |
+| **Audio** | Off | Sound from a microphone in the preview. |
 | **Audio device** | **Auto (camera microphone if present)** | Or a capture device, or **Test tone (no microphone needed)**. |
+| **Format** (audio) | **Opus** | Or [AAC](../uavcast-pro/camera/audio.mdx#aac), for streaming servers and players without Opus support. Needs a version newer than v6.6.4. |
 | **Bitrate** (audio) | 64 kbps | |
-| **Send audio to ground stations** | Off | RTP/Opus to each video destination on Video Port + 2. |
+| **Send audio to ground stations** | Off | RTP (Opus or AAC) to each video destination on Video Port + 2. |
 
 ## Camera → Recordings → Settings
 

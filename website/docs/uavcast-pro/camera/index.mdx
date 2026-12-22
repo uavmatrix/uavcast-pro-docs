@@ -71,7 +71,7 @@ The preview needs the browser to reach port 8889 on the drone directly. It works
 |---|---|---|
 | Camera 1 video | H.264, RTP over UDP | **Video Port** (default `5600`) |
 | Camera 2 video (dual stream) | H.264, RTP over UDP | **Video Port (Camera 2)**, default Video Port + 1 (`5601`) |
-| Audio (optional) | Opus, RTP over UDP | Video Port + 2 (`5602`) |
+| Audio (optional) | Opus or [AAC](./audio.mdx#aac), RTP over UDP | Video Port + 2 (`5602`) |
 | Preview | WebRTC | Browser to drone, port 8889 |
 
 The drone pushes the stream to the ground station. The ground station doesn't need to request it, and nothing on the drone listens for incoming video connections.

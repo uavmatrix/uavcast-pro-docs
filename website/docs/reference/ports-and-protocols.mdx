@@ -18,7 +18,7 @@ UAVcast-Pro **sends** telemetry and video to each ground station. The ground sta
 | **14550** | UDP | MAVLink telemetry, both directions once the GCS answers | **Ground Control Stations → Telemetry Port** |
 | **5600** | UDP | Video: H.264 in RTP, payload type 96 | **Video Port** |
 | **Video Port + 1** (5601) | UDP | Camera 2 video when **Dual stream** is on | **Video Port (Camera 2)** (empty = Video Port + 1) |
-| **Video Port + 2** (5602) | UDP | Audio: Opus in RTP, payload type 97, when **Send audio to ground stations** is on | Follows **Video Port** |
+| **Video Port + 2** (5602) | UDP | Audio: Opus (payload type 97) or AAC (98) in RTP, when **Send audio to ground stations** is on | Follows **Video Port** |
 
 :::note TCP 5760 is closed
 Since v6.5.0 the telemetry router does not listen on TCP 5760. Ground stations connect over UDP to the destinations you add.

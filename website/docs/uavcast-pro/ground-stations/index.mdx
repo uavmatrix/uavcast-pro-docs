@@ -76,7 +76,7 @@ Pick the program you use on the ground. Each page has the exact settings, the fi
 | Telemetry | MAVLink over UDP | **Telemetry Port** (default `14550`) |
 | Camera 1 video | H.264 in RTP, payload type 96, over UDP | **Video Port** (default `5600`) |
 | Camera 2 video (dual stream) | H.264 in RTP, payload type 96, over UDP | **Video Port (Camera 2)** (default Video Port + 1, `5601`) |
-| Audio (optional) | Opus in RTP, payload type 97, 48 kHz, over UDP | Video Port + 2 (`5602`) |
+| Audio (optional) | Opus in RTP, payload type 97, 48 kHz, over UDP. With [AAC](../camera/audio.mdx#aac): payload type 98 | Video Port + 2 (`5602`) |
 
 The drone pushes every stream to the destination. Nothing needs to connect to the drone, but the ground station's firewall must let the UDP packets in.
 

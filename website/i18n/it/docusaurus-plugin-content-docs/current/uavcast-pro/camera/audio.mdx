@@ -37,12 +37,36 @@ gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, cl
 
 Il flusso è Opus a 48 kHz, con tipo di payload RTP 97. VLC può riprodurlo con un file SDP che descrive questi valori.
 
+## Scegliere Opus o AAC {/* #aac */}
+
+:::note
+L'impostazione **Formato** richiede una versione di UAVcast-Pro successiva alla v6.6.4.
+:::
+
+**Formato** stabilisce come viene codificato l'audio. Lascia **Opus**, a meno che chi lo riceve non lo supporti. Molti server di streaming non supportano Opus: in quel caso scegli **AAC**. Aggiunge un leggero ritardo in più.
+
+I server di streaming ricevono immagine e audio in un unico stream via RTSP. Questo comando inoltra il video H.264 e l'audio AAC a un server RTMP senza ricodificarli:
+
+```bash
+ffmpeg -rtsp_transport tcp -i rtsp://<drone-ip>:8554/camera -c copy -f flv rtmp://<server>/<path>
+```
+
+Con l'invio dell'audio alle stazioni di controllo a terra attivo, AAC usa la stessa porta di Opus, con payload type 98. Riproducilo con GStreamer:
+
+```bash title="Sulla stazione di controllo a terra"
+gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, clock-rate=(int)48000, encoding-name=(string)MPEG4-GENERIC, payload=(int)98, mode=(string)AAC-hbr, sizelength=(string)13, indexlength=(string)3, indexdeltalength=(string)3, config=(string)1190" ! rtpjitterbuffer ! rtpmp4gdepay ! decodebin ! audioconvert ! autoaudiosink
+```
+
+- MavCraft riproduce entrambi i formati. Aggiornalo prima: le versioni precedenti non riconoscono AAC via UDP o tramite il collegamento diretto.
+- L'anteprima nella pagina Camera ha l'audio con entrambi i formati. La pagina del server multimediale sulla porta 8889 è muta con AAC.
+
 ## Riferimento impostazioni {/* #settings-reference */}
 
 | Impostazione | Predefinito | Valori | Note |
 |---|---|---|---|
 | **Audio** | Disattivato | Attivo, disattivato | Modificare una qualsiasi impostazione audio riavvia il servizio della telecamera. |
 | **Dispositivo audio** | **Automatico (microfono della telecamera, se presente)** | Automatico, dispositivi di acquisizione rilevati, **Tono di prova (non serve microfono)** | Un dispositivo salvato che viene scollegato appare come *(non connesso)*. |
+| **Formato** | **Opus** | Opus, AAC | AAC è per server di streaming e lettori senza supporto Opus. Richiede una versione successiva alla v6.6.4. |
 | **Bitrate** | `64 kbps` | 24, 32, 48, 64, 96, 128 kbps | 32–64 kbps bastano per il parlato e il rumore del motore. |
 | **Invia audio alle stazioni di terra** | Disattivato | Attivo, disattivato | RTP/Opus su Porta Video + 2 per ogni destinazione con video attivo. |
 
