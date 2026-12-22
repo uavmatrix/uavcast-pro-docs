@@ -37,12 +37,36 @@ gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, cl
 
 Strumień to Opus o częstotliwości 48 kHz, z typem ładunku RTP 97. VLC może go odtworzyć za pomocą pliku SDP opisującego te wartości.
 
+## Wybór Opus lub AAC {/* #aac */}
+
+:::note
+Ustawienie **Format** wymaga wersji UAVcast-Pro nowszej niż v6.6.4.
+:::
+
+**Format** określa sposób kodowania dźwięku. Pozostaw **Opus**, chyba że odbiorca go nie obsługuje. Wiele serwerów streamingowych nie obsługuje Opus; wtedy wybierz **AAC**. Daje on nieco większe opóźnienie.
+
+Serwery streamingowe pobierają obraz i dźwięk w jednym strumieniu przez RTSP. To polecenie przekazuje wideo H.264 i dźwięk AAC do serwera RTMP bez ponownego kodowania:
+
+```bash
+ffmpeg -rtsp_transport tcp -i rtsp://<drone-ip>:8554/camera -c copy -f flv rtmp://<server>/<path>
+```
+
+Gdy wysyłanie dźwięku do stacji naziemnych jest włączone, AAC trafia na ten sam port co Opus, z typem ładunku 98. Odtwórz go w GStreamerze:
+
+```bash title="Na stacji naziemnej"
+gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, clock-rate=(int)48000, encoding-name=(string)MPEG4-GENERIC, payload=(int)98, mode=(string)AAC-hbr, sizelength=(string)13, indexlength=(string)3, indexdeltalength=(string)3, config=(string)1190" ! rtpjitterbuffer ! rtpmp4gdepay ! decodebin ! audioconvert ! autoaudiosink
+```
+
+- MavCraft odtwarza oba formaty. Najpierw go zaktualizuj: starsze wersje nie rozpoznają AAC przez UDP ani przez łącze bezpośrednie.
+- Podgląd na stronie Kamera ma dźwięk w obu formatach. Własna strona serwera multimediów na porcie 8889 jest przy AAC bez dźwięku.
+
 ## Opis ustawień {/* #settings-reference */}
 
 | Ustawienie | Domyślnie | Wartości | Uwagi |
 |---|---|---|---|
 | **Dźwięk** | Wyłączony | Włączony, wyłączony | Zmiana dowolnego ustawienia dźwięku restartuje usługę kamery. |
 | **Urządzenie audio** | **Auto (mikrofon kamery, jeśli jest)** | Auto, wykryte urządzenia przechwytujące, **Ton testowy (bez mikrofonu)** | Zapisane urządzenie, które zostało odłączone, pokazuje się jako *(nie połączono)*. |
+| **Format** | **Opus** | Opus, AAC | AAC jest dla serwerów streamingowych i odtwarzaczy bez obsługi Opus. Wymaga wersji nowszej niż v6.6.4. |
 | **Bitrate** | `64 kbps` | 24, 32, 48, 64, 96, 128 kbps | 32–64 kbps w zupełności wystarcza do mowy i szumu silnika. |
 | **Wysyłaj dźwięk do stacji naziemnych** | Wyłączony | Włączony, wyłączony | RTP/Opus na Port Wideo + 2 w każdym miejscu docelowym z włączonym wideo. |
 

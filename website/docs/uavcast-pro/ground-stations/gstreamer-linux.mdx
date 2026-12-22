@@ -73,6 +73,12 @@ With **Send audio to ground stations** on, audio arrives on Video Port + 2:
 gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, clock-rate=(int)48000, encoding-name=(string)OPUS, payload=(int)97" ! rtpjitterbuffer ! rtpopusdepay ! opusdec ! audioconvert ! autoaudiosink
 ```
 
+With the audio **Format** set to [AAC](../camera/audio.mdx#aac):
+
+```bash title="AAC audio, port 5602"
+gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, clock-rate=(int)48000, encoding-name=(string)MPEG4-GENERIC, payload=(int)98, mode=(string)AAC-hbr, sizelength=(string)13, indexlength=(string)3, indexdeltalength=(string)3, config=(string)1190" ! rtpjitterbuffer ! rtpmp4gdepay ! decodebin ! audioconvert ! autoaudiosink
+```
+
 ## Firewall
 
 Most desktop distributions don't block incoming UDP. If `ufw` is active:

@@ -37,6 +37,14 @@ m=audio 5602 RTP/AVP 97
 a=rtpmap:97 opus/48000/2
 ```
 
+With the audio **Format** set to [AAC](../camera/audio.mdx#aac), append this instead:
+
+```text
+m=audio 5602 RTP/AVP 98
+a=rtpmap:98 MPEG4-GENERIC/48000/2
+a=fmtp:98 streamtype=5;profile-level-id=1;mode=AAC-hbr;sizelength=13;indexlength=3;indexdeltalength=3;config=1190
+```
+
 To cut the delay, lower **Network caching** in VLC (**Tools → Preferences → Show settings: All → Input / Codecs**). Expect more delay than GStreamer anyway.
 
 ## Pull the video from the drone over RTSP
@@ -47,6 +55,8 @@ While the camera runs with **Enable Live Preview?** ticked or with camera record
 rtsp://<drone-ip>:8554/camera     # camera 1
 rtsp://<drone-ip>:8554/camera2    # camera 2 (dual stream)
 ```
+
+With **Audio** on, the sound is in the same stream, in the [format you picked](../camera/audio.mdx#aac).
 
 Open it in VLC (**Media → Open Network Stream**), in a video management system, or with GStreamer:
 

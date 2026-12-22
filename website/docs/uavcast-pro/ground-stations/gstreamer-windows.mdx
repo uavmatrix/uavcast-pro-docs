@@ -109,6 +109,12 @@ Turn on **Audio** and **Send audio to ground stations** on the drone's **Camera*
 gst-launch-1.0 udpsrc port=5602 'caps=application/x-rtp,media=audio,encoding-name=OPUS,clock-rate=48000,payload=97' ! rtpjitterbuffer ! rtpopusdepay ! opusdec ! audioconvert ! autoaudiosink
 ```
 
+With the audio **Format** set to [AAC](../camera/audio.mdx#aac):
+
+```powershell title="PowerShell, AAC audio on port 5602"
+gst-launch-1.0 udpsrc port=5602 'caps=application/x-rtp,media=audio,clock-rate=48000,encoding-name=MPEG4-GENERIC,payload=98,mode=(string)AAC-hbr,sizelength=(string)13,indexlength=(string)3,indexdeltalength=(string)3,config=(string)1190' ! rtpjitterbuffer ! rtpmp4gdepay ! decodebin ! audioconvert ! autoaudiosink
+```
+
 ## Allow it through the firewall
 
 The first time `gst-launch-1.0` listens, Windows asks whether to allow it. Tick **Private** and **Public** (VPN adapters are often Public). To open the ports for any program instead, in an administrator PowerShell:

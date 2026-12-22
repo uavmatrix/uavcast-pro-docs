@@ -37,12 +37,36 @@ gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, cl
 
 Akış, 48 kHz Opus formatındadır ve RTP yük türü 97'dir. VLC, bu değerleri tanımlayan bir SDP dosyasıyla oynatabilir.
 
+## Opus veya AAC seçme {/* #aac */}
+
+:::note
+**Biçim** ayarı için v6.6.4'ten daha yeni bir UAVcast-Pro sürümü gerekir.
+:::
+
+**Biçim**, sesin nasıl kodlanacağını belirler. Alıcı desteklediği sürece **Opus** olarak bırakın. Birçok yayın sunucusu Opus'u desteklemez; bu durumda **AAC** seçin. Gecikmeyi biraz artırır.
+
+Yayın sunucuları görüntüyü ve sesi RTSP üzerinden tek akışta alır. Bu komut, H.264 videoyu ve AAC sesi yeniden kodlamadan bir RTMP sunucusuna iletir:
+
+```bash
+ffmpeg -rtsp_transport tcp -i rtsp://<drone-ip>:8554/camera -c copy -f flv rtmp://<server>/<path>
+```
+
+Yer kontrol istasyonlarına ses gönderme açıkken AAC, Opus ile aynı porta, 98 yük türüyle gider. GStreamer ile oynatın:
+
+```bash title="Yer kontrol istasyonunda"
+gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, clock-rate=(int)48000, encoding-name=(string)MPEG4-GENERIC, payload=(int)98, mode=(string)AAC-hbr, sizelength=(string)13, indexlength=(string)3, indexdeltalength=(string)3, config=(string)1190" ! rtpjitterbuffer ! rtpmp4gdepay ! decodebin ! audioconvert ! autoaudiosink
+```
+
+- MavCraft her iki biçimi de oynatır. Önce güncelleyin: eski sürümler UDP veya doğrudan bağlantı üzerinden gelen AAC'yi tanımaz.
+- Kamera sayfasındaki önizlemede her iki biçimde de ses vardır. Medya sunucusunun 8889 portundaki kendi sayfası AAC ile sessizdir.
+
 ## Ayar referansı {/* #settings-reference */}
 
 | Ayar | Varsayılan | Değerler | Notlar |
 |---|---|---|---|
 | **Ses** | Kapalı | Açık, kapalı | Herhangi bir ses ayarını değiştirmek kamera hizmetini yeniden başlatır. |
 | **Ses cihazı** | **Otomatik (varsa kamera mikrofonu)** | Otomatik, algılanan yakalama cihazları, **Test tonu (mikrofon gerekmez)** | Takılı olmayan kayıtlı bir cihaz *(bağlı değil)* olarak görünür. |
+| **Biçim** | **Opus** | Opus, AAC | AAC, Opus desteği olmayan yayın sunucuları ve oynatıcılar içindir. v6.6.4'ten daha yeni bir sürüm gerekir. |
 | **Bit Hızı** | `64 kbps` | 24, 32, 48, 64, 96, 128 kbps | Konuşma ve motor gürültüsü için 32–64 kbps yeterlidir. |
 | **Sesi yer kontrol istasyonlarına gönder** | Kapalı | Açık, kapalı | Videosu etkin her hedefte Video Portu + 2 üzerinden RTP/Opus. |
 
