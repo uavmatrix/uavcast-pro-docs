@@ -40,7 +40,7 @@ The stream is Opus at 48 kHz, RTP payload type 97. VLC can play it with an SDP f
 ## Choose Opus or AAC {/* #aac */}
 
 :::note
-The **Format** setting needs a UAVcast-Pro version newer than v6.6.4.
+The **Format** setting needs UAVcast-Pro v6.6.5 or newer.
 :::
 
 **Format** sets how the sound is encoded. Keep **Opus** unless what receives it doesn't support Opus. Many streaming servers don't, and then **AAC** is the one to pick. It adds slightly more delay.
@@ -68,7 +68,7 @@ It is AAC-LC at 48 kHz in stereo, sent as `mpeg4-generic` (RFC 3640). The matchi
 |---|---|---|---|
 | **Audio** | Off | On, off | Changing any audio setting restarts the camera service. |
 | **Audio device** | **Auto (camera microphone if present)** | Auto, detected capture devices, **Test tone (no microphone needed)** | A saved device that is unplugged shows as *(not connected)*. |
-| **Format** | **Opus** | Opus, AAC | AAC is for streaming servers and players without Opus support. Needs a version newer than v6.6.4. |
+| **Format** | **Opus** | Opus, AAC | AAC is for streaming servers and players without Opus support. Needs v6.6.5 or newer. |
 | **Bitrate** | `64 kbps` | 24, 32, 48, 64, 96, 128 kbps | 32–64 kbps is plenty for speech and engine noise. |
 | **Send audio to ground stations** | Off | On, off | RTP (Opus or AAC) to Video Port + 2 on every destination with video enabled. |
 

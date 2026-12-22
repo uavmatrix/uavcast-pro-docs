@@ -40,7 +40,7 @@ El stream es Opus a 48 kHz, con tipo de carga útil RTP 97. VLC puede reproducir
 ## Elegir Opus o AAC {/* #aac */}
 
 :::note
-El ajuste **Formato** necesita una versión de UAVcast-Pro posterior a la v6.6.4.
+El ajuste **Formato** necesita UAVcast-Pro v6.6.5 o posterior.
 :::
 
 **Formato** define cómo se codifica el sonido. Deja **Opus** salvo que quien lo recibe no lo admita. Muchos servidores de streaming no admiten Opus; en ese caso elige **AAC**. Añade un poco más de retardo.
@@ -66,7 +66,7 @@ gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, cl
 |---|---|---|---|
 | **Audio** | Desactivado | Activado, desactivado | Cambiar cualquier ajuste de audio reinicia el servicio de cámara. |
 | **Dispositivo de audio** | **Automático (micrófono de la cámara si está presente)** | Automático, dispositivos de captura detectados, **Tono de prueba (no necesita micrófono)** | Un dispositivo guardado que esté desconectado aparece como *(no conectado)*. |
-| **Formato** | **Opus** | Opus, AAC | AAC es para servidores de streaming y reproductores sin Opus. Necesita una versión posterior a la v6.6.4. |
+| **Formato** | **Opus** | Opus, AAC | AAC es para servidores de streaming y reproductores sin Opus. Necesita la v6.6.5 o posterior. |
 | **Tasa de bits** | `64 kbps` | 24, 32, 48, 64, 96, 128 kbps | Entre 32 y 64 kbps basta para voz y ruido de motor. |
 | **Enviar audio a las estaciones de control en tierra** | Desactivado | Activado, desactivado | RTP/Opus al Puerto de Video + 2 de cada destino con video habilitado. |
 
