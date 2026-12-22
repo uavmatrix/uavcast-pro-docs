@@ -11,14 +11,14 @@ Open the **Connections** drawer by clicking the link chip in the top bar. It sho
 
 ![The Connections drawer, connected to a UDP link](/img/mavcraft/drawer-link.webp)
 
-## Two ways to connect
+## Two ways to connect {#two-ways-to-connect}
 
 The **Connect** section has two tabs:
 
 - **Local:** a vehicle nearby, over USB, a telemetry radio, Wi-Fi or a network port on this computer.
 - **UAVcast 4G/5G:** a drone running UAVcast-Pro anywhere on the internet, over 4G or 5G, with no port forwarding and no VPN.
 
-## Connect a local link
+## Connect a local link {#connect-a-local-link}
 
 <Showcase image="/img/mavcraft/connections-local.webp" alt="The Connect panel on the Local tab: a Find vehicle button, the Connect on startup checkbox, and the Manual connection choices Serial, UDP and TCP with a listen port and a Connect button">
 
@@ -31,7 +31,7 @@ The **Connect** section has two tabs:
 
 </Showcase>
 
-## Connect to a UAVcast drone (4G/5G)
+## Connect to a UAVcast drone (4G/5G) {#connect-to-a-uavcast-drone-4g5g}
 
 First, on the drone:
 
@@ -64,13 +64,13 @@ If you need a code, you can also copy this computer's own Connect ID with **Show
 Turning on Direct link on the drone needs an admin account in UAVcast-Pro. The link stays off on a drone without one.
 :::
 
-## Add a vehicle
+## Add a vehicle {#add-a-vehicle}
 
 Click **Add vehicle** to fly more than one vehicle at once. The vehicles already connected stay connected. The new one joins the fleet by itself on its own link: a Connect ID on the UAVcast tab, or a UDP port, TCP address or USB port on the Local tab.
 
 Each vehicle needs its own link. If two vehicles share a system ID, MavCraft offers to give one of them a new ID, which restarts that drone's autopilot. The drone must be disarmed first.
 
-## The status card
+## The status card {#the-status-card}
 
 <Showcase image="/img/mavcraft/connections-status.webp" alt="The status card while connected: a Connected label with a Disconnect button, a save button and Add vehicle, and one UDP link row with its ⋯ menu">
 
@@ -83,19 +83,29 @@ The status card at the top shows how many links are open and how many vehicles a
 
 </Showcase>
 
-## Saved fleets
+## Saved fleets {#saved-fleets}
 
-<Showcase image="/img/mavcraft/connections-saved-fleets.webp" alt="The Saved fleets section, open, with the message that no fleets are saved yet and an Open fleet file button" reverse>
+<Showcase image="/img/mavcraft/settings/link-fleets.webp" alt="The Saved fleets section with a fleet named Survey team, three links, and buttons to save it to a file, delete it and open it, and Open fleet file" reverse>
 
-**Saved fleets** keeps a set of links under one name, so you can open several vehicles together. You can save the fleet, open it later, or export it to a file and import it again.
+**Saved fleets** keeps a set of links under one name, so you can open several vehicles together. Connect your drones, then press the save button next to **Add vehicle**. Click **Open** to connect to all of them again, or save the fleet to a file and open it on another computer.
 
 </Showcase>
 
-## Your position
+## Your position {#your-position}
 
-**Your position** sets how this computer's own location is shared and shown on the map.
+<Showcase image="/img/mavcraft/settings/link-position.webp" alt="The Your position section: source GPS on serial/USB, serial port, baud 9600, No fix yet, and Position lost after 3 seconds">
 
-## Demo
+Tells MavCraft where **you** are. Follow-me and antenna trackers need it. Pick a **Source**:
+
+- **GPS on serial/USB:** a GPS receiver plugged into this computer.
+- **NMEA over TCP** or **UDP:** a phone app that shares its GPS over Wi-Fi.
+- **This computer's location:** easy, but often only accurate to tens of metres.
+
+**Position lost after** is how long follow-me waits for a new position before the vehicle stops and holds.
+
+</Showcase>
+
+## Demo {#demo}
 
 <Showcase image="/img/mavcraft/connections-demo.webp" alt="The Demo section of the Connections drawer: a Start demo mode button and a button that opens more simulators, with a short description">
 
@@ -109,10 +119,67 @@ The demo labels itself everywhere it runs. Stop it from the same place.
 
 </Showcase>
 
-## Advanced
+## Advanced {#advanced}
 
-**Advanced** holds the settings most people never change:
+**Advanced** holds the settings most people never change.
 
-- **Ground station:** the MAVLink system ID this app sends with (1 to 255; 255 is the usual ground station ID), whether it sends a heartbeat, and **View only on this device**. View only stops the app from sending anything that changes the vehicle. Over a plain UDP or TCP link, only MavCraft enforces this, not the vehicle.
-- **MAVLink forwarding:** send all vehicle traffic over UDP to another host, for other tools.
-- **Stream rates, signing and CoT** for advanced setups.
+### Ground station {#ground-station}
+
+<Showcase image="/img/mavcraft/settings/link-ground-station.webp" alt="The Ground station settings: MAVLink System ID 255, Emit heartbeat on, View only on this device off">
+
+- **MAVLink System ID:** the ID this app sends with, from 1 to 255. 255 is the usual ground station ID. Use another one when two ground stations control the same vehicle.
+- **Emit heartbeat:** lets the vehicle know a ground station is there. The [GCS failsafe](./settings/safety.mdx#gcs-link) needs it.
+- **View only on this device:** stops this app from sending anything that changes the vehicle. Over a plain UDP or TCP link, only MavCraft enforces this, not the vehicle.
+
+</Showcase>
+
+### MAVLink forwarding {#mavlink-forwarding}
+
+<Showcase image="/img/mavcraft/settings/link-forwarding.webp" alt="The MAVLink forwarding settings: Enable off and host name localhost:14445" reverse>
+
+Sends everything the vehicle sends on to another program, for example QGroundControl or your own script. Type the program's address and port in **Host name**.
+
+</Showcase>
+
+```python title="Read the forwarded data with pymavlink"
+from pymavlink import mavutil
+
+link = mavutil.mavlink_connection("udpin:0.0.0.0:14445")
+link.wait_heartbeat()
+print("Vehicle", link.target_system)
+```
+
+### Cursor-on-Target (TAK) {#cursor-on-target}
+
+<Showcase image="/img/mavcraft/settings/link-cot.webp" alt="The Cursor-on-Target settings: Send vehicles off, address 239.2.3.1:6969, callsign UAV and Show as Friendly">
+
+Shows your vehicles on the map in ATAK, WinTAK and iTAK.
+
+1. Turn on **Send vehicles**.
+2. Keep the address `239.2.3.1:6969` if the TAK devices are on the same network. Otherwise type the address of one TAK device, or of a TAK server's UDP input.
+3. Choose the **Callsign**. The vehicle's ID is added to it, for example UAV-1.
+
+</Showcase>
+
+### Telemetry rates {#telemetry-rates}
+
+<Showcase image="/img/mavcraft/settings/link-rates.webp" alt="The Telemetry rates settings: Rates Auto, about 3.7 kB/s from the vehicle" reverse>
+
+How often the vehicle sends its data. **Auto** is right for most links. Choose **Custom** for a slow radio, and lower the rates until the estimate fits. A radio at 57600 baud carries about 5 kB/s. **Vehicle** leaves the rates as the vehicle has them.
+
+</Showcase>
+
+### Message signing {#message-signing}
+
+<Showcase image="/img/mavcraft/settings/link-signing.webp" alt="The Message signing settings: a passphrase field with Make key and Random key, the key, Send key to vehicle, Remove key from vehicle, Sign my links and Accept unsigned messages">
+
+With signing on, only a ground station with the same key can command the vehicle.
+
+1. Connect over a link you trust, such as USB.
+2. Type a passphrase and click **Make key**, or click **Random key**.
+3. Click **Send key to vehicle**.
+4. Turn on **Sign my links** and reconnect.
+
+The same passphrase gives the same key in Mission Planner. Keep a copy of it. If you lose the key, connect to an ArduPilot vehicle over USB, which works without it, and remove the key there.
+
+</Showcase>

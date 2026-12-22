@@ -39,9 +39,11 @@ function docFiles(dir: string): string[] {
     .map((f) => f.split(path.sep).join('/'));
 }
 
-// MavCraft GCS docs are English-only for now, so they don't count toward the
-// completeness gate that decides which locales are published.
-const SOURCE_DOCS = docFiles(path.join(__dirname, 'docs')).filter((f) => !f.startsWith('mavcraft/'));
+// The MavCraft plugin developer guide and the pages of single plugins are
+// English-only, so they don't count toward the completeness gate that decides
+// which locales are published. All other MavCraft pages are translated.
+const ENGLISH_ONLY = ['mavcraft/plugins/developers/', 'mavcraft/plugins/rain-watch.mdx'];
+const SOURCE_DOCS = docFiles(path.join(__dirname, 'docs')).filter((f) => !ENGLISH_ONLY.some((p) => f.startsWith(p)));
 
 /**
  * Source docs that have no translation for this locale yet. A file that is

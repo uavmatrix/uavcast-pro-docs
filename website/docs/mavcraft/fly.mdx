@@ -12,20 +12,20 @@ The Fly view is where you watch and control a vehicle. The map fills the screen.
 <Showcase image="/img/mavcraft/fly-main.webp" alt="The Fly view with a copter connected: HUD at top left, map, telemetry strip at the bottom left and the drawer tabs on the right" reverse>
 
 - **Left rail:** switch between Fly, Plan, Setup, Params and Tools. Logs, App and Help sit at the bottom.
-- **Right rail:** opens the vehicle settings drawers. See [Settings drawers](./settings.mdx).
+- **Right rail:** opens the vehicle settings drawers. See [Settings drawers](./settings/index.mdx).
 - **Telemetry strip:** altitude, ground speed, climb, heading, home distance, waypoint, throttle and current. Turn it off under **Map › Telemetry strip** if you want a clearer map.
 - **Flight controls** and **Gadget** (top right) add your own instruments. See [Gadgets](./gadgets.mdx).
 - **Map or video in the main view:** double-click the HUD or video panel to swap it with the main view.
 
 </Showcase>
 
-## HUD
+## HUD {#hud}
 
 The HUD is the cockpit display: artificial horizon, pitch ladder, heading tape, speed and altitude tapes, and the status items. Drag it to move it, and drag a corner to resize it. Right-click it for its menu.
 
 Pin the HUD to one vehicle with **Keep HUD on this vehicle** (in the vehicle's right-click menu) so that picking another vehicle does not move it.
 
-### HUD options
+### HUD options {#hud-options}
 
 Right-click the HUD (or the video) to open its menu:
 
@@ -44,9 +44,9 @@ Right-click the HUD (or the video) to open its menu:
 | **Swap map and video** | Swap the views (press **V**). |
 | **Full screen** | Fill the window with the HUD or video. |
 
-The menu also has **Video** (pick a stream, record it, or open it in its own window), **Stream stats** and **Tap to aim gimbal**. These are covered on the Video tab in [Settings drawers](./settings.mdx#video).
+The menu also has **Video** (pick a stream, record it, or open it in its own window), **Stream stats** and **Tap to aim gimbal**. These are covered on the Video tab in [Settings drawers](./settings/index.mdx#video).
 
-### HUD layout editor
+### HUD layout editor {#hud-layout-editor}
 
 Choose **Edit HUD layout…** to change the HUD. Each vehicle type has its own layout: multicopter, helicopter, plane, VTOL plane, rover, boat, submarine and other. Your first change gives that type its own layout. Without a vehicle connected, the editor shows sample values.
 
@@ -64,7 +64,7 @@ Press **Done** to leave the editor.
 
 ![The HUD right-click menu](/img/mavcraft/hud-menu.webp)
 
-## Right-click the map
+## Right-click the map {#right-click-the-map}
 
 Right-click anywhere on the map. The top of the menu shows the coordinates and the height and bearing from the vehicle. Items that need a flying vehicle are greyed out until one is connected.
 
@@ -88,13 +88,13 @@ Right-click anywhere on the map. The top of the menu shows the coordinates and t
 
 ![The map right-click menu with no vehicle connected](/img/mavcraft/map-menu.webp)
 
-## Right-click a vehicle
+## Right-click a vehicle {#right-click-a-vehicle}
 
 Right-click a vehicle in the fleet list to open its menu. Its items include **Show on map**, **Make active**, **Pin HUD**, **Setup**, **Parameters**, **Video**, **Name and colour**, the icon style and size, **Vehicle labels** and grouping.
 
-## Map overlays
+## Map overlays {#map-overlays}
 
-The **Map** tab on the right edge controls what is drawn on the map. See [Settings drawers › Map](./settings.mdx#map) for the full list. The most used overlays are:
+The **Map** tab on the right edge controls what is drawn on the map. See [Settings drawers › Map](./settings/index.mdx#map) for the full list. The most used overlays are:
 
 - **Direction lines:** each line has its own colour and shows only when it is useful.
   - **Heading** (red): where the nose points.

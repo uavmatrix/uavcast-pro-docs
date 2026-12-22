@@ -11,7 +11,7 @@ The **Share** drawer makes a private web link to your map and the vehicles you p
 
 This page explains how the link works, who runs the server it goes through, and exactly what is and isn't stored.
 
-## Make a link
+## Make a link {#make-a-link}
 
 Open the **Share** tab on the right edge of the Fly view and choose:
 
@@ -25,7 +25,7 @@ Open the **Share** tab on the right edge of the Fly view and choose:
 
 Press **Start sharing**, then copy the link or show its QR code. **Stop sharing** ends the link at once for everyone.
 
-## How it works
+## How it works {#how-it-works}
 
 ![MavCraft encrypts the view on your computer and sends locked data to the UAVmatrix relay at view.uavmatrix.com. The relay passes it to the browsers that open the link. The key travels only inside the link you send yourself.](/img/mavcraft/share-how-it-works.svg)
 
@@ -35,38 +35,38 @@ Press **Start sharing**, then copy the link or show its QR code. **Stop sharing*
 4. **You send the link yourself**, by chat, e-mail or QR code. It looks like `https://view.uavmatrix.com/#…`. The key is in the part after `#`. Browsers never send that part to a server, so the key never reaches the relay, Cloudflare or anyone else in between.
 5. **The browser unlocks the data** with the key from the link and shows the map, the vehicles and the video.
 
-### View only
+### View only {#view-only}
 
 A viewer's browser can only send one thing back: a keep-alive ping. There is no way to send commands, change settings or reach the vehicle through a share link. MavCraft itself only hears how many people are watching and when the link ends.
 
-### Links end
+### Links end {#links-end}
 
 A link ends when you press **Stop sharing**, when its time is up (24 hours at most), or when MavCraft has been gone for 10 minutes (1 hour with **Keep sharing after MavCraft restarts**). After that the page says the link has ended. An ended link can't be opened again or brought back by anyone, so make a new link if you want to share again.
 
-### Who runs the relay
+### Who runs the relay {#who-runs-the-relay}
 
 The relay is run by **UAVmatrix**, which is operated by **Kodea Solutions Egeland ENK** (Norway, org. nr. 911 782 162). It runs on a server rented from **Hetzner Online GmbH**, with **Cloudflare** in front of it for protection against attacks. Cloudflare and Hetzner only ever see encrypted share data, the same as the relay.
 
 The relay is part of the UAVmatrix service. MavCraft itself is free and open source, and the encryption code is in the public [MavCraft repository](https://github.com/uavmatrix/mavcraft) (`crates/mavcraft-share`).
 
-## Privacy and GDPR
+## Privacy and GDPR {#privacy-and-gdpr}
 
 We built the share link so that we **can't see what you share**. We don't keep any personal data about the person sharing or the people watching. To run the service and protect it against abuse, the relay does handle a small amount of technical data, listed here in full.
 
-### What the relay can't see
+### What the relay can't see {#what-the-relay-cant-see}
 
 - Vehicle positions, tracks, altitudes, names, missions, fences, home position or video. These are encrypted with a key we never have.
 - The link's key or the full link.
 - The title of the share.
 
-### What the relay keeps while a link is open
+### What the relay keeps while a link is open {#what-the-relay-keeps-while-a-link-is-open}
 
 - **The channel id** of each open link, a hash of the secret token MavCraft uses to manage it, when it was made, when it ends, and the viewer limit. This is saved to the server's disk (`shares.json`) only so that open links keep working if the relay restarts. It contains no key and nothing about you. It is removed when the link ends.
 - **The id of an ended link** for up to 25 hours after it ends, so nobody can open a new link with the same id. Then it's deleted.
 - **The newest encrypted frame** of each kind (vehicles, mission, tracks), in memory only, so someone opening the link sees the map at once. It's still encrypted, and it's gone when the link ends.
 - **IP addresses, in memory only,** to limit how many links one address can make per hour and how many views one address can have open. They are never written to disk or logs, and are forgotten when the view closes or after the hour.
 
-### Anonymous usage counts
+### Anonymous usage counts {#anonymous-usage-counts}
 
 The relay keeps **counters per day**, with nothing that identifies a person, a link or an IP address. These help us see whether the feature is used and works well:
 
@@ -79,21 +79,21 @@ The relay keeps **counters per day**, with nothing that identifies a person, a l
 
 These counters are kept for **400 days**, then deleted. Because they are only totals per day, they can't be traced back to you or to a link.
 
-### What isn't kept
+### What isn't kept {#what-isnt-kept}
 
 - **No access logs.** Web server access logging is turned off for `view.uavmatrix.com`.
 - **No cookies and no tracking scripts** on the viewer page. It only remembers your choice of light or dark map in your own browser (local storage).
 - **No account.** You don't sign in to share or to watch.
 
-### Other services involved
+### Other services involved {#other-services-involved}
 
 - **Cloudflare** handles the connection to `view.uavmatrix.com` and sees the visitor's IP address, as with any website behind Cloudflare. It only sees encrypted share data. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 - **Map tiles** on the viewer page are loaded from [OpenFreeMap](https://openfreemap.org/), directly by the viewer's browser. Like any map service, it sees the viewer's IP address and which map area is shown.
 
-### Your rights
+### Your rights {#your-rights}
 
 The legal basis for the technical data above is our legitimate interest in running a working, secure service (GDPR article 6(1)(f)). Since we don't store personal data about senders or viewers, there is normally nothing we could look up, correct or delete about you. If you have questions, contact us at [uavmatrix@uavmatrix.com](mailto:uavmatrix@uavmatrix.com) or read the [UAVmatrix privacy policy](https://uavmatrix.com/privacy-policy).
 
-### Keep your link private
+### Keep your link private {#keep-your-link-private}
 
 Anyone who has the link can watch until it ends, so share it only with people you trust. If a link reaches the wrong person, press **Stop sharing** and make a new one.

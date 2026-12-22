@@ -23,7 +23,7 @@ An agent can only ask for typed actions: take off, go to a point, change altitud
 
 This is separate from the [AI assistant](../ai-assistant.mdx), which never commands a vehicle at all.
 
-## At a glance
+## At a glance {#at-a-glance}
 
 | | |
 | --- | --- |
@@ -51,20 +51,20 @@ firmware = ["ardupilot", "px4"]
 
 `system.full` means its program runs with your user account's rights, which is why it is open source and built by the registry rather than uploaded. See [Full-access plugins](./developers/full-access.mdx).
 
-## How it fits together
+## How it fits together {#how-it-fits-together}
 
 ![Diagram of agent control: AI agents connect to the Agent MCP plugin's server on this computer, which passes requests through the command gate, the supervisor and the MavCraft core to simulated drones. Telemetry returns to the supervisor, and events return to the agent.](/img/mavcraft/agent/architecture.svg)
 
 *Agents reach MavCraft only through the plugin's MCP server, on this computer, and the plugin reaches MavCraft only through the host API. Commands go down through the gate, the supervisor and the core to the simulators. Telemetry returns to the supervisor 20 times a second. Events and results return to the agent, which reads them with `job_status`.*
 
-## Turn it on
+## Turn it on {#turn-it-on}
 
 1. Open **Plugins** from the left rail, pick **Agent MCP** under **By UAVmatrix** and click **Install**. Agree to its permissions and tick the **Flies the drone** box.
 2. On the plugin's page, under **Flight access**, choose for each drone what the plugin may do: **No (see only)**, **Ask each job** (every job waits until you press **Approve**) or **Without asking**, and **How long**: **This session** or **Always**. Real drones show as refused in this version. Stopping, returning home and landing never wait for approval.
 3. The page shows **MCP server on http://127.0.0.1:8749/mcp**. The server is reachable from this computer only. To use another port, change **Port** in the plugin's settings on the same page.
 4. Set your limits in **App** › **Plugins** › **Limits for flying plugins**: highest altitude above home, farthest from home, fastest speed, lowest battery, largest tilt and longest job. They apply to every flying plugin. A plan can make them tighter, never looser.
 
-## Connect Claude Code or Claude Desktop (stdio)
+## Connect Claude Code or Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
 
 Clients that start a process use the plugin's stdio bridge. The bridge forwards each request to the plugin's running server, so **start MavCraft first**, with the plugin on.
 
@@ -84,7 +84,7 @@ Clients that start a process use the plugin's stdio bridge. The bridge forwards 
 
 The program copies itself into its data folder, so this path stays the same when the plugin updates. The plugin's data folder is `plugins/data/com.uavmatrix.agent-mcp` in MavCraft's app data folder (on Windows, under `%APPDATA%\com.uavmatrix.oxide\`). Restart the client after you change its configuration.
 
-## Connect an HTTP client
+## Connect an HTTP client {#connect-an-http-client}
 
 Clients that connect to a URL use the HTTP option. The server listens on `http://127.0.0.1:8749/mcp` (or the port you set) and every request must carry the bearer token.
 
@@ -112,7 +112,7 @@ Keep the token private. Anyone who has it, and can reach `127.0.0.1` from this c
 
 Once connected, ask the agent something like: "Take the simulator up to 20 m, fly 50 m east, circle the tower at 30 m radius for a minute and bring it home."
 
-## Security model
+## Security model {#security-model}
 
 Six layers stand between an agent and a vehicle. Each one checks on its own, and a failure in any layer stops the action.
 
@@ -136,7 +136,7 @@ Six layers stand between an agent and a vehicle. Each one checks on its own, and
 
 Then ask the agent, for example: "Take the simulator up to 20 m, fly 50 m east, circle the tower at 30 m radius for a minute and bring it home."
 
-## How a command is checked
+## How a command is checked {#how-a-command-is-checked}
 
 Every action goes through the same gate, in this order, before anything is sent:
 
@@ -153,7 +153,7 @@ A refusal comes back to the agent with the reason, so it can fix the plan.
 
 *A request stops at the first check it fails, and the reason goes back to the agent. A request that passes all six becomes one command for one vehicle, which the supervisor then watches.*
 
-## Plans, contracts and the supervisor
+## Plans, contracts and the supervisor {#plans-contracts-and-the-supervisor}
 
 An agent sends a **plan**: the vehicles, the steps, and for each step what must happen by when (**expect**, for example "at 20 m within 40 s") and what must never happen (**never**, for example "tilt over 35°"). MavCraft adds sensible expectations when the agent leaves them out, and your limits always apply.
 
@@ -167,13 +167,13 @@ A started mission is watched until it ends (the mission flown to its end, or the
 
 *The path of one vehicle through a job. A mode outside the job's own modes, such as STABILIZE, MANUAL or POSCTL, is treated as the pilot taking over: the job lets go of the vehicle, and the pilot always wins.*
 
-## Jobs in the top bar
+## Jobs in the top bar {#jobs-in-the-top-bar}
 
 While the plugin has a job, a chip such as **Agent MCP flying DF3** shows in the top bar. A job that waits for you opens its card by itself: read the steps and press **Approve** or **Reject**. A job not approved in 2 minutes expires. A running job has **Stop** (the vehicle holds); **Stop all** stops every job. Turning the plugin off stops every job too.
 
 Every plan, approval, command and stop is written to `plugin-flight-audit.jsonl` in MavCraft's log folder.
 
-## Proven recipes
+## Proven recipes {#proven-recipes}
 
 | Vehicle | Versions | Actions |
 | --- | --- | --- |
@@ -185,7 +185,7 @@ Every plan, approval, command and stop is written to `plugin-flight-audit.jsonl`
 
 Each line is flown end to end against the simulator in MavCraft's test suite before it is listed. Traditional helicopters are not covered by the ArduCopter line. Hold, return home, land and disarm work on any vehicle that has them.
 
-## Good to know
+## Good to know {#good-to-know}
 
 - Go to and orbit take one vehicle per plan. One job per vehicle at a time.
 - Altitude limits and checks apply to copters and planes only. Planes may bank to at least 75° before the tilt check stops them.

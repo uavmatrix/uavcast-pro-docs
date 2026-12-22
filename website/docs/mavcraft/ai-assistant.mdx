@@ -17,7 +17,7 @@ The assistant can only read and suggest. A suggested parameter change goes into 
 
 ![The AI assistant drawer suggesting a new SERIAL0_BAUD value on the Fly view](/img/mavcraft/ai-assistant-drawer.webp)
 
-## Turn it on
+## Turn it on {#turn-it-on}
 
 1. Open the **Assistant** drawer: the sparkle tab at the bottom of the right edge of the Fly view. Until a key is saved it opens on its **Settings** tab. (**App** › **AI assistant** has a button that takes you there too.)
 2. Pick a **Provider**:
@@ -33,13 +33,13 @@ Once the key is saved the drawer switches to its **Chat** tab, and you can start
 
 ![The Settings tab of the Assistant drawer, with the safety note at the top](/img/mavcraft/ai-assistant-settings.webp)
 
-### Your API key
+### Your API key {#your-api-key}
 
 The key is yours and the provider bills you for what you ask. MavCraft stores it in your system keychain: Windows Credential Manager, the macOS Keychain or the Linux Secret Service. If no keychain is available, the key is kept only until you close MavCraft, and the settings say so. Press **Remove key** (the **×** beside it) to delete it.
 
 The key is sent only to the provider you picked, and only when you ask a question.
 
-## Ask a question
+## Ask a question {#ask-a-question}
 
 Type in the box at the bottom of the drawer and press **Enter**. **Shift+Enter** adds a new line. The examples under an empty conversation are a good start.
 
@@ -47,15 +47,15 @@ While it works, the assistant looks things up in MavCraft: every page, drawer, g
 
 The assistant answers in the language you write in. It knows ArduPilot and PX4 parameter names, including the ones ArduPilot 4.7 renamed, and the parameters MavCraft knows on ACFLY flight controllers.
 
-### How do I...?
+### How do I...? {#how-do-i}
 
 Ask where something is or how to do it, and the answer gives the path and the steps, for example **Setup › Radio › Joystick** with how to give a button the **Mode** action. A button under the answer, such as **Open Setup › Radio › Joystick**, takes you there.
 
-### Flight modes
+### Flight modes {#flight-modes}
 
 Modes differ between autopilots: ArduPilot has **Loiter** and, on planes, **Cruise**, while PX4 and ACFLY have **Position**. The assistant reads your vehicle's own list of modes. If you ask for a mode your vehicle doesn't have, such as Cruise on a multicopter, it says so and names the closest of its own modes.
 
-## Suggested changes
+## Suggested changes {#suggested-changes}
 
 When the answer is a change, the assistant shows it as a card marked **Suggested change · not sent**:
 
@@ -66,7 +66,7 @@ When the answer is a change, the assistant shows it as a card marked **Suggested
 
 MavCraft checks every suggestion before it shows the card. The parameter must exist on your vehicle, must not be read-only, and the value must be in range and one of the allowed options. For example, ArduPilot has no 57000 baud rate, so the assistant suggests 57600 (stored as `57`) and says why.
 
-### Review and write
+### Review and write {#review-and-write}
 
 Press **Review in Params** on the card. MavCraft opens the Params page filtered to the parameter, with the suggested value as an unsaved edit marked **from assistant**.
 
@@ -74,7 +74,7 @@ Press **Review in Params** on the card. MavCraft opens the Params page filtered 
 
 Check the value, then press **Write** to send it to the vehicle. Press the **×** in the value to drop it instead. Nothing is written until you press **Write**. **Dismiss** on the card ignores the suggestion.
 
-### MavCraft settings
+### MavCraft settings {#mavcraft-settings}
 
 Some requests are about MavCraft itself, not the vehicle: "move alarms to the top of the window", "show altitude in feet", "satellite map", "make the text bigger". The assistant knows MavCraft's own settings, their current values and every choice by the name the app shows, and changes them for you on this computer:
 
@@ -83,7 +83,7 @@ Some requests are about MavCraft itself, not the vehicle: "move alarms to the to
 
 Settings it can't change, such as map keys or connection addresses, get a button that opens the drawer where the setting lives and points at it. None of these settings reach the vehicle.
 
-## Diagnose problems
+## Diagnose problems {#diagnose-problems}
 
 Ask the assistant what went wrong, for example:
 
@@ -95,7 +95,7 @@ Ask the assistant what went wrong, for example:
 
 It answers from evidence, not guesses. It names the times, values and messages it found, says what they mean, and suggests the next step with a button to the right page. When the evidence is not enough, it says so and tells you what to check.
 
-### What it looks at
+### What it looks at {#what-it-looks-at}
 
 - **Vehicle health:** the same arming and sensor checks as the Preflight list and the top bar, plus the latest PreArm messages, for every connected vehicle.
 - **Flight logs:** the `.bin` and `.ulg` logs on the **Logs** page, and the log open in **Log review**. It reads a summary of the flight first (modes, errors, failsafes, events, vibration, battery, GPS, EKF, motor outputs, how the flight ended), then looks closer at the moment that matters, for example the seconds before a crash. A `.tlog` telemetry log has only what was sent over the link, so it can say less.
@@ -107,7 +107,7 @@ To let it read the log of a flight that is still on the vehicle, download it fir
 
 Log positions (latitude and longitude) are never sent to the provider. It gets events, errors and readings such as height, speed, attitude, vibration and battery.
 
-## Draft a mission
+## Draft a mission {#draft-a-mission}
 
 Ask for waypoints or a survey, for example:
 
@@ -119,7 +119,7 @@ The assistant can't see the map. It places the mission where the Plan map is cen
 
 Press **Put in Plan**. The rows appear in the Plan view as unsaved edits. A survey stays editable: drag its corners onto the real field and press **Update** in the survey panel. Check the mission, then press **Write** to send it to the vehicle.
 
-## What it can read
+## What it can read {#what-it-can-read}
 
 Under **What it may read** on the assistant's **Settings** tab you choose what MavCraft may share with the provider:
 
@@ -134,7 +134,7 @@ Under **What it may read** on the assistant's **Settings** tab you choose what M
 
 The assistant only sees what is ticked. It gets a copy of the values when you ask, not a live connection to the vehicle. Your questions and the shared values go to the provider you picked, under that provider's privacy terms. With **Own server**, nothing leaves your network.
 
-## How MavCraft keeps it from flying your drone
+## How MavCraft keeps it from flying your drone {#how-mavcraft-keeps-it-from-flying-your-drone}
 
 The rule that the assistant never sends anything to the flight controller is built into MavCraft, not left to the AI model:
 
@@ -145,7 +145,7 @@ The rule that the assistant never sends anything to the flight controller is bui
 
 Even so, AI answers can be wrong. Read each suggestion before you write it, especially for failsafes, serial ports and calibration values, and test changes on the ground.
 
-## Troubleshooting
+## Troubleshooting {#troubleshooting}
 
 - **No key saved:** paste your key on the assistant's **Settings** tab and press **Save key**.
 - **The key was refused:** check that you copied the whole key and that it belongs to the provider you picked.

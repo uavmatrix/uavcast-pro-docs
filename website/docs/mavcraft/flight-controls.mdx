@@ -11,7 +11,7 @@ MavCraft GCS is in alpha. Expect bugs, and test in-flight commands carefully bef
 
 The **Flight controls** gadget is a small row of in-flight buttons on the Fly view. It acts on the vehicles you have selected in the [Fleet](./fleet.mdx) panel, or on the active vehicle when none are selected.
 
-## The Flight controls gadget
+## The Flight controls gadget {#the-flight-controls-gadget}
 
 <Showcase image="/img/mavcraft/flight-controls-row.webp" alt="The Flight controls row: a Pause button in orange, an altitude button showing 42 m with an up-and-down arrow, and a speed button showing 6.5 m/s with a gauge. The row has a dark rounded background">
 
@@ -34,7 +34,7 @@ The row shows the built-in controls below. A control appears only when the selec
 
 </Showcase>
 
-## Pause and Continue
+## Pause and Continue {#pause-and-continue}
 
 <Showcase image="/img/mavcraft/flight-controls-paused.webp" alt="The Flight controls row while a vehicle is paused: the Pause button has changed to an orange Continue button with a play icon, followed by the altitude button showing 42 m and the speed button showing 6.5 m/s" reverse>
 
@@ -46,7 +46,7 @@ Pause asks for a second click by default. You can change that in **Edit flight c
 
 </Showcase>
 
-## Change altitude
+## Change altitude {#change-altitude}
 
 <Showcase image="/img/mavcraft/flight-controls-altitude.webp" alt="The Change altitude panel: a Now 42 m readout, a minus button, a field with 42 and the unit m, a plus button, the line Above home, and an orange button reading Go to 42 m" >
 
@@ -58,7 +58,7 @@ Altitude can also be set to step by a fixed amount with each click, instead of o
 
 </Showcase>
 
-## Change speed
+## Change speed {#change-speed}
 
 <Showcase image="/img/mavcraft/flight-controls-speed.webp" alt="The Ground speed panel: a Now 6.5 m/s readout, a minus button, a field with 7 and the unit m/s, a plus button, and an orange button reading Set 7 m/s" reverse>
 
@@ -68,23 +68,23 @@ A speed change is taken only in Auto or Guided. In any other mode, the preview w
 
 </Showcase>
 
-## Radius (planes)
+## Radius (planes) {#radius-planes}
 
 The **Radius** button appears for planes only. It sets the circle radius that planes fly when they loiter, in Loiter, Guided, Return and mission loiters. Set it before takeoff too.
 
-## Orbit here
+## Orbit here {#orbit-here}
 
 **Orbit here** is not on the row. Right-click a point on the map and choose **Orbit here…**. A card asks for the radius, the direction, the speed and the altitude, and a circle on the map shows the orbit, which you can drag to resize it.
 
 Only vehicles that can circle a point offer it. For a copter, the throttle stick still climbs and descends in circle mode, so keep it centred while the vehicle orbits. The preview says when a vehicle flies to the centre in Guided first and then out to the circle.
 
-## Abort landing
+## Abort landing {#abort-landing}
 
 **Abort landing** appears only while the active vehicle flies the landing part of a mission. It is a go-around: the vehicle climbs out to the landing's abort altitude and flies the landing again. It asks for a second click by default.
 
 The button shows only for vehicles that can go around, such as ArduPlane and QuadPlane.
 
-## Resume mission
+## Resume mission {#resume-mission}
 
 **Resume mission** is a card on the Fly view. It appears after a mission has stopped, for example after Return, Land, or a disarm, and it tracks where the vehicle stopped:
 
