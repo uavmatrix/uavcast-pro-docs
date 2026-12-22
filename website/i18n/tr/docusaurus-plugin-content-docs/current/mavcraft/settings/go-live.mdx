@@ -1,0 +1,145 @@
+---
+title: "MavCraft GCS ile drone videosunu YouTube, Twitch veya Facebook'ta canlı yayınlayın"
+description: "YouTube yayın anahtarınızı nerede bulacağınız, MavCraft GCS'de nereye yapıştıracağınız ve HUD'lu videoyla nasıl yayına geçeceğiniz. Twitch, Facebook, her RTMP sunucusu ve SRT de anlatılıyor."
+sidebar_position: 1
+sidebar_label: "Yayına geç"
+---
+
+# Yayına geç
+
+**Yayına geç**, drone'un videosunu üzerinde HUD ile birlikte doğrudan MavCraft'tan YouTube, Twitch, Facebook, kendi sunucunuza ya da bir yayın alıcısına gönderir. OBS ya da başka bir programa ihtiyacınız yok.
+
+Sağ kenardaki **Video** sekmesini açın ve **Yayına geç** bölümünü açın.
+
+## YouTube'a yayın yapın {#youtube}
+
+YouTube'dan tek bir şeye ihtiyacınız var: **yayın anahtarınız**. Bu anahtar, videonun hangi kanala ait olduğunu YouTube'a söyler.
+
+### 1. Yayın anahtarını kopyalayın {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="YouTube Studio'da yayın anahtarının yeri." />
+
+1. MavCraft'ta, Yayına geç bölümündeki **YouTube Studio'yu aç** seçeneğine tıklayın ve kanalınızda oturum açın.
+2. Sağ üstteki **Oluştur** seçeneğine, ardından **Canlı yayın** seçeneğine tıklayın.
+3. Soldaki menüde **Yayın** seçeneğine tıklayın. İlk kez yapıyorsanız **Yayın oluştur** seçeneğine tıklayıp bir başlık verin.
+4. **Yayın anahtarı** yanındaki **Kopyala** seçeneğine tıklayın.
+
+Bu sayfada yayın URL'sine ihtiyacınız yok. MavCraft, YouTube'un adresini zaten bilir ve videoyu şifreli olarak gönderir.
+
+:::note Bu kanalda ilk kez mi yayın yapıyorsunuz?
+YouTube'un canlı yayını açması **24 saate kadar** sürebilir ve kanalın doğrulanmış olması gerekir. Bunu, ihtiyacınız olacak günden bir gün önce yapın. Ayrıntılar için YouTube Yardım'daki [Canlı yayına başlama](https://support.google.com/youtube/answer/2474026) sayfasına bakın.
+:::
+
+### 2. MavCraft'a yapıştırın ve yayına geçin {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Yayına geç bölümünde beş numaralı işaret: Yayın hedefi YouTube olarak ayarlı, Yayın anahtarı alanı noktalarla dolu, Gönder Video + HUD olarak ayarlı, bit hızı ve turuncu Yayına geç düğmesi">
+
+1. **Yayın hedefi** seçeneğini **YouTube** olarak ayarlayın.
+2. Anahtarı **Yayın anahtarı** alanına yapıştırın ve **Enter** tuşuna basın. Anahtar bu bilgisayarın anahtar zincirine kaydedilir, bu yüzden bunu yalnızca bir kez yapmanız gerekir.
+3. **Gönder** seçeneğinde ne gönderileceğini seçin. Genellikle **Video + HUD** seçilir.
+4. İlk denemede boyutu ve bit hızını olduğu gibi bırakın. Bkz. [Görüntü kalitesi](#quality).
+5. **Yayına geç** seçeneğine tıklayın.
+
+</Showcase>
+
+### 3. Yayında olduğunuzu kontrol edin {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Yayın sırasında Yayına geç bölümünün alt kısmı: Yayını durdur düğmesi ve kırmızı nokta, Canlı, 1280×720, 30 fps, 4.1 Mbit/s, GPU kodlayıcı, ses açık satırı" reverse>
+
+Düğmenin altındaki satırda, YouTube videoyu kabul ettiğinde **Canlı** yazar. Bu birkaç saniye sürer.
+
+Hangi sayfada olursanız olun üst çubukta, yayında geçen süreyle birlikte kırmızı bir **CANLI** etiketi kalır. Böylece yayının açık olduğunu asla unutmazsınız. Bu ayarlara dönmek için etikete tıklayın.
+
+![Üst çubukta yayında geçen süreyle birlikte CANLI etiketi](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio görüntüyü birkaç saniye sonra gösterir. Yayınınız için **Otomatik başlat** kapalıysa, YouTube Studio'da da **Yayını başlat** düğmesine basın.
+
+İşiniz bittiğinde MavCraft'ta **Yayını durdur** seçeneğine tıklayın.
+
+:::tip Önce özel olarak deneyin
+Bir testten önce YouTube Studio'da yayını **Özel** ya da **Liste dışı** olarak ayarlayın. İzleyiciler HUD'un gösterdiği her şeyi görür.
+:::
+
+:::warning Yayın anahtarını gizli tutun
+Anahtarınıza sahip olan herkes kanalınıza yayın yapabilir. MavCraft kayıtlı bir anahtarı hiçbir zaman göstermez ve anahtar ayar dosyalarına ya da günlüklere asla yazılmaz. Anahtar sızdıysa, örneğin bir ekran görüntüsünde, YouTube Studio'da yanındaki **Sıfırla** seçeneğine tıklayın ve yeni anahtarı MavCraft'a yapıştırın.
+:::
+
+## Twitch, Facebook ve diğer RTMP sunucuları {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Yayına geç bölümünde Yayın hedefi RTMP olarak ayarlı, rtmps://live.example.com/app ile başlayan bir sunucu adresi ve noktalarla gösterilen bir yayın anahtarı">
+
+1. **Yayın hedefi** seçeneğini **RTMP** olarak ayarlayın.
+2. Aşağıdaki tablodan **Sunucu** adresini yazın.
+3. **Yayın anahtarı** alanına anahtarı yapıştırın ve **Enter** tuşuna basın.
+4. **Yayına geç** seçeneğine tıklayın.
+
+Size sonunda anahtarı bulunan tek ve uzun bir adres verildiyse, tamamını **Sunucu** alanına yapıştırın. MavCraft anahtarı kendi alanına taşır.
+
+</Showcase>
+
+| Hizmet | Sunucu | Anahtarı nerede bulursunuz |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | Anahtarın yanında gösterilen **Server URL** | Live Producer › Streaming software |
+| Vimeo, Wowza ve diğerleri | Etkinliğin ayarlarındaki RTMP veya RTMPS adresi | Aynı sayfa |
+| Kendi MediaMTX veya nginx-rtmp sunucunuz | `rtmp://192.168.1.10/live` | İstediğiniz bir ad, örneğin `drone` |
+
+Hizmet seçeneği sunuyorsa `rtmps://` ile başlayan bir adres seçin. Bu durumda video iletim sırasında şifrelenir.
+
+## SRT, komuta merkezi veya yayıncı için {#srt}
+
+SRT, kayıp videoyu yeniden gönderir; bu nedenle zayıf bir ağda RTMP'ye göre daha iyi dayanır. Alıcı bunu istediğinde kullanın.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Yayına geç bölümünde Yayın hedefi SRT olarak ayarlı, sunucu 203.0.113.5:9000, yayın kimliği ve parola noktalarla gösterilir, gecikme 200 ms" reverse>
+
+1. **Yayın hedefi** seçeneğini **SRT** olarak ayarlayın.
+2. **Sunucu** alanına alıcının ana makine adını ve bağlantı noktasını yazın, örneğin `203.0.113.5:9000`.
+3. Size verildiyse **Yayın kimliği** ve **Parola** alanlarını doldurun. Parola 10 ila 79 karakter uzunluğundadır ve yayını şifreler.
+4. **Gecikme** değerini ayarlayın. Alıcıya olan gidiş-dönüş süresinin yaklaşık dört katını kullanın; ağ zayıfsa bu değeri artırın. İyi bir başlangıç 200 ms'dir.
+5. **Yayına geç** seçeneğine tıklayın.
+
+</Showcase>
+
+**Sunucu** alanına tüm bir SRT adresini de yapıştırabilirsiniz. MavCraft diğer alanları bu adresten doldurur:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Kendi ağınızdaki [MediaMTX](https://mediamtx.org) ile test etmek için sunucuyu `192.168.1.10:8890`, yayın kimliğini `publish:drone` olarak kullanın. İzlemek için bir tarayıcıda `http://192.168.1.10:8888/drone` adresini açın.
+
+## Görüntü kalitesi {#quality}
+
+| İnternet bağlantınız | Boyut | Kare hızı | Bit hızı |
+| --- | --- | --- | --- |
+| Zayıf 4G, yükleme yaklaşık 3 Mbit/s | 480p | 25 | 1500 kbit/s |
+| Normal 4G veya 5G, yükleme 6 Mbit/s veya daha fazla | 720p | 30 | 4000 kbit/s (varsayılan) |
+| Hızlı, yükleme 12 Mbit/s veya daha fazla | 1080p | 30 | 8000 kbit/s |
+
+Bunlar iyi başlangıç değerleridir. Yükleme hızınız bit hızının yaklaşık bir buçuk katı olmalıdır, çünkü bağlantı hiçbir zaman sabit değildir. YouTube'un kendi [önerilen bit hızları](https://support.google.com/youtube/answer/2853702) listesi vardır.
+
+- **Gönder:** **Video + HUD** cihazları videonun üzerine çizer. **Yalnızca HUD** cihazları kamera görüntüsü olmadan gönderir. **Yalnızca video**, kameranın kendi yayınını olduğu gibi iletir; bu neredeyse hiç işlemci gücü kullanmaz.
+- **HUD:** Yayında **Tam** ya da **Asgari** cihazlar. Bu, kendi ekranınızı değiştirmez.
+- **Ses:** Ana videonun sesini gönderir; kendi hoparlörleriniz kapalı olsa bile. Yayındayken değiştirebilirsiniz.
+
+Yayında olduğunuz sürece diğer ayarlar kilitlidir. Değiştirmek için yayını durdurun.
+
+## Çalışmazsa {#troubleshooting}
+
+| Mesaj | Ne yapmalı |
+| --- | --- |
+| **Video bekleniyor** | Ana video henüz oynamıyor. [Video › Kaynak](./video.mdx#source) bölümünden başlatın. |
+| **Sunucu yayını reddetti. Yayın anahtarını kontrol edin** | Anahtarı yeniden kopyalayın. Bunun bu kanalın anahtarı olduğundan ve sıfırlanmadığından emin olun. |
+| **Sunucu bağlantıyı sürekli kapatıyor** | Anahtar yanlış ya da bu kanal için canlı yayın henüz açık değil. |
+| **Sunucunun adı bulunamadı** veya **Sunucuya ulaşılamıyor** | Sunucu adresini ve bu bilgisayarın internet bağlantısını kontrol edin. Bazı şirket ağları 1935 numaralı bağlantı noktasını (RTMP) engeller. Bir `rtmps://` adresi deneyin. |
+| **İnternet bağlantısı yetişemiyor** | Önce **Bit hızını**, sonra **Boyutu** düşürün. |
+| **Bu bilgisayar yayını yeterince hızlı çizemiyor** | **Boyutu** ya da **Kare hızını** düşürün veya **Yalnızca video** seçeneğini kullanın. |
+| **Alıcı yanıt vermiyor** (SRT) | Adresi kontrol edin; alıcının çalıştığını ve o UDP bağlantı noktasını dinlediğini doğrulayın. |
+| **Yanlış parola ya da yalnızca bir taraf parola kullanıyor** (SRT) | Her iki tarafa aynı parolayı yazın veya her iki tarafta da boş bırakın. |
+| **Yeniden bağlanılıyor** | Bağlantı koptu. MavCraft kendi kendine denemeye devam eder. |
+
+[Demo](../connections.mdx#demo) yayını yaptığınızda HUD üzerinde **DEMO** yazar; böylece kimse bunu gerçek bir uçuş sanmaz.
+
+Videonun bunun yerine kendi ağınızdaki bir programa gönderilmesi için bkz. [HUD çıkışı](./hud-output.mdx).

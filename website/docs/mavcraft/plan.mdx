@@ -13,7 +13,7 @@ The Plan view is where you build a mission: the waypoints, takeoff, land and ret
 MavCraft GCS is in alpha. Check every mission on the map and in the list before you write it, and test it in the simulator first.
 :::
 
-## Overview
+## Overview {#overview}
 
 <Showcase image="/img/mavcraft/plan-overview.webp" alt="The Plan view: the map at the top with a six-item mission drawn over satellite imagery of Mestia, Georgia, and the mission list in a panel below it, with the Write button and the Mission, Fence and Rally tabs in the toolbar">
 
@@ -23,7 +23,7 @@ You can plan without a vehicle. Add, move and save waypoints with nothing connec
 
 </Showcase>
 
-## Create a mission
+## Create a mission {#create-a-mission}
 
 - **Add a waypoint:** click the map. The waypoint goes at the end of the mission, at the default altitude and frame set in the toolbar.
 - **Add other items:** use **+Takeoff**, **+Waypoint**, **+Land** or **+RTL** in the toolbar, or use the **+** button on a row to add an item after it.
@@ -33,7 +33,7 @@ You can plan without a vehicle. Add, move and save waypoints with nothing connec
 
 Home always stays first. A waypoint at 0° 0° has no position: MavCraft marks it as such, because ArduPilot would fly it as "where the vehicle is now". Click that row's marker, then drag it to the place you want.
 
-## Write the mission to the vehicle
+## Write the mission to the vehicle {#write-the-mission-to-the-vehicle}
 
 <Showcase image="/img/mavcraft/plan-mission-list.webp" alt="Close-up of the mission list rows, with the Written to Vehicle 1 chip, Read and Write buttons above them, and the Command, P1 to P4, Lat, Lon and Alt columns" reverse>
 
@@ -53,7 +53,7 @@ The chip next to the buttons says what the vehicle has:
 
 </Showcase>
 
-## Start a mission
+## Start a mission {#start-a-mission}
 
 Start the written mission from the **Actions** section of the **Vehicle** drawer on the Fly view. Start mission asks you to confirm before it runs. **Arm and start mission** arms the vehicle first if it is not armed.
 
@@ -62,7 +62,7 @@ Start the written mission from the **Actions** section of the **Vehicle** drawer
 - **Change speed:** the Fly view can change the cruise speed in flight. ArduPlane takes it in AUTO, GUIDED or AVOID_ADSB. Copter takes it in AUTO, GUIDED, RTL, FOLLOW or AVOID_ADSB. A jump of 5 m/s or more up asks you to confirm.
 - **Orbit here:** right-click a point on the map and choose **Orbit here…** to set its radius, direction, speed and altitude. It needs a flying vehicle that can orbit.
 
-## Mission stats
+## Mission stats {#mission-stats}
 
 The item count at the end of the toolbar opens the mission stats panel (its tooltip reads "Show mission stats"). It works out what the mission takes before you fly it.
 
@@ -77,10 +77,10 @@ The heights above the ground need terrain elevation, set under **Map settings**.
 
 </Showcase>
 
-## Survey, fence and rally
+## Survey, fence and rally {#survey-fence-and-rally}
 
 - **+Survey:** adds a survey pattern. **Grid** flies lanes back and forth over an area. **Corridor** flies lanes along a road, river or power line. **Structure** flies rings around a building or tower, layer by layer. A vehicle type that cannot fly survey missions shows these options as unavailable.
-- **Fence:** the **Fence** tab draws keep-in and keep-out areas and circles. Keep-in areas are where the vehicle must stay. Keep-out areas are where it must not go. Set what the vehicle does at the fence in the **Safety** drawer. See [Settings drawers](./settings.mdx).
+- **Fence:** the **Fence** tab draws keep-in and keep-out areas and circles. Keep-in areas are where the vehicle must stay. Keep-out areas are where it must not go. Set what the vehicle does at the fence in the **Safety** drawer. See [Settings drawers](./settings/index.mdx).
 - **Rally:** the **Rally** tab adds rally points. Click the map to place each one.
 
 <Showcase image="/img/mavcraft/plan-fence-tab.webp" alt="The Fence tab of the Plan toolbar, with Read and Write buttons, the four buttons Keep-in area, Keep-in circle, Keep-out area and Keep-out circle, and the message that no zones are set yet">
@@ -89,6 +89,6 @@ The Fence and Rally tabs have their own **Read**, **Write**, **Load** and **Save
 
 </Showcase>
 
-## Cache this mission for offline use
+## Cache this mission for offline use {#cache-this-mission-for-offline-use}
 
 **Cache this mission** (the cloud icon in the toolbar) downloads the map tiles and terrain around the mission, so you can fly it without internet. A dot on the button shows whether the area is cached (green) or partly cached (amber). The offline preflight item, under **Plan › Cache this mission**, lists what is missing.

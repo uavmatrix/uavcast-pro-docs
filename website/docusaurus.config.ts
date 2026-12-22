@@ -39,9 +39,11 @@ function docFiles(dir: string): string[] {
     .map((f) => f.split(path.sep).join('/'));
 }
 
-// MavCraft GCS docs are English-only for now, so they don't count toward the
-// completeness gate that decides which locales are published.
-const SOURCE_DOCS = docFiles(path.join(__dirname, 'docs')).filter((f) => !f.startsWith('mavcraft/'));
+// The MavCraft plugin developer guide and the pages of single plugins are
+// English-only, so they don't count toward the completeness gate that decides
+// which locales are published. All other MavCraft pages are translated.
+const ENGLISH_ONLY = ['mavcraft/plugins/developers/', 'mavcraft/plugins/rain-watch.mdx'];
+const SOURCE_DOCS = docFiles(path.join(__dirname, 'docs')).filter((f) => !ENGLISH_ONLY.some((p) => f.startsWith(p)));
 
 /**
  * Source docs that have no translation for this locale yet. A file that is
@@ -75,6 +77,14 @@ function readingMinutes(source: string): number {
   return Math.max(1, Math.round(words / 220 + cjk / 400));
 }
 
+/**
+ * Pictures of an app that itself is translated can exist per language:
+ * i18n/<path>/static/img/... replaces the English file at the same path in
+ * static/. The first folder wins. Docusaurus sets the locale before it loads
+ * this file, once for each language it builds.
+ */
+const localeStatic = `i18n/${LOCALES[process.env.DOCUSAURUS_CURRENT_LOCALE as Locale]?.path ?? DEFAULT_LOCALE}/static`;
+
 const config: Config = {
   title: 'UAVmatrix Docs',
   titleDelimiter: '|',
@@ -83,6 +93,7 @@ const config: Config = {
   favicon: 'img/favicon.ico',
   url: SITE_URL,
   baseUrl: '/',
+  staticDirectories: [...(fs.existsSync(path.join(__dirname, localeStatic)) ? [localeStatic] : []), 'static'],
   trailingSlash: true,
   organizationName: 'uavmatrix',
   projectName: 'uavcast-pro-docs',

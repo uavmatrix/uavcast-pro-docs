@@ -11,7 +11,7 @@ Rain watch shows the rain forecast for the next two hours at the place where the
 
 MavCraft's own weather card shows hourly forecasts. Rain watch uses the 15-minute forecast from [Open-Meteo](https://open-meteo.com/) instead.
 
-## At a glance
+## At a glance {#at-a-glance}
 
 | | |
 | --- | --- |
@@ -25,7 +25,7 @@ MavCraft's own weather card shows hourly forecasts. Rain watch uses the 15-minut
 | **Languages** | English, Norwegian Bokmål (`nb`) and German (`de`) for the store text and gadget name |
 | **Source** | [examples/rain-watch](https://github.com/uavmatrix/mavcraft-plugins/tree/main/examples/rain-watch) in the plugin registry |
 
-## What it does
+## What it does {#what-it-does}
 
 - **Forecast.** It asks Open-Meteo for precipitation in 15-minute steps for the next two hours and 15 minutes, at the drone's latitude and longitude. A step with at least 0.1 mm counts as rain.
 - **Where the drone is.** It waits for the drone's position. Without a position it shows **Waiting for the drone's position**.
@@ -36,16 +36,16 @@ MavCraft's own weather card shows hourly forecasts. Rain watch uses the 15-minut
 
 The forecast data is from Open-Meteo under CC BY 4.0. Its free tier is for non-commercial use, and commercial use needs an Open-Meteo plan.
 
-## Install
+## Install {#install}
 
 1. Open **Plugins** from the left rail.
 2. Pick **Rain watch** under **By UAVmatrix**. It carries the **official** badge.
 3. Click **Install** and agree to its five permissions.
 4. Open the Fly view, choose **Gadget** and pick **Rain watch**.
 
-There is no community warning to tick, because the plugin is official. For how permissions and labels work, see [Plugins](./index.mdx).
+There is no community warning to tick, because the plugin is official. For how permissions and labels work, see [Plugins](/mavcraft/plugins/index.mdx).
 
-## What it asks for
+## What it asks for {#what-it-asks-for}
 
 | Permission | Why Rain watch needs it |
 | --- | --- |
@@ -55,7 +55,7 @@ There is no community warning to tick, because the plugin is official. For how p
 | `notify` | Shows the rain warning. |
 | `storage` | Keeps the last forecast and the last warning. |
 
-## The manifest
+## The manifest {#the-manifest}
 
 This is the `plugin.toml` from the registry, with its comments shortened. Each field is explained in [plugin.toml](./developers/manifest.mdx).
 
@@ -87,7 +87,7 @@ name = "Regnvakt"
 gadgets = { rain = "Regnvakt" }
 ```
 
-## The listing
+## The listing {#the-listing}
 
 The registry lists Rain watch in `plugins/com.uavmatrix.rain-watch/listing.json`. Because it lives in the registry repository itself, its source is built from that repository rather than from a pinned commit in another repository:
 
@@ -103,7 +103,7 @@ The registry lists Rain watch in `plugins/com.uavmatrix.rain-watch/listing.json`
 }
 ```
 
-## How the code calls MavCraft
+## How the code calls MavCraft {#how-the-code-calls-mavcraft}
 
 `main.js` uses the SDK for everything. These are the calls that match the permissions above:
 
@@ -123,8 +123,8 @@ mc.gadget.setConfig({ lead: 30 });
 
 The forecast logic lives in `rain.js`, which has no MavCraft calls in it, so `rain.test.js` can run it with `node --test`.
 
-## Related
+## Related {#related}
 
-- [Plugins](./index.mdx): install, labels, signing and permissions.
-- [Agent control (MCP)](./agent-control.mdx): the other official plugin, which lets AI agents fly simulators.
+- [Plugins](/mavcraft/plugins/index.mdx): install, labels, signing and permissions.
+- [Agent control (MCP)](/mavcraft/plugins/agent-control.mdx): the other official plugin, which lets AI agents fly simulators.
 - [Build a plugin](./developers/index.mdx): how Rain watch is put together and how to write your own.

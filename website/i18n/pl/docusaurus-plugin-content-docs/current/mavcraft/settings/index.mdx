@@ -1,0 +1,94 @@
+---
+title: "Ustawienia MavCraft GCS: opis wszystkich paneli i sekcji"
+description: "Co robi każdy panel ustawień MavCraft GCS, z przewodnikiem obrazkowym dla każdej sekcji: pojazd, wyjścia, przed lotem, bezpieczeństwo, alarmy, wideo, transmisja na żywo, mapa i ustawienia aplikacji."
+sidebar_label: "Panele ustawień"
+---
+
+# Panele ustawień
+
+Ustawienia otwierają się w panelach. Panele pojazdu znajdują się przy **prawej krawędzi** widoku Lot, z jedną kartą na panel. Panele aplikacji znajdują się w **lewym pasku**. Każde ustawienie jest w zasięgu trzech kliknięć.
+
+![Panel pojazdu otwarty po prawej stronie widoku Lot](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Transmituj na żywo" description="Transmisja na YouTube, Twitch, Facebook lub do odbiornika SRT, krok po kroku." />
+  <Card href="/mavcraft/settings/video/" title="Wideo" description="Znajdź strumień, nałóż HUD na obraz, ustaw dekodowanie i nagrania." />
+  <Card href="/mavcraft/settings/hud-output/" title="Wyjście HUD" description="Wyślij wideo z HUD do OBS, VLC lub innej stacji naziemnej." />
+  <Card href="/mavcraft/settings/vehicle/" title="Pojazd, Wyjścia i Przed lotem" description="Uzbrajanie, zmiana trybu, ruch serwami i przekaźnikami oraz lista kontrolna." />
+  <Card href="/mavcraft/settings/safety/" title="Bezpieczeństwo" description="Co pojazd robi przy niskim poziomie baterii lub utracie łącza, oraz geofencing." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Alarmy" description="Wyskakujące okna, głos, poziomy ostrzeżeń i własne reguły ostrzeżeń." />
+  <Card href="/mavcraft/settings/map/" title="Mapa" description="Dostawcy map, widok 3D, mapy offline i klucze API." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Nakładki na mapie" description="Przestrzeń powietrzna, pogoda, ruch lotniczy, etykiety i linie kierunku." />
+  <Card href="/mavcraft/settings/app/" title="Aplikacja, Logi i Pomoc" description="Motyw, język, jednostki, aktualizacje, logi lotów i diagnostyka." />
+</CardGrid>
+
+## Korzystanie z panelu {#using-a-drawer}
+
+- **Otwórz** panel, klikając jego kartę. Kliknij kartę ponownie albo naciśnij **Esc**, aby go zamknąć. Kliknięcie poza nieprzypiętym panelem też go zamyka.
+- **Przypnij** panel ikoną pinezki, aby był otwarty, gdy korzystasz z mapy.
+- **Zmień szerokość** panelu, przeciągając jego wewnętrzną krawędź. Kliknij krawędź dwukrotnie, aby przywrócić domyślną szerokość.
+- **Zwiń wszystko** albo **Rozwiń wszystko** sekcje dwiema ikonami na górze panelu ustawień.
+- **Czytaj dalej** w otwartej sekcji otwiera przewodnik po tej sekcji w przeglądarce.
+- Ostrzeżenie w panelu jest wyświetlane na jego górze, z przyciskiem prowadzącym do panelu, który je naprawia.
+
+:::tip
+Naciśnij **Ctrl+K** (**⌘K** na Macu) i wpisz, czego szukasz. Wyszukiwarka znajduje ustawienia po nazwie i otwiera właściwy panel oraz sekcję.
+:::
+
+## Pojazd {#vehicle}
+
+Karta **Pojazd** dotyczy pojazdu przed Tobą: uzbrajania, startu, powrotu, lądowania i zmiany trybu lotu, sprawdzania jego stanu oraz otwierania stron konfiguracji. Zobacz [Pojazd](./vehicle.mdx).
+
+## Wyjścia {#outputs}
+
+Karta **Wyjścia** przesuwa serwa i przełącza przekaźniki ręcznie, na przykład dla chwytaka, światła lub wyzwalacza aparatu. Zobacz [Wyjścia](./vehicle.mdx#outputs).
+
+## Przed lotem {#preflight}
+
+Karta **Przed lotem** pokazuje listę kontrolną przed lotem, z kontrolami, które MavCraft wykonuje za Ciebie, i kontrolami, które odhaczasz samodzielnie. Zobacz [Przed lotem](./vehicle.mdx#preflight).
+
+## Bezpieczeństwo {#safety}
+
+Karta **Bezpieczeństwo** ustawia zabezpieczenia awaryjne: co zrobi pojazd, gdy bateria jest na niskim poziomie, gdy zgubi się sygnał radia lub stacji naziemnej albo gdy dotrze do granicy geofencingu. Zobacz [Bezpieczeństwo](./safety.mdx).
+
+## Alarmy {#messages-and-alerts}
+
+Karta **Alarmy** określa, jak dowiadujesz się o problemach: wyskakujące okna, głos, poziomy ostrzeżeń i Twoje własne reguły. Zobacz [Alarmy](./messages-and-alerts.mdx).
+
+## Wideo {#video}
+
+Karta **Wideo** określa, skąd pochodzi obraz oraz jak jest pokazywany, nagrywany i wysyłany dalej.
+
+- [Wideo](./video.mdx): źródło, HUD nad obrazem, dekodowanie i nagrania.
+- [Transmituj na żywo](./go-live.mdx): transmisja na YouTube, Twitch, Facebook lub do odbiornika SRT.
+- [Wyjście HUD](./hud-output.mdx): wysyłanie obrazu z HUD do innych programów.
+
+## Mapa {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Panel Mapa z zamkniętymi sekcjami" reverse>
+
+Karta **Mapa** steruje mapą i tym, co na niej jest rysowane.
+
+- [Mapa](./map.mdx): dostawca, widok 3D, wizja syntetyczna, mapy offline, klucze API i pamięć podręczna kafelków.
+- [Nakładki na mapie](./map-overlays.mdx): przestrzeń powietrzna, pogoda, pasek telemetrii, linie kierunku, etykiety, ruch lotniczy, domyślne ustawienia planowania i okienko informacji o kursorze.
+
+</Showcase>
+
+## Status {#status}
+
+Karta **Status** wyświetla wszystkie wartości na żywo, które wysyła pojazd. Oznacz wartość gwiazdką, aby dodać ją do gadżetu **Szybkie wartości**, albo dodaj ją z poziomu samego gadżetu. Zobacz [Gadżety](../gadgets.mdx#quick-values).
+
+## Udostępnianie {#share}
+
+Karta **Udostępnij** tworzy prywatny, szyfrowany od końca do końca link internetowy do tej mapy i wybranych pojazdów. Każdy, kto ma link, może oglądać w przeglądarce, ale nikt oglądający nie może niczym sterować. Wybierasz tytuł, pojazdy, co udostępniać, jakość wideo, jak długo link jest ważny i ilu osobom wolno oglądać.
+
+Zobacz [Link udostępniania i prywatność](../share.mdx), aby dowiedzieć się, jak to działa i co jest, a czego nie jest przechowywane.
+
+## Panele aplikacji {#app-drawers}
+
+Lewy pasek zawiera panele ogólne dla całej aplikacji.
+
+- **Połączenia:** otwierane ze znacznika połączenia na górnym pasku. Zobacz [Połączenia](../connections.mdx).
+- **Logi:** logi lotów na tym komputerze, z odtwarzaniem. Zobacz [Logi](./app.mdx#logs).
+- **Aplikacja:** motyw, język, jednostki, wtyczki, aktualizacje i [asystent AI](../ai-assistant.mdx). Zobacz [Aplikacja](./app.mdx).
+- **Pomoc:** diagnostyka dla wsparcia, linki i skróty klawiszowe. Zobacz [Pomoc](./app.mdx#help).

@@ -1,0 +1,145 @@
+---
+title: "Transmituj wideo z drona na YouTube, Twitch lub Facebook dzięki MavCraft GCS"
+description: "Gdzie znaleźć klucz transmisji YouTube, gdzie wkleić go w MavCraft GCS i jak rozpocząć transmisję z HUD nad obrazem. Także Twitch, Facebook, dowolny serwer RTMP i SRT."
+sidebar_position: 1
+sidebar_label: "Transmituj na żywo"
+---
+
+# Transmituj na żywo
+
+**Transmituj na żywo** wysyła obraz z drona, z nałożonym HUD, prosto z MavCraft na YouTube, Twitch, Facebook, na Twój własny serwer albo do odbiornika transmisji. Nie potrzebujesz OBS ani żadnego innego programu.
+
+Otwórz kartę **Wideo** na prawej krawędzi i rozwiń sekcję **Transmituj na żywo**.
+
+## Transmisja na YouTube {#youtube}
+
+Z YouTube potrzebujesz jednej rzeczy: **klucza transmisji**. Mówi on YouTube, do którego kanału należy obraz.
+
+### 1. Skopiuj klucz transmisji {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Miejsce klucza transmisji w YouTube Studio." />
+
+1. W MavCraft, w sekcji Transmituj na żywo, kliknij **Otwórz YouTube Studio** i zaloguj się na swój kanał.
+2. Kliknij **Create** w prawym górnym rogu, a potem **Go live**.
+3. Kliknij **Stream** w menu po lewej. Za pierwszym razem kliknij **Create stream** i nadaj mu tytuł.
+4. Obok **Stream key** kliknij **Copy**.
+
+Adres URL transmisji z tej strony nie jest potrzebny. MavCraft zna już adres YouTube i wysyła obraz zaszyfrowany.
+
+:::note Pierwszy raz na tym kanale?
+YouTube może potrzebować **do 24 godzin**, aby włączyć transmisje na żywo, a kanał musi być zweryfikowany. Zrób to dzień wcześniej, zanim będziesz tego potrzebować. Zobacz [Pierwsze kroki z transmisją na żywo](https://support.google.com/youtube/answer/2474026) w Pomocy YouTube.
+:::
+
+### 2. Wklej klucz w MavCraft i rozpocznij transmisję {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Sekcja Transmituj na żywo z pięcioma ponumerowanymi znacznikami: Transmituj do ustawione na YouTube, pole Klucz transmisji wypełnione kropkami, Wyślij ustawione na Wideo + HUD, przepływność i pomarańczowy przycisk Transmituj na żywo">
+
+1. Ustaw **Transmituj do** na **YouTube**.
+2. Wklej klucz w polu **Klucz transmisji** i naciśnij **Enter**. Klucz zostaje zapisany w pęku kluczy tego komputera, więc wystarczy zrobić to raz.
+3. Wybierz, co **Wyślij**. **Wideo + HUD** to typowy wybór.
+4. Na pierwszy raz zostaw rozmiar i przepływność bez zmian. Zobacz [Jakość obrazu](#quality).
+5. Kliknij **Transmituj na żywo**.
+
+</Showcase>
+
+### 3. Sprawdź, czy transmisja działa {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Dół sekcji Transmituj na żywo podczas transmisji: przycisk Zatrzymaj transmisję i wiersz z czerwoną kropką, Na żywo, 1280×720, 30 kl./s, 4,1 Mbit/s, koder GPU, dźwięk włączony" reverse>
+
+Wiersz pod przyciskiem pokazuje **Na żywo**, gdy YouTube przyjmie obraz. Trwa to kilka sekund.
+
+Czerwony znacznik **NA ŻYWO** z czasem transmisji zostaje na górnym pasku na każdej stronie, więc nie zapomnisz, że transmisja trwa. Kliknij go, aby wrócić do tych ustawień.
+
+![Znacznik NA ŻYWO z czasem transmisji na górnym pasku](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio pokaże obraz kilka sekund później. Jeśli dla Twojej transmisji jest wyłączony **automatyczny start**, naciśnij też **Go live** w YouTube Studio.
+
+Gdy skończysz, kliknij w MavCraft **Zatrzymaj transmisję**.
+
+:::tip Najpierw spróbuj prywatnie
+Przed testem ustaw transmisję na **Private** lub **Unlisted** w YouTube Studio. Widzowie zobaczą wszystko, co pokazuje HUD.
+:::
+
+:::warning Zachowaj klucz transmisji w tajemnicy
+Każdy, kto ma Twój klucz, może nadawać na Twój kanał. MavCraft nigdy nie pokazuje zapisanego klucza i nigdy nie zapisuje go w plikach ustawień ani w logach. Jeśli klucz wyciekł, na przykład na zrzucie ekranu, kliknij obok niego **Reset** w YouTube Studio i wklej nowy w MavCraft.
+:::
+
+## Twitch, Facebook i inne serwery RTMP {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Sekcja Transmituj na żywo z ustawieniem Transmituj do na RTMP, adresem serwera zaczynającym się od rtmps://live.example.com/app i kluczem transmisji pokazanym kropkami">
+
+1. Ustaw **Transmituj do** na **RTMP**.
+2. Wpisz adres **Serwer** z tabeli poniżej.
+3. Wklej **Klucz transmisji** i naciśnij **Enter**.
+4. Kliknij **Transmituj na żywo**.
+
+Jeśli dostałeś jeden długi adres z kluczem na końcu, wklej cały w polu **Serwer**. MavCraft przeniesie klucz do jego własnego pola.
+
+</Showcase>
+
+| Usługa | Serwer | Gdzie znaleźć klucz |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | **Server URL** pokazany obok klucza | Live Producer › Streaming software |
+| Vimeo, Wowza i inne | Adres RTMP lub RTMPS w ustawieniach wydarzenia | Ta sama strona |
+| Twój własny serwer MediaMTX lub nginx-rtmp | `rtmp://192.168.1.10/live` | Dowolna nazwa, na przykład `drone` |
+
+Jeśli usługa ją oferuje, wybierz adres zaczynający się od `rtmps://`. Obraz będzie wtedy szyfrowany w drodze.
+
+## SRT, dla centrum dowodzenia lub nadawcy {#srt}
+
+SRT ponownie wysyła utracone fragmenty obrazu, dlatego lepiej radzi sobie ze słabą siecią niż RTMP. Używaj go, gdy odbiorca o to poprosi.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Sekcja Transmituj na żywo z ustawieniem Transmituj do na SRT: serwer 203.0.113.5:9000, identyfikator strumienia i hasło pokazane kropkami oraz opóźnienie 200 ms" reverse>
+
+1. Ustaw **Transmituj do** na **SRT**.
+2. W polu **Serwer** wpisz host i port odbiorcy, na przykład `203.0.113.5:9000`.
+3. Uzupełnij **Identyfikator strumienia** i **Hasło**, jeśli je dostałeś. Hasło ma od 10 do 79 znaków i szyfruje transmisję.
+4. Ustaw **Opóźnienie**. Użyj wartości około czterokrotności czasu odpowiedzi w obie strony (RTT) do odbiorcy, a przy słabej sieci więcej. 200 ms to dobry początek.
+5. Kliknij **Transmituj na żywo**.
+
+</Showcase>
+
+Możesz też wkleić cały adres SRT w pole **Serwer**. MavCraft uzupełni z niego pozostałe pola:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Aby przetestować w swojej sieci z [MediaMTX](https://mediamtx.org), użyj serwera `192.168.1.10:8890` i identyfikatora strumienia `publish:drone`. Następnie otwórz `http://192.168.1.10:8888/drone` w przeglądarce, aby oglądać.
+
+## Jakość obrazu {#quality}
+
+| Twoje łącze internetowe | Rozmiar | Liczba klatek | Przepływność |
+| --- | --- | --- | --- |
+| Słabe 4G, około 3 Mbit/s wysyłania | 480p | 25 | 1500 kbit/s |
+| Zwykłe 4G lub 5G, 6 Mbit/s wysyłania lub więcej | 720p | 30 | 4000 kbit/s (domyślna) |
+| Szybkie, 12 Mbit/s wysyłania lub więcej | 1080p | 30 | 8000 kbit/s |
+
+To dobre punkty wyjścia. Prędkość wysyłania powinna być około półtora raza większa niż przepływność, bo połączenie nigdy nie jest stabilne. YouTube ma własną listę [zalecanych przepływności](https://support.google.com/youtube/answer/2853702).
+
+- **Wyślij:** **Wideo + HUD** rysuje wskaźniki na obrazie. **Tylko HUD** wysyła same wskaźniki, bez obrazu z kamery. **Tylko wideo** przekazuje strumień kamery bez zmian, co zużywa prawie żadnego procesora.
+- **HUD:** **Pełny** albo **Minimalny** zestaw wskaźników w transmisji. Nie zmienia to Twojego ekranu.
+- **Dźwięk:** wysyła dźwięk głównego obrazu, nawet gdy Twoje głośniki są wyłączone. Możesz go przełączać w trakcie transmisji.
+
+Pozostałe ustawienia są zablokowane podczas transmisji. Aby je zmienić, zatrzymaj transmisję.
+
+## Gdy coś nie działa {#troubleshooting}
+
+| Komunikat | Co zrobić |
+| --- | --- |
+| **Oczekiwanie na wideo…** | Główny obraz jeszcze się nie odtwarza. Uruchom go w sekcji [Wideo › Źródło](./video.mdx#source). |
+| **Serwer odrzucił transmisję. Sprawdź klucz transmisji** | Skopiuj klucz ponownie. Upewnij się, że to klucz tego kanału i że nie został zresetowany. |
+| **Serwer ciągle zamyka połączenie** | Klucz jest błędny albo transmisje na żywo nie są jeszcze włączone dla kanału. |
+| **Nie znaleziono nazwy serwera** lub **Nie można połączyć się z serwerem** | Sprawdź adres serwera i połączenie internetowe tego komputera. Niektóre sieci firmowe blokują port 1935 (RTMP). Spróbuj adresu `rtmps://`. |
+| **Połączenie internetowe nie nadąża** | Obniż **Przepływność**, a potem **Rozmiar**. |
+| **Ten komputer nie nadąża z przygotowaniem transmisji** | Obniż **Rozmiar** albo **Liczbę klatek** lub użyj **Tylko wideo**. |
+| **Odbiornik nie odpowiada** (SRT) | Sprawdź adres oraz to, czy odbiornik działa i nasłuchuje na tym porcie UDP. |
+| **Złe hasło albo tylko jedna strona go używa** (SRT) | Wpisz to samo hasło po obu stronach albo zostaw pole puste po obu. |
+| **Ponowne łączenie** | Połączenie zostało utracone. MavCraft sam próbuje dalej. |
+
+Gdy transmitujesz [demo](../connections.mdx#demo), na HUD pojawia się znak **DEMO**, żeby nikt nie wziął go za prawdziwy lot.
+
+Aby zamiast tego wysłać obraz do programu w Twojej sieci, zobacz [Wyjście HUD](./hud-output.mdx).

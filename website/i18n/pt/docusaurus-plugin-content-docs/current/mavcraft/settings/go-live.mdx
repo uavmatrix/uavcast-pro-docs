@@ -1,0 +1,145 @@
+---
+title: "Transmita o vídeo do drone ao vivo para o YouTube, Twitch ou Facebook com o MavCraft GCS"
+description: "Onde encontrar a sua chave de transmissão do YouTube, onde colá-la no MavCraft GCS e como transmitir ao vivo com o HUD sobre o vídeo. Também Twitch, Facebook, qualquer servidor RTMP e SRT."
+sidebar_position: 1
+sidebar_label: "Transmitir ao vivo"
+---
+
+# Transmitir ao vivo
+
+**Transmitir ao vivo** envia o vídeo do drone, com o HUD desenhado por cima, direto do MavCraft para o YouTube, Twitch, Facebook, o seu próprio servidor ou um receptor de transmissão. Você não precisa do OBS nem de outro programa.
+
+Abra a aba **Vídeo** na borda direita e abra a seção **Transmitir ao vivo**.
+
+## Transmitir para o YouTube {#youtube}
+
+Você precisa de uma coisa do YouTube: a sua **chave de transmissão**. Ela informa ao YouTube a qual canal o vídeo pertence.
+
+### 1. Copie a chave de transmissão {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Onde fica a chave de transmissão no YouTube Studio." />
+
+1. No MavCraft, clique em **Abrir o YouTube Studio** na seção Transmitir ao vivo e entre no seu canal.
+2. Clique em **Criar** no canto superior direito e depois em **Transmitir ao vivo**.
+3. Clique em **Stream** no menu à esquerda. Na primeira vez, clique em **Create stream** e dê um título.
+4. Ao lado de **Chave de transmissão**, clique em **Copiar**.
+
+Você não precisa do URL de transmissão dessa página. O MavCraft já conhece o endereço do YouTube e envia o vídeo criptografado.
+
+:::note Primeira vez neste canal?
+O YouTube pode levar **até 24 horas** para liberar a transmissão ao vivo, e o canal precisa ser verificado. Faça isso um dia antes de precisar. Veja [Primeiros passos com transmissões ao vivo](https://support.google.com/youtube/answer/2474026) na Central de Ajuda do YouTube.
+:::
+
+### 2. Cole no MavCraft e transmita ao vivo {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="A seção Transmitir ao vivo com cinco marcas numeradas: Transmitir para definido como YouTube, o campo Chave de transmissão preenchido com pontos, Enviar definido como Vídeo + HUD, a taxa de bits, e o botão laranja Transmitir ao vivo">
+
+1. Defina **Transmitir para** como **YouTube**.
+2. Cole a chave em **Chave de transmissão** e pressione **Enter**. Ela fica salva no chaveiro deste computador, então você faz isso só uma vez.
+3. Escolha o que **Enviar**. **Vídeo + HUD** é a opção mais usada.
+4. Em um primeiro teste, mantenha o tamanho e a taxa de bits como estão. Veja [Qualidade da imagem](#quality).
+5. Clique em **Transmitir ao vivo**.
+
+</Showcase>
+
+### 3. Confirme que você está no ar {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="A parte de baixo da seção Transmitir ao vivo durante a transmissão: um botão Parar transmissão e uma linha com um ponto vermelho, Ao vivo, 1280×720, 30 fps, 4.1 Mbit/s, codificador GPU, som ligado" reverse>
+
+A linha abaixo do botão mostra **Ao vivo** quando o YouTube aceitou o vídeo. Isso leva alguns segundos.
+
+Um chip vermelho **AO VIVO** com o tempo no ar fica na barra superior em todas as páginas, para você nunca esquecer que a transmissão está ligada. Clique nele para voltar a estas configurações.
+
+![O chip AO VIVO com o tempo no ar na barra superior](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+O YouTube Studio mostra a imagem alguns segundos depois. Se o início automático estiver desligado para a sua transmissão, pressione também **Transmitir ao vivo** no YouTube Studio.
+
+Quando terminar, clique em **Parar transmissão** no MavCraft.
+
+:::tip Teste em privado primeiro
+Antes de um teste, defina a transmissão como **Privada** ou **Não listada** no YouTube Studio. Os espectadores veem tudo o que o HUD mostra.
+:::
+
+:::warning Mantenha a chave de transmissão em segredo
+Qualquer pessoa que tenha a sua chave pode transmitir para o seu canal. O MavCraft nunca mostra uma chave salva, e ela nunca é gravada em arquivos de configuração ou em logs. Se uma chave vazou, por exemplo em uma captura de tela, clique em **Redefinir** ao lado dela no YouTube Studio e cole a nova no MavCraft.
+:::
+
+## Twitch, Facebook e outros servidores RTMP {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="A seção Transmitir ao vivo com Transmitir para definido como RTMP, um endereço de servidor que começa com rtmps://live.example.com/app, e uma chave de transmissão mostrada com pontos">
+
+1. Defina **Transmitir para** como **RTMP**.
+2. Digite o endereço do **Servidor** da tabela abaixo.
+3. Cole a **Chave de transmissão** e pressione **Enter**.
+4. Clique em **Transmitir ao vivo**.
+
+Se você recebeu um endereço longo com a chave no final, cole tudo em **Servidor**. O MavCraft move a chave para o campo dela.
+
+</Showcase>
+
+| Serviço | Servidor | Onde encontrar a chave |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | O **URL do servidor** mostrado ao lado da chave | Live Producer › Streaming software |
+| Vimeo, Wowza e outros | O endereço RTMP ou RTMPS nas configurações do evento | A mesma página |
+| Seu próprio servidor MediaMTX ou nginx-rtmp | `rtmp://192.168.1.10/live` | Qualquer nome que você quiser, por exemplo `drone` |
+
+Escolha um endereço que comece com `rtmps://` quando o serviço oferecer. Assim o vídeo fica criptografado no caminho.
+
+## SRT, para uma central de comando ou emissora {#srt}
+
+O SRT reenvia o vídeo perdido, então lida melhor com uma rede ruim do que o RTMP. Use-o quando o receptor pedir.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="A seção Transmitir ao vivo com Transmitir para definido como SRT: servidor 203.0.113.5:9000, ID da transmissão e frase secreta mostrados com pontos, e latência de 200 ms" reverse>
+
+1. Defina **Transmitir para** como **SRT**.
+2. Em **Servidor**, digite o host e a porta do receptor, por exemplo `203.0.113.5:9000`.
+3. Preencha **ID da transmissão** e **Frase secreta** se elas tiverem sido enviadas para você. Uma frase secreta tem de 10 a 79 caracteres e criptografa a transmissão.
+4. Defina a **Latência**. Use cerca de quatro vezes o tempo de ida e volta até o receptor, e mais em uma rede ruim. 200 ms é um bom começo.
+5. Clique em **Transmitir ao vivo**.
+
+</Showcase>
+
+Você também pode colar um endereço SRT completo em **Servidor**. O MavCraft preenche os outros campos a partir dele:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Para testar com o [MediaMTX](https://mediamtx.org) na sua própria rede, use o servidor `192.168.1.10:8890` e o ID de transmissão `publish:drone`. Depois, abra `http://192.168.1.10:8888/drone` em um navegador para assistir.
+
+## Qualidade da imagem {#quality}
+
+| Sua conexão com a internet | Tamanho | Taxa de quadros | Taxa de bits |
+| --- | --- | --- | --- |
+| 4G fraco, cerca de 3 Mbit/s de envio | 480p | 25 | 1500 kbit/s |
+| 4G ou 5G normal, 6 Mbit/s de envio ou mais | 720p | 30 | 4000 kbit/s (o padrão) |
+| Rápida, 12 Mbit/s de envio ou mais | 1080p | 30 | 8000 kbit/s |
+
+Estes são bons pontos de partida. Sua velocidade de envio deve ser cerca de uma vez e meia a taxa de bits, porque a conexão nunca é estável. O YouTube tem a própria lista de [taxas de bits recomendadas](https://support.google.com/youtube/answer/2853702).
+
+- **Enviar:** **Vídeo + HUD** desenha os instrumentos sobre o vídeo. **Só HUD** envia os instrumentos sem a imagem da câmera. **Só vídeo** repassa a transmissão da própria câmera como ela é, o que usa quase nada de CPU.
+- **HUD:** **Completo** ou **Mínimo** para os instrumentos na transmissão. Isso não muda a sua própria tela.
+- **Som:** envia o som do vídeo principal, mesmo quando os seus próprios alto-falantes estão desligados. Você pode mudar isso enquanto está ao vivo.
+
+As outras configurações ficam bloqueadas enquanto você está ao vivo. Pare a transmissão para alterá-las.
+
+## Se não funcionar {#troubleshooting}
+
+| Mensagem | O que fazer |
+| --- | --- |
+| **Aguardando vídeo** | O vídeo principal ainda não está tocando. Inicie-o em [Vídeo › Fonte](./video.mdx#source). |
+| **O servidor recusou a transmissão. Verifique a chave de transmissão** | Copie a chave de novo. Confirme que é a chave deste canal e que ela não foi redefinida. |
+| **O servidor continua fechando a conexão** | A chave está errada, ou a transmissão ao vivo ainda não está liberada para o canal. |
+| **O nome do servidor não foi encontrado** ou **Não é possível acessar o servidor** | Verifique o endereço do servidor e a conexão com a internet deste computador. Algumas redes de empresas bloqueiam a porta 1935 (RTMP). Tente um endereço `rtmps://`. |
+| **A conexão com a internet não acompanha** | Diminua a **Taxa de bits** e, depois, o **Tamanho**. |
+| **Este computador não consegue gerar a transmissão com rapidez suficiente** | Diminua o **Tamanho** ou a **Taxa de quadros**, ou use **Só vídeo**. |
+| **O receptor não responde** (SRT) | Verifique o endereço e se o receptor está rodando e escutando nessa porta UDP. |
+| **Frase secreta incorreta, ou só um dos lados usa uma** (SRT) | Digite a mesma frase secreta nos dois lados, ou deixe-a vazia nos dois. |
+| **Reconectando** | A conexão foi perdida. O MavCraft continua tentando sozinho. |
+
+Quando você transmite a [demonstração](../connections.mdx#demo), o HUD recebe a marca **DEMO**, para que ninguém o confunda com um voo real.
+
+Para enviar a imagem para um programa da sua própria rede, veja [Saída do HUD](./hud-output.mdx).

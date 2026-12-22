@@ -1,0 +1,194 @@
+---
+title: "MavCraft GCS-agentbesturing: laat AI-agents simulators vliegen via MCP, met elk commando gecontroleerd"
+description: "Hoe agentbesturing van MavCraft GCS werkt: de Agent MCP-plug-in, een lokale MCP-server voor Claude Code, Claude Desktop en andere AI-agents, de configuratie van Claude Desktop, de HTTP-optie en het bearer-token, getypte acties in plaats van ruwe MAVLink, de commandocontrole, plannen met contracten, goedkeuringen, en waarom in deze alfa alleen simulators kunnen worden bestuurd."
+sidebar_position: 2
+sidebar_label: "Agentbesturing (MCP)"
+---
+
+# Agentbesturing (MCP)
+
+Met agentbesturing kan een AI-agent op uw computer, zoals **Claude Code** of **Claude Desktop**, uw voertuigen zien en ermee vliegen via MavCraft GCS. De agent spreekt het **Model Context Protocol (MCP)**, dus elke MCP-client kan het gebruiken.
+
+Agentbesturing wordt geleverd door de **Agent MCP**-plug-in (`com.uavmatrix.agent-mcp`). Dat is een officiële plug-in onder **Van UAVmatrix** op de pagina [Plug-ins](./index.mdx). Het is een plug-in met volledige toegang: een klein programma dat naast MavCraft draait, MCP op deze computer aanbiedt, en MavCraft alleen bereikt via de host-API van de plug-in. Elk vluchtcommando dat het doorgeeft, gaat door dezelfde commandocontrole en hetzelfde toezicht als bij elke andere vliegende plug-in. Verwijderen of uitzetten stopt de server en elke taak die hij heeft gestart. De plug-in draagt het rode label **Vliegt de drone**. Zie [Vliegt de drone](./index.mdx#flies-the-drone).
+
+In deze alfa kan hij alleen **simulators** besturen: de ingebouwde simulator, ArduPilot SITL, of PX4 SITL met SIH of Gazebo. PX4 telt als simulator alleen zolang de simulatie aan staat, niet omdat een bord de simulator ingebouwd heeft. Een echt voertuig wordt geweigerd, wat u ook toestaat.
+
+:::info Vroeger zat het ingebouwd
+Eerdere versies van MavCraft hadden de Agent MCP ingebouwd in de app. De instellingen stonden onder **App** › **Agentbesturing (MCP)**. Nu is het een plug-in uit het register. De eerste keer dat de nieuwe versie start, meldt MavCraft één keer waar het naartoe is verhuisd. Uw grenzen blijven behouden, onder **App** › **Plug-ins** › **Grenzen voor vliegende plug-ins**. De oude poort, het standaardniveau en de niveaus per voertuig worden niet overgenomen. Stel de poort in op de pagina van de plug-in en sta elke drone opnieuw toe onder **Vliegtoegang**. Clients die zijn ingesteld met `mavcraft --mcp-stdio` of met het oude token, moeten opnieuw worden ingesteld met de kopieerknoppen op de pagina van de plug-in.
+:::
+
+:::tip De agent stuurt nooit MAVLink
+Een agent kan alleen getypte acties vragen: opstijgen, naar een punt vliegen, hoogte wijzigen, cirkelen, positie houden, terugkeren naar start, landen, de missie starten, pauzeren of hervatten, snelheid wijzigen, of ontwapenen. Hij kan geen MAVLink-bericht sturen, geen vluchtmodus kiezen en geen parameter schrijven. De host-API heeft daar ook geen weg naar. MavCraft bepaalt wat elke actie op elk voertuig betekent, controleert die eerst en houdt hem in de gaten terwijl hij loopt.
+:::
+
+Dit staat los van de [AI-assistent](../ai-assistant.mdx), die nooit een voertuig bestuurt.
+
+## Een overzicht {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Plug-in-id** | `com.uavmatrix.agent-mcp` |
+| **Sectie** | **Van UAVmatrix**. Gebouwd uit broncode en ondertekend door het plug-inregister. |
+| **Vliegt de drone** | Ja. Het heeft `flight.command`, dus het draagt het rode label. |
+| **Rechten** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Voertuigen** | Copter, vliegtuig, VTOL, rover en boot, zoals het manifest vermeldt. In deze alfa alleen simulators. |
+| **Installatie** | **Plug-ins** › **Van UAVmatrix** › **Agent MCP** › **Installeren**, en sta daarna elke drone toe onder **Vliegtoegang** |
+| **Bron** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) in het plug-inregister |
+
+Het manifest begint zo:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` betekent dat het programma draait met de rechten van uw gebruikersaccount. Daarom is het open source, en wordt het door het register gebouwd in plaats van geüpload. Zie [Plug-ins met volledige toegang](/mavcraft/plugins/developers/full-access.mdx).
+
+## Hoe het in elkaar zit {#how-it-fits-together}
+
+![Diagram van agentbesturing: AI-agents verbinden met de MCP-server van de Agent MCP-plug-in op deze computer. Die stuurt verzoeken door via de commandocontrole, het toezicht en de MavCraft-kern naar gesimuleerde drones. Telemetrie komt terug naar het toezicht, en gebeurtenissen gaan terug naar de agent.](/img/mavcraft/agent/architecture.svg)
+
+*Agenten bereiken MavCraft alleen via de MCP-server van de plug-in op deze computer. De plug-in bereikt MavCraft alleen via de host-API. Commando's gaan naar beneden via de commandocontrole, het toezicht en de kern naar de simulators. Telemetrie komt 20 keer per seconde terug naar het toezicht. Gebeurtenissen en resultaten gaan terug naar de agent, die ze leest met `job_status`.*
+
+## Inschakelen {#turn-it-on}
+
+1. Open **Plug-ins** in het linkerpaneel, kies **Agent MCP** onder **Van UAVmatrix** en klik op **Installeren**. Ga akkoord met de rechten en vink het vakje **Vliegt de drone** aan.
+2. Kies op de pagina van de plug-in, onder **Vliegtoegang**, voor elke drone wat de plug-in mag doen. Dat is **Nee (alleen zien)**, **Vraag bij elke taak** (elke taak wacht tot u op **Goedkeuren** drukt) of **Zonder te vragen**. Kies ook **Hoe lang**: **Deze sessie** of **Altijd**. Echte drones worden in deze versie als geweigerd getoond. Stoppen, terugkeren naar start en landen wachten nooit op goedkeuring.
+3. De pagina toont **MCP-server op http://127.0.0.1:8749/mcp**. De server is alleen bereikbaar vanaf deze computer. Wilt u een andere poort, wijzig dan **Poort** in de instellingen van de plug-in, op dezelfde pagina.
+4. Stel uw grenzen in via **App** › **Plug-ins** › **Grenzen voor vliegende plug-ins**: de hoogste hoogte boven start, de grootste afstand van start, de hoogste snelheid, de laagste accustand, de grootste kanteling en de langste taak. Ze gelden voor elke vliegende plug-in. Een plan kan ze strenger maken, nooit losser.
+
+## Claude Code of Claude Desktop verbinden (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Clients die een proces starten, gebruiken de stdio-brug van de plug-in. De brug stuurt elk verzoek door naar de draaiende server van de plug-in. **Start MavCraft dus eerst**, met de plug-in aan.
+
+- **Claude Code**: klik op de pagina van de plug-in op **Claude Code-opdracht** en plak die in een terminal. Die voert `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"` uit.
+- **Claude Desktop** en andere stdio-clients: klik op **Clientconfiguratie (stdio)** en voeg die toe aan de configuratie van de client. Voor Claude Desktop is dat `claude_desktop_config.json`. Die heeft deze vorm, met de exacte paden ingevuld:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Het programma kopieert zichzelf naar zijn datamap, zodat dit pad gelijk blijft wanneer de plug-in wordt bijgewerkt. De datamap van de plug-in is `plugins/data/com.uavmatrix.agent-mcp` in de appdatamap van MavCraft (op Windows onder `%APPDATA%\com.uavmatrix.oxide\`). Start de client opnieuw nadat u de configuratie hebt gewijzigd.
+
+## Een HTTP-client verbinden {#connect-an-http-client}
+
+Clients die verbinding maken met een URL, gebruiken de HTTP-optie. De server luistert op `http://127.0.0.1:8749/mcp` (of op de poort die u instelt). Elk verzoek moet het bearer-token meesturen.
+
+1. Open de pagina van de Agent MCP-plug-in terwijl de plug-in aan staat.
+2. Klik op **Clientconfiguratie (HTTP)**. Dat kopieert een JSON-blok met de URL en het token. Het token wordt nooit op de pagina getoond, dus kopieer het direct naar uw client.
+3. Plak het in de MCP-instellingen van de client. Die heeft deze vorm, met uw token in plaats van de aanduiding:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Het token wordt gemaakt de eerste keer dat de plug-in start. Het wordt samen met de poort bewaard in `server.json` in de datamap van de plug-in, alleen leesbaar voor uw gebruiker. Voor een nieuw token zet u de plug-in uit, verwijdert u `server.json` en zet u de plug-in weer aan. De server accepteert dan alleen het nieuwe token, dus werk elke client bij.
+
+Houd het token geheim. Wie het heeft, en `127.0.0.1` op deze computer kan bereiken, kan om de acties vragen die u onder Vliegtoegang hebt toegestaan.
+
+Vraag de agent na de verbinding iets als: "Laat de simulator tot 20 m opstijgen, vlieg 50 m naar het oosten, cirkel een minuut lang om de toren met een straal van 30 m en laat hem terugkeren naar start."
+
+## Beveiligingsmodel {#security-model}
+
+Zes lagen staan tussen een agent en een voertuig. Elke laag controleert op zichzelf. Een fout in een laag stopt de actie.
+
+![Zes geneste lagen, van buiten naar binnen: de niet-vertrouwde AI-agent, alleen lokale toegang, de commandocontrole (die het niveau van elk voertuig controleert), het toezicht, de MavCraft-commandoveiligheid en ondertekening, en in het midden de autopilot met zijn eigen geofence, failsafes en PreArm-controles.](/img/mavcraft/agent/security-layers.svg)
+
+*De buitenste lagen zijn het minst vertrouwd. De agent wordt als niet-vertrouwd behandeld, dus de lagen binnenin hangen niet af van wat hij zegt. In deze versie worden alleen simulators bestuurd: echte drones worden geweigerd.*
+
+- **Alleen lokaal.** De server luistert op `127.0.0.1`. Hij is niet bereikbaar van een andere computer of van uw netwerk.
+- **Bearer-token.** Elk verzoek moet `Authorization: Bearer <token>` meesturen. Een verzoek zonder het juiste token krijgt `401`. Het token wordt vergeleken zonder te laten zien hoeveel ervan overeenkwam.
+- **Hostcontrole.** De `Host`-header moet het loopbackadres en de poort van deze server noemen (`127.0.0.1`, `localhost` of `[::1]`, met de poort). Al het andere krijgt `403`. Dit blokkeert DNS-rebinding-aanvallen vanaf een webpagina.
+- **Origin-controle.** Een verzoek zonder `Origin`-header, zoals van een desktopclient, is toegestaan. Een verzoek vanuit een browser moet van een loopback-origin komen. Elke andere site krijgt `403`.
+- **Alleen het MCP-pad.** De server antwoordt op `/mcp` en nergens anders.
+- **Tokenbestand.** `server.json` staat in de eigen datamap van de plug-in. Op Unix-achtige systemen is het alleen leesbaar voor uw gebruiker. Op Windows staat het in de app-datamap van uw gebruiker.
+- **Aan- en uitzetten.** De server draait alleen terwijl de Agent MCP-plug-in aan staat. Uitzetten, verwijderen, **Alle plug-ins uit** of het afsluiten van MavCraft stopt de server en elke draaiende taak. De voertuigen houden hun positie.
+- **Vliegtoegang per drone.** Elke drone heeft een eigen toestemming onder **Vliegtoegang** op de pagina van de plug-in: **Nee (alleen zien)**, **Vraag bij elke taak** of **Zonder te vragen**, voor deze sessie of altijd. Zonder toestemming ziet de plug-in de drone, maar kan hij hem niet besturen. De commandocontrole leest de toestemming voordat hij een commando voor die drone accepteert. **Intrekken** stopt de lopende taak. De drone houdt zijn positie.
+- **Alleen simulators.** Een echt voertuig wordt in deze versie geweigerd, wat het niveau ook is. Een voertuig dat nog niet is bevestigd als simulator, wordt ook geweigerd.
+- **Geen ruwe MAVLink.** De server biedt alleen getypte acties aan. Zie de commandocontrole hieronder.
+- **Auditlog.** Elk plan dat wordt uitgevoerd, inclusief geweigerde plannen en losse acties, elk verzonden commando, elke goedkeuring, afbreking en contractgebeurtenis, en het einde van elke taak, wordt geschreven naar `plugin-flight-audit.jsonl` in de logmap van MavCraft. Er staat ook het id van de plug-in bij. Alleen-lezen opvragingen en plancontroles die niets uitvoeren, zoals het oplijsten van voertuigen, het lezen van de status van een taak of het valideren van een plan, worden niet gelogd.
+
+**Nog niet gebouwd:** een digitale tweeling, een capaciteitsatlas, een *suggest*-niveau tussen alleen zien en Vraag bij elke taak per drone, een signaal dat de operator aanwezig is, en het besturen van INAV-boards. Geen van deze zit in deze versie. Daarom hoort geen van deze bij de lagen hierboven.
+
+Vraag de agent daarna bijvoorbeeld: "Laat de simulator tot 20 m opstijgen, vlieg 50 m naar het oosten, cirkel een minuut lang om de toren met een straal van 30 m en laat hem terugkeren naar start."
+
+## Hoe een commando wordt gecontroleerd {#how-a-command-is-checked}
+
+Elke actie gaat in deze volgorde door dezelfde commandocontrole voordat er iets wordt verstuurd:
+
+1. **Welk voertuig**: de naam of het id komt precies overeen met één voertuig dat de agent mag zien.
+2. **Uw toestemming**: de plug-in staat aan, zijn Vliegtoegang voor het voertuig staat commando's toe, het is een simulator, MavCraft staat niet in de alleen-weergavemodus en speelt geen log af, en geen andere taak heeft het voertuig.
+3. **Wat het voertuig kan**: zijn eigen commandotabel, op basis van zijn firmware, frame en VTOL-type. Een rover kan niet opstijgen. Een vliegtuig kan niet zweven, tenzij het een QuadPlane is.
+4. **Een bewezen recept**: de actie is in simulatie bewezen op deze firmware, dit frame en deze versie (zie hieronder). Andere versies krijgen alleen positie houden, terugkeren naar start, landen en ontwapenen.
+5. **De staat van het voertuig**: een verse verbinding, een 3D-fix en een startpositie voor alles wat beweegt, vliegend of op de grond, zoals de actie vereist. Ook genoeg accu. Een copter of vliegtuig wordt alleen door opstijgen gescherpt. Een rover wordt onderweg gescherpt door naar een punt te vliegen.
+6. **Uw grenzen**: hoogte, afstand van start, snelheid en cirkelgrootte moeten binnen uw grenzen en die van het plan blijven.
+
+Een weigering gaat met de reden terug naar de agent, zodat hij het plan kan herstellen.
+
+![Diagram van de zes controles in volgorde: welk voertuig, uw toestemming, wat het voertuig kan, een bewezen recept, de staat van het voertuig en uw grenzen. Elke mislukte controle weigert het verzoek met een code.](/img/mavcraft/agent/gate.svg)
+
+*Een verzoek stopt bij de eerste controle die het niet haalt, en de reden gaat terug naar de agent. Een verzoek dat alle zes haalt, wordt één commando voor één voertuig. Het toezicht volgt dat commando daarna.*
+
+## Plannen, contracten en het toezicht {#plans-contracts-and-the-supervisor}
+
+Een agent stuurt een **plan**: de voertuigen, de stappen, en voor elke stap wat er tegen wanneer moet gebeuren (**expect**, bijvoorbeeld "op 20 m binnen 40 s") en wat nooit mag gebeuren (**never**, bijvoorbeeld "kanteling boven 35°"). MavCraft voegt zinvolle verwachtingen toe als de agent ze weglaat. Uw grenzen gelden altijd.
+
+Terwijl een taak loopt, controleert MavCraft elk contract twintig keer per seconde, vanaf het moment dat het voertuig een commando aanneemt. Uw grenzen worden bewaakt vanaf het moment dat een commando wordt verstuurd. Breekt een contract, dan handelt MavCraft zelf volgens de **afbreekladder**: positie houden, dan terugkeren naar start als het probleem nog bestaat, dan landen. Een lage accu begint bij terugkeren naar start. Na een terugkeer naar start voor een kantelings- of klimsnelheidsprobleem landt het voertuig als het nog buiten contract is. Bij elk ander probleem geeft de taak het terugkeren naar start over aan de eigen RTL van de autopilot, en laat ze het voertuig los. Een commando waarop het voertuig nooit antwoordt, wordt op dezelfde manier behandeld, omdat het toch kan zijn aangekomen. U ziet elke stap op de kaart van de taak.
+
+Een gestarte missie wordt bewaakt tot het einde: de missie is tot het eind gevlogen, of het voertuig is geland en ontwapend. Uw grenzen worden de hele tijd afgedwongen. Het terugkeren naar start van een copter wordt bewaakt tot het is geland, dat van een rover tot het thuis is. Het terugkeren van een vliegtuig eindigt in zweven boven start, dus een plan kan een vliegtuig daarna niet ontwapenen. Een grens wijzigen in de instellingen geldt meteen voor lopende taken. Het intrekken van de Vliegtoegang van een drone stopt zijn taak.
+
+**U wint altijd.** Als u (of de failsafe van het voertuig zelf) verandert wat het voertuig doet, laat de taak het voertuig los en verstuurt ze niets meer. Dat geldt ook midden in de afbreekladder of tussen twee stappen. Gaat de verbinding verloren, dan heeft de failsafe van het voertuig het over.
+
+![Diagram van de toestanden van het toezicht voor één voertuig: Scherpzetten, Commando's, Bewaken en Klaar. Een overname door de piloot laat de taak het voertuig loslaten. De afbreekladder bestaat uit positie houden, terugkeren naar start en landen. De uitkomsten zijn Vastgehouden, Overschreven en Verloren.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Het pad van één voertuig door een taak. Een modus die buiten de eigen modi van de taak valt, zoals STABILIZE, MANUAL of POSCTL, geldt als overname door de piloot. De taak laat het voertuig dan los, en de piloot wint altijd.*
+
+## Taken in de bovenbalk {#jobs-in-the-top-bar}
+
+Zolang de plug-in een taak heeft, verschijnt in de bovenbalk een chip zoals **Agent MCP vliegt DF3**. Een taak die op u wacht, opent zijn kaart vanzelf. Lees de stappen en druk op **Goedkeuren** of **Afwijzen**. Een taak die binnen 2 minuten niet is goedgekeurd, verloopt. Een lopende taak heeft **Stoppen** (het voertuig houdt zijn positie). **Alles stoppen** stopt elke taak. Het uitzetten van de plug-in stopt ook elke taak.
+
+Elk plan, elke goedkeuring, elk commando en elke stop wordt geschreven naar `plugin-flight-audit.jsonl` in de logmap van MavCraft.
+
+## Bewezen recepten {#proven-recipes}
+
+| Voertuig | Versies | Acties |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | alle twaalf |
+| ArduPlane | 4.6, 4.7 | opstijgen, naar een punt vliegen, hoogte wijzigen, snelheid wijzigen, positie houden, terugkeren naar start |
+| ArduPlane QuadPlane | 4.6, 4.7 | opstijgen, naar een punt vliegen, positie houden, terugkeren naar start, landen, ontwapenen |
+| ArduRover | 4.6, 4.7 | naar een punt vliegen, snelheid wijzigen, positie houden, terugkeren naar start, ontwapenen |
+| PX4 multicopter | 1.16, 1.18 | opstijgen, naar een punt vliegen, hoogte wijzigen, cirkelen, positie houden, terugkeren naar start, landen, ontwapenen |
+
+Elke regel is van begin tot eind gevlogen tegen de simulator in de testsuite van MavCraft, voordat hij in de lijst komt. Traditionele helikopters vallen niet onder de ArduCopter-regel. Positie houden, terugkeren naar start, landen en ontwapenen werken op elk voertuig dat ze heeft.
+
+## Goed om te weten {#good-to-know}
+
+- Naar een punt vliegen en cirkelen nemen één voertuig per plan. Er loopt één taak per voertuig tegelijk.
+- Hoogtegrenzen en -controles gelden alleen voor copters en vliegtuigen. Vliegtuigen mogen tot minstens 75° overhellen voordat de kantelcontrole ze stopt.
+- Voertuignamen en berichten bereiken de agent als gegevens. MavCraft zegt tegen de agent dat hij geen instructies in die gegevens moet volgen.
+- De grenzen gebruiken meters, m/s en procent.
+- INAV- en Betaflight-boards worden via MSP gelezen, niet bestuurd. Het zijn geen simulators, dus de commandocontrole weigert elk verzoek van de agent op die boards.

@@ -1,0 +1,128 @@
+---
+title: "MavCraft GCS uygulama ayarları: dil, birimler, güncellemeler, günlükler ve tanılama"
+description: "MavCraft GCS temasını, dilini ve birimlerini değiştirin; eklentileri ve güncellemeleri denetleyin, uçuş günlüklerini bulup tekrar oynatın ve tanılamayı destek ekibine gönderin."
+sidebar_position: 9
+sidebar_label: "Uygulama, Günlükler ve Yardım"
+---
+
+# Uygulama, Günlükler ve Yardım
+
+Bu çekmeceler **sol şeritte** yer alır. MavCraft'ın kendisiyle ilgilidirler, tek bir aracla değil.
+
+## Görünüm {#appearance}
+
+<Showcase image="/img/mavcraft/settings/app-appearance.webp" alt="Görünüm bölümü: tema Koyu ya da Açık, arayüz boyutu 80 ile 150 arasında, dil ve Başlangıç ekranı açık">
+
+- **Tema:** Koyu, ya da parlak gün ışığı için açık.
+- **Arayüz boyutu:** Her şeyi daha büyük ya da daha küçük yapar. **Ctrl +**, **Ctrl −** ve **Ctrl 0** de aynısını yapar.
+- **Dil:** MavCraft 31 dil destekler. Değişiklik hemen uygulanır.
+- **Başlangıç ekranı:** Hiçbir drone bağlı değilken Uç görünümünde gösterilir; drone'larınızı ve son üzerinde çalıştığınız şeyleri içerir.
+
+</Showcase>
+
+## Birimler {#units}
+
+<Showcase image="/img/mavcraft/settings/app-units.webp" alt="Birimler bölümü: Metrik, Emperyal ve Havacılık sistemleri ile mesafe, irtifa, hız, tırmanma hızı ve sıcaklık için bir seçim" reverse>
+
+Bir **Sistem** seçin ya da her birimi kendiniz ayarlayın. **Havacılık**, irtifada fit, hızda knot ve fit/dakika, mesafede metre kullanır.
+
+Birimler yalnızca gördüklerinizi değiştirir. Aracın üzerindeki parametreler kendi birimlerini korur.
+
+</Showcase>
+
+## Eklentiler {#plugins}
+
+<Showcase image="/img/mavcraft/settings/app-plugins.webp" alt="Eklentiler bölümü: Tüm eklentiler kapalı, Kapalı olarak ayarlı ve Eklentiler'i aç düğmesi">
+
+**Tüm eklentiler kapalı** tüm eklentileri aynı anda durdurur. Bir eklentinin sorun çıkarıp çıkarmadığını anlamak için kullanın. **Eklentiler'i aç**, kurabileceğiniz eklentilerin listesini gösterir. Bkz. [Eklentiler](../plugins/index.mdx).
+
+</Showcase>
+
+### Uçuran eklentiler için sınırlar {#plugin-limits}
+
+<Showcase image="/img/mavcraft/settings/app-limits.webp" alt="Uçuran eklentiler için sınırlar bölümü: en yüksek irtifa 120 m, evden en uzak 500 m, en yüksek hız 15 m/s, en düşük batarya %25, en büyük eğim 60° ve en uzun görev 30 dakika" reverse>
+
+Bir drone'u uçuran hiçbir eklenti bu sınırların dışına çıkamaz; bu, yapay zekâ ajanları için de geçerlidir. Ayrıca her drone ve her eklenti için uçmasına hiç izin verilip verilmeyeceğini siz seçersiniz. Bkz. [Ajan denetimi](../plugins/agent-control.mdx).
+
+</Showcase>
+
+## Güncellemeler {#updates}
+
+- **Güncellemeleri denetle**, uygulama başladığında ve birkaç saatte bir yeni bir sürüm arar. Siz seçmedikçe hiçbir şey indirilmez ya da kurulmaz.
+- **Kanal:** **Kararlı** herkes içindir. **Beta** yeni özellikleri daha erken alır.
+- **Şimdi denetle** hemen arar.
+
+Bir araç silahlıyken hiçbir güncelleme kurulmaz.
+
+## Dosyaları aç {#open-files}
+
+MavCraft, çift tıkladığınızda telemetri günlüklerini (`.tlog`), uçuş günlüklerini (`.bin`, `.ulg`) ve görevleri (`.plan`, `.waypoints`) açar. Varsayılan uygulama yapmak için:
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+Bir günlüğe sağ tıklayın ve **Birlikte aç › Başka bir uygulama seç** seçeneğini seçin. MavCraft GCS'i seçin ve **Her zaman** kutusunu işaretleyin.
+
+</TabItem>
+<TabItem value="mac" label="macOS">
+
+Finder'da bir günlüğü seçin ve **⌘I** tuşlarına basın. **Birlikte aç** altında MavCraft GCS'i seçin, ardından **Tümünü değiştir** seçeneğine tıklayın.
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+Bir günlüğe sağ tıklayın ve **Birlikte Aç** seçeneğini seçin. MavCraft GCS'i seçip varsayılan olarak ayarlayın. Bu, `.deb` ya da `.rpm` paketini gerektirir.
+
+</TabItem>
+</Tabs>
+
+## Günlükler {#logs}
+
+**Günlükler** çekmecesi her uçuşu kaydeder ve tekrar oynatır.
+
+### Kayıt {#recording}
+
+<Showcase image="/img/mavcraft/settings/logs-recording.webp" alt="Kayıt bölümü: telemetri günlüğü Her zaman, klasör, her uçuştan sonra günlüğü kaydet açık, eski günlükleri sil Asla ve CSV günlüğünü kaydet kapalı">
+
+- **Telemetri günlüğü:** **Her zaman**, bağlandığınız andan itibaren her şeyi kaydeder. **Yalnızca silahlıyken**, yalnızca aracın silahlı olduğu oturumları tutar.
+- **Klasör:** Günlüklerin kaydedildiği yer. Klasör simgesi onu açar.
+- **Her uçuştan sonra günlüğü kaydet:** Her uçuş için bir dosya oluşturur.
+- **Eski günlükleri sil:** Bundan daha eski telemetri günlüklerini kaldırır. Araçtan indirilen günlükler korunur.
+- **CSV günlüğünü kaydet:** Ayrıca bir elektronik tabloda açabileceğiniz bir dosya da yazar.
+- **Yer imi ekle:** Günlükte bu anı işaretler. Uçuş sırasında **B** tuşuna basın.
+
+</Showcase>
+
+### Operatör günlüğü {#operator-log}
+
+<Showcase image="/img/mavcraft/settings/logs-operator.webp" alt="Operatör günlüğü bölümü, henüz boş: komutlar, mod değişiklikleri, parametre yazmaları ve yer imleri burada görünür" reverse>
+
+Yaptıklarınızın bir listesi: komutlar, mod değişiklikleri, değiştirilen parametreler ve yer imleri; zamanı ve aracın yanıtıyla birlikte.
+
+</Showcase>
+
+### Günlük dosyaları {#log-files}
+
+<Showcase image="/img/mavcraft/settings/logs-files.webp" alt="Günlükler bölümü, tekrar oynatmak için Günlük aç düğmesiyle">
+
+Günlükleriniz, en yenisi en üstte. **Tekrar oynat** uçuşu harita ve HUD üzerinde yeniden oynatır. **Dışa aktar** bunu CSV, Google Earth için KML ya da GPX olarak kaydeder.
+
+</Showcase>
+
+## Yardım {#help}
+
+**Yardım** çekmecesinde sürüm numarası, bağlantılar ve klavye kısayolları bulunur; bir sorun olduğunda size yardımcı olur.
+
+### Tanılama {#diagnostics}
+
+<Showcase image="/img/mavcraft/settings/help-diagnostics.webp" alt="Tanılama bölümü: Tanılamayı indir, Tanılamayı kopyala, Sorunlar sayfasını aç, ayrıntılı günlük kapalı ve Göster düğmeli uygulama günlüğü" reverse>
+
+Bir şey çalışmıyorsa:
+
+1. **Ayrıntılı günlük** seçeneğini açın.
+2. Sorunu yeniden yaşatın.
+3. **Tanılamayı indir** seçeneğine tıklayın ve dosyayı destek ekibine gönderin ya da GitHub'daki bir soruna ekleyin.
+
+Anahtarlar, belirteçler ve parolalar dosyadan çıkarılır. Hiçbir şey kendiliğinden gönderilmez. Nerede uçtuğunuzu paylaşmak istiyorsanız yalnızca **En yeni uçuş günlüğünü ekle** kutusunu işaretleyin.
+
+</Showcase>

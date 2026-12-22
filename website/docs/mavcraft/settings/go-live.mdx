@@ -1,0 +1,145 @@
+---
+title: "Stream drone video live to YouTube, Twitch or Facebook with MavCraft GCS"
+description: "Where to find your YouTube stream key, where to paste it in MavCraft GCS, and how to go live with the HUD over the video. Also Twitch, Facebook, any RTMP server and SRT."
+sidebar_position: 1
+sidebar_label: "Go live"
+---
+
+# Go live
+
+**Go live** sends the drone's video, with the HUD drawn over it, straight from MavCraft to YouTube, Twitch, Facebook, your own server or a broadcast receiver. You don't need OBS or any other program.
+
+Open the **Video** tab on the right edge and open the **Go live** section.
+
+## Stream to YouTube {#youtube}
+
+You need one thing from YouTube: your **stream key**. It tells YouTube which channel the video belongs to.
+
+### 1. Copy the stream key {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Where the stream key is in YouTube Studio." />
+
+1. In MavCraft, click **Open YouTube Studio** in the Go live section, and sign in to your channel.
+2. Click **Create** at the top right, then **Go live**.
+3. Click **Stream** in the menu on the left. The first time, click **Create stream** and give it a title.
+4. Next to **Stream key**, click **Copy**.
+
+You don't need the stream URL on that page. MavCraft already knows YouTube's address and sends the video encrypted.
+
+:::note First time on this channel?
+YouTube can take **up to 24 hours** to turn on live streaming, and the channel must be verified. Do this the day before you need it. See [Get started with live streaming](https://support.google.com/youtube/answer/2474026) in YouTube Help.
+:::
+
+### 2. Paste it in MavCraft and go live {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="The Go live section with five numbered marks: Stream to set to YouTube, the Stream key field filled with dots, Send set to Video + HUD, the bitrate, and the orange Go live button">
+
+1. Set **Stream to** to **YouTube**.
+2. Paste the key in **Stream key** and press **Enter**. It is saved in this computer's keychain, so you do this only once.
+3. Choose what to **Send**. **Video + HUD** is the usual one.
+4. Keep the size and bitrate as they are for a first try. See [Picture quality](#quality).
+5. Click **Go live**.
+
+</Showcase>
+
+### 3. Check that you are live {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="The bottom of the Go live section while streaming: a Stop streaming button and a line with a red dot, Live, 1280×720, 30 fps, 4.1 Mbit/s, GPU encoder, sound on" reverse>
+
+The line under the button shows **Live** when YouTube has accepted the video. This takes a few seconds.
+
+A red **LIVE** chip with the time on air stays in the top bar on every page, so you never forget that it is on. Click it to get back to these settings.
+
+![The LIVE chip with the time on air in the top bar](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio shows the picture some seconds later. If **auto-start** is off for your stream, also press **Go live** in YouTube Studio.
+
+Click **Stop streaming** in MavCraft when you are done.
+
+:::tip Try it in private first
+Set the stream to **Private** or **Unlisted** in YouTube Studio before a test. Viewers see everything the HUD shows.
+:::
+
+:::warning Keep the stream key secret
+Anyone who has your key can stream to your channel. MavCraft never shows a saved key, and it is never written to settings files or logs. If a key has leaked, for example in a screenshot, click **Reset** next to it in YouTube Studio and paste the new one in MavCraft.
+:::
+
+## Twitch, Facebook and other RTMP servers {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="The Go live section with Stream to set to RTMP, a server address that starts with rtmps://live.example.com/app, and a stream key shown as dots">
+
+1. Set **Stream to** to **RTMP**.
+2. Type the **Server** address from the table below.
+3. Paste the **Stream key** and press **Enter**.
+4. Click **Go live**.
+
+If you were given one long address with the key at the end, paste all of it in **Server**. MavCraft moves the key to its own field.
+
+</Showcase>
+
+| Service | Server | Where to find the key |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | The **Server URL** shown next to the key | Live Producer › Streaming software |
+| Vimeo, Wowza and others | The RTMP or RTMPS address in the event's settings | The same page |
+| Your own MediaMTX or nginx-rtmp server | `rtmp://192.168.1.10/live` | Any name you like, for example `drone` |
+
+Choose an address that starts with `rtmps://` when the service offers one. The video is then encrypted on the way.
+
+## SRT, for a command centre or broadcaster {#srt}
+
+SRT sends lost video again, so it copes better with a poor network than RTMP. Use it when the receiver asks for it.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="The Go live section with Stream to set to SRT: server 203.0.113.5:9000, stream ID and passphrase shown as dots, and a latency of 200 ms" reverse>
+
+1. Set **Stream to** to **SRT**.
+2. In **Server**, type the receiver's host and port, for example `203.0.113.5:9000`.
+3. Fill in the **Stream ID** and **Passphrase** if you were given them. A passphrase has 10 to 79 characters and encrypts the stream.
+4. Set the **Latency**. Use about four times the round-trip time to the receiver, and more on a poor network. 200 ms is a good start.
+5. Click **Go live**.
+
+</Showcase>
+
+You can also paste a whole SRT address in **Server**. MavCraft fills in the other fields from it:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+To test with [MediaMTX](https://mediamtx.org) on your own network, use server `192.168.1.10:8890` and stream ID `publish:drone`. Then open `http://192.168.1.10:8888/drone` in a browser to watch.
+
+## Picture quality {#quality}
+
+| Your internet connection | Size | Frame rate | Bitrate |
+| --- | --- | --- | --- |
+| Weak 4G, about 3 Mbit/s up | 480p | 25 | 1500 kbit/s |
+| Normal 4G or 5G, 6 Mbit/s up or more | 720p | 30 | 4000 kbit/s (the default) |
+| Fast, 12 Mbit/s up or more | 1080p | 30 | 8000 kbit/s |
+
+These are good starting points. Your upload speed should be about one and a half times the bitrate, because a connection is never steady. YouTube has its own list of [recommended bitrates](https://support.google.com/youtube/answer/2853702).
+
+- **Send:** **Video + HUD** draws the instruments on the video. **HUD only** sends the instruments without a camera picture. **Video only** passes on the camera's own stream as it is, which uses almost no CPU.
+- **HUD:** **Full** or **Minimal** instruments in the stream. This doesn't change your own screen.
+- **Sound:** sends the sound of the main video, even while your own speakers are off. You can switch it while you are live.
+
+The other settings are locked while you are live. Stop the stream to change them.
+
+## If it doesn't work {#troubleshooting}
+
+| Message | What to do |
+| --- | --- |
+| **Waiting for video** | The main video isn't playing yet. Start it under [Video › Source](./video.mdx#source). |
+| **The server refused the stream. Check the stream key** | Copy the key again. Make sure it is the key for this channel and that it hasn't been reset. |
+| **The server keeps closing the connection** | The key is wrong, or live streaming isn't turned on for the channel yet. |
+| **The server's name wasn't found** or **Can't reach the server** | Check the server address and this computer's internet connection. Some company networks block port 1935 (RTMP). Try an `rtmps://` address. |
+| **The internet connection can't keep up** | Lower the **Bitrate**, then the **Size**. |
+| **This computer can't draw the stream fast enough** | Lower the **Size** or the **Frame rate**, or use **Video only**. |
+| **The receiver doesn't answer** (SRT) | Check the address, and that the receiver is running and listening on that UDP port. |
+| **Wrong passphrase, or only one side uses one** (SRT) | Type the same passphrase on both sides, or leave it empty on both. |
+| **Reconnecting** | The connection was lost. MavCraft keeps trying by itself. |
+
+When you stream the [demo](../connections.mdx#demo), the HUD is stamped **DEMO**, so nobody takes it for a real flight.
+
+To send the picture to a program on your own network instead, see [HUD output](./hud-output.mdx).

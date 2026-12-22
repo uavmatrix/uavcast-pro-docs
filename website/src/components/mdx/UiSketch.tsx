@@ -5,12 +5,12 @@ import styles from './UiSketch.module.css';
 
 /**
  * Simplified, hand-drawn illustration of a third-party program's UI (Mission Planner,
- * QGroundControl), used where no real screenshot exists. Only the labels the reader
+ * QGroundControl, YouTube Studio), used where no real screenshot exists. Only the labels the reader
  * needs are written out; everything else is drawn as neutral bars so nothing is invented.
  *
  * <UiSketch variant="qgc-video-settings" caption="…" />
  */
-export type UiSketchVariant = 'mission-planner-connect' | 'mission-planner-gstreamer' | 'qgc-video-settings';
+export type UiSketchVariant = 'mission-planner-connect' | 'mission-planner-gstreamer' | 'qgc-video-settings' | 'youtube-stream-key';
 
 type Props = {
   variant: UiSketchVariant;
@@ -21,6 +21,7 @@ const TITLES: Record<UiSketchVariant, string> = {
   'mission-planner-connect': 'Mission Planner',
   'mission-planner-gstreamer': 'Mission Planner',
   'qgc-video-settings': 'QGroundControl',
+  'youtube-stream-key': 'YouTube Studio',
 };
 
 const ALTS: Record<UiSketchVariant, string> = {
@@ -37,6 +38,11 @@ const ALTS: Record<UiSketchVariant, string> = {
     id: 'sketch.alt.qgcVideo',
     message:
       'Illustration of QGroundControl Application Settings: the Video page with Source set to UDP h.264 Video Stream, the UDP address 0.0.0.0:5600 and Low Latency Mode.',
+  }),
+  'youtube-stream-key': translate({
+    id: 'sketch.alt.youtubeKey',
+    message:
+      'Illustration of YouTube Studio: 1 the Create button at the top right with Go live in its menu, 2 Stream in the menu on the left, 3 the Stream key field with a Copy button beside it.',
   }),
 };
 
@@ -178,12 +184,55 @@ function QgcVideoSettings() {
   );
 }
 
+function YoutubeStreamKey() {
+  return (
+    <>
+      <rect x="0" y="0" width="640" height="44" className={styles.chrome} />
+      <rect x="16" y="14" width="22" height="16" rx="4" className={styles.accentBox} />
+      <path d="M25 18.5l6 3.5-6 3.5z" className={styles.accentText} />
+      <text x="46" y="27" className={styles.chromeText}>Studio</text>
+      <rect x="180" y="14" width="230" height="16" rx="8" className={styles.fieldDim} />
+      <rect x="520" y="10" width="78" height="24" rx="12" className={styles.fieldStrong} />
+      <text x="559" y="26" textAnchor="middle" className={styles.label}>Create</text>
+      <circle cx="618" cy="22" r="10" className={styles.chromeDim} />
+      {/* left menu */}
+      <rect x="0" y="44" width="150" height="316" className={styles.panel} />
+      <rect x="10" y="62" width="130" height="30" rx="5" className={styles.accentSoft} />
+      <text x="22" y="81" className={styles.label}>Stream</text>
+      <Bars x={22} y={112} widths={[70, 58]} gap={30} />
+      <Pin x={138} y={64} n={2} />
+      {/* content: preview and stream settings */}
+      <rect x="150" y="44" width="490" height="316" className={styles.canvas} />
+      <rect x="172" y="62" width="196" height="104" rx="6" className={styles.sky} />
+      <Bars x={172} y={178} widths={[120]} />
+      <text x="172" y="222" className={styles.heading}>Stream settings</text>
+      <text x="172" y="250" className={styles.label}>Stream key</text>
+      <rect x="172" y="258" width="250" height="28" rx="4" className={styles.fieldStrong} />
+      <text x="184" y="277" className={styles.mono}>•••• •••• •••• ••••</text>
+      <rect x="432" y="258" width="64" height="28" rx="5" className={styles.accentBox} />
+      <text x="464" y="277" textAnchor="middle" className={styles.accentText}>COPY</text>
+      <Pin x={504} y={258} n={3} />
+      <Bars x={172} y={308} widths={[74]} />
+      <rect x="172" y="322" width="250" height="22" rx="4" className={styles.fieldDim} />
+      {/* Create menu */}
+      <rect x="478" y="42" width="134" height="84" rx="6" className={styles.dialog} />
+      <Bars x={492} y={56} widths={[84]} />
+      <rect x="484" y="70" width="122" height="24" rx="4" className={styles.accentSoft} />
+      <text x="494" y="86" className={styles.label}>Go live</text>
+      <Bars x={492} y={106} widths={[70]} />
+      <Pin x={518} y={12} n={1} />
+    </>
+  );
+}
+
 export default function UiSketch({variant, caption}: Props) {
   const body =
     variant === 'mission-planner-connect' ? (
       <MissionPlannerConnect />
     ) : variant === 'mission-planner-gstreamer' ? (
       <MissionPlannerGstreamer />
+    ) : variant === 'youtube-stream-key' ? (
+      <YoutubeStreamKey />
     ) : (
       <QgcVideoSettings />
     );

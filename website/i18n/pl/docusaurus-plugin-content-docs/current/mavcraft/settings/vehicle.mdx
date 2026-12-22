@@ -1,0 +1,138 @@
+---
+title: "Panele Pojazd, Wyjścia i Przed lotem w MavCraft GCS"
+description: "Uzbrajanie, start, zmiana trybu lotu i sprawdzanie stanu pojazdu w MavCraft GCS. Ruch serwami i przekaźnikami, funkcje AUX RC oraz konfiguracja listy kontrolnej przed lotem."
+sidebar_position: 4
+sidebar_label: "Pojazd, Wyjścia, Przed lotem"
+---
+
+# Pojazd, Wyjścia i Przed lotem
+
+Te trzy karty na prawej krawędzi dotyczą pojazdu przed Tobą.
+
+## Akcje {#actions}
+
+<Showcase image="/img/mavcraft/settings/vehicle-actions.webp" alt="Sekcja Akcje w panelu Pojazd: Przesuń, aby uzbroić, Uzbrój i wystartuj 10 m, Uzbrój i uruchom misję, RTL, Ląduj, Wysokość startu 10 m oraz Prędkość względem ziemi z przyciskiem Ustaw">
+
+- **Przesuń, aby uzbroić:** przeciągnij uchwyt do samego końca. Przesuń ponownie, aby rozbroić.
+- **Uzbrój i wystartuj:** uzbraja pojazd i wznosi go na **Wysokość startu**, którą ustawisz pod przyciskami.
+- **Uzbrój i uruchom misję:** wykonuje misję, która jest na pojeździe.
+- **RTL** wraca do startu. **Ląduj** ląduje w miejscu, w którym jest pojazd.
+- **Prędkość względem ziemi:** zmienia prędkość w locie.
+
+</Showcase>
+
+:::danger
+Silniki mogą ruszyć, gdy tylko pojazd zostanie uzbrojony. Trzymaj ludzi z dala od śmigieł i zdejmij śmigła, gdy testujesz na stole warsztatowym.
+:::
+
+## Tryby lotu {#flight-modes}
+
+<Showcase image="/img/mavcraft/settings/vehicle-modes.webp" alt="Sekcja Tryby lotu z jednym przyciskiem na tryb, na przykład Stabilize, Guided, Loiter i RTL" reverse>
+
+Kliknij tryb, aby się na niego przełączyć. Lista pokazuje tryby, które ma ten pojazd. Gdy pojazd jest uzbrojony, MavCraft pyta przed przełączeniem na tryb, który wymaga sterowania drążkami przez pilota.
+
+</Showcase>
+
+## Stan {#health}
+
+<Showcase image="/img/mavcraft/settings/vehicle-health.webp" alt="Sekcja Stan: RC OK, wariancja EKF 0.10, wibracje, obciążenie CPU i jakość łącza, z dobrymi wartościami na zielono">
+
+- **Wariancja EKF:** jak pewny jest autopilot swojej pozycji. Zielony oznacza dobrze. ArduPilot ostrzega przy 0.8.
+- **Wibracje:** na trzech osiach, w m/s². Utrzymuj poniżej 30.
+- **Obciążenie CPU** kontrolera lotu.
+- **Łącze:** wiadomości na sekundę i liczba zgubionych.
+
+</Showcase>
+
+## Konfiguracja i kalibracja {#setup-and-calibration}
+
+<Showcase image="/img/mavcraft/settings/vehicle-setup.webp" alt="Sekcja Konfiguracja i kalibracja z przyciskami dla każdej strony konfiguracji oraz przyciskiem Restartuj pojazd" reverse>
+
+Każdy przycisk otwiera stronę w **Konfiguracji**, na przykład ramy, kompasu, radia albo testu silników. **Restartuj pojazd** uruchamia ponownie kontroler lotu. Działa tylko wtedy, gdy pojazd jest rozbrojony.
+
+</Showcase>
+
+## Wyjścia {#outputs}
+
+Karta **Wyjścia** przesuwa serwa i przełącza przekaźniki ręcznie, na przykład dla chwytaka, światła lub wyzwalacza aparatu.
+
+:::warning
+Wyjścia sterujące silnikami lub powierzchniami sterowymi mogą poruszyć pojazdem. MavCraft ukrywa je, dopóki nie klikniesz **+4 wyjścia silnikowe**, i pyta przed wysłaniem czegokolwiek do nich albo gdy pojazd jest uzbrojony. Zdejmij śmigła przed testem.
+:::
+
+### Wyjścia serwo {#servo-outputs}
+
+<Showcase image="/img/mavcraft/settings/outputs-servos.webp" alt="Sekcja Wyjścia serwo: jeden wiersz na wyjście z przyciskami Niska, Środek, Wysoka i Przełącz. Wyjście 9 nazwane Chwytak, a wyjście 10 nazwane Światła">
+
+- **Niska**, **Środek** i **Wysoka** wysyłają tę wartość PWM. **Przełącz** przechodzi do wartości niskiej albo wysokiej, w zależności od tego, która jest dalej.
+- Kliknij ołówek, aby **nazwać wyjście** i ustawić jego wartości niską i wysoką. Zaczynają się od 1100 i 1900 µs i są zapisywane dla tego pojazdu.
+- ArduPilot pozwala przesuwać tylko wyjścia nieprzypisane, RC passthrough, chwytak albo opryskiwacz. Inne są oznaczone jako **w użyciu**.
+
+</Showcase>
+
+### Przekaźniki {#relays}
+
+<Showcase image="/img/mavcraft/settings/outputs-relays.webp" alt="Sekcja Przekaźniki z jednym przekaźnikiem o nazwie Reflektor i przyciskami Wył., Wł. i Przełącz" reverse>
+
+Jeden wiersz dla każdego przekaźnika skonfigurowanego w pojeździe. Kliknij ołówek, aby je nazwać.
+
+Brak przekaźników na liście? Ustaw funkcję i pin przekaźnika w **Parametrach**, na przykład:
+
+```text
+RELAY1_FUNCTION  1
+RELAY1_PIN       54
+```
+
+</Showcase>
+
+### Funkcje AUX {#aux-functions}
+
+<Showcase image="/img/mavcraft/settings/outputs-aux.webp" alt="Sekcja Funkcje AUX z wierszami Camera Trigger, Gripper, Fence Enable i Relay2 On/Off, każdy z przyciskami Niska, Środek i Wysoka">
+
+Uruchamia jedną z funkcji RC AUX ArduPilot bez przełącznika na nadajniku. Wybierz funkcję z listy, a następnie kliknij **Niska**, **Środek** albo **Wysoka**, tak jakbyś przesunął przełącznik. Kliknij **+**, aby dodać wiersz. Wiersze są zapisywane dla tego pojazdu.
+
+</Showcase>
+
+### Wyjścia PX4 {#px4-outputs}
+
+<Showcase image="/img/mavcraft/settings/px4-actuators.webp" alt="Sekcja Aktuatory Offboard na pojeździe PX4: Actuator 1 na MAIN 5 i Actuator 2 na MAIN 6, z przyciskami Niska, Środek i Wysoka" reverse>
+
+Na PX4 możesz przesuwać wyjścia ustawione na **Offboard Actuator Set 1** do **6**. Najpierw ustaw tę funkcję w **Konfiguracja › Aktuatory**. **Wyjścia na żywo** pokazuje wartość na każdym wyjściu w tej chwili.
+
+</Showcase>
+
+## Przed lotem {#preflight}
+
+Karta **Przed lotem** pokazuje Twoją listę kontrolną, z osobną listą dla wielowirników, samolotów, VTOL-i i łazików. MavCraft wybiera listę pasującą do podłączonego pojazdu. Licznik na górze pokazuje, ile pozycji zostało zaliczonych.
+
+### Sprawdzenia autopilota {#autopilot-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-autopilot.webp" alt="Sekcja Sprawdzenia autopilota: Nie można uzbroić, z Kompas nie jest skalibrowany zaznaczonym na czerwono i linkiem Napraw">
+
+To, co sam autopilot mówi o uzbrajaniu. Jeśli nie może uzbroić, każdy powód jest tu wymieniony, a **Napraw** otwiera stronę, na której możesz to rozwiązać.
+
+</Showcase>
+
+### Sprawdzenia automatyczne {#automatic-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-automatic.webp" alt="Sekcja Automatyczne: Fix GPS, satelity, bateria, EKF i inne sprawdzenia z zieloną, żółtą lub czerwoną kropką, wartość teraz i limit" reverse>
+
+MavCraft odczytuje je z pojazdu. Zielony oznacza zaliczone, czerwony niezaliczone, a żółty brak informacji. Szara liczba po prawej to limit. Kliknij ołówek na górze panelu, aby zmienić limity albo dodać i usunąć sprawdzenia.
+
+</Showcase>
+
+### Sprawdzenia ręczne {#manual-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-manual.webp" alt="Sekcja Ręczne: lista pól wyboru, na przykład Śmigła zamocowane i nieuszkodzone oraz Bateria przymocowana">
+
+Rzeczy widoczne tylko dla Ciebie. Odhaczaj je, idąc dookoła pojazdu. Zaznaczenia są czyszczone po każdym locie. Ołówkiem dopisz własne pozycje.
+
+</Showcase>
+
+### Opcje {#preflight-options}
+
+<Showcase image="/img/mavcraft/settings/preflight-options.webp" alt="Sekcja Opcje z włączonym Ostrzegaj przy uzbrajaniu" reverse>
+
+**Ostrzegaj przy uzbrajaniu** pyta najpierw, jeśli przesuniesz, aby uzbroić, mając otwarte pozycje. Nigdy nie blokuje uzbrajania.
+
+</Showcase>

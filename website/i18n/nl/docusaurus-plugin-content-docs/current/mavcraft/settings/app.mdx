@@ -1,0 +1,128 @@
+---
+title: "MavCraft GCS-app-instellingen: taal, eenheden, updates, logboeken en diagnose"
+description: "Wijzig het thema, de taal en de eenheden van MavCraft GCS, beheer plug-ins en updates, zoek vluchtlogs en speel ze af, en stuur diagnose naar support."
+sidebar_position: 9
+sidebar_label: "App, Logboeken en Help"
+---
+
+# App, Logboeken en Help
+
+Deze panelen staan in het **linkerpaneel**. Ze gaan over MavCraft zelf, niet over één voertuig.
+
+## Weergave {#appearance}
+
+<Showcase image="/img/mavcraft/settings/app-appearance.webp" alt="De sectie Weergave: thema Donker of Licht, interfacegrootte van 80 tot 150, taal, en Startscherm aan">
+
+- **Thema:** donker, of licht voor fel daglicht.
+- **Interfacegrootte:** maakt alles groter of kleiner. **Ctrl +**, **Ctrl −** en **Ctrl 0** doen hetzelfde.
+- **Taal:** MavCraft spreekt 31 talen. De wijziging gaat meteen in.
+- **Startscherm:** wordt getoond op de weergave Vliegen zolang er geen drone is verbonden, met uw drones en waar u het laatst mee bezig was.
+
+</Showcase>
+
+## Eenheden {#units}
+
+<Showcase image="/img/mavcraft/settings/app-units.webp" alt="De sectie Eenheden: de stelsels Metrisch, Imperiaal en Luchtvaart, en een keuze voor afstand, hoogte, snelheid, klimsnelheid en temperatuur" reverse>
+
+Kies een **Systeem**, of stel elke eenheid zelf in. **Luchtvaart** gebruikt voet voor hoogte, knopen en voet per minuut, en meter voor afstand.
+
+Eenheden veranderen alleen wat u ziet. Parameters op het voertuig houden hun eigen eenheden.
+
+</Showcase>
+
+## Plug-ins {#plugins}
+
+<Showcase image="/img/mavcraft/settings/app-plugins.webp" alt="De sectie Plug-ins: Alle plug-ins uit, ingesteld op Uit, en een knop Plug-ins openen">
+
+**Alle plug-ins uit** stopt alle plug-ins in één keer. Gebruik het om te ontdekken of een plug-in een probleem veroorzaakt. **Plug-ins openen** toont de lijst met plug-ins die u kunt installeren. Zie [Plug-ins](../plugins/index.mdx).
+
+</Showcase>
+
+### Grenzen voor vliegende plug-ins {#plugin-limits}
+
+<Showcase image="/img/mavcraft/settings/app-limits.webp" alt="De sectie Grenzen voor vliegende plug-ins: maximale hoogte 120 m, grootste afstand van start 500 m, hoogste snelheid 15 m/s, laagste accustand 25 %, grootste kanteling 60° en langste taak 30 minuten" reverse>
+
+Geen enkele plug-in die een drone vliegt, kan buiten deze grenzen komen, ook AI-agents niet. U kiest ook per drone en per plug-in of die mag vliegen. Zie [Agentbesturing](../plugins/agent-control.mdx).
+
+</Showcase>
+
+## Updates {#updates}
+
+- **Controleren op updates** zoekt naar een nieuwe versie wanneer de app start en elke paar uur. Er wordt niets gedownload of geïnstalleerd totdat u dat kiest.
+- **Kanaal:** **Stabiel** is voor iedereen. **Beta** krijgt nieuwe functies eerder.
+- **Nu controleren** zoekt meteen.
+
+Een update wordt nooit geïnstalleerd terwijl een voertuig scherp staat.
+
+## Bestanden openen {#open-files}
+
+MavCraft opent telemetrielogs (`.tlog`), vluchtlogs (`.bin`, `.ulg`) en missies (`.plan`, `.waypoints`) wanneer u er dubbel op klikt. Zo maakt u het de standaardapp:
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+Klik met de rechtermuisknop op een log en kies **Openen met › Kies een andere app**. Kies MavCraft GCS en vink **Altijd** aan.
+
+</TabItem>
+<TabItem value="mac" label="macOS">
+
+Selecteer een log in de Finder en druk op **⌘I**. Kies onder **Openen met** MavCraft GCS en klik daarna op **Alles wijzigen**.
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+Klik met de rechtermuisknop op een log en kies **Openen met**. Kies MavCraft GCS en stel het in als standaard. Dit heeft het `.deb`- of `.rpm`-pakket nodig.
+
+</TabItem>
+</Tabs>
+
+## Logboeken {#logs}
+
+Het paneel **Logboeken** legt elke vlucht vast en speelt die terug af.
+
+### Opnemen {#recording}
+
+<Showcase image="/img/mavcraft/settings/logs-recording.webp" alt="De sectie Opnemen: telemetrielogboek Altijd, de map, logboek opslaan na elke vlucht aan, oude logs verwijderen Nooit en CSV-logboek opslaan uit">
+
+- **Telemetrielogboek:** **Altijd** legt alles vast vanaf het moment dat u verbindt. **Alleen bewapend** bewaart alleen sessies waarin het voertuig scherp stond.
+- **Map:** waar de logs worden opgeslagen. Het mappictogram opent die map.
+- **Logboek opslaan na elke vlucht:** maakt één bestand per vlucht.
+- **Oude logs verwijderen:** verwijdert telemetrielogs die ouder zijn dan dit. Logs die van het voertuig zijn gedownload, blijven bewaard.
+- **CSV-logboek opslaan:** schrijft ook een bestand dat u in een spreadsheet kunt openen.
+- **Bladwijzer toevoegen:** markeert dit moment in het logboek. Druk tijdens de vlucht op **B**.
+
+</Showcase>
+
+### Operatorlogboek {#operator-log}
+
+<Showcase image="/img/mavcraft/settings/logs-operator.webp" alt="De sectie Operatorlogboek, nog leeg: opdrachten, modewijzigingen, parameterschrijfacties en bladwijzers verschijnen hier" reverse>
+
+Een lijst van wat u hebt gedaan: opdrachten, modewijzigingen, gewijzigde parameters en bladwijzers, met het tijdstip en het antwoord van het voertuig.
+
+</Showcase>
+
+### Logbestanden {#log-files}
+
+<Showcase image="/img/mavcraft/settings/logs-files.webp" alt="De sectie Logboeken met de knop Een log openen om af te spelen">
+
+Uw logs, nieuwste eerst. **Afspelen** speelt de vlucht opnieuw af op de kaart en de HUD. **Exporteren** slaat hem op als CSV, als KML voor Google Earth, of als GPX.
+
+</Showcase>
+
+## Help {#help}
+
+Het paneel **Help** bevat het versienummer, links en sneltoetsen, en helpt u als er iets mis is.
+
+### Diagnose {#diagnostics}
+
+<Showcase image="/img/mavcraft/settings/help-diagnostics.webp" alt="De sectie Diagnose: Diagnose downloaden, Diagnose kopiëren, Pagina met issues openen, uitgebreide logging uit, en het applogboek met een knop Tonen" reverse>
+
+Als iets niet werkt:
+
+1. Zet **Uitgebreide logging** aan.
+2. Laat het probleem zich opnieuw voordoen.
+3. Klik op **Diagnose downloaden** en stuur het bestand naar support, of voeg het toe aan een issue op GitHub.
+
+Sleutels, tokens en wachtwoorden worden uit het bestand verwijderd. Er wordt niets vanzelf verstuurd. Vink **Nieuwste vluchtlog opnemen** alleen aan als u wilt delen waar u hebt gevlogen.
+
+</Showcase>

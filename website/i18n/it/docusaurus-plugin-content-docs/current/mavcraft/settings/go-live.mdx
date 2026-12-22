@@ -1,0 +1,145 @@
+---
+title: "Trasmetti in diretta il video del drone su YouTube, Twitch o Facebook con MavCraft GCS"
+description: "Dove trovare la chiave di streaming di YouTube, dove incollarla in MavCraft GCS e come andare in diretta con l'HUD sopra il video. Anche Twitch, Facebook, qualsiasi server RTMP e SRT."
+sidebar_position: 1
+sidebar_label: "Vai in diretta"
+---
+
+# Vai in diretta
+
+**Vai in diretta** invia il video del drone, con l'HUD disegnato sopra, direttamente da MavCraft a YouTube, Twitch, Facebook, al tuo server o a un ricevitore broadcast. Non ti servono OBS né altri programmi.
+
+Apri la scheda **Video** sul bordo destro e apri la sezione **Vai in diretta**.
+
+## Trasmetti su YouTube {#youtube}
+
+Ti serve una sola cosa da YouTube: la tua **chiave di streaming**. Dice a YouTube a quale canale appartiene il video.
+
+### 1. Copia la chiave di streaming {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Dove si trova la chiave di streaming in YouTube Studio." />
+
+1. In MavCraft, clicca **Apri YouTube Studio** nella sezione Vai in diretta, e accedi al tuo canale.
+2. Clicca **Crea** in alto a destra, poi **Vai in diretta**.
+3. Clicca **Stream** nel menu a sinistra. La prima volta, clicca **Crea stream** e dagli un titolo.
+4. Accanto a **Chiave di streaming**, clicca **Copia**.
+
+Non ti serve l'URL dello stream in quella pagina. MavCraft conosce già l'indirizzo di YouTube e invia il video cifrato.
+
+:::note Prima volta su questo canale?
+YouTube può impiegare **fino a 24 ore** per attivare la trasmissione in diretta, e il canale deve essere verificato. Fallo il giorno prima di quando ti serve. Vedi [Come iniziare con la trasmissione in diretta](https://support.google.com/youtube/answer/2474026) nella Guida di YouTube.
+:::
+
+### 2. Incollala in MavCraft e vai in diretta {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="La sezione Vai in diretta con cinque segni numerati: Trasmetti su impostato su YouTube, il campo Chiave di streaming riempito di puntini, Invia impostato su Video + HUD, il bitrate e il pulsante arancione Vai in diretta">
+
+1. Imposta **Trasmetti su** su **YouTube**.
+2. Incolla la chiave in **Chiave di streaming** e premi **Invio**. Viene salvata nel portachiavi di questo computer, quindi lo fai una sola volta.
+3. Scegli cosa inviare, in **Invia**. **Video + HUD** è la scelta più comune.
+4. Per la prima prova lascia dimensione e bitrate come sono. Vedi [Qualità video](#quality).
+5. Clicca **Vai in diretta**.
+
+</Showcase>
+
+### 3. Verifica che sei in diretta {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="La parte bassa della sezione Vai in diretta durante la trasmissione: un pulsante Interrompi streaming e una riga con un puntino rosso, In diretta, 1280×720, 30 fps, 4.1 Mbit/s, codificatore GPU, audio attivo" reverse>
+
+La riga sotto il pulsante mostra **In diretta** quando YouTube ha accettato il video. Ci vogliono alcuni secondi.
+
+Un'etichetta rossa **LIVE** con il tempo in onda resta nella barra in alto su ogni pagina, così non dimentichi che sei in onda. Cliccala per tornare a queste impostazioni.
+
+![L'etichetta LIVE con il tempo in onda nella barra in alto](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio mostra l'immagine qualche secondo dopo. Se **Avvio automatico** è disattivato per il tuo stream, premi anche **Vai in diretta** in YouTube Studio.
+
+Quando hai finito, clicca **Interrompi streaming** in MavCraft.
+
+:::tip Prova prima in privato
+Prima di una prova, imposta lo stream su **Privato** o **Non in elenco** in YouTube Studio. Gli spettatori vedono tutto ciò che mostra l'HUD.
+:::
+
+:::warning Tieni segreta la chiave di streaming
+Chiunque abbia la tua chiave può trasmettere sul tuo canale. MavCraft non mostra mai una chiave salvata, e non viene mai scritta nei file di impostazioni o nei log. Se una chiave è trapelata, per esempio in uno screenshot, clicca **Reimposta** accanto a essa in YouTube Studio e incolla la nuova in MavCraft.
+:::
+
+## Twitch, Facebook e altri server RTMP {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="La sezione Vai in diretta con Trasmetti su impostato su RTMP, un indirizzo del server che inizia con rtmps://live.example.com/app e una chiave di streaming mostrata come puntini">
+
+1. Imposta **Trasmetti su** su **RTMP**.
+2. Scrivi l'indirizzo del **Server** dalla tabella qui sotto.
+3. Incolla la **Chiave di streaming** e premi **Invio**.
+4. Clicca **Vai in diretta**.
+
+Se ti è stato dato un unico indirizzo lungo con la chiave alla fine, incollalo tutto in **Server**. MavCraft sposta la chiave nel suo campo.
+
+</Showcase>
+
+| Servizio | Server | Dove trovare la chiave |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Impostazioni › Stream, **Chiave di streaming primaria** |
+| Facebook | L'**URL del server** mostrato accanto alla chiave | Live Producer › Software di streaming |
+| Vimeo, Wowza e altri | L'indirizzo RTMP o RTMPS nelle impostazioni dell'evento | La stessa pagina |
+| Il tuo server MediaMTX o nginx-rtmp | `rtmp://192.168.1.10/live` | Un nome a piacere, per esempio `drone` |
+
+Scegli un indirizzo che inizia con `rtmps://` quando il servizio lo offre. Il video viene così cifrato durante il percorso.
+
+## SRT, per una sala di comando o un broadcaster {#srt}
+
+SRT reinvia il video perso, quindi regge meglio di RTMP una rete scarsa. Usalo quando il ricevitore lo richiede.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="La sezione Vai in diretta con Trasmetti su impostato su SRT: server 203.0.113.5:9000, ID stream e passphrase mostrati come puntini, e una latenza di 200 ms" reverse>
+
+1. Imposta **Trasmetti su** su **SRT**.
+2. In **Server**, scrivi l'host e la porta del ricevitore, per esempio `203.0.113.5:9000`.
+3. Compila **Stream ID** e **Passphrase** se ti sono stati dati. Una passphrase ha da 10 a 79 caratteri e cifra lo stream.
+4. Imposta la **Latenza**. Usa circa quattro volte il tempo di andata e ritorno verso il ricevitore, e di più su una rete scarsa. 200 ms è un buon punto di partenza.
+5. Clicca **Vai in diretta**.
+
+</Showcase>
+
+Puoi anche incollare un intero indirizzo SRT in **Server**. MavCraft compila gli altri campi a partire da esso:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Per fare una prova con [MediaMTX](https://mediamtx.org) sulla tua rete, usa il server `192.168.1.10:8890` e lo stream ID `publish:drone`. Poi apri `http://192.168.1.10:8888/drone` in un browser per guardare.
+
+## Qualità video {#quality}
+
+| La tua connessione internet | Dimensione | Frequenza fotogrammi | Bitrate |
+| --- | --- | --- | --- |
+| 4G debole, circa 3 Mbit/s in upload | 480p | 25 | 1500 kbit/s |
+| 4G o 5G normale, 6 Mbit/s in upload o più | 720p | 30 | 4000 kbit/s (predefinito) |
+| Veloce, 12 Mbit/s in upload o più | 1080p | 30 | 8000 kbit/s |
+
+Sono buoni punti di partenza. La velocità di upload dovrebbe essere circa una volta e mezza il bitrate, perché una connessione non è mai costante. YouTube ha una propria lista di [bitrate consigliati](https://support.google.com/youtube/answer/2853702).
+
+- **Invia:** **Video + HUD** disegna gli strumenti sul video. **Solo HUD** invia gli strumenti senza l'immagine della fotocamera. **Solo video** inoltra il flusso della fotocamera così com'è, e usa quasi nessuna CPU.
+- **HUD:** strumenti **Completo** o **Minimo** nello stream. Non cambia il tuo schermo.
+- **Audio:** invia l'audio del video principale, anche quando le tue casse sono spente. Puoi cambiarlo mentre sei in diretta.
+
+Le altre impostazioni sono bloccate mentre sei in diretta. Interrompi lo stream per modificarle.
+
+## Se non funziona {#troubleshooting}
+
+| Messaggio | Cosa fare |
+| --- | --- |
+| **In attesa del video** | Il video principale non è ancora in riproduzione. Avvialo da [Video › Sorgente](./video.mdx#source). |
+| **Il server ha rifiutato la trasmissione. Controlla la chiave di streaming** | Copia di nuovo la chiave. Assicurati che sia la chiave di questo canale e che non sia stata reimpostata. |
+| **Il server continua a chiudere la connessione** | La chiave è sbagliata, oppure la trasmissione in diretta non è ancora attiva per il canale. |
+| **Il nome del server non è stato trovato** o **Impossibile raggiungere il server** | Controlla l'indirizzo del server e la connessione internet di questo computer. Alcune reti aziendali bloccano la porta 1935 (RTMP). Prova un indirizzo `rtmps://`. |
+| **La connessione internet non regge** | Abbassa il **Bitrate**, poi la **Dimensione**. |
+| **Questo computer non riesce a elaborare lo stream abbastanza in fretta** | Abbassa la **Dimensione** o la **Frequenza fotogrammi**, oppure usa **Solo video**. |
+| **Il ricevitore non risponde** (SRT) | Controlla l'indirizzo, e che il ricevitore sia avviato e in ascolto su quella porta UDP. |
+| **Passphrase errata, oppure solo un lato ne usa una** (SRT) | Scrivi la stessa passphrase su entrambi i lati, oppure lasciala vuota su entrambi. |
+| **Riconnessione** | La connessione è caduta. MavCraft continua a riprovare da solo. |
+
+Quando trasmetti la [demo](../connections.mdx#demo), l'HUD riporta la scritta **DEMO**, così nessuno la scambia per un volo reale.
+
+Per inviare l'immagine a un programma della tua rete, vedi [Uscita HUD](./hud-output.mdx).

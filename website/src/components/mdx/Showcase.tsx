@@ -1,9 +1,10 @@
 import React from 'react';
 import clsx from 'clsx';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './Showcase.module.css';
 
 type Props = {
-  /** Image path under static/, e.g. /img/mavcraft/fly-main.webp */
+  /** Image path under static/, e.g. /img/mavcraft/fly-main.webp. A picture at the same path in i18n/<path>/static/ is used for that language. */
   image: string;
   /** Alt text for the image (required: a screenshot must say what it shows). */
   alt: string;
@@ -20,7 +21,7 @@ export default function Showcase({image, alt, reverse = false, children}: Props)
   return (
     <div className={clsx(styles.row, reverse && styles.reverse)}>
       <figure className={styles.figure}>
-        <img src={image} alt={alt} loading="lazy" />
+        <img src={useBaseUrl(image)} alt={alt} loading="lazy" />
       </figure>
       <div className={styles.text}>{children}</div>
     </div>

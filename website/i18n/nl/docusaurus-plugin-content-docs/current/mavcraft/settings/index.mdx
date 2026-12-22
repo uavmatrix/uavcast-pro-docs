@@ -1,0 +1,94 @@
+---
+title: "MavCraft GCS-instellingen: elk paneel en elke sectie uitgelegd"
+description: "Wat elk instellingenpaneel van MavCraft GCS doet, met een beeldgids per sectie: voertuig, uitgangen, preflight, veiligheid, meldingen, video, Live gaan, kaart en app-instellingen."
+sidebar_label: "Instellingenpanelen"
+---
+
+# Instellingenpanelen
+
+Instellingen openen in panelen. Voertuigpanelen zitten aan de **rechterrand** van de weergave Vliegen, met één tabblad per paneel. App-panelen zitten in het **linkerpaneel**. Elke instelling is binnen drie klikken te vinden.
+
+![Het paneel Voertuig geopend aan de rechterkant van de weergave Vliegen](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Live gaan" description="Stream naar YouTube, Twitch, Facebook of een SRT-ontvanger, stap voor stap." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Een stream vinden, de HUD over de video, decodering en opnamen." />
+  <Card href="/mavcraft/settings/hud-output/" title="HUD-uitvoer" description="Stuur de video met de HUD naar OBS, VLC of een ander grondstation." />
+  <Card href="/mavcraft/settings/vehicle/" title="Voertuig, Uitgangen en Preflight" description="Scherpzetten, de modus wijzigen, servo's en relais bewegen, en de checklist." />
+  <Card href="/mavcraft/settings/safety/" title="Veiligheid" description="Wat het voertuig doet bij een lage accu of verloren verbinding, en de geofence." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Meldingen en waarschuwingen" description="Pop-ups, spraak, waarschuwingsniveaus en eigen waarschuwingsregels." />
+  <Card href="/mavcraft/settings/map/" title="Kaart" description="Kaartaanbieders, 3D-weergave, offline kaarten en API-sleutels." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Kaartoverlays" description="Luchtruim, weer, luchtverkeer, labels en richtingslijnen." />
+  <Card href="/mavcraft/settings/app/" title="App, Logboeken en Help" description="Thema, taal, eenheden, updates, vluchtlogboeken en diagnose." />
+</CardGrid>
+
+## Een paneel gebruiken {#using-a-drawer}
+
+- **Open** een paneel door op het tabblad te klikken. Klik nogmaals op het tabblad, of druk op **Esc**, om het te sluiten. Klikken buiten een niet-vastgezet paneel sluit het ook.
+- **Pin** een paneel met het speldpictogram, zodat het open blijft terwijl u de kaart gebruikt.
+- **Verander de breedte** van een paneel door de binnenrand te slepen. Dubbelklik op de rand om de breedte te herstellen.
+- Gebruik de twee pictogrammen bovenaan een instellingenpaneel om alle secties **Alles dichtklappen** of **Alles openklappen**.
+- **Lees meer** in een geopende sectie opent de handleiding voor die sectie in uw browser.
+- Een waarschuwing in een paneel staat bovenaan dat paneel, met een knop naar het paneel waarin u het oplost.
+
+:::tip
+Druk op **Ctrl+K** (**⌘K** op een Mac) en typ wat u zoekt. Het zoekt instellingen op naam en opent het juiste paneel en de juiste sectie.
+:::
+
+## Voertuig {#vehicle}
+
+Het tabblad **Voertuig** is voor het voertuig voor u: scherpzetten, opstijgen, terugkeren, landen en de vluchtmodus wijzigen, de gezondheid controleren en de setup-pagina's openen. Zie [Voertuig](./vehicle.mdx).
+
+## Uitgangen {#outputs}
+
+Het tabblad **Uitgangen** verplaatst servo's en schakelt relais met de hand, bijvoorbeeld voor een grijper, een lamp of een camera-ontspanner. Zie [Uitgangen](./vehicle.mdx#outputs).
+
+## Preflight {#preflight}
+
+Het tabblad **Preflight** toont de checklist voor u gaat vliegen, met controles die MavCraft voor u doet en controles die u zelf afvinkt. Zie [Preflight](./vehicle.mdx#preflight).
+
+## Veiligheid {#safety}
+
+Het tabblad **Veiligheid** stelt de failsafes in: wat het voertuig doet als de accu bijna leeg is, als de radio of het grondstation wegvalt, of als het de geofence bereikt. Zie [Veiligheid](./safety.mdx).
+
+## Meldingen en waarschuwingen {#messages-and-alerts}
+
+Het tabblad **Meldingen** bepaalt hoe u van problemen hoort: pop-ups, stem, waarschuwingsniveaus en uw eigen regels. Zie [Meldingen en waarschuwingen](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Het tabblad **Video** bepaalt waar de video vandaan komt en hoe die wordt getoond, opgenomen en doorgestuurd.
+
+- [Video](./video.mdx): de bron, de HUD over de video, decodering en opnamen.
+- [Live gaan](./go-live.mdx): stream naar YouTube, Twitch, Facebook of een SRT-ontvanger.
+- [HUD-uitvoer](./hud-output.mdx): stuur de video met de HUD naar andere programma's.
+
+## Kaart {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Het paneel Kaart met alle secties dichtgeklapt" reverse>
+
+Het tabblad **Kaart** bepaalt de kaart en wat erop wordt getekend.
+
+- [Kaart](./map.mdx): aanbieder, 3D-weergave, synthetisch zicht, offline kaarten, API-sleutels en de tegelcache.
+- [Kaartoverlays](./map-overlays.mdx): luchtruim, weer, de telemetriestrook, richtingslijnen, labels, luchtverkeer, standaardwaarden voor plannen en het cursorinfovak.
+
+</Showcase>
+
+## Status {#status}
+
+Het tabblad **Status** toont elke live waarde die het voertuig verstuurt. Markeer een waarde met een ster om die toe te voegen aan een gadget **Snelle waarden**, of voeg hem toe vanuit de gadget zelf. Zie [Gadgets](../gadgets.mdx#quick-values).
+
+## Delen {#share}
+
+Het tabblad **Delen** maakt een privé-weblink, versleuteld van begin tot eind, naar deze kaart en de voertuigen die u kiest. Iedereen met de link kan meekijken in een browser, en wie meekijkt kan niets besturen. U kiest de titel, de voertuigen, wat er wordt gedeeld, de videokwaliteit, hoelang de link geldig is en hoeveel mensen mee kunnen kijken.
+
+Zie [Deellink en privacy](../share.mdx) voor hoe het werkt en wat wel en niet wordt opgeslagen.
+
+## App-panelen {#app-drawers}
+
+In het linkerpaneel staan de app-brede panelen.
+
+- **Verbindingen:** open via de linkchip in de bovenbalk. Zie [Verbindingen](../connections.mdx).
+- **Logboeken:** de vluchtlogs op deze computer, met afspelen. Zie [Logboeken](./app.mdx#logs).
+- **App:** thema, taal, eenheden, plug-ins, updates en de [AI-assistent](../ai-assistant.mdx). Zie [App](./app.mdx).
+- **Help:** diagnose voor support, links en sneltoetsen. Zie [Help](./app.mdx#help).
