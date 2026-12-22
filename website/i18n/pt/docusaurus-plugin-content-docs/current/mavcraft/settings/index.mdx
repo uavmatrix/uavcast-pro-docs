@@ -1,0 +1,94 @@
+---
+title: "Configurações do MavCraft GCS: cada gaveta e seção explicada"
+description: "O que faz cada gaveta de configurações do MavCraft GCS, com um guia com imagens para cada seção: veículo, saídas, pré-voo, segurança, alertas, vídeo, Transmitir ao vivo, mapa e configurações do app."
+sidebar_label: "Gavetas de configurações"
+---
+
+# Gavetas de configurações
+
+As configurações abrem em gavetas. As gavetas do veículo ficam na **borda direita** da tela Voar, com uma aba para cada gaveta. As gavetas do app ficam na **barra esquerda**. Qualquer configuração está a no máximo três cliques.
+
+![A gaveta Veículo aberta à direita da tela Voar](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Transmitir ao vivo" description="Transmita para o YouTube, Twitch, Facebook ou um receptor SRT, passo a passo." />
+  <Card href="/mavcraft/settings/video/" title="Vídeo" description="Encontre uma fonte, o HUD sobre o vídeo, a decodificação e as gravações." />
+  <Card href="/mavcraft/settings/hud-output/" title="Saída do HUD" description="Envie o vídeo com o HUD para o OBS, VLC ou outra estação de controle." />
+  <Card href="/mavcraft/settings/vehicle/" title="Veículo, Saídas e Pré-voo" description="Armar, mudar o modo de voo, mover servos e relés, e a lista de verificação." />
+  <Card href="/mavcraft/settings/safety/" title="Segurança" description="O que o veículo faz com bateria baixa ou link perdido, e a geocerca." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Alertas" description="Pop-ups, voz, níveis de aviso e suas próprias regras de alerta." />
+  <Card href="/mavcraft/settings/map/" title="Mapa" description="Provedores de mapa, visão 3D, mapas offline e chaves de API." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Sobreposições do mapa" description="Espaço aéreo, clima, tráfego aéreo, rótulos e linhas de direção." />
+  <Card href="/mavcraft/settings/app/" title="App, Logs e Ajuda" description="Tema, idioma, unidades, atualizações, logs de voo e diagnóstico." />
+</CardGrid>
+
+## Como usar uma gaveta {#using-a-drawer}
+
+- **Abra** uma gaveta clicando na aba dela. Clique na aba de novo, ou pressione **ESC**, para fechá-la. Um clique fora de uma gaveta não fixada também a fecha.
+- Fixe uma gaveta com o ícone de pino, para que ela continue aberta enquanto você usa o mapa.
+- Mude a largura de uma gaveta arrastando a sua borda interna. Clique duas vezes na borda para voltar à largura original.
+- Use os dois ícones no topo de uma gaveta de configurações para **Recolher tudo** ou **Expandir tudo** as seções.
+- **Leia mais** em uma seção aberta abre, no seu navegador, o guia dessa seção.
+- Um alerta em uma gaveta aparece no topo dela, com um botão que leva à gaveta que resolve o problema.
+
+:::tip
+Pressione **Ctrl+K** (**⌘K** no Mac) e digite o que você procura. Ele encontra as configurações pelo nome e abre a gaveta e a seção certas.
+:::
+
+## Veículo {#vehicle}
+
+A aba **Veículo** é para o veículo à sua frente: armar, decolar, retornar, pousar e mudar o modo de voo, verificar a saúde dele e abrir as páginas de configuração. Veja [Veículo](./vehicle.mdx).
+
+## Saídas {#outputs}
+
+A aba **Saídas** move servos e liga e desliga relés manualmente, por exemplo para uma garra, uma luz ou um disparador de câmera. Veja [Saídas](./vehicle.mdx#outputs).
+
+## Pré-voo {#preflight}
+
+A aba **Pré-voo** mostra a lista de verificação antes do voo, com as checagens que o MavCraft faz para você e as que você marca sozinho. Veja [Pré-voo](./vehicle.mdx#preflight).
+
+## Segurança {#safety}
+
+A aba **Segurança** define os failsafes: o que o veículo faz quando a bateria está baixa, quando o rádio ou a estação de controle é perdido, ou quando ele chega à geocerca. Veja [Segurança](./safety.mdx).
+
+## Alertas {#messages-and-alerts}
+
+A aba **Alertas** define como você é avisado sobre problemas: pop-ups, voz, níveis de aviso e suas próprias regras. Veja [Alertas](./messages-and-alerts.mdx).
+
+## Vídeo {#video}
+
+A aba **Vídeo** define de onde vem o vídeo e como ele é exibido, gravado e enviado adiante.
+
+- [Vídeo](./video.mdx): a fonte, o HUD sobre o vídeo, a decodificação e as gravações.
+- [Transmitir ao vivo](./go-live.mdx): transmita para o YouTube, Twitch, Facebook ou um receptor SRT.
+- [Saída do HUD](./hud-output.mdx): envie o vídeo com o HUD para outros programas.
+
+## Mapa {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="A gaveta Mapa com as seções fechadas" reverse>
+
+A aba **Mapa** controla o mapa e o que é desenhado nele.
+
+- [Mapa](./map.mdx): provedor, visão 3D, visão sintética, mapas offline, chaves de API e o cache de tiles.
+- [Sobreposições do mapa](./map-overlays.mdx): espaço aéreo, clima, faixa de telemetria, linhas de direção, rótulos, tráfego aéreo, padrões de planejamento e a caixa de informações do cursor.
+
+</Showcase>
+
+## Status {#status}
+
+A aba **Status** lista todos os valores ao vivo que o veículo envia. Marque um valor com estrela para adicioná-lo a um medidor de **Valores rápidos**, ou adicione-o pelo próprio medidor. Veja [Medidores](../gadgets.mdx#quick-values).
+
+## Compartilhar {#share}
+
+A aba **Compartilhar** cria um link web privado, com criptografia de ponta a ponta, para este mapa e para os veículos que você escolher. Qualquer pessoa com o link pode assistir em um navegador, e quem assiste não consegue controlar nada. Você escolhe o título, os veículos, o que compartilhar, a qualidade do vídeo, por quanto tempo o link vale e quantas pessoas podem assistir.
+
+Veja [Link de compartilhamento e privacidade](../share.mdx) para saber como ele funciona e o que é ou não armazenado.
+
+## Gavetas do app {#app-drawers}
+
+A barra esquerda reúne as gavetas de todo o app.
+
+- **Conexões:** abra pelo chip de link na barra superior. Veja [Conexões](../connections.mdx).
+- **Logs:** os logs de voo deste computador, com reprodução. Veja [Logs](./app.mdx#logs).
+- **App:** tema, idioma, unidades, plugins, atualizações e o [assistente de IA](../ai-assistant.mdx). Veja [App](./app.mdx).
+- **Ajuda:** diagnóstico para o suporte, links e atalhos. Veja [Ajuda](./app.mdx#help).

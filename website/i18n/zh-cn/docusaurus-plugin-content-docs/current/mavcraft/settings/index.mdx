@@ -1,0 +1,94 @@
+---
+title: "MavCraft GCS 设置：每个抽屉和分区的说明"
+description: "MavCraft GCS 各设置抽屉的作用，附每个分区的图文指南：飞行器、输出、起飞前检查、安全、警报、视频、开始直播、地图和应用设置。"
+sidebar_label: "设置抽屉"
+---
+
+# 设置抽屉
+
+设置在抽屉中打开。飞行器相关的抽屉位于 Fly 视图的**右侧边缘**，每个抽屉对应一个标签页。应用相关的抽屉位于**左侧栏**。每项设置最多点击三次即可找到。
+
+![在 Fly 视图右侧打开的飞行器抽屉](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="开始直播" description="逐步设置推流到 YouTube、Twitch、Facebook 或 SRT 接收端。" />
+  <Card href="/mavcraft/settings/video/" title="视频" description="查找视频流、视频上的 HUD、解码和录像。" />
+  <Card href="/mavcraft/settings/hud-output/" title="HUD 输出" description="将带 HUD 的视频发送到 OBS、VLC 或其他地面站。" />
+  <Card href="/mavcraft/settings/vehicle/" title="飞行器、输出和起飞前检查" description="解锁、切换模式、移动舵机和继电器，以及检查清单。" />
+  <Card href="/mavcraft/settings/safety/" title="安全" description="电池电量低或链路断开时飞行器的动作，以及电子围栏。" />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="消息与警报" description="弹窗、语音、警告级别以及您自己的警告规则。" />
+  <Card href="/mavcraft/settings/map/" title="地图" description="地图提供商、3D 视图、离线地图和 API 密钥。" />
+  <Card href="/mavcraft/settings/map-overlays/" title="地图叠加层" description="空域、天气、空中交通、标签和方向线。" />
+  <Card href="/mavcraft/settings/app/" title="应用、日志和帮助" description="主题、语言、单位、更新、飞行日志和诊断信息。" />
+</CardGrid>
+
+## 使用抽屉 {#using-a-drawer}
+
+- 点击标签页即可**打开**抽屉。再次点击该标签页，或按 **Esc**，即可关闭抽屉。在未固定的抽屉外点击，也会关闭它。
+- 使用图钉图标**固定**抽屉，这样在使用地图时它会保持打开。
+- 拖动抽屉的内侧边缘即可**调整宽度**。双击边缘可恢复默认宽度。
+- 使用抽屉顶部的两个图标，可以**全部折叠**或**全部展开**分区。
+- 在已打开的分区中点击**阅读更多**，会在浏览器中打开该分区的指南。
+- 抽屉中的警告会列在抽屉顶部，并附带一个按钮，可直接跳转到修复该问题的抽屉。
+
+:::tip
+按 **Ctrl+K**（Mac 上为 **⌘K**），然后输入您要找的内容。它会按名称查找设置，并打开对应的抽屉和分区。
+:::
+
+## 飞行器 {#vehicle}
+
+**飞行器**标签页用于当前操作的飞行器：解锁、起飞、返航、降落和切换飞行模式，检查其状态，以及打开设置页面。参见 [飞行器](./vehicle.mdx)。
+
+## 输出 {#outputs}
+
+**输出**标签页用于手动移动舵机和切换继电器，例如控制夹爪、灯光或相机快门。参见 [输出](./vehicle.mdx#outputs)。
+
+## 起飞前检查 {#preflight}
+
+**起飞前检查**标签页显示飞行前的检查清单，其中包括 MavCraft 自动完成的检查，以及您需要自己勾选的项目。参见 [起飞前检查](./vehicle.mdx#preflight)。
+
+## 安全 {#safety}
+
+**安全**标签页用于设置失效保护：电池电量低、遥控器或地面站失去连接，或飞行器到达电子围栏时，飞行器会做出什么动作。参见 [安全](./safety.mdx)。
+
+## 消息与警报 {#messages-and-alerts}
+
+**消息与警报**标签页用于设置您如何收到问题提醒：弹窗、语音、警告级别以及您自己的规则。参见 [消息与警报](./messages-and-alerts.mdx)。
+
+## 视频 {#video}
+
+**视频**标签页用于设置视频的来源、显示方式、录制方式以及转发方式。
+
+- [视频](./video.mdx)：视频来源、视频上的 HUD、解码和录像。
+- [开始直播](./go-live.mdx)：推流到 YouTube、Twitch、Facebook 或 SRT 接收端。
+- [HUD 输出](./hud-output.mdx)：将带 HUD 的视频发送到其他程序。
+
+## 地图 {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="地图抽屉，其分区均已折叠" reverse>
+
+**地图**标签页用于控制地图以及地图上显示的内容。
+
+- [地图](./map.mdx)：提供商、3D 视图、合成视景、离线地图、API 密钥和瓦片缓存。
+- [地图叠加层](./map-overlays.mdx)：空域、天气、遥测条、方向线、标签、空中交通、规划默认值和光标信息框。
+
+</Showcase>
+
+## 状态 {#status}
+
+**状态**标签页列出飞行器发送的所有实时数值。为某个数值加星标，即可将其添加到**快速数值**仪表中，也可以直接在该仪表中添加。参见 [仪表](../gadgets.mdx#quick-values)。
+
+## 分享 {#share}
+
+**分享**标签页可生成一个私密的端到端加密网页链接，用于访问此地图以及您所选的飞行器。拿到链接的人可以在浏览器中观看，但观看者无法进行任何控制。您可以选择标题、飞行器、分享内容、视频质量、链接的有效期以及可观看的人数。
+
+有关工作原理以及存储了哪些内容、未存储哪些内容，请参见[分享链接与隐私](../share.mdx)。
+
+## 应用抽屉 {#app-drawers}
+
+左侧栏中包含应用级别的抽屉。
+
+- **连接**：从顶栏的链路标签打开。参见[连接](../connections.mdx)。
+- **日志**：本机上的飞行日志，可回放。参见[日志](./app.mdx#logs)。
+- **应用**：主题、语言、单位、插件、更新以及 [AI 助手](../ai-assistant.mdx)。参见[应用](./app.mdx)。
+- **帮助**：供技术支持使用的诊断信息、链接和快捷键。参见[帮助](./app.mdx#help)。

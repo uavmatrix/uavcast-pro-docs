@@ -1,0 +1,145 @@
+---
+title: "使用 MavCraft GCS 将无人机视频实时直播到 YouTube、Twitch 或 Facebook"
+description: "在哪里找到 YouTube 串流密钥，将其粘贴到 MavCraft GCS 的什么位置，以及如何在视频上叠加 HUD 并开始直播。也涵盖 Twitch、Facebook、任意 RTMP 服务器和 SRT。"
+sidebar_position: 1
+sidebar_label: "开始直播"
+---
+
+# 开始直播
+
+**开始直播**会将无人机的视频（叠加 HUD）直接从 MavCraft 发送到 YouTube、Twitch、Facebook、您自己的服务器或广播接收端。您无需 OBS 或其他任何程序。
+
+打开右侧边缘的**视频**标签页，然后打开**开始直播**分区。
+
+## 推流到 YouTube {#youtube}
+
+您需要从 YouTube 获取一样东西：您的**串流密钥**。它告诉 YouTube 该视频属于哪个频道。
+
+### 1. 复制串流密钥 {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="YouTube Studio 中串流密钥的位置。" />
+
+1. 在 MavCraft 的**开始直播**分区中，点击**打开 YouTube Studio**，然后登录您的频道。
+2. 点击右上角的**创建**，然后点击**开始直播**。
+3. 点击左侧菜单中的**直播**。第一次使用时，点击**创建直播**并填写标题。
+4. 在**串流密钥**旁边点击**复制**。
+
+您无需该页面上的串流网址。MavCraft 已经知道 YouTube 的地址，并会以加密方式发送视频。
+
+:::note 这是您第一次使用此频道吗？
+YouTube 开通实时直播功能可能需要**最多 24 小时**，并且频道必须通过验证。请在需要使用的前一天完成这些设置。参见 YouTube 帮助中的[开始直播](https://support.google.com/youtube/answer/2474026)。
+:::
+
+### 2. 粘贴到 MavCraft 并开始直播 {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="开始直播分区，带有五个编号标记：推送至设为 YouTube、串流密钥栏中填有圆点、发送设为视频 + HUD、码率，以及橙色的开始直播按钮">
+
+1. 将**推送至**设置为 **YouTube**。
+2. 将密钥粘贴到**串流密钥**中，然后按 **Enter**。它会保存在本机的钥匙串中，因此只需操作一次。
+3. 选择要**发送**的内容。通常选择**视频 + HUD**。
+4. 首次尝试时，请保持默认的大小和码率。参见[画质](#quality)。
+5. 点击**开始直播**。
+
+</Showcase>
+
+### 3. 确认已开始直播 {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="直播时开始直播分区的底部：带有停止推流按钮，以及一行内容，显示红点、直播中、1280×720、30 fps、4.1 Mbit/s、GPU 编码器、声音已开启" reverse>
+
+按钮下方的那一行会在 YouTube 接受视频后显示**直播中**。这需要几秒钟。
+
+顶栏中会始终显示一个红色的**直播中**标签，并附带已播出的时间，这样您就不会忘记直播仍在进行。点击它即可返回这些设置。
+
+![顶栏中显示播出时间的直播中标签](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio 会在几秒后显示画面。如果您的直播未开启**自动开始**，还需在 YouTube Studio 中点击**开始直播**。
+
+完成后，请在 MavCraft 中点击**停止推流**。
+
+:::tip 先在私享模式下试播
+测试前，请在 YouTube Studio 中将直播设置为**私享**或**不公开**。观众会看到 HUD 显示的所有内容。
+:::
+
+:::warning 请妥善保管串流密钥
+拥有您密钥的任何人都可以向您的频道推流。MavCraft 从不显示已保存的密钥，也绝不会将其写入设置文件或日志。如果密钥已泄露（例如出现在截图中），请在 YouTube Studio 中点击其旁边的**重置**，然后在 MavCraft 中粘贴新密钥。
+:::
+
+## Twitch、Facebook 和其他 RTMP 服务器 {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="开始直播分区，推送至设为 RTMP，服务器地址以 rtmps://live.example.com/app 开头，串流密钥以圆点显示">
+
+1. 将**推送至**设置为 **RTMP**。
+2. 在下表中找到对应的**服务器**地址并输入。
+3. 粘贴**串流密钥**，然后按 **Enter**。
+4. 点击**开始直播**。
+
+如果服务商给了您一个末尾带有密钥的长地址，请将整个地址粘贴到**服务器**中。MavCraft 会把密钥移到它自己的输入框中。
+
+</Showcase>
+
+| 服务 | 服务器 | 密钥位置 |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | 密钥旁边显示的 **Server URL** | Live Producer › Streaming software |
+| Vimeo、Wowza 和其他服务 | 活动设置中的 RTMP 或 RTMPS 地址 | 同一页面 |
+| 您自己的 MediaMTX 或 nginx-rtmp 服务器 | `rtmp://192.168.1.10/live` | 任意您喜欢的名称，例如 `drone` |
+
+如果服务提供以 `rtmps://` 开头的地址，请选择它。这样视频在传输过程中会被加密。
+
+## SRT，用于指挥中心或广播方 {#srt}
+
+SRT 会重新发送丢失的视频，因此在网络较差时比 RTMP 更稳定。当接收端要求使用时再选择它。
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="开始直播分区，推送至设为 SRT，服务器为 203.0.113.5:9000，流 ID 和密码短语以圆点显示，延迟为 200 毫秒" reverse>
+
+1. 将**推送至**设置为 **SRT**。
+2. 在**服务器**中输入接收端的主机和端口，例如 `203.0.113.5:9000`。
+3. 如果您获得了**流 ID**和**密码短语**，请填入。密码短语为 10 至 79 个字符，用于加密视频流。
+4. 设置**延迟**。大约设为到接收端往返时间的四倍，网络较差时可以更高。200 毫秒是一个不错的起点。
+5. 点击**开始直播**。
+
+</Showcase>
+
+您也可以在**服务器**中粘贴完整的 SRT 地址。MavCraft 会从中填入其他字段：
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+如需在自己的网络中使用 [MediaMTX](https://mediamtx.org) 进行测试，请将服务器设为 `192.168.1.10:8890`，流 ID 设为 `publish:drone`。然后在浏览器中打开 `http://192.168.1.10:8888/drone` 即可观看。
+
+## 画质 {#quality}
+
+| 您的网络连接 | 大小 | 帧率 | 码率 |
+| --- | --- | --- | --- |
+| 较弱的 4G，上行约 3 Mbit/s | 480p | 25 | 1500 kbit/s |
+| 普通 4G 或 5G，上行 6 Mbit/s 或以上 | 720p | 30 | 4000 kbit/s（默认值） |
+| 快速网络，上行 12 Mbit/s 或以上 | 1080p | 30 | 8000 kbit/s |
+
+这些是不错的起始值。由于网络连接并不稳定，您的上传速度应约为码率的 1.5 倍。YouTube 也提供了自己的[推荐码率](https://support.google.com/youtube/answer/2853702)列表。
+
+- **发送**：选择**视频 + HUD**时，仪表会绘制在视频上。选择**仅 HUD**时，只发送仪表，不包含摄像头画面。选择**仅视频**时，会原样转发摄像头自身的视频流，几乎不占用 CPU。
+- **HUD**：推流中使用**完整**或**精简**仪表。这不会改变您自己屏幕上的显示。
+- **声音**：即使您本机的扬声器已关闭，也会发送主视频的声音。您可以在直播过程中切换此选项。
+
+直播期间，其他设置将被锁定。请停止推流后再修改。
+
+## 故障排除 {#troubleshooting}
+
+| 提示信息 | 处理方法 |
+| --- | --- |
+| **等待视频** | 主视频尚未播放。请在[视频 › 视频源](./video.mdx#source)中开始播放。 |
+| **服务器拒绝了视频流。请检查串流密钥** | 重新复制密钥。确认它是此频道的密钥，并且没有被重置。 |
+| **服务器持续断开连接** | 密钥错误，或该频道尚未开启直播功能。 |
+| **未找到服务器名称**或**无法连接到服务器** | 检查服务器地址和本机的网络连接。某些公司网络会屏蔽 1935 端口（RTMP）。请尝试 `rtmps://` 地址。 |
+| **网络连接无法跟上** | 先降低**码率**，再降低**大小**。 |
+| **本机无法足够快地绘制视频流** | 降低**大小**或**帧率**，或改用**仅视频**。 |
+| **接收端没有响应**（SRT） | 检查地址，并确认接收端正在运行且在该 UDP 端口上监听。 |
+| **密码短语错误，或仅一方使用了密码短语**（SRT） | 双方输入相同的密码短语，或双方都留空。 |
+| **正在重新连接** | 连接已断开。MavCraft 会自动持续重试。 |
+
+推流[演示](../connections.mdx#demo)时，HUD 上会标有**演示**字样，以免有人误以为是真实飞行。
+
+如果您想将画面发送给本机网络中的程序，请参见 [HUD 输出](./hud-output.mdx)。

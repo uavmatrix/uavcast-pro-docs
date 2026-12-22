@@ -66,6 +66,10 @@ npx docusaurus build --locale en --locale es     # then add "--locale es" to the
 
 Chinese uses the folders `i18n/zh-cn` and `i18n/zh-tw` (locales `zh-Hans`/`zh-Hant`, URLs `/zh-cn/`, `/zh-tw/`). Slugs stay in English in every language. Each locale gets its own offline search index (`/<locale>/search-docs.json`) and its own sitemap.
 
+The MavCraft plugin developer guide is in English only (`ENGLISH_ONLY` in `docusaurus.config.ts`). Links between those pages and translated pages must start at the docs root, such as `/mavcraft/plugins/index.mdx`, because `./` and `../` only look inside one language folder.
+
+Pictures of MavCraft settings exist in every language: `i18n/<path>/static/img/mavcraft/settings/` holds the same file names as `static/img/mavcraft/settings/`. A language without its own picture shows the English one.
+
 ## Search
 
 Search runs offline. `plugins/search-index` indexes the built HTML of every locale, the ⌘K dialog searches it with MiniSearch, and the index loads on first use. When there is budget for it, the upgrade is Algolia DocSearch (free for open-source docs). It would replace `src/theme/SearchBar` and keep the same dialog look.

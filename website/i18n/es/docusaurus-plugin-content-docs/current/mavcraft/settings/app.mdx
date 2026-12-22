@@ -1,0 +1,128 @@
+---
+title: "Ajustes de la app de MavCraft GCS: idioma, unidades, actualizaciones, registros y diagnóstico"
+description: "Cambia el tema, el idioma y las unidades de MavCraft GCS, controla los plugins y las actualizaciones, encuentra y reproduce los registros de vuelo, y envía el diagnóstico a soporte."
+sidebar_position: 9
+sidebar_label: "App, Registros y Ayuda"
+---
+
+# App, Registros y Ayuda
+
+Estos cajones están en la **barra izquierda**. Tratan sobre MavCraft en sí, no sobre un vehículo concreto.
+
+## Apariencia {#appearance}
+
+<Showcase image="/img/mavcraft/settings/app-appearance.webp" alt="La sección Apariencia: tema Oscuro o Claro, tamaño de la interfaz de 80 a 150, idioma y Pantalla de inicio activada">
+
+- **Tema:** oscuro, o claro para la luz fuerte del día.
+- **Tamaño de la interfaz:** hace todo más grande o más pequeño. **Ctrl +**, **Ctrl −** y **Ctrl 0** hacen lo mismo.
+- **Idioma:** MavCraft habla 31 idiomas. El cambio se aplica al momento.
+- **Pantalla de inicio:** se muestra en Volar mientras no hay ningún dron conectado, con tus drones y lo último en lo que trabajaste.
+
+</Showcase>
+
+## Unidades {#units}
+
+<Showcase image="/img/mavcraft/settings/app-units.webp" alt="La sección Unidades: los sistemas Métrico, Imperial y Aviación, y una opción para distancia, altitud, velocidad, velocidad de ascenso y temperatura" reverse>
+
+Elige un **Sistema**, o fija cada unidad por tu cuenta. **Aviación** usa pies para la altitud, nudos y pies por minuto, y metros para la distancia.
+
+Las unidades solo cambian lo que ves. Los parámetros del vehículo mantienen sus propias unidades.
+
+</Showcase>
+
+## Plugins {#plugins}
+
+<Showcase image="/img/mavcraft/settings/app-plugins.webp" alt="La sección Plugins: Todos los plugins desactivados, en Desactivado, y un botón Abrir Plugins">
+
+**Todos los plugins desactivados** detiene todos los plugins a la vez. Úsalo para saber si un plugin causa un problema. **Abrir Plugins** muestra la lista de plugins que puedes instalar. Consulta [Plugins](../plugins/index.mdx).
+
+</Showcase>
+
+### Límites para plugins que vuelan {#plugin-limits}
+
+<Showcase image="/img/mavcraft/settings/app-limits.webp" alt="La sección Límites para plugins que vuelan: altitud máxima de 120 m, distancia máxima desde casa de 500 m, velocidad máxima de 15 m/s, batería mínima de 25 %, inclinación máxima de 60° y tarea más larga de 30 minutos" reverse>
+
+Ningún plugin que vuele un dron puede salirse de estos límites, y eso incluye a los agentes de IA. Además, eliges por dron y por plugin si puede volar. Consulta [Control por agentes](../plugins/agent-control.mdx).
+
+</Showcase>
+
+## Actualizaciones {#updates}
+
+- **Buscar actualizaciones** busca una versión nueva al iniciar la app y cada pocas horas. No se descarga ni se instala nada hasta que tú lo elijas.
+- **Canal:** **Estable** es para todos. **Beta** recibe las nuevas funciones antes.
+- **Buscar ahora** busca de inmediato.
+
+Nunca se instala una actualización mientras un vehículo está armado.
+
+## Abrir archivos {#open-files}
+
+MavCraft abre los registros de telemetría (`.tlog`), los registros de vuelo (`.bin`, `.ulg`) y las misiones (`.plan`, `.waypoints`) cuando haces doble clic en ellos. Para convertirlo en la app predeterminada:
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+Haz clic derecho en un registro y elige **Abrir con › Elegir otra aplicación**. Elige MavCraft GCS y marca **Siempre**.
+
+</TabItem>
+<TabItem value="mac" label="macOS">
+
+Selecciona un registro en el Finder y pulsa **⌘I**. En **Abrir con**, elige MavCraft GCS y haz clic en **Cambiar todos**.
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+Haz clic derecho en un registro y elige **Abrir con**. Elige MavCraft GCS y ponlo como predeterminado. Esto necesita el paquete `.deb` o `.rpm`.
+
+</TabItem>
+</Tabs>
+
+## Registros {#logs}
+
+El cajón **Registros** graba cada vuelo y lo reproduce.
+
+### Grabación {#recording}
+
+<Showcase image="/img/mavcraft/settings/logs-recording.webp" alt="La sección Grabación: registro de telemetría en Siempre, la carpeta, guardar el registro tras cada vuelo activado, borrar registros antiguos en Nunca y guardar registro CSV desactivado">
+
+- **Registro de telemetría:** **Siempre** graba todo desde el momento en que conectas. **Solo armado** conserva solo las sesiones en las que el vehículo estaba armado.
+- **Carpeta:** donde se guardan los registros. El icono de carpeta la abre.
+- **Guardar el registro tras cada vuelo:** crea un archivo por vuelo.
+- **Borrar registros antiguos:** elimina los registros de telemetría más antiguos que este plazo. Los registros descargados del vehículo se conservan.
+- **Guardar registro CSV:** escribe además un archivo que puedes abrir en una hoja de cálculo.
+- **Añadir marcador:** marca este momento en el registro. Pulsa **B** en vuelo.
+
+</Showcase>
+
+### Registro del operador {#operator-log}
+
+<Showcase image="/img/mavcraft/settings/logs-operator.webp" alt="La sección Registro del operador, todavía vacía: comandos, cambios de modo, escrituras de parámetros y marcadores aparecen aquí" reverse>
+
+Una lista de lo que hiciste: comandos, cambios de modo, parámetros modificados y marcadores, con la hora y la respuesta del vehículo.
+
+</Showcase>
+
+### Archivos de registro {#log-files}
+
+<Showcase image="/img/mavcraft/settings/logs-files.webp" alt="La sección Archivos de registro con el botón Abrir un registro para reproducir">
+
+Tus registros, del más reciente al más antiguo. **Reproducir** vuelve a reproducir el vuelo en el mapa y en el HUD. **Exportar** lo guarda como CSV, como KML para Google Earth o como GPX.
+
+</Showcase>
+
+## Ayuda {#help}
+
+El cajón **Ayuda** tiene el número de versión, enlaces y atajos de teclado, y te ayuda cuando algo no funciona.
+
+### Diagnóstico {#diagnostics}
+
+<Showcase image="/img/mavcraft/settings/help-diagnostics.webp" alt="La sección Diagnóstico: Descargar diagnóstico, Copiar diagnóstico, Abrir página de incidencias, registro detallado desactivado, y el registro de la app con un botón Mostrar" reverse>
+
+Si algo no funciona:
+
+1. Activa **Registro detallado**.
+2. Haz que el problema vuelva a ocurrir.
+3. Haz clic en **Descargar diagnóstico** y envía el archivo a soporte, o adjúntalo a una incidencia en GitHub.
+
+Las claves, los tokens y las contraseñas se eliminan del archivo. Nada se envía por sí solo. Marca **Incluir el registro de vuelo más reciente** solo si quieres compartir dónde volaste.
+
+</Showcase>

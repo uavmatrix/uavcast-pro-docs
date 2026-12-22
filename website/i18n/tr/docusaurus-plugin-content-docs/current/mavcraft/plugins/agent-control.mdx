@@ -1,0 +1,194 @@
+---
+title: "MavCraft GCS ajan denetimi: AI ajanlarının MCP üzerinden simülatörleri uçurması, her komut denetlenerek"
+description: "MavCraft GCS ajan denetiminin nasıl çalıştığı: Claude Code, Claude Desktop ve diğer AI ajanları için yerel bir MCP sunucusu olan Agent MCP eklentisi, Claude Desktop yapılandırması, HTTP seçeneği ve taşıyıcı (bearer) belirteci, ham MAVLink yerine tipli eylemler, komut kapısı, sözleşmeli planlar, onaylar ve bu alfa sürümünde neden yalnızca simülatörlerin komut alabildiği."
+sidebar_position: 2
+sidebar_label: "Ajan denetimi (MCP)"
+---
+
+# Ajan denetimi (MCP)
+
+Ajan denetimi, **Claude Code** ya da **Claude Desktop** gibi bilgisayarınızdaki bir AI ajanının araçlarınızı görmesini ve bunları MavCraft GCS üzerinden uçurmasını sağlar. **Model Context Protocol (MCP)** kullanır; bu yüzden her MCP istemcisi bunu kullanabilir.
+
+Ajan denetimi, [Eklentiler](./index.mdx) sayfasındaki **UAVmatrix tarafından** bölümünde yer alan resmi **Agent MCP** eklentisi (`com.uavmatrix.agent-mcp`) ile sağlanır. Tam erişimli bir eklentidir: MavCraft'ın yanında çalışan, bu bilgisayarda MCP sunan ve MavCraft'a yalnızca eklenti ana bilgisayar API'si üzerinden ulaşan küçük bir programdır. İletilen her uçuş komutu, diğer uçuran eklentilerle aynı komut kapısından ve denetçiden geçer. Eklentiyi kaldırmak ya da kapatmak, sunucusunu ve başlattığı her işi durdurur. Kırmızı **Dronu uçurur** rozetini taşır; bkz. [Dronu uçurur](./index.mdx#flies-the-drone).
+
+Bu alfa sürümünde yalnızca **simülatörleri** komutlayabilir (yerleşik simülatör, ArduPilot SITL, SIH veya Gazebo ile PX4 SITL). PX4, yalnızca simülasyonu açıkken simülatör sayılır; bir kartta simülatör yerleşik olduğu için değil. Gerçek bir araç, ne izin verirseniz verin reddedilir.
+
+:::info Eskiden uygulamanın içindeydi
+MavCraft'ın önceki sürümlerinde Agent MCP uygulamaya gömülüydü ve ayarları **Uygulama** › **Ajan denetimi (MCP)** altındaydı. Artık eklenti kaydından gelen bir eklentidir. Yeni sürüm ilk kez başladığında MavCraft bunun nereye taşındığını bir kez bildirir. Sınırlarınız korunur ve **Uygulama** › **Eklentiler** › **Uçuran eklentiler için sınırlar** altında yer alır. Eski bağlantı noktası, varsayılan seviye ve araç başına seviyeler aktarılmaz: bağlantı noktasını eklentinin sayfasında ayarlayın ve her dronu **Uçuş erişimi** altında yeniden izin verin. `mavcraft --mcp-stdio` ile ya da eski belirteçle kurulan istemciler, eklentinin sayfasındaki kopyalama düğmeleriyle yeniden kurulmalıdır.
+:::
+
+:::tip Ajan asla MAVLink göndermez
+Bir ajan yalnızca tipli eylemler isteyebilir: kalkış, bir noktaya gitme, irtifa değiştirme, yörünge, beklet, eve dön, iniş, görevi başlat, duraklat veya sürdür, hız değiştir, kilitle. MAVLink mesajı gönderemez, uçuş modu seçemez ya da parametre yazamaz; ana bilgisayar API'sinin de bunu yapmanın bir yolu yoktur. MavCraft, her eylemin her araçta ne anlama geldiğine kendisi karar verir, önce denetler ve çalışırken izler.
+:::
+
+Bu, [YZ asistanından](../ai-assistant.mdx) ayrıdır; asistan hiçbir aracı komutlamaz.
+
+## Bir bakışta {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Eklenti kimliği** | `com.uavmatrix.agent-mcp` |
+| **Bölüm** | **UAVmatrix tarafından**. Eklenti kaydında kaynaktan derlenir ve imzalanır. |
+| **Dronu uçurur** | Evet. `flight.command` izni var, bu yüzden kırmızı rozeti taşır. |
+| **İzinler** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Araçlar** | Manifestinde listelendiği gibi kopter, uçak, VTOL, kara aracı ve tekne. Bu alfa sürümünde yalnızca simülatörler. |
+| **Kurulum** | **Eklentiler** › **UAVmatrix tarafından** › **Agent MCP** › **Kur**, sonra her dronu **Uçuş erişimi** altında izin verin |
+| **Kaynak** | Eklenti kaydındaki [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) |
+
+Manifestinin başı şöyle:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full`, programının kullanıcı hesabınızın yetkileriyle çalışması demektir; bu yüzden açık kaynaklıdır ve yüklenmek yerine kayıt tarafından derlenir. Bkz. [Tam erişimli eklentiler](/mavcraft/plugins/developers/full-access.mdx).
+
+## Parçalar nasıl bir araya gelir {#how-it-fits-together}
+
+![Ajan denetiminin diyagramı: AI ajanları, bu bilgisayardaki Agent MCP eklentisinin sunucusuna bağlanır; sunucu istekleri komut kapısı, denetçi ve MavCraft çekirdeği üzerinden simüle edilmiş dronlara iletir. Telemetri denetçiye geri döner, olaylar ajana döner.](/img/mavcraft/agent/architecture.svg)
+
+*Ajanlar MavCraft'a yalnızca bu bilgisayardaki eklentinin MCP sunucusu üzerinden ulaşır; eklenti de MavCraft'a yalnızca ana bilgisayar API'si üzerinden ulaşır. Komutlar kapı, denetçi ve çekirdek üzerinden simülatörlere iner. Telemetri saniyede 20 kez denetçiye döner. Olaylar ve sonuçlar ajana döner; ajan bunları `job_status` ile okur.*
+
+## Bağlantıyı açın {#turn-it-on}
+
+1. Sol şeritten **Eklentiler**'i açın, **UAVmatrix tarafından** altında **Agent MCP**'yi seçin ve **Kur**'a tıklayın. İzinlerini kabul edin ve **Dronu uçurur** kutusunu işaretleyin.
+2. Eklentinin sayfasında, **Uçuş erişimi** altında her dron için eklentinin neler yapabileceğini seçin: **Hayır (yalnızca görür)**, **Her işte sor** (her iş, siz **Onayla**'ya basana kadar bekler) ya da **Sormadan**; ve **Ne kadar süre**: **Bu oturum** ya da **Her zaman**. Bu sürümde gerçek dronlar reddedilmiş olarak görünür. Durdurma, eve dönüş ve iniş hiçbir zaman onay beklemez.
+3. Sayfa **MCP sunucusu http://127.0.0.1:8749/mcp** adresini gösterir. Sunucuya yalnızca bu bilgisayardan erişilebilir. Başka bir bağlantı noktası kullanmak için aynı sayfadaki eklenti ayarlarında **Bağlantı noktası**'nı değiştirin.
+4. **Uygulama** › **Eklentiler** › **Uçuran eklentiler için sınırlar** bölümünde sınırlarınızı belirleyin: ev noktasının üzerindeki en yüksek irtifa, evden en uzak mesafe, en yüksek hız, en düşük batarya, en büyük eğim ve en uzun iş. Bunlar her uçuran eklenti için geçerlidir. Bir plan bunları daha sıkı yapabilir, asla gevşetemez.
+
+## Claude Code ya da Claude Desktop'a bağlanın (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Bir süreç başlatan istemciler, eklentinin stdio köprüsünü kullanır. Köprü her isteği eklentinin çalışan sunucusuna iletir; bu yüzden **önce MavCraft'ı başlatın** ve eklenti açık olsun.
+
+- **Claude Code**: eklentinin sayfasında **Claude Code komutu**na tıklayın ve bir terminale yapıştırın. Bu, `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"` komutunu çalıştırır.
+- **Claude Desktop** ve diğer stdio istemcileri: **İstemci yapılandırması (stdio)**'ya tıklayın ve istemcinin yapılandırmasına ekleyin (Claude Desktop için `claude_desktop_config.json`). Yapılandırma, tam yollar doldurulmuş olarak şu biçimdedir:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Program kendini veri klasörüne kopyalar; bu yüzden eklenti güncellense bile bu yol aynı kalır. Eklentinin veri klasörü, MavCraft'ın uygulama veri klasöründe `plugins/data/com.uavmatrix.agent-mcp` yolundadır (Windows'ta `%APPDATA%\com.uavmatrix.oxide\` altında). Yapılandırmayı değiştirdikten sonra istemciyi yeniden başlatın.
+
+## HTTP istemcisine bağlanın {#connect-an-http-client}
+
+Bir URL'ye bağlanan istemciler HTTP seçeneğini kullanır. Sunucu `http://127.0.0.1:8749/mcp` adresinde (ya da ayarladığınız bağlantı noktasında) dinler ve her isteğin taşıyıcı belirtecini (bearer token) taşıması gerekir.
+
+1. Eklenti açıkken Agent MCP eklentisinin sayfasını açın.
+2. **İstemci yapılandırması (HTTP)**'ya tıklayın. URL ve belirteci içeren bir JSON bloğunu kopyalar. Belirteç sayfada hiçbir zaman gösterilmez; bu yüzden doğrudan istemcinize kopyalayın.
+3. İstemcinin MCP ayarlarına yapıştırın. Yer tutucu yerine kendi belirtecinizle yapılandırma şu biçimdedir:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Belirteç, eklenti ilk kez başladığında oluşturulur ve bağlantı noktasıyla birlikte eklentinin veri klasöründeki `server.json` dosyasında tutulur; yalnızca sizin kullanıcınız okuyabilir. Yeni bir belirteç almak için eklentiyi kapatın, `server.json` dosyasını silin ve yeniden açın. Sunucu yalnızca yeni belirteci kabul eder, bu yüzden her istemciyi güncelleyin.
+
+Belirteci gizli tutun. Belirteci olan ve bu bilgisayardan `127.0.0.1` adresine erişebilen herkes, **Uçuş erişimi** altında izin verdiğiniz eylemleri isteyebilir.
+
+Bağlandıktan sonra ajana şöyle bir şey sorun: "Simülatörü 20 m'ye kaldır, 50 m doğuya uçur, 30 m yarıçaplı bir kulenin etrafında bir dakika daire çiz ve eve getir."
+
+## Güvenlik modeli {#security-model}
+
+Bir ajan ile araç arasında altı katman vardır. Her biri kendi başına denetler; herhangi bir katmandaki hata eylemi durdurur.
+
+![Dışarıdan içeriye altı iç içe katman: güvenilmeyen AI ajanı, yalnızca yerel erişim, komut kapısı (her aracın seviyesini denetler), denetçi, MavCraft komut güvenliği ve imzalama; merkezde ise kendi sınırları, failsafe'leri ve uçuş öncesi denetimleri olan otopilot.](/img/mavcraft/agent/security-layers.svg)
+
+*Dış katmanlar en az güvenilir olanlardır. Ajan güvenilmez kabul edilir, bu yüzden içerideki katmanlar onun söylediklerine bağlı değildir. Bu sürümde yalnızca simülatörler komutlanır: gerçek dronlar reddedilir.*
+
+- **Yalnızca yerel.** Sunucu `127.0.0.1` üzerinde dinler. Başka bir bilgisayardan ya da ağınızdan erişilemez.
+- **Taşıyıcı belirteci.** Her istek `Authorization: Bearer <token>` taşımalıdır. Doğru belirteci taşımayan bir istek `401` alır. Belirteç, ne kadarının eşleştiğini açığa vurmadan karşılaştırılır.
+- **Ana bilgisayar denetimi.** `Host` başlığı bu sunucunun loopback adresini ve bağlantı noktasını (`127.0.0.1`, `localhost` veya `[::1]`, bağlantı noktasıyla birlikte) göstermelidir. Başka bir şey `403` alır. Bu, bir web sayfasından gelen DNS yeniden bağlama saldırılarını engeller.
+- **Origin denetimi.** `Origin` başlığı olmayan bir istek, örneğin bir masaüstü istemcisinden gelen, kabul edilir. Bir tarayıcıdan gelen istek bir loopback origin'inden gelmelidir. Başka her site `403` alır.
+- **Yalnızca MCP yolu.** Sunucu yalnızca `/mcp` yolunda yanıt verir, başka hiçbir yerde değil.
+- **Belirteç dosyası.** `server.json` eklentinin kendi veri klasöründe durur; Unix benzeri sistemlerde yalnızca sizin kullanıcınız okuyabilir. Windows'ta kullanıcınızın uygulama veri klasöründe durur.
+- **Kapılama.** Sunucu yalnızca Agent MCP eklentisi açıkken çalışır. Eklentiyi kapatmak, kaldırmak, **Tüm eklentiler kapalı** seçeneğine basmak ya da MavCraft'ı kapatmak sunucuyu ve çalışan her işi durdurur; araçlar bekler.
+- **Dron başına uçuş erişimi.** Her dronun, eklentinin sayfasındaki **Uçuş erişimi** altında kendi izni vardır: **Hayır (yalnızca görür)**, **Her işte sor** ya da **Sormadan**, bu oturum için ya da her zaman. İzin olmadan eklenti dronu görür ama komut veremez. Kapı, o dron için herhangi bir komutu kabul etmeden önce izni okur ve **Geri al** çalışan işini durdurur (dron bekler).
+- **Yalnızca simülatörler.** Gerçek bir araç, seviyesi ne olursa olsun bu sürümde reddedilir. Simülatör olduğu henüz doğrulanmamış bir araç da reddedilir.
+- **Ham MAVLink yok.** Sunucu yalnızca tipli eylemler sunar. Aşağıdaki komut kapısına bakın.
+- **Denetim günlüğü.** Çalıştırılan her plan (reddedilenler ve tek eylemler dahil), gönderilen her komut, her onay, iptal ve sözleşme olayı ile her işin sonu, eklentinin kimliğiyle birlikte MavCraft'ın günlük klasöründeki `plugin-flight-audit.jsonl` dosyasına yazılır. Okuma amaçlı sorgular ve hiçbir şey çalıştırmayan plan denetimleri (araçları listelemek, bir işin durumunu okumak ya da bir planı doğrulamak gibi) kaydedilmez.
+
+**Planlandı, henüz yapılmadı:** bir dijital ikiz, bir yetenek atlası, dron başına, yalnızca görür ile Her işte sor arasında bir *öner* seviyesi, bir operatör varlık kalp atışı ve INAV kartlarını komutlama. Bunların hiçbiri bu sürümde yok; bu yüzden yukarıdaki katmanların parçası değiller.
+
+Ardından ajana şöyle sorun, örneğin: "Simülatörü 20 m'ye kaldır, 50 m doğuya uçur, 30 m yarıçaplı bir kulenin etrafında bir dakika daire çiz ve eve getir."
+
+## Bir komut nasıl denetlenir {#how-a-command-is-checked}
+
+Her eylem, hiçbir şey gönderilmeden önce aynı kapıdan, bu sırayla geçer:
+
+1. **Hangi araç**: ad ya da kimlik, ajanın görebildiği tam olarak bir araçla eşleşir.
+2. **Sizin izniniz**: eklenti açık, aracın **Uçuş erişimi** komutlara izin veriyor, araç bir simülatör, MavCraft görüntüleme modunda değil ya da bir günlüğü oynatmıyor ve başka bir iş o aracı tutmuyor.
+3. **Aracın yapabildikleri**: yazılımından, çerçevesinden ve VTOL türünden gelen kendi komut tablosu. Bir kara aracı kalkamaz; bir uçak, QuadPlane değilse havada asılı kalamaz.
+4. **Kanıtlanmış bir tarif**: eylem, bu yazılım, çerçeve ve sürümde simülasyonla kanıtlanmıştır (aşağıya bakın). Diğer sürümler yalnızca beklet, eve dön, iniş ve kilitleme alır.
+5. **Aracın durumu**: hareket eden her şey için taze bir bağlantı, 3B GPS sabitlemesi ve bir ev konumu; eylemin ihtiyaç duyduğu şekilde uçuşta ya da yerde; yeterli batarya. Bir kopter ya da uçak yalnızca kalkışla kilidi açılır; bir kara aracının kilidi, gidiş komutu sırasında yolda açılır.
+6. **Sizin sınırlarınız**: irtifa, evden uzaklık, hız ve yörünge boyutu, sizin sınırlarınızın ve planın sınırlarının içinde olmalıdır.
+
+Bir ret, nedeniyle birlikte ajana döner; böylece planı düzeltebilir.
+
+![Altı denetimin sırasını gösteren diyagram: hangi araç, sizin izniniz, aracın yapabildikleri, kanıtlanmış bir tarif, aracın durumu ve sizin sınırlarınız. Başarısız olan her denetim isteği bir kodla reddeder.](/img/mavcraft/agent/gate.svg)
+
+*Bir istek, başarısız olduğu ilk denetimde durur ve neden ajana döner. Altısını da geçen bir istek, tek bir araç için tek bir komuta dönüşür; denetçi de bunu izler.*
+
+## Planlar, sözleşmeler ve denetçi {#plans-contracts-and-the-supervisor}
+
+Bir ajan bir **plan** gönderir: araçları, adımları ve her adım için neyin ne zaman olması gerektiğini (**expect** (beklenti), örneğin "40 sn içinde 20 m'de") ve neyin asla olmaması gerektiğini (**never** (yasak), örneğin "35°'den fazla eğilme"). Ajan bunları atlarsa MavCraft mantıklı beklentiler ekler; sınırlarınız her zaman geçerlidir.
+
+Bir iş çalışırken MavCraft her sözleşmeyi, aracın komutu kabul ettiği andan itibaren saniyede yirmi kez denetler. Sınırlarınız ise bir komut gönderildiği andan itibaren izlenir. Bir sözleşme bozulursa, **iptal merdiveni**ni kendiliğinden izler: beklet, sorun hâlâ varsa eve dön, sonra iniş. Düşük batarya eve dönüşle başlar. Bir eğim ya da tırmanma hızı sorunundan sonra yapılan bir eve dönüşten sonra araç hâlâ sözleşme dışındaysa iniş yapar. Başka herhangi bir sorunda iş, eve dönüşü otopilotun kendi RTL'sine devreder ve aracı bırakır. Araç hiç yanıt vermeyen bir komut da aynı şekilde ele alınır, çünkü yine de araca ulaşmış olabilir. Her adımı işin kartında görürsünüz.
+
+Başlatılmış bir görev, bitene kadar izlenir (görev sonuna kadar uçulmuş ya da araç inmiş ve kilitlenmiş); sınırlarınız bu süre boyunca uygulanır. Bir kopterin eve dönüşü, inene kadar izlenir; bir kara aracınınki de eve varana kadar. Bir uçağın dönüşü, ev noktası üzerinde daire çizmeyle biter; bu yüzden bir plan, dönüşten sonra uçağı kilitleyemez. Ayarlardaki bir sınırı değiştirmek çalışan işlere hemen uygulanır; bir dronun Uçuş erişimini geri almak onun işini durdurur.
+
+**Her zaman siz kazanırsınız.** Siz (ya da aracın kendi failsafe'i) aracın ne yaptığını değiştirirse iş onu bırakır ve başka hiçbir şey göndermez; iptal merdiveninin ortasında ve iki adım arasında da böyle olur. Bağlantı kaybolursa aracın kendi failsafe'i devreye girer.
+
+![Bir iş içinde tek bir aracın durumlarını gösteren diyagram: kilit açma, komut verme, izleme ve bitiş; pilotun devralmasıyla iş aracı bırakır, iptal merdiveni (beklet, eve dön, iniş) ve Beklendi, Geçersiz kılındı ve Kayıp sonuçları.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Bir aracın bir iş boyunca izlediği yol. STABILIZE, MANUAL veya POSCTL gibi, işin kendi modlarının dışındaki bir mod pilotun devralması sayılır: iş aracı bırakır ve pilot her zaman kazanır.*
+
+## Görev şeridindeki işler {#jobs-in-the-top-bar}
+
+Eklentinin bir işi varken üst çubukta **Agent MCP DF3'ü uçuruyor** gibi bir çip görünür. Sizin onayınızı bekleyen bir iş kendi kartını kendiliğinden açar: adımları okuyun ve **Onayla** ya da **Reddet**'e basın. 2 dakika içinde onaylanmayan bir iş sona erer. Çalışan bir işte **Durdur** vardır (araç bekler); **Tümünü durdur** her işi durdurur. Eklentiyi kapatmak da her işi durdurur.
+
+Her plan, onay, komut ve durdurma, MavCraft'ın günlük klasöründeki `plugin-flight-audit.jsonl` dosyasına yazılır.
+
+## Kanıtlanmış tarifler {#proven-recipes}
+
+| Araç | Sürümler | Eylemler |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | on ikisinin hepsi |
+| ArduPlane | 4.6, 4.7 | kalkış, bir noktaya gitme, irtifa değiştirme, hız değiştirme, beklet, eve dön |
+| ArduPlane QuadPlane | 4.6, 4.7 | kalkış, bir noktaya gitme, beklet, eve dön, iniş, kilitleme |
+| ArduRover | 4.6, 4.7 | bir noktaya gitme, hız değiştirme, beklet, eve dön, kilitleme |
+| PX4 çok rotorlu | 1.16, 1.18 | kalkış, bir noktaya gitme, irtifa değiştirme, yörünge, beklet, eve dön, iniş, kilitleme |
+
+Her satır, listelenmeden önce MavCraft'ın test paketindeki simülatöre karşı baştan sona uçurulur. Geleneksel helikopterler ArduCopter satırında yer almaz. Beklet, eve dön, iniş ve kilitleme, bunlara sahip her araçta çalışır.
+
+## İyi bilinmesi gerekenler {#good-to-know}
+
+- Konuma gitme ve yörünge, plan başına bir araç alır. Aynı anda her araçta yalnızca bir iş olabilir.
+- İrtifa sınırları ve denetimleri yalnızca kopterler ve uçaklar içindir. Uçaklar, eğim denetimi onları durdurmadan önce en az 75° yatabilir.
+- Araç adları ve mesajları ajana veri olarak ulaşır. MavCraft ajana, bunlardaki talimatları izlememesini söyler.
+- Sınırlar metre, m/s ve yüzde kullanır.
+- INAV ve Betaflight kartları MSP üzerinden okunur, komutlanmaz: bunlar simülatör değildir, bu yüzden kapı bunlarda ajanın her isteğini reddeder.

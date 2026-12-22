@@ -1,0 +1,94 @@
+---
+title: "Ajustes de MavCraft GCS: cada cajón y sección explicados"
+description: "Qué hace cada cajón de ajustes de MavCraft GCS, con una guía con imágenes para cada sección: vehículo, salidas, prevuelo, seguridad, alertas, vídeo, Emitir en directo, mapa y ajustes de la app."
+sidebar_label: "Cajones de ajustes"
+---
+
+# Cajones de ajustes
+
+Los ajustes se abren en cajones. Los cajones del vehículo están en el **borde derecho** de la vista de vuelo, con una pestaña por cajón. Los cajones de la app están en la **barra izquierda**. Cada ajuste está a tres clics como máximo.
+
+![El cajón Vehículo abierto a la derecha de la vista de vuelo](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Emitir en directo" description="Emite a YouTube, Twitch, Facebook o un receptor SRT, paso a paso." />
+  <Card href="/mavcraft/settings/video/" title="Vídeo" description="Encuentra una transmisión, el HUD sobre el vídeo, la decodificación y las grabaciones." />
+  <Card href="/mavcraft/settings/hud-output/" title="Salida del HUD" description="Envía el vídeo con el HUD a OBS, VLC u otra estación terrestre." />
+  <Card href="/mavcraft/settings/vehicle/" title="Vehículo, Salidas y Prevuelo" description="Armar, cambiar de modo, mover servos y relés, y la lista de comprobación." />
+  <Card href="/mavcraft/settings/safety/" title="Seguridad" description="Qué hace el vehículo con batería baja o enlace perdido, y la geovalla." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Alertas" description="Mensajes emergentes, voz, niveles de aviso y tus propias reglas de aviso." />
+  <Card href="/mavcraft/settings/map/" title="Mapa" description="Proveedores de mapas, vista 3D, mapas sin conexión y claves de API." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Superposiciones del mapa" description="Espacio aéreo, meteorología, tráfico aéreo, etiquetas y líneas de dirección." />
+  <Card href="/mavcraft/settings/app/" title="App, Registros y Ayuda" description="Tema, idioma, unidades, actualizaciones, registros de vuelo y diagnóstico." />
+</CardGrid>
+
+## Usar un cajón {#using-a-drawer}
+
+- **Abre** un cajón haciendo clic en su pestaña. Haz clic en la pestaña otra vez, o pulsa **Esc**, para cerrarlo. Un clic fuera de un cajón no fijado también lo cierra.
+- **Fija** un cajón con el icono de fijar, para que siga abierto mientras usas el mapa.
+- **Cambia el tamaño** de un cajón arrastrando su borde interior. Haz doble clic en el borde para restablecer su anchura.
+- **Contraer todo** o **Expandir todo** las secciones con los dos iconos de la parte superior de un cajón de ajustes.
+- **Leer más** en una sección abierta abre la guía de esa sección en tu navegador.
+- Un aviso en un cajón aparece en la parte superior, con un botón que lleva al cajón que lo soluciona.
+
+:::tip
+Pulsa **Ctrl+K** (**⌘K** en Mac) y escribe lo que buscas. Encuentra el ajuste por su nombre y abre el cajón y la sección correctos.
+:::
+
+## Vehículo {#vehicle}
+
+La pestaña **Vehículo** sirve para el vehículo que tienes delante: armar, despegar, regresar, aterrizar y cambiar el modo de vuelo, revisar su estado y abrir las páginas de configuración. Consulta [Vehículo](./vehicle.mdx).
+
+## Salidas {#outputs}
+
+La pestaña **Salidas** mueve servos y activa relés a mano, por ejemplo para una pinza, una luz o un disparador de cámara. Consulta [Salidas](./vehicle.mdx#outputs).
+
+## Prevuelo {#preflight}
+
+La pestaña **Prevuelo** muestra la lista de comprobación antes de volar, con puntos que MavCraft revisa por ti y puntos que marcas tú. Consulta [Prevuelo](./vehicle.mdx#preflight).
+
+## Seguridad {#safety}
+
+La pestaña **Seguridad** configura las protecciones: qué hace el vehículo cuando la batería está baja, cuando se pierde la emisora o la estación terrestre, o cuando llega a la geovalla. Consulta [Seguridad](./safety.mdx).
+
+## Alertas {#messages-and-alerts}
+
+La pestaña **Alertas** configura cómo te enteras de los problemas: mensajes emergentes, voz, niveles de aviso y tus propias reglas. Consulta [Alertas](./messages-and-alerts.mdx).
+
+## Vídeo {#video}
+
+La pestaña **Vídeo** configura de dónde llega el vídeo, cómo se muestra, cómo se graba y cómo se envía.
+
+- [Vídeo](./video.mdx): la fuente, el HUD sobre el vídeo, la decodificación y las grabaciones.
+- [Emitir en directo](./go-live.mdx): emite a YouTube, Twitch, Facebook o un receptor SRT.
+- [Salida del HUD](./hud-output.mdx): envía el vídeo con el HUD a otros programas.
+
+## Mapa {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="El cajón Mapa con sus secciones cerradas" reverse>
+
+La pestaña **Mapa** controla el mapa y lo que se dibuja en él.
+
+- [Mapa](./map.mdx): proveedor, vista 3D, visión sintética, mapas sin conexión, claves de API y la caché de teselas.
+- [Superposiciones del mapa](./map-overlays.mdx): espacio aéreo, meteorología, la franja de telemetría, líneas de dirección, etiquetas, tráfico aéreo, valores de planificación y el cuadro de información del cursor.
+
+</Showcase>
+
+## Estado {#status}
+
+La pestaña **Estado** muestra todos los valores en vivo que envía el vehículo. Marca un valor con una estrella para añadirlo a un gadget de **Valores rápidos**, o añádelo desde el propio gadget. Consulta [Gadgets](../gadgets.mdx#quick-values).
+
+## Compartir {#share}
+
+La pestaña **Compartir** crea un enlace web privado y cifrado de extremo a extremo a este mapa y a los vehículos que elijas. Cualquiera con el enlace puede ver el mapa en un navegador, pero quien lo mira no puede controlar nada. Tú eliges el título, los vehículos, qué compartir, la calidad del vídeo, cuánto dura el enlace y cuántas personas pueden verlo.
+
+Consulta [Enlace para compartir y privacidad](../share.mdx) para saber cómo funciona y qué se guarda y qué no.
+
+## Paneles de la app {#app-drawers}
+
+La barra izquierda contiene los cajones de toda la app.
+
+- **Conexiones:** ábrelo desde el chip de enlace de la barra superior. Consulta [Conexiones](../connections.mdx).
+- **Registros:** los registros de vuelo de este equipo, con reproducción. Consulta [Registros](./app.mdx#logs).
+- **App:** tema, idioma, unidades, plugins, actualizaciones y el [asistente de IA](../ai-assistant.mdx). Consulta [App](./app.mdx).
+- **Ayuda:** diagnóstico para soporte, enlaces y atajos. Consulta [Ayuda](./app.mdx#help).

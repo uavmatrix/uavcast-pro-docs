@@ -1,0 +1,145 @@
+---
+title: "Video van de drone live streamen naar YouTube, Twitch of Facebook met MavCraft GCS"
+description: "Waar u uw YouTube-streamsleutel vindt, waar u die in MavCraft GCS plakt, en hoe u live gaat met de HUD over de video. Ook Twitch, Facebook, elke RTMP-server en SRT."
+sidebar_position: 1
+sidebar_label: "Live gaan"
+---
+
+# Live gaan
+
+Met **Live gaan** stuurt u de video van de drone, met de HUD eroverheen, rechtstreeks vanuit MavCraft naar YouTube, Twitch, Facebook, uw eigen server of een uitzendontvanger. U hebt OBS of een ander programma niet nodig.
+
+Open het tabblad **Video** aan de rechterrand en open de sectie **Live gaan**.
+
+## Streamen naar YouTube {#youtube}
+
+U hebt één ding van YouTube nodig: uw **streamsleutel**. Daarmee weet YouTube bij welk kanaal de video hoort.
+
+### 1. Kopieer de streamsleutel {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Waar de streamsleutel staat in YouTube Studio." />
+
+1. Klik in MavCraft in de sectie Live gaan op **YouTube Studio openen** en log in op uw kanaal.
+2. Klik rechtsboven op **Create** en daarna op **Go live**.
+3. Klik in het menu links op **Stream**. Klik de eerste keer op **Create stream** en geef de stream een titel.
+4. Klik naast **Stream key** op **Copy**.
+
+U hebt de stream-URL op die pagina niet nodig. MavCraft kent het adres van YouTube al en verstuurt de video versleuteld.
+
+:::note Voor het eerst op dit kanaal?
+YouTube kan **tot 24 uur** nodig hebben om livestreaming aan te zetten, en het kanaal moet geverifieerd zijn. Doe dit een dag voordat u het nodig hebt. Zie [Aan de slag met livestreaming](https://support.google.com/youtube/answer/2474026) in het YouTube-Help-centrum.
+:::
+
+### 2. Plak hem in MavCraft en ga live {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="De sectie Live gaan met vijf genummerde markeringen: Stream naar ingesteld op YouTube, het veld Streamsleutel gevuld met puntjes, Verzenden ingesteld op Video + HUD, de bitrate, en de oranje knop Live gaan">
+
+1. Zet **Stream naar** op **YouTube**.
+2. Plak de sleutel in **Streamsleutel** en druk op **Enter**. De sleutel wordt opgeslagen in de sleutelhanger van deze computer, dus u hoeft dit maar één keer te doen.
+3. Kies wat u wilt **Verzenden**. **Video + HUD** is de gebruikelijke keuze.
+4. Laat de grootte en bitrate voor een eerste poging zoals ze zijn. Zie [Beeldkwaliteit](#quality).
+5. Klik op **Live gaan**.
+
+</Showcase>
+
+### 3. Controleer of u live bent {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Het onderste deel van de sectie Live gaan tijdens een stream: een knop Stream stoppen en een regel met een rode stip, Live, 1280×720, 30 fps, 4,1 Mbit/s, GPU-encoder, geluid aan" reverse>
+
+De regel onder de knop toont **Live** zodra YouTube de video heeft geaccepteerd. Dat duurt een paar seconden.
+
+Een rood **LIVE**-chipje met de zendtijd blijft op elke pagina in de bovenbalk staan, zodat u nooit vergeet dat het aan staat. Klik erop om terug te gaan naar deze instellingen.
+
+![Het LIVE-chipje met de zendtijd in de bovenbalk](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio toont het beeld enkele seconden later. Als **auto-start** voor uw stream uit staat, drukt u ook op **Go live** in YouTube Studio.
+
+Klik in MavCraft op **Stream stoppen** als u klaar bent.
+
+:::tip Probeer het eerst privé
+Zet de stream vóór een test in YouTube Studio op **Private** of **Unlisted**. Kijkers zien alles wat de HUD toont.
+:::
+
+:::warning Houd de streamsleutel geheim
+Iedereen met uw sleutel kan naar uw kanaal streamen. MavCraft toont nooit een opgeslagen sleutel, en die wordt nooit in instellingenbestanden of logs geschreven. Als een sleutel is uitgelekt, bijvoorbeeld in een screenshot, klik dan naast de sleutel in YouTube Studio op **Reset** en plak de nieuwe in MavCraft.
+:::
+
+## Twitch, Facebook en andere RTMP-servers {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="De sectie Live gaan met Stream naar ingesteld op RTMP, een serveradres dat begint met rtmps://live.example.com/app, en een streamsleutel die als puntjes wordt getoond">
+
+1. Zet **Stream naar** op **RTMP**.
+2. Typ het adres uit de tabel hieronder in het veld **Server**.
+3. Plak de **Streamsleutel** en druk op **Enter**.
+4. Klik op **Live gaan**.
+
+Als u één lang adres hebt gekregen met de sleutel aan het eind, plak dan alles in **Server**. MavCraft zet de sleutel in zijn eigen veld.
+
+</Showcase>
+
+| Dienst | Server | Waar u de sleutel vindt |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | De **Server URL** naast de sleutel | Live Producer › Streaming software |
+| Vimeo, Wowza en andere | Het RTMP- of RTMPS-adres in de instellingen van het evenement | Dezelfde pagina |
+| Uw eigen MediaMTX- of nginx-rtmp-server | `rtmp://192.168.1.10/live` | Elke naam die u wilt, bijvoorbeeld `drone` |
+
+Kies een adres dat begint met `rtmps://` als de dienst dat aanbiedt. De video wordt dan onderweg versleuteld.
+
+## SRT, voor een commandocentrum of omroep {#srt}
+
+SRT stuurt verloren video opnieuw, daardoor gaat het beter om met een slecht netwerk dan RTMP. Gebruik het als de ontvanger erom vraagt.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="De sectie Live gaan met Stream naar ingesteld op SRT: server 203.0.113.5:9000, stream-ID en wachtwoordzin als puntjes, en een vertraging van 200 ms" reverse>
+
+1. Zet **Stream naar** op **SRT**.
+2. Typ in **Server** de host en poort van de ontvanger, bijvoorbeeld `203.0.113.5:9000`.
+3. Vul de **Stream-ID** en **Wachtwoordzin** in als u die hebt gekregen. Een wachtwoordzin heeft 10 tot 79 tekens en versleutelt de stream.
+4. Stel de **Vertraging** in. Gebruik ongeveer vier keer de round-trip-tijd naar de ontvanger, en meer bij een slecht netwerk. 200 ms is een goed begin.
+5. Klik op **Live gaan**.
+
+</Showcase>
+
+U kunt ook een volledig SRT-adres in **Server** plakken. MavCraft vult de andere velden daaruit in:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Om te testen met [MediaMTX](https://mediamtx.org) op uw eigen netwerk, gebruikt u server `192.168.1.10:8890` en stream-ID `publish:drone`. Open daarna `http://192.168.1.10:8888/drone` in een browser om mee te kijken.
+
+## Beeldkwaliteit {#quality}
+
+| Uw internetverbinding | Grootte | Beeldfrequentie | Bitrate |
+| --- | --- | --- | --- |
+| Zwakke 4G, ongeveer 3 Mbit/s omhoog | 480p | 25 | 1500 kbit/s |
+| Normale 4G of 5G, 6 Mbit/s omhoog of meer | 720p | 30 | 4000 kbit/s (de standaard) |
+| Snel, 12 Mbit/s omhoog of meer | 1080p | 30 | 8000 kbit/s |
+
+Dit zijn goede startpunten. Uw uploadsnelheid moet ongeveer anderhalf keer de bitrate zijn, omdat een verbinding nooit stabiel is. YouTube heeft een eigen lijst met [aanbevolen bitrates](https://support.google.com/youtube/answer/2853702).
+
+- **Verzenden:** **Video + HUD** tekent de instrumenten op de video. **Alleen HUD** stuurt de instrumenten zonder camerabeeld. **Alleen video** geeft de eigen stream van de camera ongewijzigd door, en dat kost bijna geen CPU.
+- **HUD:** **Volledig** of **Minimaal** instrumenten in de stream. Dit verandert uw eigen scherm niet.
+- **Geluid:** stuurt het geluid van de hoofdvideo, ook als uw eigen speakers uit staan. U kunt het wisselen terwijl u live bent.
+
+De andere instellingen zijn vergrendeld terwijl u live bent. Stop de stream om ze te wijzigen.
+
+## Als het niet werkt {#troubleshooting}
+
+| Melding | Wat u moet doen |
+| --- | --- |
+| **Wachten op video** | De hoofdvideo speelt nog niet. Start die onder [Video › Bron](./video.mdx#source). |
+| **De server weigerde de stream. Controleer de streamsleutel** | Kopieer de sleutel opnieuw. Controleer of het de sleutel voor dit kanaal is en dat hij niet is gereset. |
+| **De server sluit de verbinding steeds** | De sleutel is onjuist, of livestreaming is voor het kanaal nog niet aangezet. |
+| **De servernaam is niet gevonden** of **De server is niet bereikbaar** | Controleer het serveradres en de internetverbinding van deze computer. Sommige bedrijfsnetwerken blokkeren poort 1935 (RTMP). Probeer een `rtmps://`-adres. |
+| **De internetverbinding kan het niet bijhouden** | Verlaag eerst de **Bitrate**, en daarna de **Grootte**. |
+| **Deze computer kan de stream niet snel genoeg tekenen** | Verlaag de **Grootte** of de **Beeldfrequentie**, of gebruik **Alleen video**. |
+| **De ontvanger reageert niet** (SRT) | Controleer het adres, en of de ontvanger draait en op die UDP-poort luistert. |
+| **Verkeerde wachtwoordzin, of maar één kant gebruikt er een** (SRT) | Typ aan beide kanten dezelfde wachtwoordzin, of laat hem aan beide kanten leeg. |
+| **Opnieuw verbinden** | De verbinding is verbroken. MavCraft probeert het zelf steeds opnieuw. |
+
+Als u de [demo](../connections.mdx#demo) streamt, staat op de HUD **DEMO**, zodat niemand het voor een echte vlucht aanziet.
+
+Wilt u het beeld in plaats daarvan naar een programma op uw eigen netwerk sturen, zie dan [HUD-uitvoer](./hud-output.mdx).

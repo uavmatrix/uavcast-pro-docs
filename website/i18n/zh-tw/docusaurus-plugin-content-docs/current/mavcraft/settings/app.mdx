@@ -1,0 +1,128 @@
+---
+title: "MavCraft GCS 應用程式設定：語言、單位、更新、紀錄與診斷"
+description: "變更 MavCraft GCS 的佈景主題、語言與單位，管理外掛與更新，尋找並重播飛行紀錄，以及將診斷資訊傳送給技術支援。"
+sidebar_position: 9
+sidebar_label: "應用程式、紀錄與說明"
+---
+
+# 應用程式、紀錄與說明
+
+這些抽屜面板位於**左側欄**。它們與 MavCraft 本身有關，而非某一台載具。
+
+## 外觀 {#appearance}
+
+<Showcase image="/img/mavcraft/settings/app-appearance.webp" alt="外觀區段：佈景主題為深色或淺色、介面大小 80 到 150、語言，以及開始畫面已開啟">
+
+- **佈景主題：** 深色，或在明亮日光下使用的淺色。
+- **介面大小：** 讓所有內容變大或變小。**Ctrl +**、**Ctrl −** 與 **Ctrl 0** 的效果相同。
+- **語言：** MavCraft 支援 31 種語言。變更會立即生效。
+- **開始畫面：** 在沒有連線無人機時顯示在飛行畫面上，內容包含您的無人機以及您上次的工作。
+
+</Showcase>
+
+## 單位 {#units}
+
+<Showcase image="/img/mavcraft/settings/app-units.webp" alt="單位區段：公制、英制與航空等單位制，以及距離、高度、速度、爬升率與溫度的選項" reverse>
+
+選擇**單位制**，或自行設定每個單位。**航空**的高度使用英尺，速度使用節，爬升率使用英尺/分鐘，距離使用公尺。
+
+單位只會改變您看到的顯示內容。載具上的參數會保留它們自己的單位。
+
+</Showcase>
+
+## 外掛 {#plugins}
+
+<Showcase image="/img/mavcraft/settings/app-plugins.webp" alt="外掛區段：關閉所有外掛，設為關閉，以及開啟外掛按鈕">
+
+**關閉所有外掛**會立即停止所有外掛。若想確認是否有外掛造成問題，可以使用它。**開啟外掛**會顯示您可以安裝的外掛清單。請參閱[外掛](../plugins/index.mdx)。
+
+</Showcase>
+
+### 飛行外掛的限制 {#plugin-limits}
+
+<Showcase image="/img/mavcraft/settings/app-limits.webp" alt="飛行外掛的限制區段：最高高度 120 公尺、距起飛點最遠 500 公尺、最快速度 15 m/s、最低電量 25 %、最大傾斜角 60°，以及最長任務 30 分鐘" reverse>
+
+任何會操控無人機飛行的外掛都不能超出這些限制，包括 AI 代理程式也一樣。您也可以針對每台無人機與每個外掛，決定它是否允許飛行。請參閱[代理程式控制](../plugins/agent-control.mdx)。
+
+</Showcase>
+
+## 更新 {#updates}
+
+- **檢查更新**會在應用程式啟動時及每隔數小時尋找新版本。在您選擇之前，不會下載或安裝任何內容。
+- **版本頻道：** **穩定版** 適合所有人。**測試版** 會較早取得新功能。
+- **立即檢查**會立刻進行檢查。
+
+載具解鎖期間，絕不會安裝更新。
+
+## 開啟檔案 {#open-files}
+
+在您連按兩下時，MavCraft 會開啟遙測紀錄（`.tlog`）、飛行紀錄（`.bin`、`.ulg`）與任務（`.plan`、`.waypoints`）。若要將它設為預設應用程式：
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+在紀錄上按右鍵，選擇**開啟檔案方式 › 選擇其他應用程式**。選取 MavCraft GCS，並勾選**一律使用此應用程式開啟**。
+
+</TabItem>
+<TabItem value="mac" label="macOS">
+
+在 Finder 中選取紀錄，然後按下 **⌘I**（顯示簡介）。在**打開方式**下選擇 MavCraft GCS，然後點選**全部更改**。
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+在紀錄上按右鍵，選擇**開啟方式**。選取 MavCraft GCS，並將它設為預設。這需要 `.deb` 或 `.rpm` 套件。
+
+</TabItem>
+</Tabs>
+
+## 紀錄 {#logs}
+
+**紀錄**抽屜面板會記錄每次飛行，並可回放。
+
+### 錄製 {#recording}
+
+<Showcase image="/img/mavcraft/settings/logs-recording.webp" alt="錄製區段：遙測紀錄為一律、資料夾、每次飛行後儲存紀錄已開啟、刪除舊記錄為從不，以及儲存 CSV 紀錄已關閉">
+
+- **遙測紀錄：** **一律** 會從您連線的那一刻起記錄所有內容。**僅在已武裝時** 則只保留載具曾經解鎖的工作階段。
+- **資料夾：** 紀錄的儲存位置。點選資料夾圖示即可開啟它。
+- **每次飛行後儲存紀錄：** 每次飛行產生一個檔案。
+- **刪除舊記錄：** 刪除超過指定時間的遙測紀錄。從載具下載的紀錄會保留。
+- **儲存 CSV 紀錄：** 同時寫出可用試算表開啟的檔案。
+- **新增書籤：** 在紀錄中標記此時間點。飛行中按下 **B**。
+
+</Showcase>
+
+### 操作員紀錄 {#operator-log}
+
+<Showcase image="/img/mavcraft/settings/logs-operator.webp" alt="操作員紀錄區段，目前仍是空的：指令、模式變更、參數寫入與書籤會顯示在這裡" reverse>
+
+您所執行操作的清單：指令、模式變更、已變更的參數與書籤，並附上時間與載具的回應。
+
+</Showcase>
+
+### 紀錄檔案 {#log-files}
+
+<Showcase image="/img/mavcraft/settings/logs-files.webp" alt="紀錄區段，有「開啟要重播的紀錄」按鈕">
+
+您的紀錄，依最新排序。**重播**會在地圖與 HUD 上重新播放該次飛行。**匯出**可將它儲存為 CSV、Google Earth 用的 KML，或 GPX。
+
+</Showcase>
+
+## 說明 {#help}
+
+**說明**抽屜面板提供版本號、連結與鍵盤快捷鍵，並在發生問題時協助您。
+
+### 診斷 {#diagnostics}
+
+<Showcase image="/img/mavcraft/settings/help-diagnostics.webp" alt="診斷區段：下載診斷、複製診斷、開啟問題頁面、詳細日誌已關閉，以及應用程式日誌與顯示按鈕" reverse>
+
+如果有功能無法正常運作：
+
+1. 開啟**詳細日誌**。
+2. 讓問題再次發生。
+3. 點選**下載診斷…**，並將檔案寄給技術支援，或附加到 GitHub 上的問題回報中。
+
+金鑰、權杖與密碼會從檔案中移除。檔案不會自動傳送。只有在您想分享飛行地點時，才勾選**包含最新的飛行紀錄**。
+
+</Showcase>
