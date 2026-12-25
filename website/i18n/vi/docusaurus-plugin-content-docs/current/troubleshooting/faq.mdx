@@ -1,0 +1,106 @@
+---
+title: "Câu hỏi thường gặp về UAVcast-Pro và Fleet Manager"
+sidebar_label: "Câu hỏi thường gặp"
+description: "Trả lời ngắn gọn về phần cứng UAVcast-Pro, modem LTE, trạm mặt đất, cổng, hoạt động khi không có internet, giấy phép, cập nhật, ghi hình và ghép nối Fleet Manager."
+sidebar_position: 17
+---
+
+# Câu hỏi thường gặp
+
+## Phần cứng và cài đặt {#hardware-and-setup}
+
+### Tôi có cần modem LTE không? {#do-i-need-an-lte-modem}
+
+Không. UAVcast-Pro chạy trên mọi kết nối IP: 4G/LTE, Wi-Fi hoặc Ethernet. Modem giúp bạn bay ra ngoài phạm vi Wi-Fi. Nhiều người vận hành thử nghiệm trên Wi-Fi, rồi chuyển sang modem trước khi bay bằng **Mạng → Ưu tiên mạng → Ưu tiên modem (chế độ ngoài trời)**.
+
+### Những máy tính nào chạy được UAVcast-Pro? {#which-computers-can-run-uavcast-pro}
+
+Mọi board hoặc PC Linux 64-bit chạy arm64 hoặc amd64, dùng Raspberry Pi OS, Debian hoặc Ubuntu: Raspberry Pi Zero 2 W, 3, 4 và 5, NVIDIA Jetson, Orange Pi và mini PC x86. Raspberry Pi 4 hoặc 5 là lựa chọn thoải mái cho video. Xem [Phần cứng được hỗ trợ](../reference/supported-hardware.mdx).
+
+### Những bộ điều khiển bay nào được hỗ trợ? {#which-flight-controllers-are-supported}
+
+Bộ điều khiển bay nào dùng MAVLink qua USB hoặc cổng TELEM đều được: ArduPilot (Copter, Plane, Rover, VTOL và các loại phương tiện khác) và PX4, trên các board họ Pixhawk và Cube, Matek và tương tự. Telemetry, video và định tuyến tới trạm mặt đất đều hoạt động với bất kỳ loại nào trong số đó. Các nút chế độ bay trong Bản đồ bay và Fleet Manager dùng tên chế độ của ArduPilot; với PX4, hãy đổi chế độ từ trạm mặt đất của bạn.
+
+### Tôi có thể kết nối qua cổng USB của bộ điều khiển bay không? {#can-i-connect-over-the-flight-controllers-usb-port}
+
+Có, và đây là cách đơn giản nhất: cắm vào rồi để **Cổng** ở **Tự động**. Dùng cáp ngắn có truyền dữ liệu. Xem [Không có heartbeat MAVLink](./no-mavlink-heartbeat.mdx) nếu không tìm thấy bộ điều khiển bay.
+
+## Trạm mặt đất và mạng {#ground-stations-and-network}
+
+### Những trạm mặt đất nào dùng được? {#which-ground-stations-work}
+
+Mọi phần mềm nhận MAVLink qua UDP, gồm QGroundControl, Mission Planner và MAVProxy. Video là H.264 qua RTP/UDP, và QGroundControl cùng Mission Planner phát trực tiếp được. GStreamer và VLC cũng dùng được: xem [Trạm mặt đất và video](../uavcast-pro/ground-stations/index.mdx).
+
+### Có thể để nhiều trạm mặt đất cùng xem không? {#can-several-ground-stations-watch-at-the-same-time}
+
+Có. Thêm một đích cho mỗi máy tính trong **Trạm mặt đất**, mỗi đích có công tắc video và telemetry riêng. Dùng **Chỉ đọc** cho các trạm chỉ cần xem. Xem [Phát luồng tới nhiều trạm mặt đất](../guides/multiple-ground-stations.mdx).
+
+### UAVcast-Pro dùng những cổng nào? {#which-ports-does-uavcast-pro-use}
+
+Mặc định, telemetry gửi tới UDP **14550** và video tới UDP **5600** trên mỗi trạm mặt đất. Camera thứ hai dùng cổng video + 1, còn âm thanh dùng cổng video + 2. Giao diện web chạy ở cổng **80**. Danh sách đầy đủ có trong [Cổng và giao thức](../reference/ports-and-protocols.mdx).
+
+### Tôi có cần chuyển tiếp cổng trên router không? {#do-i-need-port-forwarding-on-my-router}
+
+Không. Qua 4G, hãy đặt drone và trạm mặt đất trên cùng một VPN: VPN của Fleet Manager (đi kèm giấy phép của bạn), hoặc mạng Tailscale hay ZeroTier của riêng bạn. Drone gửi telemetry và video tới địa chỉ VPN của trạm mặt đất. Xem [Bay ngoài tầm nhìn qua 4G](../guides/bvlos-4g.mdx).
+
+### Tôi vẫn kết nối qua TCP 5760 được không? {#can-i-still-connect-over-tcp-5760}
+
+Không. Từ v6.5.0, TCP 5760 đã đóng, nên chỉ các trạm mặt đất bạn thêm mới nhận được dữ liệu. Thêm máy tính của bạn làm đích và dùng UDP.
+
+### Hệ thống có hoạt động khi không có internet không? {#does-it-work-without-internet}
+
+Có. Kết nối bộ điều khiển bay, telemetry và video khởi động ngay khi bật nguồn mà không chờ internet, nên mạng Wi-Fi nội bộ hoặc đường truyền radio vẫn dùng được. Kích hoạt giấy phép cần internet một lần. Sau đó, việc kiểm tra giấy phép thất bại do mất kết nối sẽ không vô hiệu hóa thiết bị.
+
+## Giấy phép và tài khoản {#license-and-account}
+
+<BuyLicense />
+
+### Giấy phép không kích hoạt được. Tôi phải làm gì? {#my-license-wont-activate-what-now}
+
+Xem [Giấy phép không kích hoạt được](./license-activation-failed.mdx). Nguyên nhân thường gặp là gõ sai khóa, hết suất thiết bị trống, hoặc thiết bị không có internet.
+
+### Điều gì xảy ra khi giấy phép hết hạn? {#what-happens-when-my-license-expires}
+
+UAVcast-Pro bị khóa: giao diện web chỉ mở được **Ứng dụng**, còn telemetry, video và các dịch vụ khác dừng cho tới khi bạn gia hạn. Hãy gia hạn tại cửa hàng trước ngày hết hạn, rồi xác thực khóa trên drone. Xem [Khi giấy phép hết hạn](../get-started/license-activation.mdx#when-a-license-expires).
+
+### Fleet Manager có được gộp trong giấy phép của tôi không? {#is-fleet-manager-included-with-my-license}
+
+Có. Fleet Manager, kể cả VPN của nó, được gộp trong giấy phép UAVcast-Pro của bạn mà không tốn thêm phí.
+
+### Tôi đã thay thẻ SD. Tôi có cần giấy phép mới không? {#i-replaced-the-sd-card-do-i-need-a-new-license}
+
+Không cần, nhưng thiết bị được tính là mới và chiếm một suất. Hủy đăng ký mục cũ trong **Ứng dụng → Quản lý giấy phép → Thiết bị đã kích hoạt**.
+
+### Fleet Manager có phải sản phẩm riêng không? {#is-fleet-manager-a-separate-product}
+
+Fleet Manager là bảng điều khiển web của UAVmatrix để quản lý nhiều drone tại [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com). Nó được gộp trong giấy phép UAVcast-Pro của bạn. Bạn đăng nhập bằng tài khoản uavmatrix.com, và mỗi drone bạn ghép nối cần một giấy phép UAVcast-Pro còn hiệu lực, do một thành viên trong tổ chức của bạn sở hữu. Xem [Fleet Manager](../fleet-manager/index.mdx).
+
+### Làm sao để ghép nối drone với Fleet Manager? {#how-do-i-pair-a-drone-with-fleet-manager}
+
+Trong UAVcast-Pro, mở **Quản lý đội bay** và nhấn **Kết nối tới Fleet Manager**. Nhập mã 8 chữ số vào Fleet Manager tại **Đội bay → Ghép nối thiết bị** trong vòng 5 phút. Xem [Ghép nối UAV đầu tiên](../fleet-manager/pair-uav.mdx) và, nếu thất bại, [Mã ghép nối không hợp lệ hoặc đã hết hạn](./pairing-code-invalid.mdx).
+
+## Cập nhật và dữ liệu {#updates-and-data}
+
+### Làm sao để cập nhật UAVcast-Pro? {#how-do-i-update-uavcast-pro}
+
+Vào **Ứng dụng → Cập nhật ứng dụng**, chọn phiên bản trong **Chọn phiên bản để cập nhật** và nhấn **Cập nhật ngay**. Nếu thẻ hiển thị **Đang chờ khởi động lại**, nhấn **Khởi động lại ngay**. Bạn cũng có thể chạy lại trình cài đặt.
+
+### Tôi có thể nhập cài đặt từ v4 hoặc v5 không? {#can-i-import-settings-from-v4-or-v5}
+
+Không. v6 dùng cơ sở dữ liệu mới, nên hãy thiết lập lại sau khi cài mới. Trong v6, dùng **Ứng dụng → Cơ sở dữ liệu → Sao lưu cơ sở dữ liệu** và **Khôi phục cơ sở dữ liệu** để chuyển cài đặt giữa các lần cài.
+
+### UAVcast-Pro có ghi video được không? {#can-uavcast-pro-record-video}
+
+Có, từ v6.5.1. Nó ghi camera 1 và 2 từ bản đồ bay, hoặc tự động khi drone đã arm, cùng với nhật ký telemetry. Xem [Ghi lại chuyến bay và xem lại](../guides/recording-flight-review.mdx).
+
+### UAVcast-Pro lưu file ở đâu? {#where-does-uavcast-pro-keep-its-files}
+
+Trong `/opt/uavcast-pro`: cơ sở dữ liệu `uavcast.db`, các thư mục `logs/`, `recordings/` và `missions/`. Xem [Dịch vụ và file](../reference/services-and-files.mdx).
+
+### Tôi quên mật khẩu quản trị viên. {#i-forgot-the-admin-password}
+
+Giao diện web không có chức năng đặt lại mật khẩu. Một quản trị viên khác có thể xóa người dùng của bạn trong **Người dùng** rồi tạo lại. Nếu bạn là quản trị viên duy nhất, việc khôi phục không thể tự thực hiện: hãy liên hệ **support@uavmatrix.com** kèm các thông tin liệt kê trong [Quên mật khẩu quản trị viên](../uavcast-pro/users.mdx#forgot-the-admin-password).
+
+### Tôi nhận trợ giúp ở đâu? {#where-do-i-get-help}
+
+Thu thập log như mô tả trong [Thu thập log hỗ trợ](./collect-logs.mdx) và gửi e-mail tới **support@uavmatrix.com**, hoặc hỏi trên [Discord UAVmatrix](https://discord.gg/xwqMTXh).

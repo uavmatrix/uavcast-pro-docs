@@ -1,0 +1,88 @@
+---
+title: "שאלות נפוצות ל-Fleet Manager לניהול צי רחפנים"
+sidebar_label: "שאלות נפוצות"
+description: "תשובות לשאלות הנפוצות על Fleet Manager: מגבלת רחפנים, רישיונות, VPN, תחנות קרקע, ArduPilot ו-PX4, שמירת נתונים והעברת רחפנים."
+sidebar_position: 18
+---
+
+# שאלות נפוצות ל-Fleet Manager
+
+### מה צריך כדי להשתמש ב-Fleet Manager? {#what-do-i-need-to-use-fleet-manager}
+
+צריך חשבון UAVmatrix, ורחפנים שמריצים UAVcast-Pro עם רישיון מופעל. הרישיון של כל רחפן חייב להיות בבעלות חבר בארגון שלכם. ראו [רישיונות ומקומות](./licenses.mdx).
+
+### האם Fleet Manager עולה כסף נוסף? {#does-fleet-manager-cost-extra}
+
+לא. Fleet Manager כלול ברישיון UAVcast-Pro שלכם. אין מנוי נפרד, וחברי הצוות חינם.
+
+### כמה רחפנים אפשר לנהל? {#how-many-drones-can-i-manage}
+
+ל-Fleet Manager עצמו אין הגבלה. לכל רחפן נדרשת הפעלה משלו של רישיון UAVcast-Pro, כך שמספר הרחפנים תלוי ברישיונות ובמקומות להתקן שיש לכם.
+
+### האם חברי צוות צריכים רישיון? {#do-team-members-need-a-license}
+
+לא. אפשר להזמין כמה מנהלים וצופים שצריך. ראו [הזמנת חברי הצוות](./team/index.mdx).
+
+### אילו תפקידים יש? {#which-roles-are-there}
+
+**בעלים**, **מנהל** ו**צופה**. אין תפקיד ״חבר״. ראו [תפקידים והרשאות](./team/roles-and-permissions.mdx).
+
+### מאיפה מגיע קוד הזיווג? {#where-does-the-pairing-code-come-from}
+
+מהרחפן. ב-UAVcast-Pro פתחו את **ניהול הצי ← התחבר ל-Fleet Manager**. מוצג קוד בן 8 ספרות התקף ל-5 דקות. מקלידים אותו ב-Fleet Manager תחת **צי ← זווג מכשיר**. ראו [הוספת הרחפן הראשון](./pair-uav.mdx).
+
+### האם Fleet Manager עובד ברשת 4G/LTE? {#does-fleet-manager-work-over-4glte}
+
+כן. הרחפן מתחבר החוצה אל Fleet Manager בפורט TCP 8883, ולכן הוא עובד מאחורי NAT של מפעיל סלולרי בלי כתובת IP ציבורית. המפעיל לא צריך לחסום את פורט 8883.
+
+### האם אני צריך VPN? {#do-i-need-the-vpn}
+
+רק כדי לשלוח וידאו וטלמטריה מרחפנים לתחנות קרקע דרך Fleet Manager. המפה, הטלמטריה, הפקודות, המשימות, המסוף והגישה מרחוק ל-UAVcast-Pro עובדים כולם בלעדיו. ראו [רשת ו-VPN](./network/index.mdx).
+
+### האם תחנת קרקע אחת יכולה לקבל כמה רחפנים? {#can-one-ground-station-receive-several-drones}
+
+כן. לכל [שיוך שידור](./network/stream-bindings.mdx) יש בלוק פורטים משלו בתחנת הקרקע, עם מקום למצלמה שנייה ולשמע. הרחפן הראשון משתמש ב-5600 / 14550.
+
+### אפשר להמשיך להשתמש ברשת ZeroTier או Tailscale משלי? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+כן, אם אתם לא צריכים את שיוכי השידור של Fleet Manager. אפשר לדחות VPN בזמן הזיווג. אם מקבלים, רחפן שכבר נמצא ברשת Tailscale עובר לרשת הארגון שלכם. רחפן ברשת ZeroTier שומר על רשת ה-ZeroTier שלו ומצטרף גם לרשת הארגון; ZeroTier עוזב את הרחפן רק כשמבטלים את הזיווג שלו.
+
+### האם זה עובד עם ArduPilot ו-PX4? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager עובד עם כל בקר טיסה MAVLink ש-UAVcast-Pro מדבר איתו, ArduPilot או PX4: המפה החיה, הטלמטריה, המצב, המסוף ושיוכי השידור זהים. פקדי מצב הטיסה משתמשים במצבים של ArduPilot עבור Copter, Plane, Rover ו-Sub, ורשימת פקודות המשימה עוקבת אחרי השמות של ArduPilot. לכן ב-PX4 החליפו מצבים ותכננו משימות מתחנת הקרקע שלכם.
+
+### אפשר לטוס ברחפן רק דרך Fleet Manager? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+דרך Fleet Manager אפשר לשנות מצבים, לחמש, ולהתחיל, להשהות ולעצור משימות. הוא לא נבנה לשליטה ידנית במקלות. תמיד השאירו טייס עם תחנת קרקע או שלט RC בשליטה, ופעלו לפי התקנות המקומיות שלכם.
+
+### כמה זמן נשמרת היסטוריית הטיסות? {#how-long-is-flight-history-kept}
+
+עד שנה כברירת מחדל. בעלים ומנהלים יכולים לקצר את התקופה ל-7, 14, 30, 60 או 90 ימים, או ל-6 חודשים. ראו [היסטוריית טיסות](./map/flight-history.mdx#how-long-history-is-kept).
+
+### אפשר לייצא יומני טיסה? {#can-i-export-flight-logs}
+
+לא כרגע. Fleet Manager מציג מחדש טיסות על המפה, אבל לא מייצא קבצים ולא שומר קבצי `.tlog`, DataFlash או וידאו.
+
+### האם Fleet Manager שולח התראות בדוא״ל? {#does-fleet-manager-send-alerts-by-email}
+
+עדיין לא. המצב מוצג בזמן אמת על המפה, ברשימת הצי ובדפי הרחפנים. ראו [אינדיקטורים והתראות](./alerts-and-status.mdx).
+
+### מה קורה כשרחפן מאבד את החיבור? {#what-happens-when-a-drone-loses-its-connection}
+
+אחרי 20 שניות בלי נתונים הוא מוצג כ**לא מקוון**, ומתחבר מחדש לבד כשהקישור שלו חוזר. מנגנוני ה-failsafe של בקר הטיסה קובעים מה כלי הטיס עושה; Fleet Manager לא שולח פקודות כשהחיבור נפסק.
+
+### איך מעבירים רחפן לארגון אחר? {#how-do-i-move-a-drone-to-another-organization}
+
+מסירים אותו מהארגון הנוכחי (הפעולה מוחקת את ההיסטוריה שלו שם), ואז מזווגים אותו לארגון החדש. ראו [הסרה או העברה של רחפן](./fleet/remove-or-transfer.mdx).
+
+### קניתי רישיונות עם כתובת דוא״ל אחרת. מה עכשיו? {#i-bought-licenses-with-a-different-email-what-now}
+
+הזמינו את הכתובת הזאת לארגון, או בקשו מהתמיכה להוסיף אותה לחשבון שלכם ככתובת רישיון נוספת. ראו [רישיונות שנרכשו עם כתובת דוא״ל אחרת](./licenses.mdx#licenses-bought-with-another-email).
+
+### יש אפליקציה לנייד? {#is-there-a-mobile-app}
+
+יש [תצוגה קלה](./lite-view.mdx) שמותאמת לטלפון, בדפדפן.
+
+### האם המידע שלי בטוח? {#is-my-data-safe}
+
+לכל רחפן יש אישור לקוח TLS משלו, לכל ארגון יש VPN מוצפן משלו, והתפקידים נאכפים בשרת. ראו [אבטחה ופרטיות](./security.mdx).

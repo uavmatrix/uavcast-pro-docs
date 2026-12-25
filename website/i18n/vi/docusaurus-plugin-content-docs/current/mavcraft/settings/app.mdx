@@ -1,0 +1,128 @@
+---
+title: "Cài đặt ứng dụng MavCraft GCS: ngôn ngữ, đơn vị, cập nhật, nhật ký và chẩn đoán"
+description: "Đổi chủ đề, ngôn ngữ và đơn vị của MavCraft GCS, quản lý plugin và cập nhật, tìm và phát lại nhật ký bay, và gửi chẩn đoán cho bộ phận hỗ trợ."
+sidebar_position: 9
+sidebar_label: "Ứng dụng, Nhật ký, Trợ giúp"
+---
+
+# Ứng dụng, Nhật ký và Trợ giúp
+
+Các ngăn này nằm ở **thanh bên trái**. Chúng nói về chính MavCraft, không phải về một phương tiện cụ thể.
+
+## Giao diện {#appearance}
+
+<Showcase image="/img/mavcraft/settings/app-appearance.webp" alt="Mục Giao diện: chủ đề Tối hoặc Sáng, kích thước giao diện từ 80 đến 150, ngôn ngữ, và Màn hình bắt đầu được bật">
+
+- **Chủ đề:** tối, hoặc sáng cho ánh sáng ban ngày.
+- **Kích thước giao diện:** làm mọi thứ lớn hơn hoặc nhỏ hơn. **Ctrl +**, **Ctrl −** và **Ctrl 0** cũng làm như vậy.
+- **Ngôn ngữ:** MavCraft có 36 ngôn ngữ. Thay đổi có hiệu lực ngay.
+- **Màn hình bắt đầu:** hiện trên màn hình Bay khi chưa kết nối drone nào, kèm các drone của bạn và việc bạn làm gần đây nhất.
+
+</Showcase>
+
+## Đơn vị {#units}
+
+<Showcase image="/img/mavcraft/settings/app-units.webp" alt="Mục Đơn vị: hệ Metric, Imperial và Hàng không, và lựa chọn cho khoảng cách, độ cao, tốc độ, tốc độ leo và nhiệt độ" reverse>
+
+Chọn một **Hệ thống**, hoặc tự đặt từng đơn vị. **Hàng không** dùng feet cho độ cao, knot và feet mỗi phút, và mét cho khoảng cách.
+
+Đơn vị chỉ thay đổi những gì bạn thấy. Tham số trên phương tiện giữ nguyên đơn vị của chúng.
+
+</Showcase>
+
+## Plugin {#plugins}
+
+<Showcase image="/img/mavcraft/settings/app-plugins.webp" alt="Mục Plugin: Tắt mọi plugin, đặt ở Tắt, và nút Mở Plugin">
+
+**Tắt mọi plugin** dừng mọi plugin cùng lúc. Dùng nó để xem có plugin nào gây sự cố không. **Mở Plugin** hiển thị danh sách plugin bạn có thể cài. Xem [Plugin](../plugins/index.mdx).
+
+</Showcase>
+
+### Giới hạn cho plugin điều khiển bay {#plugin-limits}
+
+<Showcase image="/img/mavcraft/settings/app-limits.webp" alt="Mục Giới hạn cho plugin điều khiển bay: độ cao tối đa 120 m, khoảng cách tối đa tới home 500 m, tốc độ tối đa 15 m/s, pin thấp nhất 25 %, góc nghiêng tối đa 60° và công việc dài nhất 30 phút" reverse>
+
+Không plugin nào điều khiển bay drone được vượt quá các giới hạn này, kể cả các agent AI. Bạn cũng chọn, cho từng drone và từng plugin, plugin đó có được phép bay hay không. Xem [Điều khiển agent (MCP)](../plugins/agent-control.mdx).
+
+</Showcase>
+
+## Cập nhật {#updates}
+
+- **Kiểm tra cập nhật** tìm phiên bản mới khi ứng dụng khởi động và mỗi vài giờ. Không có gì được tải xuống hay cài đặt cho tới khi bạn chọn.
+- **Kênh:** **Ổn định** dành cho mọi người. **Beta** nhận tính năng mới sớm hơn.
+- **Kiểm tra ngay** tìm ngay lập tức.
+
+Không bao giờ cài bản cập nhật khi có phương tiện đang arm.
+
+## Mở tệp {#open-files}
+
+MavCraft mở nhật ký telemetry (`.tlog`), nhật ký bay (`.bin`, `.ulg`) và nhiệm vụ (`.plan`, `.waypoints`) khi bạn nhấp đúp vào chúng. Để đặt làm ứng dụng mặc định:
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+Nhấp chuột phải vào một nhật ký rồi chọn **Open with › Choose another app**. Chọn MavCraft GCS và đánh dấu **Always**.
+
+</TabItem>
+<TabItem value="mac" label="macOS">
+
+Chọn một nhật ký trong Finder rồi nhấn **⌘I**. Ở mục **Open with**, chọn MavCraft GCS, rồi nhấp **Change All**.
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+Nhấp chuột phải vào một nhật ký rồi chọn **Open With**. Chọn MavCraft GCS và đặt làm mặc định. Cách này cần gói `.deb` hoặc `.rpm`.
+
+</TabItem>
+</Tabs>
+
+## Nhật ký {#logs}
+
+Ngăn **Nhật ký** ghi lại mọi chuyến bay và phát lại.
+
+### Ghi nhật ký {#recording}
+
+<Showcase image="/img/mavcraft/settings/logs-recording.webp" alt="Mục Ghi nhật ký: nhật ký telemetry Luôn luôn, thư mục, lưu nhật ký sau mỗi chuyến bay bật, xóa nhật ký cũ Không bao giờ và lưu nhật ký CSV tắt">
+
+- **Nhật ký telemetry:** **Luôn luôn** ghi mọi thứ từ lúc bạn kết nối. **Chỉ khi đã arm** chỉ giữ các phiên mà phương tiện đã được arm.
+- **Thư mục:** nơi lưu nhật ký. Biểu tượng thư mục sẽ mở thư mục đó.
+- **Lưu nhật ký sau mỗi chuyến bay:** tạo một tệp cho mỗi chuyến bay.
+- **Xóa nhật ký cũ:** xóa các nhật ký telemetry cũ hơn mức này. Nhật ký tải về từ phương tiện vẫn được giữ lại.
+- **Lưu nhật ký CSV:** đồng thời ghi một tệp mà bạn có thể mở bằng bảng tính.
+- **Thêm dấu trang:** đánh dấu thời điểm này trong nhật ký. Nhấn **B** khi đang bay.
+
+</Showcase>
+
+### Nhật ký thao tác {#operator-log}
+
+<Showcase image="/img/mavcraft/settings/logs-operator.webp" alt="Mục Nhật ký thao tác, còn trống: lệnh, thay đổi chế độ, ghi tham số và dấu trang sẽ hiện ở đây" reverse>
+
+Danh sách những gì bạn đã làm: lệnh, thay đổi chế độ, tham số đã đổi và dấu trang, kèm thời gian và phản hồi của phương tiện.
+
+</Showcase>
+
+### Tệp nhật ký {#log-files}
+
+<Showcase image="/img/mavcraft/settings/logs-files.webp" alt="Mục Nhật ký với nút Mở một nhật ký để phát lại">
+
+Các nhật ký của bạn, mới nhất trước. **Phát lại** chạy lại chuyến bay trên bản đồ và HUD. **Xuất** lưu nhật ký dưới dạng CSV, KML cho Google Earth hoặc GPX.
+
+</Showcase>
+
+## Trợ giúp {#help}
+
+Ngăn **Trợ giúp** có số phiên bản, các liên kết và phím tắt, và giúp bạn khi có sự cố.
+
+### Chẩn đoán {#diagnostics}
+
+<Showcase image="/img/mavcraft/settings/help-diagnostics.webp" alt="Mục Chẩn đoán: Tải chẩn đoán, Sao chép chẩn đoán, Mở trang issue, ghi nhật ký chi tiết tắt, và nhật ký ứng dụng với nút Hiện" reverse>
+
+Nếu có gì đó không hoạt động:
+
+1. Bật **Ghi nhật ký chi tiết**.
+2. Làm cho sự cố xảy ra lại.
+3. Nhấp **Tải chẩn đoán** rồi gửi tệp cho bộ phận hỗ trợ, hoặc đính kèm tệp vào một issue trên GitHub.
+
+Khóa, token và mật khẩu được xóa khỏi tệp. Không có gì tự động được gửi đi. Chỉ đánh dấu **Đưa nhật ký bay mới nhất vào** nếu bạn muốn chia sẻ nơi bạn đã bay.
+
+</Showcase>

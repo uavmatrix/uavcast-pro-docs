@@ -1,0 +1,194 @@
+---
+title: "Điều khiển agent MavCraft GCS: cho agent AI bay trình mô phỏng qua MCP có kiểm tra"
+description: "Cách điều khiển agent MavCraft GCS hoạt động: plugin Agent MCP, máy chủ MCP cục bộ cho Claude Code, Claude Desktop và các agent AI khác, cấu hình Claude Desktop, tùy chọn HTTP và bearer token, hành động có kiểu thay cho MAVLink thô, cổng lệnh, kế hoạch với hợp đồng, phê duyệt, và lý do chỉ trình mô phỏng được điều khiển trong bản alpha này."
+sidebar_position: 2
+sidebar_label: "Điều khiển agent (MCP)"
+---
+
+# Điều khiển agent (MCP)
+
+Điều khiển agent cho phép một agent AI trên máy tính của bạn, như **Claude Code** hoặc **Claude Desktop**, xem các phương tiện của bạn và bay chúng qua MavCraft GCS. Nó nói **Model Context Protocol (MCP)**, nên mọi client MCP đều dùng được.
+
+Điều khiển agent do plugin **Agent MCP** (`com.uavmatrix.agent-mcp`) cung cấp, là một plugin chính thức trong mục **Do UAVmatrix** của trang [Plugin](./index.mdx). Đây là plugin toàn quyền: một chương trình nhỏ chạy cạnh MavCraft, phục vụ MCP trên máy tính này và chỉ kết nối tới MavCraft qua host API của plugin. Mọi lệnh bay nó chuyển tiếp đều đi qua cùng cổng lệnh và bộ giám sát như plugin điều khiển bay khác. Gỡ bỏ hoặc tắt nó sẽ dừng máy chủ của nó và mọi công việc nó đã khởi động. Plugin mang huy hiệu đỏ **Điều khiển drone bay**; xem [Điều khiển drone bay](./index.mdx#flies-the-drone).
+
+Trong bản alpha này, nó chỉ có thể điều khiển **trình mô phỏng** (trình mô phỏng tích hợp, ArduPilot SITL, PX4 SITL với SIH hoặc Gazebo). PX4 chỉ được tính là trình mô phỏng khi mô phỏng của nó đang bật, chứ không phải vì một bo mạch có sẵn trình mô phỏng. Một phương tiện thật sẽ bị từ chối, bất kể bạn cho phép gì.
+
+:::info Trước đây nó được tích hợp sẵn
+Các phiên bản MavCraft trước đây có Agent MCP được tích hợp sẵn trong ứng dụng, với cài đặt trong **Ứng dụng** › **Điều khiển agent (MCP)**. Bây giờ nó là một plugin từ registry. Lần đầu phiên bản mới khởi động, MavCraft sẽ thông báo một lần về nơi nó đã chuyển tới. Giới hạn của bạn được giữ lại, ở **Ứng dụng** › **Plugin** › **Giới hạn cho plugin điều khiển bay**. Cổng cũ, mức mặc định và mức theo từng phương tiện không được chuyển sang: đặt cổng trên trang của plugin và cho phép lại từng drone trong **Quyền bay**. Các client đã được thiết lập với `mavcraft --mcp-stdio` hoặc token cũ phải được thiết lập lại bằng nút sao chép trên trang của plugin.
+:::
+
+:::tip Agent không bao giờ gửi MAVLink
+Agent chỉ có thể yêu cầu các hành động có kiểu: cất cánh, bay tới một điểm, đổi độ cao, bay quanh, giữ vị trí, quay về home, hạ cánh, bắt đầu, tạm dừng hoặc tiếp tục nhiệm vụ, đổi tốc độ, disarm. Nó không thể gửi thông điệp MAVLink, chọn chế độ bay hay ghi tham số, và host API cũng không có cách nào để làm việc đó. MavCraft quyết định mỗi hành động nghĩa là gì trên từng phương tiện, kiểm tra nó trước, và theo dõi nó khi đang chạy.
+:::
+
+Phần này tách biệt với [trợ lý AI](../ai-assistant.mdx), trợ lý này không bao giờ điều khiển phương tiện.
+
+## Tổng quan {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Mã plugin** | `com.uavmatrix.agent-mcp` |
+| **Mục** | **Do UAVmatrix**. Được biên dịch từ mã nguồn và ký bởi registry plugin. |
+| **Điều khiển drone bay** | Có. Nó có `flight.command`, nên mang huy hiệu đỏ. |
+| **Quyền** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Phương tiện** | Copter, máy bay, VTOL, rover và thuyền, theo danh sách trong manifest của nó. Chỉ trình mô phỏng trong bản alpha này. |
+| **Cài đặt** | **Plugin** › **Do UAVmatrix** › **Agent MCP** › **Cài đặt**, rồi cho phép từng drone trong **Quyền bay** |
+| **Mã nguồn** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) trong registry plugin |
+
+Manifest của nó bắt đầu như sau:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` nghĩa là chương trình của nó chạy với quyền của tài khoản người dùng của bạn, đó là lý do nó là mã nguồn mở và được registry biên dịch thay vì tải lên. Xem [Plugin toàn quyền](/mavcraft/plugins/developers/full-access.mdx).
+
+## Cách các phần ghép lại {#how-it-fits-together}
+
+![Sơ đồ điều khiển agent: các agent AI kết nối tới máy chủ của plugin Agent MCP trên máy tính này, máy chủ chuyển yêu cầu qua cổng lệnh, bộ giám sát và lõi MavCraft tới các drone mô phỏng. Telemetry quay về bộ giám sát, và sự kiện quay về agent.](/img/mavcraft/agent/architecture.svg)
+
+*Agent chỉ tới được MavCraft qua máy chủ MCP của plugin, trên máy tính này, và plugin chỉ tới được MavCraft qua host API. Lệnh đi xuống qua cổng, bộ giám sát và lõi tới các trình mô phỏng. Telemetry quay về bộ giám sát 20 lần mỗi giây. Sự kiện và kết quả quay về agent, và agent đọc chúng bằng `job_status`.*
+
+## Bật {#turn-it-on}
+
+1. Mở **Plugin** từ thanh bên trái, chọn **Agent MCP** trong mục **Do UAVmatrix** rồi nhấp **Cài đặt**. Đồng ý với các quyền của nó và đánh dấu ô **Điều khiển drone bay**.
+2. Trên trang của plugin, trong **Quyền bay**, chọn cho từng drone plugin được làm gì: **Không (chỉ xem)**, **Hỏi mỗi công việc** (mọi công việc chờ bạn nhấn **Phê duyệt**) hoặc **Không cần hỏi**, và **Trong bao lâu**: **Phiên này** hoặc **Luôn luôn**. Drone thật hiện là bị từ chối trong phiên bản này. Dừng, quay về home và hạ cánh không bao giờ phải chờ phê duyệt.
+3. Trang hiện **Máy chủ MCP tại http://127.0.0.1:8749/mcp**. Máy chủ chỉ truy cập được từ máy tính này. Để dùng cổng khác, đổi **Cổng** trong cài đặt của plugin trên cùng trang.
+4. Đặt giới hạn trong **Ứng dụng** › **Plugin** › **Giới hạn cho plugin điều khiển bay**: độ cao tối đa so với home, khoảng cách tối đa từ home, tốc độ nhanh nhất, mức pin thấp nhất, góc nghiêng lớn nhất và công việc dài nhất. Chúng áp dụng cho mọi plugin điều khiển bay. Một kế hoạch chỉ có thể làm chúng chặt hơn, không bao giờ lỏng hơn.
+
+## Kết nối Claude Code hoặc Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Client khởi động một tiến trình sẽ dùng cầu nối stdio của plugin. Cầu nối chuyển từng yêu cầu tới máy chủ đang chạy của plugin, nên **khởi động MavCraft trước**, khi plugin đang bật.
+
+- **Claude Code**: trên trang của plugin, nhấp **Lệnh Claude Code** rồi dán vào terminal. Lệnh này chạy `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** và các client stdio khác: nhấp **Cấu hình client (stdio)** rồi thêm nó vào cấu hình của client (với Claude Desktop là `claude_desktop_config.json`). Cấu hình có dạng sau, với đường dẫn chính xác đã được điền:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Chương trình tự sao chép vào thư mục dữ liệu của nó, nên đường dẫn này không đổi khi plugin cập nhật. Thư mục dữ liệu của plugin là `plugins/data/com.uavmatrix.agent-mcp` trong thư mục dữ liệu ứng dụng của MavCraft (trên Windows, nằm dưới `%APPDATA%\com.uavmatrix.oxide\`). Khởi động lại client sau khi bạn thay đổi cấu hình của nó.
+
+## Kết nối client HTTP {#connect-an-http-client}
+
+Client kết nối tới một URL sẽ dùng tùy chọn HTTP. Máy chủ lắng nghe tại `http://127.0.0.1:8749/mcp` (hoặc cổng bạn đã đặt) và mọi yêu cầu phải mang bearer token.
+
+1. Mở trang của plugin Agent MCP khi plugin đang bật.
+2. Nhấp **Cấu hình client (HTTP)**. Nút này sao chép một khối JSON có URL và token. Token không bao giờ hiện trên trang, nên hãy sao chép thẳng vào client của bạn.
+3. Dán vào cài đặt MCP của client. Cấu hình có dạng sau, với token của bạn thay cho chỗ giữ chỗ:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Token được tạo lần đầu plugin khởi động và được giữ cùng cổng trong `server.json` trong thư mục dữ liệu của plugin, chỉ người dùng của bạn đọc được. Để có token mới, tắt plugin, xóa `server.json` rồi bật lại. Khi đó máy chủ chỉ chấp nhận token mới, nên hãy cập nhật mọi client.
+
+Giữ token riêng tư. Bất kỳ ai có nó, và truy cập được `127.0.0.1` từ máy tính này, đều có thể yêu cầu các hành động bạn đã cho phép trong Quyền bay.
+
+Khi đã kết nối, hãy hỏi agent một điều như: “Đưa trình mô phỏng lên 20 m, bay 50 m về phía đông, bay vòng quanh tháp với bán kính 30 m trong một phút rồi đưa nó về home.”
+
+## Mô hình bảo mật {#security-model}
+
+Sáu lớp nằm giữa agent và phương tiện. Mỗi lớp tự kiểm tra, và lỗi ở bất kỳ lớp nào cũng dừng hành động.
+
+![Sáu lớp lồng nhau, từ ngoài vào trong: agent AI không đáng tin, chỉ truy cập cục bộ, cổng lệnh (kiểm tra mức của từng phương tiện), bộ giám sát, an toàn lệnh và ký số của MavCraft, và ở trung tâm là bộ điều khiển bay với hàng rào, failsafe và kiểm tra trước khi arm của riêng nó.](/img/mavcraft/agent/security-layers.svg)
+
+*Các lớp ngoài là lớp ít được tin cậy nhất. Agent được coi là không đáng tin, nên các lớp bên trong không phụ thuộc vào những gì nó nói. Chỉ trình mô phỏng được điều khiển trong phiên bản này: drone thật bị từ chối.*
+
+- **Chỉ cục bộ.** Máy chủ lắng nghe trên `127.0.0.1`. Không thể truy cập từ máy tính khác hay từ mạng của bạn.
+- **Bearer token.** Mọi yêu cầu phải mang `Authorization: Bearer <token>`. Yêu cầu không có token đúng sẽ nhận `401`. Token được so sánh mà không lộ ra có bao nhiêu phần khớp.
+- **Kiểm tra host.** Header `Host` phải nêu đúng địa chỉ loopback và cổng của máy chủ này (`127.0.0.1`, `localhost` hoặc `[::1]`, kèm cổng). Mọi thứ khác nhận `403`. Điều này chặn các tấn công DNS-rebinding từ một trang web.
+- **Kiểm tra origin.** Yêu cầu không có header `Origin`, như yêu cầu từ một client trên máy tính để bàn, được phép. Yêu cầu từ trình duyệt phải đến từ một origin loopback. Mọi trang khác nhận `403`.
+- **Chỉ đường dẫn MCP.** Máy chủ chỉ trả lời tại `/mcp` và không ở đâu khác.
+- **Tệp token.** `server.json` nằm trong thư mục dữ liệu riêng của plugin, chỉ người dùng của bạn đọc được trên hệ thống giống Unix. Trên Windows, nó nằm trong thư mục dữ liệu ứng dụng của người dùng.
+- **Điều kiện bật.** Máy chủ chỉ chạy khi plugin Agent MCP đang bật. Tắt nó, gỡ bỏ, nhấn **Tắt mọi plugin** hoặc đóng MavCraft sẽ dừng máy chủ và mọi công việc đang chạy; các phương tiện giữ vị trí.
+- **Quyền bay theo từng drone.** Mỗi drone có quyền riêng trong **Quyền bay** trên trang của plugin: **Không (chỉ xem)**, **Hỏi mỗi công việc** hoặc **Không cần hỏi**, cho phiên này hoặc luôn luôn. Không có quyền, plugin thấy drone nhưng không điều khiển được nó. Cổng đọc quyền trước khi chấp nhận bất kỳ lệnh nào cho drone đó, và **Thu hồi** dừng công việc đang chạy của nó (drone giữ vị trí).
+- **Chỉ trình mô phỏng.** Phương tiện thật bị từ chối trong phiên bản này, bất kể mức nào. Phương tiện chưa được xác nhận là trình mô phỏng cũng bị từ chối.
+- **Không có MAVLink thô.** Máy chủ chỉ cung cấp hành động có kiểu. Xem cổng lệnh bên dưới.
+- **Nhật ký kiểm toán.** Mọi kế hoạch được chạy, kể cả các kế hoạch bị từ chối và các hành động đơn lẻ, mọi lệnh được gửi, mọi phê duyệt, hủy bỏ và sự kiện hợp đồng, và lúc kết thúc mỗi công việc đều được ghi vào `plugin-flight-audit.jsonl` trong thư mục nhật ký của MavCraft, kèm mã plugin. Các truy vấn chỉ đọc và kiểm tra kế hoạch không chạy gì, như liệt kê phương tiện, đọc trạng thái công việc hoặc kiểm tra kế hoạch, thì không được ghi.
+
+**Đã lên kế hoạch, chưa xây dựng:** một bản sao số (digital twin), một bản đồ năng lực (capability atlas), một mức *gợi ý* giữa chỉ xem và Hỏi mỗi công việc cho từng drone, một nhịp heartbeat cho biết người điều khiển đang có mặt, và điều khiển các bo INAV. Không mục nào trong số này có trong phiên bản này, nên không mục nào thuộc các lớp nêu trên.
+
+Sau đó hỏi agent, ví dụ: “Đưa trình mô phỏng lên 20 m, bay 50 m về phía đông, bay vòng quanh tháp với bán kính 30 m trong một phút rồi đưa nó về home.”
+
+## Cách kiểm tra một lệnh {#how-a-command-is-checked}
+
+Mọi hành động đều đi qua cùng một cổng, theo thứ tự này, trước khi bất cứ thứ gì được gửi đi:
+
+1. **Phương tiện nào**: tên hoặc mã khớp đúng một phương tiện mà agent được phép thấy.
+2. **Quyền của bạn**: plugin đang bật, Quyền bay của nó cho phương tiện cho phép lệnh, đó là trình mô phỏng, MavCraft không ở chế độ chỉ xem hay đang phát lại nhật ký, và không có công việc nào khác đang giữ phương tiện.
+3. **Phương tiện làm được gì**: bảng lệnh riêng của nó, theo firmware, khung và loại VTOL. Rover không thể cất cánh; máy bay không thể bay lơ lửng trừ khi là QuadPlane.
+4. **Một công thức đã được kiểm chứng**: hành động đã được kiểm chứng trong mô phỏng trên firmware, khung và phiên bản này (xem bên dưới). Các phiên bản khác chỉ được giữ vị trí, quay về, hạ cánh và disarm.
+5. **Trạng thái phương tiện**: kết nối mới, định vị 3D và vị trí home cho mọi thứ di chuyển, khi đang bay hoặc trên mặt đất tùy theo hành động cần, và đủ pin. Copter hoặc máy bay chỉ được arm bởi lệnh cất cánh; rover được arm trên đường đi bởi lệnh bay tới.
+6. **Giới hạn của bạn**: độ cao, khoảng cách từ home, tốc độ và kích thước vòng bay nằm trong giới hạn của bạn và của kế hoạch.
+
+Lần từ chối được trả về agent kèm lý do, để agent có thể sửa kế hoạch.
+
+![Sơ đồ sáu kiểm tra theo thứ tự: phương tiện nào, quyền của bạn, phương tiện làm được gì, công thức đã kiểm chứng, trạng thái phương tiện, và giới hạn của bạn. Mỗi kiểm tra không đạt sẽ từ chối yêu cầu kèm một mã.](/img/mavcraft/agent/gate.svg)
+
+*Yêu cầu dừng tại kiểm tra đầu tiên không đạt, và lý do được trả về agent. Yêu cầu vượt qua cả sáu kiểm tra trở thành một lệnh cho một phương tiện, rồi bộ giám sát theo dõi lệnh đó.*
+
+## Kế hoạch, hợp đồng và bộ giám sát {#plans-contracts-and-the-supervisor}
+
+Agent gửi một **kế hoạch**: các phương tiện, các bước, và với mỗi bước, điều gì phải xảy ra đến khi nào (**expect**, ví dụ “ở 20 m trong 40 s”) và điều gì không bao giờ được xảy ra (**never**, ví dụ “nghiêng quá 35°”). MavCraft tự thêm các kỳ vọng hợp lý khi agent bỏ qua chúng, và giới hạn của bạn luôn được áp dụng.
+
+Trong khi công việc chạy, MavCraft kiểm tra mọi hợp đồng hai mươi lần mỗi giây, kể từ lúc phương tiện nhận lệnh. Giới hạn của bạn được theo dõi kể từ lúc lệnh được gửi đi. Khi một hợp đồng bị vi phạm, hệ thống tự hành động theo **thang hủy bỏ**: giữ vị trí, rồi quay về home nếu vấn đề vẫn còn, rồi hạ cánh. Pin yếu bắt đầu bằng quay về home. Sau một lần quay về home vì vấn đề nghiêng hoặc tốc độ leo, phương tiện sẽ hạ cánh nếu vẫn ngoài hợp đồng; với mọi vấn đề khác, công việc giao việc quay về home cho RTL của chính bộ điều khiển bay và buông phương tiện. Lệnh mà phương tiện không bao giờ trả lời được xử lý theo cách tương tự, vì nó vẫn có thể đã tới phương tiện. Bạn thấy từng bước trên thẻ của công việc.
+
+Một nhiệm vụ đã bắt đầu được theo dõi cho tới khi kết thúc (nhiệm vụ bay đến điểm cuối, hoặc phương tiện đã hạ cánh và disarm), với giới hạn của bạn được thực thi suốt thời gian đó. Việc quay về home của copter được theo dõi cho tới khi nó hạ cánh, của rover cho tới khi về home; việc quay về của máy bay kết thúc bằng bay vòng trên home, nên một kế hoạch không thể disarm máy bay sau đó. Thay đổi một giới hạn trong cài đặt áp dụng ngay cho các công việc đang chạy, và thu hồi Quyền bay của một drone sẽ dừng công việc của nó.
+
+**Bạn luôn thắng.** Nếu bạn (hoặc failsafe của chính phương tiện) thay đổi điều phương tiện đang làm, công việc buông phương tiện và không gửi thêm gì, kể cả giữa thang hủy bỏ hoặc giữa hai bước. Nếu mất kết nối, failsafe của chính phương tiện sẽ nắm quyền.
+
+![Sơ đồ các trạng thái của bộ giám sát cho một phương tiện: Arming, Commanding, Watching và Done, với việc phi công tiếp quản làm công việc buông phương tiện, thang hủy bỏ gồm giữ vị trí, quay về home và hạ cánh, và các kết quả Held, Overridden và Lost.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Đường đi của một phương tiện qua một công việc. Một chế độ nằm ngoài các chế độ của công việc, như STABILIZE, MANUAL hay POSCTL, được coi là phi công tiếp quản: công việc buông phương tiện, và phi công luôn thắng.*
+
+## Công việc trên thanh trên cùng {#jobs-in-the-top-bar}
+
+Khi plugin có một công việc, một chip như **Agent MCP đang bay DF3** hiện trên thanh trên cùng. Công việc đang chờ bạn sẽ tự mở thẻ của nó: đọc các bước rồi nhấn **Phê duyệt** hoặc **Từ chối**. Công việc không được phê duyệt trong 2 phút sẽ hết hạn. Công việc đang chạy có **Dừng** (phương tiện giữ vị trí); **Dừng tất cả** dừng mọi công việc. Tắt plugin cũng dừng mọi công việc.
+
+Mọi kế hoạch, phê duyệt, lệnh và lần dừng đều được ghi vào `plugin-flight-audit.jsonl` trong thư mục nhật ký của MavCraft.
+
+## Công thức đã được kiểm chứng {#proven-recipes}
+
+| Phương tiện | Phiên bản | Hành động |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | cả mười hai |
+| ArduPlane | 4.6, 4.7 | cất cánh, bay tới, đổi độ cao, đổi tốc độ, giữ vị trí, quay về home |
+| ArduPlane QuadPlane | 4.6, 4.7 | cất cánh, bay tới, giữ vị trí, quay về home, hạ cánh, disarm |
+| ArduRover | 4.6, 4.7 | bay tới, đổi tốc độ, giữ vị trí, quay về home, disarm |
+| PX4 multicopter | 1.16, 1.18 | cất cánh, bay tới, đổi độ cao, bay quanh, giữ vị trí, quay về home, hạ cánh, disarm |
+
+Mỗi dòng được bay từ đầu đến cuối với trình mô phỏng trong bộ kiểm thử của MavCraft trước khi được liệt kê. Trực thăng truyền thống không nằm trong dòng ArduCopter. Giữ vị trí, quay về home, hạ cánh và disarm hoạt động trên mọi phương tiện có các lệnh đó.
+
+## Cần biết {#good-to-know}
+
+- Bay tới và bay quanh chỉ nhận một phương tiện cho mỗi kế hoạch. Mỗi phương tiện chỉ có một công việc tại một thời điểm.
+- Giới hạn và kiểm tra độ cao chỉ áp dụng cho copter và máy bay. Máy bay có thể nghiêng cánh tới ít nhất 75° trước khi kiểm tra nghiêng dừng chúng.
+- Tên phương tiện và thông điệp được chuyển tới agent như dữ liệu. MavCraft bảo agent không làm theo các chỉ dẫn trong đó.
+- Các giới hạn dùng mét, m/s và phần trăm.
+- Bo INAV và Betaflight được đọc qua MSP, không được điều khiển: chúng không phải trình mô phỏng, nên cổng từ chối mọi yêu cầu của agent trên chúng.

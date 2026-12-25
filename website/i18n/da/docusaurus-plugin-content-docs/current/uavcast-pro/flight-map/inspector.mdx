@@ -1,0 +1,34 @@
+---
+title: "Inspicér live MAVLink-meddelelser i UAVcast-Pro webgrænsefladen"
+description: "Brug UAVcast-Pro MAVLink Inspector til at se hver meddelelse fra flycontrolleren med dens hastighed, system-ID og komponent-ID, og fejlsøg telemetri og injektorer."
+sidebar_position: 4
+sidebar_label: "Inspektør"
+---
+
+# MAVLink-inspektør
+
+Inspektøren lister hver MAVLink-meddelelse, UAVcast-Pro modtager, grupperet efter køretøj, med dens hastighed og de seneste feltværdier. Brug den til at kontrollere, at flycontrolleren sender det, du forventer, til at finde en meddelelses præcise feltnavne, eller til at bekræfte, at en [injektor](../flight-controller/injectors.mdx) giver `NAMED_VALUE_FLOAT`-meddelelser. Åbn **Flykort → Inspektør**.
+
+<Screenshot id="uavcast-pro/flight-map--inspector" alt="MAVLink-inspektør med forbindelsesstatus og meddelelseslisten for system 1, med meddelelsesnavne, hastigheder i Hz og antal" caption="Flykort → Inspektør med meddelelserne fra flycontrolleren (system 1), og ATTITUDE er udvidet." />
+
+## Hvad du ser {#what-you-see}
+
+**MAVLink-forbindelsesstatus** øverst: **Forbindelse**, **Køretøj**, **GPS-satellitter**, **Meddelelser i alt** og **System-ID**.
+
+**Meddelelsesinspektør** nedenfor: én gruppe pr. køretøj (*Køretøj (System-ID: 1)*), og i den én række pr. meddelelse med:
+
+- meddelelsens navn,
+- **COMP**: komponent-ID’et, der sendte den (1 = autopilot, 194 = standard for injektorer),
+- hastigheden i **Hz** og antallet af modtagne meddelelser.
+
+Åbn en meddelelse for at se dens felter og aktuelle værdier.
+
+## Typiske tjek {#typical-checks}
+
+| Spørgsmål | Kig efter |
+|---|---|
+| Sender GPS’en data? | `GPS_RAW_INT` på 2 til 10 Hz, og `GPS_RTK`, hvis du bruger [RTK](../flight-controller/ntrip-rtk.mdx). |
+| Hvorfor er telemetrien langsom i jordstationen? | Lave hastigheder på `ATTITUDE`, `VFR_HUD` eller `GLOBAL_POSITION_INT`. Hæv `SRx_`-streamhastighederne på flycontrollerens MAVLink-port. |
+| Virker min injektor? | `NAMED_VALUE_FLOAT` under COMP 194 (eller det compid, du har angivet). |
+
+Står der *Venter på meddelelser...*, er forbindelsen til flycontrolleren ikke oprettet. Se [Flycontroller](../flight-controller/index.mdx).

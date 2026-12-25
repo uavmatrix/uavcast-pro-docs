@@ -1,0 +1,185 @@
+---
+title: "MavCraft GCS prijungimas prie drono: vietiniai ryšiai, UAVcast 4G/5G ir demonstracija"
+description: "Prijunkite MavCraft GCS per USB, UDP arba TCP arba prie UAVcast drono per 4G ar 5G su jo Connect ID. Pridėkite aparatus, išsaugokite parkus ir išbandykite demonstraciją."
+sidebar_position: 5
+sidebar_label: "Ryšiai"
+---
+
+# Ryšiai
+
+Atidarykite skydelį **Ryšiai** spustelėdami ryšio žymę viršutinėje juostoje. Jame matote, prie ko esate prisijungę, ir jame prisijungiate, pridedate aparatus bei išbandote demonstraciją.
+
+![Ryšių skydelis, prijungtas prie UDP ryšio](/img/mavcraft/drawer-link.webp)
+
+## Du būdai prisijungti {#two-ways-to-connect}
+
+Skiltyje **Prisijungti** yra du skirtukai:
+
+- **Vietinis:** netoliese esantis aparatas per USB, telemetrijos radiją, Wi-Fi arba tinklo prievadą šiame kompiuteryje.
+- **UAVcast 4G/5G:** dronas, kuriame veikia UAVcast-Pro, bet kur internete, per 4G arba 5G, be prievadų peradresavimo ir be VPN.
+
+## Vietinio ryšio prijungimas {#connect-a-local-link}
+
+<Showcase image="/img/mavcraft/connections-local.webp" alt="Prisijungimo skydelis skirtuke Vietinis: mygtukas Rasti aparatą, žymimasis langelis Prisijungti paleidžiant ir rankinio prisijungimo pasirinkimai Nuoseklusis, UDP ir TCP su klausymo prievadu bei mygtuku Prisijungti">
+
+1. Atidarykite **Ryšiai** ir pasilikite skirtuke **Vietinis**.
+2. Spustelėkite **Rasti aparatą**. MavCraft ieško aparato UDP prievade 14550, TCP prievade 5760 ir USB autopilotuose arba telemetrijos radijuose. Įjunkite **Prisijungti paleidžiant**, jei norite, kad tai vyktų kiekvieną kartą atidarius programą.
+3. Arba pasirinkite ryšį skiltyje **Paskutiniai**, arba atidarykite **Rankinis prisijungimas** ir pasirinkite tipą:
+   - **Nuoseklusis:** pasirinkite prievadą ir baud spartą (nuo 9600 iki 921600).
+   - **UDP:** klausymo prievadas (dažniausiai 14550).
+   - **TCP:** serveris ir prievadas. Simuliatorius klauso TCP prievade 5760.
+
+</Showcase>
+
+## Prisijungimas prie UAVcast drono (4G/5G) {#connect-to-a-uavcast-drone-4g5g}
+
+Pirmiausia drone:
+
+<Showcase image="/img/uavcast-pro/uavcast-pro-direct-link.webp" alt="UAVcast-Pro puslapis Antžeminės valdymo stotys: jungiklis Tiesioginis ryšys įjungtas, o lauke Connect ID yra mygtukas Kopijuoti" reverse>
+
+1. UAVcast-Pro programoje atidarykite **Antžeminės stotys**.
+2. Įjunkite **Tiesioginis ryšys** ir nukopijuokite drono **Connect ID**. Jį sudaro 64 simboliai, naudojant skaitmenis nuo 0 iki 9 ir raides nuo a iki f.
+
+</Showcase>
+
+Tada MavCraft programoje:
+
+<Showcase image="/img/mavcraft/connections-uavcast.webp" alt="Ryšio pasirinkimo skydelis, pasirinktas skirtukas UAVcast 4G/5G: Connect ID laukas, Pavadinimo laukas, neaktyvus mygtukas Pridėti aparatą ir nuoroda Rodyti šio kompiuterio Connect ID">
+
+1. Atidarykite **Ryšiai** ir pasirinkite skirtuką **UAVcast 4G/5G**.
+2. Įklijuokite Connect ID. Jei norite, suteikite dronui pavadinimą ir pasirinkite **Prisijungti**.
+3. MavCraft parodo **Laukiama patvirtinimo** ir patvirtinimo kodą. UAVcast-Pro programoje, skiltyje **Antžeminės stotys › Tiesioginis ryšys**, įveskite šį kodą prašyme ir leiskite ryšį.
+
+</Showcase>
+
+<Showcase image="/img/uavcast-pro/uavcast-pro-approve.webp" alt="UAVcast-Pro patvirtinimo langas: MavCraft prašo prisijungti, rodomi šeši kodo langeliai 6 skaitmenų kodui ir mygtukai Atmesti, Leisti tik peržiūrą ir Leisti" reverse>
+
+Leidus ryšį, telemetrija ir vaizdas prasideda automatiškai. Žymėje matote, ar kelias yra **Tiesioginis**, ar **Relė**. Relė naudojama tik tada, kai tiesioginis kelias užblokuotas, ir ryšys abiem atvejais išlieka šifruotas.
+
+</Showcase>
+
+Jei reikia kodo, galite taip pat nukopijuoti šio kompiuterio Connect ID su **Rodyti šio kompiuterio Connect ID**. Leiskite tik tokią užklausą, kurioje rodomas jums žinomas kodas, nes pavadinimus galima suklastoti.
+
+:::note
+Kad drone įjungtumėte Tiesioginis ryšys, UAVcast-Pro programoje reikia administratoriaus paskyros. Be jos ryšys drone lieka išjungtas.
+:::
+
+## Aparato pridėjimas {#add-a-vehicle}
+
+Spustelėkite **Pridėti aparatą**, kad skraidytumėte keliais aparatais vienu metu. Jau prijungti aparatai lieka prijungti. Naujas aparatas prisijungia prie parko pats, per savo ryšį: Connect ID skirtuke UAVcast arba UDP prievadą, TCP adresą ar USB prievadą skirtuke Vietinis.
+
+Kiekvienas aparatas turi turėti savo ryšį. Jei du aparatai turi tą patį sistemos ID, MavCraft siūlo vienam iš jų suteikti naują ID, o tai perkrauna to drono autopilotą. Pirmiausia aparatas turi būti disarmuotas.
+
+## Būsenos kortelė {#the-status-card}
+
+<Showcase image="/img/mavcraft/connections-status.webp" alt="Būsenos kortelė prisijungus: žymė Prisijungta su mygtuku Atsijungti, išsaugojimo mygtukas ir Pridėti aparatą, bei viena UDP ryšio eilutė su jos meniu ⋯">
+
+Viršuje esanti būsenos kortelė rodo, kiek ryšių atidaryta ir kiek aparatų yra OK, laukia ar prarasti. Kiekvienas ryšys yra viena eilutė:
+
+- **Filtruoti aparatus** suranda aparatą pagal pavadinimą arba ryšį.
+- Eilutės meniu **⋯** turi to ryšio veiksmus, pavyzdžiui, Connect ID kopijavimą arba ryšio uždarymą.
+- **Dukart spustelėkite** pavadinimą, kad jį pervadintumėte.
+- **Atjungti visus** uždaro visus ryšius.
+
+</Showcase>
+
+## Išsaugoti parkai {#saved-fleets}
+
+<Showcase image="/img/mavcraft/settings/link-fleets.webp" alt="Skiltis Išsaugoti parkai su parku, pavadintu Tyrimo komanda, trimis ryšiais ir mygtukais išsaugoti į failą, ištrinti ir atidaryti, bei Atidaryti parko failą" reverse>
+
+**Išsaugoti parkai** laiko ryšių rinkinį vienu pavadinimu, todėl galite vienu metu atidaryti kelis aparatus. Prijunkite savo dronus, tada paspauskite išsaugojimo mygtuką šalia **Pridėti aparatą**. Spustelėkite **Atidaryti**, kad vėl prisijungtumėte prie visų, arba išsaugokite parką į failą ir atidarykite jį kitame kompiuteryje.
+
+</Showcase>
+
+## Jūsų padėtis {#your-position}
+
+<Showcase image="/img/mavcraft/settings/link-position.webp" alt="Skiltis Jūsų padėtis: šaltinis GPS per nuoseklųjį/USB, nuoseklusis prievadas, baud 9600, Padėties dar nėra, ir Padėtis prarasta po 3 sekundžių">
+
+Nurodo MavCraft, kur **jūs** esate. Sekimo režimui ir antenų sekliams to reikia. Pasirinkite **Šaltinis**:
+
+- **GPS per nuoseklųjį/USB:** GPS imtuvas, prijungtas prie šio kompiuterio.
+- **NMEA per TCP** arba **UDP:** telefono programa, kuri per Wi-Fi perduoda savo GPS.
+- **Šio kompiuterio vieta:** paprasta, bet dažnai tiksli tik iki kelių dešimčių metrų.
+
+**Padėtis prarasta po** nurodo, kiek laiko sekimo režimas laukia naujos padėties, prieš tai, kai aparatas sustoja ir laikosi vietoje.
+
+</Showcase>
+
+## Demonstracija {#demo}
+
+<Showcase image="/img/mavcraft/connections-demo.webp" alt="Skiltis Demonstracija ryšių skydelyje: mygtukas Paleisti demonstracinį režimą ir mygtukas, kuris atidaro daugiau simuliatorių, su trumpu aprašymu">
+
+**Demonstracija** paleidžia keturis simuliuotus dronus, kurie skrenda misiją patys, su vaizdu, įspėjimais ir simuliuotu oro eismu. Čia nieko nevaldoma realios įrangos. Bet kada galite perimti valdymą: pakeisti režimą, armuoti arba įkelti misiją. Prijungus tikrą aparatą, demonstracija baigiasi.
+
+- **Paleisti demonstracinį režimą** paleidžia keturių dronų demonstraciją.
+- Skiltyje **Daugiau simuliatorių** galite paleisti vieną ArduCopter arba PX4 simuliatorių, 2–20 sraigtasparnių spiečių arba balioną ar raketos skrydį.
+- Spiečiui pasirinkite sraigtasparnių skaičių, žemės išdėstymą (linija, tinklelis arba apskritimas) ir tarpą tarp jų, nuo 3 iki 50 m.
+
+Demonstracija visur pažymi save, kad būtų aišku, jog tai ne tikras aparatas. Sustabdykite ją iš tos pačios vietos.
+
+</Showcase>
+
+## Išplėstiniai {#advanced}
+
+**Išplėstiniai** turi nustatymus, kurių dauguma žmonių niekada nekeičia.
+
+### Antžeminė stotis {#ground-station}
+
+<Showcase image="/img/mavcraft/settings/link-ground-station.webp" alt="Antžeminės stoties nustatymai: MAVLink sistemos ID 255, Siųsti heartbeat įjungta, Tik peržiūra šiame įrenginyje išjungta">
+
+- **MAVLink sistemos ID:** ID, su kuriuo siunčia ši programa, nuo 1 iki 255. 255 yra įprastas antžeminės stoties ID. Naudokite kitą, kai dvi antžeminės stotys valdo tą patį aparatą.
+- **Siųsti heartbeat:** praneša aparatui, kad antžeminė stotis yra. [GCS failsafe](./settings/safety.mdx#gcs-link) reikalauja šio nustatymo.
+- **Tik peržiūra šiame įrenginyje:** neleidžia šiai programai siųsti nieko, kas keistų aparatą. Per paprastą UDP arba TCP ryšį tai užtikrina tik MavCraft, o ne pats aparatas.
+
+</Showcase>
+
+### MAVLink persiuntimas {#mavlink-forwarding}
+
+<Showcase image="/img/mavcraft/settings/link-forwarding.webp" alt="MAVLink persiuntimo nustatymai: Įjungti išjungta ir serveris localhost:14445" reverse>
+
+Persiunčia viską, ką siunčia aparatas, kitai programai, pavyzdžiui, QGroundControl arba jūsų pačių scenarijui. Lauke **Serverio pavadinimas** įveskite tos programos adresą ir prievadą.
+
+</Showcase>
+
+```python title="Nuskaitykite persiųstus duomenis su pymavlink"
+from pymavlink import mavutil
+
+link = mavutil.mavlink_connection("udpin:0.0.0.0:14445")
+link.wait_heartbeat()
+print("Vehicle", link.target_system)
+```
+
+### Cursor-on-Target (TAK) {#cursor-on-target}
+
+<Showcase image="/img/mavcraft/settings/link-cot.webp" alt="Cursor-on-Target nustatymai: Siųsti aparatus išjungta, adresas 239.2.3.1:6969, pozyvinis kodas UAV ir Rodyti kaip draugišką" >
+
+Rodo jūsų aparatus žemėlapyje ATAK, WinTAK ir iTAK programose.
+
+1. Įjunkite **Siųsti aparatus**.
+2. Jei TAK įrenginiai yra tame pačiame tinkle, palikite adresą `239.2.3.1:6969`. Kitu atveju įveskite vieno TAK įrenginio adresą arba TAK serverio UDP įvesties adresą.
+3. Pasirinkite **Pozyvinis kodas**. Prie jo pridedamas aparato ID, pavyzdžiui, UAV-1.
+
+</Showcase>
+
+### Telemetrijos dažniai {#telemetry-rates}
+
+<Showcase image="/img/mavcraft/settings/link-rates.webp" alt="Telemetrijos dažnių nustatymai: Dažniai Automatiniai, apie 3,7 kB/s iš aparato" reverse>
+
+Kaip dažnai aparatas siunčia savo duomenis. **Automatinis** tinka daugumai ryšių. Lėtam radijui pasirinkite **Pasirinktinis** ir mažinkite dažnius, kol įvertinimas tilps. Radijas 57600 baud perduoda apie 5 kB/s. **Aparatas** palieka dažnius tokius, kokius aparatas juos turi.
+
+</Showcase>
+
+### Pranešimų pasirašymas {#message-signing}
+
+<Showcase image="/img/mavcraft/settings/link-signing.webp" alt="Pranešimų pasirašymo nustatymai: slaptafrazės laukas su mygtukais Sukurti raktą ir Atsitiktinis raktas, raktas, Siųsti raktą aparatui, Pašalinti raktą iš aparato, Pasirašyti mano ryšius ir Priimti nepasirašytus pranešimus">
+
+Įjungus pasirašymą, aparatą gali valdyti tik antžeminė stotis su tuo pačiu raktu.
+
+1. Prisijunkite per patikimą ryšį, pavyzdžiui, USB.
+2. Įveskite slaptafrazę ir spustelėkite **Sukurti raktą**, arba spustelėkite **Atsitiktinis raktas**.
+3. Spustelėkite **Siųsti raktą aparatui**.
+4. Įjunkite **Pasirašyti mano ryšius** ir prisijunkite iš naujo.
+
+Ta pati slaptafrazė duoda tą patį raktą ir Mission Planner programoje. Pasidarykite jo kopiją. Jei raktą pamesite, prijunkite ArduPilot aparatą per USB, nes ten jis veikia be rakto, ir pašalinkite raktą ten.
+
+</Showcase>

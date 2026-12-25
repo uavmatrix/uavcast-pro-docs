@@ -1,0 +1,138 @@
+---
+title: "Laci Kenderaan, Output dan Pra-penerbangan dalam MavCraft GCS"
+description: "ARM, berlepas, tukar mod penerbangan dan semak kesihatan kenderaan dalam MavCraft GCS. Gerakkan servo dan geganti, jalankan fungsi aux RC, dan sediakan senarai semak pra-penerbangan."
+sidebar_position: 4
+sidebar_label: "Kenderaan, Output, Pra-penerbangan"
+---
+
+# Kenderaan, Output dan Pra-penerbangan
+
+Tiga tab ini di tepi kanan berkaitan kenderaan di depan anda.
+
+## Tindakan {#actions}
+
+<Showcase image="/img/mavcraft/settings/vehicle-actions.webp" alt="Bahagian Tindakan dalam laci Kenderaan: Luncur untuk ARM, ARM dan berlepas 10 m, ARM dan mulakan misi, RTL, Mendarat, Ketinggian berlepas 10 m, dan Kelajuan darat dengan butang Tetapkan">
+
+- **Luncur untuk ARM:** seret pemegang sehingga ke hujung. Luncur sekali lagi untuk menyahdiarmkan.
+- **ARM dan berlepas:** ARM dan naik ke **Ketinggian berlepas** yang anda tetapkan di bawah butang.
+- **ARM dan mulakan misi:** menerbangkan misi yang ada pada kenderaan.
+- **RTL** pulang ke titik asal. **Mendarat** mendarat di tempat kenderaan berada.
+- **Kelajuan darat:** menukar kelajuan semasa terbang.
+
+</Showcase>
+
+:::danger
+Motor boleh mula sebaik sahaja kenderaan diarmkan. Jauhkan orang dari bilah, dan tanggalkan bilah apabila anda menguji di bangku.
+:::
+
+## Mod penerbangan {#flight-modes}
+
+<Showcase image="/img/mavcraft/settings/vehicle-modes.webp" alt="Bahagian Mod penerbangan dengan satu butang bagi setiap mod, seperti Stabilize, Guided, Loiter dan RTL" reverse>
+
+Klik satu mod untuk menukar kepadanya. Senarai memaparkan mod yang ada pada kenderaan ini. Semasa kenderaan diarmkan, MavCraft bertanya sebelum ia menukar kepada mod yang memerlukan kayu kawalan juruterbang.
+
+</Showcase>
+
+## Kesihatan {#health}
+
+<Showcase image="/img/mavcraft/settings/vehicle-health.webp" alt="Bahagian Kesihatan: RC OK, varians EKF 0.10, getaran, beban CPU dan kualiti pautan, dengan nilai baik dalam hijau">
+
+- **Varians EKF:** sejauh mana autopilot yakin dengan kedudukannya. Hijau bermakna baik. ArduPilot memberi amaran pada 0.8.
+- **Getaran:** pada tiga paksi, dalam m/s². Kekalkan di bawah 30.
+- **Beban CPU** pengawal penerbangan.
+- **Pautan:** mesej sesaat, dan berapa banyak yang hilang.
+
+</Showcase>
+
+## Persediaan dan penentukuran {#setup-and-calibration}
+
+<Showcase image="/img/mavcraft/settings/vehicle-setup.webp" alt="Bahagian Persediaan dan penentukuran dengan butang bagi setiap halaman persediaan, dan But semula kenderaan" reverse>
+
+Setiap butang membuka halaman dalam **Persediaan**, seperti rangka, kompas, radio dan ujian motor. **But semula kenderaan** memulakan semula pengawal penerbangan. Ia hanya berfungsi semasa kenderaan dinyahdiarmkan.
+
+</Showcase>
+
+## Output {#outputs}
+
+Tab **Output** menggerakkan servo dan menukar geganti secara manual, untuk pencengkam, lampu atau pencetus kamera.
+
+:::warning
+Output yang menggerakkan motor atau permukaan kawalan boleh menggerakkan kenderaan. MavCraft menyembunyikannya sehingga anda klik **+4 output motor**, dan bertanya sebelum ia menghantar apa-apa kepadanya atau semasa kenderaan diarmkan. Tanggalkan bilah sebelum anda menguji.
+:::
+
+### Output servo {#servo-outputs}
+
+<Showcase image="/img/mavcraft/settings/outputs-servos.webp" alt="Bahagian Output servo: satu baris bagi setiap output dengan butang Rendah, Tengah, Tinggi dan Tukar. Output 9 dinamakan Gripper dan output 10 Lampu">
+
+- **Rendah**, **Tengah** dan **Tinggi** menghantar nilai PWM itu. **Tukar** pergi ke Rendah atau Tinggi, yang mana lebih jauh.
+- Klik pensel untuk **menamakan output** dan tetapkan nilai Rendah dan Tinggi. Ia bermula pada 1100 dan 1900 µs, dan disimpan untuk kenderaan ini.
+- ArduPilot hanya membenarkan anda menggerakkan output yang tidak diberikan, RC passthrough, gripper atau sprayer. Yang lain ditanda **digunakan**.
+
+</Showcase>
+
+### Geganti {#relays}
+
+<Showcase image="/img/mavcraft/settings/outputs-relays.webp" alt="Bahagian Geganti dengan satu geganti dinamakan Spotlight dan butang Mati, Hidup dan Tukar" reverse>
+
+Satu baris bagi setiap geganti yang disediakan pada kenderaan. Klik pensel untuk menamakannya.
+
+Tiada geganti dalam senarai? Tetapkan fungsi dan pin geganti dalam Param, contohnya:
+
+```text
+RELAY1_FUNCTION  1
+RELAY1_PIN       54
+```
+
+</Showcase>
+
+### Fungsi aux {#aux-functions}
+
+<Showcase image="/img/mavcraft/settings/outputs-aux.webp" alt="Bahagian Fungsi aux dengan baris untuk Camera Trigger, Gripper, Fence Enable dan Relay2 On/Off, masing-masing dengan Rendah, Tengah dan Tinggi">
+
+Menjalankan salah satu fungsi aux RC ArduPilot tanpa suis pada pemancar. Pilih fungsi dalam senarai, kemudian klik **Rendah**, **Tengah** atau **Tinggi** seolah-olah anda menggerakkan suis. Klik **+** untuk menambah baris. Baris disimpan untuk kenderaan ini.
+
+</Showcase>
+
+### Output PX4 {#px4-outputs}
+
+<Showcase image="/img/mavcraft/settings/px4-actuators.webp" alt="Bahagian penggerak Offboard pada kenderaan PX4: Actuator 1 pada MAIN 5 dan Actuator 2 pada MAIN 6, dengan Rendah, Tengah dan Tinggi" reverse>
+
+Pada PX4 anda boleh menggerakkan output yang ditetapkan kepada **Offboard Actuator Set 1** hingga **6**. Tetapkan fungsi itu di bawah **Persediaan › Penggerak** dahulu. **Output langsung** memaparkan nilai pada setiap output sekarang.
+
+</Showcase>
+
+## Pra-penerbangan {#preflight}
+
+Tab **Pra-penerbangan** memaparkan senarai semak anda, dengan senarai berasingan untuk copter, pesawat, VTOL dan rover. MavCraft memilih senarai yang sesuai dengan kenderaan yang bersambung. Pembilang di bahagian atas menunjukkan berapa banyak item yang telah lulus.
+
+### Semakan autopilot {#autopilot-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-autopilot.webp" alt="Bahagian Semakan autopilot: Tidak boleh ARM, dengan Kompas belum ditentukur dalam merah dan pautan Betulkan">
+
+Apa yang autopilot sendiri katakan tentang ARM. Jika ia tidak boleh ARM, setiap sebab disenaraikan di sini, dan **Betulkan** membuka halaman tempat anda boleh menyelesaikannya.
+
+</Showcase>
+
+### Semakan automatik {#automatic-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-automatic.webp" alt="Bahagian Automatik: fix GPS, satelit, bateri, EKF dan semakan lain dengan titik hijau, kuning atau merah, nilai sekarang dan had" reverse>
+
+MavCraft membaca semua ini daripada kenderaan. Hijau bermaksud lulus, merah bermaksud tidak lulus, dan kuning bermaksud belum ada maklumat. Nombor kelabu di sebelah kanan ialah had. Klik pensel di bahagian atas laci untuk menukar had, atau untuk menambah dan membuang semakan.
+
+</Showcase>
+
+### Semakan manual {#manual-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-manual.webp" alt="Bahagian Manual: senarai kotak semak, seperti Bilah kukuh dan tidak rosak, dan Bateri diikat">
+
+Perkara yang hanya anda boleh lihat. Tandakannya semasa anda berjalan di sekeliling kenderaan. Tanda dikosongkan selepas setiap penerbangan. Gunakan pensel untuk menulis item anda sendiri.
+
+</Showcase>
+
+### Pilihan {#preflight-options}
+
+<Showcase image="/img/mavcraft/settings/preflight-options.webp" alt="Bahagian Pilihan dengan Beri amaran semasa ARM dihidupkan" reverse>
+
+**Beri amaran semasa ARM** bertanya dahulu jika anda meluncur untuk ARM dengan item yang belum selesai. Ia tidak sekali-kali menghalang ARM.
+
+</Showcase>

@@ -12,16 +12,9 @@
  */
 export const STORE_ORIGIN = 'https://uavmatrix.com';
 
-/** Docs locale -> store locale prefix ('' = root, the store's default English). */
+/** Docs locale -> store locale prefix, where the two differ ('' = root, the store's default English). */
 export const STORE_LOCALE: Record<string, string> = {
   en: '',
-  es: 'es',
-  it: 'it',
-  nl: 'nl',
-  pl: 'pl',
-  pt: 'pt',
-  ru: 'ru',
-  tr: 'tr',
   'zh-Hans': 'zh',
   'zh-Hant': 'zh-TW',
 };
@@ -36,6 +29,6 @@ export const STORE_SIGN_IN_PATH = '/sign-in';
 export const MAVCRAFT_REPO = 'https://github.com/uavmatrix/mavcraft';
 
 export function storeUrl(locale: string, path: string): string {
-  const prefix = STORE_LOCALE[locale] ?? '';
+  const prefix = STORE_LOCALE[locale] ?? locale;
   return `${STORE_ORIGIN}${prefix ? `/${prefix}` : ''}${path}`;
 }

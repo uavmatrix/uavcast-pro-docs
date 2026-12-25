@@ -1,0 +1,60 @@
+---
+title: "Tài liệu UAVcast-Pro: mọi trang của giao diện web"
+description: "Tài liệu tham khảo giao diện web UAVcast-Pro: bảng điều khiển, bộ điều khiển bay, bản đồ bay, trạm mặt đất, camera, modem, VPN, ghép nối Fleet Manager, người dùng và cài đặt."
+sidebar_position: 1
+sidebar_label: "Tổng quan"
+---
+
+# UAVcast-Pro
+
+Phần này giải thích mọi trang của giao diện web UAVcast-Pro, theo đúng thứ tự trên thanh bên của ứng dụng. Mỗi trang cho bạn biết màn hình đó dùng để làm gì, cách thiết lập và liệt kê mọi cài đặt cùng mặc định. Mới dùng UAVcast-Pro? Hãy bắt đầu với [Bắt đầu nhanh](../get-started/quick-start.mdx).
+
+## Hoạt động {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Bảng điều khiển" description="Tình trạng bộ điều khiển bay, GPS, kết nối, video và nguồn trong một lần nhìn." />
+  <Card href="/uavcast-pro/data-streams/" title="Luồng dữ liệu" description="Bảng điều khiển trực tiếp tùy chỉnh cho mọi giá trị MAVLink hoặc cảm biến." />
+  <Card href="/uavcast-pro/flight-controller/" title="Bộ điều khiển bay" description="Kết nối USB hoặc UART với tự dò cổng và tốc độ baud, NTRIP/RTK và injector." />
+  <Card href="/uavcast-pro/flight-map/" title="Bản đồ bay" description="Bản đồ trực tiếp, HUD buồng lái, arm/disarm, chế độ bay, nhiệm vụ, radio, inspector và phân tích nhật ký." />
+  <Card href="/uavcast-pro/ground-stations/" title="Trạm mặt đất và video" description="Các đích, kèm hướng dẫn từng bước cài đặt Mission Planner, QGroundControl, GStreamer, Android và VLC." />
+</CardGrid>
+
+## Kết nối {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="Modem 4G/LTE kiểu HiLink và truyền thống, với APN tự động." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="VPN" description="VPN của Fleet Manager, hoặc mạng Tailscale hay ZeroTier của riêng bạn." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="DNS động" description="Giữ một tên miền trỏ tới IP công khai của drone." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Mạng" description="Các giao diện mạng và ưu tiên giữa Wi-Fi với modem." />
+</CardGrid>
+
+## Video và âm thanh {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Cài đặt camera" description="Camera CSI và USB, độ phân giải, tốc độ bit, H.264 độ trễ thấp qua UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Hai camera" description="Đổi camera qua kênh RC hoặc luồng kép." />
+  <Card href="/uavcast-pro/camera/audio/" title="Âm thanh" description="Âm thanh từ micro trong xem trước và gửi tới trạm mặt đất." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Bản ghi hình" description="Ghi video và telemetry trên drone, kèm xem lại chuyến bay." />
+</CardGrid>
+
+## Quản lý {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Quản lý đội bay" description="Ghép nối drone với UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Người dùng" description="Đăng nhập quản trị viên và người dùng chỉ đọc." />
+  <Card href="/uavcast-pro/application-settings/" title="Ứng dụng" description="Cổng, ngôn ngữ, nhật ký để hỗ trợ, sao lưu và khôi phục cơ sở dữ liệu." />
+</CardGrid>
+
+## Cổng tổng quan {#ports-at-a-glance}
+
+| Cổng | Chiều | Dùng cho |
+|---|---|---|
+| TCP 80 | Trình duyệt → drone | Giao diện web (có thể đổi) và injector HTTP |
+| UDP 14550 | Drone → trạm mặt đất | Telemetry MAVLink (theo từng đích, có thể đổi) |
+| UDP 5600 | Drone → trạm mặt đất | Video, camera 1 (theo từng đích, có thể đổi) |
+| UDP 5601 | Drone → trạm mặt đất | Video, camera 2 khi dùng luồng kép (mặc định Cổng video + 1) |
+| UDP 5602 | Drone → trạm mặt đất | Âm thanh (Cổng video + 2) |
+| TCP 8889, UDP 8189 | Trình duyệt → drone | Xem trước trực tiếp (báo hiệu và media WebRTC) |
+| TCP 8883 | Drone → Fleet Manager | Kết nối Fleet Manager (MQTT qua TLS) |
+| TCP 2101 | Drone → máy chủ NTRIP | Hiệu chỉnh RTK (cổng của máy chủ) |
+| UDP 14600 | Cảm biến → drone | Injector UDP (mặc định, có thể đổi) |

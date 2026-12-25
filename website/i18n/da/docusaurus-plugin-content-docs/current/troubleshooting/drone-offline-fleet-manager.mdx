@@ -1,0 +1,57 @@
+---
+title: "Dronen vises som Offline i Fleet Manager"
+sidebar_label: Drone offline i Fleet Manager
+description: "Parret UAV vises som Offline eller Ny parring påkrævet i Fleet Manager? Tjek dronens internet, udgående port 8883, Flådestyring i UAVcast-Pro og licensen."
+sidebar_position: 14
+---
+
+# Dronen vises som Offline i Fleet Manager
+
+UAV'en er parret, men Fleet Manager viser den som **Offline** (grå på flådekortet), telemetrien er frosset, eller den har et mærke med **Ny parring påkrævet**.
+
+Fleet Manager markerer en UAV som offline, når den ikke har hørt noget fra den i 20 sekunder. Dronen taler med Fleet Manager over en krypteret MQTT-forbindelse, på sin egen internetforbindelse.
+
+<SymptomTable rows={[
+  {symptom: 'Offline, og UAVcast-Pro Flådestyring siger Afbrudt', cause: 'Dronen har intet internet, eller port 8883 er blokeret', start: '#check-1'},
+  {symptom: 'Mærket Ny parring påkrævet, eller Denne UAV skal parres igen', cause: 'Dronen har et gammelt certifikat', start: '#check-2'},
+  {symptom: 'Offline lige efter du geninstallerede eller nulstillede UAVcast-Pro', cause: 'Parringen blev fjernet på dronen', start: '#check-3'},
+  {symptom: 'Online, men ingen position eller batteri', cause: 'Flycontrolleren er ikke forbundet til UAVcast-Pro', start: '#check-4'},
+]} />
+
+## Tjek 1: Dronens forbindelse til Fleet Manager {/* #check-1 */}
+
+<Steps>
+
+1. Åbn UAVcast-Pro på dronen, og gå til **Flådestyring**. **Fleet-forbindelse** viser **Forbundet** eller **Afbrudt** samt **Sidst forbundet**.
+2. Viser den **Afbrudt**, så tjek at dronen har internet: rækken **Mobil** på dashboardet, eller `curl -I https://fleet-manager.uavmatrix.com` på enheden. Ret først forbindelsen med [4G-modem tilsluttet, men intet internet](./modem-no-internet.mdx).
+3. Dronen skal kunne åbne en **udgående TCP-forbindelse på port 8883** (MQTT over TLS). Nogle firmanetværk, offentligt Wi-Fi og enkelte IoT-SIM-abonnementer tillader kun webporte. Prøv et andet netværk, eller bed udbyderen om at åbne 8883.
+4. Tjek dato og klokkeslæt på enheden med `date`. Forbindelsen bruger certifikater, og de fejler på en enhed med forkert ur.
+5. Sørg for, at licensen på dronen stadig er aktiv (**Applikation → Licensadministration**).
+
+</Steps>
+
+## Tjek 2: Ny parring påkrævet {/* #check-2 */}
+
+Fleet Manager har ændret, hvordan droner forbinder, og UAV'er, der blev parret før ændringen, skal parres én gang til. Intet går tabt: UAV'en beholder sit navn og sin historik, og du behøver ikke fjerne den i Fleet Manager.
+
+<Steps>
+
+1. I UAVcast-Pro på dronen åbner du **Flådestyring**, trykker på **Afbryd forbindelsen til Fleet** og bekræfter.
+2. Tryk på **Forbind til Fleet Manager**. En 8-cifret **Parringskode** vises med en nedtælling.
+3. I Fleet Manager går du til **Flåde → Par enhed**, vælger organisationen og indtaster koden.
+
+</Steps>
+
+## Tjek 3: Dronen har mistet sin parring {/* #check-3 */}
+
+En geninstallation med en databasenulstilling, **Nulstil database** eller **Afbryd forbindelsen til Fleet** fjerner parringen på dronen, så den holder op med at rapportere. Par den igen som i tjek 2. Parring i den samme organisation genbruger den eksisterende UAV-post.
+
+## Tjek 4: Online, men ingen telemetri {/* #check-4 */}
+
+Position, batteri og flyvetilstand kommer fra flycontrolleren. Hvis UAV'en er online, men felterne er tomme, kan UAVcast-Pro ikke høre flycontrolleren: se [Intet MAVLink-heartbeat](./no-mavlink-heartbeat.mdx).
+
+## Stadig offline? {#still-offline}
+
+[Hent logfilerne](./collect-logs.mdx) fra dronen med **Alle logfiler** valgt, og send dem til **support@uavmatrix.com** sammen med UAV'ens navn og organisationen. Flere Fleet Manager-problemer er beskrevet i [Fejlfinding i Fleet Manager](../fleet-manager/troubleshooting.mdx).
+
+Relateret: [Fleet Manager-parring i UAVcast-Pro](../uavcast-pro/fleet-pairing.mdx)

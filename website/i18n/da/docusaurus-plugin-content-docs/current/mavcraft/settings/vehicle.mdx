@@ -1,0 +1,138 @@
+---
+title: "Køretøj, udgange og preflight i MavCraft GCS"
+description: "Arm, lét, skift flyvetilstand og tjek køretøjets sundhed i MavCraft GCS. Flyt servoer og relæer, kør RC-hjælpefunktioner, og sæt preflight-tjeklisten op."
+sidebar_position: 4
+sidebar_label: "Køretøj, udgange, preflight"
+---
+
+# Køretøj, udgange og preflight
+
+Disse tre faner på højre kant handler om det køretøj, du har foran dig.
+
+## Handlinger {#actions}
+
+<Showcase image="/img/mavcraft/settings/vehicle-actions.webp" alt="Afsnittet Handlinger i køretøjspanelet: Skub for at arme, Arm og start 10 m, Arm og start mission, RTL, Land, Starthøjde 10 m og Jordhastighed med en knap Sæt">
+
+- **Skub for at arme:** træk håndtaget helt over. Skub igen for at afarme.
+- **Arm og start 10 m:** armerer og stiger til den **Starthøjde**, du sætter under knapperne.
+- **Arm og start mission:** flyver missionen, der ligger på køretøjet.
+- **RTL** vender hjem. **Land** lander, hvor køretøjet er.
+- **Jordhastighed:** ændrer hastigheden under flyvning.
+
+</Showcase>
+
+:::danger
+Motorerne kan starte, så snart køretøjet er armeret. Hold folk væk fra propellerne, og tag propellerne af, når du tester på en værkstedsbænk.
+:::
+
+## Flyvetilstande {#flight-modes}
+
+<Showcase image="/img/mavcraft/settings/vehicle-modes.webp" alt="Afsnittet Flyvetilstande med én knap pr. tilstand, såsom Stabilize, Guided, Loiter og RTL" reverse>
+
+Klik på en tilstand for at skifte til den. Listen viser de tilstande, dette køretøj har. Mens køretøjet er armeret, spørger MavCraft, før den skifter til en tilstand, der kræver pilotens styrepinde.
+
+</Showcase>
+
+## Sundhed {#health}
+
+<Showcase image="/img/mavcraft/settings/vehicle-health.webp" alt="Afsnittet Sundhed: RC OK, EKF-varians 0,10, vibration, CPU-belastning og forbindelseskvalitet, med gode værdier i grønt">
+
+- **EKF-varians:** hvor sikker autopiloten er på sin position. Grøn er god. ArduPilot advarer ved 0,8.
+- **Vibration:** på de tre akser, i m/s². Hold dig under 30.
+- **CPU-belastning** på flycontrolleren.
+- **Forbindelse:** beskeder pr. sekund, og hvor mange der gik tabt.
+
+</Showcase>
+
+## Opsætning og kalibrering {#setup-and-calibration}
+
+<Showcase image="/img/mavcraft/settings/vehicle-setup.webp" alt="Afsnittet Opsætning og kalibrering med knapper til hver opsætningsside og Genstart køretøj" reverse>
+
+Hver knap åbner en side under **Opsætning**, fx ramme, kompas, radio og motortest. **Genstart køretøj** genstarter flycontrolleren. Den virker kun, mens køretøjet er afarmeret.
+
+</Showcase>
+
+## Udgange {#outputs}
+
+Fanen **Udgange** flytter servoer og skifter relæer i hånden, til en griber, et lys eller en kameraudløser.
+
+:::warning
+Udgange, der styrer motorer eller ror og klapper, kan flytte køretøjet. MavCraft skjuler dem, indtil du klikker på **+4 motorudgange**, og spørger, før den sender noget til dem, eller mens køretøjet er armeret. Tag propellerne af, før du tester.
+:::
+
+### Servoudgange {#servo-outputs}
+
+<Showcase image="/img/mavcraft/settings/outputs-servos.webp" alt="Afsnittet Servoudgange: én række pr. udgang med knapperne Lav, Midt, Høj og Skift. Udgang 9 er navngivet Griber og udgang 10 Lys">
+
+- **Lav**, **Midt** og **Høj** sender den PWM-værdi. **Skift** går til Lav eller Høj, alt efter hvilken der er længst væk.
+- Klik på blyanten for at **navngive en udgang** og sætte dens Lav- og Høj-værdier. De starter på 1100 og 1900 µs og gemmes for dette køretøj.
+- ArduPilot lader dig kun flytte udgange, der er ikke-tildelte, RC-passthrough, griber eller sprøjte. Andre er markeret **i brug**.
+
+</Showcase>
+
+### Relæer {#relays}
+
+<Showcase image="/img/mavcraft/settings/outputs-relays.webp" alt="Afsnittet Relæer med ét relæ navngivet Spotlight og knapperne Fra, Til og Skift" reverse>
+
+Én række for hvert relæ, der er sat op på køretøjet. Klik på blyanten for at navngive dem.
+
+Ingen relæer på listen? Sæt et relæs funktion og pin i Parametre, fx:
+
+```text
+RELAY1_FUNCTION  1
+RELAY1_PIN       54
+```
+
+</Showcase>
+
+### Aux-funktioner {#aux-functions}
+
+<Showcase image="/img/mavcraft/settings/outputs-aux.webp" alt="Afsnittet Aux-funktioner med rækker for Kameraudløser, Griber, Aktiver hegn og Relæ2 til/fra, hver med Lav, Midt og Høj">
+
+Kører en af ArduPilots RC-aux-funktioner uden en kontakt på senderen. Vælg en funktion på listen, og klik derefter på **Lav**, **Midt** eller **Høj**, som om du flyttede kontakten. Klik på **+** for at tilføje en række. Rækkerne gemmes for dette køretøj.
+
+</Showcase>
+
+### PX4-udgange {#px4-outputs}
+
+<Showcase image="/img/mavcraft/settings/px4-actuators.webp" alt="Afsnittet Offboard-aktuatorer på et PX4-køretøj: Aktuator 1 på MAIN 5 og Aktuator 2 på MAIN 6, med Lav, Midt og Høj" reverse>
+
+På PX4 kan du flytte de udgange, der er sat til **Offboard Actuator Set 1** til **6**. Sæt den funktion under **Opsætning › Aktuatorer** først. **Live-udgange** viser værdien på hver udgang lige nu.
+
+</Showcase>
+
+## Preflight {#preflight}
+
+Fanen **Preflight** viser din tjekliste med en separat liste for multikoptere, fly, VTOL'er og rovere. MavCraft vælger den liste, der passer til det tilsluttede køretøj. Tælleren øverst viser, hvor mange punkter der er bestået.
+
+### Autopilottjek {#autopilot-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-autopilot.webp" alt="Afsnittet Autopilottjek: Kan ikke armere, med Kompas ikke kalibreret i rødt og et Ret-link">
+
+Hvad autopiloten selv siger om armering. Kan den ikke armere, står hver årsag her, og **Ret** åbner siden, hvor du kan løse den.
+
+</Showcase>
+
+### Automatiske tjek {#automatic-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-automatic.webp" alt="Afsnittet Automatisk: GPS-fix, satellitter, batteri, EKF og andre tjek med en grøn, gul eller rød prik, værdien nu og grænsen" reverse>
+
+MavCraft læser disse fra køretøjet. Grøn er bestået, rød er ikke, og gul betyder, at der endnu ikke er nogen information. Det grå tal til højre er grænsen. Klik på blyanten øverst i panelet for at ændre grænserne, eller for at tilføje og fjerne tjek.
+
+</Showcase>
+
+### Manuelle tjek {#manual-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-manual.webp" alt="Afsnittet Manuelt: en liste med afkrydsningsfelter, fx Propeller fastspændt og ubeskadiget, og Batteri spændt fast">
+
+Ting, kun du kan se. Sæt kryds, mens du går rundt om køretøjet. Krydsene nulstilles efter hver flyvning. Brug blyanten til at skrive dine egne punkter.
+
+</Showcase>
+
+### Indstillinger {#preflight-options}
+
+<Showcase image="/img/mavcraft/settings/preflight-options.webp" alt="Afsnittet Indstillinger med Advar ved armering slået til" reverse>
+
+**Advar ved armering** spørger først, hvis du skubber for at arme med åbne punkter. Det blokerer aldrig armeringen.
+
+</Showcase>

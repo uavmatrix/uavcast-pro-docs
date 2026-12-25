@@ -1,0 +1,72 @@
+---
+title: "Kutsu tiimisi Fleet Manageriin"
+description: "Kutsu lentäjät, operaattorit ja asiakkaat Fleet Manager -organisaatioosi sähköpostilla, vaihda roolit, peruuta kutsut ja siirrä omistajuus."
+sidebar_position: 1
+---
+
+# Kutsu tiimisi
+
+Jokainen henkilö kirjautuu sisään omalla UAVmatrix-tilillään ja saa organisaatioosi roolin: **ylläpitäjä** tai **katselija** (omistajia on aina yksi). Fleet Manager ei rajoita jäsenten määrää, eikä jäsenet kuluta lisenssejä. Katso tarkat oikeudet kohdasta [Roolit ja käyttöoikeudet](./roles-and-permissions.mdx).
+
+Tämä tapahtuu kohdassa **Tiimi** (sivun otsikko **Tiimin hallinta**). Omistajat ja ylläpitäjät voivat hallita jäseniä. Katselijat näkevät vain jäsenluettelon.
+
+<Screenshot id="fleet-manager/team" alt="Tiimin hallinta -sivu, jolla luetellaan organisaation jäsenet rooleineen ja odottavat kutsut" caption="Tiimin hallinta operaattorille, jolla on 13 jäsentä: yksi omistaja, neljä ylläpitäjää ja kahdeksan katselijaa." />
+
+## Jäsenen kutsuminen {#invite-a-member}
+
+<Steps>
+
+1. Valitse kohdassa **Tiimi** **Kutsu jäsen**.
+2. Valitse ikkunassa **Kutsu tiimin jäsen** henkilön **Sähköpostiosoite**, **Organisaatio** (jos hallitset useampaa) ja **Rooli**: **Ylläpitäjä** tai **Katselija**.
+3. Valitse **Lähetä kutsu**.
+
+</Steps>
+
+<Screenshot id="fleet-manager/team--invite" alt="Kutsu tiimin jäsen -ikkuna, jossa ovat sähköpostiosoite, organisaatio ja roolikentät" caption="Kutsu tiimin jäsen -ikkuna, jossa Rooli on asetettu arvoon Katselija asiakasyhteyshenkilölle." />
+
+Fleet Manager lähettää kutsulinkin sähköpostilla. Kutsu näkyy kohdassa **Odottavat kutsut**, kunnes se hyväksytään, ja vanhenee **7 päivän** kuluttua. Samaan sähköpostiosoitteeseen ei voi lähettää toista kutsua, jos sillä on jo odottava kutsu: peruuta vanha ensin.
+
+:::tip Kutsu sillä sähköpostiosoitteella, jolla lisenssit on ostettu
+Jos tällä henkilöllä on UAVcast-Pro-lisenssejä dronejä varten, jotka haluat parittaa, kutsu sama sähköpostiosoite, jota hän käytti UAVmatrix-kaupassa. Fleet Manager yhdistää lisenssien omistajat jäseniin sähköpostin perusteella. Katso [Lisenssit](../licenses.mdx).
+:::
+
+## Kutsun hyväksyminen {#accept-an-invitation}
+
+Kutsuttu henkilö avaa linkin sähköpostista. Kutsusivulla näkyvät organisaatio, **Kutsu lähetetty osoitteeseen** ja **Roolisi** sekä lyhyt kuvaus roolista.
+
+- Jos olet jo kirjautunut sisään: valitse **Hyväksy kutsu**.
+- Jos et ole kirjautunut sisään: valitse **Kirjaudu sisään** kohdan **Kirjaudu sisään hyväksyäksesi tämän kutsun** alta. Uudet käyttäjät valitsevat **Luo tili**, joka avaa UAVmatrix-rekisteröitymisen sähköpostiosoite valmiina, ja palaavat kutsuun sen jälkeen.
+
+<Screenshot id="fleet-manager/invite" alt="Kutsusivu, jolla on organisaation nimi, kutsutun sähköposti, roolin kuvaus ja painike Hyväksy kutsu" caption="Kutsusivu kutsutun näkemänä: Roolisi Katselija, pelkkä katseluoikeus dronejen ja parven tietoihin sekä painike Hyväksy kutsu." />
+
+Jos sivulla lukee **Kutsu on vanhentunut**, **Kutsu on jo käytetty** tai **Olet jo jäsen**, pyydä omistajaa tai ylläpitäjää lähettämään uusi kutsu tai kirjaudu vain sisään.
+
+## Jäsenen roolin vaihtaminen {#change-a-members-role}
+
+Avaa jäsenen vieressä oleva valikko ja valitse **Vaihda rooli → Ylläpitäjä** tai **Katselija**. Muutos tulee voimaan heti, mutta jäsen saattaa joutua lataamaan sivun uudelleen nähdäkseen sen. Ylläpitäjät voivat vaihtaa muiden ylläpitäjien roolin. Omistajan roolia ei voi vaihtaa kukaan: sen sijaan [siirrä omistajuus](#transfer-ownership).
+
+<Screenshot id="fleet-manager/team--member-menu" alt="Jäsenen toimintovalikko: Vaihda rooli, Siirrä omistajuus ja Poista jäsen" caption="Omistajan avaama jäsenvalikko, jossa näkyvät Vaihda rooli, Siirrä omistajuus ja Poista jäsen." />
+
+## Jäsenen poistaminen tai kutsun peruminen {#remove-a-member-or-revoke-an-invitation}
+
+- **Jäsenen poistaminen:** avaa jäsenen valikko ja valitse **Poista jäsen**. Hän menettää pääsyn heti. Omistajaa ei voi poistaa.
+- **Kutsun peruminen:** valitse kohdassa **Odottavat kutsut** **Peruuta**. Linkki lakkaa toimimasta.
+
+:::warning Ei vahvistusvaihetta
+**Poista jäsen** ja **Siirrä omistajuus** toimivat heti, kun valitset ne. Tarkista nimi ennen napsauttamista.
+:::
+
+Jäsenen poistaminen ei koske dronejä. Jos henkilö kuitenkin omistaa lisenssit dronejä, jotka haluat parittaa myöhemmin, niiden paritus epäonnistuu, kunnes hän on taas jäsen.
+
+## Omistajuuden siirto {#transfer-ownership}
+
+Vain omistaja voi tehdä tämän. Avaa sen jäsenen valikko, joka ottaa omistajuuden, ja valitse **Siirrä omistajuus**. Siitä jäsenestä tulee **omistaja**, ja sinusta tulee **ylläpitäjä**.
+
+Käytä tätä, kun organisaation perustanut henkilö lähtee, tai ennen oman UAVmatrix-tilisi poistamista: Fleet Manager ei poista tiliä, joka omistaa vielä organisaation.
+
+## Työskentely asiakkaiden ja yhteistyökumppanien kanssa {#working-with-customers-and-partners}
+
+Käyttäjä voi olla jäsenenä useissa organisaatioissa, ja hänellä voi olla eri rooli kussakin. Tyypillisiä järjestelyjä ovat:
+
+- **Palveluntarjoaja:** henkilökuntasi on ylläpitäjiä organisaatiossasi. Jokainen asiakas saa katselijan roolin, jotta he voivat seurata lentojaan kartalla reaaliajassa.
+- **Alihankkija:** yhteistyökumppani kutsuu lentäjäsi ylläpitäjäksi omaan organisaatioonsa. Lentäjäsi vaihtaa kahden organisaation välillä organisaatiovalitsimella.

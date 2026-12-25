@@ -1,0 +1,46 @@
+---
+title: "Fleet Managerin kevyt näkymä puhelimella kentällä"
+sidebar_label: "Kevyt näkymä"
+description: "Kevyt näkymä on Fleet Managerin puhelimen kokoinen ohjausnäkymä: parvilista, akku, GPS ja korkeus reaaliajassa, lentotilat sekä lentosuunnitelman käynnistys, tauko ja RTL."
+sidebar_position: 13
+---
+
+# Kevyt näkymä
+
+**Kevyt ohjaus** on puhelimelle sopiva Fleet Managerin versio kentällä käytettäväksi: isot painikkeet, vain olennainen ja reaaliaikaiset päivitykset puhelimen mobiilidatan kautta.
+
+## Avaa kevyt näkymä {#open-lite-view}
+
+Kirjaudu puhelimellasi Fleet Manageriin. Avaa valikko ja valitse **Parvi → Kevyt näkymä**. Pääset suoraan myös osoitteeseen `https://fleet-manager.uavmatrix.com/lite`. Lisää osoite aloitusnäytölle, niin pääset siihen yhdellä napautuksella.
+
+## Parvilista {#fleet-list}
+
+Luettelossa näkyy jokainen drone sen tilan ja akun kanssa (oranssi alle 40 %, punainen alle 20 %). Lisäksi näkyvät merkki **Live-päivitykset käytössä** ja laskuri **n online / n yhteensä**. Napauta dronea, niin avautuu sen ohjausnäkymä.
+
+<Screenshot id="fleet-manager/lite" alt="Kevyen näkymän parvilista puhelimella: useita dronia, niiden tila ja akku" caption="Kevyt näkymä 390 × 844 puhelimella: parvilista, jossa 33 online / 46 yhteensä, sekä lentotila ja akku kullekin dronelle." />
+
+## Dronen näkymä {#drone-screen}
+
+- Bannerit **Kulkuneuvo armattu** ja **Failsafe aktiivinen**.
+- Kortit **Akku**, **GPS**, **Korkeus** ja **Nopeus**.
+- **Laitteen tunnus**, **Organisaatio**, **Sijainti** ja **Näytä kaikki tiedot** (avaa koko dronen sivun).
+
+<Screenshot id="fleet-manager/lite--drone" alt="Kevyen näkymän dronen näkymä: armattu-banneri, tilakortit ja ohjauspainikkeet" caption="Kevyt näkymä armatusta dronesta tilassa AUTO: banneri Kulkuneuvo armattu, kortit Akku, GPS, Korkeus ja Nopeus sekä tila- ja lentosuunnitelmapainikkeet." />
+
+### Turvallisuustila {#safety-status}
+
+Kevyt näkymä näyttää joko **ARMATTU** (*Moottorit aktiivisia – ole varovainen*) tai **DISARMATTU** (*Turvallista lähestyä*). Siinä ei ole armaus- eikä disarmauspainiketta: **Turvallisuussyistä Arm ja Disarm tulee tehdä maa-asemalla (QGC, Mission Planner).**
+
+### Lentotila (omistaja ja ylläpitäjä) {#flight-mode-owner-and-admin}
+
+**Pikavalinnat** näyttää kulkuneuvotyypillesi yleisimmät tilat, **Kaikki tilat** koko listan. Turvalliset tilat vaihtuvat yksinkertaisen vahvistuksen jälkeen. Navigointi- ja vaaralliset tilat kysyvät **Vaihdetaanko tilaan *MODE*?** ja vaativat tiukemman tarkistuksen, kuten [ohjauspaneelissa](./fleet/remote-control.mdx#flight-mode).
+
+### Lentosuunnitelman ohjaus (omistaja ja ylläpitäjä) {#mission-control-owner-and-admin}
+
+Dronella jo olevalle lentosuunnitelmalle:
+
+- **Käynnistä** / **Jatka**, **Tauko**, **RTL** ja **Lopeta**, kukin vahvistuksella. Roverit käyttävät keskeyttämiseen ja pysäyttämiseen HOLD-tilaa LOITERin sijaan.
+- **Hyppää välipisteeseen**: valitse numero painikkeilla − ja +, ja valitse sitten **Hyppää WP n:ään**. **Tällä hetkellä välipisteessä n** näyttää edistymisen.
+- **Päivitä suunnitelman tiedot** lataa lentosuunnitelman dronelta uudelleen.
+
+Jos dronella ei ole lentosuunnitelmaa, näet tekstin **Lentosuunnitelmaa ei ole ladattu**. Lähetä siihen ensin lentosuunnitelma tietokoneella ([Lentosuunnitelmat](./missions.mdx)).

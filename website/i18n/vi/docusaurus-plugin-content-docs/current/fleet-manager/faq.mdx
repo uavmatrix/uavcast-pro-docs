@@ -1,0 +1,88 @@
+---
+title: "Câu hỏi thường gặp về Fleet Manager - quản lý đội drone"
+sidebar_label: "FAQ"
+description: "Trả lời các câu hỏi thường gặp về Fleet Manager: số lượng drone, giấy phép, VPN, trạm mặt đất, ArduPilot và PX4, thời gian lưu dữ liệu và chuyển drone."
+sidebar_position: 18
+---
+
+# Câu hỏi thường gặp về Fleet Manager
+
+### Tôi cần gì để dùng Fleet Manager? {#what-do-i-need-to-use-fleet-manager}
+
+Một tài khoản UAVmatrix, và các drone chạy UAVcast-Pro đã kích hoạt giấy phép. Giấy phép của mỗi drone phải thuộc về một thành viên trong tổ chức bạn. Xem [Giấy phép và suất](./licenses.mdx).
+
+### Fleet Manager có tốn thêm phí không? {#does-fleet-manager-cost-extra}
+
+Không. Fleet Manager được bao gồm trong giấy phép UAVcast-Pro của bạn. Không có gói đăng ký riêng, và thành viên nhóm không mất phí.
+
+### Tôi có thể quản lý bao nhiêu drone? {#how-many-drones-can-i-manage}
+
+Bản thân Fleet Manager không giới hạn số lượng. Mỗi drone cần một lần kích hoạt giấy phép UAVcast-Pro riêng, nên số drone phụ thuộc vào giấy phép và suất thiết bị bạn có.
+
+### Thành viên nhóm có cần giấy phép không? {#do-team-members-need-a-license}
+
+Không. Bạn có thể mời bao nhiêu Quản trị viên và Người xem tùy ý. Xem [Mời nhóm của bạn](./team/index.mdx).
+
+### Có những vai trò nào? {#which-roles-are-there}
+
+**Chủ sở hữu**, **Quản trị viên** và **Người xem**. Không có vai trò “Thành viên”. Xem [Vai trò và quyền hạn](./team/roles-and-permissions.mdx).
+
+### Mã ghép nối lấy ở đâu? {#where-does-the-pairing-code-come-from}
+
+Lấy từ chính drone. Trong UAVcast-Pro, mở **Quản lý đội bay → Kết nối tới Fleet Manager**. Màn hình sẽ hiển thị mã gồm 8 chữ số, có hiệu lực trong 5 phút. Bạn nhập mã đó vào Fleet Manager tại **Đội bay → Ghép nối thiết bị**. Xem [Thêm drone đầu tiên vào Fleet Manager](./pair-uav.mdx).
+
+### Fleet Manager có hoạt động qua 4G/LTE không? {#does-fleet-manager-work-over-4glte}
+
+Có. Drone kết nối ra ngoài tới Fleet Manager qua TCP 8883, nên vẫn hoạt động sau NAT của nhà mạng mà không cần IP công khai. Nhà mạng không được chặn cổng 8883.
+
+### Tôi có cần VPN không? {#do-i-need-the-vpn}
+
+Chỉ cần khi bạn muốn gửi video và telemetry từ drone tới trạm mặt đất qua Fleet Manager. Bản đồ, telemetry, lệnh điều khiển, nhiệm vụ, terminal và truy cập từ xa tới UAVcast-Pro đều hoạt động mà không cần VPN. Xem [Mạng và VPN](./network/index.mdx).
+
+### Một trạm mặt đất có nhận được nhiều drone không? {#can-one-ground-station-receive-several-drones}
+
+Có. Mỗi [liên kết luồng](./network/stream-bindings.mdx) có một nhóm cổng riêng trên trạm mặt đất đó, đủ chỗ cho camera thứ hai và âm thanh. Drone đầu tiên dùng 5600 / 14550.
+
+### Tôi có thể tiếp tục dùng mạng ZeroTier hoặc Tailscale riêng không? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Có, nếu bạn không cần liên kết luồng của Fleet Manager. Bạn có thể từ chối VPN khi ghép nối. Nếu bạn đồng ý, drone đang ở mạng Tailscale sẽ được chuyển sang mạng của tổ chức bạn. Drone trên ZeroTier sẽ giữ mạng ZeroTier của nó và tham gia mạng của tổ chức song song; ZeroTier chỉ bị rời khi bạn hủy ghép nối drone.
+
+### Có hoạt động với ArduPilot và PX4 không? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager hoạt động với mọi bộ điều khiển bay MAVLink mà UAVcast-Pro giao tiếp được, ArduPilot hoặc PX4: bản đồ trực tiếp, telemetry, trạng thái, terminal và liên kết luồng đều giống nhau. Các điều khiển chế độ bay dùng chế độ của ArduPilot cho Copter, Plane, Rover và Sub, còn danh sách lệnh nhiệm vụ theo cách đặt tên của ArduPilot, nên với PX4, hãy đổi chế độ và lập kế hoạch nhiệm vụ từ trạm mặt đất.
+
+### Tôi có thể chỉ dùng Fleet Manager để bay drone không? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+Fleet Manager có thể đổi chế độ, arm, cũng như bắt đầu, tạm dừng và dừng nhiệm vụ. Nó không được thiết kế để điều khiển cần gạt thủ công. Luôn để phi công điều khiển bằng trạm mặt đất hoặc bộ điều khiển RC, và tuân thủ quy định địa phương.
+
+### Lịch sử bay được lưu trong bao lâu? {#how-long-is-flight-history-kept}
+
+Mặc định tối đa 1 năm. Chủ sở hữu và Quản trị viên có thể rút ngắn xuống 7, 14, 30, 60 hoặc 90 ngày hoặc 6 tháng. Xem [Lịch sử bay](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Tôi có thể xuất nhật ký bay không? {#can-i-export-flight-logs}
+
+Hiện chưa được. Fleet Manager phát lại chuyến bay trên bản đồ nhưng không xuất tệp hay lưu `.tlog`, DataFlash hoặc video.
+
+### Fleet Manager có gửi cảnh báo qua email không? {#does-fleet-manager-send-alerts-by-email}
+
+Chưa. Trạng thái hiển thị trực tiếp trên bản đồ, danh sách đội bay và trang UAV. Xem [Chỉ báo trạng thái và thông báo](./alerts-and-status.mdx).
+
+### Điều gì xảy ra khi drone mất kết nối? {#what-happens-when-a-drone-loses-its-connection}
+
+Sau 20 giây không có dữ liệu, drone được hiển thị là **OFFLINE**, và tự kết nối lại khi đường kết nối trở lại. Failsafe của bộ điều khiển bay quyết định phương tiện sẽ làm gì; Fleet Manager không gửi lệnh nào khi mất kết nối.
+
+### Làm sao để chuyển drone sang tổ chức khác? {#how-do-i-move-a-drone-to-another-organization}
+
+Xóa drone khỏi tổ chức hiện tại (thao tác này xóa lịch sử của drone ở đó), rồi ghép nối vào tổ chức mới. Xem [Xóa hoặc chuyển drone](./fleet/remove-or-transfer.mdx).
+
+### Tôi đã mua giấy phép bằng email khác. Giờ phải làm sao? {#i-bought-licenses-with-a-different-email-what-now}
+
+Mời email đó vào tổ chức, hoặc nhờ bộ phận hỗ trợ thêm email đó làm email giấy phép bổ sung cho tài khoản của bạn. Xem [Giấy phép mua bằng email khác](./licenses.mdx#licenses-bought-with-another-email).
+
+### Có ứng dụng di động không? {#is-there-a-mobile-app}
+
+Có [Chế độ xem gọn](./lite-view.mdx) dành cho điện thoại, chạy trên trình duyệt.
+
+### Dữ liệu của tôi có an toàn không? {#is-my-data-safe}
+
+Mỗi drone có chứng chỉ TLS máy khách riêng, mỗi tổ chức có VPN mã hóa riêng, và vai trò được áp dụng trên máy chủ. Xem [Bảo mật và quyền riêng tư](./security.mdx).

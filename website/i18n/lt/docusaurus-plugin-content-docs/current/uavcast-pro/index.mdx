@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro dokumentacija: kiekvienas žiniatinklio sąsajos puslapis"
+description: "UAVcast-Pro žiniatinklio sąsajos nuoroda: valdymo skydelis, skrydžio valdiklis, skrydžio žemėlapis, antžeminės stotys, kamera, modemas, VPN, susiejimas su Fleet Manager, naudotojai ir nustatymai."
+sidebar_position: 1
+sidebar_label: "Apžvalga"
+---
+
+# UAVcast-Pro
+
+Šis skyrius paaiškina kiekvieną UAVcast-Pro žiniatinklio sąsajos puslapį pagal programos šoninės juostos tvarką. Kiekviename puslapyje nurodoma, kam skirtas ekranas, kaip jį nustatyti, ir išvardyti visi nustatymai su numatytosiomis reikšmėmis. Naujas UAVcast-Pro vartotojas? Pradėkite nuo [Greitojo starto](../get-started/quick-start.mdx).
+
+## Veikimas {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Valdymo skydelis" description="Skrydžio valdiklio, GPS, ryšių, vaizdo ir maitinimo būklė vienu žvilgsniu." />
+  <Card href="/uavcast-pro/data-streams/" title="Duomenų srautai" description="Jūsų gyvi skydeliai bet kuriai MAVLink ar jutiklio reikšmei." />
+  <Card href="/uavcast-pro/flight-controller/" title="Skrydžio valdiklis" description="USB ar UART ryšys su automatiniu prievado ir perdavimo spartos aptikimu, NTRIP/RTK ir injektoriai." />
+  <Card href="/uavcast-pro/flight-map/" title="Skrydžio žemėlapis" description="Gyvas žemėlapis, kabinos HUD, armavimas ir disarmavimas, režimai, misijos, radijas, inspektorius ir žurnalų analizė." />
+  <Card href="/uavcast-pro/ground-stations/" title="Antžeminės stotys ir vaizdas" description="Paskirties vietos ir žingsnis po žingsnio Mission Planner, QGroundControl, GStreamer, Android ir VLC sąranka." />
+</CardGrid>
+
+## Ryšiai {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modemas" description="HiLink ir tradiciniai 4G/LTE modemai su automatiniu APN." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Virtualus privatus tinklas" description="Fleet Manager VPN arba jūsų pačių Tailscale ar ZeroTier tinklas." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dinaminis DNS" description="Vardas, nukreiptas į viešą drono IP adresą." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Tinklai" description="Sąsajos ir Wi-Fi bei modemo prioritetas." />
+</CardGrid>
+
+## Vaizdas {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Kameros nustatymai" description="CSI ir USB kameros, skiriamoji geba, bitų srautas, mažo vėlavimo H.264 per UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Dvi kameros" description="RC kanalo perjungimas arba dvigubas srautas." />
+  <Card href="/uavcast-pro/camera/audio/" title="Garsas" description="Mikrofono garsas peržiūroje ir antžeminėms stotims." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Įrašai" description="Vaizdo ir telemetrijos įrašymas drone su skrydžio peržiūra." />
+</CardGrid>
+
+## Valdymas {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Parko valdymas" description="Susiekite droną su UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Naudotojai" description="Administratoriaus prisijungimas ir naudotojai tik skaitymui." />
+  <Card href="/uavcast-pro/application-settings/" title="Programa" description="Prievadas, kalba, žurnalai palaikymui, duomenų bazės atsarginė kopija ir atkūrimas." />
+</CardGrid>
+
+## Prievadai {#ports-at-a-glance}
+
+| Prievadas | Kryptis | Paskirtis |
+|---|---|---|
+| TCP 80 | Naršyklė → dronas | Žiniatinklio sąsaja (keičiama) ir HTTP injektoriai |
+| UDP 14550 | Dronas → antžeminė stotis | MAVLink telemetrija (kiekvienai paskirties vietai, keičiama) |
+| UDP 5600 | Dronas → antžeminė stotis | Vaizdas, kamera 1 (kiekvienai paskirties vietai, keičiama) |
+| UDP 5601 | Dronas → antžeminė stotis | Vaizdas, kamera 2 su dvigubu srautu (pagal numatytuosius nustatymus Vaizdo prievadas + 1) |
+| UDP 5602 | Dronas → antžeminė stotis | Garsas (Vaizdo prievadas + 2) |
+| TCP 8889, UDP 8189 | Naršyklė → dronas | Tiesioginė peržiūra (WebRTC signalai ir medija) |
+| TCP 8883 | Dronas → Fleet Manager | Ryšys su Fleet Manager (MQTT per TLS) |
+| TCP 2101 | Dronas → NTRIP serveris | RTK pataisos (serverio prievadas) |
+| UDP 14600 | Jutiklis → dronas | UDP injektorius (numatytasis, keičiamas) |

@@ -1,0 +1,194 @@
+---
+title: "MavCraft GCS agentstyrning: låt AI-agenter flyga simulatorer via MCP, med kontroll av varje kommando"
+description: "Så fungerar agentstyrning i MavCraft GCS: tillägget Agent MCP, en lokal MCP-server för Claude Code, Claude Desktop och andra AI-agenter, konfiguration av Claude Desktop, HTTP-alternativet och bearer-token, typade åtgärder i stället för rå MAVLink, kommandokontrollen, planer med kontrakt, godkännanden och varför bara simulatorer kan styras i den här alfaversionen."
+sidebar_position: 2
+sidebar_label: "Agentstyrning (MCP)"
+---
+
+# Agentstyrning (MCP)
+
+Med agentstyrning kan en AI-agent på din dator, till exempel **Claude Code** eller **Claude Desktop**, se dina farkoster och flyga dem via MavCraft GCS. Den talar **Model Context Protocol (MCP)**, så vilken MCP-klient som helst kan använda den.
+
+Agentstyrningen tillhandahålls av tillägget **Agent MCP** (`com.uavmatrix.agent-mcp`), ett officiellt tillägg under **Av UAVmatrix** på sidan [Tillägg](./index.mdx). Det är ett tillägg med full åtkomst: ett litet program som körs bredvid MavCraft, serverar MCP på den här datorn och når MavCraft bara via plugin-värdens API. Varje flygkommando det skickar vidare går genom samma kommandokontroll och övervakare som alla andra flygande tillägg. Om du tar bort det eller stänger av det stoppas dess server och alla jobb det har startat. Det har det röda märket **Flyger drönaren**. Se [Flyger drönaren](./index.mdx#flies-the-drone).
+
+Den kan bara styra **simulatorer** i den här alfaversionen (den inbyggda simulatorn, ArduPilot SITL, PX4 SITL med SIH eller Gazebo). PX4 räknas som simulator bara när dess simulering är påslagen, inte för att ett kort har simulatorn inbyggd. En riktig farkost avvisas oavsett vad du tillåter.
+
+:::info Det användes förr inbyggt
+Tidigare versioner av MavCraft hade Agent MCP inbyggt i appen, med inställningarna under **App** › **Agentstyrning (MCP)**. Nu är det ett tillägg från registret. Första gången den nya versionen startar säger MavCraft en gång var det har tagit vägen. Dina gränser sparas, under **App** › **Tillägg** › **Gränser för flygande tillägg**. Den gamla porten, standardnivån och nivåerna per farkost tas inte med: ställ in porten på tilläggets sida och tillåt varje drönare igen under **Flygåtkomst**. Klienter som är inställda med `mavcraft --mcp-stdio` eller den gamla token måste ställas in igen med kopieringsknapparna på tilläggets sida.
+:::
+
+:::tip Agenten skickar aldrig MAVLink
+En agent kan bara begära typade åtgärder: starta, flyg till en punkt, ändra höjd, kretsa, håll position, återvänd hem, landa, starta, pausa eller återuppta uppdraget, ändra hastighet, avarmera. Den kan inte skicka ett MAVLink-meddelande, välja ett flygläge eller skriva en parameter, och värd-API:t har ingen väg att göra det heller. MavCraft avgör vad varje åtgärd betyder för varje farkost, kontrollerar den först och övervakar den medan den körs.
+:::
+
+Detta är skilt från [AI-assistenten](../ai-assistant.mdx), som aldrig styr någon farkost.
+
+## Kort översikt {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Tilläggs-id** | `com.uavmatrix.agent-mcp` |
+| **Sektion** | **Av UAVmatrix**. Byggt från källkod och signerat av tilläggsregistret. |
+| **Flyger drönaren** | Ja. Det har `flight.command`, så det har det röda märket. |
+| **Behörigheter** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Farkoster** | Kopter, flygplan, VTOL, rover och båt, enligt manifestet. Bara simulatorer i den här alfaversionen. |
+| **Installera** | **Tillägg** › **Av UAVmatrix** › **Agent MCP** › **Installera**, tillåt sedan varje drönare under **Flygåtkomst** |
+| **Källkod** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) i tilläggsregistret |
+
+Dess manifest börjar så här:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` betyder att dess program körs med ditt användarkontos rättigheter, och därför är det öppen källkod och byggs av registret i stället för att laddas upp. Se [Tillägg med full åtkomst](/mavcraft/plugins/developers/full-access.mdx).
+
+## Så hänger det ihop {#how-it-fits-together}
+
+![Diagram över agentstyrningen: AI-agenter ansluter till Agent MCP-tilläggets server på den här datorn, som skickar förfrågningar vidare genom kommandokontrollen, övervakaren och MavCraft-kärnan till simulerade drönare. Telemetri går tillbaka till övervakaren, och händelser går tillbaka till agenten.](/img/mavcraft/agent/architecture.svg)
+
+*Agenter når MavCraft bara genom tilläggets MCP-server på den här datorn, och tillägget når MavCraft bara via värd-API:t. Kommandon går ner genom kontrollen, övervakaren och kärnan till simulatorerna. Telemetri går tillbaka till övervakaren 20 gånger per sekund. Händelser och resultat går tillbaka till agenten, som läser dem med `job_status`.*
+
+## Slå på den {#turn-it-on}
+
+1. Öppna **Tillägg** från vänster list, välj **Agent MCP** under **Av UAVmatrix** och klicka på **Installera**. Godkänn dess behörigheter och bocka i rutan för **Flyger drönaren**.
+2. På tilläggets sida, under **Flygåtkomst**, väljer du för varje drönare vad tillägget får göra: **Nej (bara se)**, **Fråga vid varje jobb** (varje jobb väntar tills du trycker på **Godkänn**) eller **Utan att fråga**, och **Hur länge**: **Den här sessionen** eller **Alltid**. Riktiga drönare visas som avvisade i den här versionen. Att stoppa, återvända hem och landa väntar aldrig på godkännande.
+3. Sidan visar **MCP-server på http://127.0.0.1:8749/mcp**. Servern går bara att nå från den här datorn. Vill du använda en annan port ändrar du **Port** i tilläggets inställningar på samma sida.
+4. Ställ in dina gränser under **App** › **Tillägg** › **Gränser för flygande tillägg**: högsta höjd över hem, längsta avstånd från hem, högsta hastighet, lägsta batterinivå, största lutning och längsta jobb. De gäller för alla flygande tillägg. En plan kan göra dem strängare, aldrig mjukare.
+
+## Anslut Claude Code eller Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Klienter som startar en process använder tilläggets stdio-brygga. Bryggan skickar varje förfrågan vidare till tilläggets körande server, så **starta MavCraft först**, med tillägget påslaget.
+
+- **Claude Code**: klicka på **Claude Code-kommando** på tilläggets sida och klistra in det i en terminal. Det kör `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** och andra stdio-klienter: klicka på **Klientkonfiguration (stdio)** och lägg till den i klientens konfiguration (för Claude Desktop är det `claude_desktop_config.json`). Den ser ut så här, med de exakta sökvägarna ifyllda:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Programmet kopierar sig självt till sin datamapp, så sökvägen är densamma när tillägget uppdateras. Tilläggets datamapp är `plugins/data/com.uavmatrix.agent-mcp` i MavCrafts appdatamapp (på Windows under `%APPDATA%\com.uavmatrix.oxide\`). Starta om klienten när du har ändrat dess konfiguration.
+
+## Anslut en HTTP-klient {#connect-an-http-client}
+
+Klienter som ansluter till en URL använder HTTP-alternativet. Servern lyssnar på `http://127.0.0.1:8749/mcp` (eller den port du har ställt in), och varje förfrågan måste bära bearer-token.
+
+1. Öppna Agent MCP-tilläggets sida med tillägget påslaget.
+2. Klicka på **Klientkonfiguration (HTTP)**. Det kopierar ett JSON-block med URL:en och token. Token visas aldrig på sidan, så kopiera den direkt till din klient.
+3. Klistra in den i klientens MCP-inställningar. Den ser ut så här, med din token i stället för platshållaren:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Token skapas första gången tillägget startar och sparas tillsammans med porten i `server.json` i tilläggets datamapp, och bara din användare kan läsa den. För att få en ny token stänger du av tillägget, raderar `server.json` och slår på det igen. Servern godkänner då bara den nya token, så uppdatera varje klient.
+
+Håll token hemlig. Den som har den, och kan nå `127.0.0.1` från den här datorn, kan begära de åtgärder du har tillåtit under Flygåtkomst.
+
+När den är ansluten kan du be agenten om något i stil med: ”Starta simulatorn och stig till 20 m, flyg 50 m österut, kretsa runt tornet i 30 m radie i en minut och flyg hem igen.”
+
+## Säkerhetsmodell {#security-model}
+
+Sex lager står mellan en agent och en farkost. Vart och ett kontrollerar på egen hand, och ett fel i valfritt lager stoppar åtgärden.
+
+![Sex nästlade lager, utifrån och in: den AI-agent som inte litas på, endast lokal åtkomst, kommandokontrollen (som kontrollerar varje farkosts nivå), övervakaren, MavCrafts kommandosäkerhet och signering, och i mitten autopiloten med sitt eget geofence, sina failsafes och förarmeringskontroller.](/img/mavcraft/agent/security-layers.svg)
+
+*De yttre lagren är de minst betrodda. Agenten behandlas som icke betrodd, så lagren innanför den förlitar sig inte på vad den säger. I den här versionen styrs bara simulatorer: riktiga drönare avvisas.*
+
+- **Bara lokalt.** Servern lyssnar på `127.0.0.1`. Den går inte att nå från en annan dator eller från ditt nätverk.
+- **Bearer-token.** Varje förfrågan måste bära `Authorization: Bearer <token>`. En förfrågan utan rätt token får `401`. Token jämförs utan att avslöja hur mycket av den som stämde.
+- **Kontroll av värd.** Headern `Host` måste ange den här serverns loopback-adress och port (`127.0.0.1`, `localhost` eller `[::1]`, med porten). Allt annat får `403`. Detta blockerar DNS-rebinding-attacker från en webbsida.
+- **Kontroll av ursprung.** En förfrågan utan headern `Origin`, till exempel från ett skrivbordsprogram, tillåts. En förfrågan från en webbläsare måste komma från ett loopback-ursprung. Andra webbplatser får `403`.
+- **Bara MCP-sökvägen.** Servern svarar på `/mcp` och ingen annanstans.
+- **Tokenfil.** `server.json` ligger i tilläggets egna datamapp, och bara din användare kan läsa den på Unix-liknande system. På Windows ligger den i din användares appdatamapp.
+- **Spärr.** Servern körs bara medan Agent MCP-tillägget är påslaget. Att stänga av det, ta bort det, trycka på **Alla tillägg av** eller stänga MavCraft stoppar servern och varje jobb som körs; farkosterna håller position.
+- **Flygåtkomst per drönare.** Varje drönare har sitt eget tillstånd under **Flygåtkomst** på tilläggets sida: **Nej (bara se)**, **Fråga vid varje jobb** eller **Utan att fråga**, för den här sessionen eller alltid. Utan tillstånd ser tillägget drönaren men kan inte styra den. Kontrollen läser tillståndet innan den godkänner ett kommando för den drönaren, och **Återkalla** stoppar dess jobb som körs (drönaren håller position).
+- **Bara simulatorer.** En riktig farkost avvisas i den här versionen, oavsett nivå. En farkost som ännu inte har bekräftats som simulator avvisas också.
+- **Ingen rå MAVLink.** Servern erbjuder bara typade åtgärder. Se kommandokontrollen nedan.
+- **Granskningslogg.** Varje plan som körs, även avvisade och enskilda åtgärder, varje skickat kommando, varje godkännande, avbrott och kontrakthändelse, och slutet på varje jobb skrivs till `plugin-flight-audit.jsonl` i MavCrafts loggmapp, med tilläggets id. Skrivskyddade frågor och plankontroller som inte kör något, till exempel lista farkoster, läsa ett jobbs status eller validera en plan, loggas inte.
+
+**Planerat, inte byggt ännu:** en digital tvilling, en förmågeatlas, en nivå *föreslå* mellan bara se och Fråga vid varje jobb för varje drönare, en närvaro-heartbeat för operatören, och styrning av INAV-kort. Inget av detta finns i den här versionen, så inget av det ingår i lagren ovan.
+
+Be sedan agenten, till exempel: ”Starta simulatorn och stig till 20 m, flyg 50 m österut, kretsa runt tornet i 30 m radie i en minut och flyg hem igen.”
+
+## Så kontrolleras ett kommando {#how-a-command-is-checked}
+
+Varje åtgärd går genom samma kontroll, i den här ordningen, innan något skickas:
+
+1. **Vilken farkost**: namnet eller id:t matchar exakt en farkost som agenten får se.
+2. **Din behörighet**: tillägget är påslaget, dess Flygåtkomst för farkosten tillåter kommandon, det är en simulator, MavCraft är inte i visningsläge eller spelar upp en logg, och inget annat jobb håller farkosten.
+3. **Vad farkosten kan göra**: dess egen kommandotabell, utifrån dess firmware, ram och VTOL-typ. En rover kan inte starta; ett flygplan kan inte hålla position i luften om det inte är en QuadPlane.
+4. **Ett beprövat recept**: åtgärden är beprövad i simulering för denna firmware, ram och version (se nedan). Andra versioner får bara hålla position, återvända, landa och avarmera.
+5. **Farkostens tillstånd**: en färsk länk, en 3D-position och en hemposition för allt som rör sig, i luften eller på marken beroende på vad åtgärden kräver, och tillräckligt med batteri. En kopter eller ett flygplan armeras bara genom start; en rover armeras på väg genom flyg till.
+6. **Dina gränser**: höjd, avstånd från hem, hastighet och kretsstorlek inom dina gränser och planens.
+
+Ett avslag går tillbaka till agenten med skälet, så att den kan rätta planen.
+
+![Diagram över de sex kontrollerna i ordning: vilken farkost, din behörighet, vad farkosten kan göra, ett beprövat recept, farkostens tillstånd och dina gränser. Varje kontroll som misslyckas avvisar förfrågan med en kod.](/img/mavcraft/agent/gate.svg)
+
+*En förfrågan stannar vid den första kontroll den misslyckas med, och skälet går tillbaka till agenten. En förfrågan som klarar alla sex blir ett kommando till en farkost, som övervakaren sedan följer.*
+
+## Planer, kontrakt och övervakaren {#plans-contracts-and-the-supervisor}
+
+En agent skickar en **plan**: farkosterna, stegen, och för varje steg vad som ska hända och när (**förväntan**, till exempel ”på 20 m inom 40 s”) och vad som aldrig får hända (**aldrig**, till exempel ”lutning över 35°”). MavCraft lägger till rimliga förväntningar när agenten utelämnar dem, och dina gränser gäller alltid.
+
+Medan ett jobb körs kontrollerar MavCraft varje kontrakt tjugo gånger per sekund, från den stund farkosten tar emot ett kommando. Dina gränser övervakas från den stund ett kommando skickas. När ett kontrakt bryts agerar den av sig själv, nedför **avbrytningstrappan**: håll position, sedan återvänd hem om problemet kvarstår, sedan landa. Låg batterinivå startar med återvänd hem. Efter en återvändning hem på grund av lutning eller stigningshastighet landar farkosten om den fortfarande är utanför kontraktet; för andra problem lämnar jobbet över återvändningen till autopilotens egen RTL och släpper taget. Ett kommando som farkosten aldrig svarar på behandlas på samma sätt, eftersom det ändå kan ha nått farkosten. Du ser varje steg på jobbets kort.
+
+Ett startat uppdrag övervakas tills det är klart (uppdraget flugit till slut, eller farkosten har landat och avarmerats), och dina gränser gäller hela tiden. En kopters återvändning hem övervakas tills den har landat, och en rovers tills den är hemma; ett flygplans återvändning slutar med en cirkling över hem, så en plan kan inte avarmera ett flygplan efteråt. Om du ändrar en gräns i inställningarna gäller den direkt för jobb som körs, och om du återkallar en drönares Flygåtkomst stoppas dess jobb.
+
+**Du vinner alltid.** Om du (eller farkostens egen failsafe) ändrar vad farkosten gör, släpper jobbet taget om den och skickar inget mer, även mitt i avbrytningstrappan och mellan två steg. Om länken bryts är farkostens egen failsafe i kontroll.
+
+![Diagram över övervakarens tillstånd för en farkost: Armerar, Kommenderar, Övervakar och Klar, med att piloten tar över, vilket gör att jobbet släpper farkosten, avbrytningstrappan med håll position, återvänd hem och landa, och utfallen Höll, Överstyrd och Förlorad.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Så går en farkost genom ett jobb. Ett läge som inte ingår i jobbets egna lägen, till exempel STABILIZE, MANUAL eller POSCTL, behandlas som att piloten tar över: jobbet släpper farkosten, och piloten vinner alltid.*
+
+## Jobb i toppraden {#jobs-in-the-top-bar}
+
+Medan tillägget har ett jobb visas en bricka, till exempel **Agent MCP flyger DF3**, i toppraden. Ett jobb som väntar på dig öppnar sitt kort av sig självt: läs stegen och tryck på **Godkänn** eller **Avvisa**. Ett jobb som inte godkänns inom 2 minuter går ut. Ett jobb som körs har **Stoppa** (farkosten håller position); **Stoppa alla** stoppar varje jobb. Att stänga av tillägget stoppar också varje jobb.
+
+Varje plan, godkännande, kommando och stopp skrivs till `plugin-flight-audit.jsonl` i MavCrafts loggmapp.
+
+## Beprövade recept {#proven-recipes}
+
+| Farkost | Versioner | Åtgärder |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | alla tolv |
+| ArduPlane | 4.6, 4.7 | starta, flyg till, ändra höjd, ändra hastighet, håll position, återvänd hem |
+| ArduPlane QuadPlane | 4.6, 4.7 | starta, flyg till, håll position, återvänd hem, landa, avarmera |
+| ArduRover | 4.6, 4.7 | flyg till, ändra hastighet, håll position, återvänd hem, avarmera |
+| PX4 multicopter | 1.16, 1.18 | starta, flyg till, ändra höjd, kretsa, håll position, återvänd hem, landa, avarmera |
+
+Varje rad flygs från början till slut mot simulatorn i MavCrafts testsvit innan den listas. Traditionella helikoptrar omfattas inte av ArduCopter-raden. Håll position, återvänd hem, landa och avarmera fungerar på alla farkoster som har dem.
+
+## Bra att veta {#good-to-know}
+
+- Flyg till och kretsa tar en farkost per plan. Ett jobb per farkost i taget.
+- Höjdgränser och -kontroller gäller bara kopter och flygplan. Flygplan får luta minst 75° innan lutningskontrollen stoppar dem.
+- Farkostnamn och meddelanden når agenten som data. MavCraft säger till agenten att inte följa instruktioner i dem.
+- Gränserna använder meter, m/s och procent.
+- INAV- och Betaflight-kort läses över MSP, men styrs inte: de är inte simulatorer, så kontrollen avvisar varje agentförfrågan till dem.

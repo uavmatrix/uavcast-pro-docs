@@ -1,0 +1,138 @@
+---
+title: "UAVcast-Pro greitasis startas: telemetrija ir vaizdas per 10 minučių"
+description: "Prijunkite MAVLink skrydžio valdiklį prie UAVcast-Pro ir gaukite telemetriją bei tiesioginį vaizdą programoje Mission Planner ar QGroundControl – pirmiausia vietiniame tinkle, paskui per 4G/LTE."
+sidebar_position: 2
+sidebar_label: "Greitasis startas"
+---
+
+# Greitasis startas
+
+Šiame vadove dronas su įdiegtu UAVcast-Pro bus paruoštas tiesioginei telemetrijai ir vaizdui programoje Mission Planner ar QGroundControl. Pirmiausia dirbsite vietiniame tinkle, kur gali nutikti mažiau problemų, o tada persijungsite į 4G/LTE. Vietinė dalis trunka apie 10 minučių.
+
+## Prieš pradedant {#before-you-begin}
+
+- UAVcast-Pro įdiegta ir įrenginys paleistas iš naujo. Žr. [Diegimas](./installation.mdx).
+- Jūsų licencijos raktas. Žr. [Licencijavimas ir aktyvinimas](./license-activation.mdx).
+- Skrydžio valdiklis prijungtas prie borto kompiuterio per USB arba TELEM prievadą ir maitinamas.
+- Prijungta kamera (neprivaloma).
+- Nešiojamasis kompiuteris su Mission Planner arba QGroundControl **tame pačiame tinkle** kaip ir dronas. Užsirašykite nešiojamojo kompiuterio IP adresą (`ipconfig` Windows, `ip a` Linux, **Sistemos nustatymai → Tinklas** macOS).
+
+## 1. Licencijos aktyvinimas {#1-activate-the-license}
+
+<BuyLicense />
+
+<Steps>
+
+1. Naršyklėje atidarykite `http://<drone-ip>`. Atsidarys puslapis **Programa**.
+2. Įklijuokite raktą į **Įveskite licencijos raktą** ir pasirinkite **Patikrinti**.
+
+</Steps>
+
+Šoninė juosta atsirakins. Dabar eikite į **Naudotojai**, pasirinkite **Pridėti naudotoją** ir sukurkite administratoriaus paskyrą, kad žiniatinklio sąsaja nebūtų atvira kiekvienam tinkle.
+
+## 2. Skrydžio valdiklio prijungimas {#2-connect-the-flight-controller}
+
+<Steps>
+
+1. Eikite į **Skrydžio valdiklis → Ryšys**.
+2. Skiltyje **Ryšio tipas** pasirinkite **USB** arba **UART / Serial**, priklausomai nuo laidų.
+3. Laukuose **Prievadas** ir **Perdavimo sparta** palikite **Automatinis**.
+4. Jei būsenos skydelyje rodoma **Ryšys sustabdytas**, pasirinkite **Prisijungti**.
+5. Palaukite, kol būsena pasikeis į **Prisijungta**. **MAVLink informacija** užsipildys aparato tipu, skrydžio režimu, GPS ir baterija, o viršutinėje juostoje pasirodys **FC prijungtas**.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/flight-controller" alt="Skrydžio valdiklio ryšio puslapis, rodantis prisijungimą per USB, ryšio patikrinimą su keturiais sėkmingais žingsniais ir MAVLink inspektorių" caption="Skrydžio valdiklis → Ryšys su veikiančiu USB ryšiu." />
+
+Įstrigo ties **Laukiama įrenginio**, **Nustatomas perdavimo greitis** ar **Nėra gyvybės signalo**? Pasirinkite **Automatinis aptikimas** ir perskaitykite skydelį **Ryšio patikrinimas**: jame nurodoma pirmoji klaida. Daugiau – [Skrydžio valdiklis](../uavcast-pro/flight-controller/index.mdx).
+
+## 3. Telemetrijos ir vaizdo siuntimas į nešiojamąjį kompiuterį {#3-send-telemetry-and-video-to-your-laptop}
+
+<Steps>
+
+1. Eikite į **Antžeminės stotys**. Jau yra viena tuščia kortelė.
+2. Įveskite **Pavadinimas**, pavyzdžiui, `Laptop`.
+3. Lauke **Paskirties IP arba serveris** įveskite nešiojamojo kompiuterio IPv4 adresą, pavyzdžiui, `192.168.1.20`, ir paspauskite Enter. Žalias pažymėjimas reiškia, kad įrašyta.
+4. Palikite **Telemetrijos prievadas** ties `14550`, o **Vaizdo prievadas** – ties `5600`.
+5. Įjunkite **Įjungti telemetriją**.
+6. Jei turite kamerą, įjunkite **Įjungti vaizdą**.
+
+</Steps>
+
+Laukai įrašomi, kai iš jų išeinate. Įrašymo mygtuko nėra.
+
+## 4. Kameros paleidimas {#4-start-the-camera}
+
+Jei kameros neturite, šį skyrių praleiskite.
+
+<Steps>
+
+1. Eikite į **Kamera → Kameros nustatymai**.
+2. Nustatykite **Įjungti kamerą?** į **Taip**.
+3. Spustelėkite lizdą **KAM 1** ir pasirinkite savo kamerą, pavyzdžiui, *Raspberry Pi Camera - imx708 (CSI)* arba savo USB internetinę kamerą.
+4. Skiltyje **Kameros nustatymai** pasirinkite **Skiriamoji geba**. Pradėkite nuo `1280x720` arba artimiausio jūsų kameros dydžio.
+5. Palikite **Pasirinkite kadrų dažnį** ties **Auto** ir **Bitų srautas** ties `0` (auto).
+6. Skiltyje **Srauto nustatymai** pažymėkite **Įjungti tiesioginę peržiūrą?** ir pasirinkite **Pradėti**. **Tiesioginė peržiūra** rodo vaizdą.
+
+</Steps>
+
+## 5. Antžeminės stoties atidarymas {#5-open-your-ground-station}
+
+<Tabs groupId="gcs">
+<TabItem value="qgc" label="QGroundControl" default>
+
+QGroundControl pagal numatytuosius nustatymus klauso UDP 14550, todėl dronas pasirodo per kelias sekundes.
+
+Vaizdui: spustelėkite **Q** piktogramą → **Application Settings** → **Video** (senesnėse versijose – skyrių **General** → **Video**). Laukelyje **Source** pasirinkite **UDP h.264 Video Stream** ir palikite numatytąjį UDP prievadą `5600`. Vaizdas rodomas skrydžio rodinyje.
+
+</TabItem>
+<TabItem value="mp" label="Mission Planner">
+
+Viršutiniame dešiniajame kampe pasirinkite **UDP**, spustelėkite **Connect** ir patvirtinkite prievadą `14550`.
+
+<Screenshot id="gcs/mission-planner--connected" url="Mission Planner" alt="Mission Planner skrydžio duomenų rodinys, prijungtas per UDP: viršutiniame dešiniajame kampe rodoma jungties dėžutė su UDP, ryšiu UDP14550-1-QUADRO ir mygtuku DISCONNECT; HUD rodo DISARMED, Unhealthy AHRS ir GPS: No Fix" caption="Mission Planner prijungtas per UDP 14550: jungties dėžutė (viršuje dešinėje) rodo ryšį ir mygtuką DISCONNECT. Stendinis bandymas be GPS, todėl HUD rodo Unhealthy AHRS ir GPS: No Fix." />
+
+Vaizdui: dešiniuoju pelės klavišu spustelėkite HUD → **Video** → **Set GStreamer Source** ir įklijuokite:
+
+```text
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+```
+
+</TabItem>
+</Tabs>
+
+Išsamūs vadovai su ekrano nuotraukomis ir sprendimais: [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx), [QGroundControl](../uavcast-pro/ground-stations/qgroundcontrol.mdx), [Android](../uavcast-pro/ground-stations/android.mdx), o GStreamer – [Windows](../uavcast-pro/ground-stations/gstreamer-windows.mdx), [Linux](../uavcast-pro/ground-stations/gstreamer-linux.mdx) ar [macOS](../uavcast-pro/ground-stations/gstreamer-macos.mdx).
+
+:::warning Windows ugniasienė
+Windows blokuoja įeinantį UDP srautą, nebent programa paprašė leidimo. Jei telemetrija ar vaizdas nepasiekia, leiskite Mission Planner ar QGroundControl per ugniasienę **privačiuose ir viešuose** tinkluose arba atidarykite UDP 14550 ir 5600 prievadus.
+:::
+
+Dabar turite telemetriją ir vaizdą vietiniame tinkle. Suvestinės eilutėje **Antžeminė stotis** rodoma *Sending · … packets/s*.
+
+## 6. Skrydis per 4G/LTE {#6-fly-over-4glte}
+
+Mobiliojo ryšio tinkle dronas neturi adreso, kurį nešiojamasis kompiuteris galėtų pasiekti, todėl abu prisijungia prie to paties VPN. Fleet Manager VPN įeina į jūsų licenciją.
+
+<Steps>
+
+1. Įjunkite modemą. Skiltyje **Modemas** nustatykite **Modemo tipas** į **HiLink** arba **Tradicinis (PPP)**. Lauką **Prieigos taško pavadinimas** palikite tuščią: UAVcast-Pro pats suranda APN. Žr. [Mobiliojo ryšio modemas](../uavcast-pro/connectivity/cellular-modem.mdx).
+2. Prisijunkite prie [Fleet Manager](https://fleet-manager.uavmatrix.com), atidarykite **Tinklas** ir pasirinkite **Įjungti VPN tinklą**, jei dar neįjungta.
+3. Susiekite droną: UAVcast-Pro eikite į **Valdymas → Parko valdymas → Prisijungti prie Fleet Manager**, tada Fleet Manager skiltyje **Parkas → Susieti įrenginį** įveskite susiejimo kodą. Palikite **Įjungti VPN šiam dronui** pažymėtą.
+4. Prijunkite nešiojamąjį kompiuterį prie VPN: įdiekite Tailscale, paleiskite komandą iš Fleet Manager puslapio **Tinklas**, kurią rasite skiltyje **GCS prisijungimo komanda**, tada pažymėkite nešiojamąjį kompiuterį kaip **Antžeminė valdymo stotis (GCS)**.
+5. Skiltyje **Tinklas → Srautų priskyrimai** pridėkite priskyrimą nuo drono iki nešiojamojo kompiuterio. Fleet Manager paskirties vietą perduoda dronui, o stulpelis **Prievadai** parodo, kuriuos prievadus klausyti.
+6. Skiltyje **Tinklai** pasirinkite **Modemo prioritetas (lauko režimas)**, kad, nukritus Wi-Fi, duomenys eitų per modemą.
+
+</Steps>
+
+Išsamus vadovas: [Skrydis už vizualinio matymo ribų per 4G](../guides/bvlos-4g.mdx). Jau turite savo Tailscale ar ZeroTier tinklą? Vietoj to prijunkite droną ir nešiojamąjį kompiuterį prie jo ir kaip paskirties vietą naudokite nešiojamojo kompiuterio VPN IP adresą. Žr. [VPN](../uavcast-pro/connectivity/vpn.mdx).
+
+:::danger Prieš skrydį per LTE nustatykite GCS failsafe
+Mobiliojo ryšio ryšiai nutrūksta. Įsitikinkite, kad skrydžio valdiklyje sukonfigūruotas GCS failsafe (`FS_GCS_ENABLE` ArduPilot, `NAV_DLL_ACT` PX4). Viršutinėje juostoje rodoma **GCS failsafe įjungtas** arba **GCS failsafe išjungtas**.
+:::
+
+## Kas toliau {#next-steps}
+
+- [Dvi kameros, perjungimas RC kanalu ir dvigubas srautas](../uavcast-pro/camera/multi-camera.mdx)
+- [Įrašykite kiekvieną skrydį drone](../uavcast-pro/camera/recordings.mdx)
+- [RTK pataisos per 4G su NTRIP](../uavcast-pro/flight-controller/ntrip-rtk.mdx)
+- [Susiekite droną su Fleet Manager](../uavcast-pro/fleet-pairing.mdx)

@@ -1,0 +1,57 @@
+---
+title: "Dron je v Fleet Manager offline"
+sidebar_label: "Dron je offline v Fleet Manager"
+description: "Spárované UAV je v Fleet Manager offline alebo treba znova spárovať? Skontrolujte internet dronu, odchádzajúci port 8883, Správu flotily v UAVcast-Pro a licenciu."
+sidebar_position: 14
+---
+
+# Dron je v Fleet Manager offline
+
+UAV je spárované, ale Fleet Manager ho zobrazuje ako **Offline** (šedý na mape flotily), jeho telemetria zamrzla alebo má odznak **Treba znova spárovať**.
+
+Fleet Manager označí UAV ako offline, keď od neho 20 sekúnd nepočuje nič. Dron komunikuje s Fleet Manager cez šifrované spojenie MQTT, vlastným internetovým pripojením.
+
+<SymptomTable rows={[
+  {symptom: 'Offline a Správa flotily v UAVcast-Pro hlási Odpojené', cause: 'Dron nemá internet alebo je blokovaný port 8883', start: '#check-1'},
+  {symptom: 'Odznak Treba znova spárovať alebo hlásenie This UAV must be re-paired', cause: 'Dron má starý certifikát', start: '#check-2'},
+  {symptom: 'Offline hneď po preinštalovaní alebo resetovaní UAVcast-Pro', cause: 'Spárovanie na drone bolo odstránené', start: '#check-3'},
+  {symptom: 'Online, ale bez polohy a batérie', cause: 'Riadiaca jednotka letu nie je pripojená k UAVcast-Pro', start: '#check-4'},
+]} />
+
+## Kontrola 1: Pripojenie dronu k Fleet Manager {/* #check-1 */}
+
+<Steps>
+
+1. Na drone otvorte UAVcast-Pro a prejdite na **Správa flotily**. **Pripojenie k flotile** zobrazuje **Pripojené** alebo **Odpojené** a **Naposledy pripojené**.
+2. Ak je **Odpojené**, skontrolujte, že dron má internet: riadok **Mobilné dáta** na Dashboard alebo `curl -I https://fleet-manager.uavmatrix.com` na zariadení. Najprv opravte spojenie podľa [Modem bez internetu](./modem-no-internet.mdx).
+3. Dron musí mať možnosť otvoriť **odchádzajúce TCP spojenie na porte 8883** (MQTT cez TLS). Niektoré firemné siete, verejné Wi-Fi a niektoré IoT SIM tarify povoľujú len webové porty. Skúste inú sieť alebo požiadajte operátora, aby otvoril 8883.
+4. Skontrolujte dátum a čas na zariadení príkazom `date`. Spojenie používa certifikáty, ktoré zlyhajú na zariadení so zlými hodinami.
+5. Uistite sa, že licencia na drone je stále aktívna (**Aplikácia → Správa licencií**).
+
+</Steps>
+
+## Kontrola 2: Treba znova spárovať {/* #check-2 */}
+
+Fleet Manager zmenil spôsob, akým sa drony pripájajú, takže UAV spárované pred touto zmenou treba spárovať ešte raz. Nič sa nestratí: UAV si ponechá názov aj históriu a v Fleet Manager ho nemusíte odstraňovať.
+
+<Steps>
+
+1. V UAVcast-Pro na drone otvorte **Správa flotily** a kliknite na **Odpojiť od flotily**, potom potvrďte.
+2. Kliknite na **Pripojiť k Fleet Manager**. Zobrazí sa 8-miestny **Párovací kód** s odpočtom.
+3. Vo Fleet Manager prejdite na **Flotila → Spárovať zariadenie**, vyberte organizáciu a zadajte kód.
+
+</Steps>
+
+## Kontrola 3: Dron stratil spárovanie {/* #check-3 */}
+
+Reinštalácia s resetom databázy, **Resetovať databázu** alebo **Odpojiť od flotily** odstráni spárovanie na drone, takže dron prestane hlásiť. Spárujte ho znova podľa kontroly 2. Spárovanie do tej istej organizácie použije existujúci záznam UAV.
+
+## Kontrola 4: Online, ale bez telemetrie {/* #check-4 */}
+
+Poloha, batéria a letový režim pochádzajú z riadiacej jednotky letu. Ak je UAV online, ale tieto polia sú prázdne, UAVcast-Pro nepočuje riadiacu jednotku letu: pozrite si [Žiadny MAVLink heartbeat](./no-mavlink-heartbeat.mdx).
+
+## Stále offline? {#still-offline}
+
+[Stiahnite záznamy](./collect-logs.mdx) z dronu s vybratou položkou **Všetky záznamy** a pošlite ich na **support@uavmatrix.com** s názvom UAV a organizácie. Ďalšie problémy s Fleet Manager sú popísané v [Riešenie problémov vo Fleet Manager](../fleet-manager/troubleshooting.mdx).
+
+Súvisiace: [Párovanie Fleet Manager v UAVcast-Pro](../uavcast-pro/fleet-pairing.mdx)

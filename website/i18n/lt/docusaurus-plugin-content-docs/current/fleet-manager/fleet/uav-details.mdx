@@ -1,0 +1,68 @@
+---
+title: "Drono duomenys: gyva telemetrija, SSH terminalas ir žurnalai"
+sidebar_label: "Drono duomenys"
+description: "Drono puslapyje programoje Fleet Manager rodoma gyva telemetrija ir borto kompiuterio būklė, SSH terminalas ir MAVLink žurnalas, galima paleisti iš naujo arba pašalinti droną."
+sidebar_position: 2
+---
+
+# Drono duomenys
+
+Kiekvienas dronas turi savo puslapį. Jį atidarykite mygtuku **Išsamiau** ant [Parko](./index.mdx) kortelės, iš suvestinės arba mygtuku **Peržiūrėti droną** susiejimo pabaigoje.
+
+Antraštėje rodomas pavadinimas, gyvas būsenos ženklelis, **Reikia susieti iš naujo**, jei reikia, organizacija, įrenginio **ID** ir **Paskutinį kartą matytas**. Savininkams ir administratoriams taip pat rodomi **Pervadinti** ir **Pašalinti**.
+
+Puslapyje yra keturi skirtukai: **Apžvalga**, **Terminalas**, **Žurnalai** ir **Veiksmai**.
+
+## Apžvalga {#overview}
+
+Gyvi duomenys, rodomi naršyklėje iš karto, kai gaunami.
+
+<Screenshot id="fleet-manager/drone-detail" alt="Drono duomenų skirtukas Apžvalga su kortele UAVcast programa ir kortele MAVLink / skrydžio valdiklis" caption="Apžvalgos skirtukas armuotam VTOL orlaiviui AUTO režime: kortelėje UAVcast programa rodomos CPU temp., CPU, Atmintis ir Diskas, o kortelėje MAVLink / skrydžio valdiklis rodomi akumuliatorius, GPS, aukštis ir kursas." />
+
+**UAVcast programa** aprašo borto kompiuterį: ryšio būseną (**Prisijungta**, **Laukiama duomenų...** arba **Jungiamasi...**), **Kompiuterio vardas**, **Veikimo laikas**, **CPU temp.**, **CPU**, **Atmintis** ir **Diskas** (naudojimas), UAVcast-Pro paslaugas ir jų būseną bei drono tinklo adresus (LAN ir VPN). Čia taip pat yra mygtukai [atidaryti UAVcast-Pro nuotoliniu būdu](./remote-uavcast.mdx): **Atidaryti per tarpinį serverį** ir, kai dronas yra VPN, **Atidaryti per VPN**.
+
+**MAVLink / skrydžio valdiklis** rodo, ką praneša skrydžio valdiklis: **ARMUOTA** arba **DISARMUOTA**, žymas **FAILSAFE** ir **GCS FAILSAFE**, **Akumuliatorius**, **GPS** (palydovai ir fiksacija), **Aukštis** ir **Kursas**.
+
+:::tip Karštomis dienomis stebėkite CPU temp.
+Įkaitusi Raspberry Pi sulėtėja, o pirmasis nukenčia vaizdas. Jei per skrydį **CPU temp.** kyla, žr. [Per žema įtampa ir droseliavimas](../../troubleshooting/undervoltage-and-throttling.mdx).
+:::
+
+### Prijungtos antžeminės stotys {#connected-ground-stations}
+
+Po kortelėmis **Prijungtos antžeminės stotys** rodomos antžeminės stotys, kurios priima šio drono srautus, su jungikliais **Vaizdas** ir **Telemetrija** bei mygtukais **Pauzė** / **Tęsti**. **Pridėti GCS** (savininkams ir administratoriams) prie šio drono priskiria kitą antžeminę stotį. Sukuriamas toks pat srautų priskyrimas kaip ir **Tinklas → Srautų priskyrimai**, su kitais laisvais tos antžeminės stoties prievadais, o naujas paskirties adresas siunčiamas dronui. Žr. [Srautų priskyrimai](../network/stream-bindings.mdx).
+
+## Terminalas {#terminal}
+
+SSH sesija naršyklėje su borto kompiuteriu per šifruotą Fleet Manager ryšį. Prievadų peradresavimo ir VPN nereikia. Tik savininkams ir administratoriams. Dronas turi būti prisijungęs.
+
+Pasirinkite **Prisijungti**, kad atidarytumėte apvalkalą. Greitųjų komandų mygtukai atlieka dažniausius patikrinimus: `df -h`, `free -h`, `top -bn1`, `ip a`, `ip r`, `uptime`, `dmesg` ir `ps aux`. **Atsijungti** uždaro sesiją.
+
+<Screenshot id="fleet-manager/drone-detail--terminal" alt="Terminalo skirtukas su SSH sesija, rodanti df -h išvestį ir greitųjų komandų mygtukus" caption="Terminalo skirtukas, prijungtas prie lauko drono, po df -h greitosios komandos vykdymo." />
+
+:::warning Tai tiesioginis apvalkalas orlaivyje
+Terminalas yra tikras apvalkalas borto kompiuteryje. Paleidus iš naujo paslaugas ar tinklą, kol dronas ore, gali nutrūkti telemetrija ir vaizdas. Naudokite jį ant žemės, nebent žinote, ką daro komanda.
+:::
+
+## Žurnalai {#logs}
+
+Gyvas drono Fleet Manager siunčiamų telemetrijos ir heartbeat žinučių rodinys su filtrais **Telemetrija** ir **Heartbeat**, **Automatinė slinktis**, **Pauzė** ir išvalymas. **Atsisiųsti žurnalus** įrašo ekrane matomą turinį į tekstinį failą (`mavlink-log-<id>-<time>.txt`). Tai naudinga, kai siunčiate jį palaikymo tarnybai el. laišku su bilieto numeriu (prie bilietų galima pridėti tik paveikslėlį).
+
+Tai gyvas žurnalas, o ne skrydžių žurnalų archyvas. Fleet Manager telemetriją saugo [skrydžių istorijai](../map/flight-history.mdx), bet DataFlash ar `.tlog` failų nesaugo ir neeksportuoja. Tie failai lieka skrydžio valdiklyje ir jūsų antžeminės stoties programinėje įrangoje.
+
+<Screenshot id="fleet-manager/drone-detail--logs" alt="Žurnalų skirtukas su slenkančiu telemetrijos ir heartbeat įrašų sąrašu bei jungikliais Telemetrija, Heartbeat ir Automatinė slinktis" caption="Žurnalų skirtukas, rodantis TELEMETRY ir HEARTBEAT įrašus, su įjungtais Telemetrija, Heartbeat ir Automatinė slinktis." />
+
+## Veiksmai {#actions}
+
+**Sistemos veiksmai** turi **Paleisti iš naujo** (iš naujo paleidžia borto kompiuterį) ir **Išjungti** (išjungia borto kompiuterį). Abiem atvejais dronas turi būti prisijungęs. Patvirtinimui įveskite veiksmo pavadinimą.
+
+Šie veiksmai veikia tik borto kompiuterį, o ne skrydžio valdiklį. Išjungimo nuotoliniu būdu atšaukti negalima: kas nors turi drone išjungti ir vėl įjungti maitinimą.
+
+<Screenshot id="fleet-manager/drone-detail--actions" alt="Veiksmų skirtukas su kortele Sistemos veiksmai ir mygtukais Paleisti iš naujo ir Išjungti" caption="Veiksmų skirtukas su atidarytu langu Patvirtinkite paleidimą iš naujo, kuriame prašoma įvesti „reboot“, kad patvirtintumėte." />
+
+## Pervadinimas {#rename}
+
+Pasirinkite **Pervadinti**, naują pavadinimą įveskite lange **Redaguoti droną** ir įrašykite. Pavadinimas sinchronizuojamas su UAVcast-Pro, kai dronas prisijungęs.
+
+## Pašalinimas {#remove}
+
+**Pašalinti** ištrina droną iš organizacijos ir jį atsieja. Žr. [Drono susiejimas iš naujo, pašalinimas ar perkėlimas](./remove-or-transfer.mdx).

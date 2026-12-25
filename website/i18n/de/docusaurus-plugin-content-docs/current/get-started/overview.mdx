@@ -1,0 +1,56 @@
+---
+title: "Was ist UAVcast-Pro? 4G/LTE-Drohnentelemetrie und Video"
+description: "UAVcast-Pro macht aus einem Raspberry Pi oder Linux-Begleitcomputer eine 4G/LTE-Verbindung für MAVLink-Telemetrie und H.264-Video. Erfahren Sie, wie es mit Fleet Manager zusammenarbeitet."
+sidebar_position: 1
+sidebar_label: "Übersicht"
+---
+
+# Was ist UAVcast-Pro?
+
+UAVcast-Pro ist Software für einen Begleitcomputer auf Ihrer Drohne, meist ein Raspberry Pi. Sie liest MAVLink von jedem MAVLink-Flugcontroller (ArduPilot oder PX4), streamt H.264-Video von einer oder zwei Kameras und sendet beides über WLAN, Ethernet oder ein 4G/LTE-Modem an Ihre Bodenstation. Sie richten es über eine Weboberfläche auf der Drohne ein und überwachen es dort auch.
+
+UAVmatrix Fleet Manager ist das Cloud-Dashboard dazu. Koppeln Sie eine Drohne mit UAVcast-Pro mit Fleet Manager, sehen Sie die ganze Flotte auf einer Karte, öffnen ein Remote-Terminal, planen Missionen und leiten Video und Telemetrie ohne Portweiterleitung an Bodenstationen weiter. Fleet Manager ist in jeder UAVcast-Pro-Lizenz enthalten.
+
+## So greifen die Teile ineinander {#how-the-pieces-connect}
+
+```text
+ Flugcontroller ──USB/UART──►  Begleitcomputer mit UAVcast-Pro
+ (ArduPilot, PX4)                  │  MAVLink-Router, Kameraserver, Modem,
+ Kamera(s) ──CSI/USB────────────►  │  VPN, NTRIP-Client, Rekorder, Weboberfläche
+                                   │
+                                   ├── UDP 14550 (Telemetrie) ─┐
+                                   ├── UDP 5600  (Video)    ──┼─► Mission Planner / QGroundControl
+                                   │                          │   über LAN, VPN oder 4G
+                                   └── MQTT/TLS 8883 ─────────┴─► Fleet Manager (optional)
+```
+
+- **Auf der Drohne**: UAVcast-Pro gehört der serielle Port des Flugcontrollers und leitet MAVLink an jede Bodenstation weiter, die Sie hinzufügen. Der Kameraserver kodiert H.264 und sendet RTP per UDP an dieselben Bodenstationen. Nichts lauscht auf eingehende Telemetrieverbindungen, solange Sie das nicht selbst einrichten.
+- **Zwischen Drohne und Boden**: Im lokalen Netz genügt die eigene IP-Adresse der Bodenstation. Über 4G hat die Drohne keine öffentliche Adresse, deshalb legen Sie beide Enden in ein VPN. Das [Fleet-Manager-VPN](../uavcast-pro/connectivity/vpn.mdx), das in jeder Lizenz enthalten ist, übernimmt das für Sie. UAVcast-Pro kann auch Ihrem eigenen Tailscale- oder ZeroTier-Netz beitreten.
+- **In der Cloud**: Ist die Drohne gekoppelt, hält sie eine ausgehende, per Zertifikat abgesicherte MQTT-Verbindung zu Fleet Manager. Siehe [Drohne mit Fleet Manager koppeln](../uavcast-pro/fleet-pairing.mdx).
+
+## Was Sie damit tun können {#what-you-can-do-with-it}
+
+| Bereich | Funktion | Seite |
+|---|---|---|
+| Telemetrie | Erkennt Port und Baudrate des Flugcontrollers automatisch, leitet MAVLink an beliebig viele Bodenstationen weiter, optional mit Zielen nur zum Lesen | [Flugcontroller](../uavcast-pro/flight-controller/index.mdx), [Bodenstationen](../uavcast-pro/ground-stations/index.mdx) |
+| Video | Kameras per CSI (Raspberry Pi) und USB, zwei Kameras mit RC-Umschaltung oder Doppelstream, Audio, eigene GStreamer-Pipelines | [Kamera und Video](../uavcast-pro/camera/index.mdx) |
+| Aufnahme | Zeichnet Video und Telemetrie jedes Flugs auf der Drohne auf, mit einem Player zur Flugauswertung | [Aufnahmen](../uavcast-pro/camera/recordings.mdx) |
+| Flugkarte | Live-Karte, Cockpit-HUD, scharf und unscharf schalten, RTL und Loiter, Missionsplaner, MAVLink-Inspektor, Protokollanalyse | [Flugkarte](../uavcast-pro/flight-map/index.mdx) |
+| Verbindungen | 4G/LTE-Modems mit automatischem APN, das Fleet-Manager-VPN oder Ihr eigenes Tailscale- oder ZeroTier-Netz, Dynamisches DNS, Priorität für WLAN oder Modem | [Verbindungen](/uavcast-pro/connectivity/) |
+| RTK | NTRIP-Client, der RTCM3-Korrekturen an den Flugcontroller sendet | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
+| Eigene Daten | Sensoren und Skripte in MAVLink einbinden und grafisch darstellen | [Injektoren](../uavcast-pro/flight-controller/injectors.mdx), [Datenströme](../uavcast-pro/data-streams.mdx) |
+
+## Was Sie brauchen {#what-you-need}
+
+- Einen 64-Bit-Linux-Begleitcomputer (arm64 oder amd64). Raspberry Pi 3, 4, 5 und Zero 2 W sind die häufige Wahl. x86-Mini-PCs funktionieren ebenfalls, und ab UAVcast-Pro 6.5.3 auch NVIDIA Jetson, Orange Pi und andere arm64-Boards. Siehe [Hardware-Anforderungen](./hardware-requirements.mdx).
+- Einen MAVLink-Flugcontroller: ArduPilot oder PX4. Die Schaltflächen für Flugmodi folgen den Modusnamen von ArduPilot.
+- Eine UAVcast-Pro-Lizenz aus dem [UAVmatrix-Shop](https://uavmatrix.com/products/). Siehe [Lizenz und Aktivierung](./license-activation.mdx).
+- Für Flüge außerhalb der WLAN-Reichweite: ein 4G/LTE-Modem und eine Daten-SIM.
+
+## Nächste Schritte {#next-steps}
+
+<CardGrid>
+  <Card href="/get-started/quick-start/" title="Schnellstart" description="Vom frischen Raspberry Pi zu Telemetrie und Video in Mission Planner oder QGroundControl." />
+  <Card href="/get-started/installation/" title="UAVcast-Pro installieren" description="Ein Befehl auf Raspberry Pi OS, Debian oder Ubuntu (arm64 und amd64)." />
+  <Card href="/get-started/license-activation/" title="Lizenz aktivieren" description="Auf einem Gerät aktivieren, Geräteplätze prüfen und die Lizenz auf neue Hardware umziehen." />
+</CardGrid>

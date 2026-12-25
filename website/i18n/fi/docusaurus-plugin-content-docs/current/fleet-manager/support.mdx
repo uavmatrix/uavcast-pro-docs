@@ -1,0 +1,58 @@
+---
+title: "Fleet Managerin tuki - FleetBot ja tukipyynnöt"
+sidebar_label: "Tuki"
+description: "Hae apua Fleet Managerissa: kysy FleetBot-avustajalta, avaa tukipyyntö kuvakaappauksella, seuraa sen tilaa ja tarkista järjestelmän tila."
+sidebar_position: 15
+---
+
+# Tuki ja FleetBot
+
+Apu on yhden napsautuksen päässä jokaisella Fleet Managerin sivulla. Oikeassa alareunassa oleva pyöreä tukipainike avaa paneelin, jossa on kaksi välilehteä: **FleetBot** ja **Tukipyyntö**.
+
+## Kysy FleetBotilta {#ask-fleetbot}
+
+**FleetBot** on tekoälyavustaja, joka tuntee Fleet Managerin sivut ja toiminnot. Kysy siltä esimerkiksi ”Miten yhdistän toisen maa-aseman?”, ja se vastaa linkeillä oikealle sivulle.
+
+<Screenshot id="fleet-manager/support-bubble--fleetbot" alt="Tukipaneeli FleetBot-välilehdellä, kysymys ja vastaus, jossa on linkki Verkko-sivulle" caption="Tukipaneeli, FleetBot-välilehti. Vastaus kertoo, miten lisätään striimikytkentä, ja siinä on linkki sivulle Verkko → Striimikytkennät." />
+
+- Kirjoita kysymyksesi kenttään **Kysy FleetBotilta...** ja lähetä se.
+- Keskustelussa voi olla enintään 20 viestiä, joista kukin on enintään 2 000 merkkiä. Jos saavutat rajan, aloita uusi keskustelu.
+- FleetBot voi olla väärässä, erityisesti numeroiden kohdalla. Jos se on eri mieltä näistä ohjeista, ohjeet ratkaisevat.
+
+:::note Mitä FleetBot näkee
+FleetBot saa vain sen, minkä kirjoitat chatiin. Dronien tietoja se ei näe. Viestit lähetetään Anthropicin Claude-tekoälymallille, joka tuottaa vastauksen. Älä liitä chatiin todennusavaimia, salasanoja tai lisenssiavaimia.
+:::
+
+## Avaa tukipyyntö {#open-a-support-ticket}
+
+<Steps>
+
+1. Avaa tukipaneeli ja valitse välilehti **Tukipyyntö**.
+2. Valitse **Luokka**: **Vikailmoitus**, **Ominaisuustoive**, **Yleinen tiedustelu** tai **Kysymys**.
+3. Anna **Aihe** (5–200 merkkiä) ja **Viesti** (20–5 000 merkkiä). Kerro, mikä drone on kyseessä, mitä teit ja mitä odotit.
+4. Halutessasi lisää kuvakaappaus. **Kaappaa** ottaa kuvan näytöstä selaimesi kautta (valitset ikkunan itse), ja **Lähetä** liittää kuvatiedoston, enintään 5 Mt.
+5. Valitse **Lähetä tukipyyntö**.
+
+</Steps>
+
+<Screenshot id="fleet-manager/support-bubble--ticket" alt="Tukipaneeli Tukipyyntö-välilehdellä, jossa ovat luokka, aihe, viesti ja kuvakaappauskentät" caption="Tukipyyntö-välilehti täytettynä vikailmoituksena dronesta, joka on jumissa tilassa PARITUS. Kaappaa ja Lähetä ovat valinnaista kuvakaappausta varten." />
+
+Saat tukipyyntönumeron, esimerkiksi `SUP-7KQ2XA`. Fleet Manager tallentaa myös sivun, jolla olit, ja selaimesi, jotta tuki voi toistaa ongelman.
+
+:::tip Liitä lokit dronen ongelmiin
+Dronen puolen ongelmissa lokeista on eniten hyötyä. Tukipyyntöön voi liittää vain kuvan, joten lähetä UAVcast-Pron lokipaketti (ZIP-tiedosto, katso [Kerää lokit](../troubleshooting/collect-logs.mdx)) tai **Lataa lokit** -tiedosto dronen **Lokit**-välilehdeltä osoitteeseen **support@uavmatrix.com**. Laita aiheeseen tukipyyntösi numero, esimerkiksi `SUP-7KQ2XA`.
+:::
+
+## Seuraa tukipyyntöjäsi {#follow-your-tickets}
+
+**Asetukset → Tuki** listaa tukipyyntösi tiloineen: **Avoin**, **Käsittelyssä**, **Ratkaistu** tai **Suljettu**. Avaa pyyntö nähdäksesi tiedot ja liitetyn kuvakaappauksen. Valitse **Sulje tukipyyntö**, kun ongelmasi on ratkaistu. Voit luoda tukipyynnön myös siellä painikkeella **Luo tukipyyntö**.
+
+## Piilota tukipainike {#hide-the-support-button}
+
+Valitse paneelin yläreunan piilotuskuvake (**Piilota tukikupla**) tai kytke **Tukikeskustelun kupla** pois päältä kohdassa **Asetukset → Tuki**. Kytke se takaisin samasta kohdasta. Voit aina avata tukipyyntöjä kohdasta **Asetukset → Tuki**.
+
+## Muita tapoja saada apua {#other-ways-to-get-help}
+
+- **Järjestelmän tila:** **Järjestelmä → Tila** näyttää aktiiviset ja aiemmat häiriöt. Jos monta dronea menee offline-tilaan yhtä aikaa, tarkista se ensin. Katso [Tilamerkit ja ilmoitukset](./alerts-and-status.mdx#status-page).
+- **Sähköposti:** support@uavmatrix.com.
+- **Yhteisö:** [UAVmatrixin Discord](https://discord.gg/xwqMTXh).

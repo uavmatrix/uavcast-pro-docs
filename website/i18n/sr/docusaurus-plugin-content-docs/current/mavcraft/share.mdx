@@ -1,0 +1,99 @@
+---
+title: "MavCraft GCS link za deljenje: kako radi, šifrovanje i privatnost (GDPR)"
+description: "Kako radi link za deljenje u MavCraft GCS-u: šifrovanje od kraja do kraja na vašem računaru, relej UAVmatrix na view.uavmatrix.com koji ne može da čita vaše podatke, pregled samo za gledanje, isticanje linka i tačno šta se čuva, a šta ne (GDPR)."
+sidebar_position: 10
+sidebar_label: "Link za deljenje i privatnost"
+---
+
+# Link za deljenje i privatnost
+
+Panel **Deli** pravi privatni veb-link do vaše mape i vozila koja izaberete. Svako kome pošaljete link može da prati uživo u pregledaču, na telefonu ili računaru, bez instaliranja ičega. Niko ko gleda ne može ništa da kontroliše.
+
+Ova stranica objašnjava kako link radi, ko upravlja serverom kroz koji prolazi i tačno šta se čuva, a šta ne.
+
+## Pravljenje linka {#make-a-link}
+
+Otvorite karticu **Deli** na desnoj ivici prikaza Let i izaberite:
+
+- **Naslov:** prikazuje se na vrhu stranice.
+- **Vozila:** sva vozila, uključujući i ona koja se povežu kasnije, ili samo ona koja izaberete.
+- **Šta deliti:** položaj i putanja, visina i brzina, stanje, misija i geoograda, video i početni položaj. Početni položaj je podrazumevano isključen. Ono što ostavite isključeno se nikada ne šalje.
+- **Kvalitet videa:** Auto, Nizak, Srednji ili Visok.
+- **Link ističe posle:** 1, 4, 8 ili 24 sata. Možete da dodate sat dok delite, do ukupno 24 sata.
+- **Ljudi koji gledaju istovremeno:** podrazumevano 25, najviše 100.
+- **Nastavi deljenje posle ponovnog pokretanja MavCraft-a:** link se čuva u sistemskom skladištu ključeva na vašem računaru i vraća se kada se MavCraft ponovo pokrene. Bez toga, link ističe oko 10 minuta posle zatvaranja MavCraft-a. Uz to, oko 1 sat.
+
+Pritisnite **Počni deljenje**, pa kopirajte link ili prikažite njegov QR kod. **Prekini deljenje** odmah završava link za sve.
+
+## Kako radi {#how-it-works}
+
+![MavCraft šifruje prikaz na vašem računaru i šalje zaključane podatke UAVmatrix releju na view.uavmatrix.com. Relej ih prosleđuje pregledačima koji otvore link. Ključ putuje samo unutar linka koji sami pošaljete.](/img/mavcraft/share-how-it-works.svg)
+
+1. **MavCraft pravi tajnu** na vašem računaru: 22 nasumična znaka. Iz nje MavCraft izvodi dve stvari: **ID kanala**, koji releju kaže koji je ovo link, i **AES-256-GCM ključ**, koji zaključava podatke.
+2. **MavCraft šifruje sve na vašem računaru**: vozila, misiju, geoograde i video, pre nego što išta napusti računar.
+3. **Zaključani podaci idu UAVmatrix releju** na `view.uavmatrix.com`, koji ih prosleđuje svima koji gledaju taj link. Relej ima samo ID kanala. Nikada nema ključ, pa ne može da čita položaje, nazive, video ni bilo šta drugo što delite.
+4. **Link šaljete sami**, ćaskanjem, e-poštom ili QR kodom. Izgleda ovako: `https://view.uavmatrix.com/#…`. Ključ je u delu posle `#`. Pregledači taj deo nikada ne šalju serveru, pa ključ ne stiže do releja, Cloudflare-a ni bilo koga između.
+5. **Pregledač otključava podatke** ključem iz linka i prikazuje mapu, vozila i video.
+
+### Samo pregled {#view-only}
+
+Pregledač gledaoca može da pošalje nazad samo jednu stvar: keep-alive signal. Kroz link za deljenje nema načina da se šalju komande, menjaju podešavanja ili dođe do vozila. MavCraft sam zna samo koliko ljudi gleda i kada link ističe.
+
+### Isticanje linka {#links-end}
+
+Link ističe kada pritisnete **Prekini deljenje**, kada istekne vreme (najviše 24 sata), ili kada je MavCraft zatvoren 10 minuta (1 sat uz **Nastavi deljenje posle ponovnog pokretanja MavCraft-a**). Posle toga stranica kaže da je link istekao. Istekli link ne može ponovo da se otvori niti da ga iko vrati, pa napravite novi link ako želite ponovo da delite.
+
+### Ko upravlja relejom {#who-runs-the-relay}
+
+Relej vodi **UAVmatrix**, a njime upravlja **Kodea Solutions Egeland ENK** (Norveška, matični broj 911 782 162). Radi na serveru koji se iznajmljuje od **Hetzner Online GmbH**, a ispred njega je **Cloudflare** radi zaštite od napada. Cloudflare i Hetzner vide samo šifrovane podatke za deljenje, isto kao i relej.
+
+Relej je deo usluge UAVmatrix. Sam MavCraft je besplatan i otvorenog koda, a kod za šifrovanje je u javnom [MavCraft repozitorijumu](https://github.com/uavmatrix/mavcraft) (`crates/mavcraft-share`).
+
+## Privatnost i GDPR {#privacy-and-gdpr}
+
+Napravili smo link za deljenje tako da **ne možemo da vidimo šta delite**. Ne čuvamo nikakve lične podatke o osobi koja deli niti o ljudima koji gledaju. Da bismo vodili uslugu i štitili je od zloupotrebe, relej ipak obrađuje malu količinu tehničkih podataka, koji su ovde navedeni u celini.
+
+### Šta relej ne može da vidi {#what-the-relay-cant-see}
+
+- Položaje vozila, putanje, visine, nazive, misije, geoograde, početni položaj ili video. Ovo je šifrovano ključem koji mi nikada nemamo.
+- Ključ linka ili ceo link.
+- Naslov deljenja.
+
+### Šta relej čuva dok je link otvoren {#what-the-relay-keeps-while-a-link-is-open}
+
+- **ID kanala** svakog otvorenog linka, heš tajnog tokena koji MavCraft koristi za upravljanje njime, kada je napravljen, kada ističe i ograničenje gledalaca. Ovo se čuva na disku servera (`shares.json`) samo da bi otvoreni linkovi nastavili da rade ako se relej ponovo pokrene. Ne sadrži ključ niti bilo šta o vama. Briše se kada link istekne.
+- **ID isteklog linka** do 25 sati posle isticanja, da niko ne bi mogao da otvori novi link sa istim ID-jem. Zatim se briše.
+- **Najnoviji šifrovani podatak** svake vrste (vozila, misija, putanje), samo u memoriji, da onaj ko otvori link odmah vidi mapu. I dalje je šifrovan, a nestaje kada link istekne.
+- **IP adrese, samo u memoriji,** da se ograniči koliko linkova jedna adresa može da napravi za sat i koliko prikaza jedna adresa može da ima otvorenih. Nikada se ne upisuju na disk ni u dnevnike, a zaboravljaju se kada se prikaz zatvori ili posle sata.
+
+### Anonimni brojači korišćenja {#anonymous-usage-counts}
+
+Relej vodi **brojače po danu**, bez ičega što identifikuje osobu, link ili IP adresu. Oni nam pomažu da vidimo da li se funkcija koristi i da li dobro radi:
+
+- Napravljeni linkovi, gledani linkovi, koliko puta je link otvoren, najveći broj ljudi koji su istovremeno gledali i koliko su linkovi trajali.
+- Kako su linkovi prestali (zaustavljeni, istekli ili kada je MavCraft zatvoren).
+- Verzija MavCraft-a i operativni sistem pošiljaoca (na primer `0.2.30`, `windows`).
+- **Država** pošiljaoca i svakog gledaoca, kao dva slova (na primer `NO`). Dolazi iz zaglavlja države koje šalje Cloudflare. Sama IP adresa se ne čuva.
+- **Tip uređaja** gledaoca (telefon, tablet ili računar) i **pregledač** (Chrome, Edge, Safari, Firefox ili drugi), iz User-Agent podatka pregledača. Sam User-Agent se ne čuva.
+- Da li je video deljen i gledan, i koliko je šifrovanih podataka prosleđeno.
+
+Ovi brojači se čuvaju **400 dana**, a zatim se brišu. Pošto su to samo zbirovi po danu, ne mogu da se povežu sa vama ili sa linkom.
+
+### Šta se ne čuva {#what-isnt-kept}
+
+- **Nema dnevnika pristupa.** Beleženje pristupa veb serveru je isključeno za `view.uavmatrix.com`.
+- **Nema kolačića i nema skripti za praćenje** na stranici za gledanje. Ona pamti samo vaš izbor svetle ili tamne mape u vašem pregledaču (lokalno skladište).
+- **Nema naloga.** Ne prijavljujete se da biste delili ili gledali.
+
+### Druge usluge koje su uključene {#other-services-involved}
+
+- **Cloudflare** upravlja vezom sa `view.uavmatrix.com` i vidi IP adresu posetioca, kao i kod svakog sajta iza Cloudflare-a. Vidi samo šifrovane podatke za deljenje. Pogledajte [politiku privatnosti kompanije Cloudflare](https://www.cloudflare.com/privacypolicy/).
+- **Pločice mape** na stranici za gledanje učitavaju se sa [OpenFreeMap](https://openfreemap.org/), direktno iz pregledača gledaoca. Kao i svaka usluga mapa, vidi IP adresu gledaoca i koji deo mape se prikazuje.
+
+### Vaša prava {#your-rights}
+
+Pravni osnov za gore navedene tehničke podatke je naš legitimni interes da vodimo ispravnu i bezbednu uslugu (GDPR, član 6(1)(f)). Pošto ne čuvamo lične podatke o pošiljaocima ili gledaocima, obično nema ničega što bismo mogli da potražimo, ispravimo ili obrišemo u vezi sa vama. Ako imate pitanja, javite nam se na [uavmatrix@uavmatrix.com](mailto:uavmatrix@uavmatrix.com) ili pročitajte [politiku privatnosti UAVmatrix](https://uavmatrix.com/privacy-policy).
+
+### Držite link privatnim {#keep-your-link-private}
+
+Svako ko ima link može da gleda dok ne istekne, zato ga delite samo sa ljudima kojima verujete. Ako link stigne do pogrešne osobe, pritisnite **Prekini deljenje** i napravite novi.

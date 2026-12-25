@@ -1,0 +1,90 @@
+---
+title: "Licenciu UAVcast-Pro sa nedarí aktivovať"
+sidebar_label: "Licenciu sa nedarí aktivovať"
+description: "Oprava chýb Neplatný licenčný kľúč, Dosiahnutý maximálny počet aktivácií a Aktivácia licencie zlyhala v UAVcast-Pro: kľúč, internet, voľné sloty a vymenený hardvér."
+sidebar_position: 7
+---
+
+# Licenciu UAVcast-Pro sa nedarí aktivovať
+
+Kľúč zadáte v **Aplikácia → Správa licencií**, kliknete na **Overiť** a namiesto **Licencia bola úspešne aktivovaná** dostanete chybu. Kým na tomto zariadení nie je aktívna licencia, každá stránka vás vráti na **Aplikácia**.
+
+<BuyLicense />
+
+<Screenshot id="uavcast-pro/application--license-activated" alt="Stránka Aplikácia so Správou licencií, poľom licenčného kľúča, Podrobnosťami licencie a tabuľkou Aktivované zariadenia" caption="Aplikácia → Správa licencií na aktivovanom zariadení: Podrobnosti licencie a tabuľka Aktivované zariadenia, pričom toto zariadenie je označené ako Aktuálne." />
+
+<SymptomTable rows={[
+  {symptom: 'Neplatný licenčný kľúč alebo neplatný formát kľúča', cause: 'Preklep, medzery alebo kľúč pre iný produkt', start: '#check-1'},
+  {symptom: 'Dosiahnutý maximálny počet aktivácií', cause: 'Všetky sloty zariadení na kľúči sú obsadené', start: '#check-2'},
+  {symptom: 'Fungovalo predtým, po novej SD karte alebo doske sa pýta znova', cause: 'Zariadenie sa považuje za nové', start: '#check-3'},
+  {symptom: 'Aktivácia licencie zlyhala alebo sa nič nestane', cause: 'Žiadny internet alebo zlý čas na zariadení', start: '#check-4'},
+  {symptom: 'Nedá sa pripojiť k licenčnej službe', cause: 'Služba UAVcast-Pro na pozadí nebeží', start: '#check-5'},
+  {symptom: 'Stav licencie: Vypršaná', cause: 'Licencia na určitý čas sa vyčerpala', start: '#check-6'},
+]} />
+
+## Kontrola 1: Samotný kľúč {/* #check-1 */}
+
+<Steps>
+
+1. Skopírujte kľúč z e-mailu s objednávkou alebo z účtu na [uavmatrix.com](https://uavmatrix.com) a vložte ho do poľa **Licenčný kľúč**. Písanie ručne je najčastejší zdroj chýb.
+2. Uistite sa, že pred kľúčom ani za ním nie sú medzery.
+3. Kliknite na **Overiť**.
+
+</Steps>
+
+## Kontrola 2: Uvoľnite slot pre zariadenie {/* #check-2 */}
+
+Každá licencia povoľuje pevný počet zariadení (**Povolené zariadenia**). Keď je **Zostávajúce zariadenia** 0, aktivácia zlyhá s hlásením **Dosiahnutý maximálny počet aktivácií. Najprv deaktivujte iné zariadenie alebo si zakúpte vyššiu licenciu.**
+
+<Steps>
+
+1. Na ľubovoľnom zariadení, kde je licencia aktívna, otvorte **Aplikácia → Správa licencií → Aktivované zariadenia**.
+2. Nájdite zariadenie, ktoré už nepoužívate, a kliknite na **Zrušiť registráciu**. Slot sa uvoľní hneď.
+3. Aktivujte nové zariadenie.
+
+</Steps>
+
+Ak sa nedostanete k žiadnemu aktivovanému zariadeniu, kontaktujte **support@uavmatrix.com** s licenčným kľúčom a slot vám uvoľnia. Ak chcete pridať sloty, dokúpte zariadenia k licencii na [uavmatrix.com](https://uavmatrix.com).
+
+## Kontrola 3: Vymenili ste SD kartu alebo dosku {/* #check-3 */}
+
+Licencia je viazaná na hardvér vrátane úložného média. Nová SD karta, nový SSD alebo nová doska sa počíta ako nové zariadenie a zaberie nový slot. Starý záznam zrušte v **Aktivované zariadenia** pred presunom alebo po ňom, ako v kontrole 2. **Licencia je na tomto zariadení už aktivovaná** nie je chyba: kľúč bol na tomto zariadení už aktívny.
+
+## Kontrola 4: Internet a čas {/* #check-4 */}
+
+Aktivácia kontaktuje licenčný server UAVmatrix cez HTTPS (port 443), takže zariadenie v tom okamihu potrebuje funkčný internet.
+
+<Steps>
+
+1. Na zariadení spustite `curl -I https://uavmatrix.com`. Mali by ste dostať odpoveď HTTP, nie časový limit.
+2. Ak používate mobilný modem, skontrolujte, či skutočne má internet: [Modem bez internetu](./modem-no-internet.mdx).
+3. Skontrolujte dátum príkazom `date`. Zariadenie so zlými hodinami nedokáže otvoriť HTTPS spojenia. Dosky bez reálneho hodinového obvodu nastavia čas z internetu až po štarte, takže počkajte minútu po štarte a skúste znova.
+
+</Steps>
+
+## Kontrola 5: Nedá sa pripojiť k licenčnej službe {/* #check-5 */}
+
+Toto hlásenie znamená, že webové rozhranie sa nedostane k službe UAVcast-Pro na pozadí, nie k internetu. Reštartujte ju a skúste znova:
+
+```bash
+sudo systemctl restart uavcast-factory
+sudo systemctl status uavcast-factory
+```
+
+Ak nezostane v stave **active (running)**, [zozbierajte záznamy](./collect-logs.mdx) s vybratou položkou **Správa licencií**.
+
+## Kontrola 6: Vypršaná licencia {/* #check-6 */}
+
+Podrobnosti licencie zobrazujú **Stav licencie:** a **Dátum vypršania:**. Vypršanú licenciu treba predĺžiť na [uavmatrix.com](https://uavmatrix.com).
+
+:::note 64-bitový operačný systém
+UAVcast-Pro v6 beží iba na 64-bitovom systéme. Ak ste sa dostali až sem, systém je v poriadku; na 32-bitovom systéme inštalátor už skončí s hlásením *No installation candidate*.
+:::
+
+## Stále to nefunguje? {#still-failing}
+
+[Stiahnite záznamy](./collect-logs.mdx) s vybratou položkou **Správa licencií**. Obsahujú odpoveď licenčného servera, napríklad `code 550` pri chýbajúcich slotoch. Pošlite ich na **support@uavmatrix.com** spolu s prvými a poslednými štyrmi znakmi vášho kľúča.
+
+Používate Fleet Manager? Licencia, ktorá sa aktivuje v poriadku, môže byť pri párovaní stále odmietnutá. Pozrite si [Párovací kód je neplatný alebo vypršal](./pairing-code-invalid.mdx).
+
+Súvisiace: [Aktivácia licencie](../get-started/license-activation.mdx)

@@ -1,0 +1,34 @@
+---
+title: "Guides UAVcast-Pro et Fleet Manager"
+description: "Guides pas à pas pour UAVcast-Pro : voler en 4G, accès à distance par VPN, plusieurs stations au sol, RTK par NTRIP, deux caméras et intégration d’une flotte."
+sidebar_position: 1
+---
+
+# Guides
+
+Des procédures complètes qui combinent plusieurs fonctions pour accomplir une vraie mission. Chaque guide indique dès le début ce dont vous avez besoin et se termine par une vérification de son bon fonctionnement.
+
+## Connectivité {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="Vol hors vue en 4G avec le VPN de Fleet Manager" description="Modem, VPN Fleet Manager, télémétrie et vidéo vers QGroundControl ou Mission Planner." />
+  <Card href="/guides/remote-access-tailscale/" title="Accès à distance au drone en 4G avec Tailscale" description="Atteignez le drone sur votre tailnet par LTE, sans redirection de port." />
+  <Card href="/guides/multiple-ground-stations/" title="Diffuser MAVLink et vidéo vers plusieurs stations au sol" description="Pilote, opérateur de charge utile et observateurs en lecture seule sur un même drone." />
+</CardGrid>
+
+## Positionnement et vidéo {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="RTK en 4G avec un serveur NTRIP" description="Corrections RTCM3 d’un serveur vers le contrôleur de vol pour le RTK fixed." />
+  <Card href="/guides/dual-camera-rc-switching/" title="Deux caméras : changement par RC ou double flux" description="Changez de caméra depuis l’émetteur, ou diffusez les deux à la fois." />
+  <Card href="/uavcast-pro/ground-stations/" title="Recevoir la vidéo dans votre station au sol" description="Mission Planner, QGroundControl, GStreamer sous Windows, Linux et macOS, Android, VLC et RTSP." />
+  <Card href="/guides/recording-flight-review/" title="Enregistrer les vols et les analyser avec la télémétrie" description="Vidéo et télémétrie enregistrées sur le drone, rejouées sur une même chronologie." />
+</CardGrid>
+
+## Flottes {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="Intégrer une flotte de drones avec Fleet Manager" description="Licences, nommage, appairage, VPN de l’organisation et affectations de flux pour 20 drones et plus." />
+</CardGrid>
+
+Un problème ? Commencez par le [Dépannage](../troubleshooting/index.mdx).

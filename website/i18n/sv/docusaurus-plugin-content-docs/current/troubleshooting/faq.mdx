@@ -1,0 +1,106 @@
+---
+title: "Vanliga frågor om UAVcast-Pro"
+sidebar_label: FAQ
+description: "Korta svar om UAVcast-Pro-hårdvara, LTE-modem, markstationer, portar, användning offline, licensiering, uppdateringar, inspelning och parkoppling i Fleet Manager."
+sidebar_position: 17
+---
+
+# Vanliga frågor
+
+## Hårdvara och uppsättning {#hardware-and-setup}
+
+### Behöver jag ett LTE-modem? {#do-i-need-an-lte-modem}
+
+Nej. UAVcast-Pro fungerar över alla IP-anslutningar: 4G/LTE, Wi-Fi eller Ethernet. Ett modem gör att du kan flyga utanför Wi-Fi-räckvidd. Många användare testar på Wi-Fi och byter till modemet innan flygningen under **Nätverk → Nätverksprioritet → Modemprioritet (utomhusläge)**.
+
+### Vilka datorer kan köra UAVcast-Pro? {#which-computers-can-run-uavcast-pro}
+
+Alla 64-bitars Linux-kort eller datorer med arm64 eller amd64 som kör Raspberry Pi OS, Debian eller Ubuntu: Raspberry Pi Zero 2 W, 3, 4 och 5, NVIDIA Jetson, Orange Pi och x86-minidatorer. En Raspberry Pi 4 eller 5 är det bekväma valet för video. Se [Stödd hårdvara](../reference/supported-hardware.mdx).
+
+### Vilka flygkontroller stöds? {#which-flight-controllers-are-supported}
+
+Alla flygkontroller som pratar MAVLink över USB eller en TELEM-port: ArduPilot (Copter, Plane, Rover, VTOL och de andra farkostypen) och PX4, på kort i Pixhawk- och Cube-familjen, Matek och liknande. Telemetri, video och vidarebefordran till markstationer fungerar med alla. Knapparna för flygläge i Flygkartan och i Fleet Manager använder ArduPilots lägesnamn. Med PX4 byter du läge från markstationen.
+
+### Kan jag ansluta via flygkontrollens USB-port? {#can-i-connect-over-the-flight-controllers-usb-port}
+
+Ja, och det är det enklaste alternativet: anslut den och låt **Port** stå på **Automatisk**. Använd en kort kabel som klarar data. Se [Ingen MAVLink-heartbeat](./no-mavlink-heartbeat.mdx) om den inte hittas.
+
+## Markstationer och nätverk {#ground-stations-and-network}
+
+### Vilka markstationer fungerar? {#which-ground-stations-work}
+
+All programvara som tar emot MAVLink över UDP, till exempel QGroundControl, Mission Planner och MAVProxy. Video är H.264 över RTP/UDP, och det spelas upp direkt i QGroundControl och Mission Planner. GStreamer och VLC fungerar också: se [Markstationer och video](../uavcast-pro/ground-stations/index.mdx).
+
+### Kan flera markstationer titta samtidigt? {#can-several-ground-stations-watch-at-the-same-time}
+
+Ja. Lägg till ett mål per dator under **Markstationer**, var och en med egna reglage för video och telemetri. Använd **Endast läsning** för stationer som bara ska titta. Se [Strömma till flera markstationer](../guides/multiple-ground-stations.mdx).
+
+### Vilka portar använder UAVcast-Pro? {#which-ports-does-uavcast-pro-use}
+
+Som standard går telemetrin till UDP **14550** och videon till UDP **5600** på varje markstation. En andra kamera använder videoporten + 1 och ljudet videoporten + 2. Webbgränssnittet finns på port **80**. Hela listan finns i [Portar och protokoll](../reference/ports-and-protocols.mdx).
+
+### Behöver jag portvidarebefordran i min router? {#do-i-need-port-forwarding-on-my-router}
+
+Nej. Över 4G placerar du drönaren och markstationen på samma VPN: Fleet Managers VPN (ingår i din licens), eller ditt eget Tailscale- eller ZeroTier-nätverk. Drönaren skickar telemetri och video till markstationens VPN-adress. Se [Flyga bortom synhåll över 4G](../guides/bvlos-4g.mdx).
+
+### Kan jag fortfarande ansluta över TCP 5760? {#can-i-still-connect-over-tcp-5760}
+
+Nej. Från och med v6.5.0 är TCP 5760 stängd, så bara de markstationer du lägger till får data. Lägg till din dator som mål och använd UDP.
+
+### Fungerar det utan internet? {#does-it-work-without-internet}
+
+Ja. Länken till flygkontrollen, telemetrin och videon startar direkt vid strömpåslag utan att vänta på internet, så ett lokalt Wi-Fi-nätverk eller en radiolänk fungerar. För att aktivera licensen behövs internet en gång. Efter det inaktiverar inte en misslyckad licenskontroll på grund av tappad anslutning enheten.
+
+## Licens och konto {#license-and-account}
+
+<BuyLicense />
+
+### Min licens aktiveras inte. Vad gör jag nu? {#my-license-wont-activate-what-now}
+
+Se [Licensen aktiveras inte](./license-activation-failed.mdx). De vanligaste orsakerna är en felskriven nyckel, ingen ledig enhetsplats eller inget internet på enheten.
+
+### Vad händer när min licens går ut? {#what-happens-when-my-license-expires}
+
+UAVcast-Pro låses: webbgränssnittet öppnar bara **Applikation**, och telemetri, video och de andra tjänsterna stoppas tills du förnyar. Förnya i butiken före utgångsdatumet och validera sedan nyckeln på drönaren. Se [När en licens går ut](../get-started/license-activation.mdx#when-a-license-expires).
+
+### Ingår Fleet Manager i min licens? {#is-fleet-manager-included-with-my-license}
+
+Ja. Fleet Manager, inklusive dess VPN, ingår i din UAVcast-Pro-licens utan extra kostnad.
+
+### Jag bytte SD-kort. Behöver jag en ny licens? {#i-replaced-the-sd-card-do-i-need-a-new-license}
+
+Nej, men enheten räknas som ny och tar en plats. Avregistrera den gamla posten under **Applikation → Licenshantering → Aktiverade enheter**.
+
+### Är Fleet Manager en separat produkt? {#is-fleet-manager-a-separate-product}
+
+Fleet Manager är en webbinstrumentpanel från UAVmatrix för att hantera många drönare på [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com). Den ingår i din UAVcast-Pro-licens. Du loggar in med ditt uavmatrix.com-konto, och varje drönare du parkopplar behöver en aktiv UAVcast-Pro-licens som ägs av en medlem i din organisation. Se [Fleet Manager](../fleet-manager/index.mdx).
+
+### Hur parkopplar jag en drönare med Fleet Manager? {#how-do-i-pair-a-drone-with-fleet-manager}
+
+I UAVcast-Pro öppnar du **Flotthantering** och trycker på **Anslut till Fleet Manager**. Ange den 8-siffriga koden i Fleet Manager under **Flotta → Parkoppla enhet** inom 5 minuter. Se [Parkoppla din första drönare](../fleet-manager/pair-uav.mdx) och, om det inte fungerar, [Parkopplingskoden är ogiltig eller har gått ut](./pairing-code-invalid.mdx).
+
+## Uppdateringar och data {#updates-and-data}
+
+### Hur uppdaterar jag UAVcast-Pro? {#how-do-i-update-uavcast-pro}
+
+Gå till **Applikation → Uppdatera applikation**, välj en version under **Välj version att uppdatera** och tryck på **Uppdatera nu**. Om kortet visar **Omstart väntar** trycker du på **Starta om nu**. Du kan också köra installationsprogrammet igen.
+
+### Kan jag importera inställningar från v4 eller v5? {#can-i-import-settings-from-v4-or-v5}
+
+Nej. v6 använder en ny databas, så ställ in den igen efter en ny installation. Inom v6 använder du **Applikation → Databas → Säkerhetskopiera databasen** och **Återställ databasen** för att flytta inställningar mellan installationer.
+
+### Kan UAVcast-Pro spela in video? {#can-uavcast-pro-record-video}
+
+Ja, från och med v6.5.1. Den spelar in kamera 1 och 2 från flygkartan, eller automatiskt medan drönaren är armerad, tillsammans med en telemetrilogg. Se [Spela in flygningar och granska dem](../guides/recording-flight-review.mdx).
+
+### Var sparar UAVcast-Pro sina filer? {#where-does-uavcast-pro-keep-its-files}
+
+Under `/opt/uavcast-pro`: databasen `uavcast.db`, `logs/`, `recordings/` och `missions/`. Se [Tjänster och filer](../reference/services-and-files.mdx).
+
+### Jag har glömt administratörslösenordet. {#i-forgot-the-admin-password}
+
+Det finns ingen återställning av lösenord i webbgränssnittet. En annan administratör kan ta bort din användare under **Användare** och skapa den igen. Om du var den enda administratören kan du inte återställa själv: kontakta **support@uavmatrix.com** med de uppgifter som listas i [Glömt administratörslösenordet](../uavcast-pro/users.mdx#forgot-the-admin-password).
+
+### Var får jag hjälp? {#where-do-i-get-help}
+
+Samla in loggarna enligt [Samla in loggar till support](./collect-logs.mdx) och skicka e-post till **support@uavmatrix.com**, eller fråga på [UAVmatrix Discord](https://discord.gg/xwqMTXh).

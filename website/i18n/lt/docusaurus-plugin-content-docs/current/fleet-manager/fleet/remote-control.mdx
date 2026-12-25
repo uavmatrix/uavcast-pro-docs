@@ -1,0 +1,67 @@
+---
+title: "Nuotolinis drono valdymas: skrydžio režimai, armavimas, misijos"
+sidebar_label: "Nuotolinis valdymas"
+description: "Keiskite skrydžio režimus, armuokite arba disarmuokite, vykdykite misijas ir pradėkite kalibravimą prieš skrydį iš Fleet Manager drono valdymo skydelio, su saugos patikromis."
+sidebar_position: 3
+---
+
+# Nuotolinis valdymas
+
+**Drono valdymo skydelis** siunčia komandas skrydžio valdikliui per UAVcast-Pro, naudodamas šifruotą Fleet Manager ryšį. Jis veikia per bet kokį interneto ryšį, kurį turi dronas, įskaitant 4G, ir nereikalauja VPN.
+
+Atidarykite jį mygtuku **Operacijos** [Parko](./index.mdx) kortelėje arba mygtuku **Valdymas** drono iššokančiajame lange [Parko žemėlapyje](../map/index.mdx). Žemėlapyje valdymo skydelyje dar yra skirtukai **Terminalas** ir **Žurnalai**.
+
+<Screenshot id="fleet-manager/control-panel" alt="Drono valdymo skydelis su stulpeliais Skrydžio režimas, Misija ir Veiksmai armuotam ketursraigčiui" caption="Drono valdymo skydelis armuotam ketursraigčiui LOITER režime: Skrydžio režimas su mygtukais RTL, Ratas ir Loiter, Misija su pasirinkta 18 maršruto taškų apžvalgos misija ir Veiksmai su mygtukais Armuoti ir Disarmuoti." />
+
+Komandas gali siųsti tik **savininkai** ir **administratoriai**. Žr. [Vaidmenys ir leidimai](../team/roles-and-permissions.mdx).
+
+:::danger Nuotolinės komandos valdo tikrus orlaivius
+Komanda iš Fleet Manager veikia orlaivį taip, lyg ją būtų išsiuntusi antžeminė stotis. Kiekvieną skrydį turi valdyti pilotas su antžeminės stoties arba RC siųstuvu, laikykitės vietinių nuotolinių ir BVLOS skrydžių taisyklių ir laikykite Fleet Manager priežiūros ir dispečerio įrankiu, o ne vienintele ryšio priemone.
+:::
+
+## Antraštė {#header}
+
+Antraštėje rodoma drono būsena, **ARMUOTA** ir **FAILSAFE** žymos, **GCS failsafe** ženklelis, spalvos parinkiklis žemėlapyje (**Keisti spalvą žemėlapyje**, su **Atkurti automatinę**) ir **Išsamiau** nuoroda į [drono puslapį](./uav-details.mdx).
+
+Jei skrydžio valdiklio GCS failsafe išjungtas, skydelyje rodomas įspėjimas: **GCS failsafe neįjungtas. Be GCS failsafe, orlaivis negrįš į paleidimo tašką, jei prarado ryšį su antžemine stotimi.** Failsafe nustatykite antžeminės stoties programoje (ArduPilot parametras `FS_GCS_ENABLE`) prieš skrendant už vizualaus matomumo ribų.
+
+## Skrydžio režimas {#flight-mode}
+
+Pasirinkite režimą išskleidžiamajame sąraše arba naudokite greituosius mygtukus **RTL**, **Ratas** ir **Loiter** (**Hold** roveriuose). Kiekvienas režimo keitimas reikalauja patvirtinimo, o kuo režimas pavojingesnis, tuo griežtesnis patikrinimas:
+
+| Patvirtinimas | Režimai |
+|---|---|
+| Paprastas **Pakeisti į *REŽIMĄ*?** | STABILIZE, ALT_HOLD, LOITER, POSHOLD, BRAKE, FLOWHOLD, HOLD, FBWA, FBWB, CRUISE, QHOVER, QLOITER, QSTABILIZE |
+| Patvirtinimas su režimo veikimo aprašymu | AUTO, GUIDED, RTL, SMART_RTL, CIRCLE, FOLLOW, ZIGZAG, QRTL, TAKEOFF, AVOID_ADSB, ACRO, MANUAL |
+| Patvirtinimui įveskite režimo pavadinimą | LAND, SPORT, AUTOTUNE, FLIP, DRIFT, THROW, QLAND, QACRO, AUTOROTATE |
+
+<Screenshot id="fleet-manager/control-panel--mode-confirm" alt="Režimo keitimo patvirtinimo langas, kuriame prašoma įvesti LAND patvirtinimui" caption="Patvirtinimas režimui LAND, kurį reikia įvesti, kad patvirtintumėte." />
+
+Režimų sąrašai yra ArduPilot (Copter, Plane, Rover ir Sub). Jei skrydžio valdiklis yra PX4, režimus keiskite antžeminės stoties programa.
+
+## Misija {#mission}
+
+Vykdo [misijas](../missions.mdx), įrašytas jūsų organizacijoje:
+
+- **Pasirinkite misiją** parenka įrašytą misiją. Skaitiklis rodo dabartinį ir bendrą maršruto tašką, pavyzdžiui `3/18`, arba **Nėra**.
+- **Pradėti** pirmiausia nuskaito misiją drone ir palygina ją su pasirinkta. Jei jos skiriasi, rodomas pranešimas **Misija neįkelta į droną** ir pasiūlo mygtuką **Įkelti ir pradėti**.
+- **Sustabdyti**, **Nuskaityti** (gauti misiją iš drono) ir **Išvalyti**.
+
+Kiekvienas veiksmas reikalauja patvirtinimo.
+
+## Veiksmai {#actions}
+
+- **Armuoti** ir **Disarmuoti**. Armavimo lange rodoma: **Dronas bus armuotas. Prieš armuodami įsitikinkite, kad visi žmonės pasitraukę nuo propelerių.** Pažymėkite **Priverstinis armavimas (apeiti patikras prieš armavimą)** tik bandymų stende: taip praleidžiamos patikros, kurios sustabdo nesaugų pakilimą.
+- **Pasirinkite veiksmą... → Kalibravimas prieš skrydį** kalibruoja giroskopą ir nulygina akselerometrą. Laikykite aparatą visiškai nejudantį ant lygaus paviršiaus, tada pasirinkite **Pradėti kalibravimą**.
+
+<Screenshot id="fleet-manager/control-panel--arm-confirm" alt="Armavimo patvirtinimo langas su perspėjimu apie propelerius ir žymimuoju langeliu Priverstinis armavimas" caption="Armavimo langas su perspėjimu apie propelerius ir nepažymėtu langeliu Priverstinis armavimas (apeiti patikras prieš armavimą)." />
+
+Armavimui, disarmavimui ir kalibravimui prieš skrydį drone reikia UAVcast-Pro **6.3.0_rc13** ar naujesnės versijos. Senesnėse versijose skydelyje rodoma **Reikia atnaujinti UAVcast**. Žr. [Atnaujinimas](../../get-started/updating.mdx).
+
+## Kai komanda neįvykdoma {#when-a-command-doesnt-go-through}
+
+- Dronas turi būti prisijungęs. Komandos neprisijungusiam dronui nepavyksta.
+- Fleet Manager laukia, kol dronas patvirtins kiekvieną komandą. Jei skrydžio valdiklis atsisako, pavyzdžiui, kai bandoma armuoti, o patikros prieš armavimą nepraeina, klaida rodoma skydelyje ir drono būsenos pranešimuose.
+- Skrydžio valdiklio pranešimai (patikrų prieš armavimą klaidos, režimų keitimai) rodomi drono iššokančiajame lange žemėlapyje ir skirtuke [Žurnalai](./uav-details.mdx#logs).
+
+Telefono ekranams skirtą rodinį žr. [Supaprastintas rodinys](../lite-view.mdx).

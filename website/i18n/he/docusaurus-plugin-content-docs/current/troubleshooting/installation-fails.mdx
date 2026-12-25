@@ -1,0 +1,68 @@
+---
+title: "כשל בהתקנה של UAVcast-Pro"
+description: "תיקון שגיאות של תוכנית ההתקנה של UAVcast-Pro, כמו No installation candidate found או failed dependencies: בדיקת מערכת 64 סיביות, אינטרנט, דיסק ויומן ההתקנה."
+sidebar_position: 10
+---
+
+# כשל בהתקנה
+
+הרצתם את `curl -fsSL https://install.uavmatrix.com | sudo bash` והתהליך נעצר עם שגיאה, נתקע, או הסתיים בלי ממשק ווב תקין.
+
+<SymptomTable rows={[
+  {symptom: 'No installation candidate for … found!', cause: 'מערכת 32 סיביות או ארכיטקטורה לא נתמכת', start: '#check-1'},
+  {symptom: 'Failed to update package lists, or Failed to install dependencies', cause: 'אין אינטרנט, או הגדרת apt פגומה', start: '#check-2'},
+  {symptom: 'נתקע זמן רב ב-Pi Zero 2 W', cause: 'זיכרון מועט ואחסון איטי', start: '#check-3'},
+  {symptom: 'Service failed to start', cause: 'רכיב לא הצליח לעלות אחרי ההתקנה', start: '#check-4'},
+]} />
+
+## בדיקה 1: מערכת הפעלה 64 סיביות {/* #check-1 */}
+
+UAVcast-Pro v6 דורש מערכת 64 סיביות: arm64 או amd64 (מחשבי x86). ב-arm64, לוחות שאינם Raspberry Pi (Jetson ולוחות ARM אחרים) דורשים UAVcast-Pro 6.5.3 ומעלה. תוכניות התקנה ישנות יותר נעצרות עם *Device is not a Raspberry Pi*.
+
+```bash
+dpkg --print-architecture   # חייב להחזיר arm64 או amd64
+uname -m                    # aarch64 או x86_64
+```
+
+אם אתם רואים `armhf`, `armv7l` או `i686`, המערכת שלכם 32 סיביות. צרבו את **Raspberry Pi OS (64-bit)** בעזרת Raspberry Pi Imager, ואז התקינו שוב. המערכות הנתמכות הן Raspberry Pi OS, Debian ו-Ubuntu; ראו [חומרה נתמכת](../reference/supported-hardware.mdx).
+
+## בדיקה 2: אינטרנט ו-apt {/* #check-2 */}
+
+תוכנית ההתקנה מורידה את UAVcast-Pro וחבילות מערכת, ומתקינה את ZeroTier ו-Tailscale.
+
+<Steps>
+
+1. בדקו גישה לאינטרנט: `curl -I https://install.uavmatrix.com`.
+2. הריצו ידנית את `sudo apt update` ותקנו כל שגיאה שהוא מציג, למשל מאגר של צד שלישי עם מפתח שפג תוקפו.
+3. הריצו את תוכנית ההתקנה שוב. אפשר להריץ אותה יותר מפעם אחת בבטחה.
+
+</Steps>
+
+## בדיקה 3: לוחות עם הספק נמוך {/* #check-3 */}
+
+ב-Raspberry Pi Zero 2 W ההתקנה לוקחת הרבה יותר זמן מאשר ב-Pi 4 או 5, ותוכנית ההתקנה מציגה הערכת זמן. תנו לה לסיים. השתמשו בכרטיס SD מהיר ובאספקת חשמל יציבה: איפוס בשל תת-מתח במהלך ההתקנה משאיר התקנה חצי גמורה.
+
+## בדיקה 4: קריאת יומן ההתקנה {/* #check-4 */}
+
+תוכנית ההתקנה כותבת הכול אל `/opt/uavcast-pro/installer.log`.
+
+```bash
+sudo tail -n 100 /opt/uavcast-pro/installer.log
+```
+
+בדקו את שורות השגיאה האחרונות. אם תוכנית ההתקנה נכשלת לפני שהיא מצליחה ליצור את `/opt/uavcast-pro`, היומן נמצא ב-`/tmp/uavcast-installer.log`.
+
+## התקנת גרסה מסוימת {#install-a-specific-version}
+
+כדי לראות את הגרסאות הזמינות לארכיטקטורה שלכם, או כדי להתקין אחת מהן:
+
+```bash
+curl -fsSL https://install.uavmatrix.com | bash -s -- -l          # הצגת הגרסאות
+curl -fsSL https://install.uavmatrix.com | sudo bash -s -- -b 6.5.2  # התקנת 6.5.2
+```
+
+## אם ההתקנה עדיין נכשלת {#still-failing}
+
+שלחו אל **support@uavmatrix.com** את `/opt/uavcast-pro/installer.log`, את הפלט של `cat /etc/os-release` ו-`dpkg --print-architecture`, ואת דגם הלוח שלכם.
+
+ראו גם: [התקנת UAVcast-Pro](../get-started/installation.mdx)

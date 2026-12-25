@@ -1,0 +1,41 @@
+---
+title: "Řešení problémů s UAVcast-Pro a Fleet Manager"
+description: "Oprava chybějícího videa, heartbeatu MAVLink, problémů s modemem a VPN, chyb licence a párování s aplikací Fleet Manager. Začněte od toho, co vidíte, a postupujte podle kontrol."
+sidebar_position: 1
+---
+
+# Řešení problémů
+
+Začněte od příznaku. Každá stránka níže uvádí pravděpodobné příčiny v pořadí, v jakém se objevují v terénu, s očíslovanými kontrolami, které používají přesné názvy z rozhraní UAVcast-Pro a aplikace Fleet Manager.
+
+:::tip Nejdřív zkontrolujte přehled
+Otevřete **Přehled** v UAVcast-Pro. Karta stavu shrne dron jedním řádkem (**Všechny systémy v pořádku**, nebo počet problémů a varování) a má řádek pro **Řídicí jednotku**, **Pozemní stanici**, **Mobilní síť**, **VPN**, **Korekce RTK**, **Video** a **Napájení**. První červený řádek je obvykle místo, kde začít.
+:::
+
+<Screenshot id="uavcast-pro/dashboard" alt="Přehled UAVcast-Pro s kartou stavu ukazující 2 problémy: GPS bez fixu a VPN nepřipojena" caption="Přehled → karta stavu. Řádky s problémem jsou červené a počítají se do odznaku problémů, zde GPS (bez fixu) a VPN (nepřipojeno)." />
+
+## Najděte svůj příznak {#match-your-symptom}
+
+| Co vidíte | Pravděpodobná příčina | Kam jít |
+|---|---|---|
+| Telemetrie funguje, ale oblast videa v QGroundControl nebo Mission Planner je černá | Pro danou pozemní stanici je vypnuté **Zapnout video**, špatná IP adresa, nebo firewall | [Žádné video v pozemní stanici](./no-video-in-gcs.mdx) |
+| Video zamrzá, je šedé nebo má zpoždění několik sekund | Datový tok je pro spojení příliš vysoký, nebo jsou klíčové snímky příliš daleko od sebe | [Trhavé, zpožděné nebo šedé video přes 4G](./choppy-or-delayed-video.mdx) |
+| Stránka Řídicí jednotka hlásí **Žádný heartbeat**, **Čeká se na zařízení** nebo **Zjišťuje se přenosová rychlost** | Kabel, zapojení, port nebo přenosová rychlost | [Chybí heartbeat MAVLink](./no-mavlink-heartbeat.mdx) |
+| UAVcast-Pro zobrazuje řídicí jednotku jako **Připojeno**, pozemní stanice čeká na spojení | Telemetrie se do pozemní stanice neposílá, nebo pozemní stanice neposlouchá | [Žádná telemetrie v pozemní stanici](./no-telemetry-in-gcs.mdx) |
+| **Žádné kamery nejsou k dispozici** v **Vyberte kameru** | Chybí softwarový balík pro kameru CSI, vadný pásový kabel nebo USB kamera není vidět | [Kamera není rozpoznána](./camera-not-detected.mdx) |
+| **Neplatný licenční klíč**, **Dosažen maximální počet aktivací** nebo **Aktivace licence se nezdařila** | Chybný klíč, žádné volné místo pro zařízení, nebo žádný internet | [Licenci nelze aktivovat](./license-activation-failed.mdx) |
+| Modem ukazuje signál a operátora, ale nic se nenačte | APN, priorita sítí nebo data na SIM kartě | [Modem 4G je připojen, ale bez internetu](./modem-no-internet.mdx) |
+| Prohlížeč se po instalaci nedostane na `http://<device-ip>/` | Špatná adresa, služba neběží, nebo se změnil port | [Webové rozhraní se neotevře](./web-interface-wont-open.mdx) |
+| Instalátor skončí chybou | 32bitový systém, žádný internet, nebo málo místa na disku | [Instalace selže](./installation-fails.mdx) |
+| ZeroTier nebo Tailscale hlásí připojení, ale dron nejde pingnout ani otevřít | Člen není autorizovaný, špatná síť, nebo pozemní stanice není ve VPN | [VPN je připojena, ale na dron nelze dosáhnout](./vpn-cant-reach-drone.mdx) |
+| Stav NTRIP není **Přijímají se korekce**, nebo se řešení nikdy nedostane na **RTK pevný** | Nastavení casteru, GGA, nebo přijímač, který neumí RTK | [Korekce RTK nedorazí](./rtk-corrections-not-arriving.mdx) |
+| **Napětí je příliš nízké – použijte silnější napájecí zdroj** nebo **Zpomaleno (teplem nebo napájením)** | Slabý napájecí zdroj nebo kabel, přehřátí | [Podpětí a omezení výkonu](./undervoltage-and-throttling.mdx) |
+| Dron je v aplikaci Fleet Manager **Offline** | Dron nemá internet, je blokovaný port MQTT, nebo je nutné nové párování | [Dron je v aplikaci Fleet Manager offline](./drone-offline-fleet-manager.mdx) |
+| **Neplatný párovací kód**, **Platnost tohoto párovacího kódu vypršela** nebo **Licenci nevlastní žádný člen této organizace** | Kód je špatně napsán nebo starý, nebo licenci vlastní někdo mimo organizaci | [Párovací kód je neplatný nebo vypršel](./pairing-code-invalid.mdx) |
+
+## Pořád se nedaří? {#still-stuck}
+
+1. [Shromážděte soubory logů](./collect-logs.mdx). Stažený archiv obsahuje snímek `diagnostics.txt` s vaším nastavením a hardwarem, takže se podpora nebude muset ptát.
+2. Pošlete je na **support@uavmatrix.com** spolu s verzí UAVcast-Pro, hardwarem, který používáte, a tím, co jste už zkusili. Můžete se také zeptat na [Discordu UAVmatrix](https://discord.gg/xwqMTXh).
+
+Stručné odpovědi najdete v [Častých dotazech](./faq.mdx).

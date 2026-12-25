@@ -1,0 +1,85 @@
+---
+title: "Les corrections RTK NTRIP n’arrivent pas"
+sidebar_label: "Corrections RTK non reçues"
+description: "NTRIP bloqué sur Connexion en cours, RTCM non transmis ou pas de RTK fixed ? Vérifiez l’hôte du serveur, le port, le point de montage, les identifiants, le GGA en amont et le récepteur GPS."
+sidebar_position: 12
+---
+
+# Les corrections RTK NTRIP n’arrivent pas
+
+Sous **Contrôleur de vol → NTRIP / RTK**, le statut n’atteint pas **Diffusion des corrections**, **Messages RTCM transmis** reste à zéro, ou les corrections arrivent mais le contrôleur de vol ne dépasse jamais **Fix 3D** ou **RTK float**.
+
+La chaîne comporte quatre maillons : internet, serveur, UAVcast-Pro, contrôleur de vol, puis récepteur GPS. Trouvez le premier qui casse.
+
+<Screenshot id="uavcast-pro/flight-controller--ntrip" alt="Onglet NTRIP / RTK avec le panneau de statut, les compteurs et la ligne de réponse du serveur, et la carte Qualité GPS" caption="Contrôleur de vol → NTRIP / RTK sur un appareil sans serveur configuré : statut Désactivé, compteurs à zéro et réponse du serveur vide. Un bon fonctionnement affiche Diffusion des corrections, une réponse 200 du serveur et des compteurs qui augmentent." />
+
+<SymptomTable rows={[
+  {symptom: 'Statut Connexion en cours ou Erreur, pas de réponse du serveur', cause: 'Mauvais hôte ou port, TLS non concordant, ou pas d’internet', start: '#check-1'},
+  {symptom: 'Réponse du serveur 401 Unauthorized', cause: 'Mauvais nom d’utilisateur, mot de passe ou point de montage', start: '#check-2'},
+  {symptom: 'Le journal affiche « caster returned sourcetable »', cause: 'Le nom du point de montage est faux', start: '#check-2'},
+  {symptom: 'Connecté, mais aucune donnée RTCM, reconnexions toutes les quelques secondes', cause: 'Le serveur a besoin d’une position GGA d’abord', start: '#check-3'},
+  {symptom: 'RTCM transmis, fix bloqué sur Fix 3D', cause: 'Liaison avec le contrôleur de vol coupée, ou récepteur incapable de RTK', start: '#check-4'},
+  {symptom: 'RTK float, jamais RTK fixed', cause: 'Vue du ciel, distance de la base, ou heure', start: '#check-5'},
+]} />
+
+## Vérification 1 : atteindre le serveur {/* #check-1 */}
+
+<Steps>
+
+1. Vérifiez **Hôte du serveur** et **Port**. La plupart des serveurs publics utilisent le TCP simple sur le port `2101`.
+2. **Utiliser TLS (HTTPS)** doit correspondre au serveur. Les serveurs commerciaux (Trimble, Hexagon, Topcon et d’autres) demandent souvent TLS, généralement toujours sur le port 2101, parfois 2102 ou 443. Les serveurs publics n’utilisent normalement pas TLS.
+3. Vérifiez que le drone a accès à internet. **Tableau de bord → Réseau mobile** doit être connecté. Sinon, voir [Modem 4G connecté, mais pas d’accès à internet](./modem-no-internet.mdx).
+4. Certains forfaits cellulaires bloquent les ports sortants inhabituels. Si le serveur propose le port 443, essayez-le.
+
+</Steps>
+
+## Vérification 2 : identifiants et point de montage {/* #check-2 */}
+
+<Steps>
+
+1. Appuyez sur **Tester la connexion**. **Le serveur a accepté les identifiants.** signifie que le nom d’utilisateur et le mot de passe sont corrects.
+2. Pour rtk2go.com, utilisez une adresse e-mail réelle comme **Nom d'utilisateur**, et laissez **Mot de passe** vide.
+3. Appuyez sur **Parcourir les points de montage** et choisissez un point de montage dans la liste, au lieu de saisir le nom. Préférez-en un proche de votre zone de vol.
+
+</Steps>
+
+Si le serveur répond avec sa table des sources au lieu de données, le journal NTRIP indique *caster returned sourcetable — check mountpoint*. Le nom du point de montage est faux, ou n’existe plus.
+
+## Vérification 3 : envoyer le GGA en amont {/* #check-3 */}
+
+Les serveurs VRS et ceux du point de montage le plus proche n’envoient des corrections qu’après avoir connu votre position. La colonne **NMEA** du navigateur de points de montage indique **Obligatoire** pour ces points de montage.
+
+<Steps>
+
+1. Activez **Envoyer le GGA en amont** (activé par défaut). **Intervalle d'envoi (secondes)** vaut 10 par défaut.
+2. **Source de position** : **Position en direct du contrôleur de vol** est le bon choix en vol. Tant que le contrôleur de vol ne signale pas de fix GPS, UAVcast-Pro utilise la **Position manuelle fixe** : saisissez une latitude et une longitude proches pour les tests au banc.
+3. Regardez **Dernier GGA envoyé** se mettre à jour.
+
+</Steps>
+
+UAVcast-Pro se reconnecte tout seul quand le serveur devient silencieux, et le journal affiche *no data from caster for …s — reconnecting*. Après une courte coupure internet, les corrections reprennent en quelques secondes.
+
+## Vérification 4 : de UAVcast-Pro au récepteur {/* #check-4 */}
+
+Les corrections atteignent le GPS par la liaison avec le contrôleur de vol, sous forme de messages MAVLink `GPS_RTCM_DATA`.
+
+<Steps>
+
+1. Le contrôleur de vol doit être **Connecté** dans **Contrôleur de vol → Connexion**. Sinon, voir [Pas de heartbeat MAVLink depuis le contrôleur de vol](./no-mavlink-heartbeat.mdx).
+2. Regardez la carte **Qualité GPS**. **Aucun statut RTK du récepteur** signifie que le contrôleur de vol n’a jamais signalé de statut RTK. Le GPS connecté n’est en général pas capable de RTK : le RTK demande un récepteur RTK à phase de porteuse, comme un u-blox F9P, un Here3+ ou un Septentrio Mosaic. Un module de navigation standard M8N ou M10 ne suffit pas pour le RTK.
+3. **Types de messages récents** doit inclure les constellations utilisées par votre récepteur (par exemple 1077 GPS, 1087 GLONASS, 1097 Galileo, 1127 BeiDou) et un message de position de base (1005 ou 1006).
+
+</Steps>
+
+## Vérification 5 : RTK float, mais jamais RTK fixed {/* #check-5 */}
+
+- Donnez à l’antenne une vue dégagée du ciel. Les arbres, les bâtiments et l’électronique du drone provoquent du multitrajet et du bruit.
+- Patientez. Un démarrage à froid peut prendre une ou deux minutes, même dans de bonnes conditions.
+- Choisissez une base plus proche. La précision et la chance d’obtenir un fix baissent avec la distance à la station de base.
+- **Dernière correction**, dans **Qualité GPS**, doit rester à quelques secondes. Si elle augmente, les corrections se perdent sur la liaison.
+
+## Toujours pas de résultat ? {#still-not-working}
+
+[Téléchargez les journaux](./collect-logs.mdx) avec **Client NTRIP** sélectionné, et envoyez-les à **support@uavmatrix.com** avec le nom de votre fournisseur de serveur et le modèle de votre GPS. La configuration complète est dans [Configurer le RTK avec un serveur NTRIP](../guides/rtk-ntrip-caster.mdx).
+
+Voir aussi : [Réglages NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx)

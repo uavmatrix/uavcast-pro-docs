@@ -1,0 +1,34 @@
+---
+title: "คู่มือ UAVcast-Pro และ Fleet Manager"
+description: "คู่มือทีละขั้นตอนสำหรับ UAVcast-Pro บินผ่าน 4G การเข้าถึงระยะไกลด้วย VPN สถานีภาคพื้นดินหลายแห่ง RTK ผ่าน NTRIP กล้องสองตัว และการนำโดรนเข้าฝูง"
+sidebar_position: 1
+---
+
+# คู่มือ
+
+คู่มือแบบครบขั้นตอนที่รวมหลายฟีเจอร์เข้าด้วยกันเพื่อให้งานจริงสำเร็จ แต่ละคู่มือบอกสิ่งที่ต้องเตรียมไว้ก่อน และจบด้วยการตรวจสอบว่าใช้งานได้
+
+## การเชื่อมต่อ {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="บินนอกระยะสายตาผ่าน 4G" description="โมเด็ม VPN ของ Fleet Manager เทเลเมทรี และวิดีโอ ส่งไปยัง QGroundControl หรือ Mission Planner." />
+  <Card href="/guides/remote-access-tailscale/" title="การเข้าถึงระยะไกลด้วย Tailscale" description="เข้าถึงโดรนผ่าน tailnet ของคุณทาง LTE โดยไม่ต้องทำ port forwarding." />
+  <Card href="/guides/multiple-ground-stations/" title="ส่งสตรีมไปยังสถานีภาคพื้นดินหลายแห่ง" description="นักบิน ผู้ควบคุมสัมภาระ และผู้สังเกตการณ์แบบอ่านอย่างเดียว ใช้โดรนลำเดียวกัน." />
+</CardGrid>
+
+## การระบุตำแหน่งและวิดีโอ {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="RTK ผ่าน 4G ด้วยเซิร์ฟเวอร์ NTRIP" description="ค่าแก้ RTCM3 จากเซิร์ฟเวอร์ส่งไปยังตัวควบคุมการบินเพื่อให้ได้ RTK Fixed." />
+  <Card href="/guides/dual-camera-rc-switching/" title="กล้องสองตัว: สลับด้วย RC หรือสตรีมคู่" description="สลับกล้องจากเครื่องส่งสัญญาณ หรือสตรีมทั้งสองกล้องพร้อมกัน." />
+  <Card href="/uavcast-pro/ground-stations/" title="รับวิดีโอในสถานีภาคพื้นดิน" description="Mission Planner, QGroundControl, GStreamer บน Windows, Linux และ macOS, Android, VLC และ RTSP." />
+  <Card href="/guides/recording-flight-review/" title="บันทึกการบินและตรวจดูย้อนหลัง" description="วิดีโอและเทเลเมทรีบนโดรน เล่นซ้ำบนไทม์ไลน์เดียว." />
+</CardGrid>
+
+## ฝูงโดรน {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="นำฝูงโดรนเข้าสู่ Fleet Manager" description="ไลเซนส์ การตั้งชื่อ การจับคู่ VPN ขององค์กร และการผูกสตรีมสำหรับโดรนมากกว่า 20 ลำ." />
+</CardGrid>
+
+มีปัญหาใช่ไหม เริ่มที่ [การแก้ไขปัญหา](../troubleshooting/index.mdx)

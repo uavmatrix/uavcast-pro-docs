@@ -1,0 +1,60 @@
+---
+title: "Fleet Manager - programvara för drönarflottor"
+description: "UAVmatrix Fleet Manager följer varje UAVcast-Pro-drönare på en och samma karta i realtid, med fjärrstyrning, uppdrag, VPN-streaming till markstationer och teamroller."
+sidebar_position: 1
+---
+
+# Fleet Manager
+
+UAVmatrix Fleet Manager är en webbapp på [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) för att köra många drönare från ett och samma ställe. Varje drönare som kör UAVcast-Pro kan parkopplas till din organisation. Sedan ser du den på en karta i realtid, öppnar dess terminal, skickar kommandon, laddar upp uppdrag och styr dess video och telemetri till de markstationer dina piloter använder.
+
+<Screenshot id="fleet-manager/dashboard" alt="Fleet Managers instrumentpanel med statistikkort, listan Drönarstatus och Senaste aktivitet" caption="Instrumentpanelen: statistikkort, listan Drönarstatus och Senaste aktivitet från flera teammedlemmar." />
+
+## Det här kan du göra {#what-you-can-do-with-it}
+
+<CardGrid>
+  <Card href="/fleet-manager/pair-uav/" title="Lägg till din första drönare" description="Parkoppla en UAVcast-Pro-drönare med en 8-siffrig kod på ungefär två minuter." />
+  <Card href="/fleet-manager/map/" title="Följ flottan i realtid" description="Alla drönare på en karta, med statusringar, ett spår på 5 minuter och följeläge." />
+  <Card href="/fleet-manager/fleet/remote-control/" title="Styr drönare på distans" description="Flygägen, armering och avarmering, uppdrag och förflygningskalibrering från webbläsaren." />
+  <Card href="/fleet-manager/network/stream-bindings/" title="Strömma till markstationer" description="Skicka video och MAVLink från många drönare till QGroundControl eller Mission Planner över VPN." />
+  <Card href="/fleet-manager/team/" title="Bjud in ditt team" description="Rollerna Ägare, Admin och Betraktare per organisation." />
+  <Card href="/fleet-manager/missions/" title="Planera uppdrag" description="Rita vägpunkter, spara uppdrag för organisationen och ladda upp dem till valfri drönare." />
+</CardGrid>
+
+## Så hänger det ihop {#how-it-fits-together}
+
+Fleet Manager pratar aldrig direkt med flygkontrollen. UAVcast-Pro på drönarens följedator gör det, och håller en krypterad anslutning till Fleet Manager:
+
+1. **Parkoppling.** UAVcast-Pro ber Fleet Manager om en parkopplingskod. Du skriver in koden i Fleet Manager. Fleet Manager ger sedan drönaren sitt eget klientcertifikat.
+2. **Kontrollkanal.** Drönaren ansluter till Fleet Managers MQTT-broker över TLS på port **8883**, autentiserad med det certifikatet. Telemetri, heartbeat-meddelanden, kommandon, terminalsessioner och fjärråtkomst till UAVcast-Pro-webbgränssnittet går alla över den här anslutningen. Den fungerar bakom NAT och över mobilnät eftersom drönaren alltid ansluter utåt.
+3. **Datakanal (valfri).** Video och MAVLink till en markstation går direkt mellan enheterna över organisationens privata VPN, ett WireGuard-nätverk som Fleet Manager kör. Utan VPN visar och styr Fleet Manager fortfarande drönaren, men den dirigerar inte strömmarna.
+
+## Begrepp {#concepts}
+
+| Begrepp | Vad det betyder i Fleet Manager |
+|---|---|
+| **Organisation** | Ditt företag eller team. Drönare, uppdrag, VPN-nätverket och medlemmar hör till en organisation. Varje användare kan äga en organisation och vara medlem i valfritt antal andra. |
+| **UAV** | En drönare (eller rover, båt eller annat fordon) med UAVcast-Pro, parkopplad till en organisation i taget. Fleet Manager identifierar den med ett enhets-ID som UAVcast-Pro härleder från följedatorns processorserienummer och startdisk, så den behåller sin identitet vid omstarter och nätverksbyten. |
+| **Parkoppling** | Att koppla en UAV till en organisation med en 8-siffrig kod som UAVcast-Pro visar. Koden gäller i 5 minuter. |
+| **Markstation (GCS)** | En laptop eller dator som kör QGroundControl, Mission Planner eller liknande, ansluten till organisationens VPN så att den kan ta emot strömmar. |
+| **Strömbindning** | En regel som säger ”skicka den här UAV:ns video och telemetri till den markstationen”. Varje bindning får egna UDP-portar, så en markstation kan ta emot många drönare samtidigt. |
+| **Roller** | **Ägare**, **Admin** eller **Betraktare**, satta per organisation. Betraktare kan titta; Admin och Ägaren kan parkoppla, styra och konfigurera. Se [Roller och behörigheter](./team/roles-and-permissions.mdx). |
+| **Licenser och platser** | Varje parkopplad UAV behöver en aktiv UAVcast-Pro-licens som ägs av en medlem i organisationen. Teammedlemmar förbrukar inga platser. Se [Licenser](./licenses.mdx). |
+| **Status och larm** | Online, offline, ingen MAVLink och GPS-varningar på kartan och i flottlistan, samt systemmeddelanden. Se [Statusindikatorer och notiser](./alerts-and-status.mdx). |
+
+## Det här behöver du {#what-you-need}
+
+Fleet Manager ingår i din UAVcast-Pro-licens: inget separat abonnemang och inga extra platser.
+
+<BuyLicense variant="fleet" />
+
+- Ett UAVmatrix-konto (samma som du använder på [uavmatrix.com](https://uavmatrix.com) för att köpa licenser).
+- Minst en följedator med UAVcast-Pro installerat och dess licens aktiverad. Se [Installation](../get-started/installation.mdx) och [Aktivera din licens](../get-started/license-activation.mdx).
+- Internet på drönaren med utgående HTTPS (443) och TCP **8883** öppna.
+
+## Börja här {#start-here}
+
+1. [Konfigurera din organisation](./set-up-organization.mdx)
+2. [Lägg till din första drönare](./pair-uav.mdx)
+3. [Anslut en markstation](./connect-gcs.mdx)
+4. [Bjud in ditt team](./team/index.mdx)

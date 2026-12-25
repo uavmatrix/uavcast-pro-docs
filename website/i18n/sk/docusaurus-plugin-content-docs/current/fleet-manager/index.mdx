@@ -1,0 +1,60 @@
+---
+title: "Fleet Manager – softvér na správu dronovej flotily"
+description: "UAVmatrix Fleet Manager sleduje každý dron s UAVcast-Pro na jednej živej mape, s ovládaním na diaľku, misiami, streamovaním cez VPN do pozemných staníc a rolami tímu."
+sidebar_position: 1
+---
+
+# Fleet Manager
+
+UAVmatrix Fleet Manager je webová aplikácia na [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) na správu veľkého počtu dronov z jedného miesta. Každý dron s UAVcast-Pro sa dá spárovať s vašou organizáciou. Potom ho uvidíte na živej mape, otvoríte jeho terminál, posielate mu príkazy, nahrávate misie a smerujete jeho video a telemetriu do pozemných staníc, ktoré vaši piloti používajú.
+
+<Screenshot id="fleet-manager/dashboard" alt="Nástenka Fleet Manager so štatistickými kartami, zoznamom Stav UAV a nedávnou aktivitou" caption="Nástenka: štatistické karty, zoznam Stav UAV a Nedávna aktivita od viacerých členov tímu." />
+
+## Čo s ním môžete robiť {#what-you-can-do-with-it}
+
+<CardGrid>
+  <Card href="/fleet-manager/pair-uav/" title="Pridajte prvý dron" description="Spárujte dron s UAVcast-Pro pomocou 8-miestneho kódu asi za dve minúty." />
+  <Card href="/fleet-manager/map/" title="Sledujte flotilu naživo" description="Každý dron na jednej mape so stavovými krúžkami, 5-minútovou stopou a režimom sledovania." />
+  <Card href="/fleet-manager/fleet/remote-control/" title="Ovládajte drony na diaľku" description="Letové režimy, armovanie a disarmovanie, misie a predletová kalibrácia z prehliadača." />
+  <Card href="/fleet-manager/network/stream-bindings/" title="Streamujte do pozemných staníc" description="Posielajte video a MAVLink z mnohých dronov do QGroundControl alebo Mission Planner cez VPN." />
+  <Card href="/fleet-manager/team/" title="Pozvite tím" description="Roly Vlastník, Správca a Pozorovateľ pre každú organizáciu." />
+  <Card href="/fleet-manager/missions/" title="Plánujte misie" description="Kreslite body trasy, ukladajte misie pre organizáciu a nahrajte ich do ľubovoľného dronu." />
+</CardGrid>
+
+## Ako to do seba zapadá {#how-it-fits-together}
+
+Fleet Manager nikdy nekomunikuje s riadiacou jednotkou letu priamo. Robí to UAVcast-Pro na palubnom počítači dronu, ktorý udržiava jedno šifrované spojenie s Fleet Managerom:
+
+1. **Párovanie.** UAVcast-Pro si od Fleet Manageru vyžiada párovací kód. Vy ten kód zadáte do Fleet Manageru. Fleet Manager potom dronu pridelí jeho vlastný klientsky certifikát.
+2. **Riadiaci kanál.** Dron sa pripája k sprostredkovateľovi MQTT služby Fleet Manager cez TLS na porte **8883** s týmto certifikátom. Telemetria, heartbeaty, príkazy, relácie terminálu aj vzdialený prístup k webovému rozhraniu UAVcast-Pro idú cez toto spojenie. Funguje cez NAT aj mobilné siete, pretože dron sa vždy pripája smerom von.
+3. **Dátový kanál (voliteľný).** Video a MAVLink do pozemnej stanice idú priamo medzi zariadeniami cez súkromnú VPN vašej organizácie, sieť WireGuard, ktorú prevádzkuje Fleet Manager. Bez VPN Fleet Manager dron stále zobrazuje a ovláda, ale streamy nesmeruje.
+
+## Pojmy {#concepts}
+
+| Pojem | Čo znamená vo Fleet Manager |
+|---|---|
+| **Organization** | Vaša firma alebo tím. Drony, misie, sieť VPN a členovia patria jednej organizácii. Každý používateľ môže vlastniť jednu organizáciu a byť členom ľubovoľného počtu ďalších. |
+| **UAV** | Dron (alebo rover, loď či iné vozidlo) s UAVcast-Pro, spárovaný naraz s jednou organizáciou. Fleet Manager ho identifikuje podľa ID zariadenia, ktoré UAVcast-Pro odvodí zo sériového čísla procesora palubného počítača a zo zavádzacieho disku. Vďaka tomu si zachová identitu aj po reštarte a zmene siete. |
+| **Pairing** | Prepojenie UAV s organizáciou pomocou 8-miestneho kódu, ktorý zobrazí UAVcast-Pro. Kód platí 5 minút. |
+| **Ground station (GCS)** | Notebook alebo počítač s QGroundControl, Mission Planner alebo podobným programom, pripojený k VPN vašej organizácie, aby mohol prijímať streamy. |
+| **Stream binding** | Pravidlo, ktoré hovorí „pošli video a telemetriu tohto UAV do tej pozemnej stanice“. Každé priradenie dostane vlastné UDP porty, takže jedna pozemná stanica môže naraz prijímať viac dronov. |
+| **Roles** | **Vlastník**, **Správca** alebo **Pozorovateľ**, nastavené pre každú organizáciu. Pozorovatelia môžu sledovať; správcovia a vlastník môžu párovať, ovládať a nastavovať. Pozri [Roly a oprávnenia](./team/roles-and-permissions.mdx). |
+| **Licenses and seats** | Každý spárovaný UAV potrebuje aktívnu licenciu UAVcast-Pro, ktorú vlastní člen organizácie. Členovia tímu nevyužívajú miesta. Pozri [Licencie](./licenses.mdx). |
+| **Status and alerts** | Stavy online, offline, bez MAVLink a GPS na mape a v zozname flotily, plus systémové oznamy. Pozri [Indikátory stavu a upozornenia](./alerts-and-status.mdx). |
+
+## Čo potrebujete {#what-you-need}
+
+Fleet Manager je súčasťou vašej licencie UAVcast-Pro: žiadne samostatné predplatné, žiadne ďalšie miesta.
+
+<BuyLicense variant="fleet" />
+
+- Účet UAVmatrix (ten istý, ktorý používate na [uavmatrix.com](https://uavmatrix.com) na nákup licencií).
+- Aspoň jeden palubný počítač s nainštalovaným UAVcast-Pro a aktivovanou licenciou. Pozri [Inštalácia](../get-started/installation.mdx) a [Aktivácia licencie](../get-started/license-activation.mdx).
+- Internet na drone s odchádzajúcim HTTPS (443) a otvoreným TCP **8883**.
+
+## Začnite tu {#start-here}
+
+1. [Nastavte organizáciu](./set-up-organization.mdx)
+2. [Pridajte prvý dron](./pair-uav.mdx)
+3. [Pripojte pozemnú stanicu](./connect-gcs.mdx)
+4. [Pozvite tím](./team/index.mdx)

@@ -1,0 +1,57 @@
+---
+title: "Drone dipaparkan Luar talian dalam Fleet Manager"
+sidebar_label: "Drone luar talian dalam Fleet Manager"
+description: "UAV yang dipasangkan dipaparkan sebagai Luar talian atau Perlu dipasangkan semula dalam Fleet Manager? Semak internet drone, port 8883 keluar, Pengurusan Fleet dan lesen."
+sidebar_position: 14
+---
+
+# Drone dipaparkan Luar talian dalam Fleet Manager
+
+UAV sudah dipasangkan, tetapi Fleet Manager menunjukkannya sebagai **Luar talian** (kelabu pada peta armada), telemetrinya beku, atau ia membawa lencana **Perlu dipasangkan semula**.
+
+Fleet Manager menandakan UAV sebagai luar talian apabila ia tidak mendengar apa-apa daripadanya selama 20 saat. Drone berhubung dengan Fleet Manager melalui sambungan MQTT yang disulitkan, menggunakan sambungan internetnya sendiri.
+
+<SymptomTable rows={[
+  {symptom: 'Luar talian, dan Pengurusan Fleet UAVcast-Pro memaparkan Terputus', cause: 'Drone tiada internet, atau port 8883 disekat', start: '#check-1'},
+  {symptom: 'Lencana Perlu dipasangkan semula, atau UAV ini mesti dipasangkan semula', cause: 'Drone mempunyai sijil lama', start: '#check-2'},
+  {symptom: 'Luar talian sejurus selepas anda memasang semula atau menetapkan semula UAVcast-Pro', cause: 'Pemasangan telah dialih keluar pada drone', start: '#check-3'},
+  {symptom: 'Dalam talian, tetapi tiada kedudukan atau bateri', cause: 'Pengawal penerbangan tidak bersambung ke UAVcast-Pro', start: '#check-4'},
+]} />
+
+## Semakan 1: Sambungan drone ke Fleet Manager {/* #check-1 */}
+
+<Steps>
+
+1. Buka UAVcast-Pro pada drone dan pergi ke **Pengurusan Fleet**. **Sambungan Fleet** memaparkan **Bersambung** atau **Terputus**, dan **Terakhir Bersambung**.
+2. Jika ia **Terputus**, semak bahawa drone mempunyai internet: baris **Selular** pada papan pemuka, atau `curl -I https://fleet-manager.uavmatrix.com` pada peranti. Betulkan sambungan dahulu dengan [Modem bersambung, tiada internet](./modem-no-internet.mdx).
+3. Drone mesti dapat membuka **sambungan TCP keluar pada port 8883** (MQTT melalui TLS). Sesetengah rangkaian syarikat, Wi-Fi awam dan beberapa pelan SIM IoT hanya membenarkan port web. Cuba rangkaian lain atau minta pembekal membuka port 8883.
+4. Semak tarikh dan masa pada peranti dengan `date`. Sambungan menggunakan sijil, yang gagal pada peranti dengan jam yang salah.
+5. Pastikan lesen pada drone masih aktif (**Aplikasi → Pengurus Lesen**).
+
+</Steps>
+
+## Semakan 2: Perlu dipasangkan semula {/* #check-2 */}
+
+Fleet Manager menukar cara drone bersambung, dan UAV yang dipasangkan sebelum perubahan itu mesti dipasangkan sekali lagi. Tiada yang hilang: UAV mengekalkan namanya dan sejarahnya, dan anda tidak perlu mengalih keluarnya dalam Fleet Manager.
+
+<Steps>
+
+1. Dalam UAVcast-Pro pada drone, buka **Pengurusan Fleet** dan tekan **Putuskan dari Fleet**, kemudian sahkan.
+2. Tekan **Sambung ke Fleet Manager**. Kod 8 digit di bawah **Kod Pemasangan** muncul dengan kiraan detik mundur.
+3. Dalam Fleet Manager, pergi ke **Armada → Pasangkan peranti**, pilih organisasi dan masukkan kod.
+
+</Steps>
+
+## Semakan 3: Drone kehilangan pemasangannya {/* #check-3 */}
+
+Pemasangan semula dengan tetapan semula pangkalan data, **Tetapkan Semula Pangkalan Data** atau **Putuskan dari Fleet** mengalih keluar pemasangan pada drone, jadi ia berhenti melapor. Pasangkan semula seperti dalam semakan 2. Pemasangan ke organisasi yang sama menggunakan semula entri UAV yang sedia ada.
+
+## Semakan 4: Dalam talian, tetapi tiada telemetri {/* #check-4 */}
+
+Kedudukan, bateri dan mod penerbangan datang daripada pengawal penerbangan. Jika UAV dalam talian tetapi medan-medan itu kosong, UAVcast-Pro tidak dapat mendengar pengawal penerbangan: lihat [Tiada heartbeat MAVLink](./no-mavlink-heartbeat.mdx).
+
+## Masih luar talian? {#still-offline}
+
+[Muat turun log](./collect-logs.mdx) dari drone dengan **Semua Log** dipilih dan hantar kepada **support@uavmatrix.com** bersama nama UAV dan organisasi. Masalah Fleet Manager yang lain diliputi dalam [Penyelesaian masalah Fleet Manager](../fleet-manager/troubleshooting.mdx).
+
+Berkaitan: [Memasangkan drone UAVcast-Pro dengan Fleet Manager](../uavcast-pro/fleet-pairing.mdx)

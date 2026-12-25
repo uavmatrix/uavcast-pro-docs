@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "شراء UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "عرض الباقات والأسعار"
+  },
+  "buy.boxAria": {
+    "message": "شراء ترخيص UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "يُرفَق Fleet Manager مع ترخيص UAVcast-Pro. يحتاج كل درون تقرنه إلى ترخيص."
+  },
+  "buy.activateText": {
+    "message": "تحتاج إلى ترخيص UAVcast-Pro لتفعيل الدرون. اشترِه من متجر UAVmatrix."
+  },
+  "doc.aiPrompt": {
+    "message": "اقرأ {url} وساعدني فيه. أنا أستخدم {product}."
+  },
+  "doc.readingTime": {
+    "message": "قراءة في {n} دقيقة"
+  },
+  "doc.copyPageTitle": {
+    "message": "انسخ هذه الصفحة بصيغة Markdown، للملاحظات أو لمساعد ذكاء اصطناعي"
+  },
+  "doc.copied": {
+    "message": "تم النسخ"
+  },
+  "doc.copyFailed": {
+    "message": "فشل النسخ"
+  },
+  "doc.copyPage": {
+    "message": "نسخ الصفحة"
+  },
+  "doc.pageActions": {
+    "message": "إجراءات أخرى للصفحة: نسخ، فتح في مساعد ذكاء اصطناعي، عرض بصيغة Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "نسخ الصفحة بصيغة Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "للملاحظات أو لأي مساعد ذكاء اصطناعي"
+  },
+  "doc.openChatGPT": {
+    "message": "فتح في ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "اسأل ChatGPT عن هذه الصفحة"
+  },
+  "doc.openClaude": {
+    "message": "فتح في Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "اسأل Claude عن هذه الصفحة"
+  },
+  "doc.viewMarkdown": {
+    "message": "عرض بصيغة Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "نسخة نصية عادية من هذه الصفحة"
+  },
+  "doc.edit": {
+    "message": "تعديل"
+  },
+  "feedback.question": {
+    "message": "هل كانت هذه الصفحة مفيدة؟"
+  },
+  "feedback.yes": {
+    "message": "نعم"
+  },
+  "feedback.no": {
+    "message": "لا"
+  },
+  "feedback.thanks": {
+    "message": "شكرًا لإخبارنا."
+  },
+  "feedback.what": {
+    "message": "ما الذي كان ناقصًا أو خاطئًا؟ نقرأ كل تقرير."
+  },
+  "feedback.placeholder": {
+    "message": "مثال: الإعداد له اسم مختلف في نسختي"
+  },
+  "feedback.send": {
+    "message": "إرسال الملاحظات"
+  },
+  "feedback.or": {
+    "message": "أو"
+  },
+  "feedback.issue": {
+    "message": "فتح مشكلة على GitHub"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "مراسلة الدعم"
+  },
+  "install.copied": {
+    "message": "تم النسخ"
+  },
+  "install.copyAria": {
+    "message": "نسخ أمر التثبيت"
+  },
+  "install.copy": {
+    "message": "نسخ"
+  },
+  "install.oneCommand": {
+    "message": "التثبيت بأمر واحد"
+  },
+  "install.docNote": {
+    "message": "شغّله على الحاسوب المرافق (نظام Raspberry Pi OS 64 بت أو Debian أو Ubuntu، مع اتصال بالإنترنت). تشرح الخطوات أدناه ما يفعله وكيف تُجهَّز الجهاز."
+  },
+  "install.heroLabel": {
+    "message": "تثبيت UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "طرق أخرى ومتطلبات"
+  },
+  "q.mp": {
+    "message": "فيديو Mission Planner"
+  },
+  "q.qgc": {
+    "message": "فيديو QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer على Windows"
+  },
+  "q.pairing": {
+    "message": "رمز الاقتران"
+  },
+  "q.apn": {
+    "message": "إعدادات APN"
+  },
+  "q.heartbeat": {
+    "message": "لا توجد نبضة MAVLink"
+  },
+  "goal.first.tag": {
+    "message": "ابدأ من هنا"
+  },
+  "goal.first.title": {
+    "message": "أقوم بإعداد أول درون لي"
+  },
+  "goal.first.body": {
+    "message": "ثبّت UAVcast-Pro على الحاسوب المرافق، ووصّل وحدة التحكم في الطيران، واحصل على فيديو مباشر في محطة التحكم الأرضية."
+  },
+  "goal.first.quick": {
+    "message": "البدء السريع"
+  },
+  "goal.first.mp": {
+    "message": "الفيديو في Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "الفيديو في QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "أضف محطة التحكم الأرضية"
+  },
+  "goal.first.license": {
+    "message": "فعّل ترخيصك"
+  },
+  "goal.first.hw": {
+    "message": "متطلبات العتاد"
+  },
+  "goal.fleet.tag": {
+    "message": "المالكون والمسؤولون"
+  },
+  "goal.fleet.title": {
+    "message": "أدير أسطولًا"
+  },
+  "goal.fleet.body": {
+    "message": "اجمع الدرونات ومحطات التحكم الأرضية والتراخيص في مؤسسة واحدة، وتابع كل رحلة على خريطة حيّة، وامنح فريقك الصلاحيات المناسبة."
+  },
+  "goal.fleet.org": {
+    "message": "إنشاء مؤسسة"
+  },
+  "goal.fleet.pair": {
+    "message": "إقران درون برمز"
+  },
+  "goal.fleet.team": {
+    "message": "أدوار المالك والمسؤول والمُشاهِد"
+  },
+  "goal.fleet.overview": {
+    "message": "نظرة عامة على Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "أدمج عبر واجهة API"
+  },
+  "goal.api.body": {
+    "message": "أرسل قيم مستشعراتك إلى تدفق MAVLink، واستقبل الفيديو في برنامجك الخاص، ووجّه القياس عن بُعد إلى أدوات أخرى."
+  },
+  "goal.api.injectors": {
+    "message": "حاقنات القياس عن بُعد (HTTP وUDP والتسلسلي)"
+  },
+  "goal.api.video": {
+    "message": "استقبال الفيديو عبر GStreamer على Windows"
+  },
+  "goal.api.ports": {
+    "message": "المنافذ والبروتوكولات"
+  },
+  "goal.api.streams": {
+    "message": "لوحات تدفقات البيانات"
+  },
+  "goal.broken.tag": {
+    "message": "ابدأ من العَرَض"
+  },
+  "goal.broken.title": {
+    "message": "شيء لا يعمل"
+  },
+  "goal.broken.body": {
+    "message": "يسرد كل حل الفحوص بالترتيب الذي يحل معظم الحالات، مع الإعداد الدقيق الذي يجب النظر إليه."
+  },
+  "goal.broken.video": {
+    "message": "لا يوجد فيديو في محطة التحكم الأرضية"
+  },
+  "goal.broken.hb": {
+    "message": "لا توجد نبضة MAVLink"
+  },
+  "goal.broken.logs": {
+    "message": "اجمع السجلات للدعم الفني"
+  },
+  "goal.broken.all": {
+    "message": "كل استكشاف الأخطاء"
+  },
+  "feat.video": {
+    "message": "بث الفيديو"
+  },
+  "feat.video.desc": {
+    "message": "H.264 عبر UDP، وكاميرتان، والتسجيل"
+  },
+  "feat.gcs": {
+    "message": "القياس عن بُعد ومحطة التحكم"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner وQGroundControl والمزيد"
+  },
+  "feat.modem": {
+    "message": "المودمات الخلوية"
+  },
+  "feat.modem.desc": {
+    "message": "مودمات HiLink والمودمات العصوية، وAPN تلقائي"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "الوصول إلى الدرون دون إعادة توجيه المنافذ"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "تحديد موضع بدقة السنتيمتر عبر الشبكة الخلوية"
+  },
+  "feat.inj": {
+    "message": "الحاقنات"
+  },
+  "feat.inj.desc": {
+    "message": "مستشعراتك كقيم MAVLink أصلية"
+  },
+  "pl.u.install": {
+    "message": "التثبيت"
+  },
+  "pl.u.camera": {
+    "message": "بث الفيديو"
+  },
+  "pl.u.modem": {
+    "message": "المودمات الخلوية"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "إعداد مؤسستك"
+  },
+  "pl.f.pair": {
+    "message": "إقران أول درون"
+  },
+  "pl.f.map": {
+    "message": "الخريطة الحية والقياس عن بُعد"
+  },
+  "pl.f.team": {
+    "message": "الأعضاء والأدوار"
+  },
+  "start.quick.meta": {
+    "message": "درس تعليمي · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "البدء السريع"
+  },
+  "start.quick.desc": {
+    "message": "من بطاقة SD فارغة إلى فيديو وقياس عن بُعد مباشرين في محطة التحكم الأرضية."
+  },
+  "start.quick.step0": {
+    "message": "تثبيت نظام 64 بت"
+  },
+  "start.quick.step1": {
+    "message": "تشغيل المثبّت"
+  },
+  "start.quick.step2": {
+    "message": "توصيل وحدة التحكم في الطيران"
+  },
+  "start.quick.step3": {
+    "message": "إضافة محطة التحكم الأرضية"
+  },
+  "start.hw.meta": {
+    "message": "مرجع"
+  },
+  "start.hw.title": {
+    "message": "متطلبات العتاد"
+  },
+  "start.hw.desc": {
+    "message": "الحواسيب المرافقة ووحدات التحكم في الطيران والكاميرات والمودمات. تحقّق من هذا قبل شراء القطع."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi وNVIDIA Jetson وOrange Pi"
+  },
+  "start.hw.b1": {
+    "message": "أي حاسوب Linux من نوع arm64 أو amd64"
+  },
+  "start.hw.b2": {
+    "message": "أي وحدة تحكم في الطيران تدعم MAVLink (ArduPilot وPX4)"
+  },
+  "start.hw.b3": {
+    "message": "مودمات LTE من نوع USB وHiLink"
+  },
+  "start.license.meta": {
+    "message": "الترخيص"
+  },
+  "start.license.title": {
+    "message": "تفعيل ترخيصك"
+  },
+  "start.license.desc": {
+    "message": "فعّل المفتاح على جهاز، وانقله إلى عتاد جديد، واطّلع على طريقة عمل خانات الأجهزة."
+  },
+  "start.license.step0": {
+    "message": "اشترِ مفتاحًا من متجر UAVmatrix"
+  },
+  "start.license.step1": {
+    "message": "التطبيق ← إدارة التراخيص"
+  },
+  "start.license.step2": {
+    "message": "أدخل المفتاح وأنت متصل بالإنترنت"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: القياس عن بُعد والفيديو"
+  },
+  "pop.mp.desc": {
+    "message": "القياس عن بُعد على UDP 14550 ومصدر فيديو GStreamer للشاشة الأمامية (HUD)."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: القياس عن بُعد والفيديو"
+  },
+  "pop.qgc.desc": {
+    "message": "القياس عن بُعد وفيديو H.264 على UDP 5600، على الحاسوب وAndroid."
+  },
+  "pop.gstwin": {
+    "message": "استقبال الفيديو عبر GStreamer على Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "ثبّت نسخة GStreamer المناسبة وشغّل البث من الدرون."
+  },
+  "pop.4g": {
+    "message": "الطيران خارج مدى الرؤية عبر 4G"
+  },
+  "pop.4g.desc": {
+    "message": "المودم وشبكة VPN من Fleet Manager، والقياس عن بُعد والفيديو إلى QGroundControl أو Mission Planner."
+  },
+  "pop.pair": {
+    "message": "إقران درون بـ Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "أدخل الرمز المكوّن من 8 أرقام الذي يعرضه UAVcast-Pro في Fleet Manager."
+  },
+  "pop.modem": {
+    "message": "إعداد مودم خلوي"
+  },
+  "pop.modem.desc": {
+    "message": "مودم HiLink أو عصوي، وAPN، والاتصال التلقائي."
+  },
+  "pop.gcs": {
+    "message": "توصيل Mission Planner أو QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "القياس عن بُعد على UDP 14550 والفيديو على UDP 5600 إلى كل محطة تحكم أرضية."
+  },
+  "pop.rtk": {
+    "message": "RTK عبر 4G مع خادم بث NTRIP"
+  },
+  "pop.rtk.desc": {
+    "message": "تصحيحات RTCM3 من خادم البث إلى وحدة التحكم في الطيران لتحقيق RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "ارتباطات البث وتعيين المنافذ"
+  },
+  "pop.bind.desc": {
+    "message": "كيف تشترك عدة درونات في محطة تحكم أرضية واحدة."
+  },
+  "pop.rec": {
+    "message": "تسجيل الرحلات ومراجعتها"
+  },
+  "pop.rec.desc": {
+    "message": "الفيديو والقياس عن بُعد على الدرون، يُعاد تشغيلهما على خط زمني واحد."
+  },
+  "pop.ts": {
+    "message": "الوصول عن بُعد عبر Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "الوصول إلى الدرون على شبكتك الخاصة عبر LTE دون إعادة توجيه المنافذ."
+  },
+  "pop.multi": {
+    "message": "البث إلى عدة محطات تحكم أرضية"
+  },
+  "pop.multi.desc": {
+    "message": "طيار ومشغّل حمولة ومراقبون على درون واحد."
+  },
+  "pop.onboard": {
+    "message": "تجهيز أسطول باستخدام Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "التراخيص والتسمية والإقران وVPN وارتباطات البث لعدد كبير من الدرونات."
+  },
+  "ts.video": {
+    "message": "لا يوجد فيديو في QGroundControl أو Mission Planner"
+  },
+  "ts.hb": {
+    "message": "لا توجد نبضة MAVLink من وحدة التحكم في الطيران"
+  },
+  "ts.telemetry": {
+    "message": "لا يوجد قياس عن بُعد في محطة التحكم الأرضية"
+  },
+  "ts.license": {
+    "message": "مفتاح الترخيص لا يتفعّل"
+  },
+  "ts.modem": {
+    "message": "المودم متصل لكنه لا يحصل على إنترنت"
+  },
+  "ts.web": {
+    "message": "واجهة الويب لا تفتح"
+  },
+  "ts.offline": {
+    "message": "الدرون يظهر «غير متصل» في Fleet Manager"
+  },
+  "ts.power": {
+    "message": "انخفاض الجهد وخنق الأداء"
+  },
+  "recent.2026-11-24": {
+    "message": "يمكن ربط التراخيص المشتراة ببريد إلكتروني آخر بحسابك."
+  },
+  "recent.2026-11-21": {
+    "message": "إصلاحات الكاميرا: لم تعد تظهر «Insufficient permissions»، ويستمر الفيديو عند إيقاف المعاينة المباشرة."
+  },
+  "recent.2026-11-16": {
+    "message": "تسجيل الكاميرا وإدارة التخزين ومشغّل مراجعة الرحلات."
+  },
+  "recent.2026-11-09": {
+    "message": "صوت الكاميرا بتنسيق Opus واستعادة أسرع لـ NTRIP/RTK بعد انقطاع الاتصال."
+  },
+  "area.getStarted": {
+    "message": "ابدأ"
+  },
+  "area.getStarted.blurb": {
+    "message": "التثبيت والتفعيل والطيران لأول مرة"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "برنامج الحاسوب المرافق على الدرون"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "الدرونات ومحطات التحكم الأرضية والأشخاص في مكان واحد"
+  },
+  "area.guides": {
+    "message": "الأدلة"
+  },
+  "area.guides.blurb": {
+    "message": "شروحات خطوة بخطوة حسب المهمة"
+  },
+  "area.troubleshooting": {
+    "message": "استكشاف الأخطاء"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "ابدأ من العَرَض"
+  },
+  "area.reference": {
+    "message": "المرجع"
+  },
+  "area.reference.blurb": {
+    "message": "المنافذ والإعدادات والعتاد المدعوم"
+  },
+  "nav.getStarted": {
+    "message": "ابدأ"
+  },
+  "nav.guides": {
+    "message": "الأدلة"
+  },
+  "nav.troubleshooting": {
+    "message": "استكشاف الأخطاء"
+  },
+  "nav.reference": {
+    "message": "المرجع"
+  },
+  "nav.changelog": {
+    "message": "سجل التغييرات"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "برنامج الحاسوب المرافق على الدرون"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "الدرونات والتراخيص والأشخاص في مكان واحد"
+  },
+  "product.all": {
+    "message": "كل الوثائق"
+  },
+  "product.all.sub": {
+    "message": "الصفحة الرئيسية والأدلة والمرجع"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "محطة تحكم أرضية مجانية لـ Windows وmacOS وLinux"
+  },
+  "product.fleetApp": {
+    "message": "فتح Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "سجّل الدخول إلى مؤسستك"
+  },
+  "buy.license": {
+    "message": "شراء ترخيص"
+  },
+  "home.mavcraft.download": {
+    "message": "تنزيل لـ Windows وmacOS وLinux"
+  },
+  "home.mavcraft.compare": {
+    "message": "المقارنة مع Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "الكود المصدري على GitHub"
+  },
+  "home.chip": {
+    "message": "وثائق UAVmatrix · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "اضبط وطِر وأدِر."
+  },
+  "home.titleLine2": {
+    "message": "اعثر على الإجابة بسرعة."
+  },
+  "home.subApps": {
+    "message": "أدلة ومرجع لكل تطبيقات UAVmatrix، من أول تشغيل حتى أسطول يبث الفيديو والقياس عن بُعد مباشرة عبر 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "ابحث في الأدلة والإعدادات ورسائل الخطأ"
+  },
+  "home.popular": {
+    "message": "الأكثر طلبًا:"
+  },
+  "home.uavcast.kicker": {
+    "message": "على الدرون"
+  },
+  "home.uavcast.short": {
+    "message": "وصلة 4G/5G وكاميرتان مباشرتان وقياس MAVLink عن بُعد من Raspberry Pi أو Jetson على الدرون."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "خريطة طيران UAVcast-Pro مع كاميرتين مباشرتين"
+  },
+  "home.mavcraft.kicker": {
+    "message": "على حاسوبك"
+  },
+  "home.mavcraft.free": {
+    "message": "مجاني · مفتوح المصدر"
+  },
+  "home.mavcraft.alpha": {
+    "message": "ألفا"
+  },
+  "home.mavcraft.short": {
+    "message": "محطة تحكم أرضية حديثة لدرونات ArduPilot وPX4. تتصل مباشرة بـ UAVcast-Pro دون إعداد أي VPN."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS متصل بـ UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "في المتصفح"
+  },
+  "home.fleet.short": {
+    "message": "الدرونات ومحطات التحكم الأرضية والأشخاص في مؤسسة واحدة، مع كل رحلة على خريطة حيّة."
+  },
+  "home.fleet.imgAlt": {
+    "message": "الخريطة الحية في Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "ابدأ بهدفك"
+  },
+  "home.goals.title": {
+    "message": "اختر المسار الذي يناسب ما تفعله"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "تصفّح حسب الميزة"
+  },
+  "home.start.kicker": {
+    "message": "ابدأ من هنا"
+  },
+  "home.start.title": {
+    "message": "جديد على UAVcast-Pro؟"
+  },
+  "home.popular.kicker": {
+    "message": "مقالات شائعة"
+  },
+  "home.popular.filter": {
+    "message": "تصفية المقالات"
+  },
+  "home.popular.all": {
+    "message": "الكل"
+  },
+  "home.popular.allGuides": {
+    "message": "كل الأدلة"
+  },
+  "home.trouble.title": {
+    "message": "هل هناك شيء لا يعمل؟"
+  },
+  "home.trouble.all": {
+    "message": "كل الحلول"
+  },
+  "home.trouble.foot": {
+    "message": "تتواصل مع الدعم الفني؟ أرفِق أرشيف السجلات من {path} في UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "التطبيق ← السجلات"
+  },
+  "home.trouble.how": {
+    "message": "كيف"
+  },
+  "home.copy": {
+    "message": "نسخ {value}"
+  },
+  "home.support.kicker": {
+    "message": "تواصل مع الدعم"
+  },
+  "home.support.title": {
+    "message": "ما زلت عالقًا؟ تحدّث مع من يبنيه."
+  },
+  "home.support.body": {
+    "message": "يتولى مطورو UAVcast-Pro الدعم الفني. أدرِج إصدار UAVcast-Pro وأرشيف السجلات، وغالبًا ما نجيب في رد واحد."
+  },
+  "home.support.email": {
+    "message": "البريد الإلكتروني"
+  },
+  "home.support.emailBody": {
+    "message": "مشكلات الترخيص والتثبيت والطيران. أرفِق ملفات السجلات."
+  },
+  "home.support.discord": {
+    "message": "مجتمع Discord"
+  },
+  "home.support.discordBody": {
+    "message": "اسأل طيارين آخرين، وشارك الإعدادات، واحصل على أخبار الإصدارات أولًا."
+  },
+  "home.support.join": {
+    "message": "انضم إلى الخادم"
+  },
+  "home.support.fm": {
+    "message": "في Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "يحصل المالكون والمسؤولون على المساعدة من FleetBot وتذاكر الدعم داخل التطبيق."
+  },
+  "home.support.fmLink": {
+    "message": "دعم Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "أحدث التغييرات"
+  },
+  "home.recent.all": {
+    "message": "سجل التغييرات الكامل"
+  },
+  "home.metaTitleApps": {
+    "message": "وثائق UAVmatrix: وثائق UAVcast-Pro وMavCraft GCS وFleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "ثبّت UAVcast-Pro، وابثّ فيديو الدرون وقياس MAVLink عن بُعد عبر 4G/LTE إلى Mission Planner أو QGroundControl، وأدِر أسطولك باستخدام Fleet Manager من UAVmatrix."
+  },
+  "searchPage.title": {
+    "message": "ابحث في الوثائق"
+  },
+  "search.placeholder": {
+    "message": "ابحث في الأدلة والإعدادات ورسائل الخطأ"
+  },
+  "search.dialog": {
+    "message": "البحث في الوثائق"
+  },
+  "search.all": {
+    "message": "الكل"
+  },
+  "search.noIndex": {
+    "message": "يُنشأ فهرس البحث عند بناء نسخة الإنتاج. شغّل npm run build ثم npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} نتيجة لـ «{q}»"
+  },
+  "searchPage.metaTitle": {
+    "message": "بحث"
+  },
+  "searchPage.metaDescription": {
+    "message": "ابحث في وثائق UAVmatrix."
+  },
+  "home.schematic": {
+    "message": "طريقة تدفق البيانات: يرسل UAVcast-Pro على الحاسوب المرافق الحالة إلى Fleet Manager عبر MQTT مع TLS على المنفذ 8883، ويرسل الفيديو والقياس عن بُعد بصيغة MAVLink إلى محطة التحكم الأرضية عبر UDP على المنفذين 5600 و14550، مباشرةً أو عبر شبكة VPN من WireGuard."
+  },
+  "home.schematic.aircraft": {
+    "message": "الطائرة"
+  },
+  "home.schematic.companion": {
+    "message": "الحاسوب المرافق"
+  },
+  "home.schematic.modem": {
+    "message": "مودم LTE · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "السحابة"
+  },
+  "home.schematic.cloudBody": {
+    "message": "الحالة والموضع والتراخيص"
+  },
+  "home.schematic.ground": {
+    "message": "الأرض"
+  },
+  "home.schematic.gcs": {
+    "message": "محطة التحكم الأرضية"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "مباشرةً، أو عبر WireGuard VPN"
+  },
+  "home.schematic.link": {
+    "message": "الوصلة · الخلوي / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "الحرارة"
+  },
+  "home.mini.uplink": {
+    "message": "وصلة الصعود · آخر 60 ث"
+  },
+  "home.mini.armed": {
+    "message": "مسلَّح"
+  },
+  "home.mini.online": {
+    "message": "متصل"
+  },
+  "home.mini.ago": {
+    "message": "منذ 4 س"
+  },
+  "search.other": {
+    "message": "أخرى"
+  },
+  "search.close": {
+    "message": "إغلاق البحث"
+  },
+  "search.scope": {
+    "message": "قصر النتائج على"
+  },
+  "search.recent": {
+    "message": "الأخيرة"
+  },
+  "search.try": {
+    "message": "جرّب"
+  },
+  "search.none": {
+    "message": "لا توجد نتائج لـ «{q}»."
+  },
+  "search.noneHint": {
+    "message": "جرّب اسم إعداد أو نص رسالة الخطأ بدقة، أو اسأل على Discord."
+  },
+  "search.loading": {
+    "message": "جارٍ تحميل فهرس البحث…"
+  },
+  "search.navigate": {
+    "message": "للتنقل"
+  },
+  "search.open": {
+    "message": "للفتح"
+  },
+  "search.toClose": {
+    "message": "للإغلاق"
+  },
+  "search.offline": {
+    "message": "فهرس غير متصل"
+  },
+  "shot.close": {
+    "message": "إغلاق"
+  },
+  "shot.placeholder": {
+    "message": "مكان لقطة الشاشة: {id}"
+  },
+  "shot.soon": {
+    "message": "لقطة الشاشة قريبًا"
+  },
+  "shot.enlarge": {
+    "message": "تكبير لقطة الشاشة: {alt}"
+  },
+  "symptom.check": {
+    "message": "الفحص {n}"
+  },
+  "symptom.step": {
+    "message": "الخطوة {n}"
+  },
+  "symptom.go": {
+    "message": "انتقال"
+  },
+  "symptom.see": {
+    "message": "ما تراه"
+  },
+  "symptom.cause": {
+    "message": "السبب المرجح"
+  },
+  "symptom.start": {
+    "message": "ابدأ من"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "رسم توضيحي لـ Mission Planner: في الزاوية العلوية اليمنى نوع الاتصال مضبوط على UDP وزر Connect، ثم مربع حوار يطلب منفذ الاستماع وفيه 14550."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "رسم توضيحي لـ Mission Planner: قائمة النقر بالزر الأيمن على الشاشة الأمامية مع تمييز Video وبندها الفرعي Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "رسم توضيحي لإعدادات تطبيق QGroundControl: صفحة Video مع Source مضبوط على UDP h.264 Video Stream، والعنوان UDP 0.0.0.0:5600، ووضع Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "رسم توضيحي لـ YouTube Studio: 1 زر Create في الأعلى اليمين مع Go live في قائمته، 2 Stream في القائمة اليسرى، 3 حقل Stream key مع زر Copy بجانبه."
+  },
+  "sketch.tag": {
+    "message": "رسم توضيحي"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft على GitHub"
+  },
+  "footer.store": {
+    "message": "متجر UAVmatrix"
+  },
+  "footer.install": {
+    "message": "تثبيت UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "البدء السريع"
+  },
+  "footer.guides": {
+    "message": "الأدلة"
+  },
+  "footer.troubleshooting": {
+    "message": "استكشاف الأخطاء"
+  },
+  "footer.reference": {
+    "message": "المرجع"
+  },
+  "footer.changelog": {
+    "message": "سجل التغييرات"
+  },
+  "footer.contact": {
+    "message": "تواصل مع الدعم"
+  },
+  "nav.brandDocs": {
+    "message": "الوثائق"
+  },
+  "footer.taglineApps": {
+    "message": "ربط الدرونات للمشغّلين المحترفين: UAVcast-Pro على الدرون، وMavCraft GCS على حاسوبك، وFleet Manager في المتصفح."
+  },
+  "footer.products": {
+    "message": "المنتجات"
+  },
+  "footer.resources": {
+    "message": "الموارد"
+  },
+  "footer.community": {
+    "message": "المجتمع"
+  },
+  "footer.language": {
+    "message": "اللغة"
+  },
+  "nav.languageSoon": {
+    "message": "قريبًا"
+  },
+  "footer.privacy": {
+    "message": "الخصوصية"
+  },
+  "footer.terms": {
+    "message": "الشروط"
+  },
+  "footer.source": {
+    "message": "مصدر الوثائق على GitHub"
+  },
+  "search.button": {
+    "message": "ابحث في الوثائق…"
+  },
+  "toc.feedback": {
+    "message": "أرسل ملاحظاتك"
+  },
+  "theme.common.editThisPage": {
+    "message": "تعديل هذه الصفحة"
+  },
+  "toc.top": {
+    "message": "العودة إلى الأعلى"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "مُحتويات هذه الصفحة"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "تم النسخ"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "نسخ الرمز إلى الحافظة"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "نسخ"
+  },
+  "codeblock.code": {
+    "message": "الكود"
+  },
+  "doc.lastUpdated": {
+    "message": "آخر تحديث {date}"
+  },
+  "doc.reportIssue": {
+    "message": "الإبلاغ عن مشكلة"
+  },
+  "nav.homeAria": {
+    "message": "الصفحة الرئيسية لوثائق UAVmatrix"
+  },
+  "product.menuLabel": {
+    "message": "المنتجات"
+  },
+  "nav.language": {
+    "message": "اللغة"
+  },
+  "nav.theme": {
+    "message": "التبديل بين الوضع الداكن والفاتح"
+  },
+  "nav.openMenu": {
+    "message": "فتح التنقل"
+  },
+  "nav.primary": {
+    "message": "الرئيسية"
+  },
+  "nav.installTitle": {
+    "message": "تثبيت UAVcast-Pro: أمر التثبيت بسطر واحد"
+  },
+  "nav.install": {
+    "message": "تثبيت"
+  },
+  "nav.buyTitle": {
+    "message": "شراء UAVcast-Pro من متجر UAVmatrix"
+  },
+  "nav.buyNow": {
+    "message": "اشترِ الآن"
+  },
+  "nav.signIn": {
+    "message": "تسجيل الدخول"
+  },
+  "notFound.kicker": {
+    "message": "الصفحة غير موجودة"
+  },
+  "theme.NotFound.title": {
+    "message": "الصفحة غير موجودة"
+  },
+  "theme.NotFound.p1": {
+    "message": "لم نتمكن من العثور على ما كنت تبحث عنه."
+  },
+  "breadcrumbs.docs": {
+    "message": "الوثائق"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "القائمة الجانبية للوثائق"
+  },
+  "sidebar.filter": {
+    "message": "تصفية الصفحات"
+  },
+  "sidebar.noMatch": {
+    "message": "لا توجد عناوين صفحات مطابقة. جرّب البحث (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "إغلاق شريط التنقل"
+  },
+  "drawer.areas": {
+    "message": "الوثائق"
+  },
+  "drawer.install": {
+    "message": "تثبيت UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "دليل التثبيت"
+  },
+  "drawer.buy": {
+    "message": "الترخيص"
+  },
+  "drawer.mavcraft": {
+    "message": "احصل على MavCraft GCS مجانًا"
+  },
+  "nav.openFleet": {
+    "message": "فتح Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "→ العودة إلى القائمة الرئيسية"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "هذه الصفحة لا تستجيب."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "إنتقل للأعلى"
+  },
+  "theme.blog.archive.title": {
+    "message": "أرشيف"
+  },
+  "theme.blog.archive.description": {
+    "message": "أرشيف"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "التنقل في صفحة قائمة المدونة"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "أحدث الإدخالات"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "أقدم الإدخالات"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "التنقل في صفحة مقالات المدونة"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "أحدث المقالات"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "أقدم المقالات"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "عرض كل الوسوم"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "وضع النظام"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "الوضع الفاتح"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "الوضع الداكن"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "التبديل بين الوضع الداكن والفاتح (الحالي {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "التنقل التفصيلي"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "صفحة التوثيق"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "السابق"
+  },
+  "theme.docs.paginator.next": {
+    "message": "التالي"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "مستند موسوم واحد|{count} مستندات موسومة"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} مستند موسوم بـ \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "الإصدار: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "هذه الوثائق لم يتم طرحها بَعـد للإصدار {siteTitle} {versionLabel}."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "هذه هي وثائق {siteTitle} {versionLabel}، التي لم تعد تتم صيانتها بشكل نشط."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "للحصول على أحدث الوثائق، راجع {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "احدث إصدار"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "إرتباط مُبـاشر بالعنوان {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " في {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " بواسطة {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "آخر تحديث {atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "الإصدارات"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "الوسوم:"
+  },
+  "theme.admonition.caution": {
+    "message": "حذر"
+  },
+  "theme.admonition.danger": {
+    "message": "خطر"
+  },
+  "theme.admonition.info": {
+    "message": "معلومات"
+  },
+  "theme.admonition.note": {
+    "message": "ملاحظة"
+  },
+  "theme.admonition.tip": {
+    "message": "تلميح"
+  },
+  "theme.admonition.warning": {
+    "message": "تحذير"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "إغلاق"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "أحدث مُشـاركات المدونة"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "توسيع فئة الشريط الجانبي '{label}'"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "طيّ فئة الشريط الجانبي '{label}'"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(يُفتح في تبويب جديد)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "الرئيسية"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "اللُغـات"
+  },
+  "theme.NotFound.p2": {
+    "message": "يُـرجى الإتصال بمالك الموقع الذي ربطك بعنوان URL الأصلي وإخباره بأن الارتباط الخاص به مُعطل."
+  },
+  "theme.blog.post.readMore": {
+    "message": "اقرأ المزيد"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "اقرأ المزيد {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "{readingTime} دقائق قراءة|{readingTime} دقائق قراءة"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "تبديل التفاف النص"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "الرئيسية"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "طي الشريط الجانبي"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "طي الشريط الجانبي"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "تبديل شريط التنقل"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "توسيع القائمة المنسدلة"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "طيّ القائمة المنسدلة"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "توسيع الشريط الجانبي"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "توسيع الشريط الجانبي"
+  },
+  "theme.blog.post.plurals": {
+    "message": "مقالة واحدة|{count} مقالات"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} موسومة بـ \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "المؤلفون"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "لم يكتب هذا المؤلف أي منشورات بعد."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "صفحة غير مدرجة"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "هذه الصفحة غير مدرجة. لن تفهرسها محركات البحث، ولا يصل إليها إلا من لديه الرابط المباشر."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "صفحة مسودة"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "هذه الصفحة مسودة. تظهر في بيئة التطوير فقط، ولا تُدرج في بناء الإنتاج."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} مواد"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "المُحاولة مجددًا"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "إنتقل إلى المحتوى الرئيسي"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "الوسوم"
+  },
+  "nav.languageSearch": {
+    "message": "البحث عن اللغات"
+  },
+  "nav.languageNone": {
+    "message": "لم يُعثر على أي لغة"
+  },
+  "nav.languageLabel": {
+    "message": "اللغة · مثل تطبيق UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "الترجمات قيد الإعداد. واجهة المنتج متاحة بالفعل بكل هذه اللغات."
+  }
+}

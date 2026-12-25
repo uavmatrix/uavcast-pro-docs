@@ -1,0 +1,67 @@
+---
+title: "Vzdialené ovládanie dronu: letové režimy, armovanie, misie"
+sidebar_label: "Vzdialené ovládanie"
+description: "Zmeňte letové režimy, armujte alebo disarmujte drony, spúšťajte misie a kalibráciu pred letom z ovládacieho panela UAV vo Fleet Manager, s bezpečnostnými kontrolami."
+sidebar_position: 3
+---
+
+# Vzdialené ovládanie
+
+**Ovládací panel UAV** posiela príkazy riadiacej jednotke letu cez UAVcast-Pro, a to šifrovaným spojením služby Fleet Manager. Funguje cez akékoľvek internetové spojenie, ktoré má dron, vrátane 4G, a VPN nepotrebuje.
+
+Otvoríte ho tlačidlom **Operácie** na karte [Flotila](./index.mdx) alebo tlačidlom **Ovládanie** v bublinke dronu na [mape flotily](../map/index.mdx). Na mape má panel aj karty **Terminál** a **Záznamy**.
+
+<Screenshot id="fleet-manager/control-panel" alt="Ovládací panel UAV so stĺpcami Letový režim, Misia a Akcie pre armovaný štvorvrtuľník" caption="Ovládací panel UAV pre armovaný štvorvrtuľník v režime LOITER: Letový režim s tlačidlami RTL, Kruh a Loiter, Misia s vybranou prieskumnou misiou s 18 bodmi trasy a Akcie s tlačidlami „Armovať“ a „Disarmovať“." />
+
+Príkazy môžu posielať len používatelia s rolou **Vlastník** a **Správca**. Pozrite si [Roly a oprávnenia](../team/roles-and-permissions.mdx).
+
+:::danger Vzdialené príkazy pohybujú skutočným dronom
+Príkaz zo služby Fleet Manager pôsobí na dron rovnako, ako keby ho poslala pozemná stanica. Pri každom lete musí mať dron pod kontrolou pilot s pozemnou stanicou alebo rádiovým vysielačom RC. Dodržiavajte miestne pravidlá pre vzdialené operácie a operácie BVLOS a službu Fleet Manager berte ako nástroj na dohľad a dispečing, nie ako jediné spojenie s dronom.
+:::
+
+## Hlavička {#header}
+
+Hlavička ukazuje stav dronu, príznaky **ARMOVANÉ** a **FAILSAFE**, odznak **Failsafe GCS**, výber farby na mape (**Zmeniť farbu na mape**, s **Obnoviť automatickú**) a odkaz **Podrobnosti** na [stránku UAV](./uav-details.mdx).
+
+Ak je GCS failsafe riadiacej jednotky letu vypnutý, panel zobrazí upozornenie: **Failsafe GCS nie je zapnutý. Bez failsafe GCS sa dron nevráti na miesto štartu, ak stratí spojenie s pozemnou stanicou.** Failsafe nastavte v softvéri pozemnej stanice (parameter ArduPilot `FS_GCS_ENABLE`) skôr, než začnete lietať mimo priamej viditeľnosti.
+
+## Režim letu {#flight-mode}
+
+Vyberte režim z rozbaľovacieho zoznamu alebo použite rýchle tlačidlá **RTL**, **Kruh** a **Loiter** (na roveroch **Hold**). Každá zmena režimu si vyžiada potvrdenie a čím nebezpečnejší režim je, tým prísnejšie overenie:
+
+| Potvrdenie | Režimy |
+|---|---|
+| Jednoduché **Zmeniť na *REŽIM*?** | STABILIZE, ALT_HOLD, LOITER, POSHOLD, BRAKE, FLOWHOLD, HOLD, FBWA, FBWB, CRUISE, QHOVER, QLOITER, QSTABILIZE |
+| Potvrdenie s popisom toho, čo režim robí | AUTO, GUIDED, RTL, SMART_RTL, CIRCLE, FOLLOW, ZIGZAG, QRTL, TAKEOFF, AVOID_ADSB, ACRO, MANUAL |
+| Na potvrdenie napíšte názov režimu | LAND, SPORT, AUTOTUNE, FLIP, DRIFT, THROW, QLAND, QACRO, AUTOROTATE |
+
+<Screenshot id="fleet-manager/control-panel--mode-confirm" alt="Dialóg potvrdenia zmeny režimu, ktorý žiada napísať LAND na potvrdenie" caption="Potvrdenie pre režim LAND, ktorý treba na potvrdenie napísať." />
+
+Zoznamy režimov sú z ArduPilotu (Copter, Plane, Rover a Sub). Pri riadiacej jednotke letu PX4 zmeňte režimy v pozemnej stanici.
+
+## Misia {#mission}
+
+Spúšťa [misie](../missions.mdx) uložené vo vašej organizácii:
+
+- **Vyberte misiu** vyberie uloženú misiu. Počítadlo ukazuje aktuálny bod trasy a celkový počet bodov, napríklad `3/18`, alebo **Žiadne**.
+- **Spustiť** najprv načíta misiu z dronu a porovná ju s vybranou. Ak sa líšia, zobrazí sa **Misia nie je nahraná v drone** a ponúkne sa **Nahrať a spustiť**.
+- **Zastaviť**, **Načítať** (stiahne misiu z dronu) a **Vymazať**.
+
+Každá akcia si vyžiada potvrdenie.
+
+## Akcie {#actions}
+
+- **Armovať** a **Disarmovať**. Dialóg armovania hovorí **Tým sa UAV armuje. Pred armovaním sa uistite, že všetky osoby sú mimo dosahu vrtúľ.** Políčko **Vynútiť armovanie (obísť kontroly pred armovaním)** označte len pri pozemných testoch: preskočí kontroly, ktoré bránia nebezpečnému vzletu.
+- **Vyberte akciu... → Predletová kalibrácia** kalibruje gyroskop a vyrovná akcelerometer. Nechajte dron úplne nehybný na rovnom povrchu a potom vyberte **Spustiť kalibráciu**.
+
+<Screenshot id="fleet-manager/control-panel--arm-confirm" alt="Dialóg armovania s upozornením na vrtule a políčkom Vynútiť armovanie" caption="Dialóg armovania s upozornením na vrtule a neoznačeným políčkom „Vynútiť armovanie (obísť kontroly pred armovaním)“." />
+
+Armovanie, disarmovanie a predletová kalibrácia vyžadujú na drone UAVcast-Pro **6.3.0_rc13** alebo novší. Na starších verziách panel zobrazí **Vyžaduje sa aktualizácia UAVcast**. Pozrite si [Aktualizácia](../../get-started/updating.mdx).
+
+## Keď príkaz neprejde {#when-a-command-doesnt-go-through}
+
+- Dron musí byť online. Príkazy pre offline dron zlyhajú.
+- Fleet Manager čaká, kým dron potvrdí každý príkaz. Ak riadiaca jednotka letu príkaz odmietne, napríklad pri armovaní s neúspešnými kontrolami pred armovaním, chyba sa zobrazí v paneli a v stavových správach dronu.
+- Správy z riadiacej jednotky letu (zlyhania kontrol pred armovaním, zmeny režimov) sa zobrazia v bublinke dronu na mape a na karte [Záznamy](./uav-details.mdx#logs).
+
+Pre obrazovky telefónov pozrite [Ľahké zobrazenie](../lite-view.mdx).

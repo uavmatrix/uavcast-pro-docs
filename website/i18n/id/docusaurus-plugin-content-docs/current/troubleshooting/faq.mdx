@@ -1,0 +1,106 @@
+---
+title: "FAQ UAVcast-Pro dan Fleet Manager"
+sidebar_label: "FAQ"
+description: "Jawaban singkat tentang perangkat keras UAVcast-Pro, modem LTE, stasiun darat, port, penggunaan tanpa internet, lisensi, pembaruan, perekaman, dan pemasangan Fleet Manager."
+sidebar_position: 17
+---
+
+# Pertanyaan yang sering diajukan
+
+## Perangkat keras dan pengaturan {#hardware-and-setup}
+
+### Apakah saya memerlukan modem LTE? {#do-i-need-an-lte-modem}
+
+Tidak. UAVcast-Pro bekerja melalui koneksi IP apa pun: 4G/LTE, Wi-Fi, atau Ethernet. Modem memungkinkan Anda terbang di luar jangkauan Wi-Fi. Banyak pilot menguji di Wi-Fi, lalu beralih ke modem sebelum terbang dengan memilih **Jaringan → Prioritas jaringan → Prioritas modem (Mode luar ruangan)**.
+
+### Komputer apa yang bisa menjalankan UAVcast-Pro? {#which-computers-can-run-uavcast-pro}
+
+Papan Linux 64-bit atau PC apa pun dengan arm64 atau amd64 yang menjalankan Raspberry Pi OS, Debian, atau Ubuntu: Raspberry Pi Zero 2 W, 3, 4, dan 5, NVIDIA Jetson, Orange Pi, dan mini PC x86. Raspberry Pi 4 atau 5 adalah pilihan yang nyaman untuk video. Lihat [Perangkat keras yang didukung](../reference/supported-hardware.mdx).
+
+### Flight controller apa yang didukung? {#which-flight-controllers-are-supported}
+
+Flight controller apa pun yang memakai MAVLink lewat USB atau port TELEM: ArduPilot (Copter, Plane, Rover, VTOL, dan jenis kendaraan lainnya) dan PX4, pada papan keluarga Pixhawk dan Cube, Matek, dan sejenisnya. Telemetri, video, dan penerusan ke stasiun darat bekerja dengan semuanya. Tombol mode terbang di Peta Penerbangan dan di Fleet Manager memakai nama mode ArduPilot. Dengan PX4, ubah mode dari stasiun darat Anda.
+
+### Bisakah saya terhubung lewat port USB flight controller? {#can-i-connect-over-the-flight-controllers-usb-port}
+
+Bisa, dan ini pilihan paling sederhana: colokkan, lalu biarkan **Port** pada **Otomatis**. Gunakan kabel pendek yang mendukung transfer data. Lihat [Tidak ada heartbeat MAVLink](./no-mavlink-heartbeat.mdx) jika tidak terdeteksi.
+
+## Stasiun darat dan jaringan {#ground-stations-and-network}
+
+### Stasiun darat apa saja yang bisa dipakai? {#which-ground-stations-work}
+
+Perangkat lunak apa pun yang menerima MAVLink lewat UDP, termasuk QGroundControl, Mission Planner, dan MAVProxy. Video berupa H.264 melalui RTP/UDP, yang langsung diputar oleh QGroundControl dan Mission Planner. GStreamer dan VLC juga bisa: lihat [Stasiun darat & video](../uavcast-pro/ground-stations/index.mdx).
+
+### Bisakah beberapa stasiun darat memantau bersamaan? {#can-several-ground-stations-watch-at-the-same-time}
+
+Bisa. Tambahkan satu tujuan untuk setiap komputer di bawah **Stasiun Darat**, masing-masing dengan sakelarnya sendiri untuk video dan telemetri. Gunakan **Hanya baca** untuk stasiun yang hanya boleh memantau. Lihat [Stream video ke beberapa stasiun darat](../guides/multiple-ground-stations.mdx).
+
+### Port apa yang dipakai UAVcast-Pro? {#which-ports-does-uavcast-pro-use}
+
+Secara default, telemetri dikirim ke UDP **14550** dan video ke UDP **5600** di setiap stasiun darat. Kamera kedua memakai port video + 1, dan audio memakai port video + 2. Antarmuka web ada di port **80**. Daftar lengkapnya ada di [Port dan protokol](../reference/ports-and-protocols.mdx).
+
+### Apakah saya perlu port forwarding di router? {#do-i-need-port-forwarding-on-my-router}
+
+Tidak. Melalui 4G, letakkan drone dan stasiun darat dalam VPN yang sama: VPN Fleet Manager (termasuk dalam lisensi Anda), atau jaringan Tailscale atau ZeroTier Anda sendiri. Drone mengirim telemetri dan video ke alamat VPN stasiun darat. Lihat [Terbang di luar jarak pandang lewat 4G](../guides/bvlos-4g.mdx).
+
+### Masih bisakah terhubung lewat TCP 5760? {#can-i-still-connect-over-tcp-5760}
+
+Tidak. Sejak v6.5.0, TCP 5760 ditutup sehingga hanya stasiun darat yang Anda tambahkan yang menerima data. Tambahkan komputer Anda sebagai tujuan dan gunakan UDP.
+
+### Apakah bisa dipakai tanpa internet? {#does-it-work-without-internet}
+
+Bisa. Link flight controller, telemetri, dan video langsung aktif saat perangkat dinyalakan tanpa menunggu internet, sehingga jaringan Wi-Fi lokal atau link radio tetap berfungsi. Mengaktifkan lisensi memerlukan internet sekali saja. Setelah itu, pemeriksaan lisensi yang gagal karena koneksi terputus tidak akan menonaktifkan perangkat.
+
+## Lisensi dan akun {#license-and-account}
+
+<BuyLicense />
+
+### Lisensi saya tidak bisa diaktifkan. Apa yang harus dilakukan? {#my-license-wont-activate-what-now}
+
+Lihat [Lisensi tidak bisa diaktifkan](./license-activation-failed.mdx). Penyebab yang paling umum adalah kunci yang salah ketik, tidak ada slot perangkat yang kosong, atau tidak ada internet di perangkat.
+
+### Apa yang terjadi saat lisensi saya kedaluwarsa? {#what-happens-when-my-license-expires}
+
+UAVcast-Pro terkunci: antarmuka web hanya membuka **Aplikasi**, dan telemetri, video, serta layanan lainnya berhenti sampai Anda memperpanjang. Perpanjang di toko sebelum tanggal kedaluwarsa, lalu validasi kunci di drone. Lihat [Saat lisensi kedaluwarsa](../get-started/license-activation.mdx#when-a-license-expires).
+
+### Apakah Fleet Manager termasuk dalam lisensi saya? {#is-fleet-manager-included-with-my-license}
+
+Ya. Fleet Manager, termasuk VPN-nya, sudah termasuk dalam lisensi UAVcast-Pro Anda tanpa biaya tambahan.
+
+### Saya mengganti kartu SD. Apakah saya perlu lisensi baru? {#i-replaced-the-sd-card-do-i-need-a-new-license}
+
+Tidak, tetapi perangkat dihitung sebagai perangkat baru dan memakai satu slot. Batalkan pendaftaran entri lama di bawah **Aplikasi → Manajer lisensi → Perangkat yang diaktifkan**.
+
+### Apakah Fleet Manager adalah produk terpisah? {#is-fleet-manager-a-separate-product}
+
+Fleet Manager adalah dasbor web UAVmatrix untuk mengelola banyak drone di [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com). Fleet Manager termasuk dalam lisensi UAVcast-Pro Anda. Anda masuk dengan akun uavmatrix.com, dan setiap drone yang Anda pasangkan memerlukan lisensi UAVcast-Pro aktif yang dimiliki oleh anggota organisasi Anda. Lihat [Fleet Manager](../fleet-manager/index.mdx).
+
+### Bagaimana cara memasangkan drone dengan Fleet Manager? {#how-do-i-pair-a-drone-with-fleet-manager}
+
+Di UAVcast-Pro, buka **Manajemen Fleet** lalu tekan **Hubungkan ke Fleet Manager**. Masukkan kode 8 digit di Fleet Manager pada **Armada → Pasangkan perangkat** dalam waktu 5 menit. Lihat [Pasangkan UAV pertama Anda](../fleet-manager/pair-uav.mdx) dan, jika gagal, [Kode pemasangan tidak valid atau kedaluwarsa](./pairing-code-invalid.mdx).
+
+## Pembaruan dan data {#updates-and-data}
+
+### Bagaimana cara memperbarui UAVcast-Pro? {#how-do-i-update-uavcast-pro}
+
+Buka **Aplikasi → Perbarui aplikasi**, pilih versi di **Pilih versi untuk diperbarui**, lalu tekan **Perbarui sekarang**. Jika kartu menampilkan **Menunggu Mulai Ulang**, tekan **Mulai ulang sekarang**. Anda juga bisa menjalankan installer lagi.
+
+### Bisakah saya mengimpor pengaturan dari v4 atau v5? {#can-i-import-settings-from-v4-or-v5}
+
+Tidak. v6 memakai basis data baru, jadi atur ulang setelah instalasi baru. Di dalam v6, gunakan **Aplikasi → Basis data → Cadangkan basis data** dan **Pulihkan basis data** untuk memindahkan pengaturan antarinstalasi.
+
+### Bisakah UAVcast-Pro merekam video? {#can-uavcast-pro-record-video}
+
+Bisa, sejak v6.5.1. Aplikasi merekam kamera 1 dan 2 dari Peta Penerbangan, atau secara otomatis selama drone dalam kondisi armed, beserta log telemetri. Lihat [Rekam penerbangan dan tinjau kembali](../guides/recording-flight-review.mdx).
+
+### Di mana UAVcast-Pro menyimpan file? {#where-does-uavcast-pro-keep-its-files}
+
+Di dalam `/opt/uavcast-pro`: basis data `uavcast.db`, `logs/`, `recordings/`, dan `missions/`. Lihat [Layanan dan file](../reference/services-and-files.mdx).
+
+### Saya lupa kata sandi admin. {#i-forgot-the-admin-password}
+
+Tidak ada atur ulang kata sandi di antarmuka web. Admin lain dapat menghapus pengguna Anda di bawah **Pengguna** lalu membuatnya lagi. Jika Anda satu-satunya admin, pemulihan tidak bisa dilakukan sendiri: hubungi **support@uavmatrix.com** dengan rincian yang tercantum di [Lupa kata sandi admin](../uavcast-pro/users.mdx#forgot-the-admin-password).
+
+### Di mana saya bisa mendapat bantuan? {#where-do-i-get-help}
+
+Kumpulkan log seperti dijelaskan di [Kumpulkan log untuk dukungan](./collect-logs.mdx) lalu kirim email ke **support@uavmatrix.com**, atau tanyakan di [Discord UAVmatrix](https://discord.gg/xwqMTXh).

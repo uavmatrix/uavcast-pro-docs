@@ -1,0 +1,194 @@
+---
+title: "MavCraft GCS ügynökvezérlés: AI-ügynökök repülhetnek a szimulátorokon MCP-n át, minden parancs ellenőrzésével"
+description: "Hogyan működik a MavCraft GCS ügynökvezérlése: az Agent MCP bővítmény, helyi MCP-kiszolgáló a Claude Code, a Claude Desktop és más AI-ügynökök számára, a Claude Desktop beállítása, a HTTP-lehetőség és a bearer token, a típusos szándékok a nyers MAVLink helyett, a parancskapu, a szerződésekkel rendelkező tervek, a jóváhagyások, valamint az, hogy ebben az alfa verzióban miért csak szimulátorokat lehet parancsolni."
+sidebar_position: 2
+sidebar_label: "Ügynökvezérlés (MCP)"
+---
+
+# Ügynökvezérlés (MCP)
+
+Az ügynökvezérlés lehetővé teszi, hogy a számítógépén futó AI-ügynök, például a **Claude Code** vagy a **Claude Desktop**, lássa a járműveit, és a MavCraft GCS-en keresztül repülje őket. A **Model Context Protocol (MCP)** protokollt használja, ezért bármely MCP-kliens képes rá.
+
+Az ügynökvezérlést az **Agent MCP** bővítmény (`com.uavmatrix.agent-mcp`) adja, amely a [Bővítmények](./index.mdx) oldal **UAVmatrix által** szakaszában található hivatalos bővítmény. Teljes hozzáférésű bővítmény: egy kis program, amely a MavCraft mellett fut, a számítógépén MCP-kiszolgálót üzemeltet, és csak a gazdaszoftver bővítmény-API-ján keresztül éri el a MavCraftot. Minden repülési parancs, amelyet továbbít, ugyanazon a parancskapun és felügyeleti rendszeren megy át, mint bármely más repülő bővítmény parancsai. Ha eltávolítja vagy kikapcsolja, leáll a kiszolgálója és minden feladat, amelyet elindított. A piros **Repüli a drónt** jelvényt viseli; lásd: [Repüli a drónt](./index.mdx#flies-the-drone).
+
+Ebben az alfa verzióban csak **szimulátorokat** tud irányítani (a beépített szimulátort, az ArduPilot SITL-t, a PX4 SITL-t SIH-val vagy Gazebóval). A PX4 csak addig számít szimulátornak, amíg a szimulációja be van kapcsolva, és nem azért, mert a kártyán beépített szimulátor van. Valódi járművet akkor is elutasít a rendszer, ha bármit engedélyezett.
+
+:::info Régebben beépítve volt
+A MavCraft korábbi verzióiban az Agent MCP be volt építve az alkalmazásba, a beállításai pedig az **Alkalmazás** › **Ügynökvezérlés (MCP)** alatt voltak. Most már a bővítményregiszter egyik bővítménye. Az új verzió első indításakor a MavCraft egyszer közli, hová került. A korlátai megmaradnak, ezek az **Alkalmazás** › **Bővítmények** › **Korlátok a repülő bővítményekhez** alatt találhatók. A régi port, az alapértelmezett szint és a járművenkénti szintek nem öröklődnek: a portot a bővítmény oldalán állítsa be, és a **Repülési hozzáférés** alatt engedélyezze újra az egyes drónokat. A `mavcraft --mcp-stdio` paranccsal vagy a régi tokennel beállított klienseket a bővítmény oldalán lévő másoló gombokkal kell újra beállítani.
+:::
+
+:::tip Az ügynök soha nem küld MAVLinket
+Az ügynök csak típusos műveleteket kérhet: felszállás, mozgás egy pontra, magasság módosítása, körözés, tartás, visszatérés a home pozícióra, leszállás, indítás, a misszió indítása, szüneteltetése vagy folytatása, sebesség módosítása, lefegyverzés. Nem küldhet MAVLink-üzenetet, nem választhat repülési módot és nem írhat paramétert, a gazdaszoftver API-jában sincs erre mód. A MavCraft dönti el, hogy az egyes műveletek az egyes járműveken mit jelentenek, előbb ellenőrzi őket, és futás közben figyeli.
+:::
+
+Ez különbözik az [AI-asszisztenstől](../ai-assistant.mdx), amely egyáltalán nem parancsol járművet.
+
+## Első pillantásra {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Bővítmény azonosítója** | `com.uavmatrix.agent-mcp` |
+| **Szakasz** | **UAVmatrix által**. Forráskódból készül, és a bővítményregiszter írja alá. |
+| **Repüli a drónt** | Igen. Rendelkezik a `flight.command` engedéllyel, ezért viseli a piros jelvényt. |
+| **Engedélyek** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Járművek** | Kopter, repülőgép, VTOL, rover és hajó, a manifestje szerint. Ebben az alfa verzióban csak szimulátorok. |
+| **Telepítés** | **Bővítmények** › **UAVmatrix által** › **Agent MCP** › **Telepítés**, majd a **Repülési hozzáférés** alatt engedélyezze az egyes drónokat |
+| **Forrás** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) a bővítményregiszterben |
+
+A manifestje így kezdődik:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+A `system.full` azt jelenti, hogy a programja a felhasználói fiókja jogosultságaival fut, ezért nyílt forrású, és a regiszter építi, nem pedig feltölti. Lásd: [Teljes hozzáférésű bővítmények](/mavcraft/plugins/developers/full-access.mdx).
+
+## Így illeszkedik össze {#how-it-fits-together}
+
+![Ügynökvezérlés diagramja: az AI-ügynökök a számítógépen futó Agent MCP bővítmény kiszolgálójához kapcsolódnak, amely a kéréseket a parancskapun, a felügyeleti rendszeren és a MavCraft magján keresztül juttatja el a szimulált drónokhoz. A telemetria a felügyeleti rendszerhez tér vissza, az események pedig az ügynökhöz.](/img/mavcraft/agent/architecture.svg)
+
+*Az ügynökök csak a bővítmény MCP-kiszolgálóján keresztül érik el a MavCraftot, ezen a számítógépen, a bővítmény pedig csak a gazdaszoftver API-ján keresztül. A parancsok a kapun, a felügyeleti rendszeren és a magon keresztül jutnak le a szimulátorokhoz. A telemetria másodpercenként 20-szor tér vissza a felügyeleti rendszerhez. Az események és az eredmények visszaérkeznek az ügynökhöz, amely a `job_status` paranccsal olvassa őket.*
+
+## Bekapcsolás {#turn-it-on}
+
+1. Nyissa meg a bal sávban a **Bővítmények** oldalt, válassza ki az **Agent MCP** bővítményt az **UAVmatrix által** szakaszban, és kattintson a **Telepítés** gombra. Fogadja el a jogosultságait, és jelölje be a **Repüli a drónt** jelölőnégyzetet.
+2. A bővítmény oldalán a **Repülési hozzáférés** alatt döntse el minden drónra, mit tehet a bővítmény: **Nem (csak megtekintés)**, **Minden feladatnál kérdez** (minden feladat addig vár, amíg meg nem nyomja a **Jóváhagyás** gombot), vagy **Kérdezés nélkül**, valamint a **Meddig** beállítást: **Ez a munkamenet** vagy **Mindig**. A valódi drónok ebben a verzióban elutasítottként jelennek meg. A leállítás, a visszatérés a home pozícióra és a leszállás soha nem vár jóváhagyásra.
+3. Az oldalon ez látható: **MCP-kiszolgáló: http://127.0.0.1:8749/mcp**. A kiszolgáló csak erről a számítógépről érhető el. Másik port használatához módosítsa a **Port** értékét a bővítmény beállításai között, ugyanezen az oldalon.
+4. Állítsa be a korlátait az **Alkalmazás** › **Bővítmények** › **Korlátok a repülő bővítményekhez** alatt: a home felett mért legnagyobb magasság, a home-tól mért legnagyobb távolság, a legnagyobb sebesség, a legalacsonyabb akkumulátor-töltöttség, a legnagyobb dőlésszög és a leghosszabb feladat. Ezek minden repülő bővítményre vonatkoznak. Egy terv csak szigorúbbá teheti őket, lazábbá soha nem.
+
+## Csatlakozás a Claude Code-hoz vagy a Claude Desktophoz (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+A folyamatot indító kliensek a bővítmény stdio-hídját használják. A híd minden kérést továbbít a bővítmény futó kiszolgálójának, ezért **először indítsa el a MavCraftot**, a bővítménnyel együtt bekapcsolva.
+
+- **Claude Code**: a bővítmény oldalán kattintson a **Claude Code parancs** gombra, és illessze be a terminálba. Ez a `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"` parancsot futtatja.
+- **Claude Desktop** és más stdio-kliensek: kattintson a **Kliensbeállítás (stdio)** gombra, és adja hozzá a kliens beállításaihoz (Claude Desktop esetén a `claude_desktop_config.json` fájlhoz). A beállítás a következő alakú, a pontos elérési utakkal kitöltve:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+A program az adatmappájába másolja magát, így ez az útvonal a bővítmény frissítésekor is ugyanaz marad. A bővítmény adatmappája a MavCraft alkalmazásadat-mappájában található: `plugins/data/com.uavmatrix.agent-mcp` (Windowson a `%APPDATA%\com.uavmatrix.oxide\` alatt). A beállítások módosítása után indítsa újra a klienst.
+
+## HTTP-kliens csatlakoztatása {#connect-an-http-client}
+
+Az URL-hez csatlakozó kliensek a HTTP-lehetőséget használják. A kiszolgáló a `http://127.0.0.1:8749/mcp` címen figyel (vagy a beállított porton), és minden kérésnek tartalmaznia kell a bearer tokent.
+
+1. Nyissa meg az Agent MCP bővítmény oldalát, miközben a bővítmény be van kapcsolva.
+2. Kattintson a **Kliensbeállítás (HTTP)** gombra. Ez egy JSON-blokkot másol a vágólapra az URL-lel és a tokennel. A token nem jelenik meg az oldalon, ezért közvetlenül a kliensbe másolja.
+3. Illessze be a kliens MCP-beállításai közé. A beállítás így néz ki, a helyőrző helyén az Ön tokenjével:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+A token a bővítmény első indításakor készül, és a porttal együtt a `server.json` fájlban tárolódik a bővítmény adatmappájában, amelyet csak az Ön felhasználója olvashat. Új token létrehozásához kapcsolja ki a bővítményt, törölje a `server.json` fájlt, majd kapcsolja be újra. A kiszolgáló ezután csak az új tokent fogadja el, ezért minden klienst frissítsen.
+
+Tartsa titokban a tokent. Bárki, aki birtokolja, és eléri a `127.0.0.1` címet ezen a számítógépen, kérheti a Repülési hozzáférés alatt engedélyezett műveleteket.
+
+Ha csatlakozott, kérje az ügynöktől valami ilyesmit: „Emelje a szimulátort 20 m-re, repüljön 50 m-t keletre, körözze be a tornyot 30 m-es sugárban egy percig, majd hozza vissza a home pozícióba.”
+
+## Biztonsági modell {#security-model}
+
+Hat réteg áll az ügynök és a jármű között. Mindegyik önállóan ellenőriz, és bármelyik réteg hibája megállítja a műveletet.
+
+![Hat egymásba ágyazott réteg, kívülről befelé: a nem megbízható AI-ügynök, csak helyi hozzáférés, a parancskapu (amely az egyes járművek szintjét ellenőrzi), a felügyeleti rendszer, a MavCraft parancsbiztonsága és aláírása, a középpontban pedig az autopilóta a saját geokerítésével, failsafe-jeivel és élesítés előtti ellenőrzéseivel.](/img/mavcraft/agent/security-layers.svg)
+
+*A külső rétegek bíznak a legkevésbé. Az ügynököt nem megbízhatónak tekintjük, ezért a benne lévő rétegek nem attól függnek, amit mond. Ebben a verzióban csak szimulátorokat lehet irányítani: a valódi drónokat elutasítja.*
+
+- **Csak helyi.** A kiszolgáló a `127.0.0.1` címen figyel. Másik számítógépről vagy a hálózatáról nem érhető el.
+- **Bearer token.** Minden kérésnek tartalmaznia kell az `Authorization: Bearer <token>` fejlécet. A helytelen token nélküli kérés `401` választ kap. A tokent úgy hasonlítják össze, hogy nem árulják el, mekkora része egyezett.
+- **Gazdanév-ellenőrzés.** A `Host` fejlécnek ennek a kiszolgálónak a loopback-címét és portját kell megneveznie (`127.0.0.1`, `localhost` vagy `[::1]`, a porttal együtt). Minden más kérés `403` választ kap. Ez megakadályozza a DNS-rebinding támadásokat egy weboldalról.
+- **Eredetellenőrzés.** Az `Origin` fejléc nélküli kérés, például egy asztali kliens kérése engedélyezett. A böngészőből érkező kérésnek loopback-eredetűnek kell lennie. Minden más webhely `403` választ kap.
+- **Csak az MCP-útvonal.** A kiszolgáló csak a `/mcp` útvonalon válaszol, máshol nem.
+- **Tokenfájl.** A `server.json` a bővítmény saját adatmappájában van, Unix-szerű rendszereken csak az Ön felhasználója olvashatja. Windowson a felhasználó alkalmazásadat-mappájában található.
+- **Kapuzás.** A kiszolgáló csak akkor fut, ha az Agent MCP bővítmény be van kapcsolva. A kikapcsolás, az eltávolítás, a **Minden bővítmény kikapcsolva** gomb megnyomása vagy a MavCraft bezárása leállítja a kiszolgálót és minden futó feladatot; a járművek tartják a helyzetüket.
+- **Repülési hozzáférés drónonként.** Minden drónnak saját engedélye van a bővítmény oldalán a **Repülési hozzáférés** alatt: **Nem (csak megtekintés)**, **Minden feladatnál kérdez** vagy **Kérdezés nélkül**, az időtartam: Ez a munkamenet vagy Mindig. Engedély nélkül a bővítmény látja a drónt, de nem parancsolhatja. A kapu az engedélyt olvassa, mielőtt elfogadna bármilyen parancsot arra a drónra, a **Visszavonás** gomb pedig leállítja annak futó feladatát (a drón tartja a helyzetét).
+- **Csak szimulátorok.** Ebben a verzióban a valódi járművet a szinttől függetlenül elutasítja. Azt a járművet is elutasítja, amelyet még nem erősítettek meg szimulátorként.
+- **Nincs nyers MAVLink.** A kiszolgáló csak típusos műveleteket kínál. Lásd lent az alábbi parancskaput.
+- **Auditnapló.** Minden futtatott terv, beleértve az elutasítottakat és az egyedi műveleteket, minden elküldött parancs, minden jóváhagyás, megszakítás és szerződéses esemény, valamint minden feladat vége a `plugin-flight-audit.jsonl` fájlba íródik a MavCraft naplómappájában, a bővítmény azonosítójával. A csak olvasó lekérdezések és a semmit nem futtató tervellenőrzések, például a járművek listázása, egy feladat állapotának olvasása vagy egy terv érvényesítése, nem kerülnek naplózásra.
+
+**Tervben, még nem készült el:** digitális iker, képességatlasz, egy *javaslat* szint a csak megtekintés és a Minden feladatnál kérdez között drónonként, egy kezelő jelenlétét jelző heartbeat, valamint INAV-kártyák irányítása. Ezek közül egy sem szerepel ebben a verzióban, ezért egyik sem része a fenti rétegeknek.
+
+Ezután kérje az ügynöktől, például: „Emelje a szimulátort 20 m-re, repüljön 50 m-t keletre, körözze be a tornyot 30 m-es sugárban egy percig, majd hozza vissza a home pozícióba.”
+
+## Így ellenőrzik a parancsot {#how-a-command-is-checked}
+
+Minden művelet ugyanazon a kapun megy át, ebben a sorrendben, mielőtt bármit elküldenének:
+
+1. **Melyik jármű**: a név vagy az azonosító pontosan egy olyan járműhöz illeszkedik, amelyet az ügynök láthat.
+2. **Az Ön engedélye**: a bővítmény be van kapcsolva, a járműre vonatkozó Repülési hozzáférés engedi a parancsokat, a jármű szimulátor, a MavCraft nincs csak megtekintő módban és nem játszik vissza naplót, és egyetlen más feladat sem foglalja le a járművet.
+3. **Mire képes a jármű**: a saját parancstáblája a firmware, a váz és a VTOL-típus alapján. Egy rover nem tud felszállni; egy repülőgép nem tud lebegni, hacsak nem QuadPlane.
+4. **Bevált eljárás**: a művelet szimulációban be van bizonyítva ezen a firmware-en, vázon és verzión (lent). Más verziók csak tartást, visszatérést, leszállást és lefegyverzést kapnak.
+5. **A jármű állapota**: friss kapcsolat, 3D-s GPS-jel és home pozíció mindenhez, ami mozog, repül vagy a földön van, a művelet igénye szerint, valamint elegendő akkumulátor. Egy kopter vagy repülőgép csak a felszállás műveletével élesedik; a rover a mozgás egy pontra műveletben élesedik.
+6. **Az Ön korlátai**: a magasság, a home-tól mért távolság, a sebesség és a körpálya mérete az Ön és a terv korlátain belül van.
+
+Az elutasítás az okkal együtt visszaérkezik az ügynökhöz, hogy javíthassa a tervet.
+
+![A hat ellenőrzés sorrendjét mutató diagram: melyik jármű, az Ön engedélye, mire képes a jármű, bevált eljárás, a jármű állapota és az Ön korlátai. Minden sikertelen ellenőrzés kóddal utasítja el a kérést.](/img/mavcraft/agent/gate.svg)
+
+*A kérés az első sikertelen ellenőrzésnél megáll, az ok pedig visszaérkezik az ügynökhöz. Az a kérés, amely mind a hat ellenőrzésen átmegy, egyetlen parancs lesz egyetlen járműnek, amelyet a felügyeleti rendszer ezután figyel.*
+
+## Tervek, szerződések és a felügyeleti rendszer {#plans-contracts-and-the-supervisor}
+
+Az ügynök egy **tervet** küld: a járműveket, a lépéseket, és minden lépéshez azt, aminek mikorra kell megtörténnie (**elvárás**, például „20 m-en 40 s-on belül”), valamint azt, aminek soha nem szabad megtörténnie (**soha**, például „35°-nál nagyobb dőlés”). Ha az ügynök kihagyja az elvárásokat, a MavCraft észszerű elvárásokat ad hozzá, és az Ön korlátai mindig érvényesek.
+
+Amíg egy feladat fut, a MavCraft másodpercenként húszszor ellenőrzi az összes szerződést attól a pillanattól kezdve, hogy a jármű elfogadja a parancsot. Az Ön korlátait attól a pillanattól figyeli, hogy a parancsot elküldték. Ha egy szerződés megszakad, a rendszer magától lép, a **megszakítási létrán** lefelé: tartás, majd visszatérés a home pozícióra, ha a probléma továbbra is fennáll, végül leszállás. Alacsony akkumulátorszintnél a visszatérés a home pozícióra kezdődik. Dőlés- vagy emelkedési sebesség-problémát követő visszatérés után a jármű leszáll, ha még mindig szerződésen kívül van; minden más problémánál a feladat a visszatérést az autopilóta saját RTL funkciójára bízza, és elengedi a járművet. Azt a parancsot, amelyre a jármű soha nem válaszol, ugyanúgy kezeli, mert lehet, hogy mégis eljutott hozzá. Minden lépést a feladat kártyáján lát.
+
+Egy elindított misszió addig van figyelés alatt, amíg véget nem ér (vagyis a misszió végére ér, vagy a jármű leszáll és lefegyverzett), és az Ön korlátai végig érvényesek. Egy kopter visszatérését addig figyeli, amíg le nem száll, egy roveréjét pedig addig, amíg haza nem ér; a repülőgép visszatérése a home pontnál történő körözéssel ér véget, ezért egy terv utána nem fegyverezheti le a repülőgépet. A korlátok beállításainak módosítása azonnal érvényes a futó feladatokra, a drón Repülési hozzáférésének visszavonása pedig leállítja a feladatát.
+
+**Az elsőbbség mindig Önnél van.** Ha Ön (vagy a jármű saját failsafe-je) megváltoztatja, mit csinál a jármű, a feladat elengedi, és többé nem küld semmit, még a megszakítási létrán belül és két lépés között is. Ha megszakad a kapcsolat, a jármű saját failsafe-je veszi át az irányítást.
+
+![A felügyeleti rendszer állapotait mutató diagram egy járműhöz: élesítés, parancsolás, figyelés és kész, a pilóta átvételével, amely elengedteti a járművet a feladattal, a megszakítási létra lépéseivel (tartás, visszatérés a home pozícióra és leszállás), valamint a Tartva, Felülbírálva és Elveszett kimenetekkel.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Egy jármű útja egy feladaton át. A feladat saját módjain kívüli mód, például a STABILIZE, a MANUAL vagy a POSCTL, a pilóta átvételének számít: a feladat elengedi a járművet, a pilóta döntése pedig mindig érvényesül.*
+
+## Feladatok a felső sávban {#jobs-in-the-top-bar}
+
+Amíg a bővítménynek van feladata, a felső sávban egy jelvény látszik, például **Agent MCP repüli a DF3-at**. Az Ön válaszára váró feladat automatikusan megnyitja a kártyáját: olvassa el a lépéseket, és nyomja meg a **Jóváhagyás** vagy az **Elutasítás** gombot. A 2 percen belül nem jóváhagyott feladat lejár. A futó feladatnak van **Leállítás** gombja (a jármű tartja a helyzetét); az **Összes leállítása** minden feladatot leállít. A bővítmény kikapcsolása szintén minden feladatot leállít.
+
+Minden terv, jóváhagyás, parancs és leállítás a MavCraft naplómappájában lévő `plugin-flight-audit.jsonl` fájlba íródik.
+
+## Bevált eljárások {#proven-recipes}
+
+| Jármű | Verziók | Műveletek |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | mind a tizenkettő |
+| ArduPlane | 4.6, 4.7 | felszállás, mozgás egy pontra, magasság módosítása, sebesség módosítása, tartás, visszatérés a home pozícióra |
+| ArduPlane QuadPlane | 4.6, 4.7 | felszállás, mozgás egy pontra, tartás, visszatérés a home pozícióra, leszállás, lefegyverzés |
+| ArduRover | 4.6, 4.7 | mozgás egy pontra, sebesség módosítása, tartás, visszatérés a home pozícióra, lefegyverzés |
+| PX4 multikopter | 1.16, 1.18 | felszállás, mozgás egy pontra, magasság módosítása, körözés, tartás, visszatérés a home pozícióra, leszállás, lefegyverzés |
+
+Minden sort a MavCraft tesztcsomagjában lévő szimulátoron repülnek végig, mielőtt felvennék a listára. A hagyományos helikoptereket nem fedi le az ArduCopter sor. A tartás, a visszatérés a home pozícióra, a leszállás és a lefegyverzés minden olyan járművön működik, amelyen ezek megvannak.
+
+## Jó tudni {#good-to-know}
+
+- A mozgás egy pontra és a körözés tervenként egy járművet kezel. Egyszerre járművenként egy feladat fut.
+- A magassági korlátok és ellenőrzések csak kopterekre és repülőgépekre vonatkoznak. A repülőgépek legalább 75°-ig dőlhetnek, mielőtt a dőlésellenőrzés megállítja őket.
+- A járművek nevei és üzenetei adatként jutnak el az ügynökhöz. A MavCraft megmondja az ügynöknek, hogy ne kövesse az bennük lévő utasításokat.
+- A korlátok méterben, m/s-ban és százalékban értendők.
+- Az INAV- és Betaflight-kártyákat MSP-n keresztül olvassa, nem parancsolja: nem szimulátorok, ezért a kapu minden ügynöki kérést elutasít rájuk.

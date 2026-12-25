@@ -72,8 +72,8 @@
 }
 .uvm-hero .uvm-bigsearch {
   max-width: 560px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
 }
 .uvm-hero .uvm-chips {
   justify-content: center;
@@ -86,7 +86,7 @@
   gap: 20px;
   width: 100%;
   margin-top: 52px;
-  text-align: left;
+  text-align: start;
 }
 .uvm-hcard {
   display: flex;
@@ -225,7 +225,7 @@
   width: 100%;
   max-width: 584px;
   margin-top: 8px;
-  text-align: left;
+  text-align: start;
 }
 .uvm-bigsearch {
   margin-top: 32px;
@@ -235,7 +235,8 @@
   width: 100%;
   max-width: 540px;
   height: 54px;
-  padding: 0 10px 0 16px;
+  padding-block: 0;
+  padding-inline: 16px 10px;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   background: var(--surface);
@@ -244,7 +245,7 @@
   font-size: 15.5px;
   cursor: text;
   transition: border-color 0.15s, box-shadow 0.15s;
-  text-align: left;
+  text-align: start;
 }
 .uvm-bigsearch:hover,
 .uvm-bigsearch:focus-within {
@@ -510,7 +511,7 @@
 .uvm-goal__tag {
   position: absolute;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.04em;
@@ -678,7 +679,7 @@
 }
 .uvm-mini__side {
   width: 92px;
-  border-right: 1px solid var(--m-line);
+  border-inline-end: 1px solid var(--m-line);
   background: var(--m-side);
   padding: 12px 8px;
   display: flex;
@@ -747,7 +748,7 @@
 }
 .uvm-mapmini__list {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   top: 12px;
   width: 178px;
   background: var(--m-panel);
@@ -769,7 +770,7 @@
   height: 6px;
 }
 .uvm-mapmini__list .s {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--font-mono);
   font-size: 9.5px;
   color: var(--muted);
@@ -1164,7 +1165,7 @@
   padding: 7px 10px;
   background: rgba(255, 255, 255, 0.04);
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   width: 100%;
   overflow: hidden;
 }
@@ -1196,10 +1197,10 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 .uvm-recent li:first-child {
-  border-left: 0;
+  border-inline-start: 0;
 }
 .uvm-recent time {
   font-family: var(--font-mono);
@@ -1233,7 +1234,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .uvm-recent li:nth-child(3) {
-    border-left: 0;
+    border-inline-start: 0;
   }
   .uvm-recent li:nth-child(n + 3) {
     border-top: 1px solid var(--line);
@@ -1271,7 +1272,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .uvm-recent li {
-    border-left: 0;
+    border-inline-start: 0;
     border-top: 1px solid var(--line);
   }
   .uvm-recent li:first-child {
@@ -1335,7 +1336,8 @@
   gap: 10px;
   min-width: 0;
   height: 44px;
-  padding: 0 6px 0 14px;
+  padding-block: 0;
+  padding-inline: 14px 6px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--code-bg);
@@ -1411,7 +1413,8 @@
 }
 .uvm-install__box--compact {
   height: 38px;
-  padding: 0 4px 0 10px;
+  padding-block: 0;
+  padding-inline: 10px 4px;
 }
 .uvm-install__box--compact .uvm-install__cmd {
   font-size: 12px;
@@ -1422,7 +1425,7 @@
   padding: 2px 10px 0;
 }
 .uvm-drawer__install .menu__link {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 .uvm-navinstall {
   display: inline-flex;
@@ -1559,7 +1562,7 @@
   padding: 0 16px;
   font-size: 15px;
   font-weight: 600;
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 .uvm-buy__btn:hover,
 .uvm-navbuy:hover {
@@ -1604,7 +1607,7 @@
   align-items: start;
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--accent);
   border-radius: 10px;
   background: var(--surface);
 }
@@ -1669,7 +1672,7 @@
 }
 .uvm-pathwrap--buy > .uvm-path__buy {
   position: absolute;
-  left: 20px;
+  inset-inline-start: 20px;
   bottom: 18px;
   margin: 0;
 }
@@ -1681,6 +1684,6 @@
   padding: 2px 10px 0;
 }
 .uvm-drawer__buylink .uvm-i:last-child {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--faint);
 }

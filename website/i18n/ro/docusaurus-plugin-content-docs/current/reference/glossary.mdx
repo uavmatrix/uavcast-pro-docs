@@ -1,0 +1,148 @@
+---
+title: "Glosar de termeni pentru drone, telemetrie și 4G"
+sidebar_label: "Glosar"
+description: "Explicații simple ale termenilor din documentația UAVcast-Pro și Fleet Manager: MAVLink, GCS, heartbeat, APN, HiLink, NTRIP, RTCM, VRS, ZeroTier, Tailscale."
+sidebar_position: 6
+---
+
+# Glosar
+
+### AGL / AMSL {#agl--amsl}
+
+Altitudinea deasupra solului (aici: deasupra punctului de decolare) și deasupra nivelului mediu al mării. UAVcast-Pro folosește acești termeni din v6.5.0, în locul REL și MSL.
+
+### APN (numele punctului de acces) {#apn-access-point-name}
+
+Numele gateway-ului operatorului mobil prin care se conectează un modem mobil. UAVcast-Pro îl detectează automat când **Access Point Name (opțional)** este gol.
+
+### ArduPilot {#ardupilot}
+
+Firmware de pilot automat open-source pentru multicoptere, avioane, VTOL, rovere și bărci. UAVcast-Pro funcționează cu ArduPilot și cu orice alt controler de zbor MAVLink, cum este PX4. Butoanele sale pentru modurile de zbor folosesc numele modurilor ArduPilot.
+
+### Cheie de autentificare {#auth-key}
+
+O cheie Tailscale care autentifică un dispozitiv într-un tailnet fără browser. Fleet Manager folosește cheile de autentificare ca să pună stațiile la sol pe VPN-ul organizației.
+
+### Rata de biți {#bitrate}
+
+Câți biți pe secundă produce codificatorul video. Trebuie să încapă în uplink-ul conexiunii dvs., cu o marjă.
+
+### Cameră CSI {#csi-camera}
+
+O cameră conectată la conectorul cu bandă plată al Raspberry Pi, cum este Camera Module 3.
+
+### Destinație {#destination}
+
+În UAVcast-Pro, o intrare de stație la sol din **Stații la sol**: o adresă IP cu un port de telemetrie și un port video.
+
+### Flux dublu {#dual-stream}
+
+Transmiterea a două camere către stația la sol în același timp, pe două porturi video.
+
+### Fleet Manager {#fleet-manager}
+
+Panoul de control web al UAVmatrix pentru monitorizarea și controlul mai multor drone UAVcast-Pro dintr-o singură organizație.
+
+### GCS (stație de control la sol) {#gcs-ground-control-station}
+
+Programul, și calculatorul pe care rulează, cu care monitorizați și comandați drona: QGroundControl, Mission Planner, MAVProxy.
+
+### Failsafe GCS {#gcs-failsafe}
+
+O setare a controlerului de zbor care face drona să acționeze singură (revenire, aterizare, loiter) când nu mai aude stația la sol.
+
+### GGA {#gga}
+
+O propoziție NMEA cu poziția dvs. Casterele VRS și cele cu punctul de montare cel mai apropiat au nevoie de ea ca să calculeze corecțiile pentru locația dvs.
+
+### H.264 {#h264}
+
+Formatul de compresie video pe care îl trimite UAVcast-Pro. Toate stațiile la sol obișnuite îl pot decoda.
+
+### Heartbeat {#heartbeat}
+
+Mesajul MAVLink pe care controlerul de zbor îl trimite aproximativ o dată pe secundă ca să spună „Sunt aici”. *Fără heartbeat* înseamnă că legătura nu transportă MAVLink citibil.
+
+### Modem HiLink {#hilink-modem}
+
+Un modem USB cu router încorporat, care se conectează singur și apare în Linux ca adaptor de rețea.
+
+### Injector {#injector}
+
+Un ascultător UAVcast-Pro (HTTP, UDP sau serial) care transformă valorile dvs. de senzori în mesaje MAVLink `NAMED_VALUE_FLOAT`.
+
+### Cadru cheie {#keyframe}
+
+Un cadru video complet de la care decodorul poate porni. Cadrele cheie mai dese se recuperează mai repede după pierderi de pachete. Se setează cu **Rata de recuperare a fluxului**.
+
+### MAVLink {#mavlink}
+
+Protocolul de mesaje dintre controlerele de zbor și stațiile la sol.
+
+### Punct de montare {#mountpoint}
+
+Un flux de corecții cu nume, de pe un caster NTRIP, legat de obicei de o stație de bază sau de un serviciu VRS.
+
+### MQTT {#mqtt}
+
+Protocolul de mesaje prin care dronele vorbesc cu Fleet Manager, criptat cu TLS pe portul 8883.
+
+### NTRIP / caster NTRIP {#ntrip--ntrip-caster}
+
+Un protocol, și serverul care îl folosește, pentru transmiterea corecțiilor GNSS prin internet.
+
+### Cod de asociere {#pairing-code}
+
+Codul de 8 cifre pe care UAVcast-Pro îl afișează când conectați o dronă la Fleet Manager. Este valabil 5 minute, o singură dată.
+
+### Doar citire (destinație) {#read-only-destination}
+
+O destinație de stație la sol care primește telemetria, dar nu poate schimba nimic la vehicul: comenzile, schimbările de mod, scrierile de parametri și de misiuni din ea sunt blocate. Asta se aplică din UAVcast-Pro 6.5.3; în versiunile mai vechi, Doar citire nu blochează scrierea parametrilor.
+
+### Doar citire (utilizator) {#read-only-user}
+
+Un rol de utilizator UAVcast-Pro care poate vedea paginile, dar nu poate schimba setările sau controla drona.
+
+### RTCM3 {#rtcm3}
+
+Formatul standard de mesaje pentru corecțiile GNSS.
+
+### RTK, RTK Float și RTK Fixed {#rtk-rtk-float-rtk-fixed}
+
+Poziționare cinematică în timp real cu corecții. Float este o soluție aproximativă; Fixed este soluția la nivel de centimetru.
+
+### RTP / UDP {#rtp--udp}
+
+Transportul pe care UAVcast-Pro îl folosește pentru video și telemetrie: rapid, fără retransmisii, ceea ce ține latența mică.
+
+### SERIALx_PROTOCOL / SERIALx_BAUD {#serialx_protocol--serialx_baud}
+
+Parametri ArduPilot care stabilesc ce vorbește un port serial (2 = MAVLink2) și cu ce viteză.
+
+### Atribuire de flux {#stream-binding}
+
+În Fleet Manager, o legătură care trimite video-ul și telemetria unei drone către o stație la sol, pe porturile ei proprii.
+
+### sysid / compid {#sysid--compid}
+
+ID-ul de sistem MAVLink (ce vehicul) și ID-ul de componentă (ce parte din el). Controlerul de zbor are de obicei sysid 1, compid 1.
+
+### Tailnet {#tailnet}
+
+O rețea privată Tailscale.
+
+### Tailscale {#tailscale}
+
+Un VPN bazat pe WireGuard. UAVcast-Pro se poate alătura tailnet-ului dvs. sau rețelei organizației Fleet Manager.
+
+### UAVnet {#uavnet}
+
+Controlerul de rețea ZeroTier găzduit de UAVmatrix, la uavnet.uavmatrix.com. Este scos treptat din uz în favoarea VPN-ului Fleet Manager; utilizatorii existenți trebuie să treacă la Fleet Manager.
+
+### VRS (stație de referință virtuală) {#vrs-virtual-reference-station}
+
+Un serviciu de corecții care calculează corecțiile pentru poziția dvs. dintr-o rețea de stații de bază. Are nevoie de GGA trimis în amonte.
+
+### ZeroTier {#zerotier}
+
+Un VPN peer-to-peer. UAVcast-Pro se poate alătura propriei rețele ZeroTier.

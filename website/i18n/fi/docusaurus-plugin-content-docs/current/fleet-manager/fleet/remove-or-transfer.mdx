@@ -1,0 +1,89 @@
+---
+title: "Dronen uudelleenparitus, poisto ja siirto Fleet Managerissa"
+sidebar_label: "Uudelleenparitus, poisto ja siirto"
+description: "Parita drone uudelleen, kun Fleet Manager pyytää sitä, poista se organisaatiostasi, siirrä toiseen organisaatioon tai vaihda sen aputietokone."
+sidebar_position: 5
+---
+
+# Dronen uudelleenparitus, poisto tai siirto
+
+Drone kuuluu kerrallaan yhteen organisaatioon. Tämä sivu käsittelee kolmea toimenpidettä, joita teet olemassa olevalle dronelle: parit sen uudelleen, poistat sen ja siirrät muualle.
+
+## Dronen uudelleenparitus {#re-pair-a-drone}
+
+Uudelleenparitus uusii dronen yhteystodistuksen. Drone säilyttää tietonsa Fleet Managerissa: nimi, telemetriahistoria, tallennetut lennot ja striimikytkennät pysyvät ennallaan.
+
+Tarvitset sitä, kun:
+
+- Fleet Manager näyttää dronella merkin **Paritettava uudelleen**, tai sivulla on ilmoitus **Tämä drone on paritettava uudelleen**. Fleet Manager on siirtynyt uudempaan ja tiukempaan todistukseen, ja tällä dronella on yhä vanha.
+- Joku on valinnut UAVcast-Prosta **Katkaise yhteys Fleetiin**.
+
+<Screenshot id="fleet-manager/drone-detail--repair-required" alt="Dronen sivu, jolla on ilmoitus Tämä drone on paritettava uudelleen" caption="Dronen sivu, jolla on ilmoitus Tämä drone on paritettava uudelleen. Ilmoitus selittää vaiheet Katkaise yhteys Fleetiin ja Yhdistä Fleet Manageriin." />
+
+<Steps>
+
+1. Avaa dronen UAVcast-Pro-käyttöliittymästä **Parven hallinta** ja valitse **Katkaise yhteys Fleetiin**. Vahvista **Katkaistaanko yhteys Fleetiin?**. Jos sivulla näkyy jo **Yhdistä Fleet Manageriin**, ohita tämä vaihe.
+2. Valitse **Yhdistä Fleet Manageriin**, niin saat uuden 8-numeroisen koodin.
+3. Siirry Fleet Managerissa kohtaan **Parvi → Parita laite**, valitse **sama organisaatio** ja syötä koodi. Seuraa oppaan vaiheita kuten kohdassa [Lisää ensimmäinen drone](../pair-uav.mdx).
+
+</Steps>
+
+Älä poista dronea ensin Fleet Managerista. Poisto tuhoaa sen historian, kun taas uudelleenparitus säilyttää sen.
+
+## Dronen poisto {#remove-a-drone}
+
+Käytä tätä, kun drone poistetaan käytöstä, myydään tai siirtyy toiseen organisaatioon. Vain omistajat ja ylläpitäjät.
+
+<Steps>
+
+1. Avaa [dronen sivu](./uav-details.mdx) ja valitse **Poista**.
+2. Vahvista **Poista drone**.
+
+</Steps>
+
+Jos drone on online-tilassa, Fleet Manager pyytää ensin UAVcast-Prota purkamaan paritukset ja odottaa vastausta enintään 5 sekuntia. Sen jälkeen UAVcast-Pro näyttää taas **Yhdistä Fleet Manageriin** ja poistuu organisaation VPN:stä.
+
+Jos drone on offline-tilassa tai ei vastaa, **UAVcast ei vastaa** kysyy, jatketaanko. **Poista silti** poistaa sen vain Fleet Managerista. Valitse sitten seuraavalla kerralla, kun pääset dronelle, UAVcast-Prosta itse **Katkaise yhteys Fleetiin**. Siihen asti drone luulee yhä olevansa paritettu.
+
+<Screenshot id="fleet-manager/drone-detail--delete" alt="Poista drone -vahvistusikkuna, jossa varoitetaan, että telemetria ja komentohistoria poistetaan" caption="Poista drone -ikkuna käytöstä poistetulle rungolle. Ikkuna varoittaa, että kaikki telemetriatiedot ja komentohistoria poistetaan pysyvästi." />
+
+### Mitä poisto tuhoaa {#what-removing-deletes}
+
+| Poistetaan | Säilyy |
+|---|---|
+| Dronen tietue ja sen nimi | Merkinnät kohdassa **Viimeaikaiset tapahtumat** |
+| Kaikki tallennettu telemetria ja lentohistoria, tallennetut lennot mukaan lukien | Tallennetut tehtävät (ne kuuluvat organisaatiolle) |
+| Komentohistoria ja striimikytkennät | UAVcast-Pro-lisenssi, joka pysyy aktivoituna dronella |
+| Dronen VPN-laite | |
+
+:::warning Tätä ei voi peruuttaa
+Lentohistoriaa ei voi viedä ulos ennen dronen poistamista. Jos tarvitset tietoja, toista tai tallenna tarvitsemasi lennot ensin [Lentohistoriasta](../map/flight-history.mdx).
+:::
+
+## Dronen siirto toiseen organisaatioon {#move-a-drone-to-another-organization}
+
+Fleet Managerissa ei ole siirtopainiketta yksittäiselle dronelle, koska historia pysyy organisaatiolla, joka sen tallensi. Dronen siirtämiseksi:
+
+<Steps>
+
+1. Poista [drone](#remove-a-drone) nykyisessä organisaatiossa. Sen historia siellä poistetaan.
+2. Varmista, että dronen UAVcast-Pro-lisenssin omistaa uuden organisaation jäsen. Katso [Lisenssit](../licenses.mdx).
+3. Parita drone uudessa organisaatiossa [ohjeen mukaan](../pair-uav.mdx).
+
+</Steps>
+
+Jos yrität parittaa dronen, joka kuuluu vielä toiseen organisaatioon, Fleet Manager pysähtyy viestiin **Tämä drone on jo paritettu organisaatioon**. Vain kyseisen organisaation omistaja tai ylläpitäjä voi vapauttaa sen.
+
+Jos haluat luovuttaa **koko parven** historioineen (esimerkiksi kun yritys myydään), pidä organisaatio ja [siirrä omistajuus](../team/index.mdx#transfer-ownership) uudelle omistajalle.
+
+## Aputietokoneen vaihto {#replace-the-companion-computer}
+
+Fleet Manager tunnistaa dronen laitetunnuksen perusteella, jonka UAVcast-Pro laskee aputietokoneen prosessorin sarjanumerosta ja käynnistyslevystä (SD-kortti tai SSD). Uusi aputietokone tai uusi SD-kortti tai SSD samaan koneeseen näkyy **uutena** dronena. UAVcast-Pron uudelleenasentaminen samalle piirilevylle ja levylle säilyttää saman laitetunnuksen.
+
+<Steps>
+
+1. Poista vanha drone Fleet Managerissa (tai säilytä se, kunnes et enää tarvitse sen historiaa).
+2. Asenna UAVcast-Pro uudelle tietokoneelle ja aktivoi lisenssi. Katso [Lisenssin aktivointi](../../get-started/license-activation.mdx).
+3. Parita se uutena dronena ja luo striimikytkennät uudelleen.
+
+</Steps>

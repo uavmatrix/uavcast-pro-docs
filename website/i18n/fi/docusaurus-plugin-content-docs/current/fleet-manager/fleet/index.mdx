@@ -1,0 +1,45 @@
+---
+title: "Parvilista - hallitse useita dronejä yhdestä paikasta"
+description: "Parvi-sivulla on kaikki organisaatiosi dronet reaaliaikaisine tiloineen, akkutietoineen ja viimeisine yhteyksineen. Sivulta parität dronet ja avaat ohjaimet."
+sidebar_position: 1
+---
+
+# Parvi
+
+**Parvi** (sivupalkki **Parven hallinta → Parvi**) listaa kaikki valitun organisaation dronet. Tiedot päivittyvät reaaliajassa, joten voit pitää sivua auki seinänäytöllä [Parven kartan](../map/index.mdx) vieressä.
+
+<Screenshot id="fleet-manager/fleet" alt="Parvi-sivu, jolla on ruudukko drone-kortteja. Kortit näyttävät tilan (ONLINE tai OFFLINE), akun varauksen ja Viimeksi nähty -ajan" caption="Parvi-sivu, jolla on 46 dronea (Dronet (46)): ONLINE-kortit akun varauksineen ja himmennetyt OFFLINE-kortit Viimeksi nähty -ajoineen." />
+
+## Dronekortit {#uav-cards}
+
+Otsikossa lukee **Dronet (n)**. Jokaisessa kortissa näkyy:
+
+- **Nimi** ja tilamerkki: **ONLINE**, **OFFLINE** tai **PARITUS**.
+- **Akku** prosentteina. Se muuttuu keltaiseksi alle 50 %:n ja punaiseksi alle 20 %:n varauksella.
+- **Viimeksi nähty**, suhteellisena aikana. OFFLINE-kortit ovat himmennettyjä.
+- **Paritettava uudelleen**, kun drone on paritettava vielä kerran (katso [Dronen uudelleenparitus](./remove-or-transfer.mdx#re-pair-a-drone)).
+
+Drone merkitään offline-tilaan, kun UAVcast-Prosta ei ole kuulunut viestiä **20 sekuntiin**. UAVcast-Pro lähettää heartbeat-viestin 5 sekunnin välein.
+
+Kussakin kortissa on kaksi painiketta:
+
+- **Toiminnot** avaa [ohjauspaneelin](./remote-control.mdx): lentotilat, arm ja disarm sekä tehtävät.
+- **Tiedot** avaa [dronen sivun](./uav-details.mdx): reaaliaikaisen telemetrian, päätteen ja lokit, järjestelmätoiminnot, nimen vaihdon ja poiston.
+
+## Sivun painikkeet {#buttons-on-the-page}
+
+- **Parita laite** käynnistää [paritusoppaan](../pair-uav.mdx). Vain omistajat ja ylläpitäjät.
+- **Päivitä** lataa listan uudelleen.
+- **Tarvitsetko lisää laitteita?** → **Näytä tilaukset** avaa UAVmatrix-kaupan, josta voit ostaa lisää UAVcast-Pro-lisenssejä. Katso [Lisenssit](../licenses.mdx).
+
+## Uudelleenparituksen ilmoitus {#re-pair-banner}
+
+Kun yksi tai useampi drone käyttää vanhempaa yhteystodistusta, sivun yläreunassa on ilmoitus **n drone(ta) on paritettava uudelleen**. Parita jokainen luetteloitu drone kerran uudelleen. Sen nimi ja historia säilyvät. Katso [Dronen uudelleenparitus](./remove-or-transfer.mdx#re-pair-a-drone).
+
+<Screenshot id="fleet-manager/fleet--repair-required" alt="Parvi-sivu, jolla on uudelleenparituksen ilmoitus ja kahdessa kortissa merkki Paritettava uudelleen" caption="Parvi-sivu, jolla on ilmoitus 2 dronea on paritettava uudelleen ja merkki Paritettava uudelleen kahdessa kortissa." />
+
+## Vinkkejä suurille parville {#tips-for-large-fleets}
+
+- **Nimeä dronet kartan mukaan.** Nimet näkyvät kartan nimilapuissa ja kytkentälistoissa. Rekisterinumero tai rooli (”Inspection-07”) on parempi kuin oletusarvoinen isäntänimi. Nimeä drone uudelleen dronen sivulta.
+- **Anna jokaiselle dronelle oma väri.** Fleet Manager antaa värit automaattisesti 24 värin paletista. Aseta kiinteä väri ohjauspaneelissa (**Vaihda väriä kartalla**) dronelle, jonka tiimin pitää tunnistaa yhdellä silmäyksellä.
+- **Erota asiakkaat organisaatioilla.** Drone kuuluu tasan yhteen organisaatioon. Jos toimit useille asiakkaille, jotka saavat nähdä vain omat dronensa, anna jokaiselle asiakkaalle oma organisaatio.

@@ -1,0 +1,91 @@
+---
+title: "Ingen MAVLink-heartbeat fra flykontrolleren"
+sidebar_label: "Ingen MAVLink-heartbeat"
+description: "UAVcast-Pro viser Ingen heartbeat eller Venter på enhet? Sjekk USB-kabelen, TELEM-kablingen, SERIAL-protokollen og baudraten, og bruk deretter Finn automatisk."
+sidebar_position: 4
+---
+
+# Ingen MAVLink-heartbeat fra flykontrolleren
+
+Siden **Flykontroller → Tilkobling** viser **Ingen heartbeat**, **Venter på enhet**, **Finner baudrate** eller **Søker**, og raden **Flykontroller** på dashbordet blir aldri grønn. UAVcast-Pro hører ikke flykontrolleren ennå.
+
+Siden har en live **Tilkoblingssjekk** som tester hvert trinn én gang i sekundet og forklarer det første problemet den finner. Les den først: den er som regel raskere enn denne siden.
+
+<Screenshot id="uavcast-pro/flight-controller--connection-check" alt="Kort for tilkoblingssjekk med fire rader: Flykontroller tilkoblet, Lesbare data fra flykontrolleren, Flykontroller svarer og sender til bakkestasjon" caption="Tilkoblingssjekken på en fungerende forbindelse: alle fire trinnene består. Når forbindelsen svikter, merkes det første steget som feiler, og det forklares." />
+
+<SymptomTable rows={[
+  {symptom: 'Venter på enhet, eller Flykontroller tilkoblet: Ikke oppdaget', cause: 'Ingen datakabel, eller kortet får ikke strøm', start: '#check-1'},
+  {symptom: 'Signal på ledningen, men ingen lesbare data', cause: 'Feil baudrate, TX og RX byttet, eller porten er ikke satt til MAVLink', start: '#check-2'},
+  {symptom: 'Lesbare data viser en høy andel skadet', cause: 'Løs eller lang ledning, manglende jord, eller elektrisk støy', start: '#check-3'},
+  {symptom: 'Porten vises som i bruk av et annet program', cause: 'Noe annet holder den serielle porten', start: '#check-4'},
+  {symptom: 'Status Av eller Stoppet', cause: 'Forbindelsen er slått av', start: '#check-5'},
+]} />
+
+## Sjekk 1: Blir flykontrolleren sett i det hele tatt? {/* #check-1 */}
+
+**Over USB:**
+
+<Steps>
+
+1. Sjekk at flykontrolleren har strøm, og at USB-kabelen går til følgedatamaskinen.
+2. Prøv en annen kabel. Mange USB-kabler lader bare og overfører ingen data. Hvis kortet lyser, men **Flykontroller tilkoblet** sier **Ikke oppdaget**, er kabelen den vanlige årsaken.
+3. Under **Forbindelsestype** velger du **USB** og lar **Port** stå på **Automatisk**. Automatisk finner flykontrolleren og følger den hvis enhetsnummeret endrer seg.
+
+</Steps>
+
+**Over en TELEM-port (UART / Serial):**
+
+<Steps>
+
+1. Under **Forbindelsestype** velger du **UART / Serial**.
+2. Sjekk kablingen: flykontrollerens **TX → RX** på følgedatamaskinen, **RX → TX**, og **GND → GND**. En manglende jordledning er en vanlig årsak.
+3. Strøm aldri Raspberry Pi fra TELEM-porten. Gi den egen strøm.
+
+</Steps>
+
+:::note Seriellporten på Raspberry Pi
+Installasjonsprogrammet slår på Pi-ens UART og fjerner seriellkonsollen fra `cmdline.txt`. På en Pi 3, 4 eller Zero 2 W slår det også av Bluetooth, så hele UART-en er ledig. Hvis du installerte operativsystemet på nytt etter UAVcast-Pro, kjør installasjonsprogrammet på nytt.
+:::
+
+## Sjekk 2: Tilpass portinnstillingene på flykontrolleren {/* #check-2 */}
+
+På en TELEM-port må flykontrolleren snakke MAVLink i den hastigheten UAVcast-Pro lytter på. USB-forbindelser bruker ikke baudrate.
+
+<Steps>
+
+1. Koble flykontrolleren til Mission Planner eller QGroundControl over USB.
+2. Åpne hele parameterlisten og finn serieporten du har koblet til: `SERIAL1` for TELEM1, `SERIAL2` for TELEM2.
+3. Sett `SERIALx_PROTOCOL` til `2` (MAVLink2). Skriv parameterne og start flykontrolleren på nytt.
+4. Noter `SERIALx_BAUD`. I UAVcast-Pro lar du **Baud-hastighet** stå på **Automatisk**, eller velger samme verdi.
+
+</Steps>
+
+Med **Automatisk** prøver UAVcast-Pro 57600, 115200, 921600, 1500000, 460800, 230400 og 500000 baud, og husker hastigheten som fungerte. Statusen viser *Trying … baud (n of 7)* mens den søker.
+
+:::tip La UAVcast-Pro søke for deg
+Trykk på **Finn automatisk**. Den setter forbindelsen på pause, lytter på hver port og baudrate, og lagrer det den finner. Det kan ta opptil ett minutt. Hvis den melder **Fant ingen flykontroller**, åpner du **Vis hva som ble prøvd** for å se hver port og hastighet den testet.
+:::
+
+## Sjekk 3: Skadede data {/* #check-3 */}
+
+Hvis **Lesbare data fra flykontrolleren** viser en prosentandel *skadet*, kommer bytene frem, men de er ødelagt. Det betyr vanligvis en løs eller lang ledning, en manglende jordledning, eller støy fra motorer og strømkabler.
+
+- Sett kontaktene i på nytt, og kort ned kabelen.
+- Legg signalledningene unna ESC- og batteriledninger.
+- Prøv en lavere `SERIALx_BAUD`, for eksempel 57600 eller 115200.
+
+## Sjekk 4: Porten er i bruk {/* #check-4 */}
+
+Listen **Port** merker porter som et annet program holder (*i bruk av …*). Stopp det programmet, for eksempel en MAVProxy eller en andre ruter du startet selv, eller velg en annen port.
+
+## Sjekk 5: Er forbindelsen slått på? {/* #check-5 */}
+
+Øverst på siden må **Forbindelse aktivert** være på. Hvis statusen sier **Forbindelsen er stoppet**, trykk på **Koble til**. Innstillingene gjelder med én gang, uten omstart.
+
+## Fortsatt ingen heartbeat? {#still-no-heartbeat}
+
+[Last ned loggene](./collect-logs.mdx) med **Mavlink-behandler** valgt. Den inkluderte `diagnostics.txt` viser de serielle enhetene, hvilke programmer som holder dem, og USB- og strømhendelser fra kjernen, og det er det support trenger ved problemer med forbindelsen.
+
+Når flykontrolleren viser **Tilkoblet**, men bakkestasjonen fortsatt venter, gå til [Ingen telemetri i bakkestasjonen](./no-telemetry-in-gcs.mdx).
+
+Se også: [Tilkobling til flykontroller](../uavcast-pro/flight-controller/index.mdx) · [Maskinvarekrav](../get-started/hardware-requirements.mdx)

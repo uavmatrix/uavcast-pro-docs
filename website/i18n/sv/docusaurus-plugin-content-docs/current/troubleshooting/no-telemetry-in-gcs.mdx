@@ -1,0 +1,69 @@
+---
+title: "Ingen telemetri i QGroundControl eller Mission Planner"
+sidebar_label: Ingen telemetri i markstationen
+description: "Flygkontrollen är ansluten i UAVcast-Pro men QGroundControl eller Mission Planner väntar hela tiden? Kontrollera Aktivera telemetri, IP-adressen, UDP 14550 och VPN."
+sidebar_position: 5
+---
+
+# Ingen telemetri i QGroundControl eller Mission Planner
+
+UAVcast-Pro visar flygkontrollen som **Ansluten**, men QGroundControl säger *Waiting for vehicle connection* eller Mission Planner får tidsgräns med *No heartbeat packets received*. Drönaren hör flygkontrollen, men telemetrin når bara inte din markstation.
+
+Om UAVcast-Pro själv visar **Ingen heartbeat** åtgärdar du det först: [Ingen MAVLink-heartbeat](./no-mavlink-heartbeat.mdx).
+
+<SymptomTable rows={[
+  {symptom: 'Översikt: Markstation Ingen konfigurerad, eller Skickar inte', cause: 'Inget mål, eller Aktivera telemetri är av', start: '#check-1'},
+  {symptom: 'Översikten säger att den skickar, men GCS ser ingenting', cause: 'Fel IP, brandvägg, eller GCS lyssnar på en annan port', start: '#check-2'},
+  {symptom: 'Fungerade på Wi-Fi, men inget över 4G', cause: 'Målet är en lokal IP-adress i stället för VPN-adressen', start: '#check-3'},
+  {symptom: 'Anslöt tidigare över TCP 5760, slutade fungera efter en uppdatering', cause: 'TCP 5760 stängdes i v6.5.0', start: '#check-4'},
+  {symptom: 'Telemetrin visas, men kommandon och lägesbyten gör ingenting', cause: 'Endast läsning är på för det här målet', start: '#check-5'},
+]} />
+
+## Skickas telemetrin? {/* #check-1 */}
+
+<Steps>
+
+1. Öppna **Översikt** och läs raden **Markstation** på statuskortet.
+   - **Ingen konfigurerad**: det finns inget mål. Lägg till ett i steg 2.
+   - **Skickar inte**: ett mål finns men ingenting skickas.
+   - **Skickar till … · n paket/s**: telemetrin lämnar drönaren. Gå till kontroll 2.
+2. Gå till **Markstationer**. Tryck på **Lägg till mål** om listan är tom.
+3. På kortet för din dator slår du på **Aktivera slutpunkt** och **Aktivera telemetri**. Både video och telemetri är av på ett nytt mål.
+4. Ange datorns IPv4-adress i **Mål-IP eller värd** och behåll **Telemetriport** på `14550`.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/ground-control--telemetry-enabled" alt="Telemetridelen av ett mål med Aktivera telemetri på och Endast läsning av" caption="Markstationer: ett mål med Aktivera telemetri på." />
+
+:::note Ogiltiga adresser hoppas över
+UAVcast-Pro accepterar bara IPv4-adresser, till exempel `192.168.1.10`. Om du försöker spara ett värdnamn får du meddelandet *Ange en giltig IPv4-adress, till exempel 192.168.1.10.* En adress som saknas eller är ogiltig tas bort från telemetriroutern, och **Anslutningskontroll** på sidan Flygkontroller visar den.
+:::
+
+## Kontrollera att markstationen lyssnar {/* #check-2 */}
+
+UAVcast-Pro skickar MAVLink över UDP till den adress och port du angav. Markstationen måste lyssna på den porten.
+
+- **QGroundControl** lyssnar på UDP 14550 som standard. Om du ändrade **Telemetriport** lägger du till en UDP-comm link på samma port under **Application Settings → Comm Links**.
+- **Mission Planner**: välj **UDP** i listrutan för anslutning uppe till höger, tryck på **Connect** och godkänn port `14550`.
+- Bara ett program kan lyssna på en port. Stäng MAVProxy, en andra QGroundControl eller något annat verktyg som kan använda 14550.
+- Tillåt inkommande UDP 14550 i brandväggen. Kommandona finns i [Ingen video, kontroll 3](./no-video-in-gcs.mdx#check-3).
+
+## Använd VPN-adressen över mobilnätet {/* #check-3 */}
+
+Över 4G når inte drönaren en lokal adress som `192.168.1.20`. Lägg in datorns VPN-adress (Fleet Manager VPN, Tailscale eller ZeroTier) i **Mål-IP eller värd**.
+
+Pinga drönarens VPN-adress från datorn. Om pingen misslyckas är det VPN:et som är problemet: se [VPN anslutet men drönaren nås inte](./vpn-cant-reach-drone.mdx).
+
+## TCP 5760 fungerar inte längre {/* #check-4 */}
+
+Från och med v6.5.0 tar telemetriroutern inte emot TCP-anslutningar på port 5760, så bara de markstationer du lägger till och slår på får data. Om du tidigare anslöt Mission Planner över TCP 5760 lägger du till din dator som mål och ansluter i stället över UDP.
+
+## Kommandon ignoreras {/* #check-5 */}
+
+Om telemetrin visas men armering, lägesbyten eller uppladdning av uppdrag inte gör något, kontrollera **Endast läsning** för det målet. Endast läsning blockerar allt som skulle ändra farkosten (kommandon, lägesbyten, skrivningar av parametrar och uppdrag), så markstationen kan bara titta. Detta gäller från UAVcast-Pro 6.5.3. I tidigare versioner blockerar Endast läsning inte skrivningar av parametrar. Vissa markstationer visar varningar i det här läget eftersom en del av deras förfrågningar inte får svar.
+
+## Fortfarande inget? {#still-nothing}
+
+[Ladda ner loggarna](./collect-logs.mdx) med **Mavlink-hanterare** valt och skicka dem till **support@uavmatrix.com**. Berätta vilken markstation du använder och dess IP-adress.
+
+Relaterat: [Markstationer](../uavcast-pro/ground-stations/index.mdx) · [Portar och protokoll](../reference/ports-and-protocols.mdx)

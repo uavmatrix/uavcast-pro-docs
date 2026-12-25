@@ -1,0 +1,66 @@
+---
+title: "Prenos MAVLink-a i videa na više zemaljskih stanica"
+sidebar_label: Više zemaljskih stanica
+description: "Šaljite telemetriju i video uživo sa jednog drona na više QGroundControl ili Mission Planner stanica pomoću UAVcast-Pro, uz posmatrače sa pravom samo čitanja."
+sidebar_position: 4
+---
+
+# Prenos na više zemaljskih stanica
+
+Jedan dron, više ekrana: pilot na Mission Planner-u, operater tereta na QGroundControl-u, nadzornik koji prati iz kancelarije. UAVcast-Pro šalje telemetriju i video na svako odredište koje dodate, a svako odredište ima svoje prekidače.
+
+## Kako radi {#how-it-works}
+
+Svaki unos pod **Zemaljske stanice** je jedno odredište: IPv4 adresa, plus telemetrijski port i video port. UAVcast-Pro šalje:
+
+- MAVLink telemetriju preko UDP-a na **Port telemetrije** (podrazumevano 14550) kad je uključeno **Uključi telemetriju**,
+- H.264 video preko RTP/UDP-a na **Video port** (podrazumevano 5600) kad je uključeno **Uključi video**,
+- ništa uopšte kad je **Uključi krajnju tačku** isključeno.
+
+Komande sa svakog odredišta stižu do kontrolera leta, osim ako je to odredište **Samo čitanje**.
+
+## 1. Dodajte odredište za svaku stanicu {#1-add-a-destination-per-station}
+
+<Steps>
+
+1. Otvorite **Zemaljske stanice** i pritisnite **Dodaj odredište** jednom za svaku stanicu.
+2. Dajte svakoj **Naziv** koji ćete prepoznati u polju, na primer *Pilot – Mission Planner* i *Teret – QGC*.
+3. Unesite IPv4 adresu svakog računara u **Odredišna IP adresa ili host**. Preko 4G-a koristite VPN adrese.
+4. Uključite **Uključi telemetriju** i **Uključi video** tamo gde su potrebni. Stanica kojoj treba samo telemetrija štedi propusni opseg kad je video isključen.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/ground-control" alt="Stranica Zemaljska stanica sa dve kartice odredišta i dugmetom Dodaj odredište" caption="Zemaljska stanica sa dve kartice odredišta. Dugme Dodaj odredište dodaje jednu karticu za svaku stanicu." />
+
+## 2. Napravite posmatrače samo za čitanje {#2-make-observers-read-only}
+
+Za svakoga ko treba da prati, ali nikad ne leti, uključite **Samo čitanje** na njegovom odredištu. Stanica i dalje prima telemetriju uživo, ali ne može ništa da promeni na letelici: komande, promene režima, armovanje, upisivanje parametara, upisivanje misije i RC preuzimanje kontrole sa nje su blokirani. Ovo važi od UAVcast-Pro 6.5.3; u ranijim verzijama Samo čitanje ne blokira upisivanje parametara. Softver zemaljske stanice u ovom režimu može da prikaže upozorenja, jer neki njegovi zahtevi (kao što je preuzimanje parametara ili misije) ostaju bez odgovora.
+
+:::warning Dva pilota, jedan dron
+Bez opcije Samo čitanje, svaka stanica može da šalje komande dronu. Dogovorite ko leti, a sve ostale stanice podesite kao samo za čitanje.
+:::
+
+## 3. Dve stanice na jednom računaru {#3-two-stations-on-one-computer}
+
+Dva programa na jednom računaru ne mogu da slušaju isti port. Dodajte dva odredišta sa istom IP adresom i različitim portovima, na primer:
+
+| Odredište | Port telemetrije | Video port |
+|---|---|---|
+| Mission Planner | 14550 | 5600 |
+| QGroundControl | 14551 | 5603 |
+
+Zatim podesite drugi program da sluša te portove (u QGroundControl-u dodajte UDP komunikacionu vezu na 14551 i postavite UDP port za video na 5603).
+
+Razmaknite video portove za **3** (5600, 5603, 5606 …). Svako odredište koristi svoj video port, plus video port + 1 za drugu kameru u [dvostrukom prenosu](./dual-camera-rc-switching.mdx) i video port + 2 za [zvuk](../uavcast-pro/camera/audio.mdx). Portovi koji su bliži jedan drugom sudaraju se čim uključite dvostruki prenos ili zvuk.
+
+## 4. Pazite na uplink {#4-mind-the-uplink}
+
+Svako video odredište je zasebna kopija strima. Tri video odredišta na 1500 kbps traže oko 4,5 Mbit/s uplinka sa drona. Preko 4G-a šaljite video samo stanicama kojima je potreban, ili smanjite protok u **Kamera → Podešavanja kamere**. **Kontrolna tabla → Saobraćaj na mreži** pokazuje koliko modem zaista šalje.
+
+## 5. Proverite da svaka stanica dobija podatke {#5-check-that-every-station-gets-data}
+
+Na **Kontrolna tabla**, red **Zemaljska stanica** prikazuje *Šalje se na n · x paketa/s*. **Provera veze** na **Kontroler leta → Veza** navodi izlaz svake zemaljske stanice i svako odredište koje je izostavljeno jer mu je adresa neispravna.
+
+## Sa Fleet Manager-om {#with-fleet-manager}
+
+U Fleet Manager-u se zemaljske stanice priključuju VPN-u organizacije, a povezujete ih sa dronovima preko **Dodele strimova** na stranici **Mreža**. Svaki sledeći dron vezan za istu zemaljsku stanicu dobija sopstveni blok portova. Pogledajte [Dodele strimova](../fleet-manager/network/stream-bindings.mdx).

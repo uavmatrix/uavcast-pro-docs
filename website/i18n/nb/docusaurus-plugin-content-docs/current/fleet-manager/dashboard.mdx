@@ -1,0 +1,47 @@
+---
+title: "Dashbord i Fleet Manager og aktivitetslogg"
+sidebar_label: "Dashbord"
+description: "Les Fleet Manager-dashbordet med ett blikk: droner totalt og tilkoblet, teamstørrelse, statuslisten for droner, kom i gang-listen og aktivitetsloggen."
+sidebar_position: 6
+---
+
+# Dashbord
+
+**Dashbord** er den første siden etter innlogging. Den svarer på tre spørsmål: hvor mange droner som er oppe akkurat nå, hvilke de er, og hva teamet har endret nylig.
+
+<Screenshot id="fleet-manager/dashboard" alt="Fleet Manager-dashbordet med fire statistikkort, listen Status for droner og Siste aktivitet" caption="Dashbord: de fire statistikkortene, Status for droner med batteri og GPS per drone, og Siste aktivitet fra teamet." />
+
+## Statistikkort {#stats-cards}
+
+| Kort | Viser |
+|---|---|
+| **Droner totalt** | Droner paret til organisasjonen du har åpen (*I denne organisasjonen*). |
+| **Tilkoblet** | Droner i denne organisasjonen som er tilkoblet akkurat nå, og som har sendt data innen de siste 20 sekundene (*Tilkoblet nå*). |
+| **Organisasjoner** | Organisasjonene du er medlem av. |
+| **Teammedlemmer** | Medlemmer av organisasjonen du har åpen. |
+
+Bytt organisasjon i sidepanelet for å se tallene for en annen organisasjon.
+
+## Status for droner {#uav-status}
+
+En liste over de droner du sist så, med status, batteri og siste innsjekk. Velg en drone for å åpne [siden for dronen](./fleet/uav-details.mdx), eller **Vis alle** for å gå til [Flåte](./fleet/index.mdx).
+
+## Kom i gang {#getting-started}
+
+Nye organisasjoner ser en sjekkliste med to steg, til begge er gjort:
+
+1. **Opprett eller bli med i en organisasjon** (**Gå til Team**)
+2. **Par en drone (UAVcast)** (**Par enhet**), fullført når organisasjonen har minst én drone
+
+Følg [Legg til den første dronen](./pair-uav.mdx) for det andre steget.
+
+## Siste aktivitet {#recent-activity}
+
+De siste 10 hendelsene i organisasjonen din, med hvem som gjorde dem. Fleet Manager logger blant annet:
+
+- droner paret, paret på nytt og fjernet
+- strømbindinger opprettet og fjernet, bakkestasjoner tildelt
+- medlemmer invitert og fjernet, rolleendringer og eierskifte
+- VPN aktivert eller deaktivert
+
+Aktivitetsloggen beholdes når en drone eller et medlem fjernes, så du fortsatt kan se hvem som gjorde hva.

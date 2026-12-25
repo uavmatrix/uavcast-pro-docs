@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "UAVcast-Pro 구매"
+  },
+  "buy.plans": {
+    "message": "요금제와 가격 보기"
+  },
+  "buy.boxAria": {
+    "message": "UAVcast-Pro 라이선스 구매"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager는 UAVcast-Pro 라이선스에 포함됩니다. 페어링하는 드론마다 라이선스가 하나씩 필요합니다."
+  },
+  "buy.activateText": {
+    "message": "드론을 활성화하려면 UAVcast-Pro 라이선스가 필요합니다. UAVmatrix 스토어에서 구매하세요."
+  },
+  "doc.aiPrompt": {
+    "message": "{url}을 읽고 도와주세요. 저는 {product}를 사용하고 있습니다."
+  },
+  "doc.readingTime": {
+    "message": "{n}분 읽기"
+  },
+  "doc.copyPageTitle": {
+    "message": "이 페이지를 Markdown으로 복사합니다. 메모나 AI 어시스턴트에 사용하세요."
+  },
+  "doc.copied": {
+    "message": "복사됨"
+  },
+  "doc.copyFailed": {
+    "message": "복사 실패"
+  },
+  "doc.copyPage": {
+    "message": "페이지 복사"
+  },
+  "doc.pageActions": {
+    "message": "기타 페이지 작업: 복사, AI 어시스턴트에서 열기, Markdown으로 보기"
+  },
+  "doc.copyMarkdown": {
+    "message": "페이지를 Markdown으로 복사"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "메모 또는 AI 어시스턴트용"
+  },
+  "doc.openChatGPT": {
+    "message": "ChatGPT에서 열기"
+  },
+  "doc.openChatGPTSub": {
+    "message": "이 페이지에 대해 ChatGPT에 질문"
+  },
+  "doc.openClaude": {
+    "message": "Claude에서 열기"
+  },
+  "doc.openClaudeSub": {
+    "message": "이 페이지에 대해 Claude에 질문"
+  },
+  "doc.viewMarkdown": {
+    "message": "Markdown으로 보기"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "이 페이지의 일반 텍스트 버전"
+  },
+  "doc.edit": {
+    "message": "편집"
+  },
+  "feedback.question": {
+    "message": "이 페이지가 도움이 되었나요?"
+  },
+  "feedback.yes": {
+    "message": "예"
+  },
+  "feedback.no": {
+    "message": "아니요"
+  },
+  "feedback.thanks": {
+    "message": "알려 주셔서 감사합니다."
+  },
+  "feedback.what": {
+    "message": "무엇이 빠졌거나 잘못되었나요? 모든 의견을 읽고 있습니다."
+  },
+  "feedback.placeholder": {
+    "message": "예: 제 버전에서는 설정 이름이 다릅니다"
+  },
+  "feedback.send": {
+    "message": "의견 보내기"
+  },
+  "feedback.or": {
+    "message": "또는"
+  },
+  "feedback.issue": {
+    "message": "GitHub 이슈 열기"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "지원팀에 이메일"
+  },
+  "install.copied": {
+    "message": "복사됨"
+  },
+  "install.copyAria": {
+    "message": "설치 명령어 복사"
+  },
+  "install.copy": {
+    "message": "복사"
+  },
+  "install.oneCommand": {
+    "message": "명령어 한 줄로 설치"
+  },
+  "install.docNote": {
+    "message": "동반 컴퓨터(64비트 Raspberry Pi OS, Debian 또는 Ubuntu, 인터넷 연결 필요)에서 실행하세요. 아래 단계에서는 명령이 하는 일과 장치를 준비하는 방법을 설명합니다."
+  },
+  "install.heroLabel": {
+    "message": "UAVcast-Pro 설치"
+  },
+  "install.moreLink": {
+    "message": "다른 설치 방법과 요구 사항"
+  },
+  "q.mp": {
+    "message": "Mission Planner 영상"
+  },
+  "q.qgc": {
+    "message": "QGroundControl 영상"
+  },
+  "q.gstWin": {
+    "message": "Windows의 GStreamer"
+  },
+  "q.pairing": {
+    "message": "페어링 코드"
+  },
+  "q.apn": {
+    "message": "APN 설정"
+  },
+  "q.heartbeat": {
+    "message": "MAVLink 하트비트 없음"
+  },
+  "goal.first.tag": {
+    "message": "여기서 시작"
+  },
+  "goal.first.title": {
+    "message": "첫 드론을 설정하려고 합니다"
+  },
+  "goal.first.body": {
+    "message": "동반 컴퓨터에 UAVcast-Pro를 설치하고, 비행 컨트롤러를 연결하고, 지상국에서 실시간 영상을 받으세요."
+  },
+  "goal.first.quick": {
+    "message": "빠른 시작"
+  },
+  "goal.first.mp": {
+    "message": "Mission Planner에서 영상 보기"
+  },
+  "goal.first.qgc": {
+    "message": "QGroundControl에서 영상 보기"
+  },
+  "goal.first.gcs": {
+    "message": "지상국 추가"
+  },
+  "goal.first.license": {
+    "message": "라이선스 활성화"
+  },
+  "goal.first.hw": {
+    "message": "하드웨어 요구 사항"
+  },
+  "goal.fleet.tag": {
+    "message": "소유자와 관리자"
+  },
+  "goal.fleet.title": {
+    "message": "드론 편대를 관리합니다"
+  },
+  "goal.fleet.body": {
+    "message": "드론, 지상국, 라이선스를 하나의 조직으로 모으고, 실시간 지도에서 모든 비행을 따라가며, 팀에 알맞은 권한을 주세요."
+  },
+  "goal.fleet.org": {
+    "message": "조직 만들기"
+  },
+  "goal.fleet.pair": {
+    "message": "코드로 드론 페어링"
+  },
+  "goal.fleet.team": {
+    "message": "소유자, 관리자, 뷰어 역할"
+  },
+  "goal.fleet.overview": {
+    "message": "Fleet Manager 개요"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink 연동"
+  },
+  "goal.api.title": {
+    "message": "API로 연동하려고 합니다"
+  },
+  "goal.api.body": {
+    "message": "자체 센서 값을 MAVLink 스트림에 넣고, 영상을 직접 만든 소프트웨어로 받고, 텔레메트리를 더 많은 도구로 전달하세요."
+  },
+  "goal.api.injectors": {
+    "message": "텔레메트리 인젝터 (HTTP, UDP, 시리얼)"
+  },
+  "goal.api.video": {
+    "message": "Windows에서 GStreamer로 영상 받기"
+  },
+  "goal.api.ports": {
+    "message": "포트와 프로토콜"
+  },
+  "goal.api.streams": {
+    "message": "데이터 스트림 대시보드"
+  },
+  "goal.broken.tag": {
+    "message": "증상에서 시작"
+  },
+  "goal.broken.title": {
+    "message": "무언가 작동하지 않습니다"
+  },
+  "goal.broken.body": {
+    "message": "각 해결 방법은 대부분의 경우를 해결하는 순서로 점검 항목을 나열하고, 확인할 설정을 정확히 알려 줍니다."
+  },
+  "goal.broken.video": {
+    "message": "지상국에 영상이 없음"
+  },
+  "goal.broken.hb": {
+    "message": "MAVLink 하트비트 없음"
+  },
+  "goal.broken.logs": {
+    "message": "지원팀용 로그 수집"
+  },
+  "goal.broken.all": {
+    "message": "모든 문제 해결"
+  },
+  "feat.video": {
+    "message": "영상 스트리밍"
+  },
+  "feat.video.desc": {
+    "message": "UDP로 보내는 H.264, 카메라 2대, 녹화"
+  },
+  "feat.gcs": {
+    "message": "텔레메트리와 GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl 등"
+  },
+  "feat.modem": {
+    "message": "이동통신 모뎀"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink 및 스틱형 모뎀, 자동 APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "포트 포워딩 없이 드론에 접속"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "이동통신 링크로 센티미터 단위 위치 측정"
+  },
+  "feat.inj": {
+    "message": "인젝터"
+  },
+  "feat.inj.desc": {
+    "message": "자체 센서를 기본 MAVLink 값으로"
+  },
+  "pl.u.install": {
+    "message": "설치"
+  },
+  "pl.u.camera": {
+    "message": "영상 스트리밍"
+  },
+  "pl.u.modem": {
+    "message": "이동통신 모뎀"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "조직 설정"
+  },
+  "pl.f.pair": {
+    "message": "첫 UAV 페어링"
+  },
+  "pl.f.map": {
+    "message": "실시간 지도와 텔레메트리"
+  },
+  "pl.f.team": {
+    "message": "구성원과 역할"
+  },
+  "start.quick.meta": {
+    "message": "튜토리얼 · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "빠른 시작"
+  },
+  "start.quick.desc": {
+    "message": "빈 SD 카드에서 지상국의 실시간 영상과 텔레메트리까지."
+  },
+  "start.quick.step0": {
+    "message": "64비트 OS 쓰기"
+  },
+  "start.quick.step1": {
+    "message": "설치 프로그램 실행"
+  },
+  "start.quick.step2": {
+    "message": "비행 컨트롤러 연결"
+  },
+  "start.quick.step3": {
+    "message": "지상국 추가"
+  },
+  "start.hw.meta": {
+    "message": "참고 자료"
+  },
+  "start.hw.title": {
+    "message": "하드웨어 요구 사항"
+  },
+  "start.hw.desc": {
+    "message": "동반 컴퓨터, 비행 컨트롤러, 카메라, 모뎀. 부품을 사기 전에 확인하세요."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi 보드"
+  },
+  "start.hw.b1": {
+    "message": "arm64 또는 amd64 Linux 컴퓨터 모두"
+  },
+  "start.hw.b2": {
+    "message": "MAVLink를 지원하는 비행 컨트롤러 모두 (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB 및 HiLink LTE 모뎀"
+  },
+  "start.license.meta": {
+    "message": "라이선스"
+  },
+  "start.license.title": {
+    "message": "라이선스 활성화"
+  },
+  "start.license.desc": {
+    "message": "장치에서 키를 활성화하고, 새 하드웨어로 옮기고, 장치 슬롯이 어떻게 작동하는지 확인하세요."
+  },
+  "start.license.step0": {
+    "message": "UAVmatrix 스토어에서 키 구매"
+  },
+  "start.license.step1": {
+    "message": "애플리케이션 › 라이선스 관리자 열기"
+  },
+  "start.license.step2": {
+    "message": "온라인 상태에서 키 입력"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: 텔레메트리와 영상"
+  },
+  "pop.mp.desc": {
+    "message": "UDP 14550의 텔레메트리와 HUD용 GStreamer 영상 소스."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: 텔레메트리와 영상"
+  },
+  "pop.qgc.desc": {
+    "message": "데스크톱과 Android에서 UDP 5600의 텔레메트리와 H.264 영상."
+  },
+  "pop.gstwin": {
+    "message": "Windows에서 GStreamer로 영상 받기"
+  },
+  "pop.gstwin.desc": {
+    "message": "알맞은 GStreamer 빌드를 설치하고 드론의 스트림을 재생하세요."
+  },
+  "pop.4g": {
+    "message": "4G로 가시권 밖 비행"
+  },
+  "pop.4g.desc": {
+    "message": "모뎀, Fleet Manager VPN, QGroundControl 또는 Mission Planner로 가는 텔레메트리와 영상."
+  },
+  "pop.pair": {
+    "message": "Fleet Manager에 드론 페어링"
+  },
+  "pop.pair.desc": {
+    "message": "UAVcast-Pro에 표시된 8자리 코드를 Fleet Manager에 입력하세요."
+  },
+  "pop.modem": {
+    "message": "이동통신 모뎀 설정"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink 또는 스틱형 모뎀, APN, 자동 연결."
+  },
+  "pop.gcs": {
+    "message": "Mission Planner 또는 QGroundControl 연결"
+  },
+  "pop.gcs.desc": {
+    "message": "지상국마다 UDP 14550의 텔레메트리와 UDP 5600의 영상."
+  },
+  "pop.rtk": {
+    "message": "NTRIP 캐스터로 4G RTK"
+  },
+  "pop.rtk.desc": {
+    "message": "RTK Fixed를 위해 캐스터에서 비행 컨트롤러로 보내는 RTCM3 보정 데이터."
+  },
+  "pop.bind": {
+    "message": "스트림 바인딩과 포트 할당"
+  },
+  "pop.bind.desc": {
+    "message": "여러 드론이 지상국 하나를 나눠 쓰는 방법."
+  },
+  "pop.rec": {
+    "message": "비행 녹화와 다시 보기"
+  },
+  "pop.rec.desc": {
+    "message": "드론의 영상과 텔레메트리를 하나의 타임라인에서 재생."
+  },
+  "pop.ts": {
+    "message": "Tailscale로 원격 접속"
+  },
+  "pop.ts.desc": {
+    "message": "포트 포워딩 없이 LTE로 tailnet의 드론에 접속."
+  },
+  "pop.multi": {
+    "message": "여러 지상국으로 스트리밍"
+  },
+  "pop.multi.desc": {
+    "message": "한 드론을 조종사, 탑재물 운용자, 관찰자가 함께."
+  },
+  "pop.onboard": {
+    "message": "Fleet Manager로 편대 등록"
+  },
+  "pop.onboard.desc": {
+    "message": "여러 드론을 위한 라이선스, 이름 지정, 페어링, VPN, 스트림 바인딩."
+  },
+  "ts.video": {
+    "message": "QGroundControl 또는 Mission Planner에 영상이 없음"
+  },
+  "ts.hb": {
+    "message": "비행 컨트롤러에서 MAVLink 하트비트가 없음"
+  },
+  "ts.telemetry": {
+    "message": "지상국에 텔레메트리가 없음"
+  },
+  "ts.license": {
+    "message": "라이선스 키가 활성화되지 않음"
+  },
+  "ts.modem": {
+    "message": "모뎀은 연결되지만 인터넷이 없음"
+  },
+  "ts.web": {
+    "message": "웹 인터페이스가 열리지 않음"
+  },
+  "ts.offline": {
+    "message": "Fleet Manager에서 드론이 오프라인으로 표시됨"
+  },
+  "ts.power": {
+    "message": "저전압과 스로틀링"
+  },
+  "recent.2026-11-24": {
+    "message": "다른 이메일 주소로 구매한 라이선스를 내 계정에 연결할 수 있습니다."
+  },
+  "recent.2026-11-21": {
+    "message": "카메라 수정: 더 이상 “권한 부족”이 나타나지 않으며, 실시간 미리보기를 꺼도 영상이 계속 나옵니다."
+  },
+  "recent.2026-11-16": {
+    "message": "카메라 녹화, 저장소 관리, 비행 분석 플레이어."
+  },
+  "recent.2026-11-09": {
+    "message": "Opus 방식의 카메라 오디오와, 연결이 끊긴 뒤 더 빨라진 NTRIP/RTK 복구."
+  },
+  "area.getStarted": {
+    "message": "시작하기"
+  },
+  "area.getStarted.blurb": {
+    "message": "설치, 활성화, 첫 비행까지"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "드론 동반 컴퓨터용 소프트웨어"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "드론, 지상국, 사람을 한 곳에서"
+  },
+  "area.guides": {
+    "message": "가이드"
+  },
+  "area.guides.blurb": {
+    "message": "작업별 안내"
+  },
+  "area.troubleshooting": {
+    "message": "문제 해결"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "증상에서 시작"
+  },
+  "area.reference": {
+    "message": "참고 자료"
+  },
+  "area.reference.blurb": {
+    "message": "포트, 설정, 지원 하드웨어"
+  },
+  "nav.getStarted": {
+    "message": "시작하기"
+  },
+  "nav.guides": {
+    "message": "가이드"
+  },
+  "nav.troubleshooting": {
+    "message": "문제 해결"
+  },
+  "nav.reference": {
+    "message": "참고 자료"
+  },
+  "nav.changelog": {
+    "message": "변경 내역"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "드론 동반 컴퓨터용 소프트웨어"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "드론, 라이선스, 사람을 한 곳에서"
+  },
+  "product.all": {
+    "message": "전체 문서"
+  },
+  "product.all.sub": {
+    "message": "시작 페이지, 가이드, 참고 자료"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Windows, macOS, Linux용 무료 지상국"
+  },
+  "product.fleetApp": {
+    "message": "Fleet Manager 열기"
+  },
+  "product.fleetApp.sub": {
+    "message": "조직에 로그인"
+  },
+  "buy.license": {
+    "message": "라이선스 구매"
+  },
+  "home.mavcraft.download": {
+    "message": "Windows, macOS, Linux용 다운로드"
+  },
+  "home.mavcraft.compare": {
+    "message": "Mission Planner와 비교"
+  },
+  "home.mavcraft.source": {
+    "message": "GitHub의 소스 코드"
+  },
+  "home.chip": {
+    "message": "UAVmatrix 문서 · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "설정하고, 비행하고, 관리하세요."
+  },
+  "home.titleLine2": {
+    "message": "답을 빠르게 찾으세요."
+  },
+  "home.subApps": {
+    "message": "첫 부팅부터 4G/5G로 실시간 영상과 텔레메트리를 보내는 편대까지, 모든 UAVmatrix 앱의 가이드와 참고 자료."
+  },
+  "home.searchPlaceholder": {
+    "message": "가이드, 설정, 오류 메시지 검색"
+  },
+  "home.popular": {
+    "message": "인기:"
+  },
+  "home.uavcast.kicker": {
+    "message": "드론에서"
+  },
+  "home.uavcast.short": {
+    "message": "드론의 Raspberry Pi 또는 Jetson에서 나오는 4G/5G 링크, 실시간 카메라 2대, MAVLink 텔레메트리."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "실시간 카메라 2대가 있는 UAVcast-Pro 비행 지도"
+  },
+  "home.mavcraft.kicker": {
+    "message": "내 컴퓨터에서"
+  },
+  "home.mavcraft.free": {
+    "message": "무료 · 오픈 소스"
+  },
+  "home.mavcraft.alpha": {
+    "message": "알파"
+  },
+  "home.mavcraft.short": {
+    "message": "ArduPilot 및 PX4 드론을 위한 최신 지상국. UAVcast-Pro에 바로 연결되며, 설정할 VPN이 없습니다."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "UAVcast-Pro에 연결된 MavCraft GCS"
+  },
+  "home.fleet.kicker": {
+    "message": "브라우저에서"
+  },
+  "home.fleet.short": {
+    "message": "드론, 지상국, 사람을 하나의 조직에서, 모든 비행을 실시간 지도에서."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Fleet Manager 실시간 지도"
+  },
+  "home.goals.kicker": {
+    "message": "목표에서 시작하세요"
+  },
+  "home.goals.title": {
+    "message": "지금 하려는 일에 맞는 경로를 고르세요"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "기능별 찾아보기"
+  },
+  "home.start.kicker": {
+    "message": "여기서 시작"
+  },
+  "home.start.title": {
+    "message": "UAVcast-Pro가 처음인가요?"
+  },
+  "home.popular.kicker": {
+    "message": "인기 글"
+  },
+  "home.popular.filter": {
+    "message": "글 필터"
+  },
+  "home.popular.all": {
+    "message": "전체"
+  },
+  "home.popular.allGuides": {
+    "message": "모든 가이드"
+  },
+  "home.trouble.title": {
+    "message": "무언가 작동하지 않나요?"
+  },
+  "home.trouble.all": {
+    "message": "모든 해결 방법"
+  },
+  "home.trouble.foot": {
+    "message": "지원팀에 문의하시나요? UAVcast-Pro의 {path}에서 로그 아카이브를 첨부하세요."
+  },
+  "home.trouble.path": {
+    "message": "애플리케이션 › 로깅"
+  },
+  "home.trouble.how": {
+    "message": "방법"
+  },
+  "home.copy": {
+    "message": "{value} 복사"
+  },
+  "home.support.kicker": {
+    "message": "지원팀 문의"
+  },
+  "home.support.title": {
+    "message": "아직 해결되지 않나요? 만드는 사람에게 문의하세요."
+  },
+  "home.support.body": {
+    "message": "지원은 UAVcast-Pro 개발팀이 담당합니다. UAVcast-Pro 버전과 로그 아카이브를 함께 보내 주시면 보통 한 번의 답변으로 해결할 수 있습니다."
+  },
+  "home.support.email": {
+    "message": "이메일"
+  },
+  "home.support.emailBody": {
+    "message": "라이선스, 설치, 비행 관련 문제. 로그 파일을 첨부하세요."
+  },
+  "home.support.discord": {
+    "message": "Discord 커뮤니티"
+  },
+  "home.support.discordBody": {
+    "message": "다른 조종사에게 묻고, 설정을 공유하고, 릴리스 소식을 가장 먼저 받으세요."
+  },
+  "home.support.join": {
+    "message": "서버 참여"
+  },
+  "home.support.fm": {
+    "message": "Fleet Manager에서"
+  },
+  "home.support.fmBody": {
+    "message": "소유자와 관리자는 앱 안의 FleetBot과 지원 요청을 통해 도움을 받을 수 있습니다."
+  },
+  "home.support.fmLink": {
+    "message": "Fleet Manager 지원"
+  },
+  "home.recent.kicker": {
+    "message": "최근 변경 사항"
+  },
+  "home.recent.all": {
+    "message": "전체 변경 내역"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix 문서: UAVcast-Pro, MavCraft GCS, Fleet Manager 설명서"
+  },
+  "home.metaDescription": {
+    "message": "UAVcast-Pro를 설치하고, 드론 영상과 MAVLink 텔레메트리를 4G/LTE로 Mission Planner 또는 QGroundControl에 스트리밍하고, UAVmatrix Fleet Manager로 편대를 관리하세요."
+  },
+  "searchPage.title": {
+    "message": "문서 검색"
+  },
+  "search.placeholder": {
+    "message": "가이드, 설정, 오류 메시지 검색"
+  },
+  "search.dialog": {
+    "message": "문서 검색"
+  },
+  "search.all": {
+    "message": "전체"
+  },
+  "search.noIndex": {
+    "message": "검색 색인은 프로덕션 빌드에서 만들어집니다. npm run build를 실행한 다음 npm run serve를 실행하세요."
+  },
+  "searchPage.count": {
+    "message": "“{q}”에 대한 결과 {n}개"
+  },
+  "searchPage.metaTitle": {
+    "message": "검색"
+  },
+  "searchPage.metaDescription": {
+    "message": "UAVmatrix 문서를 검색하세요."
+  },
+  "home.schematic": {
+    "message": "데이터 흐름: 동반 컴퓨터의 UAVcast-Pro는 포트 8883의 TLS를 쓰는 MQTT로 상태를 Fleet Manager에 보내고, 영상과 MAVLink 텔레메트리는 UDP 포트 5600과 14550으로 지상국에 직접 또는 WireGuard VPN을 거쳐 보냅니다."
+  },
+  "home.schematic.aircraft": {
+    "message": "드론"
+  },
+  "home.schematic.companion": {
+    "message": "동반 컴퓨터"
+  },
+  "home.schematic.modem": {
+    "message": "LTE 모뎀 · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "클라우드"
+  },
+  "home.schematic.cloudBody": {
+    "message": "상태, 위치, 라이선스"
+  },
+  "home.schematic.ground": {
+    "message": "지상"
+  },
+  "home.schematic.gcs": {
+    "message": "지상국"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "직접 또는 WireGuard VPN 경유"
+  },
+  "home.schematic.link": {
+    "message": "링크 · 이동통신 / Wi-Fi / 이더넷"
+  },
+  "home.mini.temp": {
+    "message": "온도"
+  },
+  "home.mini.uplink": {
+    "message": "업링크 · 최근 60초"
+  },
+  "home.mini.armed": {
+    "message": "무장됨"
+  },
+  "home.mini.online": {
+    "message": "온라인"
+  },
+  "home.mini.ago": {
+    "message": "4시간 전"
+  },
+  "search.other": {
+    "message": "기타"
+  },
+  "search.close": {
+    "message": "검색 닫기"
+  },
+  "search.scope": {
+    "message": "결과 범위"
+  },
+  "search.recent": {
+    "message": "최근"
+  },
+  "search.try": {
+    "message": "시도"
+  },
+  "search.none": {
+    "message": "“{q}”에 대한 결과가 없습니다."
+  },
+  "search.noneHint": {
+    "message": "설정 이름이나 정확한 오류 메시지를 검색하거나 Discord에 질문하세요."
+  },
+  "search.loading": {
+    "message": "검색 색인을 불러오는 중…"
+  },
+  "search.navigate": {
+    "message": "이동"
+  },
+  "search.open": {
+    "message": "열기"
+  },
+  "search.toClose": {
+    "message": "닫기"
+  },
+  "search.offline": {
+    "message": "오프라인 색인"
+  },
+  "shot.close": {
+    "message": "닫기"
+  },
+  "shot.placeholder": {
+    "message": "스크린샷 자리 표시자: {id}"
+  },
+  "shot.soon": {
+    "message": "스크린샷 준비 중"
+  },
+  "shot.enlarge": {
+    "message": "스크린샷 확대: {alt}"
+  },
+  "symptom.check": {
+    "message": "점검 {n}"
+  },
+  "symptom.step": {
+    "message": "{n}단계"
+  },
+  "symptom.go": {
+    "message": "이동"
+  },
+  "symptom.see": {
+    "message": "보이는 증상"
+  },
+  "symptom.cause": {
+    "message": "가능한 원인"
+  },
+  "symptom.start": {
+    "message": "시작 위치"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Mission Planner 그림: 오른쪽 위 모서리에 연결 유형이 UDP로 설정되고 연결 버튼이 있으며, 그다음 수신 포트를 묻는 대화 상자에 14550이 입력된 모습."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Mission Planner 그림: HUD에서 마우스 오른쪽 버튼 메뉴의 영상이 강조되고, 하위 메뉴 항목 GStreamer 소스 설정이 있는 모습."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "QGroundControl 애플리케이션 설정 그림: 소스가 UDP h.264 Video Stream으로, UDP 주소가 0.0.0.0:5600으로 설정되고 저지연 모드가 켜진 영상 페이지."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "YouTube Studio 그림: 1 오른쪽 위의 만들기 버튼과 메뉴의 라이브 방송 시작, 2 왼쪽 메뉴의 스트림, 3 옆에 복사 버튼이 있는 스트림 키 칸."
+  },
+  "sketch.tag": {
+    "message": "그림"
+  },
+  "footer.mavcraftSource": {
+    "message": "GitHub의 MavCraft"
+  },
+  "footer.store": {
+    "message": "UAVmatrix 스토어"
+  },
+  "footer.install": {
+    "message": "UAVcast-Pro 설치"
+  },
+  "footer.quickStart": {
+    "message": "빠른 시작"
+  },
+  "footer.guides": {
+    "message": "가이드"
+  },
+  "footer.troubleshooting": {
+    "message": "문제 해결"
+  },
+  "footer.reference": {
+    "message": "참고 자료"
+  },
+  "footer.changelog": {
+    "message": "변경 내역"
+  },
+  "footer.contact": {
+    "message": "지원팀 문의"
+  },
+  "nav.brandDocs": {
+    "message": "문서"
+  },
+  "footer.taglineApps": {
+    "message": "전문 운용자를 위한 드론 연결: 드론에는 UAVcast-Pro, 컴퓨터에는 MavCraft GCS, 브라우저에는 Fleet Manager."
+  },
+  "footer.products": {
+    "message": "제품"
+  },
+  "footer.resources": {
+    "message": "자료"
+  },
+  "footer.community": {
+    "message": "커뮤니티"
+  },
+  "footer.language": {
+    "message": "언어"
+  },
+  "nav.languageSoon": {
+    "message": "곧 제공"
+  },
+  "footer.privacy": {
+    "message": "개인정보 처리방침"
+  },
+  "footer.terms": {
+    "message": "이용 약관"
+  },
+  "footer.source": {
+    "message": "GitHub의 문서 소스"
+  },
+  "search.button": {
+    "message": "문서 검색…"
+  },
+  "toc.feedback": {
+    "message": "의견 보내기"
+  },
+  "theme.common.editThisPage": {
+    "message": "페이지 편집"
+  },
+  "toc.top": {
+    "message": "맨 위로"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "이 페이지에서"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "복사했습니다"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "클립보드에 코드 복사"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "복사"
+  },
+  "codeblock.code": {
+    "message": "코드"
+  },
+  "doc.lastUpdated": {
+    "message": "마지막 업데이트 {date}"
+  },
+  "doc.reportIssue": {
+    "message": "문제 신고"
+  },
+  "nav.homeAria": {
+    "message": "UAVmatrix 문서 홈"
+  },
+  "product.menuLabel": {
+    "message": "제품"
+  },
+  "nav.language": {
+    "message": "언어"
+  },
+  "nav.theme": {
+    "message": "어두운 모드와 밝은 모드 전환"
+  },
+  "nav.openMenu": {
+    "message": "탐색 메뉴 열기"
+  },
+  "nav.primary": {
+    "message": "기본"
+  },
+  "nav.installTitle": {
+    "message": "UAVcast-Pro 설치: 한 줄 설치 명령어"
+  },
+  "nav.install": {
+    "message": "설치"
+  },
+  "nav.buyTitle": {
+    "message": "UAVmatrix 스토어에서 UAVcast-Pro 구매"
+  },
+  "nav.buyNow": {
+    "message": "지금 구매"
+  },
+  "nav.signIn": {
+    "message": "로그인"
+  },
+  "notFound.kicker": {
+    "message": "페이지를 찾을 수 없음"
+  },
+  "theme.NotFound.title": {
+    "message": "페이지를 찾을 수 없습니다."
+  },
+  "theme.NotFound.p1": {
+    "message": "원하는 페이지를 찾을 수 없습니다."
+  },
+  "breadcrumbs.docs": {
+    "message": "문서"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "문서 사이드바"
+  },
+  "sidebar.filter": {
+    "message": "페이지 필터"
+  },
+  "sidebar.noMatch": {
+    "message": "일치하는 페이지 제목이 없습니다. 검색(⌘K)을 해 보세요."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "사이드바 닫기"
+  },
+  "drawer.areas": {
+    "message": "문서"
+  },
+  "drawer.install": {
+    "message": "UAVcast-Pro 설치"
+  },
+  "drawer.installGuide": {
+    "message": "설치 가이드"
+  },
+  "drawer.buy": {
+    "message": "라이선스"
+  },
+  "drawer.mavcraft": {
+    "message": "MavCraft GCS 무료 받기"
+  },
+  "nav.openFleet": {
+    "message": "Fleet Manager 열기"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← 메인 메뉴로 돌아가기"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "페이지에 오류가 발생하였습니다."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "맨 위로 스크롤하기"
+  },
+  "theme.blog.archive.title": {
+    "message": "게시물 목록"
+  },
+  "theme.blog.archive.description": {
+    "message": "게시물 목록"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "블로그 게시물 목록 탐색"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "이전 페이지"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "다음 페이지"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "블로그 게시물 탐색"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "이전 게시물"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "다음 게시물"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "모든 태그 보기"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "시스템 모드"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "밝은 모드"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "어두운 모드"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "어두운 모드와 밝은 모드 전환하기 (현재 {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "탐색 경로"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "문서 페이지"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "이전"
+  },
+  "theme.docs.paginator.next": {
+    "message": "다음"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count}개 문서가"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} \"{tagName}\" 태그에 분류되었습니다"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "버전: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "{siteTitle} {versionLabel} 문서는 아직 정식 공개되지 않았습니다."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "{siteTitle} {versionLabel} 문서는 더 이상 업데이트되지 않습니다."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "최신 문서는 {latestVersionLink} ({versionLabel})을 확인하세요."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "최신 버전"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading}에 대한 직접 링크"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date}에"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " {user}가"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "최종 수정: {atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "버전"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "태그:"
+  },
+  "theme.admonition.caution": {
+    "message": "주의"
+  },
+  "theme.admonition.danger": {
+    "message": "위험"
+  },
+  "theme.admonition.info": {
+    "message": "정보"
+  },
+  "theme.admonition.note": {
+    "message": "노트"
+  },
+  "theme.admonition.tip": {
+    "message": "팁"
+  },
+  "theme.admonition.warning": {
+    "message": "경고"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "닫기"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "최근 블로그 문서 둘러보기"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "사이드바 분류 '{label}' 펼치기"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "사이드바 분류 '{label}' 접기"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(새 탭에서 열림)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "메인"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "언어"
+  },
+  "theme.NotFound.p2": {
+    "message": "사이트 관리자에게 링크가 깨진 것을 알려주세요."
+  },
+  "theme.blog.post.readMore": {
+    "message": "자세히 보기"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "{title} 에 대해 더 읽어보기"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "약 {readingTime}분"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "줄 바꿈 전환"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "홈"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "사이드바 숨기기"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "사이드바 숨기기"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "사이드바 펼치거나 접기"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "드롭다운 펼치기"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "드롭다운 접기"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "사이드바 열기"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "사이드바 열기"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count}개 게시물"
+  },
+  "theme.blog.tagTitle": {
+    "message": "\"{tagName}\" 태그로 연결된 {nPosts}개의 게시물이 있습니다."
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "저자"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "모든 저자 보기"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "작성자가 아직 게시글을 작성하지 않았습니다."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "색인되지 않은 문서"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "이 문서는 색인되지 않습니다. 검색 엔진이 이 문서를 색인하지 않으며, 주소를 알고 있는 사용자만 접근할 수 있습니다."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "작성 중인 페이지"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "이 페이지는 아직 작성 중입니다. 개발 환경에서만 보이며 프로덕션 빌드에서는 제외됩니다."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} 항목"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "다시 시도해 보세요"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "본문으로 건너뛰기"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "태그"
+  },
+  "nav.languageLabel": {
+    "message": "언어 · UAVcast-Pro 앱과 같음"
+  },
+  "nav.languageFoot": {
+    "message": "번역 작업이 진행 중입니다. 제품 UI는 이미 이 모든 언어로 제공됩니다."
+  },
+  "nav.languageSearch": {
+    "message": "언어 검색"
+  },
+  "nav.languageNone": {
+    "message": "일치하는 언어가 없습니다"
+  }
+}

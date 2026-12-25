@@ -1,0 +1,34 @@
+---
+title: "UAVcast-Pron ja Fleet Managerin oppaat"
+description: "Vaiheittaiset oppaat UAVcast-Prolle: lento 4G:llä, VPN-etäkäyttö, useat maa-asemat, RTK NTRIP:llä, kaksi kameraa ja dronelaivaston käyttöönotto."
+sidebar_position: 1
+---
+
+# Oppaat
+
+Alusta loppuun käytävät ohjeet, jotka yhdistävät useita ominaisuuksia oikean työn tekemiseen. Jokainen opas listaa etukäteen tarvittavat asiat ja päättyy tarkistukseen, jolla varmistat, että kaikki toimii.
+
+## Yhteydet {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="Lento näköetäisyyden ulkopuolelle 4G:llä Fleet Managerin VPN:llä" description="Modeemi, Fleet Managerin VPN, telemetria ja video QGroundControlille tai Mission Plannerille." />
+  <Card href="/guides/remote-access-tailscale/" title="Yhteys dronelle 4G:n yli Tailscalella" description="Tavoita drone tailnetissä LTE:n yli ilman porttiohjausta." />
+  <Card href="/guides/multiple-ground-stations/" title="Videon ja telemetrian striimaus useisiin maa-asemiin" description="Lentäjä, hyötykuorman operaattori ja vain luku -tarkkailijat yhdellä dronella." />
+</CardGrid>
+
+## Sijainti ja video {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="RTK-GPS 4G:n yli NTRIP-palvelimen kautta" description="RTCM3-korjaukset NTRIP-palvelimelta lentokontrollerille RTK fixed -tilaa varten." />
+  <Card href="/guides/dual-camera-rc-switching/" title="Kaksi kameraa: RC-kanavan vaihto tai kaksoisvirta" description="Vaihda kameraa lähettimestä tai striimaa molemmat kerralla." />
+  <Card href="/uavcast-pro/ground-stations/" title="Vastaanota video maa-asemalla" description="Mission Planner, QGroundControl, GStreamer Windowsissa, Linuxissa ja macOS:ssä, Android, VLC ja RTSP." />
+  <Card href="/guides/recording-flight-review/" title="Lentojen tallennus ja tarkastelu" description="Video ja telemetria dronella, toistettuna yhdellä aikajanalla." />
+</CardGrid>
+
+## Laivastot {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="Dronelaivaston käyttöönotto Fleet Managerilla" description="Lisenssit, nimeäminen, paritus, organisaation VPN ja striimikytkennät yli 20 dronelle." />
+</CardGrid>
+
+Jokin ei toimi? Aloita [vianmäärityksestä](../troubleshooting/index.mdx).

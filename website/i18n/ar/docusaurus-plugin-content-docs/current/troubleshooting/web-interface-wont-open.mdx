@@ -1,0 +1,80 @@
+---
+title: "واجهة ويب UAVcast-Pro لا تفتح بعد التثبيت"
+sidebar_label: "واجهة الويب لا تفتح"
+description: "لا يمكن فتح UAVcast-Pro على http://device-ip بعد التثبيت؟ اعثر على العنوان الصحيح وافحص خدمة uavcast-web والمنفذ الخاص بالخادم والمنفذ 80."
+sidebar_position: 9
+---
+
+# واجهة الويب لا تفتح
+
+انتهى المثبّت، لكن `http://<device-ip>/` ينتهي وقته، أو يرفض الاتصال، أو يعرض صفحة برنامج آخر.
+
+<SymptomTable rows={[
+  {symptom: 'انتهاء المهلة، أو لا تُحمَّل الصفحة أبدًا', cause: 'عنوان خاطئ، أو أن حاسوبك على شبكة أخرى', start: '#check-1'},
+  {symptom: 'رُفض الاتصال', cause: 'خدمة الويب لا تعمل', start: '#check-2'},
+  {symptom: 'صفحة ويب أخرى، مثل nginx أو Apache', cause: 'شيء آخر يستخدم المنفذ 80', start: '#check-3'},
+  {symptom: 'كان يعمل من قبل، وتوقف بعد تغيير في الإعدادات', cause: 'تم تغيير منفذ الخادم', start: '#check-4'},
+  {symptom: 'تُحمَّل الصفحة، لكن كل صفحة تقفز إلى التطبيق', cause: 'لا يوجد ترخيص نشط بعد', start: '#check-5'},
+]} />
+
+## الفحص 1: استخدم العنوان الصحيح {/* #check-1 */}
+
+تعمل واجهة الويب على **المنفذ 80** افتراضيًا، لذا العنوان هو `http://<device-ip>/` فقط.
+
+<Steps>
+
+1. اعثر على عنوان الجهاز. يطبعه المثبّت في نهاية التثبيت. وعلى الجهاز يمكنك أيضًا تنفيذ `hostname -I`.
+2. على Raspberry Pi باسم المضيف الافتراضي، جرّب `http://raspberrypi.local/`.
+3. استخدم `http://` وليس `https://`. واجهة الويب لا تقدّم HTTPS.
+4. تأكد من أن حاسوبك على الشبكة نفسها التي عليها الجهاز، أو على VPN نفسها. عبر 4G يجب أن تستخدم عنوان VPN للدرون.
+
+</Steps>
+
+## الفحص 2: هل خدمة الويب تعمل؟ {/* #check-2 */}
+
+نفّذ على الجهاز:
+
+```bash
+sudo systemctl status uavcast-web
+```
+
+يجب أن تكون الحالة **active (running)**. إذا لم تكن كذلك، فشغّلها واقرأ سبب توقفها:
+
+```bash
+sudo systemctl restart uavcast-web
+journalctl -u uavcast-web --since "1 hour ago"
+```
+
+تحتاج واجهة الويب إلى الخدمات الخلفية أيضًا. افحصها بالطريقة نفسها: `uavcast-factory` و`mavlink-manager` و`uavcast-camera` و`redis-server`. القائمة الكاملة في [الخدمات والملفات](../reference/services-and-files.mdx).
+
+## الفحص 3: المنفذ 80 مستخدم {/* #check-3 */}
+
+إذا كان خادم ويب آخر مثبتًا على الجهاز، فقد يحجز المنفذ 80. اعرف من يستمع إليه:
+
+```bash
+sudo ss -ltnp | grep ':80 '
+```
+
+أوقف الخادم الآخر وعطّله (مثلًا `sudo systemctl disable --now nginx`)، ثم أعد تشغيل `uavcast-web`.
+
+## الفحص 4: تغيّر منفذ الخادم {/* #check-4 */}
+
+**التطبيق ← الإعدادات ← منفذ الخادم** ينقل واجهة الويب إلى منفذ آخر، ويصبح العنوان `http://<device-ip>:<port>/`. إذا لم تتذكر المنفذ، فاقرأه على الجهاز:
+
+```bash
+grep SERVER_PORT /etc/systemd/system/uavcast-web.service
+```
+
+## الفحص 5: كل صفحة تذهب إلى التطبيق {/* #check-5 */}
+
+هذا متوقع حتى يصبح ترخيص نشط على الجهاز. فعّله تحت **التطبيق ← إدارة التراخيص**. إذا فشل ذلك، فانظر [تعذّر تفعيل الترخيص](./license-activation-failed.mdx).
+
+## الفحص 6: لم ينتهِ المثبّت {/* #check-6 */}
+
+إذا لم تكن `uavcast-web` موجودة (`Unit uavcast-web.service could not be found`)، فقد توقف التثبيت مبكرًا. انظر [فشل التثبيت](./installation-fails.mdx).
+
+## ما زال لا يعمل؟ {#still-no-luck}
+
+أرسل ناتج `systemctl status uavcast-web` و`journalctl -u uavcast-web --since yesterday`، إضافة إلى `/opt/uavcast-pro/installer.log`، إلى **support@uavmatrix.com**.
+
+ذات صلة: [تثبيت UAVcast-Pro](../get-started/installation.mdx) · [إعدادات التطبيق](../uavcast-pro/application-settings.mdx)

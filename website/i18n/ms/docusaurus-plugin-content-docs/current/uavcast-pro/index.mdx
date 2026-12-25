@@ -1,0 +1,60 @@
+---
+title: "Dokumentasi UAVcast-Pro: setiap halaman antara muka web"
+description: "Rujukan untuk antara muka web UAVcast-Pro: papan pemuka, pengawal penerbangan, peta penerbangan, stesen darat, kamera, modem, VPN, pemasangan Fleet Manager, pengguna dan tetapan."
+sidebar_position: 1
+sidebar_label: "Gambaran keseluruhan"
+---
+
+# UAVcast-Pro
+
+Bahagian ini menerangkan setiap halaman antara muka web UAVcast-Pro, mengikut susunan bar sisi aplikasi. Setiap halaman memberitahu anda apa fungsi skrin itu, cara menyediakannya, dan menyenaraikan setiap tetapan dengan nilai lalainya. Baharu dalam UAVcast-Pro? Mulakan dengan [Permulaan pantas](../get-started/quick-start.mdx).
+
+## Operasi {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Papan pemuka" description="Kesihatan pengawal penerbangan, GPS, pautan, video dan kuasa dalam sekali pandang." />
+  <Card href="/uavcast-pro/data-streams/" title="Strim Data" description="Papan pemuka langsung tersuai untuk sebarang nilai MAVLink atau sensor." />
+  <Card href="/uavcast-pro/flight-controller/" title="Pengawal penerbangan" description="Pautan USB atau UART dengan pengesanan port dan kadar baud automatik, NTRIP/RTK dan penyuntik." />
+  <Card href="/uavcast-pro/flight-map/" title="Peta Penerbangan" description="Peta langsung, HUD kokpit, ARM/nyahARM, mod, misi, radio, pemeriksa dan analisis log." />
+  <Card href="/uavcast-pro/ground-stations/" title="Stesen darat dan video" description="Destinasi, serta langkah demi langkah untuk Mission Planner, QGroundControl, GStreamer, Android dan VLC." />
+</CardGrid>
+
+## Sambungan {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="Modem 4G/LTE HiLink dan tradisional dengan APN automatik." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Rangkaian Peribadi Maya (VPN)" description="VPN Fleet Manager, atau rangkaian Tailscale atau ZeroTier anda sendiri." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="DNS Dinamik" description="Pastikan nama hos sentiasa menunjuk kepada IP awam drone." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Rangkaian" description="Antara muka dan keutamaan Wi-Fi berbanding modem." />
+</CardGrid>
+
+## Media {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Tetapan kamera" description="Kamera CSI dan USB, resolusi, kadar bit, H.264 kependaman rendah melalui UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Dua kamera" description="Pertukaran saluran RC atau strim dua." />
+  <Card href="/uavcast-pro/camera/audio/" title="Audio" description="Audio mikrofon dalam pratonton dan ke stesen darat." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Rakaman" description="Rakaman video dan telemetri pada drone dengan semakan penerbangan." />
+</CardGrid>
+
+## Pengurusan {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Pengurusan Fleet" description="Pasangkan drone dengan UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Pengguna" description="Log masuk pentadbir dan pengguna baca sahaja." />
+  <Card href="/uavcast-pro/application-settings/" title="Aplikasi" description="Port, bahasa, log untuk sokongan, sandaran dan pemulihan pangkalan data." />
+</CardGrid>
+
+## Port sekali pandang {#ports-at-a-glance}
+
+| Port | Arah | Digunakan untuk |
+|---|---|---|
+| TCP 80 | Pelayar → drone | Antara muka web (boleh diubah) dan penyuntik HTTP |
+| UDP 14550 | Drone → stesen darat | Telemetri MAVLink (bagi setiap destinasi, boleh diubah) |
+| UDP 5600 | Drone → stesen darat | Video, kamera 1 (bagi setiap destinasi, boleh diubah) |
+| UDP 5601 | Drone → stesen darat | Video, kamera 2 dengan strim dua (Port Video + 1 secara lalai) |
+| UDP 5602 | Drone → stesen darat | Audio (Port Video + 2) |
+| TCP 8889, UDP 8189 | Pelayar → drone | Pratonton langsung (isyarat dan media WebRTC) |
+| TCP 8883 | Drone → Fleet Manager | Sambungan Fleet Manager (MQTT melalui TLS) |
+| TCP 2101 | Drone → pelayan NTRIP | Pembetulan RTK (port pelayan) |
+| UDP 14600 | Sensor → drone | Penyuntik UDP (lalai, boleh diubah) |

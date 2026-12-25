@@ -1,0 +1,88 @@
+---
+title: "Soalan lazim Fleet Manager - soalan pengurusan armada dron"
+sidebar_label: "Soalan lazim"
+description: "Jawapan kepada soalan lazim Fleet Manager: had dron, lesen, VPN, stesen darat, ArduPilot dan PX4, tempoh simpanan data dan memindahkan dron."
+sidebar_position: 18
+---
+
+# Soalan lazim Fleet Manager
+
+### Apakah yang saya perlukan untuk menggunakan Fleet Manager? {#what-do-i-need-to-use-fleet-manager}
+
+Akaun UAVmatrix, dan dron yang menjalankan UAVcast-Pro dengan lesen yang diaktifkan. Lesen setiap dron mesti dimiliki oleh ahli organisasi anda. Lihat [Lesen dan tempat duduk](./licenses.mdx).
+
+### Adakah Fleet Manager berharga tambahan? {#does-fleet-manager-cost-extra}
+
+Tidak. Fleet Manager disertakan dengan lesen UAVcast-Pro anda. Tiada langganan berasingan, dan ahli pasukan tidak dikenakan bayaran.
+
+### Berapa banyak dron yang boleh saya urus? {#how-many-drones-can-i-manage}
+
+Fleet Manager sendiri tidak menetapkan had. Setiap dron memerlukan pengaktifan lesen UAVcast-Pro sendiri, jadi bilangan dron bergantung pada lesen dan slot peranti yang anda miliki.
+
+### Adakah ahli pasukan memerlukan lesen? {#do-team-members-need-a-license}
+
+Tidak. Jemput seberapa ramai Admin dan Pemerhati yang anda perlukan. Lihat [Jemput pasukan anda](./team/index.mdx).
+
+### Apakah peranan yang ada? {#which-roles-are-there}
+
+**Pemilik**, **Admin** dan **Pemerhati**. Tiada peranan "Ahli". Lihat [Peranan dan kebenaran](./team/roles-and-permissions.mdx).
+
+### Dari mana kod pemasangan datang? {#where-does-the-pairing-code-come-from}
+
+Daripada dron. Dalam UAVcast-Pro, buka **Pengurusan armada → Sambung ke Fleet Manager**. Ia memaparkan kod 8 digit yang sah selama 5 minit. Anda taip kod itu ke dalam Fleet Manager di bawah **Armada → Pasangkan peranti**. Lihat [Tambah dron pertama anda](./pair-uav.mdx).
+
+### Adakah Fleet Manager berfungsi melalui 4G/LTE? {#does-fleet-manager-work-over-4glte}
+
+Ya. Dron menyambung keluar ke Fleet Manager pada TCP 8883, jadi ia berfungsi di sebalik NAT pengendali mudah alih tanpa IP awam. Pengendali mudah alih mesti tidak menyekat port 8883.
+
+### Adakah saya memerlukan VPN? {#do-i-need-the-vpn}
+
+Hanya untuk menghantar video dan telemetri daripada dron ke stesen darat melalui Fleet Manager. Peta, telemetri, arahan, misi, terminal dan akses jauh ke UAVcast-Pro semuanya berfungsi tanpa VPN. Lihat [Rangkaian dan VPN](./network/index.mdx).
+
+### Bolehkah satu stesen darat menerima beberapa dron? {#can-one-ground-station-receive-several-drones}
+
+Boleh. Setiap [pengikatan strim](./network/stream-bindings.mdx) mendapat blok port sendiri pada stesen darat itu, dengan ruang untuk kamera kedua dan audio. Dron pertama menggunakan 5600 / 14550.
+
+### Bolehkah saya terus menggunakan rangkaian ZeroTier atau Tailscale sendiri? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Boleh, jika anda tidak memerlukan pengikatan strim Fleet Manager. Anda boleh menolak VPN semasa pemasangan. Jika anda menerimanya, dron yang sudah berada dalam rangkaian Tailscale akan dipindahkan ke rangkaian organisasi anda. Dron pada ZeroTier akan kekal dalam rangkaian ZeroTier dan turut menyertai rangkaian organisasi; ZeroTier hanya ditinggalkan apabila anda menyahpasang dron.
+
+### Adakah ia berfungsi dengan ArduPilot dan PX4? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager berfungsi dengan mana-mana pengawal penerbangan MAVLink yang UAVcast-Pro berkomunikasi dengannya, sama ada ArduPilot atau PX4: peta langsung, telemetri, status, terminal dan pengikatan strim adalah sama. Kawalan mod penerbangan menggunakan mod ArduPilot untuk Copter, Plane, Rover dan Sub, dan senarai arahan misi mengikut penamaan ArduPilot. Maka, pada PX4, tukar mod dan rancang misi daripada stesen darat anda.
+
+### Bolehkah saya menerbangkan dron daripada Fleet Manager sahaja? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+Fleet Manager boleh menukar mod, ARM, serta memulakan, menjeda dan menghentikan misi. Ia tidak direka untuk kawalan manual menggunakan kayu kawal. Sentiasa pastikan juruterbang dengan stesen darat atau pemancar RC memegang kawalan, dan ikuti peraturan tempatan anda.
+
+### Berapa lama sejarah penerbangan disimpan? {#how-long-is-flight-history-kept}
+
+Sehingga 1 tahun secara lalai. Pemilik dan Admin boleh memendekkannya kepada 7, 14, 30, 60 atau 90 hari, atau 6 bulan. Lihat [Sejarah penerbangan](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Bolehkah saya mengeksport log penerbangan? {#can-i-export-flight-logs}
+
+Belum boleh buat masa ini. Fleet Manager memainkan semula penerbangan pada peta tetapi tidak mengeksport fail atau menyimpan `.tlog`, DataFlash atau video.
+
+### Adakah Fleet Manager menghantar amaran melalui e-mel? {#does-fleet-manager-send-alerts-by-email}
+
+Belum. Status dipaparkan secara langsung pada peta, senarai armada dan halaman UAV. Lihat [Penunjuk status dan pemberitahuan](./alerts-and-status.mdx).
+
+### Apa yang berlaku apabila dron kehilangan sambungannya? {#what-happens-when-a-drone-loses-its-connection}
+
+Selepas 20 saat tanpa data, ia dipaparkan sebagai **LUAR TALIAN**, dan ia menyambung semula sendiri apabila pautannya kembali. Failsafe pengawal penerbangan sendiri menentukan apa yang dilakukan oleh pesawat; Fleet Manager tidak menghantar sebarang arahan apabila sambungan terputus.
+
+### Bagaimana saya memindahkan dron ke organisasi lain? {#how-do-i-move-a-drone-to-another-organization}
+
+Buang dron itu daripada organisasi semasa (ini memadam sejarahnya di sana), kemudian pasangkan ke organisasi baharu. Lihat [Buang atau pindahkan dron](./fleet/remove-or-transfer.mdx).
+
+### Saya membeli lesen dengan e-mel yang lain. Apa sekarang? {#i-bought-licenses-with-a-different-email-what-now}
+
+Jemput e-mel itu ke organisasi, atau minta sokongan menambah e-mel lesen tambahan pada akaun anda. Lihat [Lesen yang dibeli dengan e-mel lain](./licenses.mdx#licenses-bought-with-another-email).
+
+### Adakah terdapat aplikasi mudah alih? {#is-there-a-mobile-app}
+
+Ada [Paparan ringkas](./lite-view.mdx) yang mesra telefon dalam pelayar.
+
+### Adakah data saya selamat? {#is-my-data-safe}
+
+Setiap dron mempunyai sijil klien TLS sendiri, setiap organisasi mempunyai VPN yang disulitkan sendiri, dan peranan dikuatkuasakan pada pelayan. Lihat [Keselamatan dan privasi](./security.mdx).

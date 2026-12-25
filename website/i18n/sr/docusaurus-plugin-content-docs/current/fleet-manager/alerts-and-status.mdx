@@ -1,0 +1,47 @@
+---
+title: "Indikatori statusa drona i obaveštenja"
+sidebar_label: "Status i obaveštenja"
+description: "Šta znače indikatori za van mreže, bez MAVLink-a, GPS, failsafe i bateriju u aplikaciji Fleet Manager, plus sistemska obaveštenja, stranica statusa i upozorenja."
+sidebar_position: 11
+---
+
+# Indikatori statusa i obaveštenja
+
+Fleet Manager prikazuje probleme tamo gde već gledate: na mapi, na listi flote i na stranici svakog drona. Ova stranica navodi svaki indikator i šta da uradite.
+
+## Indikatori drona {#drone-indicators}
+
+| Indikator | Gde | Značenje | Prvo proverite |
+|---|---|---|---|
+| **VAN MREŽE**, siva oznaka sa satom | Flota, mapa, stranica drona | Nema podataka od programa UAVcast-Pro već 20 sekundi | Internet vezu drona i port 8883. Pogledajte [Dron je van mreže u aplikaciji Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx). |
+| **NEMA MAVLINK-A**, narandžasti prsten sa **!** | Mapa | UAVcast-Pro je na mreži, ali već 10 sekundi nema podataka od kontrolera leta | Napajanje kontrolera leta i kabl. Pogledajte [Nema MAVLink heartbeat-a](../troubleshooting/no-mavlink-heartbeat.mdx). |
+| Crveni isprekidani prsten, **NEMA GPS-A** | Mapa | Nema satelita ili nema fiksa | Vidljivost neba sa antene, GPS kabl. |
+| Žuti isprekidani prsten, **SLAB GPS** | Mapa | Manje od 6 satelita ili samo 2D fiks | Sačekajte više satelita pre leta. |
+| Baterija u žutoj / crvenoj boji | Kartice flote | Ispod 50 % / ispod 20 % | Isplanirajte sletanje. |
+| **ARMOVANO** | Stranica drona, kontrolni panel, iskačući prozor na mapi | Motori su armovani | Ponašajte se prema letelici kao da je pod naponom. |
+| **FAILSAFE** | Stranica drona, kontrolni panel | Kontroler leta je u failsafe-u | Poruke kontrolera leta, prikazane u iskačućem prozoru na mapi i u **Zapisi**. |
+| **GCS failsafe** / **GCS failsafe nije uključen** | Stranica drona, kontrolni panel | Okidač failsafe-a zemaljske stanice, ili failsafe nije podešen | Podesite `FS_GCS_ENABLE` pre BVLOS letova. |
+| **Potrebno ponovno uparivanje** | Flota, stranica drona | Dron koristi stari sertifikat za vezu | [Ponovo upariti dron](./fleet/remove-or-transfer.mdx#re-pair-a-drone). |
+| **Signal** slab | Iskačući prozor na mapi | Vreme odziva do drona iznad 600 ms, ili tri propuštena ping-a | Pokrivenost mobilnom mrežom ili zagušena veza. |
+
+Indikatori se osvežavaju uživo dok je stranica otvorena. Fleet Manager proverava da li su dronovi van mreže svakih 5 sekundi.
+
+<Screenshot id="fleet-manager/map--indicators" alt="Približan prikaz mape sa oznakama za VAN MREŽE, NEMA MAVLINK-A i slab GPS" caption="Približan prikaz četiri oznake: zdrav dron, jedan VAN MREŽE sa oznakom sata, jedan NEMA MAVLINK-A sa narandžastim prstenom i jedan SLAB GPS sa žutim isprekidanim prstenom." />
+
+## Dnevnik aktivnosti {#activity-log}
+
+Promene koje tim pravi (uparivanje, uklanjanje dronova, dodele strimova, pozivnice, promene uloga i VPN) beleže se pod **Nedavne aktivnosti** na [kontrolnoj tabli](./dashboard.mdx), zajedno sa osobom koja ih je napravila.
+
+## Sistemska obaveštenja {#system-announcements}
+
+Kada UAVmatrix ima planirano održavanje ili incident, na vrhu svake stranice pojavljuje se traka: plava za informaciju, žuta za upozorenje, crvena za kritično. Kada je zatvorite, traka ostaje sakrivena dok ne otvorite Fleet Manager u novoj sesiji pregledača.
+
+## Stranica statusa {#status-page}
+
+**Sistem → Status** (stranica **Status sistema**) pokazuje da li Fleet Manager radi normalno: **Svi sistemi rade** ili **Imamo određene poteškoće** uz **Aktivni incidenti**. **Prethodni incidenti** navodi poslednje rešene, sa njihovom **Rezolucijom**. Proverite ovu stranicu prvo kada mnogo dronova odjednom pređe van mreže.
+
+<Screenshot id="fleet-manager/status" alt="Stranica Status sistema sa porukom Svi sistemi rade i listom prethodnih incidenata" caption="Status sistema sa porukom Svi sistemi rade i dva prethodna incidenta označena kao Rešeno." />
+
+## Obaveštenja e-poštom i preko webhook-a {#email-and-webhook-alerts}
+
+Fleet Manager još ne šalje e-poštu, SMS ili webhook upozorenja za događaje na dronovima (na primer za nisku bateriju ili kada dron pređe van mreže). Držite mapu ili listu flote otvorenu u kontrolnoj sobi i oslonite se na failsafe-ove samog kontrolera leta za bateriju i gubitak veze.

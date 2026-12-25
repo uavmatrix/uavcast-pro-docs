@@ -103,7 +103,7 @@
 .hash-link {
   opacity: 0;
   color: var(--faint);
-  padding-left: 8px;
+  padding-inline-start: 8px;
   font-weight: 400;
   transition: opacity 0.15s;
 }
@@ -127,7 +127,7 @@
 }
 .uvm-prose ul,
 .uvm-prose ol {
-  padding-left: 22px;
+  padding-inline-start: 22px;
 }
 .uvm-prose li + li {
   margin-top: 6px;
@@ -150,10 +150,11 @@
   margin: 40px 0 0;
 }
 .uvm-prose blockquote {
-  margin-left: 0;
-  margin-right: 0;
-  padding: 2px 0 2px 16px;
-  border-left: 2px solid var(--line-strong);
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  padding-block: 2px;
+  padding-inline: 16px 0;
+  border-inline-start: 2px solid var(--line-strong);
   color: var(--muted);
 }
 code {
@@ -195,7 +196,7 @@ a code {
   color: var(--faint);
 }
 .uvm-docmeta__act {
-  margin-left: auto;
+  margin-inline-start: auto;
   gap: 6px !important;
 }
 .uvm-docmeta__act .uvm-i {
@@ -218,7 +219,7 @@ a code {
   border: 0;
 }
 .uvm-prose th {
-  text-align: left;
+  text-align: start;
   font-weight: 500;
   font-size: 11.5px;
   font-family: var(--font-mono);
@@ -266,7 +267,8 @@ a code {
   border-bottom: 1px solid var(--line);
 }
 .uvm-prose details > summary {
-  padding: 14px 28px 14px 2px;
+  padding-block: 14px;
+  padding-inline: 2px 28px;
   font-size: 15.5px;
   font-weight: 500;
   color: var(--ink);
@@ -274,8 +276,8 @@ a code {
   cursor: pointer;
 }
 .uvm-prose details > summary::before {
-  left: auto;
-  right: 6px;
+  inset-inline-start: auto;
+  inset-inline-end: 6px;
   top: 50%;
   border-color: transparent transparent transparent var(--faint);
 }
@@ -393,7 +395,8 @@ a code {
   align-items: center;
   gap: 8px;
   height: 40px;
-  padding: 0 6px 0 14px;
+  padding-block: 0;
+  padding-inline: 14px 6px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
@@ -465,7 +468,7 @@ a code {
   color: var(--code-ink);
   overflow-wrap: normal;
   min-width: 100%;
-  float: left;
+  float: inline-start;
 }
 .theme-code-block-highlighted-line {
   background: var(--docusaurus-highlighted-code-line-bg);
@@ -520,8 +523,8 @@ a code {
 .tabs__item--active::after {
   content: '';
   position: absolute;
-  left: 10px;
-  right: 10px;
+  inset-inline-start: 10px;
+  inset-inline-end: 10px;
   bottom: -1px;
   height: 2px;
   border-radius: 2px 2px 0 0;
@@ -553,7 +556,8 @@ a code {
 }
 .uvm-steps > ol > li {
   position: relative;
-  padding: 0 0 28px 48px;
+  padding-block: 0 28px;
+  padding-inline: 48px 0;
   counter-increment: uvm-step;
   max-width: none;
   margin: 0;
@@ -561,7 +565,7 @@ a code {
 .uvm-steps > ol > li::before {
   content: counter(uvm-step);
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   width: 28px;
   height: 28px;
@@ -580,7 +584,7 @@ a code {
 .uvm-steps > ol > li::after {
   content: '';
   position: absolute;
-  left: 14px;
+  inset-inline-start: 14px;
   top: 32px;
   bottom: 4px;
   width: 1px;
@@ -691,7 +695,7 @@ a code {
 }
 .uvm-shot__zoomhint {
   position: absolute;
-  right: 10px;
+  inset-inline-end: 10px;
   bottom: 10px;
   width: 30px;
   height: 30px;
@@ -726,7 +730,7 @@ a code {
   margin-top: 2px;
 }
 .uvm-shot__spec {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
@@ -824,7 +828,7 @@ a code {
 .uvm-lightbox__x {
   position: fixed;
   top: 16px;
-  right: 16px;
+  inset-inline-end: 16px;
   width: 38px;
   height: 38px;
   border-radius: 10px;
@@ -861,7 +865,7 @@ a code {
   width: 42%;
 }
 .uvm-symptoms__go {
-  text-align: right !important;
+  text-align: end !important;
   white-space: nowrap;
   width: 1%;
 }
@@ -884,7 +888,7 @@ a code {
 }
 .uvm-symptoms caption {
   caption-side: top;
-  text-align: left;
+  text-align: start;
   padding: 10px 16px;
   font-weight: 600;
   color: var(--ink);
@@ -1128,7 +1132,7 @@ a code {
   color: var(--ink);
 }
 .uvm-metarow__r {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   gap: 20px;
 }
@@ -1143,14 +1147,14 @@ a code {
     font-size: 17px;
   }
   .uvm-docmeta__act {
-    margin-left: 0;
+    margin-inline-start: 0;
     width: 100%;
   }
   .uvm-metarow__r {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
   .uvm-steps > ol > li {
-    padding-left: 42px;
+    padding-inline-start: 42px;
   }
   .uvm-shot__spec {
     display: none;
@@ -1170,15 +1174,15 @@ a code {
   align-items: stretch;
 }
 .uvm-pagecopy > .uvm-pagecopy__main {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 .uvm-pagecopy__menu .uvm-pagecopy__more {
   height: 28px;
   padding: 0 7px;
-  margin-left: -1px;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+  margin-inline-start: -1px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
 .uvm-pagecopy__menu .uvm-pagecopy__more[aria-expanded='true'] {
   background: var(--bg-subtle);
@@ -1190,7 +1194,7 @@ a code {
   padding: 6px;
 }
 .uvm-pagecopy__menu .uvm-mi {
-  text-align: left;
+  text-align: start;
   border: 0;
   background: none;
   font: inherit;
@@ -1216,8 +1220,8 @@ a code {
   .uvm-pagecopy__menu .uvm-menu--right {
     position: absolute;
     top: calc(100% + 6px);
-    left: 0 !important;
-    right: auto !important;
+    inset-inline-start: 0 !important;
+    inset-inline-end: auto !important;
     width: min(300px, calc(100vw - 32px)) !important;
     max-height: none;
     overflow: visible;

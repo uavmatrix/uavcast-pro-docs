@@ -1,0 +1,91 @@
+---
+title: "Nincs MAVLink-heartbeat a repülésvezérlőtől"
+sidebar_label: "Nincs MAVLink-heartbeat"
+description: "Az UAVcast-Pro Nincs heartbeat vagy Eszközre várakozás üzenetet mutat? Ellenőrizze az USB-kábelt, a TELEM-bekötést, a SERIAL-protokollt és a baud-rátát, majd használja az Automatikus észlelést."
+sidebar_position: 4
+---
+
+# Nincs MAVLink-heartbeat a repülésvezérlőtől
+
+A **Repülésvezérlő → Kapcsolat** oldalon **Nincs heartbeat**, **Eszközre várakozás**, **Baud-ráta észlelése** vagy **Keresés** látszik, a műszerfal **Repülésvezérlő** sora pedig nem vált zöldre. Az UAVcast-Pro egyelőre nem hallja a repülésvezérlőt.
+
+Az oldalon élő **Kapcsolat-ellenőrzés** fut, amely másodpercenként tesztel minden lépést, és elmagyarázza az első talált problémát. Először ezt olvassa el: általában gyorsabb, mint ez az oldal.
+
+<Screenshot id="uavcast-pro/flight-controller--connection-check" alt="Kapcsolat-ellenőrzés kártya négy sorral: a repülésvezérlő csatlakoztatva, olvasható repülésvezérlő-adat, a repülésvezérlő válaszol, és küldés a földi állomásnak" caption="A Kapcsolat-ellenőrzés működő kapcsolaton: mind a négy lépés sikeres. Ha a kapcsolat hibázik, az első hibás lépés meg van jelölve és el van magyarázva." />
+
+<SymptomTable rows={[
+  {symptom: 'Eszközre várakozás, vagy A repülésvezérlő csatlakoztatva: Nem észlelhető', cause: 'Nincs adatkábel, vagy a kártya nincs táplálva', start: '#check-1'},
+  {symptom: 'Jel van a vezetéken, de nincs olvasható adat', cause: 'Rossz baud-ráta, felcserélt TX/RX, vagy a port nincs MAVLinkre állítva', start: '#check-2'},
+  {symptom: 'Az olvasható adat magas sérült %-ot mutat', cause: 'Laza vagy hosszú vezeték, hiányzó földelés, vagy elektromos zaj', start: '#check-3'},
+  {symptom: 'A port másik program használatában jelenik meg', cause: 'Valami más foglalja a soros portot', start: '#check-4'},
+  {symptom: 'Az állapot Ki, vagy A kapcsolat leállt', cause: 'A kapcsolat ki van kapcsolva', start: '#check-5'},
+]} />
+
+## 1. ellenőrzés: Látja egyáltalán a rendszer a repülésvezérlőt? {/* #check-1 */}
+
+**USB-n keresztül:**
+
+<Steps>
+
+1. Ellenőrizze, hogy a repülésvezérlő kapott-e áramot, és az USB-kábel a társszámítógéphez megy-e.
+2. Próbáljon másik kábelt. Sok USB-kábel csak töltésre való, adatot nem visz. Ha a kártya világít, de az **A repülésvezérlő csatlakoztatva** mező **Nem észlelhető** értéket mutat, a kábel a leggyakoribb ok.
+3. A **Kapcsolat típusa** alatt válassza az **USB** lehetőséget, és hagyja a **Port** beállítást **Automatikus** értéken. Az automatikus mód megtalálja a repülésvezérlőt, és követi, ha megváltozik az eszközszám.
+
+</Steps>
+
+**TELEM porton keresztül (UART / soros):**
+
+<Steps>
+
+1. A **Kapcsolat típusa** alatt válassza az **UART / soros** lehetőséget.
+2. Ellenőrizze a bekötést: a repülésvezérlő **TX → RX**, **RX → TX** és **GND → GND** kapcsolatát a társszámítógépen.
+3. Soha ne a TELEM portról táplálja a Raspberry Pi-t. Külön áramforrást használjon.
+
+</Steps>
+
+:::note Raspberry Pi soros portja
+A telepítő engedélyezi a Pi UART-portját, és eltávolítja a soros konzolt a `cmdline.txt` fájlból. Pi 3, 4 vagy Zero 2 W esetén a Bluetooth-t is letiltja, hogy a teljes UART szabad legyen. Ha az UAVcast-Pro telepítése után újratelepítette az operációs rendszert, futtassa újra a telepítőt.
+:::
+
+## 2. ellenőrzés: A repülésvezérlő portbeállításainak egyeztetése {/* #check-2 */}
+
+TELEM porton a repülésvezérlőnek MAVLinket kell beszélnie azzal a sebességgel, amelyen az UAVcast-Pro figyel. USB-kapcsolatnál nincs szükség baud-rátára.
+
+<Steps>
+
+1. Csatlakoztassa a repülésvezérlőt USB-n a Mission Planner vagy a QGroundControl programhoz.
+2. Nyissa meg a teljes paraméterlistát, és keresse meg a bekötött soros portot: `SERIAL1` a TELEM1-hez, `SERIAL2` a TELEM2-höz.
+3. Állítsa be a `SERIALx_PROTOCOL` értékét `2`-re (MAVLink2). Mentse a paramétereket, és indítsa újra a repülésvezérlőt.
+4. Jegyezze fel a `SERIALx_BAUD` értékét. Az UAVcast-Pro-ban hagyja a **Baud-ráta** beállítást **Automatikus** értéken, vagy válassza ugyanezt az értéket.
+
+</Steps>
+
+**Automatikus** beállítás mellett az UAVcast-Pro a 57600, 115200, 921600, 1500000, 460800, 230400 és 500000 baudot próbálja ki, és megjegyzi azt a sebességet, amelyik működött. Keresés közben az állapot a *Trying … baud (n of 7)* üzenetet mutatja.
+
+:::tip Hagyja, hogy az UAVcast-Pro keressen
+Nyomja meg az **Automatikus észlelés** gombot. Ilyenkor szünetelteti a kapcsolatot, minden portot és baud-rátát hallgat, majd elmenti, amit talál. Ez akár egy percig is tarthat. Ha a **Nem található repülésvezérlő** üzenet jelenik meg, nyissa meg a **Megjelenítés, mi lett kipróbálva** részt, és nézze meg, melyik portot és sebességet próbálta ki.
+:::
+
+## 3. ellenőrzés: Sérült adatok {/* #check-3 */}
+
+Ha az **Olvasható repülésvezérlő-adat** mezőben *sérült* százalék látszik, bájtok érkeznek, de sérültek. Ez általában laza vagy hosszú vezetéket, hiányzó földelést vagy a motorok és a tápvezetékek zaját jelenti.
+
+- Illessze újra a csatlakozókat, és rövidítse le a kábelt.
+- Vezesse a jelvezetékeket távol az ESC-kről és az akkumulátor-vezetékektől.
+- Próbálkozzon alacsonyabb `SERIALx_BAUD` értékkel, például 57600 vagy 115200 értékkel.
+
+## 4. ellenőrzés: A port foglalt {/* #check-4 */}
+
+A **Port** listában jelölve vannak azok a portok, amelyeket másik program foglal le (*in use by …*). Állítsa le azt a programot, például a MAVProxy-t vagy egy második routert, amelyet kézzel indított el, vagy válasszon másik portot.
+
+## 5. ellenőrzés: Be van kapcsolva a kapcsolat? {/* #check-5 */}
+
+Az oldal tetején a **Kapcsolat engedélyezve** beállításnak be kell lennie kapcsolva. Ha az állapot **A kapcsolat leállt**, nyomja meg a **Csatlakozás** gombot. A beállítások azonnal érvénybe lépnek, újraindítás nélkül.
+
+## Még mindig nincs heartbeat? {#still-no-heartbeat}
+
+[Töltse le a naplókat](./collect-logs.mdx) úgy, hogy a **Mavlink-kezelő** legyen kiválasztva. A mellékelt `diagnostics.txt` felsorolja a soros eszközöket, azt, hogy melyik program használja őket, és a kernel USB- és tápellátási eseményeit, ami a kapcsolati problémák kivizsgálásához a támogatásnak kell.
+
+Ha a repülésvezérlő már **Csatlakozva** állapotot mutat, de a földi állomás még mindig vár, lépjen tovább ide: [Nincs telemetria a földi állomáson](./no-telemetry-in-gcs.mdx).
+
+Kapcsolódó: [Repülésvezérlő-kapcsolat](../uavcast-pro/flight-controller/index.mdx) · [Hardverkövetelmények](../get-started/hardware-requirements.mdx)

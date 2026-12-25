@@ -1,0 +1,40 @@
+---
+title: "Élő telemetria ábrázolása és .tlog-fájlok elemzése az UAVcast-Pro szoftverben"
+description: "Élő MAVLink-telemetria vagy egy rögzített .tlog-fájl ábrázolása az UAVcast-Pro Repülésanalitikájában. Válasszon ki legfeljebb 10 paramétert, hasonlítsa össze őket időben, és elemezzen egy repülést a drónon."
+sidebar_position: 5
+sidebar_label: "Repülésanalitika"
+---
+
+# Repülésanalitika
+
+A Repülésanalitika időben ábrázolja a MAVLink-értékeket, akár élőben a repülésvezérlőtől, akár egy rögzített `.tlog`-fájlból. Használja a rezgés, az akkumulátor-feszültségesés, a magasságtartás vagy a jelértékek ellenőrzésére anélkül, hogy naplókat kellene átmásolnia egy PC-re. Nyissa meg a **Repülési térkép → Repülésanalitika** menüpontot.
+
+<Screenshot id="uavcast-pro/flight-map--flight-analytics" alt="Repülésanalitika fül a Nincs betöltött naplófájl üzenettel, a Naplófájl megnyitása gombbal, az Élő kapcsolóval és a Paraméterek panellel" caption="Repülésanalitika naplófájl betöltése előtt. A Naplófájl megnyitása gombbal egy .tlog-fájl tölthető be." />
+
+## Élő telemetria ábrázolása {#plot-live-telemetry}
+
+<Steps>
+
+1. Válassza az **Élő** lehetőséget. A paraméterlista megtelik, amint az üzenetek érkeznek. Ha továbbra is a *MAVLink-adatokra várakozás* üzenet látszik, előbb csatlakoztassa a repülésvezérlőt.
+2. Keressen a **Paraméterek** között, és jelölje be az ábrázolni kívánt értékeket. Egyszerre legfeljebb **10** értéket jeleníthet meg.
+3. Kapcsolja be az **Adatok gyűjtése** opciót, hogy minden pont megmaradjon (*Minden adatpont tárolása*). Kikapcsolva a diagram egy csúszó ablakot tart meg (*Utolsó … pont*).
+
+</Steps>
+
+## Rögzített napló elemzése {#analyze-a-recorded-log}
+
+<Steps>
+
+1. Válassza a **Naplófájl megnyitása** lehetőséget.
+2. A **Naplófájl kiválasztása** ablakban válasszon ki egy rögzített `.tlog`-fájlt. A telemetriai naplók a [Felvételek](../camera/recordings.mdx) oldalról érkeznek (alapértelmezés szerint egy minden élesített repüléshez).
+3. Jelölje be az ábrázolandó paramétereket. Az **Időtartam** és a fájlban lévő **Paraméterek** száma a lap tetején látszik.
+
+</Steps>
+
+Az **Összes törlése** gomb eltávolít minden ábrázolt paramétert.
+
+## Honnan származnak a naplók {#where-the-logs-come-from}
+
+A telemetriát a drónon a **Telemetria rögzítése** beállítás szerint naplózza a **Kamera → Felvételek → Beállítások** menü: **Élesítve** (alapértelmezett), **Mindig, amíg csatlakoztatva van** vagy **Ki**. Ugyanezek a `.tlog`-fájlok megnyithatók a Mission Plannerben, a MAVExploreren és az UAV Log Vieweren.
+
+A Repülési térkép **Felvételek** oldalsávi fülén ugyanezeket a telemetriai naplókat listázza az **Üzenetek**, a **Max. magasság** és a **Távolság** adatokkal, és egy naplót letölthet (**Letöltés .tlog**), törölhet (**Törlés**) vagy lejátszhat (**Lejátszás**). A lejátszás a rögzített telemetriát úgy küldi a térképre, mintha a drón repülne.

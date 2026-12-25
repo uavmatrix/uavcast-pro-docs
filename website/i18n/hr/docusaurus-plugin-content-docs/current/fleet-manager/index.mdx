@@ -1,0 +1,60 @@
+---
+title: "Fleet Manager - softver za upravljanje flotom dronova"
+description: "UAVmatrix Fleet Manager prati svaki dron s UAVcast-Pro na jednoj karti uživo, uz daljinsko upravljanje, misije, streaming preko VPN-a do zemaljskih stanica i uloge u timu."
+sidebar_position: 1
+---
+
+# Fleet Manager
+
+UAVmatrix Fleet Manager je web aplikacija na [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) za upravljanje većim brojem dronova s jednog mjesta. Svaki dron s UAVcast-Pro može se upariti s vašom organizacijom. Nakon toga ga vidite na karti uživo, otvarate njegov terminal, šaljete naredbe, učitavate misije i usmjeravate njegov video i telemetriju do zemaljskih stanica koje koriste vaši piloti.
+
+<Screenshot id="fleet-manager/dashboard" alt="Nadzorna ploča aplikacije Fleet Manager s karticama statistike, popisom statusa dronova i nedavnim aktivnostima" caption="Nadzorna ploča: kartice statistike, Status dronova i Nedavne aktivnosti nekoliko članova tima." />
+
+## Što s njim možete raditi {#what-you-can-do-with-it}
+
+<CardGrid>
+  <Card href="/fleet-manager/pair-uav/" title="Dodajte prvi dron" description="Uparite dron s UAVcast-Pro 8-znamenkastim kodom za otprilike dvije minute." />
+  <Card href="/fleet-manager/map/" title="Pratite flotu uživo" description="Svi dronovi na jednoj karti sa statusnim prstenovima, 5-minutnim tragom i načinom praćenja." />
+  <Card href="/fleet-manager/fleet/remote-control/" title="Upravljajte dronovima na daljinu" description="Načini leta, armiranje i disarmiranje, misije i kalibracija prije leta iz preglednika." />
+  <Card href="/fleet-manager/network/stream-bindings/" title="Šaljite streamove na zemaljske stanice" description="Šaljite video i MAVLink s više dronova na QGroundControl ili Mission Planner preko VPN-a." />
+  <Card href="/fleet-manager/team/" title="Pozovite tim" description="Uloge Vlasnik, Administrator i Promatrač po organizaciji." />
+  <Card href="/fleet-manager/missions/" title="Planirajte misije" description="Crtajte putne točke, spremajte misije za organizaciju i pošaljite ih na bilo koji dron." />
+</CardGrid>
+
+## Kako sve to funkcionira {#how-it-fits-together}
+
+Fleet Manager nikad ne komunicira izravno s kontrolerom leta. To radi UAVcast-Pro na pomoćnom računalu drona, a on održava jednu šifriranu vezu s Fleet Managerom:
+
+1. **Uparivanje.** UAVcast-Pro traži kod za uparivanje. Vi taj kod unesete u Fleet Manager. Fleet Manager zatim dronu daje vlastiti klijentski certifikat.
+2. **Kontrolni kanal.** Dron se spaja na MQTT posrednika aplikacije Fleet Manager preko TLS-a na portu **8883**, s tim certifikatom za autentikaciju. Telemetrija, heartbeat, naredbe, terminalske sesije i udaljeni pristup web sučelju UAVcast-Pro prolaze ovom vezom. Radi kroz NAT i mobilne mreže, jer se dron uvijek spaja prema van.
+3. **Podatkovni kanal (neobavezan).** Video i MAVLink prema zemaljskoj stanici idu izravno između uređaja preko privatnog VPN-a vaše organizacije, WireGuard mreže koju vodi Fleet Manager. Bez VPN-a Fleet Manager i dalje prikazuje i upravlja dronom, ali ne usmjerava streamove.
+
+## Pojmovi {#concepts}
+
+| Pojam | Što znači u aplikaciji Fleet Manager |
+|---|---|
+| **Organizacija** | Vaša tvrtka ili tim. Dronovi, misije, VPN mreža i članovi pripadaju jednoj organizaciji. Svaki korisnik može biti vlasnik jedne organizacije i član bilo kojeg broja drugih. |
+| **UAV** | Dron (ili rover, brod ili drugo vozilo) s UAVcast-Pro, upareni s jednom organizacijom u isto vrijeme. Fleet Manager ga prepoznaje po ID-u uređaja koji UAVcast-Pro izvodi iz serijskog broja CPU-a i diska za pokretanje pomoćnog računala. ID tako ostaje isti nakon ponovnog pokretanja i promjene mreže. |
+| **Uparivanje** | Povezivanje UAV-a s organizacijom 8-znamenkastim kodom koji prikazuje UAVcast-Pro. Kod vrijedi 5 minuta. |
+| **Zemaljska stanica (GCS)** | Laptop ili računalo s programom QGroundControl, Mission Planner ili sličnim, spojeno na VPN vaše organizacije kako bi moglo primati streamove. |
+| **Dodjela streamova** | Pravilo koje kaže „pošalji video i telemetriju ovog UAV-a na tu zemaljsku stanicu”. Svaka dodjela dobiva vlastite UDP portove, pa jedna zemaljska stanica može istovremeno primati više dronova. |
+| **Uloge** | **Vlasnik**, **Administrator** ili **Promatrač**, postavljeni po organizaciji. Promatrači mogu pratiti; administratori i vlasnik mogu uparivati, upravljati i podešavati. Pogledajte [Uloge i dopuštenja](./team/roles-and-permissions.mdx). |
+| **Licence i mjesta** | Svaki upareni UAV treba aktivnu licencu za UAVcast-Pro u vlasništvu člana organizacije. Članovi tima ne troše mjesta. Pogledajte [Licence](./licenses.mdx). |
+| **Status i obavijesti** | Stanja na mreži, izvan mreže, bez MAVLinka i GPS upozorenja na karti i popisu flote, uz obavijesti sustava. Pogledajte [Statusni pokazatelji i obavijesti](./alerts-and-status.mdx). |
+
+## Što vam treba {#what-you-need}
+
+Fleet Manager je uključen u vašu licencu za UAVcast-Pro: nema zasebne pretplate ni dodatnih mjesta.
+
+<BuyLicense variant="fleet" />
+
+- UAVmatrix račun (isti onaj koji koristite na [uavmatrix.com](https://uavmatrix.com) za kupnju licenci).
+- Najmanje jedno pomoćno računalo s instaliranim UAVcast-Pro i aktiviranom licencom. Pogledajte [Instalacija](../get-started/installation.mdx) i [Aktivirajte licencu](../get-started/license-activation.mdx).
+- Internet na dronu s dopuštenim izlaznim HTTPS-om (443) i otvorenim TCP portom **8883**.
+
+## Počnite ovdje {#start-here}
+
+1. [Postavite organizaciju](./set-up-organization.mdx)
+2. [Dodajte prvi dron](./pair-uav.mdx)
+3. [Spojite zemaljsku stanicu](./connect-gcs.mdx)
+4. [Pozovite tim](./team/index.mdx)

@@ -1,0 +1,106 @@
+---
+title: "UAVcast-Pro i Fleet Manager: česta pitanja"
+sidebar_label: "Česta pitanja"
+description: "Kratki odgovori o hardveru UAVcast-Pro, LTE modemima, zemaljskim stanicama, portovima, radu bez interneta, licenci, ažuriranju, snimanju i uparivanju s Fleet Managerom."
+sidebar_position: 17
+---
+
+# Česta pitanja
+
+## Hardver i postavljanje {#hardware-and-setup}
+
+### Trebam li LTE modem? {#do-i-need-an-lte-modem}
+
+Ne. UAVcast-Pro radi preko bilo koje IP veze: 4G/LTE, Wi-Fi ili Ethernet. Modem vam omogućuje letenje izvan dometa Wi-Fi-ja. Mnogi piloti testiraju na Wi-Fi-ju i prije leta prebacuju se na modem u **Mreže → Prioritet mreže → Prioritet modema (vanjski način)**.
+
+### Koja računala mogu pokretati UAVcast-Pro? {#which-computers-can-run-uavcast-pro}
+
+Bilo koja 64-bitna Linux ploča ili računalo na arm64 ili amd64 s Raspberry Pi OS-om, Debianom ili Ubuntuom: Raspberry Pi Zero 2 W, 3, 4 i 5, NVIDIA Jetson, Orange Pi i x86 mini računala. Za video je udobniji izbor Raspberry Pi 4 ili 5. Pogledajte [Podržani hardver](../reference/supported-hardware.mdx).
+
+### Koji su kontroleri leta podržani? {#which-flight-controllers-are-supported}
+
+Svaki kontroler leta koji govori MAVLink preko USB-a ili TELEM porta: ArduPilot (Copter, Plane, Rover, VTOL i ostali tipovi letjelica) i PX4, na pločama obitelji Pixhawk i Cube, Matek i sličnim. Telemetrija, video i prosljeđivanje zemaljskim stanicama rade s bilo kojim od njih. Gumbi za način leta na Karti leta i u Fleet Manageru koriste nazive načina ArduPilota; uz PX4 načine mijenjajte iz zemaljske stanice.
+
+### Mogu li se spojiti preko USB porta kontrolera leta? {#can-i-connect-over-the-flight-controllers-usb-port}
+
+Da, i to je najjednostavnija opcija: priključite ga i ostavite **Port** na **Automatski**. Koristite kratki kabel koji prenosi podatke. Ako se ne pronalazi, pogledajte [Nema MAVLink heartbeata](./no-mavlink-heartbeat.mdx).
+
+## Zemaljske stanice i mreža {#ground-stations-and-network}
+
+### Koje zemaljske stanice rade? {#which-ground-stations-work}
+
+Bilo koji program koji prima MAVLink preko UDP-a, uključujući QGroundControl, Mission Planner i MAVProxy. Video je H.264 preko RTP/UDP-a, koji QGroundControl i Mission Planner izravno reproduciraju. GStreamer i VLC također rade: pogledajte [Zemaljske stanice i video](../uavcast-pro/ground-stations/index.mdx).
+
+### Mogu li više zemaljskih stanica gledati u isto vrijeme? {#can-several-ground-stations-watch-at-the-same-time}
+
+Da. Dodajte jedno odredište po računalu pod **Zemaljske stanice**, svako sa svojim prekidačima za video i telemetriju. Za stanice koje samo trebaju gledati koristite **Samo čitanje**. Pogledajte [Slanje na više zemaljskih stanica](../guides/multiple-ground-stations.mdx).
+
+### Koje portove koristi UAVcast-Pro? {#which-ports-does-uavcast-pro-use}
+
+Prema zadanim postavkama telemetrija ide na UDP **14550**, a video na UDP **5600** na svakoj zemaljskoj stanici. Druga kamera koristi video port + 1, a zvuk video port + 2. Web sučelje je na portu **80**. Potpun popis nalazi se u [Portovi i protokoli](../reference/ports-and-protocols.mdx).
+
+### Trebam li prosljeđivanje portova na usmjerniku? {#do-i-need-port-forwarding-on-my-router}
+
+Ne. Preko 4G-a stavite dron i zemaljsku stanicu na isti VPN: VPN Fleet Managera (uključen u vašu licencu) ili vlastitu Tailscale ili ZeroTier mrežu. Dron šalje telemetriju i video na VPN adresu zemaljske stanice. Pogledajte [Letenje izvan vidokruga preko 4G-a](../guides/bvlos-4g.mdx).
+
+### Mogu li se još spojiti preko TCP-a 5760? {#can-i-still-connect-over-tcp-5760}
+
+Ne. Od verzije v6.5.0 TCP 5760 je zatvoren, pa podatke dobivaju samo zemaljske stanice koje dodate. Dodajte svoje računalo kao odredište i koristite UDP.
+
+### Radi li bez interneta? {#does-it-work-without-internet}
+
+Da. Veza s kontrolerom leta, telemetrija i video kreću pri uključivanju bez čekanja na internet, pa lokalna Wi-Fi mreža ili radijska veza rade. Aktivacija licence treba internet jednom. Nakon toga neuspjela provjera licence zbog prekinute veze ne isključuje uređaj.
+
+## Licenca i račun {#license-and-account}
+
+<BuyLicense />
+
+### Licenca se ne aktivira. Što sada? {#my-license-wont-activate-what-now}
+
+Pogledajte [Licenca se ne aktivira](./license-activation-failed.mdx). Uobičajeni uzroci su krivo upisan ključ, nema slobodnog mjesta za uređaj ili nema interneta na uređaju.
+
+### Što se događa kad istekne licenca? {#what-happens-when-my-license-expires}
+
+UAVcast-Pro se zaključava: web sučelje otvara samo stranicu **Aplikacija**, a telemetrija, video i ostale usluge stanu dok ne obnovite licencu. Obnovite je u trgovini prije datuma isteka, pa provjerite ključ na dronu. Pogledajte [Kad licenca istekne](../get-started/license-activation.mdx#when-a-license-expires).
+
+### Je li Fleet Manager uključen u moju licencu? {#is-fleet-manager-included-with-my-license}
+
+Da. Fleet Manager, uključujući njegov VPN, uključen je u vašu licencu UAVcast-Pro bez dodatne naknade.
+
+### Zamijenio sam SD karticu. Trebam li novu licencu? {#i-replaced-the-sd-card-do-i-need-a-new-license}
+
+Ne, ali uređaj se smatra novim i zauzima mjesto. Odjavite stari unos gumbom **Odjavi registraciju** pod **Aplikacija → Upravljanje licencama → Aktivirani uređaji**.
+
+### Je li Fleet Manager zaseban proizvod? {#is-fleet-manager-a-separate-product}
+
+Fleet Manager je web nadzorna ploča tvrtke UAVmatrix za upravljanje većim brojem dronova na [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com). Uključen je u vašu licencu UAVcast-Pro. Prijavljujete se računom na uavmatrix.com, a svaki dron koji uparite treba aktivnu licencu UAVcast-Pro u vlasništvu člana vaše organizacije. Pogledajte [Fleet Manager](../fleet-manager/index.mdx).
+
+### Kako uparim dron s Fleet Managerom? {#how-do-i-pair-a-drone-with-fleet-manager}
+
+U UAVcast-Pro otvorite **Upravljanje flotom** i pritisnite gumb **Povežite se s Fleet Managerom**. U Fleet Manageru unesite 8-znamenkasti kod pod **Flota → Upari uređaj** u roku od 5 minuta. Pogledajte [Uparivanje prvog UAV-a](../fleet-manager/pair-uav.mdx) i, ako ne uspije, [Kod za uparivanje nije valjan ili je istekao](./pairing-code-invalid.mdx).
+
+## Ažuriranja i podaci {#updates-and-data}
+
+### Kako ažurirati UAVcast-Pro? {#how-do-i-update-uavcast-pro}
+
+Idite na **Aplikacija → Ažuriraj aplikaciju**, odaberite verziju u polju **Odaberite verziju za ažuriranje** i pritisnite gumb **Ažuriraj sada**. Ako kartica pokazuje **Ponovno pokretanje na čekanju**, pritisnite gumb **Ponovno pokreni sada**. Možete i ponovno pokrenuti instalacijski program.
+
+### Mogu li uvesti postavke iz verzije v4 ili v5? {#can-i-import-settings-from-v4-or-v5}
+
+Ne. Verzija v6 koristi novu bazu podataka, pa je nakon čiste instalacije treba ponovno postaviti. Unutar verzije v6 koristite **Aplikacija → Baza podataka → Sigurnosno kopiraj bazu podataka** i **Vrati bazu podataka** za prijenos postavki između instalacija.
+
+### Može li UAVcast-Pro snimati video? {#can-uavcast-pro-record-video}
+
+Da, od verzije v6.5.1. Snima kameru 1 i 2 s karte leta ili automatski dok je dron armiran, zajedno sa zapisom telemetrije. Pogledajte [Snimanje letova i pregled](../guides/recording-flight-review.mdx).
+
+### Gdje UAVcast-Pro čuva datoteke? {#where-does-uavcast-pro-keep-its-files}
+
+U mapi `/opt/uavcast-pro`: baza podataka `uavcast.db`, mape `logs/`, `recordings/` i `missions/`. Pogledajte [Usluge i datoteke](../reference/services-and-files.mdx).
+
+### Zaboravio sam lozinku administratora. {#i-forgot-the-admin-password}
+
+Web sučelje nema resetiranje lozinke. Drugi administrator može obrisati vaš korisnički račun pod **Korisnici** i ponovno ga stvoriti. Ako ste bili jedini administrator, oporavak nije samoposlužni: javite se na **support@uavmatrix.com** s pojedinostima navedenima u [Zaboravljena lozinka administratora](../uavcast-pro/users.mdx#forgot-the-admin-password).
+
+### Gdje dobiti pomoć? {#where-do-i-get-help}
+
+Prikupite zapise kako je opisano u [Prikupljanje zapisa za podršku](./collect-logs.mdx) i pošaljite ih e-poštom na **support@uavmatrix.com**, ili pitajte na [UAVmatrix Discordu](https://discord.gg/xwqMTXh).

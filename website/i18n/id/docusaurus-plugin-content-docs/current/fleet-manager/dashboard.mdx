@@ -1,0 +1,47 @@
+---
+title: "Dasbor Fleet Manager dan log aktivitas"
+sidebar_label: "Dasbor"
+description: "Baca dasbor Fleet Manager sekilas: total dan jumlah UAV daring, ukuran tim, daftar status UAV, daftar periksa Memulai, dan log aktivitas terbaru."
+sidebar_position: 6
+---
+
+# Dasbor
+
+**Dasbor** adalah halaman pertama setelah Anda masuk. Halaman ini menjawab tiga pertanyaan: berapa drone yang sedang aktif, drone yang mana saja, dan apa yang baru diubah oleh tim Anda.
+
+<Screenshot id="fleet-manager/dashboard" alt="Dasbor Fleet Manager dengan empat kartu statistik, daftar Status UAV, dan Aktivitas terbaru" caption="Dasbor: empat kartu statistik, Status UAV dengan baterai dan GPS tiap drone, serta Aktivitas terbaru dari tim." />
+
+## Kartu statistik {#stats-cards}
+
+| Kartu | Menampilkan |
+|---|---|
+| **Total UAV** | Drone yang dipasangkan ke organisasi yang sedang Anda buka (*Di organisasi ini*). |
+| **Daring** | Drone di organisasi ini yang terhubung sekarang, yang terakhir memberi kabar dalam 20 detik terakhir (*Sedang terhubung*). |
+| **Organisasi** | Organisasi yang Anda ikuti sebagai anggota. |
+| **Anggota tim** | Anggota organisasi yang sedang Anda buka. |
+
+Ganti organisasi di bilah samping untuk melihat angka organisasi lain.
+
+## Status UAV {#uav-status}
+
+Daftar drone yang terakhir terlihat, dengan status, baterai, dan waktu check-in terakhirnya. Pilih drone untuk membuka [halaman UAV](./fleet/uav-details.mdx), atau **Lihat semua** untuk membuka [Armada](./fleet/index.mdx).
+
+## Memulai {#getting-started}
+
+Organisasi baru melihat daftar periksa dua langkah sampai kedua langkah selesai:
+
+1. **Buat atau gabung organisasi** (**Buka Tim**)
+2. **Pasangkan UAV (UAVcast)** (**Pasangkan perangkat**), selesai saat organisasi memiliki minimal satu drone
+
+Ikuti [Tambahkan drone pertama Anda](./pair-uav.mdx) untuk langkah kedua.
+
+## Aktivitas terbaru {#recent-activity}
+
+10 kejadian terakhir di organisasi Anda, beserta siapa yang melakukannya. Fleet Manager mencatat, antara lain:
+
+- drone dipasangkan, dipasangkan ulang, dan dihapus
+- binding stream dibuat dan dihapus, stasiun darat ditetapkan
+- anggota diundang, dihapus, dan perubahan peran, serta pengalihan kepemilikan
+- VPN diaktifkan atau dinonaktifkan
+
+Log aktivitas tetap disimpan saat drone atau anggota dihapus, sehingga Anda tetap bisa melihat siapa melakukan apa.

@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "UAVcast-Pro を購入"
+  },
+  "buy.plans": {
+    "message": "プランと料金を見る"
+  },
+  "buy.boxAria": {
+    "message": "UAVcast-Pro のライセンスを購入"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager は UAVcast-Pro のライセンスに含まれます。ペアリングするドローンごとに 1 つ必要です。"
+  },
+  "buy.activateText": {
+    "message": "ドローンをアクティベートするには UAVcast-Pro のライセンスが必要です。UAVmatrix ストアで購入してください。"
+  },
+  "doc.aiPrompt": {
+    "message": "{url} を読んで、内容について手伝ってください。私は {product} を使っています。"
+  },
+  "doc.readingTime": {
+    "message": "{n} 分で読めます"
+  },
+  "doc.copyPageTitle": {
+    "message": "このページを Markdown としてコピー（メモや AI アシスタント用）"
+  },
+  "doc.copied": {
+    "message": "コピーしました"
+  },
+  "doc.copyFailed": {
+    "message": "コピーに失敗しました"
+  },
+  "doc.copyPage": {
+    "message": "ページをコピー"
+  },
+  "doc.pageActions": {
+    "message": "その他のページ操作：コピー、AI アシスタントで開く、Markdown で表示"
+  },
+  "doc.copyMarkdown": {
+    "message": "ページを Markdown でコピー"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "メモや任意の AI アシスタント用"
+  },
+  "doc.openChatGPT": {
+    "message": "ChatGPT で開く"
+  },
+  "doc.openChatGPTSub": {
+    "message": "このページについて ChatGPT に質問"
+  },
+  "doc.openClaude": {
+    "message": "Claude で開く"
+  },
+  "doc.openClaudeSub": {
+    "message": "このページについて Claude に質問"
+  },
+  "doc.viewMarkdown": {
+    "message": "Markdown で表示"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "このページのプレーンテキスト版"
+  },
+  "doc.edit": {
+    "message": "編集"
+  },
+  "feedback.question": {
+    "message": "このページは役に立ちましたか？"
+  },
+  "feedback.yes": {
+    "message": "はい"
+  },
+  "feedback.no": {
+    "message": "いいえ"
+  },
+  "feedback.thanks": {
+    "message": "お知らせいただきありがとうございます。"
+  },
+  "feedback.what": {
+    "message": "何が足りない、または間違っていましたか？すべてのご報告を確認しています。"
+  },
+  "feedback.placeholder": {
+    "message": "例：設定名が私のバージョンでは違います"
+  },
+  "feedback.send": {
+    "message": "フィードバックを送信"
+  },
+  "feedback.or": {
+    "message": "または"
+  },
+  "feedback.issue": {
+    "message": "GitHub の issue を作成"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "サポートにメール"
+  },
+  "install.copied": {
+    "message": "コピーしました"
+  },
+  "install.copyAria": {
+    "message": "インストールコマンドをコピー"
+  },
+  "install.copy": {
+    "message": "コピー"
+  },
+  "install.oneCommand": {
+    "message": "1 行のコマンドでインストール"
+  },
+  "install.docNote": {
+    "message": "コンパニオンコンピューター（64 ビットの Raspberry Pi OS、Debian、Ubuntu、インターネット接続あり）で実行します。以下の手順では、コマンドの内容と機器の準備方法を説明します。"
+  },
+  "install.heroLabel": {
+    "message": "UAVcast-Pro をインストール"
+  },
+  "install.moreLink": {
+    "message": "ほかの方法と要件"
+  },
+  "q.mp": {
+    "message": "Mission Planner の映像"
+  },
+  "q.qgc": {
+    "message": "QGroundControl の映像"
+  },
+  "q.gstWin": {
+    "message": "Windows の GStreamer"
+  },
+  "q.pairing": {
+    "message": "ペアリングコード"
+  },
+  "q.apn": {
+    "message": "APN の設定"
+  },
+  "q.heartbeat": {
+    "message": "MAVLink のハートビートがない"
+  },
+  "goal.first.tag": {
+    "message": "ここから始める"
+  },
+  "goal.first.title": {
+    "message": "初めてのドローンをセットアップします"
+  },
+  "goal.first.body": {
+    "message": "コンパニオンコンピューターに UAVcast-Pro をインストールし、フライトコントローラーを接続して、地上局でライブ映像を見られるようにします。"
+  },
+  "goal.first.quick": {
+    "message": "クイックスタート"
+  },
+  "goal.first.mp": {
+    "message": "Mission Planner で映像を見る"
+  },
+  "goal.first.qgc": {
+    "message": "QGroundControl で映像を見る"
+  },
+  "goal.first.gcs": {
+    "message": "地上局を追加する"
+  },
+  "goal.first.license": {
+    "message": "ライセンスを有効化する"
+  },
+  "goal.first.hw": {
+    "message": "ハードウェアの要件"
+  },
+  "goal.fleet.tag": {
+    "message": "オーナーと管理者向け"
+  },
+  "goal.fleet.title": {
+    "message": "フリートを管理します"
+  },
+  "goal.fleet.body": {
+    "message": "ドローン、地上局、ライセンスを 1 つの組織にまとめ、すべてのフライトをライブマップで追跡し、チームに適切なアクセス権を与えます。"
+  },
+  "goal.fleet.org": {
+    "message": "組織を作成する"
+  },
+  "goal.fleet.pair": {
+    "message": "コードでドローンをペアリングする"
+  },
+  "goal.fleet.team": {
+    "message": "オーナー、管理者、閲覧者のロール"
+  },
+  "goal.fleet.overview": {
+    "message": "Fleet Manager の概要"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "API で連携します"
+  },
+  "goal.api.body": {
+    "message": "独自のセンサー値を MAVLink ストリームに送り、映像を独自のソフトウェアで受信し、テレメトリをほかのツールへ送ります。"
+  },
+  "goal.api.injectors": {
+    "message": "テレメトリインジェクター（HTTP、UDP、シリアル）"
+  },
+  "goal.api.video": {
+    "message": "Windows の GStreamer で映像を受信する"
+  },
+  "goal.api.ports": {
+    "message": "ポートとプロトコル"
+  },
+  "goal.api.streams": {
+    "message": "データストリームのダッシュボード"
+  },
+  "goal.broken.tag": {
+    "message": "症状から探す"
+  },
+  "goal.broken.title": {
+    "message": "うまく動かない"
+  },
+  "goal.broken.body": {
+    "message": "各対処法は、ほとんどのケースを解決できる順に確認項目を並べ、見るべき設定を正確に示します。"
+  },
+  "goal.broken.video": {
+    "message": "地上局に映像が表示されない"
+  },
+  "goal.broken.hb": {
+    "message": "MAVLink のハートビートがない"
+  },
+  "goal.broken.logs": {
+    "message": "サポート用にログを収集する"
+  },
+  "goal.broken.all": {
+    "message": "すべてのトラブルシューティング"
+  },
+  "feat.video": {
+    "message": "映像配信"
+  },
+  "feat.video.desc": {
+    "message": "UDP 上の H.264、2 台のカメラ、録画"
+  },
+  "feat.gcs": {
+    "message": "テレメトリと地上局"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner、QGroundControl など"
+  },
+  "feat.modem": {
+    "message": "携帯モデム"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink とスティック型のモデム、APN の自動設定"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "ポート転送なしでドローンに接続"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "携帯回線でセンチメートル級の測位"
+  },
+  "feat.inj": {
+    "message": "インジェクター"
+  },
+  "feat.inj.desc": {
+    "message": "独自のセンサーを MAVLink の値として送信"
+  },
+  "pl.u.install": {
+    "message": "インストール"
+  },
+  "pl.u.camera": {
+    "message": "映像配信"
+  },
+  "pl.u.modem": {
+    "message": "携帯モデム"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "組織を設定する"
+  },
+  "pl.f.pair": {
+    "message": "最初の UAV をペアリングする"
+  },
+  "pl.f.map": {
+    "message": "ライブマップとテレメトリ"
+  },
+  "pl.f.team": {
+    "message": "メンバーとロール"
+  },
+  "start.quick.meta": {
+    "message": "チュートリアル · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "クイックスタート"
+  },
+  "start.quick.desc": {
+    "message": "何もない SD カードから、地上局でライブ映像とテレメトリを表示するまで。"
+  },
+  "start.quick.step0": {
+    "message": "64 ビット OS を書き込む"
+  },
+  "start.quick.step1": {
+    "message": "インストーラーを実行する"
+  },
+  "start.quick.step2": {
+    "message": "フライトコントローラーを接続する"
+  },
+  "start.quick.step3": {
+    "message": "地上局を追加する"
+  },
+  "start.hw.meta": {
+    "message": "リファレンス"
+  },
+  "start.hw.title": {
+    "message": "ハードウェアの要件"
+  },
+  "start.hw.desc": {
+    "message": "コンパニオンコンピューター、フライトコントローラー、カメラ、モデム。部品を買う前に確認してください。"
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi、NVIDIA Jetson、Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "任意の arm64 または amd64 の Linux コンピューター"
+  },
+  "start.hw.b2": {
+    "message": "任意の MAVLink フライトコントローラー（ArduPilot、PX4）"
+  },
+  "start.hw.b3": {
+    "message": "USB 接続と HiLink の LTE モデム"
+  },
+  "start.license.meta": {
+    "message": "ライセンス"
+  },
+  "start.license.title": {
+    "message": "ライセンスを有効化する"
+  },
+  "start.license.desc": {
+    "message": "デバイスでキーを有効化し、新しいハードウェアへ移し、デバイス枠の仕組みを確認します。"
+  },
+  "start.license.step0": {
+    "message": "UAVmatrix ストアでキーを購入する"
+  },
+  "start.license.step1": {
+    "message": "アプリケーション › ライセンス管理 を開く"
+  },
+  "start.license.step2": {
+    "message": "オンラインの状態でキーを入力する"
+  },
+  "pop.mp": {
+    "message": "Mission Planner：テレメトリと映像"
+  },
+  "pop.mp.desc": {
+    "message": "テレメトリは UDP 14550、HUD 用の映像は GStreamer の映像ソースです。"
+  },
+  "pop.qgc": {
+    "message": "QGroundControl：テレメトリと映像"
+  },
+  "pop.qgc.desc": {
+    "message": "テレメトリと H.264 映像は UDP 5600。デスクトップと Android で使えます。"
+  },
+  "pop.gstwin": {
+    "message": "Windows で GStreamer を使って映像を受信する"
+  },
+  "pop.gstwin.desc": {
+    "message": "適切な GStreamer のビルドをインストールし、ドローンからのストリームを再生します。"
+  },
+  "pop.4g": {
+    "message": "4G で目視外飛行する"
+  },
+  "pop.4g.desc": {
+    "message": "モデム、Fleet Manager の VPN、テレメトリと映像を QGroundControl または Mission Planner へ。"
+  },
+  "pop.pair": {
+    "message": "ドローンを Fleet Manager にペアリングする"
+  },
+  "pop.pair.desc": {
+    "message": "UAVcast-Pro に表示された 8 桁のコードを Fleet Manager に入力します。"
+  },
+  "pop.modem": {
+    "message": "携帯モデムを設定する"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink またはスティック型のモデム、APN、自動接続。"
+  },
+  "pop.gcs": {
+    "message": "Mission Planner または QGroundControl を接続する"
+  },
+  "pop.gcs.desc": {
+    "message": "テレメトリは UDP 14550、映像は各地上局の UDP 5600 へ。"
+  },
+  "pop.rtk": {
+    "message": "NTRIP キャスター経由の 4G で RTK を使う"
+  },
+  "pop.rtk.desc": {
+    "message": "キャスターから フライトコントローラーへ RTCM3 補正データを送り、RTK Fixed にします。"
+  },
+  "pop.bind": {
+    "message": "ストリームバインディングとポートの割り当て"
+  },
+  "pop.bind.desc": {
+    "message": "複数のドローンで 1 台の地上局を共有する方法。"
+  },
+  "pop.rec": {
+    "message": "フライトを録画して確認する"
+  },
+  "pop.rec.desc": {
+    "message": "ドローン上の映像とテレメトリを、1 つのタイムラインで再生します。"
+  },
+  "pop.ts": {
+    "message": "Tailscale による遠隔アクセス"
+  },
+  "pop.ts.desc": {
+    "message": "ポート転送なしで、LTE 経由でテールネット上のドローンに接続します。"
+  },
+  "pop.multi": {
+    "message": "複数の地上局へ配信する"
+  },
+  "pop.multi.desc": {
+    "message": "1 台のドローンを、パイロット、ペイロード操作者、オブザーバーで使います。"
+  },
+  "pop.onboard": {
+    "message": "Fleet Manager でフリートを導入する"
+  },
+  "pop.onboard.desc": {
+    "message": "多数のドローンのためのライセンス、名前付け、ペアリング、VPN、ストリームバインディング。"
+  },
+  "ts.video": {
+    "message": "QGroundControl や Mission Planner に映像が表示されない"
+  },
+  "ts.hb": {
+    "message": "フライトコントローラーから MAVLink のハートビートがない"
+  },
+  "ts.telemetry": {
+    "message": "地上局にテレメトリが表示されない"
+  },
+  "ts.license": {
+    "message": "ライセンスキーがアクティベートできない"
+  },
+  "ts.modem": {
+    "message": "モデムは接続されるが、インターネットに出られない"
+  },
+  "ts.web": {
+    "message": "Web 画面が開かない"
+  },
+  "ts.offline": {
+    "message": "Fleet Manager でドローンがオフラインと表示される"
+  },
+  "ts.power": {
+    "message": "電圧低下とスロットル制限"
+  },
+  "recent.2026-11-24": {
+    "message": "別のメールアドレスで購入したライセンスを、アカウントにリンクできるようになりました。"
+  },
+  "recent.2026-11-21": {
+    "message": "カメラの修正：「Insufficient permissions」を表示しなくなり、ライブプレビューをオフにしても映像が配信され続けます。"
+  },
+  "recent.2026-11-16": {
+    "message": "カメラの録画、ストレージ管理、フライトレビュープレーヤー。"
+  },
+  "recent.2026-11-09": {
+    "message": "Opus によるカメラ音声と、切断後の NTRIP/RTK の復帰の高速化。"
+  },
+  "area.getStarted": {
+    "message": "はじめに"
+  },
+  "area.getStarted.blurb": {
+    "message": "インストール、アクティベート、初めての飛行"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "ドローンのコンパニオンコンピューター向けのソフトウェア"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "ドローン、地上局、ユーザーを 1 か所で管理"
+  },
+  "area.guides": {
+    "message": "ガイド"
+  },
+  "area.guides.blurb": {
+    "message": "作業別の手順"
+  },
+  "area.troubleshooting": {
+    "message": "トラブルシューティング"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "症状から探す"
+  },
+  "area.reference": {
+    "message": "リファレンス"
+  },
+  "area.reference.blurb": {
+    "message": "ポート、設定、対応ハードウェア"
+  },
+  "nav.getStarted": {
+    "message": "はじめに"
+  },
+  "nav.guides": {
+    "message": "ガイド"
+  },
+  "nav.troubleshooting": {
+    "message": "トラブルシューティング"
+  },
+  "nav.reference": {
+    "message": "リファレンス"
+  },
+  "nav.changelog": {
+    "message": "変更履歴"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "ドローンのコンパニオンコンピューター向けのソフトウェア"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "ドローン、ライセンス、ユーザーを 1 か所で"
+  },
+  "product.all": {
+    "message": "すべてのドキュメント"
+  },
+  "product.all.sub": {
+    "message": "スタートページ、ガイド、リファレンス"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Windows、macOS、Linux 向けの無料の地上局"
+  },
+  "product.fleetApp": {
+    "message": "Fleet Manager を開く"
+  },
+  "product.fleetApp.sub": {
+    "message": "組織にサインイン"
+  },
+  "buy.license": {
+    "message": "ライセンスを購入"
+  },
+  "home.mavcraft.download": {
+    "message": "Windows、macOS、Linux 向けにダウンロード"
+  },
+  "home.mavcraft.compare": {
+    "message": "Mission Planner と比較する"
+  },
+  "home.mavcraft.source": {
+    "message": "GitHub のソースコード"
+  },
+  "home.chip": {
+    "message": "UAVmatrix ドキュメント · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "セットアップ、飛行、管理まで。"
+  },
+  "home.titleLine2": {
+    "message": "答えをすばやく見つけます。"
+  },
+  "home.subApps": {
+    "message": "最初の起動から、4G/5G 経由でライブ映像とテレメトリを送る多数のドローンまで、UAVmatrix の各アプリのガイドとリファレンス。"
+  },
+  "home.searchPlaceholder": {
+    "message": "ガイド、設定、エラーメッセージを検索"
+  },
+  "home.popular": {
+    "message": "人気："
+  },
+  "home.uavcast.kicker": {
+    "message": "ドローン上"
+  },
+  "home.uavcast.short": {
+    "message": "ドローン上の Raspberry Pi または Jetson から、4G/5G 回線、2 台のライブカメラ、MAVLink テレメトリを送ります。"
+  },
+  "home.uavcast.imgAlt": {
+    "message": "2 台のライブカメラを表示した UAVcast-Pro の飛行マップ"
+  },
+  "home.mavcraft.kicker": {
+    "message": "お使いのコンピューター上"
+  },
+  "home.mavcraft.free": {
+    "message": "無料 · オープンソース"
+  },
+  "home.mavcraft.alpha": {
+    "message": "アルファ版"
+  },
+  "home.mavcraft.short": {
+    "message": "ArduPilot と PX4 のドローン向けのモダンな地上局。UAVcast-Pro に直接接続でき、VPN の設定は不要です。"
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "UAVcast-Pro に接続された MavCraft GCS"
+  },
+  "home.fleet.kicker": {
+    "message": "ブラウザー上"
+  },
+  "home.fleet.short": {
+    "message": "ドローン、地上局、ユーザーを 1 つの組織にまとめ、すべてのフライトをライブマップで追跡します。"
+  },
+  "home.fleet.imgAlt": {
+    "message": "Fleet Manager のライブマップ"
+  },
+  "home.goals.kicker": {
+    "message": "目的から始める"
+  },
+  "home.goals.title": {
+    "message": "いまの作業に合った手順を選ぶ"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "機能から探す"
+  },
+  "home.start.kicker": {
+    "message": "ここから始める"
+  },
+  "home.start.title": {
+    "message": "UAVcast-Pro は初めてですか？"
+  },
+  "home.popular.kicker": {
+    "message": "人気の記事"
+  },
+  "home.popular.filter": {
+    "message": "記事を絞り込む"
+  },
+  "home.popular.all": {
+    "message": "すべて"
+  },
+  "home.popular.allGuides": {
+    "message": "すべてのガイド"
+  },
+  "home.trouble.title": {
+    "message": "うまく動かない場合は？"
+  },
+  "home.trouble.all": {
+    "message": "すべての対処法"
+  },
+  "home.trouble.foot": {
+    "message": "サポートに連絡する場合は、UAVcast-Pro の {path} にあるログアーカイブを添付してください。"
+  },
+  "home.trouble.path": {
+    "message": "アプリケーション › ログ"
+  },
+  "home.trouble.how": {
+    "message": "方法"
+  },
+  "home.copy": {
+    "message": "{value} をコピー"
+  },
+  "home.support.kicker": {
+    "message": "サポートに連絡"
+  },
+  "home.support.title": {
+    "message": "まだ解決しませんか？ 開発者に直接聞けます。"
+  },
+  "home.support.body": {
+    "message": "サポートは UAVcast-Pro の開発者が担当しています。UAVcast-Pro のバージョンとログアーカイブを添えていただければ、通常は 1 回の返信で回答できます。"
+  },
+  "home.support.email": {
+    "message": "メール"
+  },
+  "home.support.emailBody": {
+    "message": "ライセンス、インストール、飛行に関する問題。ログファイルを添付してください。"
+  },
+  "home.support.discord": {
+    "message": "Discord コミュニティ"
+  },
+  "home.support.discordBody": {
+    "message": "ほかのパイロットに質問したり、構成を共有したり、リリース情報をいち早く入手したりできます。"
+  },
+  "home.support.join": {
+    "message": "サーバーに参加する"
+  },
+  "home.support.fm": {
+    "message": "Fleet Manager で"
+  },
+  "home.support.fmBody": {
+    "message": "オーナーと管理者は、アプリ内の FleetBot とサポートチケットでヘルプを受けられます。"
+  },
+  "home.support.fmLink": {
+    "message": "Fleet Manager のサポート"
+  },
+  "home.recent.kicker": {
+    "message": "最近の変更"
+  },
+  "home.recent.all": {
+    "message": "変更履歴をすべて見る"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix ドキュメント：UAVcast-Pro、MavCraft GCS、Fleet Manager のドキュメント"
+  },
+  "home.metaDescription": {
+    "message": "UAVcast-Pro をインストールし、ドローンの映像と MAVLink テレメトリを 4G/LTE 経由で Mission Planner や QGroundControl に送ります。UAVmatrix Fleet Manager でフリートを管理できます。"
+  },
+  "searchPage.title": {
+    "message": "ドキュメントを検索"
+  },
+  "search.placeholder": {
+    "message": "ガイド、設定、エラーメッセージを検索"
+  },
+  "search.dialog": {
+    "message": "ドキュメントを検索"
+  },
+  "search.all": {
+    "message": "すべて"
+  },
+  "search.noIndex": {
+    "message": "検索インデックスは本番ビルドで作成されます。npm run build を実行してから、npm run serve を実行してください。"
+  },
+  "searchPage.count": {
+    "message": "「{q}」の検索結果：{n} 件"
+  },
+  "searchPage.metaTitle": {
+    "message": "検索"
+  },
+  "searchPage.metaDescription": {
+    "message": "UAVmatrix のドキュメントを検索します。"
+  },
+  "home.schematic": {
+    "message": "データの流れ：コンパニオンコンピューター上の UAVcast-Pro は、ステータスを TLS 付きの MQTT（ポート 8883）で Fleet Manager に送ります。映像と MAVLink テレメトリは、UDP ポート 5600 と 14550 で地上局へ送られます。直接、または WireGuard の VPN 経由で送信されます。"
+  },
+  "home.schematic.aircraft": {
+    "message": "機体"
+  },
+  "home.schematic.companion": {
+    "message": "コンパニオンコンピューター"
+  },
+  "home.schematic.modem": {
+    "message": "LTE モデム · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "クラウド"
+  },
+  "home.schematic.cloudBody": {
+    "message": "ステータス、位置、ライセンス"
+  },
+  "home.schematic.ground": {
+    "message": "地上"
+  },
+  "home.schematic.gcs": {
+    "message": "地上局"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "直接、または WireGuard の VPN 経由"
+  },
+  "home.schematic.link": {
+    "message": "リンク · モバイル回線 / Wi-Fi / イーサネット"
+  },
+  "home.mini.temp": {
+    "message": "温度"
+  },
+  "home.mini.uplink": {
+    "message": "上り回線 · 直近 60 秒"
+  },
+  "home.mini.armed": {
+    "message": "アーム中"
+  },
+  "home.mini.online": {
+    "message": "オンライン"
+  },
+  "home.mini.ago": {
+    "message": "4 時間前"
+  },
+  "search.other": {
+    "message": "その他"
+  },
+  "search.close": {
+    "message": "検索を閉じる"
+  },
+  "search.scope": {
+    "message": "結果を次に限定"
+  },
+  "search.recent": {
+    "message": "最近"
+  },
+  "search.try": {
+    "message": "試す"
+  },
+  "search.none": {
+    "message": "「{q}」に一致する結果はありません。"
+  },
+  "search.noneHint": {
+    "message": "設定名または正確なエラーメッセージを試すか、Discord で質問してください。"
+  },
+  "search.loading": {
+    "message": "検索インデックスを読み込んでいます…"
+  },
+  "search.navigate": {
+    "message": "移動"
+  },
+  "search.open": {
+    "message": "開く"
+  },
+  "search.toClose": {
+    "message": "閉じる"
+  },
+  "search.offline": {
+    "message": "オフラインのインデックス"
+  },
+  "shot.close": {
+    "message": "閉じる"
+  },
+  "shot.placeholder": {
+    "message": "スクリーンショットの代替：{id}"
+  },
+  "shot.soon": {
+    "message": "スクリーンショットは近日公開"
+  },
+  "shot.enlarge": {
+    "message": "スクリーンショットを拡大：{alt}"
+  },
+  "symptom.check": {
+    "message": "確認 {n}"
+  },
+  "symptom.step": {
+    "message": "手順 {n}"
+  },
+  "symptom.go": {
+    "message": "開く"
+  },
+  "symptom.see": {
+    "message": "表示される内容"
+  },
+  "symptom.cause": {
+    "message": "考えられる原因"
+  },
+  "symptom.start": {
+    "message": "開始箇所"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Mission Planner の図：右上で接続の種類が UDP に設定され、接続ボタンがあります。その下のダイアログで、待ち受けポートに 14550 が入力されています。"
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Mission Planner の図：HUD の右クリックメニューで Video が選ばれ、そのサブメニューに Set GStreamer Source があります。"
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "QGroundControl のアプリケーション設定の図：映像のページで、ソースが UDP h.264 Video Stream に設定され、UDP アドレスは 0.0.0.0:5600、Low Latency Mode が選ばれています。"
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "YouTube Studio の図：1 右上の作成ボタン、そのメニューの Go live、2 左のメニューの Stream、3 ストリームキー欄とその横のコピーボタン。"
+  },
+  "sketch.tag": {
+    "message": "図"
+  },
+  "footer.mavcraftSource": {
+    "message": "GitHub の MavCraft"
+  },
+  "footer.store": {
+    "message": "UAVmatrix ストア"
+  },
+  "footer.install": {
+    "message": "UAVcast-Pro をインストール"
+  },
+  "footer.quickStart": {
+    "message": "クイックスタート"
+  },
+  "footer.guides": {
+    "message": "ガイド"
+  },
+  "footer.troubleshooting": {
+    "message": "トラブルシューティング"
+  },
+  "footer.reference": {
+    "message": "リファレンス"
+  },
+  "footer.changelog": {
+    "message": "変更履歴"
+  },
+  "footer.contact": {
+    "message": "サポートに連絡"
+  },
+  "nav.brandDocs": {
+    "message": "ドキュメント"
+  },
+  "footer.taglineApps": {
+    "message": "プロフェッショナル向けのドローン接続：ドローン上の UAVcast-Pro、お使いのコンピューター上の MavCraft GCS、ブラウザーの Fleet Manager。"
+  },
+  "footer.products": {
+    "message": "製品"
+  },
+  "footer.resources": {
+    "message": "リソース"
+  },
+  "footer.community": {
+    "message": "コミュニティ"
+  },
+  "footer.language": {
+    "message": "言語"
+  },
+  "nav.languageSoon": {
+    "message": "近日公開"
+  },
+  "footer.privacy": {
+    "message": "プライバシー"
+  },
+  "footer.terms": {
+    "message": "利用規約"
+  },
+  "footer.source": {
+    "message": "GitHub のドキュメントソース"
+  },
+  "search.button": {
+    "message": "ドキュメントを検索…"
+  },
+  "toc.feedback": {
+    "message": "フィードバック"
+  },
+  "theme.common.editThisPage": {
+    "message": "このページを編集"
+  },
+  "toc.top": {
+    "message": "ページの先頭へ"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "このページの見出し"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "コピーしました"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "クリップボードにコードをコピー"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "コピー"
+  },
+  "codeblock.code": {
+    "message": "コード"
+  },
+  "doc.lastUpdated": {
+    "message": "最終更新：{date}"
+  },
+  "doc.reportIssue": {
+    "message": "問題を報告"
+  },
+  "nav.homeAria": {
+    "message": "UAVmatrix ドキュメントのホーム"
+  },
+  "product.menuLabel": {
+    "message": "製品"
+  },
+  "nav.language": {
+    "message": "言語"
+  },
+  "nav.theme": {
+    "message": "ダークモードとライトモードを切り替え"
+  },
+  "nav.openMenu": {
+    "message": "ナビゲーションを開く"
+  },
+  "nav.primary": {
+    "message": "メイン"
+  },
+  "nav.installTitle": {
+    "message": "UAVcast-Pro のインストール：1 行のインストールコマンド"
+  },
+  "nav.install": {
+    "message": "インストール"
+  },
+  "nav.buyTitle": {
+    "message": "UAVmatrix ストアで UAVcast-Pro を購入"
+  },
+  "nav.buyNow": {
+    "message": "今すぐ購入"
+  },
+  "nav.signIn": {
+    "message": "サインイン"
+  },
+  "notFound.kicker": {
+    "message": "ページが見つかりません"
+  },
+  "theme.NotFound.title": {
+    "message": "ページが見つかりません"
+  },
+  "theme.NotFound.p1": {
+    "message": "お探しのページが見つかりませんでした"
+  },
+  "breadcrumbs.docs": {
+    "message": "ドキュメント"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "ドキュメントのサイドバー"
+  },
+  "sidebar.filter": {
+    "message": "ページを絞り込む"
+  },
+  "sidebar.noMatch": {
+    "message": "一致するページタイトルがありません。検索（⌘K）をお試しください。"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "ナビゲーションバーを閉じる"
+  },
+  "drawer.areas": {
+    "message": "ドキュメント"
+  },
+  "drawer.install": {
+    "message": "UAVcast-Pro をインストール"
+  },
+  "drawer.installGuide": {
+    "message": "インストールガイド"
+  },
+  "drawer.buy": {
+    "message": "ライセンス"
+  },
+  "drawer.mavcraft": {
+    "message": "MavCraft GCS を無料で入手"
+  },
+  "nav.openFleet": {
+    "message": "Fleet Manager を開く"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← メインメニューに戻る"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "エラーが発生しました"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "先頭へ戻る"
+  },
+  "theme.blog.archive.title": {
+    "message": "アーカイブ"
+  },
+  "theme.blog.archive.description": {
+    "message": "アーカイブ"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "ブログ記事一覧のナビゲーション"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "新しい記事"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "過去の記事"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "ブログ記事のナビゲーション"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "新しい記事"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "過去の記事"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "全てのタグを見る"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "システムモード"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "ライトモード"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "ダークモード"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "ダークモードを切り替える(現在は{mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "パンくずリストのナビゲーション"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "ドキュメントページ"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "前へ"
+  },
+  "theme.docs.paginator.next": {
+    "message": "次へ"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count}記事"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "「{tagName}」タグのついた{nDocsTagged}"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "バージョン: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "これはリリース前のバージョン{versionLabel}の{siteTitle}のドキュメントです。"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "これはバージョン{versionLabel}の{siteTitle}のドキュメントで現在はメンテナンスされていません"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "最新のドキュメントは{latestVersionLink} ({versionLabel}) を見てください"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "最新バージョン"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading} への直接リンク"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": "{date}に"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": "{user}が"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "{atDate}{byUser}最終更新"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "他のバージョン"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "タグ:"
+  },
+  "theme.admonition.caution": {
+    "message": "注意"
+  },
+  "theme.admonition.danger": {
+    "message": "危険"
+  },
+  "theme.admonition.info": {
+    "message": "備考"
+  },
+  "theme.admonition.note": {
+    "message": "注記"
+  },
+  "theme.admonition.tip": {
+    "message": "ヒント"
+  },
+  "theme.admonition.warning": {
+    "message": "警告"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "閉じる"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "最近のブログ記事のナビゲーション"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "'{label}'の目次を開く"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "'{label}'の目次を隠す"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "（新しいタブで開きます）"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "ナビゲーション"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "他の言語"
+  },
+  "theme.NotFound.p2": {
+    "message": "このページにリンクしているサイトの所有者にリンクが壊れていることを伝えてください"
+  },
+  "theme.blog.post.readMore": {
+    "message": "もっと見る"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "{title}についてもっと見る"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "約{readingTime}分"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "折り返し"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "ホームページ"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "サイドバーを隠す"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "サイドバーを隠す"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "ナビゲーションバーを開く"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "ドロップダウンを展開"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "ドロップダウンを折りたたむ"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "サイドバーを開く"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "サイドバーを開く"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count}件"
+  },
+  "theme.blog.tagTitle": {
+    "message": "「{tagName}」タグの記事が{nPosts}件あります"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "著者一覧"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "すべての著者を見る"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "この著者による投稿はまだありません。"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "非公開のページ"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "このページは非公開です。 検索対象外となり、このページのリンクに直接アクセスできるユーザーのみに公開されます。"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "下書きのページ"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "このページは下書きです。開発環境でのみ表示され、本番環境のビルドには含まれません。"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count}項目"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "もう一度試してください"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "メインコンテンツまでスキップ"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "タグ"
+  },
+  "nav.languageLabel": {
+    "message": "言語 · UAVcast-Pro アプリと同じ"
+  },
+  "nav.languageFoot": {
+    "message": "翻訳は順次公開予定です。製品の画面は、これらすべての言語で利用できます。"
+  },
+  "nav.languageSearch": {
+    "message": "言語を検索"
+  },
+  "nav.languageNone": {
+    "message": "該当する言語が見つかりません"
+  }
+}

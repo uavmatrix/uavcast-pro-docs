@@ -1,0 +1,68 @@
+---
+title: "Instalacija UAVcast-Pro ne uspijeva"
+description: "Riješite greške instalacijskog programa UAVcast-Pro poput No installation candidate found ili failed dependencies: provjerite 64-bitni OS, internet, disk i zapis instalacije."
+sidebar_position: 10
+---
+
+# Instalacija ne uspijeva
+
+Pokrenuli ste `curl -fsSL https://install.uavmatrix.com | sudo bash` i zaustavilo se s greškom, zapelo ili završilo bez radnog web sučelja.
+
+<SymptomTable rows={[
+  {symptom: 'No installation candidate for … found!', cause: '32-bitni OS ili nepodržana arhitektura', start: '#check-1'},
+  {symptom: 'Failed to update package lists, ili Failed to install dependencies', cause: 'Nema interneta ili pokvarena apt postavka', start: '#check-2'},
+  {symptom: 'Dugo visi na Pi Zero 2 W', cause: 'Malo memorije i spora pohrana', start: '#check-3'},
+  {symptom: 'Usluga se ne pokreće', cause: 'Neka komponenta se nakon instalacije nije mogla pokrenuti', start: '#check-4'},
+]} />
+
+## Provjera 1: 64-bitni operacijski sustav {/* #check-1 */}
+
+UAVcast-Pro v6 treba 64-bitni OS: arm64 ili amd64 (x86 računala). Na arm64 platformi, za ploče koje nisu Raspberry Pi (Jetson i druge ARM ploče) treba UAVcast-Pro 6.5.3 ili noviji; stariji instalacijski programi zaustavljaju se s porukom *Device is not a Raspberry Pi*.
+
+```bash
+dpkg --print-architecture   # mora ispisati arm64 ili amd64
+uname -m                    # aarch64 ili x86_64
+```
+
+Ako vidite `armhf`, `armv7l` ili `i686`, imate 32-bitni OS. Zapišite **Raspberry Pi OS (64-bit)** na karticu pomoću programa Raspberry Pi Imager i ponovno instalirajte. Podržani sustavi su Raspberry Pi OS, Debian i Ubuntu; pogledajte [Podržani hardver](../reference/supported-hardware.mdx).
+
+## Provjera 2: Internet i apt {/* #check-2 */}
+
+Instalacijski program preuzima UAVcast-Pro i sistemske pakete te instalira ZeroTier i Tailscale.
+
+<Steps>
+
+1. Provjerite pristup internetu: `curl -I https://install.uavmatrix.com`.
+2. Ručno pokrenite `sudo apt update` i ispravite greške koje pokaže, na primjer repozitorij treće strane s isteklim ključem.
+3. Ponovno pokrenite instalacijski program. Sigurno ga je pokrenuti više puta.
+
+</Steps>
+
+## Provjera 3: Ploče male snage {/* #check-3 */}
+
+Na Raspberry Pi Zero 2 W instalacija traje mnogo duže nego na Pi 4 ili 5, a instalacijski program prikazuje procjenu vremena. Pustite je da završi. Koristite brzu SD karticu i stabilno napajanje: reset zbog podnapona tijekom instalacije ostavlja napola dovršenu instalaciju.
+
+## Provjera 4: Pročitajte zapis instalacije {/* #check-4 */}
+
+Instalacijski program sve zapisuje u `/opt/uavcast-pro/installer.log`.
+
+```bash
+sudo tail -n 100 /opt/uavcast-pro/installer.log
+```
+
+Pogledajte zadnje retke greške. Ako instalacijski program padne prije nego što može stvoriti `/opt/uavcast-pro`, zapis je u `/tmp/uavcast-installer.log`.
+
+## Instalacija određene verzije {#install-a-specific-version}
+
+Za popis verzija dostupnih za vašu arhitekturu ili za instalaciju jedne od njih:
+
+```bash
+curl -fsSL https://install.uavmatrix.com | bash -s -- -l          # popis verzija
+curl -fsSL https://install.uavmatrix.com | sudo bash -s -- -b 6.5.2  # instalira 6.5.2
+```
+
+## Još uvijek ne uspijeva? {#still-failing}
+
+Pošaljite `/opt/uavcast-pro/installer.log`, ispis naredbi `cat /etc/os-release` i `dpkg --print-architecture` te model svoje ploče na **support@uavmatrix.com**.
+
+Povezano: [Instalacija UAVcast-Pro](../get-started/installation.mdx)

@@ -1,0 +1,85 @@
+---
+title: "Hiệu chỉnh RTK NTRIP không đến nơi"
+sidebar_label: "RTK không nhận hiệu chỉnh"
+description: "NTRIP kẹt ở Đang kết nối, không có RTCM được chuyển tiếp hoặc không đạt RTK fixed? Kiểm tra host caster, cổng, mountpoint, thông tin đăng nhập, GGA upstream và bộ thu GPS."
+sidebar_position: 12
+---
+
+# Hiệu chỉnh RTK NTRIP không đến nơi
+
+Trong **Bộ điều khiển bay → NTRIP / RTK**, trạng thái không đạt **Đang truyền hiệu chỉnh**, **Thông điệp RTCM đã chuyển tiếp** vẫn bằng không, hoặc hiệu chỉnh đã chạy nhưng bộ điều khiển bay không bao giờ vượt qua **Fix 3D** hoặc **RTK float**.
+
+Chuỗi này có bốn mắt xích: internet → caster → UAVcast-Pro → bộ điều khiển bay → bộ thu GPS. Hãy tìm mắt xích đầu tiên bị hỏng.
+
+<Screenshot id="uavcast-pro/flight-controller--ntrip" alt="Tab NTRIP / RTK với bảng trạng thái, các bộ đếm và dòng phản hồi caster, cùng thẻ chất lượng GPS" caption="Bộ điều khiển bay → NTRIP / RTK trên thiết bị chưa cấu hình caster: trạng thái Đã tắt, bộ đếm bằng không và Phản hồi caster trống. Trạng thái khỏe mạnh là Đang truyền hiệu chỉnh, phản hồi caster 200 và bộ đếm tăng dần." />
+
+<SymptomTable rows={[
+  {symptom: 'Trạng thái Đang kết nối hoặc Lỗi, không có phản hồi từ caster', cause: 'Sai host hoặc cổng, lệch TLS, hoặc không có internet', start: '#check-1'},
+  {symptom: 'Phản hồi caster 401 Unauthorized', cause: 'Sai tên người dùng, mật khẩu hoặc mountpoint', start: '#check-2'},
+  {symptom: 'Log báo caster trả về sourcetable', cause: 'Tên mountpoint sai', start: '#check-2'},
+  {symptom: 'Đã kết nối, nhưng không có dữ liệu RTCM và tự kết nối lại vài giây một lần', cause: 'Caster cần vị trí GGA trước', start: '#check-3'},
+  {symptom: 'RTCM đã chuyển tiếp, fix dừng ở Fix 3D', cause: 'Kết nối bộ điều khiển bay bị đứt, hoặc bộ thu không hỗ trợ RTK', start: '#check-4'},
+  {symptom: 'RTK float, không bao giờ RTK fixed', cause: 'Tầm nhìn bầu trời, khoảng cách tới trạm gốc, hoặc thời gian', start: '#check-5'},
+]} />
+
+## Kiểm tra 1: Kết nối tới caster {/* #check-1 */}
+
+<Steps>
+
+1. Kiểm tra **Địa chỉ caster** và **Cổng**. Hầu hết caster công cộng dùng TCP thường trên cổng `2101`.
+2. **Dùng TLS (HTTPS)** phải khớp với caster. Các caster thương mại (Trimble, Hexagon, Topcon và những hãng khác) thường cần TLS, thường vẫn dùng cổng 2101, đôi khi là 2102 hoặc 443. Caster công cộng thường không dùng TLS.
+3. Đảm bảo drone có internet. **Bảng điều khiển → Di động** phải đã kết nối. Nếu chưa, xem [Modem không có internet](./modem-no-internet.mdx).
+4. Một số gói di động chặn các cổng đi ra lạ. Nếu caster có cổng 443, hãy thử cổng đó.
+
+</Steps>
+
+## Kiểm tra 2: Thông tin đăng nhập và mountpoint {/* #check-2 */}
+
+<Steps>
+
+1. Nhấn **Kiểm tra kết nối**. **Máy chủ đã chấp nhận thông tin đăng nhập.** nghĩa là tên người dùng và mật khẩu đúng.
+2. Với rtk2go.com, dùng một địa chỉ e-mail thật làm **Tên người dùng** và để trống **Mật khẩu**.
+3. Nhấn **Xem các điểm gắn** và chọn một mountpoint trong danh sách thay vì tự gõ tên. Ưu tiên mountpoint gần nơi bạn bay.
+
+</Steps>
+
+Nếu caster trả về sourcetable thay vì dữ liệu, log NTRIP ghi *caster returned sourcetable — check mountpoint*. Tên mountpoint sai hoặc không còn tồn tại.
+
+## Kiểm tra 3: Gửi GGA lên {/* #check-3 */}
+
+Caster VRS và caster chọn điểm gần nhất chỉ gửi hiệu chỉnh sau khi biết bạn đang ở đâu. Cột **NMEA** trong trình xem mountpoint ghi **Bắt buộc** với các mountpoint đó.
+
+<Steps>
+
+1. Bật **Gửi GGA lên** (mặc định đã bật). **Chu kỳ gửi (giây)** mặc định là 10.
+2. **Nguồn vị trí**: **Vị trí trực tiếp từ bộ điều khiển bay** là đúng khi bay. Cho tới khi bộ điều khiển bay báo có GPS fix, UAVcast-Pro dùng **Vị trí cố định nhập tay**, nên khi thử trên bàn, hãy nhập vĩ độ và kinh độ gần bạn.
+3. Theo dõi **GGA gửi gần nhất** cập nhật.
+
+</Steps>
+
+UAVcast-Pro tự kết nối lại khi caster im lặng, và log ghi *no data from caster for …s — reconnecting*. Sau khi internet rớt ngắn, hiệu chỉnh tiếp tục trong vài giây.
+
+## Kiểm tra 4: Từ UAVcast-Pro tới bộ thu {/* #check-4 */}
+
+Hiệu chỉnh tới GPS qua kết nối bộ điều khiển bay, dưới dạng MAVLink `GPS_RTCM_DATA`.
+
+<Steps>
+
+1. Bộ điều khiển bay phải **Đã kết nối** ở **Bộ điều khiển bay → Kết nối**. Nếu không, xem [Không có heartbeat MAVLink](./no-mavlink-heartbeat.mdx).
+2. Xem thẻ **Chất lượng GPS**. **Thu không báo trạng thái RTK** nghĩa là bộ điều khiển bay chưa từng báo trạng thái RTK. GPS đang kết nối thường không hỗ trợ RTK: RTK cần bộ thu carrier-phase như u-blox F9P, Here3+ hoặc Septentrio Mosaic. Một module định vị chuẩn M8N hoặc M10 không làm được RTK.
+3. **Loại thông điệp gần đây** nên có các chòm vệ tinh mà bộ thu của bạn dùng (ví dụ 1077 GPS, 1087 GLONASS, 1097 Galileo, 1127 BeiDou) và một thông điệp vị trí trạm gốc (1005 hoặc 1006).
+
+</Steps>
+
+## Kiểm tra 5: Float nhưng không bao giờ Fixed {/* #check-5 */}
+
+- Cho ăng-ten có tầm nhìn bầu trời thoáng. Cây, tòa nhà và chính thiết bị điện tử của drone gây đa đường và nhiễu.
+- Hãy đợi. Khởi động nguội có thể mất một đến hai phút, ngay cả trong điều kiện tốt.
+- Chọn trạm gốc gần hơn. Độ chính xác và khả năng đạt fix giảm khi khoảng cách tới trạm gốc tăng.
+- **Hiệu chỉnh gần nhất** trong **Chất lượng GPS** phải giữ ở mức vài giây. Nếu nó tăng lên, hiệu chỉnh đang bị mất trên đường truyền.
+
+## Vẫn không hoạt động? {#still-not-working}
+
+[Tải log về](./collect-logs.mdx) với **Máy khách NTRIP** được chọn, rồi gửi cùng nhà cung cấp caster và model GPS của bạn tới **support@uavmatrix.com**. Hướng dẫn thiết lập đầy đủ có trong [Thiết lập RTK với caster NTRIP](../guides/rtk-ntrip-caster.mdx).
+
+Xem thêm: [Cài đặt NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx)

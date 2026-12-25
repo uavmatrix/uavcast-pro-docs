@@ -1,7 +1,11 @@
 import React, {useCallback, useEffect, useId, useRef, useState} from 'react';
 import clsx from 'clsx';
 
-/** Accessible popover menu used by the navbar (product, language). */
+/**
+ * Accessible popover used by the navbar. As a "menu" (products) it focuses its
+ * first item and handles the arrow keys. As a "dialog" (languages, which has a
+ * search field) its content does both.
+ */
 export default function Menu({
   label,
   button,
@@ -10,6 +14,7 @@ export default function Menu({
   className,
   buttonClassName,
   ariaLabel,
+  popup = 'menu',
 }: {
   label?: string;
   button: React.ReactNode;
@@ -18,6 +23,7 @@ export default function Menu({
   className?: string;
   buttonClassName?: string;
   ariaLabel?: string;
+  popup?: 'menu' | 'dialog';
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -62,7 +68,7 @@ export default function Menu({
         ref={btn}
         type="button"
         className={clsx('uvm-ghost', buttonClassName)}
-        aria-haspopup="menu"
+        aria-haspopup={popup}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         aria-label={ariaLabel}
@@ -73,8 +79,9 @@ export default function Menu({
         <div
           id={id}
           className={clsx('uvm-menu', align === 'right' && 'uvm-menu--right')}
-          role="menu"
-          onKeyDown={onMenuKey}>
+          role={popup}
+          aria-label={popup === 'dialog' ? ariaLabel : undefined}
+          onKeyDown={popup === 'menu' ? onMenuKey : undefined}>
           {label && <div className="uvm-menu__label">{label}</div>}
           {children(close)}
         </div>

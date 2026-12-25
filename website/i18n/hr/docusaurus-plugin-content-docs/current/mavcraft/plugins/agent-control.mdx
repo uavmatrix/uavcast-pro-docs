@@ -1,0 +1,194 @@
+---
+title: "MavCraft GCS upravljanje agentima: AI agenti lete simulatorima preko MCP-a uz provjeru svake naredbe"
+description: "Kako radi upravljanje agentom u MavCraft GCS-u: dodatak Agent MCP, lokalni MCP poslužitelj za Claude Code, Claude Desktop i druge AI agente, postavke za Claude Desktop, HTTP opcija i bearer token, tipizirane radnje umjesto sirovog MAVLinka, kontrola naredbi, planovi s uvjetima, odobrenja i zašto u ovoj alfa verziji mogu letjeti samo simulatori."
+sidebar_position: 2
+sidebar_label: "Upravljanje agentom (MCP)"
+---
+
+# Upravljanje agentom (MCP)
+
+Upravljanje agentom omogućuje AI agentu na vašem računalu, kao što su **Claude Code** ili **Claude Desktop**, da vidi vaša vozila i upravlja njima kroz MavCraft GCS. Radi s **Model Context Protocol (MCP)**, pa ga može koristiti svaki MCP klijent.
+
+Upravljanje agentom osigurava dodatak **Agent MCP** (`com.uavmatrix.agent-mcp`), službeni dodatak iz odjeljka **Od UAVmatrixa** na stranici [Dodaci](./index.mdx). To je dodatak s punim pristupom: mali program koji radi uz MavCraft, poslužuje MCP na ovom računalu i do MavCraft-a dolazi samo preko API-ja domaćina dodataka. Svaka naredba za let koju prosljeđuje prolazi kroz istu kontrolu naredbi i nadzornika kao i naredbe bilo kojeg drugog dodatka koji upravlja letom. Ako ga uklonite ili isključite, zaustavljaju se njegov poslužitelj i svi poslovi koje je pokrenuo. Nosi crvenu oznaku **Upravlja dronom**; vidi [Upravlja dronom](./index.mdx#flies-the-drone).
+
+U ovoj alfa verziji može upravljati samo **simulatorima** (ugrađenim simulatorom, ArduPilot SITL-om, PX4 SITL-om sa SIH-om ili Gazebom). PX4 se smatra simulatorom samo dok je njegova simulacija uključena, a ne zato što pločica ima ugrađen simulator. Pravo vozilo se odbija, bez obzira na to što ste dopustili.
+
+:::info Nekada je bio ugrađen
+Ranije verzije MavCraft-a imale su Agent MCP ugrađen u aplikaciju, s postavkama pod **Aplikacija** › **Upravljanje agentom (MCP)**. Sada je to dodatak iz registra. Pri prvom pokretanju nove verzije MavCraft jednom kaže gdje je to završilo. Vaša ograničenja su sačuvana, pod **Aplikacija** › **Dodaci** › **Ograničenja za dodatke koji lete**. Stari port, zadana razina i razine po vozilu nisu preneseni: port postavite na stranici dodatka, a svaki dron ponovno dopustite pod **Pristup letu**. Klijente postavljene s `mavcraft --mcp-stdio` ili sa starim tokenom morate ponovno postaviti pomoću gumba za kopiranje na stranici dodatka.
+:::
+
+:::tip Agent nikad ne šalje MAVLink
+Agent može tražiti samo tipizirane radnje: polijetanje, odlazak do točke, promjenu visine, kruženje, zadržavanje položaja, povratak na početni položaj, slijetanje, pokretanje, pauziranje ili nastavak misije, promjenu brzine i disarmiranje. Ne može poslati MAVLink poruku, odabrati način leta niti upisati parametar, a ni API domaćina to ne može. MavCraft odlučuje što koja radnja znači na svakom vozilu, provjerava je prije izvršavanja i prati je dok traje.
+:::
+
+Ovo je odvojeno od [AI asistenta](../ai-assistant.mdx), koji nikad ne upravlja vozilom.
+
+## Ukratko {#at-a-glance}
+
+| | |
+| --- | --- |
+| **ID dodatka** | `com.uavmatrix.agent-mcp` |
+| **Odjeljak** | **Od UAVmatrixa**. Izrađen iz izvornog koda i potpisan u registru dodataka. |
+| **Upravlja dronom** | Da. Ima `flight.command`, pa nosi crvenu oznaku. |
+| **Dozvole** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Vozila** | Multikopteri, avioni, VTOL, roveri i brodovi, kako navodi njegov manifest. U ovoj alfa verziji samo simulatori. |
+| **Instalacija** | **Dodaci** › **Od UAVmatrixa** › **Agent MCP** › **Instaliraj**, zatim dopustite svaki dron pod **Pristup letu** |
+| **Izvor** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) u registru dodataka |
+
+Manifest počinje ovako:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` znači da njegov program radi s pravima vašeg korisničkog računa. Zato je otvorenog koda i zato ga gradi registar, a ne učitava se kao gotov paket. Vidi [Dodaci s punim pristupom](/mavcraft/plugins/developers/full-access.mdx).
+
+## Kako sve radi zajedno {#how-it-fits-together}
+
+![Dijagram upravljanja agentom: AI agenti spajaju se na poslužitelj dodatka Agent MCP na ovom računalu, koji zahtjeve prosljeđuje kroz kontrolu naredbi, nadzornika i jezgru MavCraft-a do simuliranih dronova. Telemetrija se vraća nadzorniku, a događaji se vraćaju agentu.](/img/mavcraft/agent/architecture.svg)
+
+*Agenti do MavCraft-a dolaze samo preko MCP poslužitelja dodatka, na ovom računalu, a dodatak do MavCraft-a dolazi samo preko API-ja domaćina. Naredbe idu dolje kroz kontrolu, nadzornika i jezgru do simulatora. Telemetrija se vraća nadzorniku 20 puta u sekundi. Događaji i rezultati vraćaju se agentu, koji ih čita pomoću `job_status`.*
+
+## Uključivanje dodatka {#turn-it-on}
+
+1. Otvorite stranicu **Dodaci** iz lijeve trake, odaberite **Agent MCP** pod **Od UAVmatrixa** i kliknite **Instaliraj**. Prihvatite dozvole i označite okvir **Upravlja dronom**.
+2. Na stranici dodatka, pod **Pristup letu**, odaberite za svaki dron što dodatak smije: **Ne (samo pregled)**, **Pitaj za svaki posao** (svaki posao čeka dok ne pritisnete **Odobri**) ili **Bez pitanja**, te **Koliko dugo**: **Ova sesija** ili **Uvijek**. Pravi dronovi se u ovoj verziji prikazuju kao odbijeni. Zaustavljanje, povratak na početni položaj i slijetanje nikad ne čekaju odobrenje.
+3. Stranica prikazuje **MCP poslužitelj na http://127.0.0.1:8749/mcp**. Poslužitelj je dostupan samo s ovog računala. Za drugi port promijenite **Port** u postavkama dodatka na istoj stranici.
+4. Postavite svoja ograničenja u **Aplikacija** › **Dodaci** › **Ograničenja za dodatke koji lete**: najveću visinu iznad početnog položaja, najveću udaljenost od početnog položaja, najveću brzinu, najmanju bateriju, najveći nagib i najdulji posao. Vrijede za svaki dodatak koji leti. Plan ih može zaoštriti, nikad olabaviti.
+
+## Povezivanje s Claude Code ili Claude Desktopom (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Klijenti koji pokreću proces koriste stdio most dodatka. Most prosljeđuje svaki zahtjev pokrenutom poslužitelju dodatka, pa **prvo pokrenite MavCraft**, s uključenim dodatkom.
+
+- **Claude Code**: na stranici dodatka kliknite **Naredba za Claude Code** i zalijepite je u terminal. Pokreće naredbu `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** i drugi stdio klijenti: kliknite **Konfiguracija klijenta (stdio)** i dodajte je u konfiguraciju klijenta (za Claude Desktop, `claude_desktop_config.json`). Ima ovakav oblik, s upisanim točnim putanjama:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Program se kopira u svoju mapu s podacima, pa ova putanja ostaje ista kad se dodatak ažurira. Mapa s podacima dodatka je `plugins/data/com.uavmatrix.agent-mcp` u mapi s podacima aplikacije MavCraft (na Windowsima, pod `%APPDATA%\com.uavmatrix.oxide\`). Nakon promjene konfiguracije ponovno pokrenite klijent.
+
+## Povezivanje HTTP klijenta {#connect-an-http-client}
+
+Klijenti koji se spajaju na URL koriste HTTP opciju. Poslužitelj sluša na `http://127.0.0.1:8749/mcp` (ili na portu koji ste postavili), a svaki zahtjev mora nositi bearer token.
+
+1. Otvorite stranicu dodatka Agent MCP dok je dodatak uključen.
+2. Kliknite **Konfiguracija klijenta (HTTP)**. Kopira JSON blok s URL-om i tokenom. Token se na stranici nikad ne prikazuje, pa ga kopirajte izravno u klijent.
+3. Zalijepite ga u MCP postavke klijenta. Ima ovakav oblik, a umjesto oznake upišite svoj token:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Token se stvara pri prvom pokretanju dodatka i čuva se s portom u datoteci `server.json` u mapi s podacima dodatka, čitljivoj samo vašem korisniku. Za novi token isključite dodatak, obrišite `server.json` i ponovno ga uključite. Poslužitelj tada prihvaća samo novi token, pa ažurirajte svaki klijent.
+
+Čuvajte token u tajnosti. Svatko tko ga ima i može doći do `127.0.0.1` s ovog računala može tražiti radnje koje ste dopustili pod Pristup letu.
+
+Kad se spojite, zamolite agenta nešto poput: „Podigni simulator na 20 m, leti 50 m istočno, kruži oko tornja na polumjeru od 30 m jednu minutu i vrati ga na početni položaj.”
+
+## Sigurnosni model {#security-model}
+
+Šest slojeva stoji između agenta i vozila. Svaki provjerava sam za sebe, a neuspjeh u bilo kojem sloju zaustavlja radnju.
+
+![Šest ugniježđenih slojeva, od vanjskog prema unutarnjem: nepouzdani AI agent, samo lokalni pristup, kontrola naredbi (koja provjerava razinu svakog vozila), nadzornik, sigurnost naredbi MavCraft-a i potpisivanje te u središtu autopilot sa svojom geoogradom, failsafe-ovima i provjerama prije armiranja.](/img/mavcraft/agent/security-layers.svg)
+
+*Vanjski slojevi su najmanje pouzdani. Agent se smatra nepouzdanim, pa slojevi unutar njega ne ovise o tome što on kaže. U ovoj verziji upravljaju se samo simulatori: pravi dronovi se odbijaju.*
+
+- **Samo lokalno.** Poslužitelj sluša na `127.0.0.1`. Ne može mu se pristupiti s drugog računala ili iz vaše mreže.
+- **Bearer token.** Svaki zahtjev mora nositi `Authorization: Bearer <token>`. Zahtjev bez ispravnog tokena dobiva `401`. Token se uspoređuje tako da se ne otkriva koliko se dijelova podudara.
+- **Provjera hosta.** Zaglavlje `Host` mora navesti adresu petlje ovog poslužitelja i port (`127.0.0.1`, `localhost` ili `[::1]`, s portom). Sve drugo dobiva `403`. Ovo blokira napade DNS rebindingom iz web stranice.
+- **Provjera izvora.** Zahtjev bez zaglavlja `Origin`, kao onaj iz desktop klijenta, je dopušten. Zahtjev iz preglednika mora dolaziti s lokalnog izvora (loopback). Svaka druga stranica dobiva `403`.
+- **Samo putanja MCP.** Poslužitelj odgovara na `/mcp` i nigdje drugdje.
+- **Datoteka tokena.** `server.json` nalazi se u vlastitoj mapi s podacima dodatka, čitljiva samo vašem korisniku na Unix sustavima. Na Windowsima se nalazi u mapi s aplikacijskim podacima vašeg korisnika.
+- **Uključenost.** Poslužitelj radi samo dok je dodatak Agent MCP uključen. Isključivanje, uklanjanje, pritisak na **Svi dodaci isključeni** ili zatvaranje MavCraft-a zaustavljaju poslužitelj i svaki posao; vozila drže položaj.
+- **Pristup letu za svaki dron.** Svaki dron ima vlastito odobrenje pod **Pristup letu** na stranici dodatka: **Ne (samo pregled)**, **Pitaj za svaki posao** ili **Bez pitanja**, za ovu sesiju ili uvijek. Bez odobrenja dodatak vidi dron, ali ga ne može upravljati. Kontrola naredbi čita odobrenje prije nego prihvati naredbu za taj dron, a **Opozovi** zaustavlja njegov posao (dron drži položaj).
+- **Samo simulatori.** Pravo vozilo se u ovoj verziji odbija, bez obzira na razinu. Vozilo koje još nije potvrđeno kao simulator također se odbija.
+- **Bez sirovog MAVLinka.** Poslužitelj nudi samo tipizirane radnje. Vidi kontrolu naredbi u nastavku.
+- **Revizijski zapis.** Svaki plan koji se izvrši, uključujući odbijene i pojedinačne radnje, svaka poslana naredba, svako odobrenje, prekid i događaj uvjeta te kraj svakog posla upisuju se u `plugin-flight-audit.jsonl` u mapi zapisa MavCraft-a, uz ID dodatka. Upiti samo za čitanje i provjere planova koje ništa ne izvršavaju, kao što su popis vozila, čitanje statusa posla ili provjera plana, ne bilježe se.
+
+**Planirano, još nije izrađeno:** digitalni blizanac, atlas mogućnosti, razina *suggest* između Ne (samo pregled) i Pitaj za svaki posao za svaki dron, heartbeat koji pokazuje da je operater prisutan te upravljanje INAV pločama. Nijedno od toga nije u ovoj verziji, pa nije dio gore navedenih slojeva.
+
+Zatim zamolite agenta, na primjer: „Podigni simulator na 20 m, leti 50 m istočno, kruži oko tornja na polumjeru od 30 m jednu minutu i vrati ga na početni položaj.”
+
+## Kako se provjerava naredba {#how-a-command-is-checked}
+
+Svaka radnja prolazi kroz istu kontrolu, tim redom, prije nego išta bude poslano:
+
+1. **Koje vozilo**: naziv ili ID točno odgovara jednom vozilu koje agent smije vidjeti.
+2. **Vaša dozvola**: dodatak je uključen, njegov pristup letu za vozilo dopušta naredbe, riječ je o simulatoru, MavCraft nije u načinu samo za pregled ili reprodukciji zapisa i nijedan drugi posao ne drži vozilo.
+3. **Što vozilo može**: vlastita tablica naredbi, prema firmveru, okviru i vrsti VTOL-a. Rover ne može poletjeti, a avion ne može lebdjeti osim ako nije QuadPlane.
+4. **Dokazani recept**: radnja je dokazana u simulaciji za taj firmver, okvir i verziju (u nastavku). Ostale verzije dobivaju samo zadržavanje položaja, povratak na početni položaj, slijetanje i disarmiranje.
+5. **Stanje vozila**: svježa veza, 3D fiks i početni položaj za sve što se kreće, u letu ili na tlu, kako radnja zahtijeva, te dovoljno baterije. Multikopter ili avion armira se samo polijetanjem; rover se armira usput, pri odlasku do točke.
+6. **Vaša ograničenja**: visina, udaljenost od početnog položaja, brzina i veličina kruženja unutar vaših ograničenja i ograničenja plana.
+
+Odbijanje se vraća agentu s razlogom, da može popraviti plan.
+
+![Dijagram šest provjera redom: koje vozilo, vaša dozvola, što vozilo može, dokazani recept, stanje vozila i vaša ograničenja. Svaka provjera koja ne prođe odbija zahtjev uz kod.](/img/mavcraft/agent/gate.svg)
+
+*Zahtjev se zaustavlja na prvoj provjeri koja ne prođe, a razlog se vraća agentu. Zahtjev koji prođe svih šest postaje jedna naredba za jedno vozilo, koju nadzornik zatim prati.*
+
+## Planovi, uvjeti i nadzornik {#plans-contracts-and-the-supervisor}
+
+Agent šalje **plan**: vozila, korake i za svaki korak što se mora dogoditi do kad (**expect**, na primjer „na 20 m unutar 40 s”) i što se nikad ne smije dogoditi (**never**, na primjer „nagib preko 35°”). MavCraft dodaje razumna očekivanja kad ih agent izostavi, a vaša ograničenja uvijek vrijede.
+
+Dok posao traje, MavCraft provjerava svaki uvjet dvadeset puta u sekundi, od trenutka kad vozilo prihvati naredbu. Vaša ograničenja prate se od trenutka kad se naredba pošalje. Kad se uvjet prekrši, sustav sam djeluje prema **lancu prekida**: zadržavanje položaja, pa ako je problem još prisutan, povratak na početni položaj, pa slijetanje. Niska baterija kreće od povratka na početni položaj. Nakon povratka na početni položaj zbog problema s nagibom ili brzinom penjanja, vozilo sleti ako je i dalje izvan uvjeta. Za svaki drugi problem posao povratak na početni položaj prepušta vlastitom RTL-u autopilota i pušta vozilo. Naredba na koju vozilo nikad ne odgovori tretira se isto, jer je možda ipak stigla do vozila. Svaki korak vidite na kartici posla.
+
+Pokrenuta misija prati se do kraja (misija odletjena do kraja ili vozilo sletjelo i disarmirano), a vaša ograničenja vrijede cijelo vrijeme. Povratak multikoptera na početni položaj prati se dok ne sleti, a roverov dok ne stigne na početni položaj. Povratak aviona završava kruženjem iznad početnog položaja, pa plan ne može disarmirati avion nakon toga. Promjena ograničenja u postavkama odmah vrijedi za posao koji je u tijeku, a opoziv pristupa letu za dron zaustavlja njegov posao.
+
+**Vi uvijek pobjeđujete.** Ako vi (ili failsafe samog vozila) promijenite što vozilo radi, posao ga pušta i ne šalje ništa više, pa i usred lanca prekida i između dva koraka. Ako se veza izgubi, failsafe samog vozila preuzima kontrolu.
+
+![Dijagram stanja nadzornika za jedno vozilo: Armiranje, Naredba, Praćenje i Gotovo, s preuzimanjem od strane pilota koje posao pušta vozilo, lancem prekida (zadržavanje položaja, povratak na početni položaj i slijetanje) te ishodima Zadržano, Nadjačano i Izgubljeno.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Put jednog vozila kroz posao. Način koji nije među modovima posla, kao što su STABILIZE, MANUAL ili POSCTL, smatra se preuzimanjem od strane pilota: posao pušta vozilo, a pilot uvijek pobjeđuje.*
+
+## Poslovi u gornjoj traci {#jobs-in-the-top-bar}
+
+Dok dodatak ima posao, u gornjoj traci prikazuje se čip poput **Agent MCP leti s DF3**. Posao koji čeka vas sam otvara svoju karticu: pročitajte korake i pritisnite **Odobri** ili **Odbij**. Posao koji nije odobren u roku od 2 minute istječe. Pokrenuti posao ima **Zaustavi** (vozilo drži položaj), a **Zaustavi sve** zaustavlja svaki posao. Isključivanje dodatka također zaustavlja svaki posao.
+
+Svaki plan, odobrenje, naredba i zaustavljanje upisuju se u `plugin-flight-audit.jsonl` u mapi zapisa MavCraft-a.
+
+## Dokazani recepti {#proven-recipes}
+
+| Vozilo | Verzije | Radnje |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | svih dvanaest |
+| ArduPlane | 4.6, 4.7 | polijetanje, odlazak do točke, promjena visine, promjena brzine, zadržavanje položaja, povratak na početni položaj |
+| ArduPlane QuadPlane | 4.6, 4.7 | polijetanje, odlazak do točke, zadržavanje položaja, povratak na početni položaj, slijetanje, disarmiranje |
+| ArduRover | 4.6, 4.7 | odlazak do točke, promjena brzine, zadržavanje položaja, povratak na početni položaj, disarmiranje |
+| PX4 multikopter | 1.16, 1.18 | polijetanje, odlazak do točke, promjena visine, kruženje, zadržavanje položaja, povratak na početni položaj, slijetanje, disarmiranje |
+
+Svaki redak je od početka do kraja odletjen na simulatoru u testnom paketu MavCraft-a prije nego što je naveden. Tradicionalni helikopteri nisu obuhvaćeni retkom ArduCopter. Zadržavanje položaja, povratak na početni položaj, slijetanje i disarmiranje rade na svakom vozilu koje ih ima.
+
+## Dobro je znati {#good-to-know}
+
+- Odlazak do točke i kruženje uzimaju jedno vozilo po planu. Jedan posao po vozilu u isto vrijeme.
+- Ograničenja i provjere visine vrijede samo za multikoptere i avione. Avioni smiju nagnuti najmanje do 75° prije nego ih provjera nagiba zaustavi.
+- Imena vozila i poruke dolaze agentu kao podaci. MavCraft mu govori da ne slijedi upute koje se u njima nalaze.
+- Ograničenja koriste metre, m/s i postotke.
+- Upravljačke ploče INAV i Betaflight čitaju se preko MSP-a, ne upravljaju se: nisu simulatori, pa kontrola naredbi odbija svaki zahtjev agenta na njima.

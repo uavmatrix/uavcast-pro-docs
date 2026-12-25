@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro dokumentacija: svaka stranica web sučelja"
+description: "Referenca za web sučelje UAVcast-Pro: nadzorna ploča, kontroler leta, karta leta, zemaljske stanice, kamera, modem, VPN, uparivanje s Fleet Managerom, korisnici i postavke."
+sidebar_position: 1
+sidebar_label: "Pregled"
+---
+
+# UAVcast-Pro
+
+Ovaj odjeljak objašnjava svaku stranicu web sučelja UAVcast-Pro, prema redoslijedu u bočnoj traci aplikacije. Svaka stranica kaže čemu ekran služi, kako se postavlja i navodi svaku postavku sa zadanom vrijednošću. Prvi put s UAVcast-Pro? Počnite s [Brzim početkom](../get-started/quick-start.mdx).
+
+## Operacije {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Nadzorna ploča" description="Stanje kontrolera leta, GPS-a, veza, videa i napajanja na prvi pogled." />
+  <Card href="/uavcast-pro/data-streams/" title="Tokovi podataka" description="Vlastite nadzorne ploče uživo za bilo koju MAVLink ili senzorsku vrijednost." />
+  <Card href="/uavcast-pro/flight-controller/" title="Kontroler leta" description="USB ili UART veza s automatskim otkrivanjem porta i brzine, NTRIP/RTK i injektori." />
+  <Card href="/uavcast-pro/flight-map/" title="Karta leta" description="Karta uživo, HUD u kokpitu, armiranje/disarmiranje, načini, misije, radio, inspektor i analiza zapisa." />
+  <Card href="/uavcast-pro/ground-stations/" title="Zemaljske stanice i video" description="Odredišta i korak po korak postavljanje za Mission Planner, QGroundControl, GStreamer, Android i VLC." />
+</CardGrid>
+
+## Povezivanje {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="Modemi 4G/LTE tipa HiLink i klasični s automatskim APN-om." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Virtualna privatna mreža" description="VPN za Fleet Manager ili vaša vlastita Tailscale ili ZeroTier mreža." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dinamički DNS" description="Održavajte hostname usmjeren na javnu IP adresu drona." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Mreže" description="Sučelja i prioritet Wi-Fi-ja naspram modema." />
+</CardGrid>
+
+## Mediji {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Postavke kamere" description="CSI i USB kamere, razlučivost, bitni protok, H.264 male latencije preko UDP-a." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Dvije kamere" description="Prebacivanje RC kanalom ili dvostruki tok." />
+  <Card href="/uavcast-pro/camera/audio/" title="Zvuk" description="Zvuk mikrofona u pregledu i na zemaljskim stanicama." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Snimke" description="Snimanje videa i telemetrije na dronu s pregledom leta." />
+</CardGrid>
+
+## Upravljanje {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Upravljanje flotom" description="Uparite dron s UAVmatrix Fleet Managerom." />
+  <Card href="/uavcast-pro/users/" title="Korisnici" description="Prijava administratora i korisnici samo za čitanje." />
+  <Card href="/uavcast-pro/application-settings/" title="Aplikacija" description="Port, jezik, zapisi za podršku, sigurnosna kopija i vraćanje baze." />
+</CardGrid>
+
+## Portovi na prvi pogled {#ports-at-a-glance}
+
+| Port | Smjer | Namjena |
+|---|---|---|
+| TCP 80 | Preglednik → dron | Web sučelje (može se mijenjati) i HTTP injektori |
+| UDP 14550 | Dron → zemaljska stanica | MAVLink telemetrija (po odredištu, može se mijenjati) |
+| UDP 5600 | Dron → zemaljska stanica | Video, kamera 1 (po odredištu, može se mijenjati) |
+| UDP 5601 | Dron → zemaljska stanica | Video, kamera 2 uz dvostruki tok (zadano Video port + 1) |
+| UDP 5602 | Dron → zemaljska stanica | Zvuk (Video port + 2) |
+| TCP 8889, UDP 8189 | Preglednik → dron | Pregled uživo (WebRTC signalizacija i medij) |
+| TCP 8883 | Dron → Fleet Manager | Veza s Fleet Managerom (MQTT preko TLS-a) |
+| TCP 2101 | Dron → NTRIP poslužitelj | RTK korekcije (port poslužitelja) |
+| UDP 14600 | Senzor → dron | UDP injektor (zadano, može se mijenjati) |

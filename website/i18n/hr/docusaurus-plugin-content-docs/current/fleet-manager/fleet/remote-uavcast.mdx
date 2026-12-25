@@ -1,0 +1,45 @@
+---
+title: "Otvaranje web sučelja UAVcast-Pro na daljinu"
+sidebar_label: "Otvaranje UAVcast-Pro na daljinu"
+description: "Pristupite postavkama UAVcast-Pro na dronu s bilo kojeg mjesta, preko proxyja aplikacije Fleet Manager bez VPN-a ili izravno preko VPN-a vaše organizacije."
+sidebar_position: 4
+---
+
+# Otvaranje UAVcast-Pro na daljinu
+
+Postavke UAVcast-Pro na dronu (kameru, modem, zemaljske stanice i sl.) možete mijenjati bez spajanja na istu mrežu kao dron. Na [stranici drona](./uav-details.mdx) kartica **Aplikacija UAVcast** ima dva gumba:
+
+| Gumb | Kako se spaja | Za što služi |
+|---|---|---|
+| **Otvori preko proxyja** | Preko šifrirane veze aplikacije Fleet Manager do drona. Radi za svaki dron na mreži, bez VPN-a. | Promjene postavki i osnovno upravljanje. |
+| **Otvori preko VPN-a** | Izravno otvara `http://<drone VPN address>`. Prikazuje se samo kad je dron na VPN-u vaše organizacije, a i vaše računalo mora biti na tom VPN-u. | Sve, uključujući kartu leta uživo i telemetriju. |
+
+Proxy je namijenjen vlasnicima i administratorima. Fleet Manager ga odbija za promatrače uz poruku **Pristup odbijen. Na daljinu UAVcastu mogu pristupiti samo administratori.**
+
+## Otvaranje preko proxyja {#open-via-proxy}
+
+<Steps>
+
+1. Na stranici drona odaberite **Otvori preko proxyja**.
+2. Pročitajte dijalog **Udaljeni pristup UAVcastu preko proxyja** i odaberite **Nastavi**.
+3. UAVcast-Pro se otvara u novoj kartici na stranici **Aplikacija**. Prijavite se korisničkim računom UAVcast-Pro na dronu: proxy ne prosljeđuje vašu prijavu u Fleet Manager. (Dron koji još nema korisnike UAVcast-Pro otvara se bez prijave.)
+
+</Steps>
+
+<Screenshot id="fleet-manager/drone-detail--proxy-warning" alt="Dijalog Udaljeni pristup UAVcastu preko proxyja s popisom značajki koje nisu dostupne" caption="Dijalog Udaljeni pristup UAVcastu preko proxyja, na kojem piše WebSocket značajke nisu dostupne: telemetrija uživo, status MAVLink veze i karta leta." />
+
+Proxy prenosi obične zahtjeve za stranicama, a ne veze uživo. **WebSocket značajke nisu dostupne** znači da ovo ne radi kroz proxy:
+
+- telemetrija uživo i ažuriranja u stvarnom vremenu
+- status MAVLink veze
+- karta leta
+
+Svaki zahtjev ima 30 sekundi da se dovrši. Na sporoj vezi velike stranice mogu isteći uz poruku **Zahtjev je istekao. UAVcast možda nije dostupan.** Ako je dron izvan mreže, vidjet ćete **Dron je izvan mreže. Sučelje UAVcasta nije dostupno.**
+
+:::warning Budite oprezni s mrežnim postavkama preko proxyja
+Proxy radi preko vlastite internetske veze drona. Ako promijenite postavke modema, prioriteta mreže ili VPN-a i dron izgubi internet, proxy nestaje s njim i za popravak će vam trebati lokalni pristup.
+:::
+
+## Otvaranje preko VPN-a {#open-via-vpn}
+
+Računalo spojite na VPN organizacije na isti način kao zemaljsku stanicu (vidi [Spajanje zemaljske stanice](../connect-gcs.mdx)). Zatim **Otvori preko VPN-a** izravno otvara sučelje drona sa svim značajkama uživo. Bolji je izbor za sve što ide dalje od promjene postavke.

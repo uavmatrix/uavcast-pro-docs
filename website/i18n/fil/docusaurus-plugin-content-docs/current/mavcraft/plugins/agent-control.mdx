@@ -1,0 +1,194 @@
+---
+title: "Agent control ng MavCraft GCS: paliparin ang simulator gamit ang mga AI agent sa pamamagitan ng MCP, may tsek ang bawat command"
+description: "Paano gumagana ang agent control ng MavCraft GCS: ang Agent MCP plugin, lokal na MCP server para sa Claude Code, Claude Desktop at iba pang AI agent, configuration ng Claude Desktop, HTTP option at bearer token, typed intents sa halip na raw MAVLink, command gate, mga plano na may contract, approval, at kung bakit simulator lang ang maaaring i-command sa alpha na ito."
+sidebar_position: 2
+sidebar_label: "Agent control (MCP)"
+---
+
+# Agent control (MCP)
+
+Hinahayaan ka ng agent control na paliparin ang iyong mga sasakyan sa MavCraft GCS gamit ang isang AI agent sa iyong computer, gaya ng **Claude Code** o **Claude Desktop**. Nagsasalita ito ng **Model Context Protocol (MCP)**, kaya anumang MCP client ay puwedeng gumamit nito.
+
+Ibinibigay ang agent control ng **Agent MCP** plugin (`com.uavmatrix.agent-mcp`), isang opisyal na plugin sa seksyong **By UAVmatrix** ng [Plugins](./index.mdx) page. Full-access plugin ito: maliit na program na tumatakbo sa tabi ng MavCraft, nagsisilbi ng MCP sa computer na ito, at naaabot lang ang MavCraft sa pamamagitan ng plugin host API. Dumadaan ang bawat flight command na ipinapasa nito sa parehong command gate at supervisor na dinadaanan ng alinmang flying plugin. Kapag tinanggal ito, o pinatay, hihinto ang server nito at bawat job na sinimulan nito. Dala nito ang pulang badge na **Pinapalipad ang drone**; tingnan ang [Pinapalipad ang drone](./index.mdx#flies-the-drone).
+
+Sa alpha na ito, mga simulator lang ang puwede nitong i-command (ang built-in na simulator, ArduPilot SITL, PX4 SITL na may SIH o Gazebo). Simulator ang PX4 lang habang naka-on ang simulation nito, hindi dahil may built-in na simulator ang board. Tinatanggihan ang tunay na sasakyan, anuman ang payagan mo.
+
+:::info Dati itong built in
+Dati, naka-built in sa app ang Agent MCP, at nasa **App** › **Agent control (MCP)** ang mga setting nito. Plugin na ito ngayon mula sa registry. Sa unang pagbukas ng bagong bersyon, sasabihin ng MavCraft minsan kung saan ito napunta. Nananatili ang mga limitasyon mo, sa **App** › **Mga plugin** › **Mga limitasyon para sa mga plugin na lumilipad**. Hindi nadala ang lumang port, default level at per-vehicle levels: itakda ang port sa page ng plugin at payagan ulit ang bawat drone sa ilalim ng **Access sa paglipad**. Kailangang i-set up ulit ang mga client na naka-set up gamit ang `mavcraft --mcp-stdio` o ang lumang token, gamit ang mga copy button sa page ng plugin.
+:::
+
+:::tip Hindi kailanman nagpapadala ng MAVLink ang agent
+Typed na aksyon lang ang puwedeng hilingin ng agent: lumipad, pumunta sa isang punto, baguhin ang taas, mag-orbit, mag-hold, bumalik sa home, lumapag, simulan, i-pause o ituloy ang mission, baguhin ang bilis, i-disarm. Hindi ito makapagpapadala ng MAVLink message, makapipili ng flight mode, o makasusulat ng parameter, at wala ring paraan ang host API para gawin ito. Ang MavCraft ang nagpapasya kung ano ang ibig sabihin ng bawat aksyon sa bawat sasakyan, sinusuri ito muna, at binabantayan habang tumatakbo.
+:::
+
+Hiwalay ito sa [AI assistant](../ai-assistant.mdx), na hindi kailanman nagko-command ng sasakyan.
+
+## Sa madaling sabi {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Plugin id** | `com.uavmatrix.agent-mcp` |
+| **Seksyon** | **By UAVmatrix**. Ginawa mula sa source at pinirmahan ng plugin registry. |
+| **Pinapalipad ang drone** | Oo. May `flight.command` ito, kaya may pulang badge. |
+| **Mga pahintulot** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Mga sasakyan** | Copter, plane, VTOL, rover at boat, ayon sa listahan ng manifest nito. Mga simulator lang sa alpha na ito. |
+| **I-install** | **Mga plugin** › **By UAVmatrix** › **Agent MCP** › **I-install**, saka payagan ang bawat drone sa ilalim ng **Access sa paglipad** |
+| **Pinagmulan** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) sa plugin registry |
+
+Ganito nagsisimula ang manifest nito:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+Ang ibig sabihin ng `system.full` ay tumatakbo ang program nito gamit ang mga karapatan ng user account mo, kaya open source ito at ginagawa ng registry sa halip na i-upload lang. Tingnan ang [Mga full-access plugin](/mavcraft/plugins/developers/full-access.mdx).
+
+## Paano nagtutulungan ang mga bahagi {#how-it-fits-together}
+
+![Diagram ng agent control: kumokonekta ang mga AI agent sa server ng Agent MCP plugin sa computer na ito, na nagpapasa ng mga request sa command gate, sa supervisor at sa MavCraft core, papunta sa mga simulated drone. Bumabalik ang telemetry sa supervisor, at bumabalik sa agent ang mga event.](/img/mavcraft/agent/architecture.svg)
+
+*Naaabot lang ng mga agent ang MavCraft sa pamamagitan ng MCP server ng plugin, sa computer na ito, at naaabot lang ng plugin ang MavCraft sa pamamagitan ng host API. Bumababa ang mga command sa pamamagitan ng gate, ng supervisor at ng core papunta sa mga simulator. Bumabalik ang telemetry sa supervisor nang 20 beses sa isang segundo. Bumabalik sa agent ang mga event at resulta, na binabasa nito gamit ang `job_status`.*
+
+## I-on ito {#turn-it-on}
+
+1. Buksan ang **Mga plugin** mula sa left rail, piliin ang **Agent MCP** sa ilalim ng **By UAVmatrix**, at i-click ang **I-install**. Sumang-ayon sa mga pahintulot nito at lagyan ng tsek ang kahon na **Pinapalipad ang drone**.
+2. Sa page ng plugin, sa ilalim ng **Access sa paglipad**, piliin para sa bawat drone kung ano ang puwedeng gawin ng plugin: **Hindi (tingin lang)**, **Magtanong sa bawat trabaho** (naghihintay ang bawat job hanggang pindutin mo ang **Approve**) o **Nang hindi nagtatanong**, at **Gaano katagal**: **Session na ito** o **Palagi**. Ipinapakita ng mga totoong drone na tinanggihan sa bersyong ito. Hindi kailanman naghihintay ng approval ang paghinto, pagbalik sa home, at paglapag.
+3. Ipinapakita ng page ang **MCP server sa http://127.0.0.1:8749/mcp**. Naaabot ang server mula sa computer na ito lang. Para gumamit ng ibang port, palitan ang **Port** sa mga setting ng plugin sa parehong page.
+4. Itakda ang mga limitasyon mo sa **App** › **Mga plugin** › **Mga limitasyon para sa mga plugin na lumilipad**: pinakamataas na taas sa itaas ng home, pinakamalayong layo mula sa home, pinakamabilis na bilis, pinakamababang baterya, pinakamalaking tilt, at pinakamahabang job. Nalalapat ang mga ito sa bawat flying plugin. Puwedeng gawing mas mahigpit ng isang plano ang mga ito, pero hindi kailanman mas maluwag.
+
+## Ikonekta ang Claude Code o Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Gumagamit ang mga client na nagsisimula ng proseso ng stdio bridge ng plugin. Ipinapasa ng bridge ang bawat request sa tumatakbong server ng plugin, kaya **simulan muna ang MavCraft**, nakabukas ang plugin.
+
+- **Claude Code**: sa page ng plugin, i-click ang **Command ng Claude Code** at i-paste ito sa terminal. Tumatakbo ito ng `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** at iba pang stdio client: i-click ang **Config ng client (stdio)** at idagdag ito sa configuration ng client (para sa Claude Desktop, ang `claude_desktop_config.json`). Ganito ang hugis nito, kumpleto na ang eksaktong path:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Kinokopya ng program ang sarili nito sa data folder nito, kaya hindi nagbabago ang path na ito kapag nag-update ang plugin. Ang data folder ng plugin ay `plugins/data/com.uavmatrix.agent-mcp` sa app data folder ng MavCraft (sa Windows, nasa ilalim ng `%APPDATA%\com.uavmatrix.oxide\`). I-restart ang client pagkatapos mong baguhin ang configuration nito.
+
+## Ikonekta ang HTTP client {#connect-an-http-client}
+
+Gumagamit ng HTTP option ang mga client na kumokonekta sa isang URL. Nakikinig ang server sa `http://127.0.0.1:8749/mcp` (o sa port na itinakda mo), at bawat request ay dapat may dalang bearer token.
+
+1. Buksan ang page ng Agent MCP plugin habang naka-on ang plugin.
+2. I-click ang **Client config (HTTP)**. Kokopyahin nito ang JSON block na may URL at token. Hindi ipinapakita ang token sa page, kaya diretsong i-paste ito sa client mo.
+3. I-paste ito sa MCP settings ng client. Ganito ang hugis nito, kasama ang token mo sa lugar ng placeholder:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Nagagawa ang token sa unang pagsisimula ng plugin, at naka-save ito kasama ng port sa `server.json` sa data folder ng plugin, na nababasa lang ng user mo. Para makakuha ng bagong token, i-off ang plugin, burahin ang `server.json`, at i-on ulit ito. Tatanggap na lang ang server ng bagong token, kaya i-update ang bawat client.
+
+Panatilihing pribado ang token. Ang sinumang may hawak nito, at nakaaabot sa `127.0.0.1` mula sa computer na ito, ay puwedeng humiling ng mga aksyong pinayagan mo sa ilalim ng Access sa paglipad.
+
+Kapag konektado na, magtanong sa agent ng ganito: “Dalhin ang simulator sa 20 m, lumipad ng 50 m sa silangan, umikot sa tore sa radius na 30 m sa loob ng isang minuto, at iuwi ito.”
+
+## Modelo ng seguridad {#security-model}
+
+Anim na layer ang nasa pagitan ng agent at ng sasakyan. Sinusuri ng bawat isa ang sarili nito, at kapag bumagsak ang alinmang layer, humihinto ang aksyon.
+
+![Anim na nakapaloob na layer, mula sa labas papasok: ang hindi pinagkakatiwalaang AI agent, lokal na access lang, ang command gate (na sinusuri ang level ng bawat sasakyan), ang supervisor, ang kaligtasan at pagpirma ng command ng MavCraft, at sa gitna ang autopilot na may sarili nitong fence, failsafe at pre-arm check.](/img/mavcraft/agent/security-layers.svg)
+
+*Ang pinakalabas na mga layer ang pinakahindi pinagkakatiwalaan. Itinuturing na hindi pinagkakatiwalaan ang agent, kaya hindi umaasa ang mga layer sa loob sa sinasabi nito. Simulator lang ang kino-command sa bersyong ito: tinatanggihan ang mga totoong drone.*
+
+- **Lokal lang.** Nakikinig ang server sa `127.0.0.1`. Hindi ito maaabot mula sa ibang computer o sa network mo.
+- **Bearer token.** Bawat request ay dapat may `Authorization: Bearer <token>`. Ang request na walang tamang token ay makakakuha ng `401`. Inihahambing ang token nang hindi ipinapakita kung gaano karami ang tumugma.
+- **Host check.** Ang `Host` header ay dapat tumukoy sa loopback address at port ng server na ito (`127.0.0.1`, `localhost` o `[::1]`, kasama ang port). Ang iba ay makakakuha ng `403`. Pinipigilan nito ang DNS-rebinding attack mula sa web page.
+- **Origin check.** Pinapayagan ang request na walang `Origin` header, gaya ng galing sa desktop client. Dapat galing sa loopback origin ang request mula sa browser. Makakakuha ng `403` ang alinmang ibang site.
+- **Ang MCP path lang.** Sumasagot ang server sa `/mcp` at wala nang iba.
+- **Token file.** Nasa sariling data folder ng plugin ang `server.json`, na nababasa lang ng user mo sa mga Unix-like na system. Sa Windows, nasa application data folder ng user mo ito.
+- **Gating.** Tumatakbo lang ang server habang naka-on ang Agent MCP plugin. Ang pag-off dito, pag-alis dito, pagpindot sa **Naka-off ang lahat ng plugin**, o pagsara sa MavCraft ay humihinto sa server at sa bawat tumatakbong job; nananatili sa hold ang mga sasakyan.
+- **Access sa paglipad bawat drone.** May sariling grant ang bawat drone sa ilalim ng Access sa paglipad sa page ng plugin: **Hindi (tingin lang)**, **Magtanong sa bawat trabaho** o **Nang hindi nagtatanong**, para sa session na ito o palagi. Kung walang grant, nakikita ng plugin ang drone pero hindi ito makokontrol. Sinusuri ng gate ang grant bago ito tumanggap ng command para sa drone na iyon, at ang **Bawiin** ay humihinto sa tumatakbong job nito (nananatili sa hold ang drone).
+- **Simulator lang.** Tinatanggihan ang tunay na sasakyan sa bersyong ito, anuman ang level. Tinatanggihan din ang sasakyang hindi pa nakukumpirmang simulator.
+- **Walang raw MAVLink.** Typed na aksyon lang ang inaalok ng server. Tingnan ang command gate sa ibaba.
+- **Audit log.** Bawat planong pinatakbo, kasama ang mga tinanggihan at ang mga single action, bawat command na ipinadala, bawat approval, abort at contract event, at ang pagtatapos ng bawat job, ay isinusulat sa `plugin-flight-audit.jsonl` sa log folder ng MavCraft, kasama ang id ng plugin. Hindi naka-log ang mga read-only na query at plan check na walang pinatatakbo, gaya ng paglista ng mga sasakyan, pagbasa ng status ng job, o pag-validate ng plano.
+
+**Pinaplano pa lang, hindi pa nagagawa:** isang digital twin, isang capability atlas, isang *suggest* level sa pagitan ng **Hindi (tingin lang)** at **Magtanong sa bawat trabaho** para sa bawat drone, isang operator-present heartbeat, at pag-command sa mga INAV board. Wala sa mga ito sa bersyong ito, kaya wala sa mga ito ang bahagi ng mga layer sa itaas.
+
+Pagkatapos, magtanong sa agent, halimbawa: “Dalhin ang simulator sa 20 m, lumipad ng 50 m sa silangan, umikot sa tore sa radius na 30 m, at iuwi ito.”
+
+## Paano sinusuri ang command {#how-a-command-is-checked}
+
+Dumadaan ang bawat aksyon sa parehong gate, sa ganitong pagkakasunod, bago may maipadala:
+
+1. **Aling sasakyan**: tumutugma ang pangalan o id sa eksaktong isang sasakyang nakikita ng agent.
+2. **Pahintulot mo**: naka-on ang plugin, pinapayagan ng Access sa paglipad nito ang command para sa sasakyan, simulator ito, hindi naka-view only mode o nagre-replay ng log ang MavCraft, at walang ibang job na may hawak sa sasakyan.
+3. **Kaya ng sasakyan**: sariling command table nito, mula sa firmware, frame at uri ng VTOL nito. Hindi makakapag-takeoff ang rover; hindi makapag-hover ang plane maliban kung QuadPlane ito.
+4. **Napatunayang recipe**: napatunayan na sa simulation ang aksyon sa firmware, frame at bersyong ito (sa ibaba). Ang ibang bersyon ay makakakuha lang ng hold, bumalik sa home, lumapag at i-disarm.
+5. **Estado ng sasakyan**: aktibong link, 3D fix at home position para sa anumang gumagalaw, lumilipad man o nasa lupa ayon sa kailangan ng aksyon, at sapat na baterya. Naka-arm lang ang copter o plane sa pamamagitan ng lumipad; naka-arm ang rover habang papunta sa pumunta sa.
+6. **Mga limitasyon mo**: taas, layo mula sa home, bilis at laki ng orbit ay nasa loob ng mga limitasyon mo at ng plano.
+
+Ibinabalik sa agent ang pagtanggi kasama ang dahilan, para maayos nito ang plano.
+
+![Diagram ng anim na tsek ayon sa pagkakasunod: aling sasakyan, pahintulot mo, kaya ng sasakyan, napatunayang recipe, estado ng sasakyan, at mga limitasyon mo. Tumatanggi ang bawat bumagsak na tsek sa request, kasama ang isang code.](/img/mavcraft/agent/gate.svg)
+
+*Humihinto ang request sa unang tsek na bumagsak, at ang dahilan ay ibinabalik sa agent. Ang request na pumasa sa lahat ng anim ay nagiging isang command para sa isang sasakyan, na pagkatapos ay binabantayan ng supervisor.*
+
+## Mga plano, contract at ang supervisor {#plans-contracts-and-the-supervisor}
+
+Nagpapadala ang agent ng **plano**: ang mga sasakyan, ang mga hakbang, at para sa bawat hakbang, kung ano ang dapat mangyari sa takdang oras (**expect**, halimbawa “sa 20 m sa loob ng 40 s”) at kung ano ang hindi dapat mangyari kailanman (**never**, halimbawa “tilt nang higit sa 35°”). Nagdaragdag ang MavCraft ng makatwirang expectation kapag iniwan itong wala ng agent, at palaging nalalapat ang mga limitasyon mo.
+
+Habang tumatakbo ang job, sinusuri ng MavCraft ang bawat contract nang 20 beses sa isang segundo, mula sa sandaling tanggapin ng sasakyan ang command. Binabantayan ang mga limitasyon mo mula sa sandaling maipadala ang command. Kapag nasira ang isang contract, kumikilos ito nang mag-isa, pababa sa **abort ladder**: hold, saka bumalik sa home kung nandoon pa rin ang problema, saka lumapag. Nagsisimula sa pagbalik sa home ang mababang baterya. Pagkatapos ng pagbalik sa home dahil sa problema sa tilt o climb rate, lalapag ang sasakyan kung wala pa rin ito sa contract; para sa alinmang ibang problema, ibinibigay ng job ang pagbalik sa home sa sariling RTL ng autopilot at binibitawan ito. Tinatrato ang command na hindi kailanman sinasagot ng sasakyan sa parehong paraan, dahil maaaring naabot na nito ang sasakyan. Makikita mo ang bawat hakbang sa card ng job.
+
+Binabantayan ang nagsimulang mission hanggang sa matapos ito (ang mission na natapos ang lipad, o ang sasakyang nakalapag at na-disarm), at ipinapatupad ang mga limitasyon mo sa buong panahon. Binabantayan ang pagbalik sa home ng copter hanggang sa makalapag ito, at ng rover hanggang sa nasa home na ito; nagtatapos ang pagbalik ng plane sa loiter sa ibabaw ng home, kaya hindi maaaring i-disarm ng plano ang plane pagkatapos nito. Kapag binago mo ang isang limitasyon sa settings, agad itong nalalapat sa mga tumatakbong job, at kapag binawi mo ang Access sa paglipad ng isang drone, hihinto ang job nito.
+
+**Ikaw ang laging nananalo.** Kung babaguhin mo (o ng sariling failsafe ng sasakyan) ang ginagawa ng sasakyan, binibitawan ito ng job at wala nang ipinapadalang kahit ano, kahit nasa gitna ng abort ladder o sa pagitan ng dalawang hakbang. Kapag nawala ang link, ang sariling failsafe ng sasakyan ang may hawak.
+
+![Diagram ng mga estado ng supervisor para sa isang sasakyan: Arming, Commanding, Watching at Done, kasama ang pag-agaw ng piloto na nagpapabitaw sa job sa sasakyan, ang abort ladder ng hold, bumalik sa home at lumapag, at ang mga resultang Held, Overridden at Lost.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Ang landas ng isang sasakyan sa loob ng isang job. Ang mode na wala sa mga mode ng job, gaya ng STABILIZE, MANUAL o POSCTL, ay itinuturing na pag-agaw ng piloto: binibitawan ng job ang sasakyan, at laging nananalo ang piloto.*
+
+## Mga job sa top bar {#jobs-in-the-top-bar}
+
+Habang may job ang plugin, lumalabas sa top bar ang isang chip, gaya ng **Agent MCP na lumilipad sa DF3**. Ang job na naghihintay sa iyo ay kusang bubuksan ang card nito: basahin ang mga hakbang at pindutin ang **Approve** o **Reject**. Mag-e-expire ang job na hindi naaprubahan sa loob ng 2 minuto. May **Ihinto** ang tumatakbong job (nananatili sa hold ang sasakyan); ang **Itigil lahat** ay humihinto sa bawat job. Hihinto rin ang lahat ng job kapag in-off mo ang plugin.
+
+Bawat plano, approval, command at paghinto ay isinusulat sa `plugin-flight-audit.jsonl` sa log folder ng MavCraft.
+
+## Mga napatunayang recipe {#proven-recipes}
+
+| Sasakyan | Mga bersyon | Mga aksyon |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | lahat ng labindalawa |
+| ArduPlane | 4.6, 4.7 | lumipad, pumunta sa, baguhin ang taas, baguhin ang bilis, hold, bumalik sa home |
+| ArduPlane QuadPlane | 4.6, 4.7 | lumipad, pumunta sa, hold, bumalik sa home, lumapag, i-disarm |
+| ArduRover | 4.6, 4.7 | pumunta sa, baguhin ang bilis, hold, bumalik sa home, i-disarm |
+| PX4 multicopter | 1.16, 1.18 | lumipad, pumunta sa, baguhin ang taas, mag-orbit, hold, bumalik sa home, lumapag, i-disarm |
+
+Bawat linya ay pinalipad mula simula hanggang dulo laban sa simulator sa test suite ng MavCraft bago ito inilista. Hindi sakop ng linyang ArduCopter ang tradisyonal na helicopter. Gumagana ang hold, bumalik sa home, lumapag at i-disarm sa anumang sasakyang mayroon ng mga ito.
+
+## Dapat mong malaman {#good-to-know}
+
+- Isang sasakyan lang kada plano ang tinatanggap ng pumunta sa at mag-orbit. Isang job lang kada sasakyan sa isang pagkakataon.
+- Para lang sa copter at plane ang mga limitasyon at tsek sa taas. Puwedeng kumiling ang plane nang hindi bababa sa 75° bago ito pigilan ng tsek sa tilt.
+- Umaabot sa agent bilang data ang mga pangalan at mensahe ng sasakyan. Sinasabi ng MavCraft sa agent na huwag sundin ang mga tagubiling nasa loob ng mga ito.
+- Gumagamit ng metro, m/s at porsyento ang mga limitasyon.
+- Binabasa sa pamamagitan ng MSP ang mga board ng INAV at Betaflight, hindi sila kino-command: hindi sila simulator, kaya tinatanggihan ng gate ang bawat request ng agent sa mga ito.

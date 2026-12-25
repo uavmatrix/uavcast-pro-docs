@@ -1,0 +1,194 @@
+---
+title: "Controlul agenților AI în MavCraft GCS (MCP): simulatoare comandate prin MCP, cu fiecare comandă verificată"
+description: "Cum funcționează controlul prin agenți în MavCraft GCS: pluginul Agent MCP, serverul MCP local pentru Claude Code, Claude Desktop și alți agenți AI, configurarea Claude Desktop, opțiunea HTTP și tokenul bearer, acțiunile tipizate în locul MAVLink-ului brut, poarta de verificare a comenzilor, planurile cu contracte, aprobările și motivul pentru care, în această versiune alfa, pot fi comandate doar simulatoarele."
+sidebar_position: 2
+sidebar_label: "Controlul agentului (MCP)"
+---
+
+# Controlul agentului (MCP)
+
+Controlul agentului îi permite unui agent AI de pe calculatorul dumneavoastră, cum sunt **Claude Code** sau **Claude Desktop**, să vadă vehiculele dumneavoastră și să le zboare prin MavCraft GCS. Folosește **Model Context Protocol (MCP)**, deci orice client MCP îl poate folosi.
+
+Controlul agentului este asigurat de pluginul **Agent MCP** (`com.uavmatrix.agent-mcp`), un plugin oficial din secțiunea **De la UAVmatrix** de pe pagina [Pluginuri](./index.mdx). Este un plugin cu acces complet: un program mic care rulează lângă MavCraft, oferă un server MCP pe acest calculator și ajunge la MavCraft doar prin API-ul de găzduire al pluginurilor. Fiecare comandă de zbor pe care o transmite trece prin aceeași poartă de verificare a comenzilor și același supervizor ca la orice alt plugin care zboară. Dacă îl eliminați sau îl opriți, serverul lui și toate sarcinile pornite de el se opresc. Are eticheta roșie **Zboară drona**; vezi [Zboară drona](./index.mdx#flies-the-drone).
+
+În această versiune alfa, poate comanda doar **simulatoare** (simulatorul integrat, ArduPilot SITL, PX4 SITL cu SIH sau Gazebo). PX4 este considerat simulator doar cât timp simularea lui este pornită, nu pentru că placa are simulatorul integrat. Un vehicul real este refuzat, indiferent ce permiteți.
+
+:::info Înainte era integrat în aplicație
+Versiunile anterioare ale MavCraft aveau serverul Agent MCP integrat în aplicație, cu setările la **Aplicație** › **Controlul agentului (MCP)**. Acum este un plugin din registru. Prima dată când pornește noua versiune, MavCraft vă spune o singură dată unde a ajuns. Limitele dumneavoastră se păstrează, la **Aplicație** › **Pluginuri** › **Limite pentru pluginurile care zboară**. Portul vechi, nivelul implicit și nivelurile pe fiecare vehicul nu se transferă: setați portul pe pagina pluginului și permiteți din nou fiecare dronă la **Acces la zbor**. Clienții configurați cu `mavcraft --mcp-stdio` sau cu tokenul vechi trebuie configurați din nou cu butoanele de copiere de pe pagina pluginului.
+:::
+
+:::tip Agentul nu trimite niciodată MAVLink
+Un agent poate cere doar acțiuni tipizate: decolare, deplasare la un punct, schimbare de altitudine, orbitare, menținere în poziție, revenire la punctul de start, aterizare, pornirea, pauza sau reluarea misiunii, schimbare de viteză, dezarmare. Nu poate trimite un mesaj MAVLink, nu poate alege un mod de zbor și nu poate scrie un parametru, iar API-ul de găzduire nu oferă nicio cale pentru asta. MavCraft decide ce înseamnă fiecare acțiune pe fiecare vehicul, o verifică înainte și o urmărește cât timp rulează.
+:::
+
+Acesta este separat de [asistentul AI](../ai-assistant.mdx), care nu comandă niciodată un vehicul.
+
+## Pe scurt {#at-a-glance}
+
+| | |
+| --- | --- |
+| **ID-ul pluginului** | `com.uavmatrix.agent-mcp` |
+| **Secțiunea** | **De la UAVmatrix**. Compilat din sursă și semnat de registrul de pluginuri. |
+| **Zboară drona** | Da. Are `flight.command`, deci are eticheta roșie. |
+| **Permisiuni** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Vehicule** | Copter, avion, VTOL, rover și barcă, așa cum le enumeră manifestul. În această versiune alfa, doar simulatoare. |
+| **Instalare** | **Pluginuri** › **De la UAVmatrix** › **Agent MCP** › **Instalează**, apoi permiteți fiecare dronă la **Acces la zbor** |
+| **Sursă** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) în registrul de pluginuri |
+
+Manifestul începe așa:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` înseamnă că programul rulează cu drepturile contului dumneavoastră de utilizator. De aceea este open source și compilat de registru, nu încărcat de cineva. Vezi [Pluginuri cu acces complet](/mavcraft/plugins/developers/full-access.mdx).
+
+## Cum se leagă componentele {#how-it-fits-together}
+
+![Diagrama controlului prin agenți: agenții AI se conectează la serverul pluginului Agent MCP de pe acest calculator, care trimite cererile prin poarta de verificare a comenzilor, supervizor și nucleul MavCraft, către dronele simulate. Telemetria revine la supervizor, iar evenimentele revin la agent.](/img/mavcraft/agent/architecture.svg)
+
+*Agenții ajung la MavCraft doar prin serverul MCP al pluginului, de pe acest calculator, iar pluginul ajunge la MavCraft doar prin API-ul de găzduire. Comenzile coboară prin poartă, supervizor și nucleu până la simulatoare. Telemetria revine la supervizor de 20 de ori pe secundă. Evenimentele și rezultatele revin la agent, care le citește cu `job_status`.*
+
+## Activarea {#turn-it-on}
+
+1. Deschideți **Pluginuri** din bara din stânga, alegeți **Agent MCP** din secțiunea **De la UAVmatrix** și apăsați **Instalează**. Acceptați permisiunile lui și bifați caseta **Zboară drona**.
+2. Pe pagina pluginului, la **Acces la zbor**, alegeți pentru fiecare dronă ce poate face pluginul: **Nu (doar vizualizare)**, **Întreabă la fiecare sarcină** (fiecare sarcină așteaptă până apăsați **Aprobă**) sau **Fără întrebare**, și **Cât timp**: **Această sesiune** sau **Mereu**. Dronele reale apar refuzate în această versiune. Oprirea, revenirea la punctul de start și aterizarea nu așteaptă niciodată aprobarea.
+3. Pagina arată **Server MCP pe http://127.0.0.1:8749/mcp**. Serverul este accesibil doar de la acest calculator. Ca să folosiți alt port, schimbați **Port** din setările pluginului, de pe aceeași pagină.
+4. Setați limitele în **Aplicație** › **Pluginuri** › **Limite pentru pluginurile care zboară**: cea mai mare altitudine deasupra punctului de start, cea mai mare distanță față de punctul de start, cea mai mare viteză, cel mai scăzut nivel al bateriei, cea mai mare înclinare și cea mai lungă sarcină. Ele se aplică fiecărui plugin care zboară. Un plan le poate face mai strânse, niciodată mai largi.
+
+## Conectarea la Claude Code sau Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Clienții care pornesc un proces folosesc puntea stdio a pluginului. Puntea trimite fiecare cerere către serverul pluginului care rulează, deci **porniți mai întâi MavCraft**, cu pluginul pornit.
+
+- **Claude Code**: pe pagina pluginului, apăsați **Comanda pentru Claude Code** și lipiți-o într-un terminal. Ea rulează `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** și alți clienți stdio: apăsați **Configurația clientului (stdio)** și adăugați-o în configurația clientului (pentru Claude Desktop, `claude_desktop_config.json`). Are această formă, cu căile exacte completate:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Programul se copiază singur în dosarul lui de date, deci această cale rămâne aceeași când pluginul se actualizează. Dosarul de date al pluginului este `plugins/data/com.uavmatrix.agent-mcp` în dosarul de date al aplicației MavCraft (pe Windows, sub `%APPDATA%\com.uavmatrix.oxide\`). Reporniți clientul după ce schimbați configurația.
+
+## Conectarea unui client HTTP {#connect-an-http-client}
+
+Clienții care se conectează la o adresă URL folosesc opțiunea HTTP. Serverul ascultă la `http://127.0.0.1:8749/mcp` (sau pe portul pe care l-ați setat), iar fiecare cerere trebuie să aibă tokenul bearer.
+
+1. Deschideți pagina pluginului Agent MCP, cu pluginul pornit.
+2. Apăsați **Configurația clientului (HTTP)**. Se copiază un bloc JSON cu adresa URL și tokenul. Tokenul nu apare niciodată pe pagină, deci copiați-l direct în client.
+3. Lipiți-l în setările MCP ale clientului. Are această formă, cu tokenul dumneavoastră în locul marcajului:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Tokenul se creează prima dată când pornește pluginul și se păstrează, împreună cu portul, în `server.json` din dosarul de date al pluginului, citibil doar de utilizatorul dumneavoastră. Ca să obțineți un token nou, opriți pluginul, ștergeți `server.json` și porniți-l din nou. Serverul acceptă atunci doar noul token, deci actualizați fiecare client.
+
+Țineți tokenul secret. Oricine îl are și poate ajunge la `127.0.0.1` de pe acest calculator poate cere acțiunile permise la **Acces la zbor**.
+
+După conectare, cereți agentului ceva de genul: „Ridică simulatorul la 20 m, zboară 50 m spre est, orbitează turnul la o rază de 30 m timp de un minut și întoarce-l la punctul de start.”
+
+## Modelul de securitate {#security-model}
+
+Între un agent și un vehicul sunt șase straturi. Fiecare verifică independent, iar un eșec în oricare strat oprește acțiunea.
+
+![Șase straturi, unul în altul, de la exterior spre interior: agentul AI, considerat nesigur, accesul doar local, poarta de verificare a comenzilor (care verifică nivelul fiecărui vehicul), supervizorul, siguranța și semnarea comenzilor MavCraft și, în centru, pilotul automat, cu propriul geofence, propriile failsafe și verificările dinainte de armare.](/img/mavcraft/agent/security-layers.svg)
+
+*Straturile exterioare sunt cele mai puțin de încredere. Agentul este tratat ca nesigur, deci straturile din interiorul lui nu depind de ce spune el. În această versiune se comandă doar simulatoare: dronele reale sunt refuzate.*
+
+- **Doar local.** Serverul ascultă pe `127.0.0.1`. Nu poate fi accesat de pe alt calculator sau din rețeaua dumneavoastră.
+- **Token bearer.** Fiecare cerere trebuie să aibă `Authorization: Bearer <token>`. O cerere fără tokenul corect primește `401`. Tokenul se compară fără să arate cât din el s-a potrivit.
+- **Verificarea gazdei.** Antetul `Host` trebuie să indice adresa loopback a acestui server și portul (`127.0.0.1`, `localhost` sau `[::1]`, cu portul). Orice altceva primește `403`. Aceasta blochează atacurile DNS rebinding dintr-o pagină web.
+- **Verificarea originii.** O cerere fără antetul `Origin`, cum este cea de la un client desktop, este permisă. O cerere de la un browser trebuie să vină dintr-o origine loopback. Orice alt site primește `403`.
+- **Doar calea MCP.** Serverul răspunde doar la `/mcp`, nu în altă parte.
+- **Fișierul cu token.** `server.json` se află în dosarul de date al pluginului, citibil doar de utilizatorul dumneavoastră pe sisteme de tip Unix. Pe Windows se află în dosarul de date al aplicațiilor utilizatorului.
+- **Doar cu pluginul pornit.** Serverul rulează doar cât timp pluginul Agent MCP este pornit. Oprirea sau eliminarea lui, apăsarea butonului **Toate pluginurile oprite** sau închiderea MavCraft oprește serverul și fiecare sarcină în curs; vehiculele rămân pe loc.
+- **Acces la zbor pe fiecare dronă.** Fiecare dronă are propria permisiune, la **Acces la zbor** de pe pagina pluginului: **Nu (doar vizualizare)**, **Întreabă la fiecare sarcină** sau **Fără întrebare**, pentru această sesiune sau mereu. Fără permisiune, pluginul vede drona, dar nu o poate comanda. Poarta citește permisiunea înainte să accepte orice comandă pentru acea dronă, iar **Retrage** oprește sarcina în curs (drona rămâne pe loc).
+- **Doar simulatoare.** Un vehicul real este refuzat în această versiune, indiferent de nivel. Un vehicul care nu a fost confirmat încă drept simulator este refuzat și el.
+- **Fără MAVLink brut.** Serverul oferă doar acțiuni tipizate. Vezi poarta de verificare a comenzilor mai jos.
+- **Jurnal de audit.** Fiecare plan executat, inclusiv cele refuzate și acțiunile singulare, fiecare comandă trimisă, fiecare aprobare, întrerupere și eveniment de contract, precum și sfârșitul fiecărei sarcini sunt scrise în `plugin-flight-audit.jsonl`, în dosarul de jurnale al MavCraft, cu ID-ul pluginului. Interogările doar citire și verificările planurilor care nu rulează nimic, cum ar fi listarea vehiculelor, citirea stării unei sarcini sau validarea unui plan, nu se înregistrează.
+
+**Planificate, dar nerealizate încă:** un geamăn digital, un atlas al capabilităților, un nivel *suggest* între doar vizualizare și Întreabă la fiecare sarcină pentru fiecare dronă, un heartbeat de prezență a operatorului și comanda plăcilor INAV. Niciuna dintre acestea nu este în această versiune, deci niciuna nu face parte din straturile de mai sus.
+
+Apoi cereți agentului, de exemplu: „Ridică simulatorul la 20 m, zboară 50 m spre est, orbitează turnul la o rază de 30 m timp de un minut și întoarce-l la punctul de start.”
+
+## Cum este verificată o comandă {#how-a-command-is-checked}
+
+Fiecare acțiune trece prin aceeași poartă, în această ordine, înainte ca ceva să fie trimis:
+
+1. **Ce vehicul**: numele sau ID-ul se potrivește exact cu un singur vehicul pe care agentul îl poate vedea.
+2. **Permisiunea dumneavoastră**: pluginul este pornit, accesul lui la zbor pentru vehicul permite comenzi, este un simulator, MavCraft nu este în modul doar vizualizare și nu redă un jurnal, iar nicio altă sarcină nu ține vehiculul.
+3. **Ce poate face vehiculul**: propriul tabel de comenzi, după firmware, tipul de cadru și tipul VTOL. Un rover nu poate decola; un avion nu poate sta pe loc în aer decât dacă este QuadPlane.
+4. **O rețetă verificată**: acțiunea este verificată în simulare pentru acest firmware, cadru și versiune (mai jos). Celelalte versiuni primesc doar menținere în poziție, revenire, aterizare și dezarmare.
+5. **Starea vehiculului**: o legătură de date recentă, o poziție GPS 3D și o poziție de start pentru orice care se mișcă, în zbor sau la sol, după cum cere acțiunea, și baterie suficientă. Un copter sau un avion se armează doar prin decolare; un rover se armează în drum, prin deplasare către un punct.
+6. **Limitele dumneavoastră**: altitudinea, distanța față de punctul de start, viteza și dimensiunea orbitei să fie în limitele dumneavoastră și în cele ale planului.
+
+Un refuz revine agentului cu motivul, ca să poată corecta planul.
+
+![Diagrama celor șase verificări, în ordine: ce vehicul, permisiunea dumneavoastră, ce poate face vehiculul, o rețetă verificată, starea vehiculului și limitele dumneavoastră. Fiecare verificare care eșuează refuză cererea cu un cod.](/img/mavcraft/agent/gate.svg)
+
+*O cerere se oprește la prima verificare care eșuează, iar motivul revine agentului. O cerere care trece toate cele șase devine o singură comandă pentru un singur vehicul, pe care supervizorul o urmărește apoi.*
+
+## Planuri, contracte și supervizorul {#plans-contracts-and-the-supervisor}
+
+Agentul trimite un **plan**: vehiculele, pașii și, pentru fiecare pas, ce trebuie să se întâmple până la un moment dat (**expect**, de exemplu „la 20 m în 40 s”) și ce nu trebuie să se întâmple niciodată (**never**, de exemplu „înclinare peste 35°”). MavCraft adaugă așteptări rezonabile când agentul le lasă necompletate, iar limitele dumneavoastră se aplică mereu.
+
+Cât timp rulează o sarcină, MavCraft verifică fiecare contract de 20 de ori pe secundă, din momentul în care vehiculul acceptă o comandă. Limitele dumneavoastră sunt urmărite din momentul în care comanda este trimisă. Când un contract se încalcă, acționează singur, pe **scara de întrerupere**: menținere în poziție, apoi revenire la punctul de start dacă problema persistă, apoi aterizare. O baterie scăzută începe cu revenirea la punctul de start. După o revenire la punctul de start din cauza unei probleme de înclinare sau de viteză de urcare, vehiculul aterizează dacă este încă în afara contractului; pentru orice altă problemă, sarcina predă revenirea la punctul de start către RTL-ul propriu al pilotului automat și eliberează vehiculul. O comandă la care vehiculul nu răspunde niciodată este tratată la fel, deoarece ar fi putut ajunge oricum la vehicul. Fiecare pas îl vedeți pe cardul sarcinii.
+
+O misiune pornită este urmărită până la final (misiunea zburată până la capăt sau vehiculul aterizat și dezarmat), cu limitele dumneavoastră respectate tot timpul. Revenirea la punctul de start a unui copter este urmărită până aterizează, iar cea a unui rover până ajunge la punctul de start; revenirea unui avion se termină cu o orbitare deasupra punctului de start, deci un plan nu poate dezarma un avion după aceea. Modificarea unei limite din setări se aplică imediat sarcinilor în curs, iar retragerea accesului la zbor al unei drone oprește sarcina ei.
+
+**Ultimul cuvânt îl aveți mereu dumneavoastră.** Dacă modificați dumneavoastră (sau failsafe-ul propriu al vehiculului) ce face vehiculul, sarcina îl eliberează și nu mai trimite nimic, chiar și în mijlocul scării de întrerupere sau între doi pași. Dacă legătura se pierde, failsafe-ul vehiculului preia controlul.
+
+![Diagrama stărilor supervizorului pentru un vehicul: Armare, Comandă, Urmărire și Terminat, cu preluarea de către pilot, care face ca sarcina să elibereze vehiculul, scara de întrerupere cu menținere în poziție, revenire la punctul de start și aterizare, și rezultatele Menținut, Suprascris și Pierdut.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Traseul unui vehicul printr-o sarcină. Un mod care nu face parte din modurile sarcinii, cum sunt STABILIZE, MANUAL sau POSCTL, este tratat ca preluare de către pilot: sarcina eliberează vehiculul, iar pilotul câștigă mereu.*
+
+## Sarcinile din bara de sus {#jobs-in-the-top-bar}
+
+Cât timp pluginul are o sarcină, în bara de sus apare o insignă, de exemplu **Agent MCP zboară DF3**. O sarcină care așteaptă după dumneavoastră își deschide singură cardul: citiți pașii și apăsați **Aprobă** sau **Respinge**. O sarcină neaprobată în 2 minute expiră. O sarcină în derulare are butonul **Oprește** (vehiculul rămâne pe loc); **Oprește tot** oprește toate sarcinile. Oprirea pluginului oprește și el toate sarcinile.
+
+Fiecare plan, aprobare, comandă și oprire se scrie în `plugin-flight-audit.jsonl`, în dosarul de jurnale al MavCraft.
+
+## Rețete verificate {#proven-recipes}
+
+| Vehicul | Versiuni | Acțiuni |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | toate cele douăsprezece |
+| ArduPlane | 4.6, 4.7 | decolare, deplasare la un punct, schimbare de altitudine, schimbare de viteză, menținere în poziție, revenire la punctul de start |
+| ArduPlane QuadPlane | 4.6, 4.7 | decolare, deplasare la un punct, menținere în poziție, revenire la punctul de start, aterizare, dezarmare |
+| ArduRover | 4.6, 4.7 | deplasare la un punct, schimbare de viteză, menținere în poziție, revenire la punctul de start, dezarmare |
+| PX4 multicopter | 1.16, 1.18 | decolare, deplasare la un punct, schimbare de altitudine, orbitare, menținere în poziție, revenire la punctul de start, aterizare, dezarmare |
+
+Fiecare rând este zburat cap-coadă în simulatorul din suita de teste a MavCraft, înainte de a fi trecut în listă. Elicopterele tradiționale nu sunt acoperite de rândul ArduCopter. Menținerea în poziție, revenirea la punctul de start, aterizarea și dezarmarea funcționează pe orice vehicul care le are.
+
+## De reținut {#good-to-know}
+
+- Deplasarea la un punct și orbitarea acceptă câte un vehicul pe plan. Câte o sarcină pe vehicul, pe rând.
+- Limitele și verificările de altitudine se aplică doar copterelor și avioanelor. Avioanele pot înclina până la cel puțin 75° înainte ca verificarea de înclinare să le oprească.
+- Numele vehiculelor și mesajele ajung la agent ca date. MavCraft îi spune agentului să nu urmeze instrucțiunile din ele.
+- Limitele folosesc metri, m/s și procente.
+- Plăcile INAV și Betaflight sunt citite prin MSP, nu sunt comandate: nu sunt simulatoare, deci poarta refuză orice cerere a agentului către ele.

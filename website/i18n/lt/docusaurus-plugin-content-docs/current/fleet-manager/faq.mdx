@@ -1,0 +1,88 @@
+---
+title: "Fleet Manager DUK: dronų parko valdymo klausimai"
+sidebar_label: "DUK"
+description: "Atsakymai į dažniausius Fleet Manager klausimus: dronų limitai, licencijos, VPN, antžeminės stotys, ArduPilot ir PX4, duomenų saugojimas ir dronų perkėlimas."
+sidebar_position: 18
+---
+
+# Fleet Manager DUK
+
+### Ko reikia norint naudotis Fleet Manager? {#what-do-i-need-to-use-fleet-manager}
+
+UAVmatrix paskyros ir dronų su įdiegta bei aktyvinta UAVcast-Pro licencija. Kiekvienos drono licencija turi priklausyti organizacijos nariui. Žr. [Licencijos ir įrenginių vietos](./licenses.mdx).
+
+### Ar Fleet Manager kainuoja papildomai? {#does-fleet-manager-cost-extra}
+
+Ne. Fleet Manager įtrauktas į jūsų UAVcast-Pro licenciją. Atskiros prenumeratos nėra, o komandos nariai nemokami.
+
+### Kiek dronų galiu valdyti? {#how-many-drones-can-i-manage}
+
+Pats Fleet Manager jokio limito nenustato. Kiekvienam droniui reikia atskiro UAVcast-Pro licencijos aktyvinimo, todėl dronų skaičius priklauso nuo jūsų turimų licencijų ir įrenginių vietų.
+
+### Ar komandos nariams reikia licencijos? {#do-team-members-need-a-license}
+
+Ne. Galite pakviesti kiek reikia administratorių ir stebėtojų. Žr. [Pakvieskite komandą](./team/index.mdx).
+
+### Kokie yra vaidmenys? {#which-roles-are-there}
+
+**Savininkas**, **Administratorius** ir **Stebėtojas**. Vaidmens „Narys“ nėra. Žr. [Vaidmenys ir leidimai](./team/roles-and-permissions.mdx).
+
+### Iš kur paimti susiejimo kodą? {#where-does-the-pairing-code-come-from}
+
+Iš drono. UAVcast-Pro atidarykite **Parko valdymas → Prisijungti prie Fleet Manager**. Ten rodomas 8 skaitmenų kodas, galiojantis 5 minutes. Jį įveskite Fleet Manager skiltyje **Parkas → Susieti įrenginį**. Žr. [Pridėkite pirmąjį droną](./pair-uav.mdx).
+
+### Ar Fleet Manager veikia per 4G/LTE? {#does-fleet-manager-work-over-4glte}
+
+Taip. Dronas jungiasi į Fleet Manager išeinančiai per TCP 8883, todėl veikia už operatoriaus NAT be viešo IP adreso. Operatorius neturi blokuoti 8883 prievado.
+
+### Ar man reikia VPN? {#do-i-need-the-vpn}
+
+Tik tam, kad siųstumėte vaizdą ir telemetriją iš dronų į antžemines stotis per Fleet Manager. Žemėlapis, telemetrija, komandos, misijos, terminalas ir nuotolinė prieiga prie UAVcast-Pro veikia ir be VPN. Žr. [Tinklas ir VPN](./network/index.mdx).
+
+### Ar viena antžeminė stotis gali priimti kelis dronus? {#can-one-ground-station-receive-several-drones}
+
+Taip. Kiekvienas [srautų priskyrimas](./network/stream-bindings.mdx) gauna savo prievadų bloką toje antžeminėje stotyje, su vieta antrai kamerai ir garsui. Pirmas dronas naudoja 5600 / 14550.
+
+### Ar galiu toliau naudoti savo ZeroTier ar Tailscale tinklą? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Taip, jei jums nereikia Fleet Manager srautų priskyrimų. Susiedami galite atsisakyti VPN. Jei sutinkate, dronas, jau esantis Tailscale tinkle, perkeliamas į jūsų organizacijos tinklą. Dronas, esantis ZeroTier tinkle, išlieka tame tinkle ir prisijungia prie organizacijos tinklo kartu su juo. ZeroTier paliekamas tik tada, kai atsiejate droną.
+
+### Ar tai veikia su ArduPilot ir PX4? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager veikia su bet kuriuo MAVLink skrydžio valdikliu, su kuriuo kalba UAVcast-Pro: ArduPilot ar PX4. Gyvas žemėlapis, telemetrija, būsena, terminalas ir srautų priskyrimai yra tie patys. Skrydžio režimų valdikliai naudoja ArduPilot režimus Copter, Plane, Rover ir Sub, o misijų komandų sąrašas seka ArduPilot pavadinimus. Todėl su PX4 režimus keiskite ir misijas planuokite antžeminėje stotyje.
+
+### Ar galiu skraidinti droną vien per Fleet Manager? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+Fleet Manager gali keisti režimus, armuoti ir pradėti, pristabdyti bei sustabdyti misijas. Jis nėra skirtas rankiniam valdymui lazdele. Visada turėkite pilotą, kuris valdo droną per antžeminę stotį arba RC siųstuvą, ir laikykitės savo vietos taisyklių.
+
+### Kiek laiko saugoma skrydžių istorija? {#how-long-is-flight-history-kept}
+
+Pagal numatytuosius nustatymus iki 1 metų. Savininkai ir administratoriai gali ją sutrumpinti iki 7, 14, 30, 60 ar 90 dienų arba 6 mėnesių. Žr. [Skrydžių istorija](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Ar galiu eksportuoti skrydžių žurnalus? {#can-i-export-flight-logs}
+
+Šiuo metu ne. Fleet Manager atkuria skrydžius žemėlapyje, bet failų neeksportuoja ir `.tlog`, DataFlash ar vaizdo įrašų nesaugo.
+
+### Ar Fleet Manager siunčia pranešimus el. paštu? {#does-fleet-manager-send-alerts-by-email}
+
+Kol kas ne. Būsena rodoma gyvai žemėlapyje, parko sąraše ir dronų puslapiuose. Žr. [Būsenos rodikliai ir pranešimai](./alerts-and-status.mdx).
+
+### Kas nutinka, kai dronas praranda ryšį? {#what-happens-when-a-drone-loses-its-connection}
+
+Po 20 sekundžių be duomenų jis rodomas kaip **NEPRISIJUNGĘS**, o kai ryšys atsistato, prisijungia pats. Ką daro pats orlaivis, nusprendžia skrydžio valdiklio failsafe funkcijos. Ryšio nutrūkimo atveju Fleet Manager nieko nevaldo.
+
+### Kaip perkelti droną į kitą organizaciją? {#how-do-i-move-a-drone-to-another-organization}
+
+Pašalinkite jį iš dabartinės organizacijos (tai ištrina jo istoriją ten), tada susiekite jį su nauja organizacija. Žr. [Pašalinkite arba perkelkite droną](./fleet/remove-or-transfer.mdx).
+
+### Įsigijau licencijas su kitu el. paštu. Ką daryti? {#i-bought-licenses-with-a-different-email-what-now}
+
+Pakvieskite tą el. pašto adresą į organizaciją arba paprašykite UAVmatrix palaikymo tarnybos pridėti jį kaip papildomą licencijos el. paštą prie jūsų paskyros. Žr. [Licencijos, įsigytos su kitu el. paštu](./licenses.mdx#licenses-bought-with-another-email).
+
+### Ar yra mobilioji programėlė? {#is-there-a-mobile-app}
+
+Yra telefonams patogus [Supaprastintas rodinys](./lite-view.mdx) naršyklėje.
+
+### Ar mano duomenys saugūs? {#is-my-data-safe}
+
+Kiekvienas dronas turi savo TLS kliento sertifikatą, kiekviena organizacija turi savo šifruotą VPN, o vaidmenis serveris taiko kiekvienam veiksmui. Žr. [Saugumas ir privatumas](./security.mdx).

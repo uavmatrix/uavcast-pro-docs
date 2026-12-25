@@ -1,0 +1,153 @@
+---
+title: "ไม่มีวิดีโอใน QGroundControl หรือ Mission Planner"
+sidebar_label: "ไม่มีวิดีโอในสถานีภาคพื้นดิน"
+description: "เทเลเมทรีใช้งานได้แต่วิดีโอดำใน QGroundControl หรือ Mission Planner? ตรวจกล้อง เปิดใช้วิดีโอ IP ปลายทาง UDP 5600 และสถานีภาคพื้นดิน"
+sidebar_position: 2
+---
+
+# ไม่มีวิดีโอใน QGroundControl หรือ Mission Planner
+
+เทเลเมทรีมาถึงและโดรนแสดงบนแผนที่ แต่พื้นที่วิดีโอยังดำ หรือหน้าต่างวิดีโอของ QGroundControl แสดง **WAITING FOR VIDEO** ไล่ตรวจตามลำดับ กรณีส่วนใหญ่แก้ได้ด้วยการตรวจที่ 2 หรือ 3
+
+<Screenshot id="gcs/qgroundcontrol--fly-view" url="QGroundControl" alt="มุมมอง Fly ของ QGroundControl ที่เชื่อมต่อกับยานพาหนะ ArduPilot: แถบเครื่องมือแสดง Not Ready และ Stabilize แผนภารกิจห้าจุดบนแผนที่ และหน้าต่างวิดีโอมุมล่างซ้ายแสดง WAITING FOR VIDEO" caption="อาการใน QGroundControl: เทเลเมทรีมาถึง (Not Ready, Stabilize บนแถบเครื่องมือ และ No GPS Lock เพราะการตั้งค่าบนโต๊ะนี้ไม่มี GPS) แต่หน้าต่างวิดีโอมุมล่างซ้ายแสดง WAITING FOR VIDEO" />
+
+<SymptomTable rows={[
+  {symptom: 'วิดีโอดำใน GCS และใน ตัวอย่างสด ของ UAVcast-Pro', cause: 'กล้องไม่ได้ทำงานบนโดรน', start: '#check-1'},
+  {symptom: 'ตัวอย่างสดทำงาน แต่สถานีภาคพื้นดินยังดำ', cause: 'เปิดใช้วิดีโอ ปิดอยู่สำหรับสถานีนี้ หรือ IP ผิด', start: '#check-2'},
+  {symptom: 'ใช้ได้ที่บ้านบน Wi-Fi แต่ดำผ่าน 4G', cause: 'ปลายทางใช้ IP ภายในแทน IP ของ VPN', start: '#check-2'},
+  {symptom: 'ทุกอย่างดูถูกต้อง แต่ยังดำบน Windows', cause: 'ไฟร์วอลล์บล็อก UDP ขาเข้าพอร์ต 5600', start: '#check-3'},
+  {symptom: 'QGroundControl แสดงวิดีโอ แต่ Mission Planner ไม่แสดง', cause: 'Mission Planner ยังไม่ได้ตั้งแหล่ง GStreamer', start: '#check-4'},
+]} />
+
+## การตรวจที่ 1: ยืนยันว่ากล้องสตรีมอยู่บนโดรน {/* #check-1 */}
+
+ถ้าโดรนไม่ได้ผลิตวิดีโอ การตั้งค่าใดๆ ของสถานีภาคพื้นดินก็ช่วยไม่ได้
+
+<Steps>
+
+1. เปิดเว็บอินเทอร์เฟซของ UAVcast-Pro แล้วไปที่ **กล้อง → การตั้งค่ากล้อง**
+2. ตรวจว่า **เปิดใช้กล้องหรือไม่?** เป็น **ใช่** และเลือกกล้องใน **เลือกกล้อง**
+3. ตรวจว่ากล้องทำงาน แถว **วิดีโอ** บนแดชบอร์ดควรแสดง **กำลังทำงาน** ถ้าหยุดอยู่ ให้กด **เริ่ม** ในหน้ากล้อง (ปุ่มจะอ่านว่า **รีสตาร์ต** ขณะที่กล้องทำงาน)
+4. เปิด **เปิดใช้ตัวอย่างสดหรือไม่?** แล้วดู **ตัวอย่างสด** ถ้าเห็นภาพ แสดงว่ากล้องใช้งานได้ และไปที่การตรวจที่ 2 ได้
+5. ถ้า **เลือกกล้อง** แสดง **ไม่มีกล้องที่พร้อมใช้งาน** ให้ไปที่ [ไม่พบกล้อง](./camera-not-detected.mdx)
+
+</Steps>
+
+<Screenshot id="uavcast-pro/camera" alt="หน้าการตั้งค่ากล้องของ UAVcast-Pro โดย CAM 1 เปิดอยู่ และแผงตัวอย่างสดแสดงว่าไม่มีวิดีโอให้แสดง" caption="กล้อง → การตั้งค่ากล้องโดย CAM 1 เปิดอยู่ ตัวอย่างสดจะแสดง ไม่มีวิดีโอให้แสดง จนกว่าจะเลือก เปิดใช้ตัวอย่างสดหรือไม่?" />
+
+:::note ตัวอย่างไม่ใช่สตรีมไปยังสถานีภาคพื้นดิน
+ตัวอย่างในเบราว์เซอร์ส่งผ่านเซิร์ฟเวอร์สื่อในตัว (WebRTC บนพอร์ต 8889) สถานีภาคพื้นดินจะได้รับสตรีม H.264 แยกผ่าน UDP ตัวอย่างที่ทำงานได้พิสูจน์ว่ากล้องใช้ได้ แต่ไม่ได้พิสูจน์ว่าสตรีม UDP ไปถึงแล็ปท็อปของคุณ
+:::
+
+ถ้า **บันทึกการดำเนินการ** บนหน้ากล้องแสดงว่ากล้องไม่รองรับความละเอียดใด ให้เลือกค่าอื่นใน **ความละเอียด** UAVcast-Pro จะสลับไปใช้ขนาดที่ใหญ่ที่สุดที่รองรับและบันทึกว่าใช้ขนาดใด
+
+## การตรวจที่ 2: ตรวจปลายทางของสถานีภาคพื้นดิน {/* #check-2 */}
+
+UAVcast-Pro ส่งวิดีโอไปยังปลายทางที่เปิดวิดีโอไว้เท่านั้น เทเลเมทรีและวิดีโอมีสวิตช์แยกกัน และ **ทั้งสองปิดอยู่บนปลายทางใหม่**
+
+<Steps>
+
+1. ไปที่ **สถานีภาคพื้นดิน** แล้วหาการ์ดของคอมพิวเตอร์ที่รันสถานีภาคพื้นดินของคุณ
+2. ตรวจว่า **เปิดใช้ปลายทาง** และ **เปิดใช้วิดีโอ** เปิดอยู่ทั้งคู่
+3. ตรวจ **IP หรือโฮสต์ปลายทาง** ต้องเป็นที่อยู่ IPv4 ของคอมพิวเตอร์ที่รันสถานีภาคพื้นดิน เมื่อมองจากโดรน ไม่รับชื่อโฮสต์
+4. ตรวจว่า **พอร์ตวิดีโอ** เป็น `5600` หรือพอร์ตที่สถานีภาคพื้นดินของคุณรับฟัง
+5. ฟิลด์จะบันทึกเมื่อคุณออกจากฟิลด์หรือกด Enter เครื่องหมายถูกสีเขียวยืนยันการบันทึก
+
+</Steps>
+
+<Screenshot id="uavcast-pro/ground-control--video-enabled" alt="พอร์ตวิดีโอ 5600 และสวิตช์ เปิดใช้วิดีโอ เปิดอยู่" caption="สถานีภาคพื้นดิน: ปลายทางที่เปิด เปิดใช้วิดีโอ และพอร์ตวิดีโอ 5600" />
+
+:::warning ใช้งานผ่าน 4G? ใช้ IP ของ VPN
+ผ่านลิงก์เซลลูลาร์ โดรนเข้าถึงที่อยู่ภายในของแล็ปท็อปของคุณ (เช่น `192.168.1.20`) ไม่ได้ ให้ใช้ที่อยู่ที่แล็ปท็อปได้จาก VPN (VPN ของ Fleet Manager, Tailscale หรือ ZeroTier) บน Windows ให้รัน `ipconfig` แล้วดูอะแดปเตอร์ Tailscale หรือ ZeroTier
+:::
+
+ใช้ Fleet Manager อยู่หรือไม่? ปลายทางจะถูกสร้างให้เมื่อคุณเพิ่มการผูกสตรีม และโดรนแต่ละลำเพิ่มเติมบนสถานีภาคพื้นดินเดียวกันจะได้พอร์ตของตัวเอง ให้ตรวจพอร์ตวิดีโอที่แสดงบนการผูกนั้น ไม่ใช่ 5600 ดู [การผูกสตรีม](../fleet-manager/network/stream-bindings.mdx)
+
+## การตรวจที่ 3: อนุญาต UDP 5600 ผ่านไฟร์วอลล์ {/* #check-3 */}
+
+วิดีโอมาถึงเป็นทราฟฟิก UDP ขาเข้า บน Windows ถูกบล็อกโดยค่าเริ่มต้น แม้เทเลเมทรีจะผ่านได้ เพราะสถานีภาคพื้นดินขอข้อยกเว้นไว้
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+เปิด **PowerShell as Administrator** แล้วรัน:
+
+```powershell title="PowerShell (ผู้ดูแลระบบ)"
+New-NetFirewallRule -DisplayName "UAV Video" -Direction Inbound -Protocol UDP -LocalPort 5600 -Action Allow
+New-NetFirewallRule -DisplayName "MAVLink Telemetry" -Direction Inbound -Protocol UDP -LocalPort 14550 -Action Allow
+```
+
+อะแดปเตอร์ ZeroTier และ Tailscale มักถูกจัดเป็นเครือข่าย *Public* กฎที่สร้างแบบนี้ใช้กับทุกโปรไฟล์
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash title="UFW"
+sudo ufw allow 5600/udp comment 'UAV Video'
+sudo ufw allow 14550/udp comment 'MAVLink Telemetry'
+```
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+ไฟร์วอลล์ของ macOS อนุญาต UDP ขาเข้าสำหรับแอปที่คุณอนุมัติ ถ้าคุณกด *Deny* ตอน QGroundControl เริ่มทำงานครั้งแรก ให้อนุญาตอีกครั้งใน **System Settings → Network → Firewall → Options**
+
+</TabItem>
+</Tabs>
+
+## การตรวจที่ 4: ตั้งค่าวิดีโอในสถานีภาคพื้นดินของคุณ {/* #check-4 */}
+
+<Tabs>
+<TabItem value="qgc" label="QGroundControl" default>
+
+<Steps>
+
+1. คลิกไอคอน **Q** แล้วคลิก **Application Settings**
+2. เปิดการตั้งค่าวิดีโอ (**Video** หรือ **General → Video** ในเวอร์ชันเก่า)
+3. ตั้ง **Source** เป็น **UDP h.264 Video Stream** และตรวจว่าที่อยู่ UDP ใช้พอร์ต `5600` (**UDP URL** `0.0.0.0:5600` ในเวอร์ชันปัจจุบัน **UDP Port** `5600` ในเวอร์ชันเก่า)
+4. กลับไปที่มุมมอง Fly วิดีโอควรแสดงภาพภายในไม่กี่วินาที
+
+</Steps>
+
+</TabItem>
+<TabItem value="mp" label="Mission Planner">
+
+Mission Planner แสดงวิดีโอใน HUD ถ้ายังดำ ให้ตั้งแหล่งด้วยมือ:
+
+<Steps>
+
+1. คลิกขวาที่ HUD แล้วเลือก **Video → Set GStreamer Source**
+2. วาง pipeline นี้แล้วยืนยัน:
+
+</Steps>
+
+```text title="แหล่ง GStreamer ของ Mission Planner"
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+```
+
+</TabItem>
+</Tabs>
+
+## การตรวจที่ 5: ทดสอบสตรีมโดยไม่ใช้สถานีภาคพื้นดิน {/* #check-5 */}
+
+วิธีนี้ตัดซอฟต์แวร์สถานีภาคพื้นดินออกจากการทดสอบ ถ้าหน้าต่างที่มีวิดีโอเปิดขึ้น แสดงว่าโดรน เครือข่าย และไฟร์วอลล์ปกติ ปัญหาอยู่ที่การตั้งค่า GCS
+
+```bash title="Windows, Linux และ macOS"
+gst-launch-1.0 -v udpsrc port=5600 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! autovideosink sync=false
+```
+
+:::warning Windows: เลือกการติดตั้งแบบ Complete
+เมื่อติดตั้ง GStreamer (ตัวรันไทม์ MSVC 64-bit) ให้เลือก **Complete** การติดตั้งแบบ **Typical** ไม่มีตัวถอดรหัส H.264 และคำสั่งจะล้มเหลวพร้อม `no element "avdec_h264"`
+:::
+
+ปิดการทดสอบก่อนเปิดสถานีภาคพื้นดินของคุณอีกครั้ง เพราะในเวลาหนึ่งมีโปรแกรมเดียวที่รับฟังพอร์ต 5600 ได้ ขั้นตอนการตั้งค่าตัวรับทีละขั้นอยู่ที่ [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx), [QGroundControl](../uavcast-pro/ground-stations/qgroundcontrol.mdx) และ GStreamer บน [Windows](../uavcast-pro/ground-stations/gstreamer-windows.mdx), [Linux](../uavcast-pro/ground-stations/gstreamer-linux.mdx) หรือ [macOS](../uavcast-pro/ground-stations/gstreamer-macos.mdx)
+
+:::tip วิดีโอใช้ได้แล้ว แต่กระตุกผ่าน 4G?
+ดู [วิดีโอกระตุกหรือหน่วง](./choppy-or-delayed-video.mdx)
+:::
+
+## ยังไม่มีวิดีโอ? {#still-no-video}
+
+[รวบรวมบันทึก](./collect-logs.mdx) โดยเลือก **เซิร์ฟเวอร์กล้อง** ในรายการบันทึก แล้วส่งไปที่ **support@uavmatrix.com** พร้อมเวอร์ชัน UAVcast-Pro รุ่นกล้อง และสถานีภาคพื้นดินที่คุณใช้
+
+ที่เกี่ยวข้อง: [การตั้งค่ากล้อง](../uavcast-pro/camera/index.mdx) · [สถานีภาคพื้นดิน](../uavcast-pro/ground-stations/index.mdx)

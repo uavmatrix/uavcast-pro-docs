@@ -1,0 +1,34 @@
+---
+title: "Посібники з UAVcast-Pro і Fleet Manager"
+description: "Покрокові посібники для UAVcast-Pro: політ через 4G, віддалений доступ через VPN, кілька наземних станцій, RTK через NTRIP, дві камери та підключення флоту."
+sidebar_position: 1
+---
+
+# Посібники
+
+Наскрізні інструкції, які поєднують кілька функцій для виконання реального завдання. Кожен посібник на початку перелічує, що знадобиться, і завершується перевіркою, що все працює.
+
+## Підключення {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="Політ за межами прямої видимості через 4G" description="Модем, VPN Fleet Manager, телеметрія та відео до QGroundControl або Mission Planner." />
+  <Card href="/guides/remote-access-tailscale/" title="Віддалений доступ через Tailscale" description="Доступ до дрона у вашому tailnet через LTE без переадресації портів." />
+  <Card href="/guides/multiple-ground-stations/" title="Потокове передавання на кілька наземних станцій" description="Пілот, оператор корисного навантаження та спостерігачі лише з переглядом на одному дроні." />
+</CardGrid>
+
+## Позиціонування і відео {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="RTK через 4G з NTRIP-кастером" description="RTCM3-поправки від кастера до польотного контролера для RTK Fixed." />
+  <Card href="/guides/dual-camera-rc-switching/" title="Дві камери: перемикання з RC або подвійний потік" description="Перемикайте камери з пульта або передавайте обидві одночасно." />
+  <Card href="/uavcast-pro/ground-stations/" title="Прийом відео в наземній станції" description="Mission Planner, QGroundControl, GStreamer у Windows, Linux і macOS, Android, VLC та RTSP." />
+  <Card href="/guides/recording-flight-review/" title="Запис польотів і їх перегляд" description="Відео та телеметрія на дроні, відтворені на одній шкалі часу." />
+</CardGrid>
+
+## Флоти {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="Підключення флоту до Fleet Manager" description="Ліцензії, назви, сполучення, VPN організації та прив’язки потоків для 20+ дронів." />
+</CardGrid>
+
+Щось не працює? Почніть з розділу [Усунення несправностей](../troubleshooting/index.mdx).

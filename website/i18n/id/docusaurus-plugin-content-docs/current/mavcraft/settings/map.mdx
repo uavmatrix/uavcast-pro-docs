@@ -1,0 +1,130 @@
+---
+title: "Pengaturan peta di MavCraft GCS: penyedia, 3D, peta luring, dan kunci API"
+description: "Pilih penyedia peta di MavCraft GCS, nyalakan medan 3D dan penglihatan sintetis, unduh peta untuk terbang luring, dan tambahkan kunci Mapbox, Esri, MapTiler, atau Google."
+sidebar_position: 7
+sidebar_label: "Peta"
+---
+
+# Peta
+
+Tab **Peta** di tepi kanan mengatur peta yang Anda lihat. Untuk apa yang digambar di atasnya, lihat [Overlay peta](./map-overlays.mdx). Semua pengaturan berlaku untuk setiap peta: Terbang, Rencana, 3D, dan peta di jendelanya sendiri.
+
+## Penyedia peta {#map}
+
+<Showcase image="/img/mavcraft/settings/map-base.webp" alt="Bagian Peta: penyedia OpenStreetMap, jenis Jalan, peta gelap mati, elevasi Terrain Tiles, dan terrain untuk kendaraan aktif">
+
+- **Penyedia:** OpenStreetMap langsung bisa dipakai. Beberapa lainnya memerlukan kunci. Lihat [Kunci API](#api-keys).
+- **Jenis:** jalan, satelit, hibrida, atau terrain, tergantung pada penyedianya.
+- **Peta gelap:** lebih nyaman untuk mata di malam hari.
+- **Elevasi:** dari mana ketinggian tanah berasal. Nilai ini dipakai untuk ketinggian di bawah kursor, profil medan di Rencana, dan tampilan 3D.
+- **Terrain untuk kendaraan:** mengirim ketinggian tanah ke kendaraan saat diminta, sehingga pengikutan terrain (terrain following) bisa bekerja tanpa file terrain di kartu SD-nya.
+
+</Showcase>
+
+| Penyedia | Cakupan | Perlu kunci | Unduh untuk pemakaian luring |
+| --- | --- | --- | --- |
+| OpenStreetMap, OpenTopoMap | Dunia | Tidak | Tidak |
+| Kartverket | Norwegia | Tidak | Ya |
+| USGS National Map | Amerika Serikat | Tidak | Ya |
+| Esri, Mapbox, MapTiler | Dunia | Ya | Tidak, tetapi tile yang sudah Anda lihat tetap tersimpan di cache |
+| VWorld | Korea Selatan | Ya | Tidak |
+| Server tile kustom | Pilihan Anda | Tergantung server | Jika server Anda mengizinkan |
+
+## Tampilan 3D {#3d-view}
+
+<Showcase image="/img/mavcraft/settings/map-3d.webp" alt="Bagian tampilan 3D: medan dari AWS Terrain Tiles, pembesaran, bangunan Tidak ada, OSM buildings atau Google Photorealistic 3D, dan kolom untuk token Cesium ion serta kunci Google Maps Platform" reverse>
+
+Beralih antara 2D dan 3D dengan tombol di bilah atas. Tampilan 3D itu sendiri gratis. Peta Anda dihamparkan di atas tanah.
+
+- **Terrain:** AWS Terrain Tiles tidak memerlukan kunci dan bisa dipakai luring untuk area yang sudah Anda unduh.
+- **Pembesaran:** menggambar bukit lebih tinggi supaya tanah lebih mudah dibaca. Angkanya tetap benar.
+- **Bangunan dan permukaan 3D:** bangunan sederhana memerlukan token Cesium ion gratis. Google Photorealistic 3D memerlukan kunci Google Maps Platform milik Anda sendiri, dan Google menagih Anda atas pemakaiannya.
+- **Anggaran sesi Google bulanan saya:** MavCraft memperingatkan Anda saat Anda sudah memakai 80 % darinya.
+
+Kunci disimpan di keychain komputer ini.
+
+</Showcase>
+
+Untuk mendapatkan token Cesium ion, buat akun di [ion.cesium.com](https://ion.cesium.com), buka **Access Tokens**, lalu salin token default.
+
+## Penglihatan sintetis {#synthetic-vision}
+
+<Showcase image="/img/mavcraft/settings/map-synth.webp" alt="Bagian Penglihatan sintetis: Medan di balik HUD aktif, Tampilkan tampilan medan, sudut pandang Sesuai HUD, kemiringan kamera Tetap, jalur misi dan kendaraan lain aktif">
+
+Menampilkan medan di depan seperti dilihat dari kendaraan.
+
+- **Medan di balik HUD:** dipakai saat tidak ada video di bawah HUD.
+- **Tampilkan tampilan medan:** membuka medan seolah-olah itu kamera.
+- **Sudut pandang** dan **Kemiringan kamera:** atur sesuai kamera asli Anda, supaya kedua gambar cocok.
+- **Jalur misi** dan **Kendaraan lain dan lalu lintas:** menggambarnya di gambar medan.
+
+</Showcase>
+
+Penglihatan sintetis adalah alat bantu, bukan sensor. Ia tidak menampilkan pohon, crane, atau kabel listrik.
+
+## Peta luring {#offline-maps}
+
+<Showcase image="/img/mavcraft/settings/map-offline.webp" alt="Bagian Peta luring: cache penelusuran, Beri arsir area yang belum tersimpan Luring, dan tombol Tambah area, Impor, dan Ekspor" reverse>
+
+Unduh area di rumah, lalu terbang tanpa internet.
+
+1. Pilih penyedia yang mengizinkan unduhan, misalnya Kartverket, USGS, atau server tile Anda sendiri.
+2. Klik **Tambah area** lalu gambar area di peta.
+3. Atur **Tingkat zoom**. Angka yang lebih tinggi memberi detail lebih banyak dan unduhan lebih besar. Klik **Unduh**.
+
+**Beri arsir area yang belum tersimpan** menggambar pola di bagian peta yang akan kosong tanpa internet. **Impor** membuka file MBTiles atau paket tile dari komputer lain. **Ekspor** menyimpannya.
+
+</Showcase>
+
+## Kunci API {#api-keys}
+
+<Showcase image="/img/mavcraft/settings/map-tokens.webp" alt="Bagian Kunci API dengan kolom kosong untuk Mapbox, Esri, MapTiler, dan VWorld">
+
+Tempel kunci untuk penyedia yang ingin Anda pakai, lalu pilih di bawah **Penyedia**. Kunci tetap berada di komputer ini.
+
+- **Mapbox:** [account.mapbox.com](https://account.mapbox.com) › **Tokens**. Pakai token publik yang dimulai dengan `pk.`
+- **Esri:** kunci API dari [ArcGIS Location Platform](https://location.arcgis.com).
+- **MapTiler:** [cloud.maptiler.com](https://cloud.maptiler.com) › **API keys**.
+- **VWorld:** [vworld.kr](https://www.vworld.kr).
+
+</Showcase>
+
+## Gaya Mapbox {#mapbox-style}
+
+<Showcase image="/img/mavcraft/settings/map-mapbox.webp" alt="Bagian gaya Mapbox dengan kolom Account dan Style" reverse>
+
+Pakai peta yang sudah Anda buat di Mapbox Studio. Di Studio, buka menu **Share** pada gaya itu dan lihat URL gayanya. URL itu berisi kedua nilai:
+
+```text
+mapbox://styles/<account>/<style>
+```
+
+Lalu pilih Mapbox sebagai penyedia dan **Kustom** sebagai jenisnya.
+
+</Showcase>
+
+## Server tile kustom {#custom-tile-server}
+
+<Showcase image="/img/mavcraft/settings/map-custom.webp" alt="Bagian Server tile kustom dengan kolom URL, kolom atribusi, dan tombol Pakai tile kustom">
+
+Ketik alamat server tile Anda sendiri lalu klik **Pakai tile kustom**.
+
+- `{z}`, `{x}`, dan `{y}` adalah tingkat zoom, kolom, dan baris.
+- `{-y}` untuk server yang menghitung baris dari bawah (TMS).
+- `{s}` untuk server dengan subdomain a, b, dan c.
+
+</Showcase>
+
+```text title="Contoh"
+https://tiles.example.com/{z}/{x}/{y}.png
+http://192.168.1.10:8080/styles/basic/{z}/{x}/{y}.png
+https://{s}.tiles.example.com/{z}/{x}/{-y}.png
+```
+
+## Cache tile {#tile-cache}
+
+<Showcase image="/img/mavcraft/settings/map-cache.webp" alt="Bagian Cache tile: Cache disk maks 1024 MB dan Cache memori maks 128 MB" reverse>
+
+Berapa banyak ruang yang boleh dipakai tile peta saat Anda menjelajah. Area luring yang sudah Anda unduh tidak dihitung, dan tidak pernah dihapus oleh batas ini.
+
+</Showcase>

@@ -1,0 +1,145 @@
+---
+title: "Lähetä dronen video suorana YouTubeen, Twitchiin tai Facebookiin MavCraft GCS:llä"
+description: "Mistä löydät YouTuben suoratoiston avaimen, mihin liität sen MavCraft GCS:ssä ja miten lähetät suorana HUD:n kanssa. Myös Twitch, Facebook, mikä tahansa RTMP-palvelin ja SRT."
+sidebar_position: 1
+sidebar_label: "Lähetä suorana"
+---
+
+# Lähetä suorana
+
+**Lähetä suorana** lähettää dronen videon HUD:n kanssa suoraan MavCraftista YouTubeen, Twitchiin, Facebookiin, omalle palvelimellesi tai lähetysvastaanottimeen. Et tarvitse OBS:ää tai muuta ohjelmaa.
+
+Avaa oikeasta reunasta **Video**-välilehti ja avaa sen osio **Lähetä suorana**.
+
+## Lähetä YouTubeen {#youtube}
+
+Tarvitset yhden asian YouTubesta: **suoratoiston avaimen**. Se kertoo YouTubelle, mihin kanavaan video kuuluu.
+
+### 1. Kopioi suoratoiston avain {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Missä suoratoiston avain on YouTube Studiossa." />
+
+1. MavCraftissa napsauta osion **Lähetä suorana** kohdassa **Avaa YouTube Studio** ja kirjaudu kanavallesi.
+2. Napsauta oikeassa yläkulmassa **Luo** ja sitten **Lähetä suorana**.
+3. Napsauta vasemmalla olevasta valikosta **Virta**. Ensimmäisellä kerralla napsauta **Luo virta** ja anna sille nimi.
+4. Napsauta **Suoratoiston avain** -kohdan vieressä **Kopioi**.
+
+Sivulla ei tarvita suoratoiston osoitetta. MavCraft tuntee jo YouTuben osoitteen ja lähettää videon salattuna.
+
+:::note Ensimmäinen kerta tällä kanavalla?
+YouTube voi kestää **jopa 24 tuntia** ennen kuin suoratoisto on käytössä kanavalla, ja kanava on vahvistettava. Tee tämä päivää ennen, kun tarvitset sitä. Katso [Aloita suoratoisto](https://support.google.com/youtube/answer/2474026) YouTuben ohjeesta.
+:::
+
+### 2. Liitä se MavCraftiin ja lähetä suorana {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Lähetä suorana -osio viidellä numeroidulla merkillä: Lähetä kohteeseen asetettuna YouTube, Suoratoiston avain -kenttä täynnä pisteitä, Lähetä asetettuna Video + HUD, bittinopeus ja oranssi painike Lähetä suorana">
+
+1. Aseta **Lähetä kohteeseen** arvoon **YouTube**.
+2. Liitä avain kenttään **Suoratoiston avain** ja paina **Enter**. Se tallennetaan tämän tietokoneen avainnippuun, joten teet tämän vain kerran.
+3. Valitse, mitä lähetetään kohdassa **Lähetä**. **Video + HUD** on tavallisin valinta.
+4. Pidä koko ja bittinopeus ennallaan, kun kokeilet ensimmäistä kertaa. Katso [Kuvanlaatu](#quality).
+5. Napsauta **Lähetä suorana**.
+
+</Showcase>
+
+### 3. Tarkista, että lähetys on käynnissä {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Lähetä suorana -osion alareuna suoratoiston aikana: painike Lopeta lähetys ja rivi, jossa on punainen piste, Live, 1280×720, 30 fps, 4,1 Mbit/s, GPU-koodain ja ääni päällä" reverse>
+
+Rivi painikkeen alla näyttää **Live**, kun YouTube on hyväksynyt videon. Tämä kestää muutaman sekunnin.
+
+Punainen **LIVE**-siru ja lähetysaika pysyvät yläpalkissa jokaisella sivulla, joten unohdat varmasti, että lähetys on päällä. Napsauta sitä palataksesi näihin asetuksiin.
+
+![Lähetysaika näkyvänä LIVE-sirussa yläpalkissa](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio näyttää kuvan muutaman sekunnin päästä. Jos **automaattinen käynnistys** on pois päältä suoratoistollasi, paina myös **Lähetä suorana** YouTube Studiossa.
+
+Kun olet valmis, napsauta MavCraftissa **Lopeta lähetys**.
+
+:::tip Kokeile ensin yksityisesti
+Aseta suoratoisto YouTube Studiossa tilaan **Yksityinen** tai **Linkillä näkyvä** ennen kokeilua. Katsojat näkevät kaiken, mitä HUD näyttää.
+:::
+
+:::warning Pidä suoratoiston avain salassa
+Jokainen, jolla on avaimesi, voi lähettää kanavallesi. MavCraft ei koskaan näytä tallennettua avainta, eikä sitä kirjoiteta asetustiedostoihin tai lokeihin. Jos avain on vuotanut, esimerkiksi kuvakaappauksessa, napsauta sen vieressä YouTube Studiossa **Palauta** ja liitä uusi avain MavCraftiin.
+:::
+
+## Twitch, Facebook ja muut RTMP-palvelimet {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Lähetä suorana -osio, jossa Lähetä kohteeseen on asetettuna RTMP, palvelimen osoite alkaa rtmps://live.example.com/app ja suoratoiston avain näkyy pisteinä">
+
+1. Aseta **Lähetä kohteeseen** arvoon **RTMP**.
+2. Kirjoita **Palvelin**-osoite alla olevasta taulukosta.
+3. Liitä **Suoratoiston avain** ja paina **Enter**.
+4. Napsauta **Lähetä suorana**.
+
+Jos sait yhden pitkän osoitteen, jonka lopussa on avain, liitä koko osoite kenttään **Palvelin**. MavCraft siirtää avaimen omaan kenttäänsä.
+
+</Showcase>
+
+| Palvelu | Palvelin | Mistä avain löytyy |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboardin kohdassa Settings › Stream, **Primary Stream key** |
+| Facebook | **Server URL**, joka näkyy avaimen vieressä | Live Producer › Streaming software |
+| Vimeo, Wowza ja muut | RTMP- tai RTMPS-osoite tapahtuman asetuksissa | Sama sivu |
+| Oma MediaMTX- tai nginx-rtmp-palvelin | `rtmp://192.168.1.10/live` | Mikä tahansa nimi, esimerkiksi `drone` |
+
+Valitse osoite, joka alkaa `rtmps://`, kun palvelu tarjoaa sellaisen. Video on silloin salattu matkalla.
+
+## SRT komentokeskukselle tai lähettäjälle {#srt}
+
+SRT lähettää kadonneen videon uudelleen, joten se selviytyy heikosta verkosta paremmin kuin RTMP. Käytä sitä, kun vastaanottaja pyytää sitä.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Lähetä suorana -osio, jossa Lähetä kohteeseen on asetettuna SRT, palvelin 203.0.113.5:9000, suoratoiston tunnus ja salalause pisteinä sekä viive 200 ms" reverse>
+
+1. Aseta **Lähetä kohteeseen** arvoon **SRT**.
+2. Kirjoita **Palvelin**-kenttään vastaanottajan isäntä ja portti, esimerkiksi `203.0.113.5:9000`.
+3. Täytä **Suoratoiston tunnus** ja **Salalause**, jos sait ne. Salalauseessa on 10–79 merkkiä, ja se salaa suoratoiston.
+4. Aseta **Viive**. Käytä noin nelinkertaista kierrosaikaa vastaanottajaan, ja enemmän heikossa verkossa. 200 ms on hyvä lähtökohta.
+5. Napsauta **Lähetä suorana**.
+
+</Showcase>
+
+Voit myös liittää koko SRT-osoitteen kenttään **Palvelin**. MavCraft täyttää muut kentät siitä:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Kokeile omassa verkossasi [MediaMTX](https://mediamtx.org):llä: käytä palvelinta `192.168.1.10:8890` ja suoratoiston tunnusta `publish:drone`. Avaa sitten selaimessa osoite `http://192.168.1.10:8888/drone` katsoaksesi kuvan.
+
+## Kuvanlaatu {#quality}
+
+| Internet-yhteytesi | Koko | Kuvataajuus | Bittinopeus |
+| --- | --- | --- | --- |
+| Heikko 4G, lähetysnopeus noin 3 Mbit/s | 480p | 25 | 1500 kbit/s |
+| Normaali 4G tai 5G, lähetysnopeus 6 Mbit/s tai enemmän | 720p | 30 | 4000 kbit/s (oletus) |
+| Nopea, lähetysnopeus 12 Mbit/s tai enemmän | 1080p | 30 | 8000 kbit/s |
+
+Nämä ovat hyviä lähtökohtia. Lähetysnopeutesi kannattaa olla noin puolitoistakertainen bittinopeuteen verrattuna, koska yhteys ei ole koskaan tasainen. YouTubella on oma luettelonsa [suositelluista bittinopeuksista](https://support.google.com/youtube/answer/2853702).
+
+- **Lähetä:** **Video + HUD** piirtää mittarit videon päälle. **Vain HUD** lähettää mittarit ilman kameran kuvaa. **Vain video** välittää kameran oman virran sellaisenaan, ja se kuluttaa lähes ei lainkaan prosessoria.
+- **HUD:** **Täysi** tai **Minimi** mittarit suoratoistossa. Tämä ei muuta omaa näyttöäsi.
+- **Ääni:** lähettää päävideon äänen, vaikka omat kaiuttimesi olisivat pois päältä. Voit vaihtaa sen suorankin aikana.
+
+Muut asetukset ovat lukittuina, kun olet suorana. Lopeta lähetys, jos haluat muuttaa niitä.
+
+## Jos se ei toimi {#troubleshooting}
+
+| Viesti | Mitä tehdä |
+| --- | --- |
+| **Odotetaan videota** | Päävideo ei vielä toistu. Aloita se kohdassa [Video › Lähde](./video.mdx#source). |
+| **Palvelin hylkäsi lähetyksen. Tarkista suoratoiston avain** | Kopioi avain uudelleen. Varmista, että se on tälle kanavalle tehty eikä sitä ole palautettu. |
+| **Palvelin sulkee yhteyden jatkuvasti** | Avain on väärä, tai suoratoisto ei ole vielä käytössä kanavalla. |
+| **Palvelimen nimeä ei löydy** tai **Palvelimeen ei saada yhteyttä** | Tarkista palvelimen osoite ja tämän tietokoneen internet-yhteys. Jotkin yritysverkot estävät portin 1935 (RTMP). Kokeile `rtmps://`-osoitetta. |
+| **Internet-yhteys ei pysy perässä** | Laske **Bittinopeutta**, sitten **Kokoa**. |
+| **Tämä tietokone ei ehdi piirtää suoratoistoa tarpeeksi nopeasti** | Laske **Kokoa** tai **Kuvataajuutta**, tai käytä **Vain video** -vaihtoehtoa. |
+| **Vastaanottaja ei vastaa** (SRT) | Tarkista osoite, ja että vastaanotin on käynnissä ja kuuntelee sitä UDP-porttia. |
+| **Väärä salalause, tai vain toinen osapuoli käyttää salalausetta** (SRT) | Kirjoita sama salalause molemmille puolille, tai jätä se tyhjäksi molemmilta. |
+| **Yhdistetään uudelleen** | Yhteys katkesi. MavCraft yrittää itse uudelleen. |
+
+Kun lähetät [demoa](../connections.mdx#demo), HUD-merkintänä on **DEMO**, joten kukaan ei luule sitä oikeaksi lennoksi.
+
+Jos haluat lähettää kuvan omassa verkossasi olevalle ohjelmalle, katso [HUD-ulostulo](./hud-output.mdx).

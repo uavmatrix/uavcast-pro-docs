@@ -1,0 +1,46 @@
+---
+title: "Vizualizarea simplificată din Fleet Manager pentru telefon, pe teren"
+sidebar_label: "Vizualizare simplificată"
+description: "Vizualizarea simplificată este ecranul de control pentru telefon din Fleet Manager: lista flotei, bateria, GPS-ul și altitudinea în timp real, modurile de zbor și pornirea, pauza și RTL-ul misiunii."
+sidebar_position: 13
+---
+
+# Vizualizarea simplificată
+
+**Control simplificat** este o versiune a Fleet Manager potrivită pentru telefon, folosită pe teren: butoane mari, doar esențialul și actualizări în timp real prin datele mobile.
+
+## Deschiderea vizualizării simplificate {#open-lite-view}
+
+Pe telefon, conectați-vă în Fleet Manager, deschideți meniul și selectați **Flotă → Vizualizare simplificată**. Puteți merge direct și la `https://fleet-manager.uavmatrix.com/lite`. Adăugați pagina pe ecranul principal pentru acces dintr-o atingere.
+
+## Lista flotei {#fleet-list}
+
+Lista arată fiecare dronă cu starea și bateria (portocaliu sub 40 %, roșu sub 20 %), indicatorul **Actualizări live active** și numărul **n online / n în total**. Atingeți o dronă ca să deschideți ecranul ei de control.
+
+<Screenshot id="fleet-manager/lite" alt="Lista flotei din vizualizarea simplificată pe un telefon, cu mai multe drone, stare și baterie" caption="Vizualizarea simplificată pe un telefon de 390 × 844: lista flotei cu 33 online / 46 în total, modul de zbor și bateria fiecărei drone." />
+
+## Ecranul dronei {#drone-screen}
+
+- Bannere pentru **Vehicul armat** și **Failsafe activ**.
+- Carduri pentru **Baterie**, **GPS**, **Altitudine** și **Viteză**.
+- **ID dispozitiv**, **Organizație**, **Poziție** și **Vezi toate detaliile** (deschide pagina completă a dronei).
+
+<Screenshot id="fleet-manager/lite--drone" alt="Ecranul dronei în vizualizarea simplificată, cu bannerul de armare, cardurile de stare și butoanele de control" caption="Vizualizarea simplificată pentru o dronă armată în AUTO: bannerul Vehicul armat, cardurile Baterie, GPS, Altitudine și Viteză, și comenzile pentru mod și misiune." />
+
+### Starea de siguranță {#safety-status}
+
+Vizualizarea simplificată arată **ARMAT** (*Motoare active - fiți atenți*) sau **DEZARMAT** (*Vă puteți apropia în siguranță*), dar nu are buton de armare sau dezarmare: **Din motive de siguranță, armarea/dezarmarea trebuie efectuată din stația de control de la sol (QGC, Mission Planner).**
+
+### Modul de zbor (Proprietar și Administrator) {#flight-mode-owner-and-admin}
+
+**Acces rapid** arată modurile folosite cel mai des pentru tipul vehiculului, iar **Toate modurile** lista completă. Modurile sigure se schimbă după o confirmare simplă; modurile de navigație și cele periculoase cer **Treceți la *MOD*?** cu o verificare mai strictă, ca în [panoul de control](./fleet/remote-control.mdx#flight-mode).
+
+### Controlul misiunii (Proprietar și Administrator) {#mission-control-owner-and-admin}
+
+Pentru o misiune deja încărcată pe dronă:
+
+- **Pornește** / **Reia**, **Pauză**, **RTL** și **Oprește**, fiecare cu confirmare. Roverele folosesc HOLD în loc de LOITER pentru a pune pe pauză și a opri.
+- **Salt la un punct de traseu**: alegeți numărul cu − și +, apoi **Salt la WP n**. **În prezent la punctul de traseu n** arată progresul.
+- **Reîncarcă datele misiunii** reîncarcă misiunea de pe dronă.
+
+Dacă drona nu are misiune, apare **Nicio misiune încărcată**. Mai întâi încărcați una din [Misiuni](./missions.mdx), de pe calculator.

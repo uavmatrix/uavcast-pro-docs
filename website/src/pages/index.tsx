@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import {useImage} from '@site/src/hooks/useImage';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Translate, {translate} from '@docusaurus/Translate';
 import Layout from '@theme/Layout';
@@ -62,9 +63,9 @@ function Hero() {
   const uavcast = resolve(['/uavcast-pro/'], {areaFallback: 'uavcast-pro'});
   const fleet = resolve(['/fleet-manager/'], {areaFallback: 'fleet-manager'});
   const img = {
-    uavcast: useBaseUrl('/img/home/uavcast-pro.webp'),
-    mavcraft: useBaseUrl('/img/home/mavcraft.webp'),
-    fleet: useBaseUrl('/img/home/fleet-manager.webp'),
+    uavcast: useImage('/img/home/uavcast-pro.webp'),
+    mavcraft: useImage('/img/home/mavcraft.webp'),
+    fleet: useImage('/img/home/fleet-manager.webp'),
   };
   const uavcastLinks: CardLink[] = [
     ...useResolved(PRODUCT_LINKS.uavcast.slice(0, 2)).map((l) => ({key: l.id, label: l.label, href: l.href})),

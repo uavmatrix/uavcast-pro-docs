@@ -1,0 +1,94 @@
+---
+title: "Réglages de MavCraft GCS : chaque panneau et chaque section expliqués"
+description: "Ce que fait chaque panneau de réglages de MavCraft GCS, avec un guide illustré pour chaque section : véhicule, sorties, pré-vol, sécurité, alertes, vidéo, diffusion en direct, carte, calques et réglages de l’application."
+sidebar_label: "Panneaux de réglages"
+---
+
+# Panneaux de réglages
+
+Les réglages s’ouvrent dans des panneaux. Les panneaux du véhicule se trouvent sur le **bord droit** de la vue Vol, avec un onglet par panneau. Les panneaux de l’application se trouvent dans la **barre gauche**. Chaque réglage se trouve à trois clics au maximum.
+
+![Le panneau Véhicule ouvert à droite de la vue Vol](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Diffuser en direct" description="Diffuser sur YouTube, Twitch, Facebook ou un récepteur SRT, pas à pas." />
+  <Card href="/mavcraft/settings/video/" title="Vidéo" description="Trouver un flux, le HUD sur la vidéo, le décodage et les enregistrements." />
+  <Card href="/mavcraft/settings/hud-output/" title="Sortie HUD" description="Envoyer la vidéo avec le HUD vers OBS, VLC ou une autre station au sol." />
+  <Card href="/mavcraft/settings/vehicle/" title="Véhicule, Sorties et Pré-vol" description="Armer, changer de mode, déplacer les servos et les relais, et la liste de contrôle." />
+  <Card href="/mavcraft/settings/safety/" title="Sécurité" description="Ce que fait le véhicule en cas de batterie faible ou de liaison perdue, et la géofence." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Alertes" description="Fenêtres, voix, niveaux d’avertissement et vos propres règles." />
+  <Card href="/mavcraft/settings/map/" title="Carte" description="Fournisseurs de cartes, vue 3D, cartes hors ligne et clés d’API." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Calques de carte" description="Espace aérien, météo, trafic aérien, étiquettes et lignes de direction." />
+  <Card href="/mavcraft/settings/app/" title="Application, Journaux et Aide" description="Thème, langue, unités, mises à jour, journaux de vol et diagnostics." />
+</CardGrid>
+
+## Utiliser un panneau {#using-a-drawer}
+
+- **Ouvrez** un panneau en cliquant sur son onglet. Cliquez de nouveau sur l’onglet, ou appuyez sur **ESC**, pour le fermer. Un clic en dehors d’un panneau non épinglé le ferme aussi.
+- **Épinglez** un panneau avec l’icône de broche, pour qu’il reste ouvert pendant que vous utilisez la carte.
+- **Redimensionnez** un panneau en faisant glisser son bord intérieur. Double-cliquez sur le bord pour rétablir sa largeur.
+- **Tout réduire** ou **Tout développer** les sections avec les deux icônes en haut d’un panneau de réglages.
+- **Lire la suite** dans une section ouverte ouvre le guide de cette section dans votre navigateur.
+- Un avertissement dans un panneau est listé en haut, avec un bouton vers le panneau qui le corrige.
+
+:::tip
+Appuyez sur **Ctrl+K** (**⌘K** sur un Mac) et tapez ce que vous cherchez. La recherche trouve les réglages par leur nom, et ouvre le bon panneau et la bonne section.
+:::
+
+## Véhicule {#vehicle}
+
+L’onglet **Véhicule** concerne le véhicule devant vous : armer, décoller, revenir, atterrir et changer le mode de vol, contrôler son état de santé et ouvrir les pages de configuration. Voir [Véhicule](./vehicle.mdx).
+
+## Sorties {#outputs}
+
+L’onglet **Sorties** déplace les servos et commute les relais à la main, pour une pince, une lumière ou un déclencheur de caméra. Voir [Sorties](./vehicle.mdx#outputs).
+
+## Pré-vol {#preflight}
+
+L’onglet **Pré-vol** affiche la liste de contrôle avant le vol, avec des contrôles que MavCraft fait pour vous et des contrôles que vous cochez vous-même. Voir [Pré-vol](./vehicle.mdx#preflight).
+
+## Sécurité {#safety}
+
+L’onglet **Sécurité** règle les failsafes : ce que fait le véhicule quand la batterie est faible, quand la radio ou la station au sol est perdue, ou quand il atteint la géofence. Voir [Sécurité](./safety.mdx).
+
+## Alertes {#messages-and-alerts}
+
+L’onglet **Alertes** règle la façon dont vous êtes prévenu des problèmes : fenêtres, voix, niveaux d’avertissement et vos propres règles. Voir [Alertes](./messages-and-alerts.mdx).
+
+## Vidéo {#video}
+
+L’onglet **Vidéo** règle d’où vient la vidéo, comment elle s’affiche, s’enregistre et est transmise.
+
+- [Vidéo](./video.mdx) : la source, le HUD sur la vidéo, le décodage et les enregistrements.
+- [Diffuser en direct](./go-live.mdx) : diffuser sur YouTube, Twitch, Facebook ou un récepteur SRT.
+- [Sortie HUD](./hud-output.mdx) : envoyer la vidéo avec le HUD vers d’autres programmes.
+
+## Carte {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Le panneau Carte avec ses sections fermées" reverse>
+
+L’onglet **Carte** contrôle la carte et ce qui est dessiné dessus.
+
+- [Carte](./map.mdx) : fournisseur, vue 3D, vision synthétique, cartes hors ligne, clés d’API et cache des tuiles.
+- [Calques de carte](./map-overlays.mdx) : espace aérien, météo, bandeau de télémétrie, lignes de direction, étiquettes, trafic aérien, valeurs de planification par défaut et encadré d’information du curseur.
+
+</Showcase>
+
+## Statut {#status}
+
+L’onglet **Statut** liste chaque valeur en direct envoyée par le véhicule. Mettez une valeur en favori pour l’ajouter à un gadget **Valeurs rapides**, ou ajoutez-la depuis le gadget lui-même. Voir [Gadgets](../gadgets.mdx#quick-values).
+
+## Partager {#share}
+
+L’onglet **Partager** crée un lien web privé et chiffré de bout en bout vers cette carte et les véhicules que vous choisissez. Toute personne qui a le lien peut regarder dans un navigateur, et personne qui regarde ne peut rien commander. Vous choisissez le titre, les véhicules, ce qu’il faut partager, la qualité vidéo, la durée du lien et le nombre de personnes qui peuvent regarder.
+
+Voir [Lien de partage et confidentialité](../share.mdx) pour savoir comment cela fonctionne, et ce qui est stocké ou non.
+
+## Panneaux de l’application {#app-drawers}
+
+La barre gauche contient les panneaux de toute l’application.
+
+- **Connexions :** ouvert depuis la pastille de liaison dans la barre supérieure. Voir [Connexions](../connections.mdx).
+- **Journaux :** les journaux de vol de cet ordinateur, avec la relecture. Voir [Journaux](./app.mdx#logs).
+- **Application :** thème, langue, unités, extensions, mises à jour et l’[assistant IA](../ai-assistant.mdx). Voir [Application](./app.mdx).
+- **Aide :** diagnostics pour le support, liens et raccourcis. Voir [Aide](./app.mdx#help).

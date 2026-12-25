@@ -1,0 +1,145 @@
+---
+title: "Phát video drone trực tiếp lên YouTube, Twitch hoặc Facebook với MavCraft GCS"
+description: "Lấy khóa luồng YouTube ở đâu, dán vào MavCraft GCS ở đâu, và cách phát trực tiếp kèm HUD trên video. Cũng có Twitch, Facebook, mọi máy chủ RTMP và SRT."
+sidebar_position: 1
+sidebar_label: "Phát trực tiếp"
+---
+
+# Phát trực tiếp
+
+**Phát trực tiếp** gửi video của drone, có HUD vẽ đè lên, thẳng từ MavCraft tới YouTube, Twitch, Facebook, máy chủ riêng của bạn hoặc máy thu phát sóng. Bạn không cần OBS hay chương trình nào khác.
+
+Mở thẻ **Video** ở mép phải và mở mục **Phát trực tiếp**.
+
+## Phát lên YouTube {#youtube}
+
+Bạn cần một thứ từ YouTube: **khóa luồng** của bạn. Khóa này cho YouTube biết video thuộc kênh nào.
+
+### 1. Sao chép khóa luồng {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Vị trí khóa luồng trong YouTube Studio." />
+
+1. Trong MavCraft, nhấp **Mở YouTube Studio** ở mục Phát trực tiếp, rồi đăng nhập vào kênh của bạn.
+2. Nhấp **Tạo** ở góc trên bên phải, rồi **Phát trực tiếp**.
+3. Nhấp **Luồng** trong menu bên trái. Lần đầu, nhấp **Tạo luồng** và đặt tiêu đề cho luồng.
+4. Bên cạnh **Khóa luồng**, nhấp **Sao chép**.
+
+Bạn không cần URL luồng trên trang đó. MavCraft đã biết địa chỉ của YouTube và gửi video được mã hóa.
+
+:::note Lần đầu dùng kênh này?
+YouTube có thể mất **tối đa 24 giờ** để bật phát trực tiếp, và kênh phải được xác minh. Hãy làm việc này trước ngày cần dùng một ngày. Xem [Bắt đầu phát trực tiếp](https://support.google.com/youtube/answer/2474026) trong Trợ giúp YouTube.
+:::
+
+### 2. Dán vào MavCraft và phát trực tiếp {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Mục Phát trực tiếp với năm dấu số: Phát đến đặt là YouTube, trường Khóa luồng đã điền bằng dấu chấm, Gửi đặt là Video + HUD, bitrate, và nút Phát trực tiếp màu cam">
+
+1. Đặt **Phát đến** thành **YouTube**.
+2. Dán khóa vào **Khóa luồng** rồi nhấn **Enter**. Khóa được lưu trong keychain của máy tính này, nên bạn chỉ cần làm việc này một lần.
+3. Chọn nội dung để **Gửi**. **Video + HUD** là lựa chọn thường dùng.
+4. Lần đầu hãy giữ nguyên kích thước và bitrate. Xem [Chất lượng hình ảnh](#quality).
+5. Nhấp **Phát trực tiếp**.
+
+</Showcase>
+
+### 3. Kiểm tra bạn đang phát trực tiếp {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Phần dưới mục Phát trực tiếp khi đang phát: nút Dừng phát và một dòng có chấm đỏ, Trực tiếp, 1280×720, 30 fps, 4.1 Mbit/s, bộ mã hóa GPU, âm thanh bật" reverse>
+
+Dòng dưới nút hiện **Trực tiếp** khi YouTube đã nhận video. Việc này mất vài giây.
+
+Một chip đỏ **TRỰC TIẾP** kèm thời gian đang phát sẽ hiển thị trên thanh trên cùng ở mọi trang, để bạn không bao giờ quên rằng nó đang bật. Nhấp vào chip để quay lại các cài đặt này.
+
+![Chip TRỰC TIẾP kèm thời gian đang phát trên thanh trên cùng](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio hiện hình sau vài giây. Nếu **auto-start** tắt đối với luồng của bạn, hãy nhấn thêm **Phát trực tiếp** trong YouTube Studio.
+
+Khi xong, nhấp **Dừng phát** trong MavCraft.
+
+:::tip Thử ở chế độ riêng tư trước
+Trước khi thử, đặt luồng thành **Riêng tư** hoặc **Không công khai** trong YouTube Studio. Người xem sẽ thấy tất cả những gì HUD hiển thị.
+:::
+
+:::warning Giữ bí mật khóa luồng
+Ai có khóa của bạn đều có thể phát lên kênh của bạn. MavCraft không bao giờ hiển thị khóa đã lưu, và khóa không bao giờ được ghi vào tệp cài đặt hay nhật ký. Nếu khóa bị lộ, ví dụ trong ảnh chụp màn hình, nhấp **Đặt lại** bên cạnh khóa trong YouTube Studio rồi dán khóa mới vào MavCraft.
+:::
+
+## Twitch, Facebook và các máy chủ RTMP khác {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Mục Phát trực tiếp với Phát đến đặt là RTMP, địa chỉ máy chủ bắt đầu bằng rtmps://live.example.com/app, và khóa luồng hiện dạng dấu chấm">
+
+1. Đặt **Phát đến** thành **RTMP**.
+2. Gõ địa chỉ **Máy chủ** trong bảng bên dưới.
+3. Dán **Khóa luồng** rồi nhấn **Enter**.
+4. Nhấp **Phát trực tiếp**.
+
+Nếu bạn được cấp một địa chỉ dài với khóa ở cuối, hãy dán toàn bộ vào **Máy chủ**. MavCraft sẽ chuyển khóa sang trường riêng của nó.
+
+</Showcase>
+
+| Dịch vụ | Máy chủ | Lấy khóa ở đâu |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | **Server URL** hiện bên cạnh khóa | Live Producer › Streaming software |
+| Vimeo, Wowza và các dịch vụ khác | Địa chỉ RTMP hoặc RTMPS trong cài đặt sự kiện | Cùng trang đó |
+| Máy chủ MediaMTX hoặc nginx-rtmp của riêng bạn | `rtmp://192.168.1.10/live` | Tên bất kỳ bạn muốn, ví dụ `drone` |
+
+Chọn địa chỉ bắt đầu bằng `rtmps://` khi dịch vụ có sẵn. Khi đó video được mã hóa trên đường truyền.
+
+## SRT, cho trung tâm chỉ huy hoặc đơn vị phát sóng {#srt}
+
+SRT gửi lại phần video bị mất, nên xử lý mạng kém tốt hơn RTMP. Dùng khi máy thu yêu cầu.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Mục Phát trực tiếp với Phát đến đặt là SRT: máy chủ 203.0.113.5:9000, mã luồng và cụm mật khẩu hiện dạng dấu chấm, và độ trễ 200 ms" reverse>
+
+1. Đặt **Phát đến** thành **SRT**.
+2. Trong **Máy chủ**, gõ host và cổng của máy thu, ví dụ `203.0.113.5:9000`.
+3. Điền **Mã luồng** và **Cụm mật khẩu** nếu bạn được cấp. Cụm mật khẩu dài từ 10 đến 79 ký tự và dùng để mã hóa luồng.
+4. Đặt **Độ trễ**. Dùng khoảng bốn lần thời gian khứ hồi (RTT) tới máy thu, và cao hơn khi mạng kém. 200 ms là điểm bắt đầu tốt.
+5. Nhấp **Phát trực tiếp**.
+
+</Showcase>
+
+Bạn cũng có thể dán cả địa chỉ SRT vào **Máy chủ**. MavCraft sẽ tự điền các trường khác từ địa chỉ đó:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Để thử với [MediaMTX](https://mediamtx.org) trên mạng của bạn, dùng máy chủ `192.168.1.10:8890` và mã luồng `publish:drone`. Sau đó mở `http://192.168.1.10:8888/drone` trên trình duyệt để xem.
+
+## Chất lượng hình ảnh {#quality}
+
+| Kết nối internet của bạn | Kích thước | Tốc độ khung hình | Bitrate |
+| --- | --- | --- | --- |
+| 4G yếu, khoảng 3 Mbit/s tải lên | 480p | 25 | 1500 kbit/s |
+| 4G hoặc 5G thường, từ 6 Mbit/s tải lên trở lên | 720p | 30 | 4000 kbit/s (mặc định) |
+| Nhanh, từ 12 Mbit/s tải lên trở lên | 1080p | 30 | 8000 kbit/s |
+
+Đây là các điểm khởi đầu tốt. Tốc độ tải lên của bạn nên gấp khoảng một rưỡi bitrate, vì kết nối không bao giờ ổn định. YouTube có danh sách [bitrate khuyến nghị](https://support.google.com/youtube/answer/2853702) riêng.
+
+- **Gửi:** **Video + HUD** vẽ các đồng hồ đo lên video. **Chỉ HUD** gửi các đồng hồ đo mà không có hình camera. **Chỉ video** chuyển tiếp luồng của chính camera như cũ, gần như không tốn CPU.
+- **HUD:** **Đầy đủ** hoặc **Tối giản** các đồng hồ đo trong luồng. Việc này không đổi màn hình của bạn.
+- **Âm thanh:** gửi âm thanh của video chính, ngay cả khi loa của bạn đang tắt. Bạn có thể bật tắt khi đang phát trực tiếp.
+
+Các cài đặt khác bị khóa khi đang phát trực tiếp. Dừng luồng để đổi chúng.
+
+## Khi không hoạt động {#troubleshooting}
+
+| Thông báo | Cách xử lý |
+| --- | --- |
+| **Đang chờ video** | Video chính chưa phát. Bật video trong [Video › Nguồn](./video.mdx#source). |
+| **Máy chủ từ chối luồng. Hãy kiểm tra khóa luồng** | Sao chép lại khóa. Đảm bảo đó là khóa của kênh này và khóa chưa bị đặt lại. |
+| **Máy chủ liên tục đóng kết nối** | Khóa sai, hoặc kênh chưa bật phát trực tiếp. |
+| **Không tìm thấy tên máy chủ** hoặc **Không kết nối được tới máy chủ** | Kiểm tra địa chỉ máy chủ và kết nối internet của máy tính này. Một số mạng công ty chặn cổng 1935 (RTMP). Thử địa chỉ `rtmps://`. |
+| **Kết nối internet không theo kịp** | Giảm **Bitrate**, rồi giảm **Kích thước**. |
+| **Máy tính này không xử lý luồng đủ nhanh** | Giảm **Kích thước** hoặc **Tốc độ khung hình**, hoặc dùng **Chỉ video**. |
+| **Máy thu không phản hồi** (SRT) | Kiểm tra địa chỉ, và kiểm tra máy thu đang chạy và lắng nghe trên cổng UDP đó. |
+| **Sai cụm mật khẩu, hoặc chỉ một bên dùng cụm mật khẩu** (SRT) | Gõ cùng một cụm mật khẩu ở cả hai bên, hoặc để trống ở cả hai bên. |
+| **Đang kết nối lại** | Kết nối đã bị mất. MavCraft tự động thử lại. |
+
+Khi bạn phát [bản demo](../connections.mdx#demo), HUD có đóng dấu **DEMO**, để không ai nhầm đó là chuyến bay thật.
+
+Để gửi hình tới một chương trình trong mạng của bạn, xem [Đầu ra HUD](./hud-output.mdx).

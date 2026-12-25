@@ -1,0 +1,91 @@
+---
+title: "Chybí MAVLink heartbeat od řídicí jednotky"
+sidebar_label: "Chybí heartbeat MAVLink"
+description: "UAVcast-Pro zobrazuje Žádný heartbeat nebo Čeká se na zařízení? Zkontrolujte USB kabel, zapojení TELEM, protokol SERIAL a přenosovou rychlost, pak použijte Automaticky zjistit."
+sidebar_position: 4
+---
+
+# Chybí MAVLink heartbeat od řídicí jednotky
+
+Stránka **Řídicí jednotka → Připojení** ukazuje **Žádný heartbeat**, **Čeká se na zařízení**, **Zjišťuje se přenosová rychlost** nebo **Hledání** a řádek **Řídicí jednotka** na přehledu se nikdy nezezelená. UAVcast-Pro řídicí jednotku zatím neslyší.
+
+Stránka má živou **Kontrolu spojení**, která testuje každý krok jednou za sekundu a vysvětlí první problém, který najde. Přečtěte si ji nejdřív: bývá rychlejší než tato stránka.
+
+<Screenshot id="uavcast-pro/flight-controller--connection-check" alt="Karta Kontrola spojení se čtyřmi řádky: řídicí jednotka připojena, čitelná data řídicí jednotky, řídicí jednotka odpovídá a posílá do pozemní stanice" caption="Kontrola spojení na funkčním spojení: všechny čtyři kroky procházejí. Když spojení selže, první neúspěšný krok je označen a vysvětlen." />
+
+<SymptomTable rows={[
+  {symptom: 'Čeká se na zařízení, nebo Řídicí jednotka připojena: Nerozpoznáno', cause: 'Žádný datový kabel, nebo deska není napájena', start: '#check-1'},
+  {symptom: 'Signál na vodiči, ale žádná čitelná data', cause: 'Špatná přenosová rychlost, prohozené TX/RX, nebo port není nastaven na MAVLink', start: '#check-2'},
+  {symptom: 'Čitelná data řídicí jednotky ukazují vysoké procento poškozených', cause: 'Volný nebo dlouhý vodič, chybějící zem, nebo elektrický šum', start: '#check-3'},
+  {symptom: 'Port je hlášen jako používaný jiným programem', cause: 'Sériový port drží jiný program', start: '#check-4'},
+  {symptom: 'Stav Vypnuto nebo Spojení zastaveno', cause: 'Spojení je vypnuté', start: '#check-5'},
+]} />
+
+## Kontrola 1: Je řídicí jednotka vůbec vidět? {/* #check-1 */}
+
+**Přes USB:**
+
+<Steps>
+
+1. Ujistěte se, že řídicí jednotka má napájení a její USB kabel vede do palubního počítače.
+2. Zkuste jiný kabel. Mnoho USB kabelů slouží jen k nabíjení a žádná data nepřenáší. Pokud deska svítí, ale **Řídicí jednotka připojena** hlásí **Nerozpoznáno**, bývá příčinou kabel.
+3. V **Typ spojení** vyberte **USB** a nechte **Port** na **Automaticky**. Automatický režim řídicí jednotku najde a sleduje ji, i když se změní číslo zařízení.
+
+</Steps>
+
+**Přes port TELEM (UART / Serial):**
+
+<Steps>
+
+1. V **Typ spojení** vyberte **UART / Serial**.
+2. Zkontrolujte zapojení: řídicí jednotka **TX → RX** na palubním počítači, **RX → TX** a **GND → GND**. Časté je chybějící zemnicí vodič.
+3. Raspberry Pi nikdy nenapájejte z portu TELEM. Napájejte ho zvlášť.
+
+</Steps>
+
+:::note Sériový port Raspberry Pi
+Instalátor zapne UART na Pi a odstraní sériovou konzoli z `cmdline.txt`. Na Pi 3, 4 nebo Zero 2 W také vypne Bluetooth, aby byl celý UART volný. Pokud jste OS nainstalovali znovu po UAVcast-Pro, spusťte instalátor znovu.
+:::
+
+## Kontrola 2: Sjednoťte nastavení portu v řídicí jednotce {/* #check-2 */}
+
+Na portu TELEM musí řídicí jednotka mluvit MAVLinkem rychlostí, na které UAVcast-Pro naslouchá. Spojení přes USB přenosovou rychlost nepoužívá.
+
+<Steps>
+
+1. Připojte řídicí jednotku přes USB k Mission Planner nebo QGroundControl.
+2. Otevřete úplný seznam parametrů a najděte sériový port, který jste zapojili: `SERIAL1` pro TELEM1, `SERIAL2` pro TELEM2.
+3. Nastavte `SERIALx_PROTOCOL` na `2` (MAVLink2). Zapište parametry a restartujte řídicí jednotku.
+4. Zapamatujte si `SERIALx_BAUD`. V UAVcast-Pro nechte **Přenosová rychlost** na **Automaticky**, nebo zvolte stejnou hodnotu.
+
+</Steps>
+
+Při **Automaticky** UAVcast-Pro zkouší rychlosti 57600, 115200, 921600, 1500000, 460800, 230400 a 500000 baudů a zapamatuje si tu, která fungovala. Při hledání ukazuje stav *Trying … baud (n of 7)*.
+
+:::tip Nechte UAVcast-Pro hledat za vás
+Stiskněte **Automaticky zjistit**. Spojení se pozastaví, UAVcast-Pro naslouchá na každém portu a každé přenosové rychlosti a pak uloží, co našel. Může to trvat až minutu. Pokud hlásí **Řídicí jednotka nenalezena**, otevřete **Zobrazit, co bylo zkoušeno** a uvidíte každý port a rychlost, které zkusil.
+:::
+
+## Kontrola 3: Poškozená data {/* #check-3 */}
+
+Pokud **Čitelná data řídicí jednotky** ukazují procento *poškozených*, data přicházejí, ale jsou poškozená. Obvykle je to volný nebo dlouhý vodič, chybějící zemnicí vodič, nebo šum od motorů a silových kabelů.
+
+- Zasuňte konektory znovu a zkraťte kabel.
+- Veďte signální vodiče dál od regulátorů ESC a kabelů baterie.
+- Zkuste nižší `SERIALx_BAUD`, například 57600 nebo 115200.
+
+## Kontrola 4: Port je používán {/* #check-4 */}
+
+Seznam **Port** označuje porty, které drží jiný program (*používá …*). Ukončete ten program, například MAVProxy nebo druhý router, který jste spustili sami, nebo vyberte jiný port.
+
+## Kontrola 5: Je spojení zapnuté? {/* #check-5 */}
+
+Nahoře na stránce musí být zapnuté **Spojení zapnuto**. Pokud stav hlásí **Spojení zastaveno**, stiskněte **Připojit**. Nastavení se použijí hned, bez restartu.
+
+## Pořád žádný heartbeat? {#still-no-heartbeat}
+
+[Stáhněte logy](./collect-logs.mdx) s vybranou položkou **Správce Mavlink**. Přiložený `diagnostics.txt` vypisuje sériová zařízení, to, kdo je drží, a události USB a napájení z jádra. Pro problémy se spojením je to přesně to, co podpora potřebuje.
+
+Jakmile řídicí jednotka ukazuje **Připojeno**, ale pozemní stanice pořád čeká, přejděte na [Žádná telemetrie v pozemní stanici](./no-telemetry-in-gcs.mdx).
+
+Související: [Připojení řídicí jednotky](../uavcast-pro/flight-controller/index.mdx) · [Hardwarové požadavky](../get-started/hardware-requirements.mdx)

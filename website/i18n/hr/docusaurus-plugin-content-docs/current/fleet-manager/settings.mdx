@@ -1,0 +1,51 @@
+---
+title: "Postavke aplikacije Fleet Manager, račun i naplata"
+sidebar_label: "Postavke"
+description: "Kartice postavki aplikacije Fleet Manager za profil, organizacije, podršku i povijest, gdje su naplata i računi te kako obrisati račun."
+sidebar_position: 14
+---
+
+# Postavke, račun i naplata
+
+Otvorite **Postavke** iz bočne trake (**Organizacija → Postavke**) ili iz korisničkog izbornika. Ima četiri kartice: **Profil**, **Organizacije**, **Podrška** i **Povijest**.
+
+## Profil {#profile}
+
+Vaše ime, e-pošta, slika i lozinka pripadaju vašem UAVmatrix računu. **Promjenama profila upravlja se preko UAVmatrix trgovine**: pod **Lozinka i sigurnost** odaberite **UAVmatrix trgovina** i promijenite ih tamo. Aplikacija Fleet Manager preuzima promjene automatski.
+
+<Screenshot id="fleet-manager/settings--profile" alt="Kartica Profil u postavkama s podacima računa, poveznicom na UAVmatrix trgovinu i opasnom zonom" caption="Postavke → Profil s retkom Lozinka i sigurnost i Opasnom zonom." />
+
+## Organizacije {#organizations}
+
+Preimenujte organizaciju, uredite opis ili (samo vlasnik) je obrišite. Pogledajte [Postavljanje organizacije](./set-up-organization.mdx#rename-or-delete-the-organization).
+
+## Podrška {#support}
+
+Vaši zahtjevi za podršku sa statusom i prekidač **Oblačić za chat s podrškom** koji prikazuje ili skriva plutajući gumb podrške. Pogledajte [Podrška i FleetBot](./support.mdx).
+
+## Povijest {#history}
+
+Čuvanje telemetrije, čišćenje i brisanje povijesti po dronu, za vlasnike i administratore. Pogledajte [Povijest leta](./map/flight-history.mdx#how-long-history-is-kept).
+
+## Naplata {#billing}
+
+Aplikacija Fleet Manager nema stranicu za naplatu. Licence, mjesta za uređaje, narudžbe i računi nalaze se u vašem računu na [uavmatrix.com](https://uavmatrix.com). Pogledajte [Licence i mjesta](./licenses.mdx).
+
+## Brisanje računa {#delete-your-account}
+
+**Profil → Opasna zona → Izbriši račun** briše vaš račun u aplikaciji Fleet Manager. Upišite `DELETE` za potvrdu.
+
+Briše se:
+
+- vaš profil i podaci računa u aplikaciji Fleet Manager
+- sva vaša članstva u organizacijama
+- sve aktivne sesije
+- misije koje ste stvorili i pozivnice koje ste poslali
+
+Unosi koje ste napravili u **Nedavnim aktivnostima** ostaju, ali bez vašeg imena.
+
+:::warning Vlasnici prvo moraju predati organizacije
+Ne možete obrisati račun dok ste vlasnik organizacije. Aplikacija Fleet Manager navodi organizacije i traži da [prenesete vlasništvo](./team/index.mdx#transfer-ownership) ili ih prvo obrišete.
+:::
+
+Brisanje računa u aplikaciji Fleet Manager ne briše vaš UAVmatrix račun u trgovini ni vaše licence. Njima upravljajte na [uavmatrix.com](https://uavmatrix.com).

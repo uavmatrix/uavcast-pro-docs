@@ -1,0 +1,60 @@
+---
+title: "Τεκμηρίωση UAVcast-Pro: κάθε σελίδα του περιβάλλοντος web"
+description: "Αναφορά για το περιβάλλον web του UAVcast-Pro: πίνακας ελέγχου, ελεγκτής πτήσης, χάρτης πτήσης, σταθμοί εδάφους, κάμερα, μόντεμ, VPN, σύζευξη με το Fleet Manager, χρήστες και ρυθμίσεις."
+sidebar_position: 1
+sidebar_label: "Επισκόπηση"
+---
+
+# UAVcast-Pro
+
+Αυτή η ενότητα εξηγεί κάθε σελίδα του περιβάλλοντος web του UAVcast-Pro, με τη σειρά της πλαϊνής γραμμής της εφαρμογής. Κάθε σελίδα λέει σε τι χρησιμεύει η οθόνη, πώς ρυθμίζεται, και περιγράφει κάθε ρύθμιση με την προεπιλογή της. Νέος στο UAVcast-Pro; Ξεκινήστε από τη [Γρήγορη εκκίνηση](../get-started/quick-start.mdx).
+
+## Λειτουργία {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Πίνακας ελέγχου" description="Υγεία του ελεγκτή πτήσης, του GPS, των συνδέσεων, του βίντεο και της ισχύος με μια ματιά." />
+  <Card href="/uavcast-pro/data-streams/" title="Ροές δεδομένων" description="Προσαρμοσμένοι ζωντανοί πίνακες για κάθε τιμή MAVLink ή αισθητήρα." />
+  <Card href="/uavcast-pro/flight-controller/" title="Ελεγκτής πτήσης" description="Σύνδεση USB ή UART με αυτόματο εντοπισμό θύρας και ταχύτητας baud, NTRIP/RTK και injectors." />
+  <Card href="/uavcast-pro/flight-map/" title="Χάρτης πτήσης" description="Ζωντανός χάρτης, HUD πιλοτηρίου, οπλισμός και αφοπλισμός, λειτουργίες πτήσης, αποστολές, ραδιοζεύξη, επιθεωρητής και ανάλυση αρχείων καταγραφής." />
+  <Card href="/uavcast-pro/ground-stations/" title="Σταθμοί εδάφους και βίντεο" description="Προορισμοί, και βήμα προς βήμα ρύθμιση για Mission Planner, QGroundControl, GStreamer, Android και VLC." />
+</CardGrid>
+
+## Συνδεσιμότητα {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Μόντεμ" description="Μόντεμ 4G/LTE τύπου HiLink και παραδοσιακά, με αυτόματο APN." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Εικονικό ιδιωτικό δίκτυο (VPN)" description="Το VPN του Fleet Manager, ή το δικό σας δίκτυο Tailscale ή ZeroTier." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Δυναμικό DNS" description="Κρατήστε ένα όνομα κεντρικού υπολογιστή να δείχνει τη δημόσια IP του drone." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Δίκτυα" description="Διεπαφές και προτεραιότητα Wi-Fi έναντι μόντεμ." />
+</CardGrid>
+
+## Μέσα {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Ρυθμίσεις κάμερας" description="Κάμερες CSI και USB, ανάλυση, bitrate, H.264 χαμηλής καθυστέρησης μέσω UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Δύο κάμερες" description="Εναλλαγή με κανάλι RC ή διπλή ροή." />
+  <Card href="/uavcast-pro/camera/audio/" title="Ήχος" description="Ήχος μικροφώνου στην προβολή και στους σταθμούς εδάφους." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Εγγραφές" description="Εγγραφή βίντεο και τηλεμετρίας στο drone, με ανασκόπηση πτήσης." />
+</CardGrid>
+
+## Διαχείριση {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Διαχείριση στόλου" description="Σύζευξη του drone με το UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Χρήστες" description="Σύνδεση διαχειριστή και χρήστες μόνο ανάγνωσης." />
+  <Card href="/uavcast-pro/application-settings/" title="Εφαρμογή" description="Θύρα, γλώσσα, αρχεία καταγραφής για υποστήριξη, αντίγραφο ασφαλείας και επαναφορά βάσης δεδομένων." />
+</CardGrid>
+
+## Θύρες με μια ματιά {#ports-at-a-glance}
+
+| Θύρα | Κατεύθυνση | Χρησιμοποιείται για |
+|---|---|---|
+| TCP 80 | Πρόγραμμα περιήγησης → drone | Περιβάλλον web (ρυθμιζόμενο) και injectors HTTP |
+| UDP 14550 | Drone → σταθμός εδάφους | Τηλεμετρία MAVLink (ανά προορισμό, ρυθμιζόμενο) |
+| UDP 5600 | Drone → σταθμός εδάφους | Βίντεο, κάμερα 1 (ανά προορισμό, ρυθμιζόμενο) |
+| UDP 5601 | Drone → σταθμός εδάφους | Βίντεο, κάμερα 2 με διπλή ροή (προεπιλογή Θύρα βίντεο + 1) |
+| UDP 5602 | Drone → σταθμός εδάφους | Ήχος (Θύρα βίντεο + 2) |
+| TCP 8889, UDP 8189 | Πρόγραμμα περιήγησης → drone | Ζωντανή προβολή (σηματοδοσία και πολυμέσα WebRTC) |
+| TCP 8883 | Drone → Fleet Manager | Σύνδεση με το Fleet Manager (MQTT μέσω TLS) |
+| TCP 2101 | Drone → διακομιστής NTRIP | Διορθώσεις RTK (θύρα του διακομιστή) |
+| UDP 14600 | Αισθητήρας → drone | Injector UDP (προεπιλογή, ρυθμιζόμενο) |

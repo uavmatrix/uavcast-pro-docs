@@ -1,0 +1,138 @@
+---
+title: "Mga drawer na Sasakyan, Mga output at Preflight sa MavCraft GCS"
+description: "I-arm ang sasakyan, lumipad, baguhin ang flight mode at suriin ang kalusugan nito sa MavCraft GCS. Igalaw ang servo at relay, patakbuhin ang RC aux function, at itakda ang preflight checklist."
+sidebar_position: 4
+sidebar_label: "Sasakyan, Mga output, Preflight"
+---
+
+# Mga drawer na Sasakyan, Mga output at Preflight
+
+Ang tatlong tab na ito sa kanang gilid ay tungkol sa sasakyang nasa harap mo.
+
+## Mga aksyon {#actions}
+
+<Showcase image="/img/mavcraft/settings/vehicle-actions.webp" alt="Ang seksyong Mga aksyon ng drawer ng Sasakyan: I-slide para i-arm, Mag-arm at lumipad 10 m, Mag-arm at simulan ang mission, RTL, Lumapag, Taas ng takeoff 10 m, at Ground speed na may button na Itakda">
+
+- **I-slide para i-arm:** i-drag ang handle hanggang sa dulo. I-slide ulit para i-disarm.
+- **Mag-arm at lumipad:** nag-a-arm at umaakyat sa **Taas ng takeoff** na itinakda mo sa ibaba ng mga button.
+- **Mag-arm at simulan ang mission:** lumilipad sa mission na nasa sasakyan.
+- **RTL** ay bumabalik sa home. **Lumapag** ay lumalapag kung nasaan ang sasakyan.
+- **Ground speed:** binabago ang bilis habang lumilipad.
+
+</Showcase>
+
+:::danger
+Puwedeng magsimula ang mga motor sa sandaling naka-arm ang sasakyan. Panatilihing malayo ang mga tao sa mga propeller, at tanggalin ang mga propeller kapag sinusubukan mo sa bench.
+:::
+
+## Mga flight mode {#flight-modes}
+
+<Showcase image="/img/mavcraft/settings/vehicle-modes.webp" alt="Ang seksyong Mga flight mode na may isang button kada mode, gaya ng Stabilize, Guided, Loiter at RTL" reverse>
+
+I-click ang isang mode para lumipat dito. Ipinapakita ng listahan ang mga mode na mayroon ang sasakyang ito. Habang naka-arm ang sasakyan, nagtatanong muna ang MavCraft bago ito lumipat sa mode na nangangailangan ng stick ng piloto.
+
+</Showcase>
+
+## Kalusugan {#health}
+
+<Showcase image="/img/mavcraft/settings/vehicle-health.webp" alt="Ang seksyong Kalusugan: RC OK, EKF variance 0.10, vibration, CPU load at link quality, na may magagandang value sa berde">
+
+- **EKF variance:** gaano kasigurado ang autopilot sa posisyon nito. Maganda ang berde. Nagbababala ang ArduPilot sa 0.8.
+- **Vibration:** sa tatlong axis, sa m/s². Manatili sa ibaba ng 30.
+- **CPU load** ng flight controller.
+- **Link:** mga mensahe kada segundo, at ilan ang nawala.
+
+</Showcase>
+
+## Setup at calibration {#setup-and-calibration}
+
+<Showcase image="/img/mavcraft/settings/vehicle-setup.webp" alt="Ang seksyong Setup at calibration na may mga button para sa bawat setup page, at I-reboot ang sasakyan" reverse>
+
+Bawat button ay nagbubukas ng page sa **Setup**, gaya ng frame, compass, radyo at motor test. Ang **I-reboot ang sasakyan** ay nagre-restart ng flight controller. Gumagana lang ito kapag naka-disarm ang sasakyan.
+
+</Showcase>
+
+## Mga output {#outputs}
+
+Ginagalaw ng tab na **Mga output** ang mga servo at binubuksan-sinasara ang mga relay nang manu-mano, para sa gripper, ilaw o camera trigger.
+
+:::warning
+Ang mga output na nagpapaandar ng motor o control surface ay puwedeng gumalaw sa sasakyan. Itinatago sila ng MavCraft hanggang i-click mo ang **+4 motor outputs**, at nagtatanong ito bago magpadala ng anuman sa mga ito o habang naka-arm ang sasakyan. Tanggalin ang mga propeller bago ka mag-test.
+:::
+
+### Servo output {#servo-outputs}
+
+<Showcase image="/img/mavcraft/settings/outputs-servos.webp" alt="Ang seksyong Servo output: isang hilera kada output na may mga button na Mababa, Gitna, Mataas at Toggle. Ang output 9 ay pinangalanang Gripper at ang output 10 ay Lights">
+
+- **Mababa**, **Gitna** at **Mataas** ay nagpapadala ng PWM value na iyon. Ang **Toggle** ay pumupunta sa Mababa o Mataas, alinman ang mas malayo.
+- I-click ang lapis para **pangalanan ang output** at itakda ang Mababa at Mataas na value nito. Nagsisimula ang mga ito sa 1100 at 1900 µs, at naka-save para sa sasakyang ito.
+- Ang ArduPilot ay nagpapahintulot lang na galawin ang mga output na hindi nakatalaga, RC passthrough, gripper o sprayer. Ang iba ay minamarkahang **ginagamit**.
+
+</Showcase>
+
+### Relay {#relays}
+
+<Showcase image="/img/mavcraft/settings/outputs-relays.webp" alt="Ang seksyong Relay na may isang relay na pinangalanang Spotlight at mga button na Off, On at Toggle" reverse>
+
+Isang hilera para sa bawat relay na naka-set up sa sasakyan. I-click ang lapis para pangalanan ang mga ito.
+
+Walang relay sa listahan? Itakda ang function at pin ng relay sa Params, halimbawa:
+
+```text
+RELAY1_FUNCTION  1
+RELAY1_PIN       54
+```
+
+</Showcase>
+
+### Mga aux function {#aux-functions}
+
+<Showcase image="/img/mavcraft/settings/outputs-aux.webp" alt="Ang seksyong Mga aux function na may mga hilera para sa Camera Trigger, Gripper, Fence Enable at Relay2 On/Off, bawat isa ay may Mababa, Gitna at Mataas">
+
+Pinapatakbo ang isa sa mga RC aux function ng ArduPilot nang walang switch sa transmitter. Pumili ng function sa listahan, saka i-click ang **Mababa**, **Gitna** o **Mataas** na parang inilipat mo ang switch. I-click ang **+** para magdagdag ng hilera. Naka-save para sa sasakyang ito ang mga hilera.
+
+</Showcase>
+
+### Output ng PX4 {#px4-outputs}
+
+<Showcase image="/img/mavcraft/settings/px4-actuators.webp" alt="Ang seksyong Offboard actuators sa PX4 na sasakyan: Actuator 1 sa MAIN 5 at Actuator 2 sa MAIN 6, may Mababa, Gitna at Mataas" reverse>
+
+Sa PX4, puwede mong galawin ang mga output na nakatakda sa **Offboard Actuator Set 1** hanggang **6**. Itakda muna ang function na iyon sa ilalim ng **Setup › Actuators**. Ipinapakita ng **Mga live na output** ang value ng bawat output sa sandaling ito.
+
+</Showcase>
+
+## Preflight {#preflight}
+
+Ipinapakita ng tab na **Preflight** ang checklist mo, na may hiwalay na listahan para sa copter, plane, VTOL at rover. Pinipili ng MavCraft ang listahang akma sa nakakonektang sasakyan. Ang counter sa itaas ay nagpapakita kung ilang item ang pumasa.
+
+### Mga tsek ng autopilot {#autopilot-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-autopilot.webp" alt="Ang seksyong Mga tsek ng autopilot: Hindi maaaring i-arm, kasama ang Compass not calibrated sa pula at link na Ayusin">
+
+Ang sinasabi mismo ng autopilot tungkol sa pag-arm. Kung hindi ito makapag-arm, nakalista rito ang bawat dahilan, at binubuksan ng **Ayusin** ang page kung saan mo ito maaayos.
+
+</Showcase>
+
+### Mga awtomatikong tsek {#automatic-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-automatic.webp" alt="Ang seksyong Awtomatiko: GPS fix, satellite, baterya, EKF at iba pang tsek na may berde, dilaw o pulang tuldok, ang value sa ngayon at ang limitasyon" reverse>
+
+Binabasa ito ng MavCraft mula sa sasakyan. Ang berde ay pumasa, ang pula ay hindi pumasa, at ang dilaw ay ibig sabihing wala pang impormasyon. Ang grey na numero sa kanan ay ang limitasyon. I-click ang lapis sa itaas ng drawer para baguhin ang mga limitasyon, o para magdagdag at magtanggal ng mga tsek.
+
+</Showcase>
+
+### Manu-manong tsek {#manual-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-manual.webp" alt="Ang seksyong Manu-manong tsek: isang listahan ng checkbox, gaya ng Naka-secure at walang sira ang mga propeller, at Nakatali pababa ang baterya">
+
+Mga bagay na ikaw lang ang nakakakita. Lagyan sila ng tsek habang naglalakad ka sa paligid ng sasakyan. Nabubura ang mga tsek pagkatapos ng bawat flight. Gamitin ang lapis para magsulat ng sarili mong item.
+
+</Showcase>
+
+### Mga opsyon {#preflight-options}
+
+<Showcase image="/img/mavcraft/settings/preflight-options.webp" alt="Ang seksyong Mga opsyon na naka-on ang Magbabala kapag nag-a-arm" reverse>
+
+Ang **Magbabala kapag nag-a-arm** ay nagtatanong muna kapag nag-slide ka para mag-arm habang may bukas pang item. Hindi nito kailanman pinipigilan ang pag-arm.
+
+</Showcase>

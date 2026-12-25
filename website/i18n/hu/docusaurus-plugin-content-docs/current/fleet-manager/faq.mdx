@@ -1,0 +1,88 @@
+---
+title: "Fleet Manager GYIK: drónflotta-kezelési kérdések"
+sidebar_label: "GYIK"
+description: "Válaszok a gyakori Fleet Manager-kérdésekre: drónlimitek, licencek, VPN, földi állomások, ArduPilot és PX4, adatmegőrzés és drónok átvitele."
+sidebar_position: 18
+---
+
+# Fleet Manager GYIK
+
+### Mire van szükség a Fleet Manager használatához? {#what-do-i-need-to-use-fleet-manager}
+
+Egy UAVmatrix-fiókra, valamint olyan drónokra, amelyeken fut az UAVcast-Pro, aktivált licenccel. Minden drón licencének a szervezet egyik tagja a tulajdonosa. Lásd: [Licencek és helyek](./licenses.mdx).
+
+### Kerül többletköltségbe a Fleet Manager? {#does-fleet-manager-cost-extra}
+
+Nem. A Fleet Manager benne van az UAVcast-Pro licencében. Nincs külön előfizetés, a csapattagok pedig ingyen használják.
+
+### Hány drónt kezelhetek? {#how-many-drones-can-i-manage}
+
+Maga a Fleet Manager nem szab korlátot. Minden drónnak saját UAVcast-Pro licencaktiválásra van szüksége, így a drónok száma a birtokolt licencektől és eszközhelyektől függ.
+
+### Kell licenc a csapattagoknak? {#do-team-members-need-a-license}
+
+Nem. Annyi adminisztrátort és megfigyelőt hívhat meg, amennyire szüksége van. Lásd: [Csapat meghívása](./team/index.mdx).
+
+### Milyen szerepkörök vannak? {#which-roles-are-there}
+
+**Tulajdonos**, **Admin** és **Megfigyelő**. Nincs „Tag” szerepkör. Lásd: [Szerepkörök és jogosultságok](./team/roles-and-permissions.mdx).
+
+### Honnan származik a párosítási kód? {#where-does-the-pairing-code-come-from}
+
+A drónról. Az UAVcast-Pro szoftverben nyissa meg a **Flottakezelés → Csatlakozás a Fleet Managerhez** menüpontot. Megjelenik egy 8 számjegyű kód, amely 5 percig érvényes. Ezt a Fleet Managerben, a **Flotta → Eszköz párosítása** menüpontban írja be. Lásd: [Első drón hozzáadása](./pair-uav.mdx).
+
+### Működik a Fleet Manager 4G/LTE-n? {#does-fleet-manager-work-over-4glte}
+
+Igen. A drón kifelé csatlakozik a Fleet Managerhez a TCP 8883-as porton, így nyilvános IP-cím nélkül, a mobilszolgáltatói NAT mögött is működik. A mobilszolgáltató nem blokkolhatja a 8883-as portot.
+
+### Szükségem van a VPN-re? {#do-i-need-the-vpn}
+
+Csak akkor, ha videót és telemetriát szeretne küldeni a drónoktól a földi állomásokra a Fleet Manageren keresztül. A térkép, a telemetria, a parancsok, a missziók, a terminál és az UAVcast-Pro szoftver távoli elérése VPN nélkül is működik. Lásd: [Hálózat és VPN](./network/index.mdx).
+
+### Egy földi állomás fogadhat több drónt is? {#can-one-ground-station-receive-several-drones}
+
+Igen. Minden [adatfolyam-hozzárendelés](./network/stream-bindings.mdx) a földi állomáson saját portblokkot kap, és a második kamerának és a hangnak is jut hely. Az első drón az 5600 / 14550 portokat használja.
+
+### Használhatom továbbra is a saját ZeroTier- vagy Tailscale-hálózatomat? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Igen, ha nincs szüksége a Fleet Manager adatfolyam-hozzárendeléseire. A párosításnál elutasíthatja a VPN-t. Ha elfogadja, a Tailscale-hálózaton lévő drón átkerül a szervezet hálózatára. A ZeroTier-hálózaton lévő drón megtartja a ZeroTier-hálózatát, és a szervezet hálózatához mellette csatlakozik. A ZeroTier-hálózatból csak akkor lép ki, ha megszünteti a drón párosítását.
+
+### Működik ArduPilot és PX4 rendszerrel? {#does-it-work-with-ardupilot-and-px4}
+
+A Fleet Manager bármely MAVLink-repülésvezérlővel működik, amellyel az UAVcast-Pro kommunikál, legyen az ArduPilot vagy PX4. Az élő térkép, a telemetria, az állapot, a terminál és az adatfolyam-hozzárendelések ugyanúgy működnek. A repülési módok vezérléséhez az ArduPilot módjait használja a Copter, a Plane, a Rover és a Sub típusokhoz, a misszióparancsok listája pedig az ArduPilot elnevezéseit követi. Ezért PX4 esetén a repülési módokat és a missziókat a földi állomáson módosítsa, illetve tervezze meg.
+
+### Repülhetek drónnal csak a Fleet Managerből? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+A Fleet Manager tud módot váltani, élesíteni, valamint missziókat elindítani, szüneteltetni vagy leállítani. Kézi botkormányzásra nem alkalmas. Mindig legyen pilóta a földi állomásnál vagy az RC-adónál, aki irányít, és tartsa be a helyi előírásokat.
+
+### Meddig őrződik meg a repülési előzmény? {#how-long-is-flight-history-kept}
+
+Alapértelmezés szerint legfeljebb 1 év. A tulajdonosok és az adminisztrátorok ezt 7, 14, 30, 60 vagy 90 napra, illetve 6 hónapra csökkenthetik. Lásd: [Repülési előzmények](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Exportálhatom a repülési naplókat? {#can-i-export-flight-logs}
+
+Egyelőre nem. A Fleet Manager lejátssza a repüléseket a térképen, de fájlokat nem exportál, és nem tárolja a `.tlog` fájlokat, a DataFlash-naplókat vagy a videókat.
+
+### A Fleet Manager küld riasztást e-mailben? {#does-fleet-manager-send-alerts-by-email}
+
+Egyelőre nem. Az állapot élőben látszik a térképen, a flottalistában és a drónok oldalain. Lásd: [Állapotjelzők és értesítések](./alerts-and-status.mdx).
+
+### Mi történik, ha a drón elveszíti a kapcsolatot? {#what-happens-when-a-drone-loses-its-connection}
+
+20 másodperc adat nélkül **OFFLINE** állapotba kerül, és amikor a kapcsolata újra elérhető lesz, magától újracsatlakozik. A repülésvezérlő saját failsafe-funkciói döntik el, mit tesz a gép. A Fleet Manager kapcsolatvesztéskor nem ad ki parancsot.
+
+### Hogyan vihetek át egy drónt másik szervezetbe? {#how-do-i-move-a-drone-to-another-organization}
+
+Távolítsa el a jelenlegi szervezetből (ezzel ott törlődik a drón előzménye), majd párosítsa az új szervezetbe. Lásd: [Drón eltávolítása vagy átadása](./fleet/remove-or-transfer.mdx).
+
+### Más e-mail-címmel vásároltam licenceket. Mit tegyek? {#i-bought-licenses-with-a-different-email-what-now}
+
+Hívja meg a szervezetbe azt az e-mail-címet, vagy kérje meg az ügyfélszolgálatot, hogy adja hozzá a fiókjához további licenc-e-mail-címként. Lásd: [Más e-mail-címmel vásárolt licencek](./licenses.mdx#licenses-bought-with-another-email).
+
+### Van mobilalkalmazás? {#is-there-a-mobile-app}
+
+Van egy telefonra optimalizált [Egyszerű nézet](./lite-view.mdx) a böngészőben.
+
+### Biztonságban vannak az adataim? {#is-my-data-safe}
+
+Minden drónnak saját TLS-kliens-tanúsítványa van, minden szervezetnek saját, titkosított VPN-je van, a szerepköröket pedig a szerver kényszeríti ki. Lásd: [Biztonság és adatvédelem](./security.mdx).

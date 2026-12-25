@@ -1,0 +1,68 @@
+---
+title: "UAVcast-Pro diegimas nepavyksta"
+description: "Ištaisykite UAVcast-Pro diegimo klaidas, pvz., No installation candidate found arba failed dependencies: patikrinkite 64 bitų OS, internetą, diską ir diegimo žurnalą."
+sidebar_position: 10
+---
+
+# Diegimas nepavyksta
+
+Paleidote `curl -fsSL https://install.uavmatrix.com | sudo bash`, o diegimas sustojo su klaida, užstrigo arba baigėsi, bet veikiančios žiniatinklio sąsajos nėra.
+
+<SymptomTable rows={[
+  {symptom: 'No installation candidate for … found!', cause: '32 bitų OS arba nepalaikoma architektūra', start: '#check-1'},
+  {symptom: 'Failed to update package lists, or Failed to install dependencies', cause: 'Nėra interneto arba sugadintas apt nustatymas', start: '#check-2'},
+  {symptom: 'Ant Pi Zero 2 W ilgai užstringa', cause: 'Mažai atminties ir lėta saugykla', start: '#check-3'},
+  {symptom: 'Service failed to start', cause: 'Po diegimo nepavyko paleisti komponento', start: '#check-4'},
+]} />
+
+## 1 patikra: 64 bitų operacinė sistema {/* #check-1 */}
+
+UAVcast-Pro v6 reikia 64 bitų OS: arm64 ar amd64 (x86 kompiuteriai). Ant arm64 plokščių, kurios nėra Raspberry Pi (Jetson ir kitos ARM plokštės), reikia UAVcast-Pro 6.5.3 ar naujesnės versijos. Senesnės diegimo programos sustoja su *Device is not a Raspberry Pi*.
+
+```bash
+dpkg --print-architecture   # turi išvesti arm64 arba amd64
+uname -m                    # aarch64 arba x86_64
+```
+
+Jei matote `armhf`, `armv7l` ar `i686`, naudojate 32 bitų OS. Įrašykite **Raspberry Pi OS (64-bit)** naudodami Raspberry Pi Imager ir diegkite iš naujo. Palaikomos sistemos: Raspberry Pi OS, Debian ir Ubuntu; žr. [Palaikoma įranga](../reference/supported-hardware.mdx).
+
+## 2 patikra: Internetas ir apt {/* #check-2 */}
+
+Diegimo programa atsisiunčia UAVcast-Pro ir sistemos paketus bei įdiegia ZeroTier ir Tailscale.
+
+<Steps>
+
+1. Patikrinkite interneto prieigą: `curl -I https://install.uavmatrix.com`.
+2. Paleiskite `sudo apt update` rankiniu būdu ir ištaisykite visas klaidas, kurias jis parodo, pavyzdžiui, trečiosios šalies saugyklą su pasibaigusiu raktu.
+3. Paleiskite diegimo programą dar kartą. Ją saugu paleisti daugiau nei vieną kartą.
+
+</Steps>
+
+## 3 patikra: Mažos galios plokštės {/* #check-3 */}
+
+Ant Raspberry Pi Zero 2 W diegimas trunka gerokai ilgiau nei ant Pi 4 ar 5, o diegimo programa parodo laiko įvertį. Leiskite jam baigti. Naudokite greitą SD kortelę ir stabilų maitinimo šaltinį: įtampos nukritimas diegimo metu, dėl kurio įrenginys paleidžiamas iš naujo, palieka nebaigtą diegimą.
+
+## 4 patikra: Perskaitykite diegimo žurnalą {/* #check-4 */}
+
+Diegimo programa viską įrašo į `/opt/uavcast-pro/installer.log`.
+
+```bash
+sudo tail -n 100 /opt/uavcast-pro/installer.log
+```
+
+Pažiūrėkite paskutines klaidų eilutes. Jei diegimo programa nepavyksta dar prieš sukurdama `/opt/uavcast-pro`, žurnalas yra `/tmp/uavcast-installer.log`.
+
+## Įdiekite konkrečią versiją {#install-a-specific-version}
+
+Norėdami sužinoti, kokios versijos prieinamos jūsų architektūrai, arba įdiegti vieną iš jų:
+
+```bash
+curl -fsSL https://install.uavmatrix.com | bash -s -- -l          # rodyti versijas
+curl -fsSL https://install.uavmatrix.com | sudo bash -s -- -b 6.5.2  # įdiegti 6.5.2
+```
+
+## Problema išlieka {#still-failing}
+
+Siųskite failą `/opt/uavcast-pro/installer.log`, komandų `cat /etc/os-release` ir `dpkg --print-architecture` išvestį bei savo plokštės modelį el. paštu **support@uavmatrix.com**.
+
+Susiję: [Įdiegti UAVcast-Pro](../get-started/installation.mdx)

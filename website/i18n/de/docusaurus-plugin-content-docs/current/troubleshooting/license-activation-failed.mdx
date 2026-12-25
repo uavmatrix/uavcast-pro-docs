@@ -1,0 +1,90 @@
+---
+title: "UAVcast-Pro-Lizenz lässt sich nicht aktivieren"
+sidebar_label: "Lizenz lässt sich nicht aktivieren"
+description: "Beheben Sie Ungültiger Lizenzschlüssel, Maximale Anzahl an Aktivierungen erreicht und Lizenzaktivierung fehlgeschlagen in UAVcast-Pro: Schlüssel, Internet, freie Plätze und getauschte Hardware."
+sidebar_position: 7
+---
+
+# UAVcast-Pro-Lizenz lässt sich nicht aktivieren
+
+Sie geben den Schlüssel unter **Anwendung → Lizenzverwaltung** ein, drücken **Prüfen** und erhalten einen Fehler statt **Lizenz erfolgreich aktiviert**. Solange auf diesem Gerät keine Lizenz aktiv ist, schickt Sie jede Seite zurück zu **Anwendung**.
+
+<BuyLicense />
+
+<Screenshot id="uavcast-pro/application--license-activated" alt="Seite Anwendung mit Lizenzverwaltung, Feld für den Lizenzschlüssel, Lizenzdetails und der Tabelle Aktivierte Geräte" caption="Anwendung → Lizenzverwaltung auf einem aktivierten Gerät: Lizenzdetails und die Tabelle Aktivierte Geräte, mit diesem Gerät als Aktuell markiert." />
+
+<SymptomTable rows={[
+  {symptom: 'Invalid license key, oder Invalid license key format', cause: 'Tippfehler, Leerzeichen oder ein Schlüssel für ein anderes Produkt', start: '#check-1'},
+  {symptom: 'Maximale Anzahl an Aktivierungen erreicht', cause: 'Alle Geräteplätze des Schlüssels sind belegt', start: '#check-2'},
+  {symptom: 'Lief früher, fragt nach neuer SD-Karte oder neuem Board erneut', cause: 'Das Gerät zählt als neues Gerät', start: '#check-3'},
+  {symptom: 'Lizenzaktivierung fehlgeschlagen, oder es passiert nichts', cause: 'Kein Internet oder falsche Uhrzeit auf dem Gerät', start: '#check-4'},
+  {symptom: 'Keine Verbindung zum Lizenzdienst möglich', cause: 'Der Hintergrunddienst von UAVcast-Pro läuft nicht', start: '#check-5'},
+  {symptom: 'Lizenzstatus: Expired', cause: 'Eine zeitlich begrenzte Lizenz ist abgelaufen', start: '#check-6'},
+]} />
+
+## Prüfung 1: Der Schlüssel selbst {/* #check-1 */}
+
+<Steps>
+
+1. Kopieren Sie den Schlüssel aus Ihrer Bestellbestätigung oder aus Ihrem Konto auf [uavmatrix.com](https://uavmatrix.com) und fügen Sie ihn in das Feld **Lizenzschlüssel** ein. Von Hand abzutippen ist die häufigste Fehlerquelle.
+2. Achten Sie darauf, dass vor und nach dem Schlüssel keine Leerzeichen stehen.
+3. Drücken Sie **Prüfen**.
+
+</Steps>
+
+## Prüfung 2: Einen Geräteplatz freigeben {/* #check-2 */}
+
+Jede Lizenz erlaubt eine feste Anzahl an Geräten (**Erlaubte Geräte**). Ist **Verbleibende Geräte** 0, schlägt die Aktivierung mit **Maximale Anzahl an Aktivierungen erreicht. Deaktivieren Sie zuerst ein anderes Gerät oder erweitern Sie Ihre Lizenz.** fehl.
+
+<Steps>
+
+1. Öffnen Sie auf einem Gerät, auf dem die Lizenz aktiv ist, **Anwendung → Lizenzverwaltung → Aktivierte Geräte**.
+2. Suchen Sie das Gerät, das Sie nicht mehr nutzen, und drücken Sie **Registrierung aufheben**. Der Platz ist sofort frei.
+3. Aktivieren Sie das neue Gerät.
+
+</Steps>
+
+Erreichen Sie kein aktiviertes Gerät mehr, wenden Sie sich mit dem Lizenzschlüssel an **support@uavmatrix.com**. Dann kann der Support einen Platz freigeben. Um Plätze hinzuzufügen, kaufen Sie weitere Geräte für die Lizenz auf [uavmatrix.com](https://uavmatrix.com).
+
+## Prüfung 3: SD-Karte oder Board getauscht {/* #check-3 */}
+
+Die Lizenz ist an die Hardware gebunden, auch an den Speicher. Eine neue SD-Karte, eine neue SSD oder ein neues Board zählt als neues Gerät und belegt einen neuen Platz. Heben Sie den alten Eintrag unter **Aktivierte Geräte** vor oder nach dem Umzug auf, wie in Prüfung 2. **Lizenz ist auf diesem Gerät bereits aktiviert** ist kein Fehler: Der Schlüssel war hier schon aktiv.
+
+## Prüfung 4: Internetzugang und Uhrzeit {/* #check-4 */}
+
+Die Aktivierung kontaktiert den Lizenzserver von UAVmatrix über HTTPS (Port 443). Deshalb braucht das Gerät in diesem Moment eine funktionierende Internetverbindung.
+
+<Steps>
+
+1. Führen Sie auf dem Gerät `curl -I https://uavmatrix.com` aus. Sie sollten eine HTTP-Antwort erhalten, kein Timeout.
+2. Nutzen Sie ein Mobilfunkmodem, prüfen Sie, ob es wirklich Internet hat: [Modem verbunden, aber kein Internet](./modem-no-internet.mdx).
+3. Prüfen Sie die Uhrzeit mit `date`. Ein Gerät mit falscher Uhr kann keine HTTPS-Verbindungen öffnen. Boards ohne Echtzeituhr stellen die Zeit nach dem Start aus dem Internet ein. Warten Sie also nach dem Start eine Minute und versuchen Sie es erneut.
+
+</Steps>
+
+## Prüfung 5: Keine Verbindung zum Lizenzdienst {/* #check-5 */}
+
+Diese Meldung bedeutet, dass die Weboberfläche den Hintergrunddienst von UAVcast-Pro nicht erreicht, nicht das Internet. Starten Sie ihn neu und versuchen Sie es erneut:
+
+```bash
+sudo systemctl restart uavcast-factory
+sudo systemctl status uavcast-factory
+```
+
+Bleibt er nicht auf **active (running)**, [sammeln Sie die Logs](./collect-logs.mdx) mit ausgewählter **Lizenzverwaltung**.
+
+## Prüfung 6: Abgelaufene Lizenz {/* #check-6 */}
+
+Die Lizenzdetails zeigen **Lizenzstatus:** und **Ablaufdatum:**. Eine abgelaufene Lizenz muss auf [uavmatrix.com](https://uavmatrix.com) verlängert werden.
+
+:::note 64-Bit-Betriebssystem
+UAVcast-Pro v6 läuft nur auf einem 64-Bit-Betriebssystem. Wenn Sie bis hierher gekommen sind, ist das Betriebssystem in Ordnung. Auf einem 32-Bit-System bricht der Installer schon mit *No installation candidate* ab.
+:::
+
+## Immer noch Fehler? {#still-failing}
+
+[Protokolle herunterladen](./collect-logs.mdx) mit ausgewählter **Lizenzverwaltung**. Sie enthalten den Antwortcode des Lizenzservers, zum Beispiel `code 550` für keine freien Plätze. Schicken Sie sie mit den ersten und letzten vier Zeichen Ihres Schlüssels an **support@uavmatrix.com**.
+
+Nutzen Sie Fleet Manager? Eine Lizenz, die sich aktivieren lässt, kann bei der Kopplung trotzdem abgelehnt werden. Siehe [Kopplungscode ungültig oder abgelaufen](./pairing-code-invalid.mdx).
+
+Siehe auch: [UAVcast-Pro-Lizenz aktivieren](../get-started/license-activation.mdx)

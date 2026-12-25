@@ -1,0 +1,60 @@
+---
+title: "Dokumentasi UAVcast-Pro: setiap halaman antarmuka web"
+description: "Referensi antarmuka web UAVcast-Pro: dasbor, flight controller, peta penerbangan, stasiun darat, kamera, modem, VPN, pemasangan Fleet Manager, pengguna, dan pengaturan."
+sidebar_position: 1
+sidebar_label: "Ringkasan"
+---
+
+# UAVcast-Pro
+
+Bagian ini menjelaskan setiap halaman antarmuka web UAVcast-Pro, sesuai urutan bilah samping aplikasi. Setiap halaman menjelaskan fungsi layar, cara mengaturnya, dan mencantumkan setiap pengaturan beserta nilai bawaannya. Baru mengenal UAVcast-Pro? Mulai dari [Panduan cepat](../get-started/quick-start.mdx).
+
+## Operasi {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Dashboard" description="Kondisi flight controller, GPS, link, video, dan daya sekilas." />
+  <Card href="/uavcast-pro/data-streams/" title="Aliran data" description="Dasbor langsung kustom untuk nilai MAVLink atau sensor apa pun." />
+  <Card href="/uavcast-pro/flight-controller/" title="Flight controller" description="Link USB atau UART dengan deteksi port dan baud rate otomatis, NTRIP/RTK, dan injektor." />
+  <Card href="/uavcast-pro/flight-map/" title="Peta Penerbangan" description="Peta langsung, HUD kokpit, arm/disarm, mode, misi, radio, inspektor, dan analisis log." />
+  <Card href="/uavcast-pro/ground-stations/" title="Stasiun darat dan video" description="Tujuan, plus panduan langkah demi langkah untuk pengaturan Mission Planner, QGroundControl, GStreamer, Android, dan VLC." />
+</CardGrid>
+
+## Konektivitas {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="Modem 4G/LTE HiLink dan tradisional dengan APN otomatis." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Jaringan privat virtual" description="VPN Fleet Manager, atau jaringan Tailscale atau ZeroTier Anda sendiri." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="DNS dinamis" description="Jaga agar nama host tetap mengarah ke IP publik drone." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Jaringan" description="Antarmuka dan prioritas Wi-Fi atau modem." />
+</CardGrid>
+
+## Media {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Pengaturan kamera" description="Kamera CSI dan USB, resolusi, bitrate, H.264 latensi rendah lewat UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Dua kamera" description="Pergantian channel RC atau dual stream." />
+  <Card href="/uavcast-pro/camera/audio/" title="Audio" description="Audio mikrofon di pratinjau dan ke stasiun darat." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Rekaman" description="Perekaman video dan telemetri di drone dengan tinjauan penerbangan." />
+</CardGrid>
+
+## Manajemen {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Manajemen Fleet" description="Pasangkan drone dengan UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Pengguna" description="Login admin dan pengguna hanya-baca." />
+  <Card href="/uavcast-pro/application-settings/" title="Aplikasi" description="Port, bahasa, log untuk dukungan, serta cadangan dan pemulihan basis data." />
+</CardGrid>
+
+## Port sekilas {#ports-at-a-glance}
+
+| Port | Arah | Digunakan untuk |
+|---|---|---|
+| TCP 80 | Browser → drone | Antarmuka web (dapat diatur) dan injektor HTTP |
+| UDP 14550 | Drone → stasiun darat | Telemetri MAVLink (per tujuan, dapat diatur) |
+| UDP 5600 | Drone → stasiun darat | Video, kamera 1 (per tujuan, dapat diatur) |
+| UDP 5601 | Drone → stasiun darat | Video, kamera 2 dengan dual stream (Port video + 1 secara bawaan) |
+| UDP 5602 | Drone → stasiun darat | Audio (Port video + 2) |
+| TCP 8889, UDP 8189 | Browser → drone | Pratinjau langsung (sinyal dan media WebRTC) |
+| TCP 8883 | Drone → Fleet Manager | Koneksi Fleet Manager (MQTT melalui TLS) |
+| TCP 2101 | Drone → caster NTRIP | Koreksi RTK (port caster) |
+| UDP 14600 | Sensor → drone | Injektor UDP (bawaan, dapat diatur) |

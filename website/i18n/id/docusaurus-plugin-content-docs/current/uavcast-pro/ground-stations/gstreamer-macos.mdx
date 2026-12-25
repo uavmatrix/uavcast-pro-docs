@@ -1,0 +1,88 @@
+---
+title: "Terima video drone dengan GStreamer di macOS"
+description: "Pasang GStreamer di Mac dengan Homebrew atau paket resmi dan putar video H.264 drone UAVcast-Pro serta audio Opus dengan gst-launch-1.0, plus prompt firewall macOS."
+sidebar_position: 6
+sidebar_label: "GStreamer di macOS"
+---
+
+# GStreamer di macOS
+
+GStreamer memutar stream video UAVcast-Pro dalam jendela dari Terminal. Gunakan untuk menguji jalur video, menonton kamera kedua di samping QGroundControl, atau mendengarkan audio. Berfungsi di Mac Apple silicon maupun Intel.
+
+## Sebelum memulai {#before-you-begin}
+
+Di drone, tambahkan tujuan di [Stasiun Darat](./index.mdx) dengan alamat IP Mac ini (**System Settings → Network**; gunakan alamat VPN lewat 4G) dan nyalakan **Aktifkan Video**.
+
+## Pasang GStreamer {#install-gstreamer}
+
+<Tabs groupId="mac-install">
+<TabItem value="brew" label="Homebrew" default>
+
+```bash
+brew install gstreamer
+```
+
+Formula Homebrew menyertakan kumpulan plugin base, good, bad, ugly, dan libav, sehingga `avdec_h264` sudah tersedia.
+</TabItem>
+<TabItem value="pkg" label="Paket resmi">
+
+<Steps>
+
+1. Unduh paket **runtime** macOS dari [gstreamer.freedesktop.org/download](https://gstreamer.freedesktop.org/download/) lalu pasang.
+2. Tambahkan ke PATH di Terminal:
+
+   ```bash
+   echo 'export PATH="/Library/Frameworks/GStreamer.framework/Versions/1.0/bin:$PATH"' >> ~/.zshrc
+   source ~/.zshrc
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Periksa pemasangan dengan `gst-launch-1.0 --version`, dan periksa decoder H.264 dengan `gst-inspect-1.0 avdec_h264` (perintah ini menampilkan detail elemen; *No such element or plugin* berarti belum ada).
+
+## Putar video {#play-the-video}
+
+```bash title="Kamera 1, port 5600"
+gst-launch-1.0 -v udpsrc port=5600 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264, payload=(int)96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! autovideosink sync=false
+```
+
+Pertama kali, macOS meminta izin apakah `gst-launch-1.0` boleh menerima koneksi jaringan masuk. Pilih **Allow**. Jendela terbuka setelah keyframe pertama tiba; tekan **Ctrl+C** di Terminal untuk berhenti.
+
+:::tip Yang seharusnya terlihat
+
+1. Terminal mencetak `Setting pipeline to PLAYING ...` lalu menunggu video.
+2. Saat paket pertama tiba, `-v` mencetak baris yang berisi `caps = application/x-rtp`.
+3. Jendela video terbuka dengan gambar kamera.
+
+Jika berhenti setelah langkah 1, tidak ada video yang sampai ke komputer ini: lihat tabel pemecahan masalah di bawah.
+:::
+
+- **Kamera 2** pada [dual stream](../camera/multi-camera.mdx): jalankan lagi dengan `port=5601`.
+- **Latensi lebih rendah** pada link yang bagus: ganti `rtpjitterbuffer` dengan `rtpjitterbuffer latency=0`.
+- Jika tidak ada jendela muncul padahal paket sudah datang, ganti `autovideosink` dengan `osxvideosink`.
+
+## Dengarkan audio {#hear-the-audio}
+
+```bash title="Audio, port 5602"
+gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, clock-rate=(int)48000, encoding-name=(string)OPUS, payload=(int)97" ! rtpjitterbuffer ! rtpopusdepay ! opusdec ! audioconvert ! autoaudiosink
+```
+
+Jika **Format** audio diatur ke [AAC](../camera/audio.mdx#aac):
+
+```bash title="Audio AAC, port 5602"
+gst-launch-1.0 udpsrc port=5602 caps="application/x-rtp, media=(string)audio, clock-rate=(int)48000, encoding-name=(string)MPEG4-GENERIC, payload=(int)98, mode=(string)AAC-hbr, sizelength=(string)13, indexlength=(string)3, indexdeltalength=(string)3, config=(string)1190" ! rtpjitterbuffer ! rtpmp4gdepay ! decodebin ! audioconvert ! autoaudiosink
+```
+
+Audio memerlukan **Audio** dan **Kirim audio ke stasiun darat** yang aktif di halaman **Kamera** drone.
+
+## Pemecahan masalah {#troubleshooting}
+
+| Pesan atau gejala | Solusi |
+|---|---|
+| *command not found: gst-launch-1.0* | Homebrew: jalankan `brew doctor`. Paket resmi: tambahkan folder `bin` framework ke PATH seperti di atas. |
+| *no element "avdec_h264"* | Plugin libav tidak ada. Pasang ulang dengan Homebrew, atau pasang paket runtime resmi yang lengkap. |
+| Berjalan, tetapi tidak ada jendela | Tidak ada yang masuk. Periksa IP tujuan, **Aktifkan Video**, dan pastikan Anda mengizinkan koneksi masuk (**System Settings → Network → Firewall → Options**). |
+| Error bind saat memulai | QGroundControl atau GStreamer lain sudah memakai port. Tutup program itu. |

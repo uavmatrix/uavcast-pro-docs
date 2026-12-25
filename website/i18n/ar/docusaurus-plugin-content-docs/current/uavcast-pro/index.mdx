@@ -1,0 +1,60 @@
+---
+title: "توثيق UAVcast-Pro: كل صفحات واجهة الويب"
+description: "مرجع واجهة ويب UAVcast-Pro: لوحة التحكم ووحدة التحكم في الطيران وخريطة الطيران ومحطات التحكم الأرضية والكاميرا والمودم وVPN واقتران Fleet Manager والمستخدمين والإعدادات."
+sidebar_position: 1
+sidebar_label: "نظرة عامة"
+---
+
+# UAVcast-Pro
+
+يشرح هذا القسم كل صفحة من صفحات واجهة ويب UAVcast-Pro، بالترتيب نفسه في الشريط الجانبي للتطبيق. تخبرك كل صفحة بالغرض من الشاشة، وكيفية إعدادها، وتسرد كل إعداد مع قيمته الافتراضية. هل تستخدم UAVcast-Pro لأول مرة؟ ابدأ بـ[البدء السريع](../get-started/quick-start.mdx).
+
+## العمليات {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="لوحة التحكم" description="نظرة سريعة على صحة وحدة التحكم في الطيران وGPS والبطارية والاتصالات والفيديو والطاقة." />
+  <Card href="/uavcast-pro/data-streams/" title="تدفقات البيانات" description="لوحات حية مخصصة لأي قيمة MAVLink أو قيمة حساس." />
+  <Card href="/uavcast-pro/flight-controller/" title="وحدة التحكم في الطيران" description="اتصال USB أو UART مع اكتشاف تلقائي للمنفذ ومعدل الباود، وNTRIP/RTK والحاقنات." />
+  <Card href="/uavcast-pro/flight-map/" title="خريطة الطيران" description="الخريطة الحية وشاشة HUD وتسليح المحركات وإلغائه والأوضاع والمهام والراديو والمفتش وتحليل السجلات." />
+  <Card href="/uavcast-pro/ground-stations/" title="محطات التحكم الأرضية والفيديو" description="الوجهات، مع خطوات إعداد Mission Planner وQGroundControl وGStreamer وAndroid وVLC خطوة بخطوة." />
+</CardGrid>
+
+## الاتصال {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="المودم" description="مودمات 4G/LTE من نوع HiLink والتقليدية، مع APN تلقائي." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="الشبكة الخاصة الافتراضية (VPN)" description="شبكة VPN الخاصة بـ Fleet Manager، أو شبكتك الخاصة في Tailscale أو ZeroTier." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="DNS الديناميكي" description="أبقِ اسم مضيف يشير إلى عنوان IP العام للدرون." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="الشبكات" description="الواجهات وأولوية Wi-Fi مقابل المودم." />
+</CardGrid>
+
+## الوسائط {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="إعدادات الكاميرا" description="كاميرات CSI وUSB، والدقة، ومعدل البت، وفيديو H.264 منخفض التأخير عبر UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="كاميرتان" description="التبديل عبر قناة RC أو البث المزدوج." />
+  <Card href="/uavcast-pro/camera/audio/" title="الصوت" description="صوت الميكروفون في المعاينة ولمحطات التحكم الأرضية." />
+  <Card href="/uavcast-pro/camera/recordings/" title="التسجيلات" description="تسجيل الفيديو والقياس عن بُعد على الدرون مع مراجعة الرحلة." />
+</CardGrid>
+
+## الإدارة {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="إدارة الأسطول" description="اقتران الدرون مع UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="المستخدمون" description="تسجيل دخول المشرف والمستخدمون بصلاحية القراءة فقط." />
+  <Card href="/uavcast-pro/application-settings/" title="التطبيق" description="المنفذ واللغة والسجلات للدعم الفني، والنسخ الاحتياطي لقاعدة البيانات واستعادتها." />
+</CardGrid>
+
+## المنافذ في لمحة {#ports-at-a-glance}
+
+| المنفذ | الاتجاه | الاستخدام |
+|---|---|---|
+| TCP 80 | المتصفح ← الدرون | واجهة الويب (قابلة للتغيير) والحاقنات من نوع HTTP |
+| UDP 14550 | الدرون ← محطة التحكم الأرضية | القياس عن بُعد بصيغة MAVLink (لكل وجهة، وقابل للتغيير) |
+| UDP 5600 | الدرون ← محطة التحكم الأرضية | الفيديو، الكاميرا 1 (لكل وجهة، وقابل للتغيير) |
+| UDP 5601 | الدرون ← محطة التحكم الأرضية | الفيديو، الكاميرا 2 مع البث المزدوج (منفذ الفيديو + 1 افتراضيًا) |
+| UDP 5602 | الدرون ← محطة التحكم الأرضية | الصوت (منفذ الفيديو + 2) |
+| TCP 8889، UDP 8189 | المتصفح ← الدرون | المعاينة المباشرة (إشارات WebRTC والوسائط) |
+| TCP 8883 | الدرون ← Fleet Manager | اتصال Fleet Manager (MQTT عبر TLS) |
+| TCP 2101 | الدرون ← خادم NTRIP | تصحيحات RTK (منفذ الخادم) |
+| UDP 14600 | المستشعر ← الدرون | حاقن UDP (الافتراضي، وقابل للتغيير) |

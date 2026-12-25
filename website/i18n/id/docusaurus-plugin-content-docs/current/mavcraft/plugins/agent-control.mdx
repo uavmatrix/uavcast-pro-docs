@@ -1,0 +1,194 @@
+---
+title: "Kontrol agen MavCraft GCS lewat MCP: agen AI menerbangkan simulator, setiap perintah diperiksa lebih dulu"
+description: "Cara kerja kontrol agen MavCraft GCS: plugin Agent MCP, server MCP lokal untuk Claude Code, Claude Desktop, dan agen AI lain, konfigurasi Claude Desktop, opsi HTTP dan bearer token, aksi bertipe, bukan MAVLink mentah, gerbang perintah, rencana dengan kontrak, persetujuan, dan alasan hanya simulator yang bisa diperintah di alpha ini."
+sidebar_position: 2
+sidebar_label: "Kontrol agen (MCP)"
+---
+
+# Kontrol agen (MCP)
+
+Kontrol agen memungkinkan agen AI di komputer Anda, seperti **Claude Code** atau **Claude Desktop**, melihat kendaraan Anda dan menerbangkannya lewat MavCraft GCS. Agen ini memakai **Model Context Protocol (MCP)**, jadi klien MCP mana pun bisa memakainya.
+
+Kontrol agen disediakan oleh plugin **Agent MCP** (`com.uavmatrix.agent-mcp`), plugin resmi di bagian **Oleh UAVmatrix** pada halaman [Plugin](./index.mdx). Ini plugin akses penuh: sebuah program kecil yang berjalan di samping MavCraft, melayani MCP di komputer ini, dan hanya menjangkau MavCraft lewat host API plugin. Setiap perintah terbang yang diteruskannya melewati gerbang perintah dan supervisor yang sama seperti plugin terbang lainnya. Menghapus plugin ini atau mematikannya menghentikan servernya dan setiap tugas yang dimulainya. Plugin ini membawa lencana merah **Menerbangkan drone**; lihat [Menerbangkan drone](./index.mdx#flies-the-drone).
+
+Dalam alpha ini, plugin hanya bisa memerintah **simulator** (simulator bawaan, ArduPilot SITL, PX4 SITL dengan SIH atau Gazebo). PX4 dihitung sebagai simulator hanya selama simulasinya dinyalakan, bukan karena papannya punya simulator bawaan. Kendaraan sungguhan ditolak meskipun Anda sudah mengizinkannya.
+
+:::info Dulu fitur ini bawaan
+Versi MavCraft sebelumnya punya Agent MCP sebagai bagian dari aplikasi, dengan pengaturannya di **Aplikasi** › **Kontrol agen (MCP)**. Sekarang fitur itu menjadi plugin dari registry. Saat versi baru pertama kali dijalankan, MavCraft memberi tahu sekali ke mana fitur itu pindah. Batas Anda tetap tersimpan, di **Aplikasi** › **Plugin** › **Batas untuk plugin yang menerbangkan**. Port, level default, dan level per kendaraan lama tidak ikut terbawa: atur port di halaman plugin dan izinkan setiap drone lagi di bawah **Akses terbang**. Klien yang disiapkan dengan `mavcraft --mcp-stdio` atau token lama harus disiapkan ulang dengan tombol salin di halaman plugin.
+:::
+
+:::tip Agen tidak pernah mengirim MAVLink
+Agen hanya bisa meminta aksi bertipe: lepas landas, terbang ke sebuah titik, mengubah ketinggian, orbit, tahan posisi, kembali ke home, mendarat, memulai, menjeda atau melanjutkan misi, mengubah kecepatan, dan disarm. Agen tidak bisa mengirim pesan MAVLink, memilih mode terbang, atau menulis parameter, dan host API juga tidak punya jalan untuk itu. MavCraft memutuskan arti setiap aksi di setiap kendaraan, memeriksanya lebih dulu, dan mengawasinya saat berjalan.
+:::
+
+Ini berbeda dari [asisten AI](../ai-assistant.mdx), yang sama sekali tidak pernah memerintah kendaraan.
+
+## Sekilas {#at-a-glance}
+
+| | |
+| --- | --- |
+| **ID plugin** | `com.uavmatrix.agent-mcp` |
+| **Bagian** | **Oleh UAVmatrix**. Dibangun dari sumber dan ditandatangani oleh registry plugin. |
+| **Menerbangkan drone** | Ya. Plugin ini punya `flight.command`, jadi membawa lencana merah. |
+| **Izin** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Kendaraan** | Copter, pesawat, VTOL, rover, dan kapal, sesuai daftar di manifes-nya. Hanya simulator di alpha ini. |
+| **Pasang** | **Plugin** › **Oleh UAVmatrix** › **Agent MCP** › **Pasang**, lalu izinkan setiap drone di bawah **Akses terbang** |
+| **Sumber** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) di registry plugin |
+
+Manifesnya dimulai seperti ini:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` berarti programnya berjalan dengan hak akun pengguna Anda. Itulah sebabnya plugin ini open source dan dibangun oleh registry, bukan diunggah sendiri. Lihat [Plugin akses penuh](/mavcraft/plugins/developers/full-access.mdx).
+
+## Cara kerjanya {#how-it-fits-together}
+
+![Diagram kontrol agen: agen AI terhubung ke server plugin Agent MCP di komputer ini, yang meneruskan permintaan lewat gerbang perintah, supervisor, dan inti MavCraft ke drone simulasi. Telemetri kembali ke supervisor, dan event kembali ke agen.](/img/mavcraft/agent/architecture.svg)
+
+*Agen menjangkau MavCraft hanya lewat server MCP plugin di komputer ini, dan plugin menjangkau MavCraft hanya lewat host API. Perintah turun lewat gerbang, supervisor, dan inti ke simulator. Telemetri kembali ke supervisor 20 kali per detik. Event dan hasil kembali ke agen, yang membacanya dengan `job_status`.*
+
+## Menyalakannya {#turn-it-on}
+
+1. Buka **Plugin** dari panel kiri, pilih **Agent MCP** di bawah **Oleh UAVmatrix**, lalu klik **Pasang**. Setujui izinnya dan centang kotak **Menerbangkan drone**.
+2. Di halaman plugin, di bawah **Akses terbang**, pilih untuk setiap drone apa yang boleh dilakukan plugin: **Tidak (hanya melihat)**, **Tanya setiap tugas** (setiap tugas menunggu sampai Anda menekan **Setujui**), atau **Tanpa bertanya**, dan **Berapa lama**: **Sesi ini** atau **Selalu**. Drone sungguhan tampil sebagai ditolak pada versi ini. Menghentikan, kembali ke home, dan mendarat tidak pernah menunggu persetujuan.
+3. Halaman menampilkan **Server MCP di http://127.0.0.1:8749/mcp**. Server hanya bisa dijangkau dari komputer ini. Untuk memakai port lain, ubah **Port** di pengaturan plugin pada halaman yang sama.
+4. Atur batas Anda di **Aplikasi** › **Plugin** › **Batas untuk plugin yang menerbangkan**: ketinggian tertinggi di atas home, jarak terjauh dari home, kecepatan tercepat, baterai terendah, kemiringan terbesar, dan tugas terlama. Batas ini berlaku untuk setiap plugin yang menerbangkan. Sebuah rencana bisa membuat batas lebih ketat, tetapi tidak pernah lebih longgar.
+
+## Hubungkan Claude Code atau Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Klien yang menjalankan proses memakai jembatan stdio milik plugin. Jembatan ini meneruskan setiap permintaan ke server plugin yang sedang berjalan, jadi **mulai MavCraft dulu**, dengan plugin dinyalakan.
+
+- **Claude Code**: di halaman plugin, klik **Perintah Claude Code** lalu tempel ke terminal. Perintah ini menjalankan `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** dan klien stdio lain: klik **Konfigurasi klien (stdio)** lalu tambahkan ke konfigurasi klien (untuk Claude Desktop, `claude_desktop_config.json`). Bentuknya seperti ini, dengan path lengkap sudah terisi:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Program menyalin dirinya sendiri ke folder datanya, jadi path ini tetap sama saat plugin diperbarui. Folder data plugin ada di `plugins/data/com.uavmatrix.agent-mcp` dalam folder data aplikasi MavCraft (di Windows, di bawah `%APPDATA%\com.uavmatrix.oxide\`). Mulai ulang klien setelah Anda mengubah konfigurasinya.
+
+## Hubungkan klien HTTP {#connect-an-http-client}
+
+Klien yang terhubung ke URL memakai opsi HTTP. Server mendengarkan di `http://127.0.0.1:8749/mcp` (atau port yang Anda atur), dan setiap permintaan harus membawa bearer token.
+
+1. Buka halaman plugin Agent MCP dengan plugin dalam keadaan nyala.
+2. Klik **Konfigurasi klien (HTTP)**. Blok JSON berisi URL dan token akan tersalin. Token tidak pernah ditampilkan di halaman, jadi tempel langsung ke klien Anda.
+3. Tempel ke pengaturan MCP klien. Bentuknya seperti ini, dengan token Anda menggantikan placeholder:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Token dibuat saat plugin pertama kali dimulai dan disimpan bersama port di `server.json` dalam folder data plugin, yang hanya bisa dibaca oleh pengguna Anda. Untuk mendapat token baru, matikan plugin, hapus `server.json`, lalu nyalakan lagi. Server kemudian hanya menerima token baru, jadi perbarui setiap klien.
+
+Jaga kerahasiaan token. Siapa pun yang memilikinya, dan bisa menjangkau `127.0.0.1` dari komputer ini, bisa meminta aksi yang Anda izinkan di bawah Akses terbang.
+
+Setelah terhubung, mintalah agen sesuatu seperti: “Naikkan simulator ke 20 m, terbang 50 m ke timur, putari menara dengan radius 30 m selama satu menit, lalu kembalikan ke home.”
+
+## Model keamanan {#security-model}
+
+Enam lapis berada di antara agen dan kendaraan. Masing-masing memeriksa sendiri, dan kegagalan di lapis mana pun menghentikan aksi.
+
+![Enam lapis bersarang, dari luar ke dalam: agen AI yang tidak tepercaya, akses hanya lokal, gerbang perintah yang memeriksa level setiap kendaraan, supervisor, keamanan dan penandatanganan perintah MavCraft, dan di tengah autopilot dengan geofence, failsafe, dan pemeriksaan pra-arm sendiri.](/img/mavcraft/agent/security-layers.svg)
+
+*Lapis terluar paling tidak tepercaya. Agen dianggap tidak tepercaya, sehingga lapis di dalamnya tidak bergantung pada apa yang dikatakan agen. Hanya simulator yang diperintah pada versi ini: drone sungguhan ditolak.*
+
+- **Hanya lokal.** Server mendengarkan di `127.0.0.1`. Server tidak bisa dijangkau dari komputer lain atau dari jaringan Anda.
+- **Bearer token.** Setiap permintaan harus membawa `Authorization: Bearer <token>`. Permintaan tanpa token yang benar mendapat `401`. Token dibandingkan tanpa memperlihatkan seberapa banyak yang cocok.
+- **Pemeriksaan Host.** Header `Host` harus menyebut alamat loopback server ini dan port-nya (`127.0.0.1`, `localhost` atau `[::1]`, dengan port). Selain itu mendapat `403`. Ini memblokir serangan DNS rebinding dari halaman web.
+- **Pemeriksaan Origin.** Permintaan tanpa header `Origin`, misalnya dari klien desktop, diizinkan. Permintaan dari browser harus berasal dari origin loopback. Situs lain mendapat `403`.
+- **Hanya jalur MCP.** Server hanya menjawab di `/mcp`, tidak di tempat lain.
+- **File token.** `server.json` ada di folder data plugin, hanya bisa dibaca oleh pengguna Anda di sistem mirip Unix. Di Windows, file ini ada di folder data aplikasi pengguna Anda.
+- **Penjagaan.** Server hanya berjalan selama plugin Agent MCP nyala. Mematikannya, menghapusnya, menekan **Semua plugin nonaktif**, atau menutup MavCraft menghentikan server dan setiap tugas yang berjalan; kendaraan menahan posisi.
+- **Akses terbang per drone.** Setiap drone punya izinnya sendiri di bawah **Akses terbang** pada halaman plugin: **Tidak (hanya melihat)**, **Tanya setiap tugas**, atau **Tanpa bertanya**, untuk sesi ini atau selamanya. Tanpa izin, plugin melihat drone tetapi tidak bisa memerintahnya. Gerbang membaca izin sebelum menerima perintah apa pun untuk drone itu, dan **Cabut** menghentikan tugasnya yang sedang berjalan (drone menahan posisi).
+- **Hanya simulator.** Kendaraan sungguhan ditolak pada versi ini, apa pun levelnya. Kendaraan yang belum dikonfirmasi sebagai simulator juga ditolak.
+- **Tanpa MAVLink mentah.** Server hanya menawarkan aksi bertipe. Lihat gerbang perintah di bawah.
+- **Log audit.** Setiap rencana yang dijalankan, termasuk yang ditolak dan aksi tunggal, setiap perintah yang dikirim, setiap persetujuan, pembatalan, dan event kontrak, serta akhir setiap tugas dicatat di `plugin-flight-audit.jsonl` di folder log MavCraft, beserta ID plugin. Kueri hanya-baca dan pemeriksaan rencana yang tidak menjalankan apa pun, seperti daftar kendaraan, membaca status tugas, atau memvalidasi rencana, tidak dicatat.
+
+**Direncanakan, belum dibuat:** digital twin, atlas kemampuan, level *suggest* di antara Tidak (hanya melihat) dan Tanya setiap tugas untuk setiap drone, heartbeat kehadiran operator, dan memerintah papan INAV. Tidak ada satu pun di versi ini, jadi tidak satu pun termasuk lapis di atas.
+
+Lalu mintalah agen, misalnya: “Naikkan simulator ke 20 m, terbang 50 m ke timur, putari menara dengan radius 30 m selama satu menit, lalu kembalikan ke home.”
+
+## Cara perintah diperiksa {#how-a-command-is-checked}
+
+Setiap aksi melewati gerbang yang sama, dengan urutan ini, sebelum apa pun dikirim:
+
+1. **Kendaraan yang mana**: nama atau ID cocok persis dengan satu kendaraan yang boleh dilihat agen.
+2. **Izin Anda**: plugin nyala, Akses terbang untuk kendaraan itu mengizinkan perintah, kendaraan adalah simulator, MavCraft tidak dalam mode hanya lihat atau sedang memutar ulang log, dan tidak ada tugas lain yang memegang kendaraan itu.
+3. **Apa yang bisa dilakukan kendaraan**: tabel perintahnya sendiri, dari firmware, frame, dan jenis VTOL-nya. Rover tidak bisa lepas landas; pesawat tidak bisa melayang kecuali ia QuadPlane.
+4. **Resep yang sudah terbukti**: aksinya sudah terbukti dalam simulasi pada firmware, frame, dan versi ini (lihat di bawah). Versi lain hanya mendapat tahan posisi, kembali ke home, mendarat, dan disarm.
+5. **Keadaan kendaraan**: link data yang masih aktif, fix 3D, dan posisi home untuk apa pun yang bergerak, terbang atau di darat sesuai kebutuhan aksi, serta baterai yang cukup. Copter atau pesawat hanya di-arm oleh lepas landas; rover di-arm di tengah jalan oleh perintah terbang ke titik.
+6. **Batas Anda**: ketinggian, jarak dari home, kecepatan, dan ukuran orbit harus berada di dalam batas Anda dan batas rencana.
+
+Penolakan dikembalikan ke agen beserta alasannya, sehingga agen bisa memperbaiki rencana.
+
+![Diagram enam pemeriksaan berurutan: kendaraan yang mana, izin Anda, apa yang bisa dilakukan kendaraan, resep yang terbukti, keadaan kendaraan, dan batas Anda. Setiap pemeriksaan yang gagal menolak permintaan dengan sebuah kode.](/img/mavcraft/agent/gate.svg)
+
+*Permintaan berhenti di pemeriksaan pertama yang gagal, dan alasannya dikembalikan ke agen. Permintaan yang lolos keenam pemeriksaan menjadi satu perintah untuk satu kendaraan, yang kemudian diawasi supervisor.*
+
+## Rencana, kontrak, dan supervisor {#plans-contracts-and-the-supervisor}
+
+Agen mengirim **rencana**: kendaraan, langkah-langkahnya, dan untuk setiap langkah apa yang harus terjadi pada waktu tertentu (**expect**, misalnya “pada 20 m dalam 40 detik”) dan apa yang tidak boleh pernah terjadi (**never**, misalnya “miring lebih dari 35°”). MavCraft menambahkan harapan yang wajar jika agen tidak menyebutkannya, dan batas Anda selalu berlaku.
+
+Saat tugas berjalan, MavCraft memeriksa setiap kontrak dua puluh kali per detik, sejak kendaraan menerima perintah. Batas Anda diawasi sejak perintah dikirim. Jika sebuah kontrak dilanggar, MavCraft bertindak sendiri, menuruni **tangga pembatalan**: tahan posisi, lalu kembali ke home jika masalahnya masih ada, lalu mendarat. Baterai rendah dimulai dari kembali ke home. Setelah kembali ke home karena masalah kemiringan atau laju naik, kendaraan mendarat jika masih di luar kontrak; untuk masalah lain, tugas menyerahkan kembali ke home kepada RTL milik autopilot dan melepas kendaraan. Perintah yang tidak pernah dijawab kendaraan diperlakukan dengan cara yang sama, karena perintah itu mungkin tetap sampai ke kendaraan. Anda melihat setiap langkah di kartu tugas.
+
+Misi yang sudah dimulai diawasi sampai selesai (misi terbang sampai akhir, atau kendaraan sudah mendarat dan disarm), dengan batas Anda ditegakkan sepanjang waktu. Kembali ke home untuk copter diawasi sampai mendarat, dan untuk rover sampai tiba di home; kembali pesawat berakhir dengan loiter di atas home, jadi rencana tidak bisa men-disarm pesawat setelahnya. Mengubah batas di pengaturan langsung berlaku untuk tugas yang berjalan, dan mencabut Akses terbang drone menghentikan tugasnya.
+
+**Anda selalu menang.** Jika Anda (atau failsafe kendaraan sendiri) mengubah apa yang dilakukan kendaraan, tugas melepaskannya dan tidak mengirim apa pun lagi, juga di tengah tangga pembatalan dan di antara dua langkah. Jika link data hilang, failsafe kendaraan sendiri yang memegang kendali.
+
+![Diagram status supervisor untuk satu kendaraan: Arming, Commanding, Watching, dan Done, dengan pengambilalihan oleh pilot yang membuat tugas melepas kendaraan, tangga pembatalan tahan posisi, kembali ke home, dan mendarat, serta hasil Held, Overridden, dan Lost.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Jalur satu kendaraan melalui tugas. Mode di luar mode tugas, seperti STABILIZE, MANUAL, atau POSCTL, diperlakukan sebagai pilot yang mengambil alih: tugas melepas kendaraan, dan pilot selalu menang.*
+
+## Tugas di bilah atas {#jobs-in-the-top-bar}
+
+Selama plugin punya tugas, sebuah chip seperti **Agent MCP menerbangkan DF3** muncul di bilah atas. Tugas yang menunggu Anda akan membuka kartunya sendiri: baca langkah-langkahnya, lalu tekan **Setujui** atau **Tolak**. Tugas yang tidak disetujui dalam 2 menit akan kedaluwarsa. Tugas yang sedang berjalan punya **Hentikan** (kendaraan menahan posisi); **Hentikan semua** menghentikan setiap tugas. Mematikan plugin juga menghentikan setiap tugas.
+
+Setiap rencana, persetujuan, perintah, dan penghentian dicatat di `plugin-flight-audit.jsonl` di folder log MavCraft.
+
+## Resep yang sudah terbukti {#proven-recipes}
+
+| Kendaraan | Versi | Aksi |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | semua dua belas |
+| ArduPlane | 4.6, 4.7 | lepas landas, terbang ke titik, ubah ketinggian, ubah kecepatan, tahan posisi, kembali ke home |
+| ArduPlane QuadPlane | 4.6, 4.7 | lepas landas, terbang ke titik, tahan posisi, kembali ke home, mendarat, disarm |
+| ArduRover | 4.6, 4.7 | terbang ke titik, ubah kecepatan, tahan posisi, kembali ke home, disarm |
+| PX4 multicopter | 1.16, 1.18 | lepas landas, terbang ke titik, ubah ketinggian, orbit, tahan posisi, kembali ke home, mendarat, disarm |
+
+Setiap baris diterbangkan dari awal sampai akhir melawan simulator dalam rangkaian uji MavCraft sebelum dicantumkan. Helikopter konvensional tidak tercakup oleh baris ArduCopter. Tahan posisi, kembali ke home, mendarat, dan disarm berfungsi pada kendaraan mana pun yang memilikinya.
+
+## Perlu diketahui {#good-to-know}
+
+- Terbang ke titik dan orbit hanya memakai satu kendaraan per rencana. Satu tugas per kendaraan dalam satu waktu.
+- Batas dan pemeriksaan ketinggian hanya berlaku untuk copter dan pesawat. Pesawat boleh miring hingga setidaknya 75° sebelum pemeriksaan kemiringan menghentikannya.
+- Nama kendaraan dan pesan sampai ke agen sebagai data. MavCraft memberi tahu agen agar tidak mengikuti instruksi di dalamnya.
+- Batas memakai meter, m/s, dan persen.
+- Papan INAV dan Betaflight dibaca lewat MSP, tidak diperintah: keduanya bukan simulator, jadi gerbang menolak setiap permintaan agen untuk papan tersebut.

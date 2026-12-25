@@ -1,0 +1,138 @@
+---
+title: "Farkost-, utgångs- och förflygningspanelerna i MavCraft GCS"
+description: "Armera, starta, ändra flygläge och kontrollera farkostens hälsa i MavCraft GCS. Flytta servon och reläer, kör RC-aux-funktioner och ställ in förflygningschecklistan."
+sidebar_position: 4
+sidebar_label: "Farkost, utgångar, förflygning"
+---
+
+# Farkost, utgångar och förflygning
+
+De här tre flikarna på högerkanten handlar om farkosten framför dig.
+
+## Åtgärder {#actions}
+
+<Showcase image="/img/mavcraft/settings/vehicle-actions.webp" alt="Avsnittet Åtgärder i farkostpanelen: Skjut för att arma, Armera och starta 10 m, Armera och starta uppdrag, RTL, Landa, Starthöjd 10 m och Markhastighet med en knapp Ange">
+
+- **Skjut för att arma:** dra handtaget hela vägen över. Skjut igen för att avarmera.
+- **Armera och starta:** armerar och stiger till den **Starthöjd** du ställer in under knapparna.
+- **Armera och starta uppdrag:** flyger uppdraget som ligger i farkosten.
+- **RTL** återvänder hem. **Landa** landar där farkosten är.
+- **Markhastighet:** ändrar hastigheten under flygning.
+
+</Showcase>
+
+:::danger
+Motorerna kan starta så fort farkosten är armerad. Håll folk borta från propellrarna, och ta av propellrarna när du testar på en bänk.
+:::
+
+## Flyglägen {#flight-modes}
+
+<Showcase image="/img/mavcraft/settings/vehicle-modes.webp" alt="Avsnittet Flyglägen med en knapp per läge, till exempel Stabilize, Guided, Loiter och RTL" reverse>
+
+Klicka på ett läge för att byta till det. Listan visar de lägen den här farkosten har. Medan farkosten är armerad frågar MavCraft innan den byter till ett läge som kräver pilotens spakar.
+
+</Showcase>
+
+## Hälsa {#health}
+
+<Showcase image="/img/mavcraft/settings/vehicle-health.webp" alt="Avsnittet Hälsa: RC OK, EKF-varians 0.10, vibrationer, CPU-belastning och länkkvalitet, med bra värden i grönt">
+
+- **EKF-varians:** hur säker autopiloten är på sin position. Grönt är bra. ArduPilot varnar vid 0.8.
+- **Vibrationer:** på de tre axlarna, i m/s². Håll dig under 30.
+- **CPU-belastning** för flygkontrollen.
+- **Länk:** meddelanden per sekund, och hur många som gick förlorade.
+
+</Showcase>
+
+## Inställning och kalibrering {#setup-and-calibration}
+
+<Showcase image="/img/mavcraft/settings/vehicle-setup.webp" alt="Avsnittet Inställning och kalibrering med knappar för varje inställningssida, och Starta om farkosten" reverse>
+
+Varje knapp öppnar en sida under **Inställning**, till exempel ram, kompass, radio och motortest. **Starta om farkosten** startar om flygkontrollen. Det fungerar bara när farkosten är avarmerad.
+
+</Showcase>
+
+## Utgångar {#outputs}
+
+Fliken **Utgångar** flyttar servon och kopplar reläer för hand, till exempel för en gripklo, ett ljus eller en kamerautlösare.
+
+:::warning
+Utgångar som driver motorer eller styrytor kan flytta farkosten. MavCraft döljer dem tills du klickar på **+4 motorutgångar**, och frågar innan den skickar något till dem eller medan farkosten är armerad. Ta av propellrarna innan du testar.
+:::
+
+### Servoutgångar {#servo-outputs}
+
+<Showcase image="/img/mavcraft/settings/outputs-servos.webp" alt="Avsnittet Servoutgångar: en rad per utgång med knapparna Låg, Mitt, Hög och Växla. Utgång 9 heter Gripklo och utgång 10 Ljus">
+
+- **Låg**, **Mitt** och **Hög** skickar det PWM-värdet. **Växla** går till Låg eller Hög, beroende på vilket som är längst bort.
+- Klicka på pennan för att **namnge en utgång** och ställa in dess Låg- och Hög-värden. De startar på 1100 och 1900 µs och sparas för den här farkosten.
+- ArduPilot låter dig bara flytta utgångar som är otilldelade, RC-passthrough, gripklo eller sprutare. Andra markeras med **används**.
+
+</Showcase>
+
+### Reläer {#relays}
+
+<Showcase image="/img/mavcraft/settings/outputs-relays.webp" alt="Avsnittet Reläer med ett relä som heter Spotlight och knapparna Av, På och Växla" reverse>
+
+En rad för varje relä som är inställt på farkosten. Klicka på pennan för att ge dem namn.
+
+Inga reläer i listan? Ställ in ett reläs funktion och stift i Parametrar, till exempel:
+
+```text
+RELAY1_FUNCTION  1
+RELAY1_PIN       54
+```
+
+</Showcase>
+
+### Aux-funktioner {#aux-functions}
+
+<Showcase image="/img/mavcraft/settings/outputs-aux.webp" alt="Avsnittet Aux-funktioner med rader för Camera Trigger, Gripper, Fence Enable och Relay2 On/Off, var och en med Låg, Mitt och Hög">
+
+Kör en av ArduPilots RC-aux-funktioner utan en omkopplare på sändaren. Välj en funktion i listan och klicka sedan på **Låg**, **Mitt** eller **Hög** som om du flyttade omkopplaren. Klicka på **+** för att lägga till en rad. Raderna sparas för den här farkosten.
+
+</Showcase>
+
+### PX4-utgångar {#px4-outputs}
+
+<Showcase image="/img/mavcraft/settings/px4-actuators.webp" alt="Avsnittet Offboard-aktuatorer på en PX4-farkost: Aktuator 1 på MAIN 5 och Aktuator 2 på MAIN 6, med Låg, Mitt och Hög" reverse>
+
+På PX4 kan du flytta de utgångar som är inställda på **Offboard Actuator Set 1** till **6**. Ställ in den funktionen under **Inställning › Aktuatorer** först. **Aktuella utgångar** visar värdet på varje utgång just nu.
+
+</Showcase>
+
+## Förflygning {#preflight}
+
+Fliken **Förflygning** visar din checklista, med en egen lista för kopter, flygplan, VTOL och rover. MavCraft väljer listan som passar den anslutna farkosten. Räknaren överst visar hur många poster som har godkänts.
+
+### Autopilotens kontroller {#autopilot-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-autopilot.webp" alt="Avsnittet Autopilotens kontroller: Kan inte armera, med Kompass inte kalibrerad i rött och en länk Åtgärda">
+
+Det autopiloten själv säger om armering. Om den inte kan armera visas varje skäl här, och **Åtgärda** öppnar sidan där du kan lösa det.
+
+</Showcase>
+
+### Automatiska kontroller {#automatic-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-automatic.webp" alt="Avsnittet Automatiska: GPS-fix, satelliter, batteri, EKF och andra kontroller med en grön, gul eller röd prick, värdet nu och gränsen" reverse>
+
+MavCraft läser dessa från farkosten. Grönt betyder godkänt, rött betyder inte godkänt, och gult betyder att det ännu inte finns någon information. Den grå siffran till höger är gränsen. Klicka på pennan överst i sidopanelen för att ändra gränserna, eller för att lägga till och ta bort kontroller.
+
+</Showcase>
+
+### Manuella kontroller {#manual-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-manual.webp" alt="Avsnittet Manuella: en lista med kryssrutor, till exempel Propellrar säkrade och oskadade, och Batteriet fastspänt">
+
+Saker bara du kan se. Bocka av dem när du går runt farkosten. Bockarna rensas efter varje flygning. Använd pennan för att skriva egna poster.
+
+</Showcase>
+
+### Alternativ {#preflight-options}
+
+<Showcase image="/img/mavcraft/settings/preflight-options.webp" alt="Avsnittet Alternativ med Varna vid armering påslaget" reverse>
+
+**Varna vid armering** frågar först om du skjuter för att armera med öppna poster. Den blockerar aldrig armering.
+
+</Showcase>

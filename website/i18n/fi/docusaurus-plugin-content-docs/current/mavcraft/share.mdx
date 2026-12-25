@@ -1,0 +1,99 @@
+---
+title: "MavCraft GCS:n jakolinkki: toiminta, salaus ja tietosuoja (GDPR)"
+description: "Miten MavCraft GCS:n jakolinkki toimii: päästä päähän -salaus tietokoneellasi, UAVmatrixin välityspalvelin osoitteessa view.uavmatrix.com, joka ei voi lukea tietojasi, vain katseluoikeus, linkin vanheneminen ja tarkka lista tallennetusta tiedosta (GDPR)."
+sidebar_position: 10
+sidebar_label: "Jakolinkki ja tietosuoja"
+---
+
+# Jakolinkki ja tietosuoja
+
+**Jaa**-sivupaneeli luo yksityisen verkkolinkin karttaasi ja valitsemiisi kulkuneuvoihin. Jokainen, jolle lähetät linkin, voi seurata sitä suorana selaimessa, puhelimella tai tietokoneella ilman asennuksia. Katsojat eivät voi ohjata mitään.
+
+Tämä sivu selittää, miten linkki toimii, kuka ylläpitää palvelinta, jonka kautta se kulkee, ja tarkalleen, mitä tallennetaan ja mitä ei.
+
+## Tee linkki {#make-a-link}
+
+Avaa Lennä-näkymän oikean reunan **Jaa**-välilehti ja valitse:
+
+- **Otsikko:** näkyy sivun yläreunassa.
+- **Kulkuneuvot:** kaikki kulkuneuvot, myös myöhemmin yhdistettävät, tai vain valitsemasi.
+- **Mitä jaetaan:** sijainti ja reitti, korkeus ja nopeus, tila, tehtävä ja geoaita, video sekä kodin sijainti. Koti on oletuksena pois päältä. Kaikki, minkä jätät pois, jää lähettämättä.
+- **Videon laatu:** Auto, Matala, Keskitaso tai Korkea.
+- **Linkki päättyy:** 1, 4, 8 tai 24 tunnin kuluttua. Voit lisätä tunnin jakamisen aikana, enintään 24 tuntiin yhteensä.
+- **Samanaikaiset katsojat:** oletuksena 25, enintään 100.
+- **Jatka jakamista MavCraftin uudelleenkäynnistyksen jälkeen:** linkki tallennetaan tietokoneesi avainnippuun ja palaa, kun MavCraft käynnistyy uudelleen. Ilman sitä linkki päättyy noin 10 minuuttia MavCraftin sulkemisen jälkeen. Sen kanssa noin tunnin kuluttua.
+
+Paina **Aloita jakaminen**, ja kopioi sitten linkki tai näytä sen QR-koodi. **Lopeta jakaminen** päättää linkin heti kaikilta.
+
+## Miten se toimii {#how-it-works}
+
+![MavCraft salaa näkymän tietokoneellasi ja lähettää lukitun tiedon UAVmatrixin välityspalvelimelle osoitteessa view.uavmatrix.com. Välityspalvelin välittää sen selaimille, jotka avaavat linkin. Avain kulkee vain linkissä, jonka lähetät itse.](/img/mavcraft/share-how-it-works.svg)
+
+1. **MavCraft luo salaisuuden** tietokoneellasi: 22 satunnaista merkkiä. Siitä MavCraft johtaa kaksi asiaa: **kanavatunnuksen**, joka kertoo välityspalvelimelle, mikä linkki tämä on, ja **AES-256-GCM-avaimen**, joka lukitsee tiedot.
+2. **MavCraft salaa kaiken tietokoneellasi**: kulkuneuvot, tehtävän, geoaidat ja videon, ennen kuin mikään poistuu siitä.
+3. **Lukittu tieto menee UAVmatrixin välityspalvelimelle** osoitteessa `view.uavmatrix.com`, joka välittää sen kaikille, jotka katsovat tätä linkkiä. Välityspalvelimella on vain kanavatunnus. Siinä ei ole koskaan avainta, joten se ei voi lukea sijainteja, nimiä, videota eikä mitään muuta, mitä jaat.
+4. **Lähetät linkin itse**, chatilla, sähköpostilla tai QR-koodilla. Se näyttää tältä: `https://view.uavmatrix.com/#…`. Avain on osassa `#`:n jälkeen. Selaimet eivät lähetä tätä osaa palvelimelle, joten avain ei koskaan päädy välityspalvelimelle, Cloudflarelle tai kenellekään väliin jääneelle.
+5. **Selain avaa tiedot** linkin avaimella ja näyttää kartan, kulkuneuvot ja videon.
+
+### Vain katselu {#view-only}
+
+Katsojan selain voi lähettää takaisin vain yhden asian: elossapitopingin. Jakolinkin kautta ei ole mahdollista lähettää komentoja, muuttaa asetuksia eikä päästä kulkuneuvoon. MavCraft itse kuulee vain, kuinka moni katsoo ja milloin linkki päättyy.
+
+### Linkin päättyminen {#links-end}
+
+Linkki päättyy, kun painat **Lopeta jakaminen**, kun sen aika on loppu (enintään 24 tuntia) tai kun MavCraft on ollut poissa 10 minuuttia (tunti, kun **Jatka jakamista MavCraftin uudelleenkäynnistyksen jälkeen** on päällä). Sen jälkeen sivu kertoo, että linkki on päättynyt. Päättynyttä linkkiä ei voi avata eikä kukaan voi palauttaa sitä, joten tee uusi linkki, jos haluat jakaa uudelleen.
+
+### Kuka ylläpitää välityspalvelinta {#who-runs-the-relay}
+
+Välityspalvelinta ylläpitää **UAVmatrix**, jota ylläpitää **Kodea Solutions Egeland ENK** (Norja, y-tunnus 911 782 162). Se toimii palvelimella, joka on vuokrattu yritykseltä **Hetzner Online GmbH**, ja sen edessä on **Cloudflare** suojaamassa hyökkäyksiltä. Cloudflare ja Hetzner näkevät vain salattua jakotietoa, samoin kuin välityspalvelin.
+
+Välityspalvelin on osa UAVmatrix-palvelua. MavCraft itse on ilmainen ja avoimen lähdekoodin ohjelma, ja salauskoodi on julkisessa [MavCraft-arkistossa](https://github.com/uavmatrix/mavcraft) (`crates/mavcraft-share`).
+
+## Tietosuoja ja GDPR {#privacy-and-gdpr}
+
+Rakensimme jakolinkin niin, että emme **näe, mitä jaat**. Emme säilytä henkilötietoja jakajasta emmekä katsojista. Palvelun ylläpitämiseksi ja suojaamiseksi väärinkäytöltä välityspalvelin käsittelee kuitenkin pienen määrän teknistä tietoa, joka on luetteloitu tässä kokonaan.
+
+### Mitä välityspalvelin ei näe {#what-the-relay-cant-see}
+
+- Kulkuneuvojen sijainnit, reitit, korkeudet, nimet, tehtävät, geoaidat, kodin sijainti tai video. Ne on salattu avaimella, jota emme koskaan saa.
+- Linkin avain tai koko linkki.
+- Jaon otsikko.
+
+### Mitä välityspalvelin säilyttää, kun linkki on auki {#what-the-relay-keeps-while-a-link-is-open}
+
+- **Kanavatunnus** jokaiselle avoimelle linkille, MavCraftin sen hallintaan käyttämän salaisen tunnuksen tiiviste, luontiaika, päättymisaika ja katsojarajoitus. Tämä tallennetaan palvelimen levylle (`shares.json`) vain siksi, että avoimet linkit toimivat edelleen, jos välityspalvelin käynnistyy uudelleen. Siinä ei ole avainta eikä mitään sinusta. Se poistetaan, kun linkki päättyy.
+- **Päättyneen linkin tunnus** enintään 25 tuntia päättymisen jälkeen, ettei kukaan voi luoda uutta linkkiä samalla tunnuksella. Sitten se poistetaan.
+- **Uusin salattu kehys** jokaisesta tyypistä (kulkuneuvot, tehtävä, reitit) vain muistissa, jotta linkin avaava näkee kartan heti. Se on yhä salattu, ja se katoaa, kun linkki päättyy.
+- **IP-osoitteet, vain muistissa,** rajoittamaan, kuinka monta linkkiä yksi osoite voi tehdä tunnissa ja kuinka monta katselua yhdellä osoitteella voi olla auki. Niitä ei kirjoiteta koskaan levylle tai lokeihin, ja ne unohtuvat, kun katselu suljetaan tai tunnin kuluttua.
+
+### Anonyymit käyttölaskurit {#anonymous-usage-counts}
+
+Välityspalvelin pitää **päivittäisiä laskureita**, joissa ei ole mitään, mikä tunnistaa henkilön, linkin tai IP-osoitteen. Ne auttavat meitä näkemään, käytetäänkö ominaisuutta ja toimiiko se hyvin:
+
+- Tehdyt linkit, katsotut linkit, kertaa, jolloin linkkiin on avattu yhteys, eniten samanaikaisia katsojia ja kuinka kauan linkit kestivät.
+- Miten linkit päättyivät (pysäytettiin, vanheni tai MavCraft oli poissa).
+- Jakajan MavCraft-versio ja käyttöjärjestelmä (esimerkiksi `0.2.30`, `windows`).
+- **Maa** jakajalle ja jokaiselle katsojalle kahdella kirjaimella (esimerkiksi `NO`). Tieto tulee Cloudflaren maaotsikosta. IP-osoitetta itseään ei tallenneta.
+- Katsojan **laitetyyppi** (puhelin, tabletti tai tietokone) ja **selain** (Chrome, Edge, Safari, Firefox tai muu), luettuna selaimen User-Agent-tiedosta. User-Agentia itseään ei tallenneta.
+- Oliko video jaettu ja katsottu, ja kuinka paljon salattua dataa välitettiin.
+
+Näitä laskureita säilytetään **400 päivää**, minkä jälkeen ne poistetaan. Koska ne ovat vain päivän kokonaismääriä, niitä ei voi jäljittää sinuun tai linkkiin.
+
+### Mitä ei tallenneta {#what-isnt-kept}
+
+- **Ei käyttölokeja.** Verkkopalvelimen käyttölokitus on pois päältä osoitteelle `view.uavmatrix.com`.
+- **Ei evästeitä eikä seurantaskriptejä** katsojan sivulla. Se muistaa vain valintasi vaalean tai tumman kartan omassa selaimessasi (paikallinen tallennus).
+- **Ei tiliä.** Et kirjaudu sisään jakaaksesi tai katsoaksesi.
+
+### Muut mukana olevat palvelut {#other-services-involved}
+
+- **Cloudflare** hoitaa yhteyden osoitteeseen `view.uavmatrix.com` ja näkee katsojan IP-osoitteen, kuten kaikki Cloudflaren takana olevat sivustot. Se näkee vain salattua jakotietoa. Katso [Cloudflaren tietosuojakäytäntö](https://www.cloudflare.com/privacypolicy/).
+- **Kartan laatat** katsojan sivulla ladataan palvelusta [OpenFreeMap](https://openfreemap.org/) suoraan katsojan selaimesta. Kuten mikä tahansa karttapalvelu, se näkee katsojan IP-osoitteen ja sen, mikä karttaalue näytetään.
+
+### Oikeutesi {#your-rights}
+
+Teknisten tietojen oikeusperuste on oikeutettu etumme ylläpitää toimivaa ja turvallista palvelua (GDPR:n 6 artiklan 1 kohdan f alakohta). Koska emme säilytä henkilötietoja jakajista tai katsojista, meillä ei yleensä ole mitään, mitä voisimme hakea, korjata tai poistaa sinusta. Jos sinulla on kysyttävää, ota meihin yhteyttä osoitteessa [uavmatrix@uavmatrix.com](mailto:uavmatrix@uavmatrix.com) tai lue [UAVmatrixin tietosuojakäytäntö](https://uavmatrix.com/privacy-policy).
+
+### Pidä linkkisi yksityisenä {#keep-your-link-private}
+
+Kuka tahansa, jolla on linkki, voi katsoa sitä, kunnes se päättyy, joten jaa se vain luotettaville ihmisille. Jos linkki päätyy väärälle henkilölle, paina **Lopeta jakaminen** ja tee uusi.

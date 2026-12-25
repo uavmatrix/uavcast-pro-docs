@@ -1,0 +1,41 @@
+---
+title: "Rešavanje problema: UAVcast-Pro i Fleet Manager"
+description: "Rešite probleme bez videa, bez MAVLink heartbeat-a, sa modemom, VPN-om, licencom i uparivanjem u aplikaciji Fleet Manager. Krenite od simptoma i pratite provere."
+sidebar_position: 1
+---
+
+# Rešavanje problema
+
+Krenite od simptoma. Svaka stranica ispod navodi moguće uzroke, redom kojim se javljaju u praksi, uz numerisane provere sa tačnim nazivima iz interfejsa programa UAVcast-Pro i aplikacije Fleet Manager.
+
+:::tip Prvo proverite kontrolnu tablu
+Otvorite stranicu **Kontrolna tabla** u programu UAVcast-Pro. Kartica stanja u jednom redu sažima stanje drona (**Svi sistemi rade normalno**, ili broj problema i upozorenja) i ima po jedan red za **Kontroler leta**, **Zemaljska stanica**, **Mobilna mreža**, **VPN**, **RTK korekcije**, **Video** i **Napajanje**. Prvi crveni red je obično mesto za početak.
+:::
+
+<Screenshot id="uavcast-pro/dashboard" alt="Kontrolna tabla programa UAVcast-Pro sa karticom stanja i 2 problema: GPS bez fiksa i VPN nije povezan" caption="Kontrolna tabla → kartica stanja. Redovi sa problemom postaju crveni i broje se u oznaci za probleme, ovde GPS (bez fiksa) i VPN (nije povezan)." />
+
+## Pregled simptoma {#match-your-symptom}
+
+| Šta vidite | Verovatan uzrok | Idite na |
+|---|---|---|
+| Telemetrija radi, ali je polje za video u programu QGroundControl ili Mission Planner crno | Opcija **Uključi video** nije uključena za tu zemaljsku stanicu, pogrešna IP adresa ili zaštitni zid | [Nema videa u zemaljskoj stanici](./no-video-in-gcs.mdx) |
+| Video se zamrzava, postaje siv i mutan ili kasni nekoliko sekundi | Protok je prevelik za vezu ili su ključni kadrovi predaleko jedan od drugog | [Video se seče ili kasni](./choppy-or-delayed-video.mdx) |
+| Na stranici **Kontroler leta** piše **Nema heartbeat-a**, **Čeka se uređaj** ili **Traži se brzina (baud)** | Kabl, ožičenje, port ili brzina (baud) | [Nema MAVLink heartbeat-a](./no-mavlink-heartbeat.mdx) |
+| UAVcast-Pro prikazuje kontroler leta kao **Povezano**, a GCS čeka vezu | Telemetrija se ne šalje GCS-u ili GCS ne sluša | [Nema telemetrije u zemaljskoj stanici](./no-telemetry-in-gcs.mdx) |
+| **Nema dostupnih kamera** na listi **Izaberi kameru** | Nedostaje softver za CSI kameru, ravan kabl ili USB kamera nije prepoznata | [Kamera nije prepoznata](./camera-not-detected.mdx) |
+| **Licencni ključ nije ispravan**, **Dostignut je maksimalan broj aktivacija** ili **Aktivacija licence nije uspela** | Pogrešan ključ, nema slobodnog mesta za uređaj ili nema interneta | [Licenca se ne aktivira](./license-activation-failed.mdx) |
+| Modem pokazuje signal i mobilnog operatora, ali ništa ne učitava | APN, prioritet mreže ili podaci sa SIM kartice | [Modem je povezan, nema interneta](./modem-no-internet.mdx) |
+| Pregledač ne može da otvori `http://<device-ip>/` posle instalacije | Pogrešna adresa, servis nije pokrenut ili je port promenjen | [Veb-interfejs se ne otvara](./web-interface-wont-open.mdx) |
+| Instalacioni program staje sa greškom | 32-bitni operativni sistem, nema interneta ili malo mesta na disku | [Instalacija ne uspeva](./installation-fails.mdx) |
+| ZeroTier ili Tailscale javljaju da su povezani, ali ne možete da pingujete dron ili da ga otvorite | Član nije ovlašćen, pogrešna mreža ili GCS nije na VPN-u | [VPN je povezan, ali dron nije dostupan](./vpn-cant-reach-drone.mdx) |
+| NTRIP ne javlja **Prenose se korekcije**, ili se rešenje nikad ne pređe u **RTK fiksirano** | Podešavanja NTRIP kastera, GGA ili prijemnik koji ne može RTK | [RTK korekcije ne stižu](./rtk-corrections-not-arriving.mdx) |
+| **Napon je prenizak - koristite jače napajanje** ili **Usporeno (zbog toplote ili napajanja)** | Slabo napajanje ili kabl, pregrevanje | [Nizak napon i usporavanje](./undervoltage-and-throttling.mdx) |
+| Dron je **Van mreže** u aplikaciji Fleet Manager | Dron nema interneta, MQTT port je blokiran ili je potrebno ponovno uparivanje | [Dron van mreže u aplikaciji Fleet Manager](./drone-offline-fleet-manager.mdx) |
+| **Neispravan kod za uparivanje**, **Ovaj kod za uparivanje je istekao** ili **Licenca ne pripada nijednom članu ove organizacije** | Kod je pogrešno unet ili prestar, ili licenca pripada nekome van organizacije | [Kod za uparivanje nije ispravan ili je istekao](./pairing-code-invalid.mdx) |
+
+## Još uvek ne radi? {#still-stuck}
+
+1. [Prikupite fajlove zapisa](./collect-logs.mdx). Preuzimanje sadrži snimak `diagnostics.txt` sa vašim podešavanjima i hardverom, pa podrška ne mora da ih traži.
+2. Pošaljite ih na **support@uavmatrix.com** uz verziju UAVcast-Pro, hardver koji koristite i šta ste već probali. Možete i da pitate na [UAVmatrix Discord-u](https://discord.gg/xwqMTXh).
+
+Kratki odgovori na česta pitanja su u [FAQ-u](./faq.mdx).

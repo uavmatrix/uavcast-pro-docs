@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import {useImage} from '@site/src/hooks/useImage';
 import styles from './Showcase.module.css';
 
 type Props = {
@@ -21,7 +21,7 @@ export default function Showcase({image, alt, reverse = false, children}: Props)
   return (
     <div className={clsx(styles.row, reverse && styles.reverse)}>
       <figure className={styles.figure}>
-        <img src={useBaseUrl(image)} alt={alt} loading="lazy" />
+        <img src={useImage(image)} alt={alt} loading="lazy" />
       </figure>
       <div className={styles.text}>{children}</div>
     </div>

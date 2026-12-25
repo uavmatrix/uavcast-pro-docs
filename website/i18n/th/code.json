@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "ซื้อ UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "ดูแพ็กเกจและราคา"
+  },
+  "buy.boxAria": {
+    "message": "ซื้อไลเซนส์ UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager รวมอยู่ในไลเซนส์ UAVcast-Pro โดรนทุกลำที่คุณจับคู่ต้องมีไลเซนส์หนึ่งชุด"
+  },
+  "buy.activateText": {
+    "message": "คุณต้องมีไลเซนส์ UAVcast-Pro เพื่อเปิดใช้งานโดรน ซื้อได้ในร้านค้า UAVmatrix"
+  },
+  "doc.aiPrompt": {
+    "message": "อ่าน {url} แล้วช่วยฉันเรื่องนี้ ฉันใช้ {product}"
+  },
+  "doc.readingTime": {
+    "message": "อ่าน {n} นาที"
+  },
+  "doc.copyPageTitle": {
+    "message": "คัดลอกหน้านี้เป็น Markdown สำหรับจดบันทึกหรือผู้ช่วย AI"
+  },
+  "doc.copied": {
+    "message": "คัดลอกแล้ว"
+  },
+  "doc.copyFailed": {
+    "message": "คัดลอกไม่สำเร็จ"
+  },
+  "doc.copyPage": {
+    "message": "คัดลอกหน้า"
+  },
+  "doc.pageActions": {
+    "message": "การดำเนินการเพิ่มเติมของหน้า: คัดลอก เปิดในผู้ช่วย AI ดูเป็น Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "คัดลอกหน้าเป็น Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "สำหรับจดบันทึกหรือผู้ช่วย AI"
+  },
+  "doc.openChatGPT": {
+    "message": "เปิดใน ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "ถาม ChatGPT เกี่ยวกับหน้านี้"
+  },
+  "doc.openClaude": {
+    "message": "เปิดใน Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "ถาม Claude เกี่ยวกับหน้านี้"
+  },
+  "doc.viewMarkdown": {
+    "message": "ดูเป็น Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "ข้อความธรรมดาของหน้านี้"
+  },
+  "doc.edit": {
+    "message": "แก้ไข"
+  },
+  "feedback.question": {
+    "message": "หน้านี้มีประโยชน์ไหม?"
+  },
+  "feedback.yes": {
+    "message": "ใช่"
+  },
+  "feedback.no": {
+    "message": "ไม่"
+  },
+  "feedback.thanks": {
+    "message": "ขอบคุณที่แจ้งให้เราทราบ"
+  },
+  "feedback.what": {
+    "message": "มีอะไรขาดหรือผิดพลาด เราอ่านทุกรายงาน"
+  },
+  "feedback.placeholder": {
+    "message": "เช่น การตั้งค่านี้มีชื่อต่างจากในเวอร์ชันของฉัน"
+  },
+  "feedback.send": {
+    "message": "ส่งความเห็น"
+  },
+  "feedback.or": {
+    "message": "หรือ"
+  },
+  "feedback.issue": {
+    "message": "เปิด GitHub issue"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "อีเมลฝ่ายสนับสนุน"
+  },
+  "install.copied": {
+    "message": "คัดลอกแล้ว"
+  },
+  "install.copyAria": {
+    "message": "คัดลอกคำสั่งติดตั้ง"
+  },
+  "install.copy": {
+    "message": "คัดลอก"
+  },
+  "install.oneCommand": {
+    "message": "ติดตั้งด้วยคำสั่งเดียว"
+  },
+  "install.docNote": {
+    "message": "รันบนคอมพิวเตอร์ร่วม (Raspberry Pi OS 64 บิต, Debian หรือ Ubuntu ที่มีอินเทอร์เน็ต) ขั้นตอนด้านล่างอธิบายว่าคำสั่งทำอะไรและวิธีเตรียมอุปกรณ์"
+  },
+  "install.heroLabel": {
+    "message": "ติดตั้ง UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "วิธีอื่นและข้อกำหนด"
+  },
+  "q.mp": {
+    "message": "วิดีโอใน Mission Planner"
+  },
+  "q.qgc": {
+    "message": "วิดีโอใน QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer บน Windows"
+  },
+  "q.pairing": {
+    "message": "รหัสจับคู่"
+  },
+  "q.apn": {
+    "message": "การตั้งค่า APN"
+  },
+  "q.heartbeat": {
+    "message": "ไม่มี MAVLink heartbeat"
+  },
+  "goal.first.tag": {
+    "message": "เริ่มที่นี่"
+  },
+  "goal.first.title": {
+    "message": "ฉันกำลังตั้งค่าโดรนลำแรก"
+  },
+  "goal.first.body": {
+    "message": "ติดตั้ง UAVcast-Pro บนคอมพิวเตอร์ร่วม เชื่อมต่อตัวควบคุมการบิน และรับวิดีโอสดในสถานีภาคพื้นดินของคุณ"
+  },
+  "goal.first.quick": {
+    "message": "เริ่มต้นอย่างรวดเร็ว"
+  },
+  "goal.first.mp": {
+    "message": "วิดีโอใน Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "วิดีโอใน QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "เพิ่มสถานีภาคพื้นดินของคุณ"
+  },
+  "goal.first.license": {
+    "message": "เปิดใช้งานไลเซนส์ของคุณ"
+  },
+  "goal.first.hw": {
+    "message": "ข้อกำหนดฮาร์ดแวร์"
+  },
+  "goal.fleet.tag": {
+    "message": "เจ้าของและผู้ดูแลระบบ"
+  },
+  "goal.fleet.title": {
+    "message": "ฉันดูแลฝูงโดรน"
+  },
+  "goal.fleet.body": {
+    "message": "รวมโดรน สถานีภาคพื้นดิน และไลเซนส์ไว้ในองค์กรเดียว ติดตามทุกเที่ยวบินบนแผนที่สด และให้สิทธิ์ที่เหมาะสมแก่ทีมของคุณ"
+  },
+  "goal.fleet.org": {
+    "message": "สร้างองค์กร"
+  },
+  "goal.fleet.pair": {
+    "message": "จับคู่โดรนด้วยรหัส"
+  },
+  "goal.fleet.team": {
+    "message": "บทบาท เจ้าของ ผู้ดูแลระบบ และผู้ดู"
+  },
+  "goal.fleet.overview": {
+    "message": "ภาพรวม Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "ฉันกำลังเชื่อมต่อผ่าน API"
+  },
+  "goal.api.body": {
+    "message": "ส่งค่าเซ็นเซอร์ของคุณเองเข้าสตรีม MAVLink รับวิดีโอในซอฟต์แวร์ของคุณ และส่งเทเลเมทรีไปยังเครื่องมืออื่นเพิ่มเติม"
+  },
+  "goal.api.injectors": {
+    "message": "อินเจกเตอร์เทเลเมทรี (HTTP, UDP, อนุกรม)"
+  },
+  "goal.api.video": {
+    "message": "รับวิดีโอด้วย GStreamer บน Windows"
+  },
+  "goal.api.ports": {
+    "message": "พอร์ตและโปรโตคอล"
+  },
+  "goal.api.streams": {
+    "message": "แดชบอร์ดสตรีมข้อมูล"
+  },
+  "goal.broken.tag": {
+    "message": "เริ่มจากอาการ"
+  },
+  "goal.broken.title": {
+    "message": "บางอย่างใช้งานไม่ได้"
+  },
+  "goal.broken.body": {
+    "message": "แต่ละวิธีแก้จะแสดงการตรวจสอบตามลำดับที่แก้ได้ในกรณีส่วนใหญ่ พร้อมการตั้งค่าที่ควรดู"
+  },
+  "goal.broken.video": {
+    "message": "ไม่มีวิดีโอในสถานีภาคพื้นดิน"
+  },
+  "goal.broken.hb": {
+    "message": "ไม่มี MAVLink heartbeat"
+  },
+  "goal.broken.logs": {
+    "message": "เก็บบันทึกเพื่อส่งให้ฝ่ายสนับสนุน"
+  },
+  "goal.broken.all": {
+    "message": "การแก้ไขปัญหาทั้งหมด"
+  },
+  "feat.video": {
+    "message": "สตรีมวิดีโอ"
+  },
+  "feat.video.desc": {
+    "message": "H.264 ผ่าน UDP กล้องสองตัว การบันทึก"
+  },
+  "feat.gcs": {
+    "message": "เทเลเมทรีและ GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl และอื่น ๆ"
+  },
+  "feat.modem": {
+    "message": "โมเด็มเซลลูลาร์"
+  },
+  "feat.modem.desc": {
+    "message": "โมเด็ม HiLink และแบบแท่ง APN อัตโนมัติ"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "เข้าถึงโดรนโดยไม่ต้อง port forwarding"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "การระบุตำแหน่งระดับเซนติเมตรผ่านลิงก์มือถือ"
+  },
+  "feat.inj": {
+    "message": "อินเจกเตอร์"
+  },
+  "feat.inj.desc": {
+    "message": "เซ็นเซอร์ของคุณเป็นค่า MAVLink โดยตรง"
+  },
+  "pl.u.install": {
+    "message": "การติดตั้ง"
+  },
+  "pl.u.camera": {
+    "message": "สตรีมวิดีโอ"
+  },
+  "pl.u.modem": {
+    "message": "โมเด็มเซลลูลาร์"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "ตั้งค่าองค์กรของคุณ"
+  },
+  "pl.f.pair": {
+    "message": "จับคู่ UAV ลำแรกของคุณ"
+  },
+  "pl.f.map": {
+    "message": "แผนที่สดและเทเลเมทรี"
+  },
+  "pl.f.team": {
+    "message": "สมาชิกและบทบาท"
+  },
+  "start.quick.meta": {
+    "message": "บทแนะนำ · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "เริ่มต้นอย่างรวดเร็ว"
+  },
+  "start.quick.desc": {
+    "message": "ตั้งแต่การ์ด SD เปล่าจนถึงวิดีโอและเทเลเมทรีสดในสถานีภาคพื้นดินของคุณ"
+  },
+  "start.quick.step0": {
+    "message": "เขียนระบบปฏิบัติการ 64 บิต"
+  },
+  "start.quick.step1": {
+    "message": "รันตัวติดตั้ง"
+  },
+  "start.quick.step2": {
+    "message": "เชื่อมต่อตัวควบคุมการบิน"
+  },
+  "start.quick.step3": {
+    "message": "เพิ่มสถานีภาคพื้นดินของคุณ"
+  },
+  "start.hw.meta": {
+    "message": "อ้างอิง"
+  },
+  "start.hw.title": {
+    "message": "ข้อกำหนดฮาร์ดแวร์"
+  },
+  "start.hw.desc": {
+    "message": "คอมพิวเตอร์ร่วม ตัวควบคุมการบิน กล้อง และโมเด็ม ตรวจสอบก่อนซื้ออุปกรณ์"
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "คอมพิวเตอร์ Linux arm64 หรือ amd64 ใดก็ได้"
+  },
+  "start.hw.b2": {
+    "message": "ตัวควบคุมการบิน MAVLink ใดก็ได้ (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "โมเด็ม LTE แบบ USB และ HiLink"
+  },
+  "start.license.meta": {
+    "message": "ไลเซนส์"
+  },
+  "start.license.title": {
+    "message": "เปิดใช้งานไลเซนส์ของคุณ"
+  },
+  "start.license.desc": {
+    "message": "เปิดใช้งานคีย์บนอุปกรณ์ ย้ายไปยังฮาร์ดแวร์ใหม่ และดูว่าช่องอุปกรณ์ทำงานอย่างไร"
+  },
+  "start.license.step0": {
+    "message": "ซื้อคีย์ในร้านค้า UAVmatrix"
+  },
+  "start.license.step1": {
+    "message": "เปิด แอปพลิเคชัน › ตัวจัดการไลเซนส์"
+  },
+  "start.license.step2": {
+    "message": "ป้อนคีย์ขณะออนไลน์"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: เทเลเมทรีและวิดีโอ"
+  },
+  "pop.mp.desc": {
+    "message": "เทเลเมทรีบน UDP 14550 และแหล่งวิดีโอ GStreamer สำหรับ HUD"
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: เทเลเมทรีและวิดีโอ"
+  },
+  "pop.qgc.desc": {
+    "message": "เทเลเมทรีและวิดีโอ H.264 บน UDP 5600 ทั้งบนเดสก์ท็อปและ Android"
+  },
+  "pop.gstwin": {
+    "message": "รับวิดีโอด้วย GStreamer บน Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "ติดตั้ง GStreamer ให้ถูกรุ่นแล้วเล่นสตรีมจากโดรน"
+  },
+  "pop.4g": {
+    "message": "บินนอกระยะสายตาผ่าน 4G"
+  },
+  "pop.4g.desc": {
+    "message": "โมเด็ม VPN ของ Fleet Manager เทเลเมทรีและวิดีโอไปยัง QGroundControl หรือ Mission Planner"
+  },
+  "pop.pair": {
+    "message": "จับคู่โดรนกับ Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "ป้อนรหัส 8 หลักที่ UAVcast-Pro แสดงลงใน Fleet Manager"
+  },
+  "pop.modem": {
+    "message": "ตั้งค่าโมเด็มเซลลูลาร์"
+  },
+  "pop.modem.desc": {
+    "message": "โมเด็ม HiLink หรือแบบแท่ง APN และการเชื่อมต่ออัตโนมัติ"
+  },
+  "pop.gcs": {
+    "message": "เชื่อมต่อ Mission Planner หรือ QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "เทเลเมทรีบน UDP 14550 และวิดีโอบน UDP 5600 ไปยังแต่ละสถานีภาคพื้นดิน"
+  },
+  "pop.rtk": {
+    "message": "RTK ผ่าน 4G ด้วยเซิร์ฟเวอร์ NTRIP"
+  },
+  "pop.rtk.desc": {
+    "message": "ค่าแก้ RTCM3 จากเซิร์ฟเวอร์ไปยังตัวควบคุมการบินเพื่อให้ได้ RTK Fixed"
+  },
+  "pop.bind": {
+    "message": "การผูกสตรีมและการกำหนดพอร์ต"
+  },
+  "pop.bind.desc": {
+    "message": "วิธีที่โดรนหลายลำใช้สถานีภาคพื้นดินเดียวกัน"
+  },
+  "pop.rec": {
+    "message": "บันทึกการบินและตรวจดูย้อนหลัง"
+  },
+  "pop.rec.desc": {
+    "message": "วิดีโอและเทเลเมทรีบนโดรน เล่นซ้ำบนไทม์ไลน์เดียว"
+  },
+  "pop.ts": {
+    "message": "การเข้าถึงระยะไกลด้วย Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "เข้าถึงโดรนบน tailnet ของคุณผ่าน LTE โดยไม่ต้อง port forwarding"
+  },
+  "pop.multi": {
+    "message": "ส่งสตรีมไปยังสถานีภาคพื้นดินหลายแห่ง"
+  },
+  "pop.multi.desc": {
+    "message": "นักบิน ผู้ควบคุมสัมภาระ และผู้สังเกตการณ์บนโดรนลำเดียว"
+  },
+  "pop.onboard": {
+    "message": "นำฝูงโดรนเข้าระบบด้วย Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "ไลเซนส์ การตั้งชื่อ การจับคู่ VPN และการผูกสตรีมสำหรับโดรนหลายลำ"
+  },
+  "ts.video": {
+    "message": "ไม่มีวิดีโอใน QGroundControl หรือ Mission Planner"
+  },
+  "ts.hb": {
+    "message": "ไม่มี MAVLink heartbeat จากตัวควบคุมการบิน"
+  },
+  "ts.telemetry": {
+    "message": "ไม่มีเทเลเมทรีในสถานีภาคพื้นดิน"
+  },
+  "ts.license": {
+    "message": "คีย์ไลเซนส์เปิดใช้งานไม่ได้"
+  },
+  "ts.modem": {
+    "message": "โมเด็มเชื่อมต่อแต่ไม่มีอินเทอร์เน็ต"
+  },
+  "ts.web": {
+    "message": "เปิดเว็บอินเทอร์เฟซไม่ได้"
+  },
+  "ts.offline": {
+    "message": "โดรนแสดงออฟไลน์ใน Fleet Manager"
+  },
+  "ts.power": {
+    "message": "แรงดันต่ำและการจำกัดกำลัง"
+  },
+  "recent.2026-11-24": {
+    "message": "ไลเซนส์ที่ซื้อด้วยอีเมลอีกที่อยู่สามารถเชื่อมกับบัญชีของคุณได้"
+  },
+  "recent.2026-11-21": {
+    "message": "แก้ไขกล้อง: ไม่มี “สิทธิ์ไม่เพียงพอ” อีกต่อไป และวิดีโอยังทำงานต่อเมื่อปิดภาพตัวอย่างสด"
+  },
+  "recent.2026-11-16": {
+    "message": "การบันทึกกล้อง การจัดการพื้นที่จัดเก็บ และเครื่องเล่นการตรวจดูการบิน"
+  },
+  "recent.2026-11-09": {
+    "message": "เสียงกล้องผ่าน Opus และการกู้คืน NTRIP/RTK ที่เร็วขึ้นหลังการเชื่อมต่อหลุด"
+  },
+  "area.getStarted": {
+    "message": "เริ่มต้นใช้งาน"
+  },
+  "area.getStarted.blurb": {
+    "message": "ติดตั้ง เปิดใช้งาน และบินครั้งแรก"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "ซอฟต์แวร์สำหรับคอมพิวเตอร์ร่วมของโดรน"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "โดรน สถานีภาคพื้นดิน และผู้คนในที่เดียว"
+  },
+  "area.guides": {
+    "message": "คู่มือ"
+  },
+  "area.guides.blurb": {
+    "message": "คำแนะนำตามงาน"
+  },
+  "area.troubleshooting": {
+    "message": "การแก้ไขปัญหา"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "เริ่มจากอาการ"
+  },
+  "area.reference": {
+    "message": "อ้างอิง"
+  },
+  "area.reference.blurb": {
+    "message": "พอร์ต การตั้งค่า ฮาร์ดแวร์ที่รองรับ"
+  },
+  "nav.getStarted": {
+    "message": "เริ่มต้น"
+  },
+  "nav.guides": {
+    "message": "คู่มือ"
+  },
+  "nav.troubleshooting": {
+    "message": "การแก้ไขปัญหา"
+  },
+  "nav.reference": {
+    "message": "อ้างอิง"
+  },
+  "nav.changelog": {
+    "message": "บันทึกการเปลี่ยนแปลง"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "ซอฟต์แวร์สำหรับคอมพิวเตอร์ร่วมของโดรน"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "โดรน ไลเซนส์ และผู้คนในที่เดียว"
+  },
+  "product.all": {
+    "message": "เอกสารทั้งหมด"
+  },
+  "product.all.sub": {
+    "message": "หน้าเริ่มต้น คู่มือ และอ้างอิง"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "สถานีภาคพื้นดินฟรีสำหรับ Windows, macOS และ Linux"
+  },
+  "product.fleetApp": {
+    "message": "เปิด Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "ลงชื่อเข้าใช้องค์กรของคุณ"
+  },
+  "buy.license": {
+    "message": "ซื้อไลเซนส์"
+  },
+  "home.mavcraft.download": {
+    "message": "ดาวน์โหลดสำหรับ Windows, macOS และ Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "เปรียบเทียบกับ Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "ซอร์สโค้ดบน GitHub"
+  },
+  "home.chip": {
+    "message": "เอกสาร UAVmatrix · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "ตั้งค่า บิน และจัดการ"
+  },
+  "home.titleLine2": {
+    "message": "หาคำตอบได้อย่างรวดเร็ว"
+  },
+  "home.subApps": {
+    "message": "คู่มือและอ้างอิงสำหรับทุกแอป UAVmatrix ตั้งแต่บูตครั้งแรกจนถึงฝูงโดรนที่สตรีมวิดีโอสดและเทเลเมทรีผ่าน 4G/5G"
+  },
+  "home.searchPlaceholder": {
+    "message": "ค้นหาคู่มือ การตั้งค่า และข้อความผิดพลาด"
+  },
+  "home.popular": {
+    "message": "ยอดนิยม:"
+  },
+  "home.uavcast.kicker": {
+    "message": "บนโดรน"
+  },
+  "home.uavcast.short": {
+    "message": "ลิงก์ 4G/5G กล้องสดสองตัว และเทเลเมทรี MAVLink จาก Raspberry Pi หรือ Jetson บนโดรน"
+  },
+  "home.uavcast.imgAlt": {
+    "message": "แผนที่การบิน UAVcast-Pro พร้อมกล้องสดสองตัว"
+  },
+  "home.mavcraft.kicker": {
+    "message": "บนคอมพิวเตอร์ของคุณ"
+  },
+  "home.mavcraft.free": {
+    "message": "ฟรี · โอเพนซอร์ส"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alpha"
+  },
+  "home.mavcraft.short": {
+    "message": "สถานีภาคพื้นดินที่ทันสมัยสำหรับโดรน ArduPilot และ PX4 เชื่อมต่อกับ UAVcast-Pro ได้โดยตรง ไม่ต้องตั้งค่า VPN"
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS เชื่อมต่อกับ UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "ในเบราว์เซอร์"
+  },
+  "home.fleet.short": {
+    "message": "โดรน สถานีภาคพื้นดิน และผู้คนในองค์กรเดียว พร้อมทุกเที่ยวบินบนแผนที่สด"
+  },
+  "home.fleet.imgAlt": {
+    "message": "แผนที่สดของ Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "เริ่มจากเป้าหมายของคุณ"
+  },
+  "home.goals.title": {
+    "message": "เลือกเส้นทางที่ตรงกับสิ่งที่คุณกำลังทำ"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "เรียกดูตามฟีเจอร์"
+  },
+  "home.start.kicker": {
+    "message": "เริ่มที่นี่"
+  },
+  "home.start.title": {
+    "message": "ยังไม่เคยใช้ UAVcast-Pro ใช่ไหม?"
+  },
+  "home.popular.kicker": {
+    "message": "บทความยอดนิยม"
+  },
+  "home.popular.filter": {
+    "message": "กรองบทความ"
+  },
+  "home.popular.all": {
+    "message": "ทั้งหมด"
+  },
+  "home.popular.allGuides": {
+    "message": "คู่มือทั้งหมด"
+  },
+  "home.trouble.title": {
+    "message": "มีบางอย่างใช้งานไม่ได้ใช่ไหม?"
+  },
+  "home.trouble.all": {
+    "message": "วิธีแก้ทั้งหมด"
+  },
+  "home.trouble.foot": {
+    "message": "จะติดต่อฝ่ายสนับสนุนใช่ไหม? แนบไฟล์บันทึกที่ได้จาก {path} ใน UAVcast-Pro"
+  },
+  "home.trouble.path": {
+    "message": "แอปพลิเคชัน › การบันทึก"
+  },
+  "home.trouble.how": {
+    "message": "วิธีทำ"
+  },
+  "home.copy": {
+    "message": "คัดลอก {value}"
+  },
+  "home.support.kicker": {
+    "message": "ติดต่อฝ่ายสนับสนุน"
+  },
+  "home.support.title": {
+    "message": "ยังติดขัดอยู่? คุยกับทีมที่พัฒนามันขึ้นมา"
+  },
+  "home.support.body": {
+    "message": "ฝ่ายสนับสนุนดูแลโดยทีมพัฒนา UAVcast-Pro แนบเวอร์ชัน UAVcast-Pro และไฟล์บันทึกมาด้วย เรามักตอบได้ในครั้งเดียว"
+  },
+  "home.support.email": {
+    "message": "อีเมล"
+  },
+  "home.support.emailBody": {
+    "message": "ปัญหาเกี่ยวกับไลเซนส์ การติดตั้ง และการบิน แนบไฟล์บันทึกของคุณมาด้วย"
+  },
+  "home.support.discord": {
+    "message": "ชุมชน Discord"
+  },
+  "home.support.discordBody": {
+    "message": "ถามนักบินคนอื่น แบ่งปันการตั้งค่า และรับข่าวการเผยแพร่ก่อนใคร"
+  },
+  "home.support.join": {
+    "message": "เข้าร่วมเซิร์ฟเวอร์"
+  },
+  "home.support.fm": {
+    "message": "ใน Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "เจ้าของและผู้ดูแลระบบได้รับความช่วยเหลือจาก FleetBot และตั๋วสนับสนุนภายในแอป"
+  },
+  "home.support.fmLink": {
+    "message": "ฝ่ายสนับสนุน Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "การเปลี่ยนแปลงล่าสุด"
+  },
+  "home.recent.all": {
+    "message": "บันทึกการเปลี่ยนแปลงทั้งหมด"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix Docs: เอกสาร UAVcast-Pro, MavCraft GCS และ Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "ติดตั้ง UAVcast-Pro สตรีมวิดีโอโดรนและเทเลเมทรี MAVLink ผ่าน 4G/LTE ไปยัง Mission Planner หรือ QGroundControl และจัดการฝูงโดรนด้วย UAVmatrix Fleet Manager"
+  },
+  "searchPage.title": {
+    "message": "ค้นหาในเอกสาร"
+  },
+  "search.placeholder": {
+    "message": "ค้นหาคู่มือ การตั้งค่า และข้อความผิดพลาด"
+  },
+  "search.dialog": {
+    "message": "ค้นหาเอกสาร"
+  },
+  "search.all": {
+    "message": "ทั้งหมด"
+  },
+  "search.noIndex": {
+    "message": "ดัชนีการค้นหาถูกสร้างโดยการ build สำหรับใช้งานจริง รัน npm run build แล้วตามด้วย npm run serve"
+  },
+  "searchPage.count": {
+    "message": "ผลลัพธ์ {n} รายการสำหรับ “{q}”"
+  },
+  "searchPage.metaTitle": {
+    "message": "ค้นหา"
+  },
+  "searchPage.metaDescription": {
+    "message": "ค้นหาในเอกสาร UAVmatrix"
+  },
+  "home.schematic": {
+    "message": "ข้อมูลไหลอย่างไร: UAVcast-Pro บนคอมพิวเตอร์ร่วมส่งสถานะไปยัง Fleet Manager ผ่าน MQTT พร้อม TLS บนพอร์ต 8883 และส่งวิดีโอกับเทเลเมทรี MAVLink ไปยังสถานีภาคพื้นดินบน UDP พอร์ต 5600 และ 14550 โดยตรงหรือผ่าน VPN WireGuard"
+  },
+  "home.schematic.aircraft": {
+    "message": "อากาศยาน"
+  },
+  "home.schematic.companion": {
+    "message": "คอมพิวเตอร์ร่วม"
+  },
+  "home.schematic.modem": {
+    "message": "โมเด็ม LTE · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "คลาวด์"
+  },
+  "home.schematic.cloudBody": {
+    "message": "สถานะ ตำแหน่ง ไลเซนส์"
+  },
+  "home.schematic.ground": {
+    "message": "พื้นดิน"
+  },
+  "home.schematic.gcs": {
+    "message": "สถานีภาคพื้นดิน"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "โดยตรง หรือผ่าน VPN WireGuard"
+  },
+  "home.schematic.link": {
+    "message": "ลิงก์ · เซลลูลาร์ / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "อุณหภูมิ"
+  },
+  "home.mini.uplink": {
+    "message": "อัปลิงก์ · 60 วินาทีล่าสุด"
+  },
+  "home.mini.armed": {
+    "message": "อาร์มแล้ว"
+  },
+  "home.mini.online": {
+    "message": "ออนไลน์"
+  },
+  "home.mini.ago": {
+    "message": "4 ชม. ที่แล้ว"
+  },
+  "search.other": {
+    "message": "อื่น ๆ"
+  },
+  "search.close": {
+    "message": "ปิดการค้นหา"
+  },
+  "search.scope": {
+    "message": "จำกัดผลลัพธ์ไปที่"
+  },
+  "search.recent": {
+    "message": "ล่าสุด"
+  },
+  "search.try": {
+    "message": "ลอง"
+  },
+  "search.none": {
+    "message": "ไม่มีผลลัพธ์สำหรับ “{q}”"
+  },
+  "search.noneHint": {
+    "message": "ลองใช้ชื่อการตั้งค่าหรือข้อความผิดพลาดที่ตรงทุกตัวอักษร หรือถามบน Discord"
+  },
+  "search.loading": {
+    "message": "กำลังโหลดดัชนีการค้นหา…"
+  },
+  "search.navigate": {
+    "message": "เพื่อเลื่อนดู"
+  },
+  "search.open": {
+    "message": "เพื่อเปิด"
+  },
+  "search.toClose": {
+    "message": "เพื่อปิด"
+  },
+  "search.offline": {
+    "message": "ดัชนีออฟไลน์"
+  },
+  "shot.close": {
+    "message": "ปิด"
+  },
+  "shot.placeholder": {
+    "message": "ตำแหน่งภาพหน้าจอ: {id}"
+  },
+  "shot.soon": {
+    "message": "ภาพหน้าจอจะมาเร็ว ๆ นี้"
+  },
+  "shot.enlarge": {
+    "message": "ขยายภาพหน้าจอ: {alt}"
+  },
+  "symptom.check": {
+    "message": "ตรวจสอบ {n}"
+  },
+  "symptom.step": {
+    "message": "ขั้นตอนที่ {n}"
+  },
+  "symptom.go": {
+    "message": "ไป"
+  },
+  "symptom.see": {
+    "message": "สิ่งที่คุณเห็น"
+  },
+  "symptom.cause": {
+    "message": "สาเหตุที่เป็นไปได้"
+  },
+  "symptom.start": {
+    "message": "เริ่มที่"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "ภาพประกอบของ Mission Planner: มุมขวาบนตั้งประเภทการเชื่อมต่อเป็น UDP และมีปุ่ม Connect จากนั้นเป็นกล่องโต้ตอบถามพอร์ตรับฟังที่กรอก 14550 ไว้"
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "ภาพประกอบของ Mission Planner: เมนูคลิกขวาบน HUD โดยเน้น Video และรายการย่อย Set GStreamer Source"
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "ภาพประกอบการตั้งค่าแอปพลิเคชันของ QGroundControl: หน้า Video ที่ตั้ง Source เป็น UDP h.264 Video Stream ที่อยู่ UDP 0.0.0.0:5600 และโหมดความหน่วงต่ำ"
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "ภาพประกอบของ YouTube Studio: 1 ปุ่ม Create ที่มุมขวาบนพร้อม Go live ในเมนู 2 Stream ในเมนูด้านซ้าย 3 ช่อง Stream key พร้อมปุ่ม Copy อยู่ข้าง ๆ"
+  },
+  "sketch.tag": {
+    "message": "ภาพประกอบ"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft บน GitHub"
+  },
+  "footer.store": {
+    "message": "ร้านค้า UAVmatrix"
+  },
+  "footer.install": {
+    "message": "ติดตั้ง UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "เริ่มต้นอย่างรวดเร็ว"
+  },
+  "footer.guides": {
+    "message": "คู่มือ"
+  },
+  "footer.troubleshooting": {
+    "message": "การแก้ไขปัญหา"
+  },
+  "footer.reference": {
+    "message": "อ้างอิง"
+  },
+  "footer.changelog": {
+    "message": "บันทึกการเปลี่ยนแปลง"
+  },
+  "footer.contact": {
+    "message": "ติดต่อฝ่ายสนับสนุน"
+  },
+  "nav.brandDocs": {
+    "message": "เอกสาร"
+  },
+  "footer.taglineApps": {
+    "message": "การเชื่อมต่อโดรนสำหรับผู้ปฏิบัติงานมืออาชีพ: UAVcast-Pro บนโดรน MavCraft GCS บนคอมพิวเตอร์ของคุณ และ Fleet Manager บนเบราว์เซอร์"
+  },
+  "footer.products": {
+    "message": "ผลิตภัณฑ์"
+  },
+  "footer.resources": {
+    "message": "แหล่งข้อมูล"
+  },
+  "footer.community": {
+    "message": "ชุมชน"
+  },
+  "footer.language": {
+    "message": "ภาษา"
+  },
+  "nav.languageSoon": {
+    "message": "เร็ว ๆ นี้"
+  },
+  "footer.privacy": {
+    "message": "ความเป็นส่วนตัว"
+  },
+  "footer.terms": {
+    "message": "ข้อกำหนด"
+  },
+  "footer.source": {
+    "message": "ซอร์สเอกสารบน GitHub"
+  },
+  "search.button": {
+    "message": "ค้นหาเอกสาร…"
+  },
+  "toc.feedback": {
+    "message": "ให้ความเห็น"
+  },
+  "theme.common.editThisPage": {
+    "message": "แก้ไขหน้านี้"
+  },
+  "toc.top": {
+    "message": "กลับขึ้นด้านบน"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "ในหน้านี้"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "คัดลอกแล้ว"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "คัดลอกโค้ดไปยังคลิปบอร์ด"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "คัดลอก"
+  },
+  "codeblock.code": {
+    "message": "โค้ด"
+  },
+  "doc.lastUpdated": {
+    "message": "อัปเดตล่าสุด {date}"
+  },
+  "doc.reportIssue": {
+    "message": "แจ้งปัญหา"
+  },
+  "nav.homeAria": {
+    "message": "หน้าแรกของ UAVmatrix Docs"
+  },
+  "product.menuLabel": {
+    "message": "ผลิตภัณฑ์"
+  },
+  "nav.language": {
+    "message": "ภาษา"
+  },
+  "nav.theme": {
+    "message": "สลับระหว่างโหมดมืดและสว่าง"
+  },
+  "nav.openMenu": {
+    "message": "เปิดเมนูนำทาง"
+  },
+  "nav.primary": {
+    "message": "หลัก"
+  },
+  "nav.installTitle": {
+    "message": "ติดตั้ง UAVcast-Pro: คำสั่งติดตั้งบรรทัดเดียว"
+  },
+  "nav.install": {
+    "message": "ติดตั้ง"
+  },
+  "nav.buyTitle": {
+    "message": "ซื้อ UAVcast-Pro ในร้านค้า UAVmatrix"
+  },
+  "nav.buyNow": {
+    "message": "ซื้อเลย"
+  },
+  "nav.signIn": {
+    "message": "ลงชื่อเข้าใช้"
+  },
+  "notFound.kicker": {
+    "message": "ไม่พบหน้า"
+  },
+  "theme.NotFound.title": {
+    "message": "ไม่พบหน้า"
+  },
+  "theme.NotFound.p1": {
+    "message": "เราไม่พบสิ่งที่คุณกำลังมองหา"
+  },
+  "breadcrumbs.docs": {
+    "message": "เอกสาร"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "แถบด้านข้างของเอกสาร"
+  },
+  "sidebar.filter": {
+    "message": "กรองหน้า"
+  },
+  "sidebar.noMatch": {
+    "message": "ไม่มีหัวข้อหน้าที่ตรง ลองค้นหา (⌘K)"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "ปิดแถบนำทาง"
+  },
+  "drawer.areas": {
+    "message": "เอกสาร"
+  },
+  "drawer.install": {
+    "message": "ติดตั้ง UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "คู่มือการติดตั้ง"
+  },
+  "drawer.buy": {
+    "message": "ไลเซนส์"
+  },
+  "drawer.mavcraft": {
+    "message": "รับ MavCraft GCS ฟรี"
+  },
+  "nav.openFleet": {
+    "message": "เปิด Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← กลับไปเมนูหลัก"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "หน้านี้ขัดข้อง"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "เลื่อนกลับขึ้นด้านบน"
+  },
+  "theme.blog.archive.title": {
+    "message": "คลังเก็บ"
+  },
+  "theme.blog.archive.description": {
+    "message": "คลังเก็บ"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "การนำทางหน้ารายการบล็อก"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "รายการใหม่กว่า"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "รายการเก่ากว่า"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "การนำทางหน้าโพสต์บล็อก"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "โพสต์ใหม่กว่า"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "โพสต์เก่ากว่า"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "ดูแท็กทั้งหมด"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "โหมดระบบ"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "โหมดสว่าง"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "โหมดมืด"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "สลับระหว่างโหมดมืดและสว่าง (ปัจจุบัน {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "เส้นทางนำทาง"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "หน้าเอกสาร"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "ก่อนหน้า"
+  },
+  "theme.docs.paginator.next": {
+    "message": "ถัดไป"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "มีเอกสาร 1 รายการที่ติดแท็ก|มีเอกสาร {count} รายการที่ติดแท็ก"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} ที่มี \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "เวอร์ชัน: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "นี่คือเอกสารของ {siteTitle} {versionLabel} ที่ยังไม่เผยแพร่"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "นี่คือเอกสารของ {siteTitle} {versionLabel} ซึ่งไม่ได้ดูแลอย่างต่อเนื่องแล้ว"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "สำหรับเอกสารที่เป็นปัจจุบัน ดู {latestVersionLink} ({versionLabel})"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "เวอร์ชันล่าสุด"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "ลิงก์ตรงไปยัง {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " เมื่อ {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " โดย {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "อัปเดตล่าสุด{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "เวอร์ชัน"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "แท็ก:"
+  },
+  "theme.admonition.caution": {
+    "message": "ข้อควรระวัง"
+  },
+  "theme.admonition.danger": {
+    "message": "อันตราย"
+  },
+  "theme.admonition.info": {
+    "message": "ข้อมูล"
+  },
+  "theme.admonition.note": {
+    "message": "หมายเหตุ"
+  },
+  "theme.admonition.tip": {
+    "message": "เคล็ดลับ"
+  },
+  "theme.admonition.warning": {
+    "message": "คำเตือน"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "ปิด"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "การนำทางโพสต์ล่าสุดของบล็อก"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "ขยายหมวดหมู่แถบด้านข้าง '{label}'"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "ย่อหมวดหมู่แถบด้านข้าง '{label}'"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(เปิดในแท็บใหม่)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "หลัก"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "ภาษา"
+  },
+  "theme.NotFound.p2": {
+    "message": "โปรดติดต่อเจ้าของเว็บไซต์ที่ลิงก์มายัง URL เดิม และแจ้งว่าลิงก์นั้นเสียอยู่"
+  },
+  "theme.blog.post.readMore": {
+    "message": "อ่านเพิ่มเติม"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "อ่านเพิ่มเติมเกี่ยวกับ {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "อ่าน 1 นาที|อ่าน {readingTime} นาที"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "สลับการตัดคำ"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "หน้าแรก"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "ย่อแถบด้านข้าง"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "ย่อแถบด้านข้าง"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "สลับแถบนำทาง"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "ขยายเมนูดรอปดาวน์"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "ย่อเมนูดรอปดาวน์"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "ขยายแถบด้านข้าง"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "ขยายแถบด้านข้าง"
+  },
+  "theme.blog.post.plurals": {
+    "message": "โพสต์ 1 รายการ|โพสต์ {count} รายการ"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} ที่ติดแท็ก \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "ผู้เขียน"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "ดูผู้เขียนทั้งหมด"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "ผู้เขียนคนนี้ยังไม่ได้เขียนโพสต์ใด ๆ"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "หน้าที่ไม่แสดงในรายการ"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "หน้านี้ไม่แสดงในรายการ เครื่องมือค้นหาจะไม่จัดทำดัชนี และเฉพาะผู้ที่มีลิงก์ตรงเท่านั้นที่เข้าถึงได้"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "หน้าร่าง"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "หน้านี้เป็นร่าง จะแสดงเฉพาะในโหมดพัฒนาและไม่รวมอยู่ในการ build สำหรับใช้งานจริง"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 รายการ|{count} รายการ"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "ลองอีกครั้ง"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "ข้ามไปยังเนื้อหาหลัก"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "แท็ก"
+  },
+  "nav.languageSearch": {
+    "message": "ค้นหาภาษา"
+  },
+  "nav.languageNone": {
+    "message": "ไม่พบภาษา"
+  },
+  "nav.languageLabel": {
+    "message": "ภาษา · ตรงกับแอป UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "กำลังทยอยแปล ส่วนหน้าจอของผลิตภัณฑ์มีให้ในทุกภาษาเหล่านี้แล้ว"
+  }
+}

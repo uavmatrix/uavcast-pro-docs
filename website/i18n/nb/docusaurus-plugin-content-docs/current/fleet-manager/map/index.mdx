@@ -1,0 +1,85 @@
+---
+title: "Live kart: følg flere droner i sanntid"
+description: "Følg alle droner i flåten på ett live kart, med statusringer, kurslinjer, spor for de siste 5 minuttene, følgemodus og luftromslag fra OpenAIP."
+sidebar_position: 1
+---
+
+# Flåtekart
+
+**Flåtekart** (sidemenyen **Oversikt → Flåtekart**) viser alle droner i den valgte organisasjonen på ett kart, oppdatert live etter hvert som telemetrien kommer inn. Det er laget for et kontrollrom: la det stå åpent, så ser du med et blikk hvilke fartøy som er i luften, hvor de er på vei, og hvilke som trenger oppmerksomhet.
+
+<Screenshot id="fleet-manager/map" alt="Flåtekart med mange fargede dronemarkører, kurslinjer og flyspor over et område" caption="Flåtekart med mørk stil over havnen i Rotterdam: hver drone har sin egen farge med kurslinje og spor, og grå frakoblede markører er merket med hvor lenge siden de sist ble sett." />
+
+## Lese en markør {#reading-a-marker}
+
+Hver drone tegnes i sin egen farge, med et ikon for fartøytypen: firerotor, sekserotor, fly, VTOL, rover, båt eller ubåt. Ringer og merker rundt markøren viser problemer:
+
+| På markøren | Betydning |
+|---|---|
+| Dronens egen farge, ingen ring | Tilkoblet og i orden. |
+| Grå markør, grå stiplet ring og klokkemerke | **Frakoblet**: ingenting mottatt på 20 sekunder. |
+| Oransje ring med **!**-merke | **INGEN MAVLINK**: UAVcast-Pro er tilkoblet, men har ikke mottatt telemetri fra flykontrolleren på 10 sekunder. Sjekk forbindelsen til flykontrolleren. |
+| Rød stiplet ring | **GPS tapt**: ingen satellitter eller ingen fiks. |
+| Gul stiplet ring | **SVAK GPS**: færre enn 6 satellitter eller bare en 2D-fiks. |
+| **H**-markør | Dronens hjemposisjon, satt når den armeres. Hold musepekeren over for å se høyden (AMSL). |
+
+Armert eller avarmert vises ikke av selve markøren. Åpne popupen, eller bruk [kontrollpanelet](../fleet/remote-control.mdx), for å se **Armert**.
+
+Etiketten ved markøren viser `Name • FLIGHTMODE`, med **INGEN MAVLINK**, **INGEN GPS** eller **SVAK GPS** lagt til når de gjelder, eller `Name • OFFLINE • 5 mins ago` for en frakoblet drone.
+
+### Kurslinje og spor {#heading-line-and-trail}
+
+- Den **kurslinjen** er en stiplet linje i dronens farge som peker dit nesen peker. Den er skjult når dronen er frakoblet.
+- **Flysporet** viser de siste **5 minuttene** av banen, som en stiplet linje i dronens farge (grå når den er frakoblet). Et nytt punkt legges til omtrent hver 11. meter bevegelse.
+
+## Popup for drone {#drone-popup}
+
+Velg en markør for å åpne popupen: navn, organisasjon og status, deretter **Batteri**, **Høyde**, **Modus**, **Armert**, **GPS** (satellitter og type fiks: Ingen fiks, 2D, 3D, DGPS eller RTK), **Signal** og, når dronen er frakoblet, **Sist sett**. Den siste statusmeldingen fra flykontrolleren vises også, som ofte er den raskeste måten å lese en feil før armering på.
+
+**Signal** er rundturtiden mellom Fleet Manager og dronen, målt hvert 10. sekund: utmerket under 100 ms, god under 300 ms, middels under 600 ms, dårlig over det eller etter tre tapte pinger.
+
+<Screenshot id="fleet-manager/map--popup" alt="Dronepopup på kartet med rader for batteri, høyde, modus, armert, GPS og signal, og knappene Følg, Historikk og Styring" caption="Popup for en armert kartleggingsdrone i AUTO: Batteri 71 %, Høyde 85,5 m, GPS 20 satellitter (3D), Signal 61 ms (Utmerket), med Følg, Historikk og Styring." />
+
+Tre knapper:
+
+- **Følg** holder dronen i synsfeltet. Se under.
+- **Historikk** åpner [flyhistorikk](./flight-history.mdx) for denne dronen.
+- **Styring** åpner [kontrollpanelet for drone](../fleet/remote-control.mdx).
+
+## Følg en drone {#follow-a-drone}
+
+Velg **Følg** i popupen. Kartet zoomer inn (til minst zoomnivå 14) og sentrerer på dronen, og panorerer bare når dronen kommer nær kanten av skjermen, slik at kartet ikke hopper. Et banner **Følger *navn*** vises. Velg **X** i banneret, eller **Slutt å følge**, for å stoppe. Å åpne **Historikk** stopper også følgingen.
+
+<Screenshot id="fleet-manager/map--follow" alt="Kartet følger én drone, med banneret Følger øverst" caption="Følgemodus på et fastvinget fly som kartlegger en korridor, med banneret Følger og sporet bak." />
+
+## Droner uten GPS {#drones-without-gps}
+
+Droner som er tilkoblet, men som ikke har en posisjon ennå, står i en boks **droner uten GPS** på kartet. Velg en av dem for å åpne kontrollpanelet. Telleren **n droner på kartet** viser hvor mange som er tegnet inn.
+
+## Kartinnstillinger {#map-settings}
+
+Velg tannhjulknappen øverst til høyre for å åpne **Kartinnstillinger**. Valgene dine lagres i denne nettleseren.
+
+| Seksjon | Alternativ | Standard |
+|---|---|---|
+| **Kartlag** | **Luftromslag**: restriktivt luftrom, flyplasser, helikopterplasser | Av |
+| **Dronefilter** | **Alle droner**, **Kun tilkoblede** eller **Kun frakoblede** | Alle droner |
+| **Markørvalg** | **Kurslinje** | På |
+| | **Markøretikett**: navnetikett på markørene | På |
+| | **Alltid synlig**: vis etiketten hele tiden i stedet for ved pekeren | På |
+| | **Flyspor**: nylig flybane (siste 5 min) | På |
+| **Kartstil** | **Satellitt**, **Lyst** eller **Mørkt** | Mørkt |
+
+<Screenshot id="fleet-manager/map--settings" alt="Panelet Kartinnstillinger med kartlag, dronefilter, markørvalg og kartstil" caption="Panelet Kartinnstillinger med Luftromslag på, Dronefilter satt til Kun tilkoblede og Kartstil Satellitt." />
+
+:::tip For et travelt kart
+Med 20 eller flere droner i samme område slår du av **Alltid synlig**, slik at etiketter bare vises når du holder pekeren over, og bruker **Kun tilkoblede** for å skjule parkerte fartøy.
+:::
+
+## Luftromslag {#airspace-layers}
+
+**Luftromslag** tegner restriktivt luftrom, flyplasser og helikopterplasser fra OpenAIP oppå kartet. Laget vises fra zoomnivå 7 og nærmere. Det er ett samlet lag; du kan ikke slå av kategoriene hver for seg.
+
+:::warning Erstatter ikke offisielle sjekker av luftrom
+Laget er ment for situasjonsforståelse. Sjekk NOTAM og det nasjonale dronekartet ditt eller UTM-tjenesten før hver flyging.
+:::

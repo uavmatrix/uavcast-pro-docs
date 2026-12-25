@@ -1,0 +1,98 @@
+---
+title: "Modem 4G bersambung tetapi tiada internet pada Raspberry Pi"
+sidebar_label: "Modem tiada internet"
+description: "Modem LTE menunjukkan isyarat dan pengendali tetapi drone tiada internet? Semak jenis modem, APN, PIN SIM dan data, keutamaan rangkaian dan laluan lalai."
+sidebar_position: 8
+---
+
+# Modem 4G bersambung tetapi tiada internet
+
+Halaman **Modem** menunjukkan isyarat, pengendali dan mungkin alamat IP, namun drone tidak dapat mencapai internet: VPN tidak dapat bersambung, lesen tidak dapat disemak, dan video serta telemetri tidak pernah sampai ke stesen darat melalui LTE.
+
+<SymptomTable rows={[
+  {symptom: 'Tiada Modem Bersambung', cause: 'Linux tidak nampak modem, atau ia tiada kuasa', start: '#check-1'},
+  {symptom: 'Ralat yang menyebut modem HiLink, atau tiada butang Sambung untuk kad USB', cause: 'Jenis modem yang salah', start: '#check-2'},
+  {symptom: 'Didaftarkan pada rangkaian, tetapi tiada alamat IPv4', cause: 'APN atau PIN yang salah, atau tiada data pada SIM', start: '#check-3'},
+  {symptom: 'Modem mempunyai alamat IP, tetapi internet masih melalui Wi-Fi', cause: 'Keutamaan rangkaian memihak kepada Wi-Fi', start: '#check-4'},
+  {symptom: 'Berfungsi di rumah, tidak di lapangan (atau sebaliknya)', cause: 'Perayauan, liputan, atau rangkaian rumah pada subnet modem', start: '#check-5'},
+]} />
+
+<Screenshot id="uavcast-pro/modem" alt="Halaman Modem UAVcast-Pro dengan Tradisional (PPP) dipilih dan panel Tiada Modem Bersambung" caption="Halaman Modem dengan Tradisional (PPP) dipilih dan tiada modem dipalamkan. Apabila modem bersambung, kad di sebelah kanan memaparkan kualiti isyarat, status, pengendali dan maklumat IPv4." />
+
+## Semakan 1: Adakah modem dikesan? {/* #check-1 */}
+
+Jika halaman memaparkan **Tiada Modem Bersambung**:
+
+<Steps>
+
+1. Semak bahawa lampu kuasa modem menyala dan ia terletak kukuh dalam port USB.
+2. Modem boleh menarik arus lebih besar daripada yang dibekalkan oleh port USB Raspberry Pi. Perhatikan baris **Bekalan kuasa** pada papan pemuka. Jika ia berbunyi **Voltan terlalu rendah - gunakan bekalan kuasa yang lebih kuat**, betulkan kuasa dahulu: [Voltan rendah dan CPU diperlahankan](./undervoltage-and-throttling.mdx).
+3. Pada Pi, jalankan `lsusb` untuk melihat modem, dan `mmcli -L` untuk melihat sama ada ModemManager menjumpainya. Modem HiLink tidak muncul dalam `mmcli`; ia muncul sebagai antara muka rangkaian dalam `ip addr`.
+
+</Steps>
+
+Modem akan muncul pada halaman dengan sendirinya apabila ia dikesan.
+
+## Semakan 2: Pilih jenis modem yang betul {/* #check-2 */}
+
+Terdapat dua jenis modem USB, dan **Jenis modem** mesti sepadan dengan modem anda.
+
+| | **HiLink** | **Tradisional (PPP)** |
+|---|---|---|
+| Cara Linux melihatnya | Penyesuai rangkaian (modem itu ialah penghala kecil) | Modem yang diurus oleh ModemManager |
+| Siapa yang bersambung | Modem itu sendiri, secara automatik | UAVcast-Pro, dengan butang **Sambung** dan **Putuskan** |
+| Contoh Huawei | E3372**h** | E3372**s** |
+
+Jika anda memilih **Tradisional (PPP)** untuk modem HiLink, log menyebut *HiLink modem detected … Please change your modem type to 'HiLink' in settings.* Tukar **Jenis modem** dan ralat itu hilang.
+
+## Semakan 3: APN, PIN dan SIM {/* #check-3 */}
+
+Untuk modem **Tradisional (PPP)**:
+
+<Steps>
+
+1. Biarkan **Nama Titik Akses (Pilihan)** kosong dahulu. UAVcast-Pro kemudian mencuba APN lalai rangkaian anda dan APN yang diketahui untuk SIM itu, dan mengingati yang berfungsi (*Found a working … it will be used from now on* dalam log).
+2. Jika itu gagal, masukkan APN yang diberikan pembekal anda untuk data mudah alih. Sesetengah pembekal juga memerlukan **Nama pengguna (Pilihan)** dan **Kata laluan (Pilihan)**.
+3. Jika SIM mempunyai PIN, masukkannya dalam **Kod PIN (Pilihan)**, atau nyahdayakan PIN dengan meletakkan SIM dalam telefon. **Perlu Buka Kunci** di bawah **Maklumat Modem** menunjukkan sama ada SIM dikunci.
+4. Letakkan SIM dalam telefon dan semak bahawa data mudah alih berfungsi dan pelan anda masih mempunyai data.
+
+</Steps>
+
+Untuk modem **HiLink**, APN ditetapkan dalam halaman web modem itu sendiri, biasanya di `http://192.168.8.1`. Bukanya dari Pi, atau palamkan modem ke komputer riba.
+
+:::note UAVcast-Pro terus mencuba
+Modem Tradisional bersambung semasa but dan menyambung semula selepas kehilangan isyarat dengan sendirinya. Jika modem bersambung tanpa mendapat alamat, UAVcast-Pro menukarnya kepada mod IP mentah dan mencuba semula. Beri masa seminit selepas but sebelum anda menukar tetapan.
+:::
+
+## Semakan 4: Jadikan modem laluan lalai {/* #check-4 */}
+
+Jika Pi juga bersambung ke Wi-Fi atau Ethernet, trafik keluar melalui antara muka yang mempunyai keutamaan, bukan semestinya modem.
+
+<Steps>
+
+1. Pergi ke **Rangkaian**.
+2. Di bawah **Keutamaan Rangkaian**, pilih **Keutamaan Modem (Mod Luar)** sebelum terbang. **Keutamaan WiFi (Mod Dalam)** menjimatkan data selular di rumah tetapi menghantar semuanya melalui Wi-Fi.
+3. Dalam **Antara Muka Rangkaian**, semak bahawa antara muka modem ditanda **Lalai** dan bahawa **Get Laluan Lalai** menunjukkan *via* antara muka modem.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/networks" alt="Halaman Rangkaian dengan Keutamaan Rangkaian ditetapkan kepada Auto dan jadual antara muka menunjukkan wlan0 sebagai lalai" caption="Halaman Rangkaian dengan Auto (Lalai Sistem) aktif dan Wi-Fi (wlan0) sebagai laluan lalai. Pilih Keutamaan Modem (Mod Luar) di sini untuk menghala melalui modem." />
+
+Uji dari Pi melalui modem sahaja:
+
+```bash
+ping -c 3 -I wwan0 1.1.1.1   # Modem Tradisional (nama antara muka mungkin berbeza)
+ip route                     # baris "default via" pertama ialah laluan yang digunakan
+```
+
+## Semakan 5: Masalah khusus di lapangan {/* #check-5 */}
+
+- **Perayauan**: SIM yang digunakan di luar negara mungkin memerlukan perayauan diaktifkan oleh pembekal. Semak dalam telefon dengan SIM yang sama.
+- **Liputan**: lihat **Kualiti Isyarat** dan **Teknologi**. Sesetengah SIM IoT hanya berfungsi pada jalur atau teknologi tertentu.
+- **Konflik subnet**: modem HiLink memberikan alamat `192.168.8.x`. Jika rangkaian rumah atau pejabat anda juga menggunakan `192.168.8.0/24`, penghalaan akan rosak. Tukar LAN atau subnet modem.
+
+## Masih tiada internet? {#still-no-internet}
+
+[Muat turun log](./collect-logs.mdx) dengan **Pengurus Modem** dipilih, tambah output `mmcli -m 0` dan `ip route`, dan hantar kepada **support@uavmatrix.com** bersama model modem dan pembekal anda.
+
+Berkaitan: [Modem selular](../uavcast-pro/connectivity/cellular-modem.mdx) · [Rangkaian](../uavcast-pro/connectivity/networks.mdx)

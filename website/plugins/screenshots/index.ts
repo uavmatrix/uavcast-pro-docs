@@ -81,7 +81,9 @@ export default function screenshotsPlugin(context: LoadContext): Plugin<Screensh
     },
     // Write the 1440px variants into the build (not into static/). Encoded
     // files are cached in node_modules/.cache so rebuilds stay fast.
+    // The default language only: the others load them from the site root (src/hooks/useImage).
     async postBuild({outDir, content}) {
+      if (context.i18n.currentLocale !== context.i18n.defaultLocale) return;
       // CJS/ESM interop: the function is either the module or its default export.
       const mod = (await import('sharp')) as unknown as {default?: unknown};
       const sharp = (typeof mod === 'function' ? mod : mod.default) as typeof import('sharp');

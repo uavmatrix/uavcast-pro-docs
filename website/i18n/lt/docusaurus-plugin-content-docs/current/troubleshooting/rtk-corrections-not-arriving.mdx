@@ -1,0 +1,85 @@
+---
+title: "NTRIP RTK pataisos nepasiekia"
+sidebar_label: "RTK pataisos nepasiekia"
+description: "NTRIP įstrigo būsenoje Jungiamasi, RTCM neperduodama arba nėra RTK fixed? Patikrinkite serverio adresą, prievadą, mountpoint, prisijungimo duomenis, GGA ir GPS imtuvą."
+sidebar_position: 12
+---
+
+# NTRIP RTK pataisos nepasiekia
+
+Skiltyje **Skrydžio valdiklis → NTRIP / RTK** būsena nepasiekia **Siunčiamos pataisos**, **Perduota RTCM pranešimų** lieka nulis arba pataisos ateina, bet skrydžio valdiklis niekada neperžengia **3D padėtis** ar **RTK float** būsenos.
+
+Grandinę sudaro keturios grandys: internetas → serveris → UAVcast-Pro → skrydžio valdiklis → GPS imtuvas. Raskite pirmąją, kuri nutrūksta.
+
+<Screenshot id="uavcast-pro/flight-controller--ntrip" alt="Skirtuke NTRIP / RTK: būsenos skydelis, skaitikliai, serverio atsakymo eilutė ir GPS kokybės kortelė" caption="Skrydžio valdiklis → NTRIP / RTK, kai serveris nesukonfigūruotas: būsena Išjungta, skaitikliai nuliniai, o Serverio atsakymas tuščias. Sveikas ryšys: Siunčiamos pataisos, 200 serverio atsakymas ir augantys skaitikliai." />
+
+<SymptomTable rows={[
+  {symptom: 'Būsena Jungiamasi arba Klaida, serverio atsakymo nėra', cause: 'Neteisingas adresas ar prievadas, TLS neatitikimas arba nėra interneto', start: '#check-1'},
+  {symptom: 'Serverio atsakymas 401 Unauthorized', cause: 'Neteisingas naudotojo vardas, slaptažodis ar mountpoint', start: '#check-2'},
+  {symptom: 'Žurnale rašoma, kad serveris grąžino sourcetable', cause: 'Mountpoint pavadinimas neteisingas', start: '#check-2'},
+  {symptom: 'Prisijungta, bet RTCM duomenų nėra, jungiamasi iš naujo kas kelias sekundes', cause: 'Serveriui pirmiausia reikia GGA padėties', start: '#check-3'},
+  {symptom: 'RTCM perduodama, bet padėtis lieka 3D padėtis', cause: 'Nutrūkęs skrydžio valdiklio ryšys arba imtuvas nepalaiko RTK', start: '#check-4'},
+  {symptom: 'RTK float, bet niekada RTK fixed', cause: 'Dangaus matomumas, atstumas iki bazinės stoties ar laikas', start: '#check-5'},
+]} />
+
+## 1 patikra: pasiekite serverį {/* #check-1 */}
+
+<Steps>
+
+1. Patikrinkite **Serverio adresas** ir **Prievadas**. Dauguma viešų serverių naudoja paprastą TCP prievadą `2101`.
+2. **Naudoti TLS (HTTPS)** turi atitikti serverį. Komerciniai serveriai (Trimble, Hexagon, Topcon ir kiti) dažnai reikalauja TLS, paprastai vis dar prievade 2101, kartais 2102 ar 443. Viešieji serveriai paprastai TLS nenaudoja.
+3. Įsitikinkite, kad dronas turi internetą. **Valdymo skydelis → Mobilusis ryšys** turėtų būti prijungtas. Jei ne, žr. [4G modemas prijungtas, bet interneto nėra](./modem-no-internet.mdx).
+4. Kai kurie mobiliojo ryšio planai blokuoja neįprastus išeinančius prievadus. Jei serveris siūlo prievadą 443, išbandykite jį.
+
+</Steps>
+
+## 2 patikra: prisijungimo duomenys ir mountpoint {/* #check-2 */}
+
+<Steps>
+
+1. Paspauskite **Patikrinti ryšį**. Pranešimas **Serveris priėmė prisijungimo duomenis.** reiškia, kad naudotojo vardas ir slaptažodis teisingi.
+2. Serveriui rtk2go.com kaip **Naudotojo vardas** naudokite tikrą el. pašto adresą, o **Slaptažodis** palikite tuščią.
+3. Paspauskite **Naršyti montavimo taškus** ir pasirinkite mountpoint iš sąrašo, o ne rašykite pavadinimą ranka. Pirmenybę teikite tam, kuris arti jūsų skraidymo vietos.
+
+</Steps>
+
+Jei serveris vietoj duomenų atsako savo sourcetable, NTRIP žurnale rodoma *caster returned sourcetable — check mountpoint*. Mountpoint pavadinimas neteisingas arba jau nebeegzistuoja.
+
+## 3 patikra: siųskite GGA į viršų {/* #check-3 */}
+
+VRS ir artimiausio mountpoint serveriai pataisas siunčia tik tada, kai žino, kur jūs esate. Mountpoint naršyklės stulpelyje **NMEA** tiems mountpoint rodoma **Privaloma**.
+
+<Steps>
+
+1. Įjunkite **Siųsti GGA į viršų** (pagal numatytuosius nustatymus įjungta). **Siuntimo intervalas (sekundėmis)** pagal numatytuosius nustatymus yra 10.
+2. **Padėties šaltinis**: skrydžio metu tinka **Tiesioginė padėtis iš skrydžio valdiklio**. Kol skrydžio valdiklis nepraneša GPS fiksacijos, UAVcast-Pro naudoja **Fiksuota rankinė padėtis**, todėl bandymams ant stendo įveskite platumą ir ilgumą netoli jūsų.
+3. Stebėkite, kaip atsinaujina **Paskutinis išsiųstas GGA**.
+
+</Steps>
+
+Kai serveris nutyla, UAVcast-Pro pats prisijungia iš naujo, o žurnale rodoma *no data from caster for …s — reconnecting*. Po trumpo interneto nutrūkimo pataisos atsinaujina per kelias sekundes.
+
+## 4 patikra: nuo UAVcast-Pro iki imtuvo {/* #check-4 */}
+
+Pataisos pasiekia GPS per skrydžio valdiklio ryšį kaip MAVLink `GPS_RTCM_DATA`.
+
+<Steps>
+
+1. Skrydžio valdiklis turi būti **Prisijungta** skiltyje **Skrydžio valdiklis → Ryšys**. Jei ne, žr. [Nėra MAVLink heartbeat signalo](./no-mavlink-heartbeat.mdx).
+2. Pažiūrėkite į kortelę **GPS kokybė**. **Imtuvas neteikia RTK būsenos** reiškia, kad skrydžio valdiklis niekada nepranešė RTK būsenos. Prijungtas GPS dažniausiai nepalaiko RTK: RTK reikalauja nešlio fazės RTK imtuvo, pavyzdžiui, u-blox F9P, Here3+ ar Septentrio Mosaic. Įprastas M8N ar M10 navigacijos modulis RTK neveikia.
+3. **Naujausių pranešimų tipai** turėtų apimti jūsų imtuvo naudojamas konstelacijas (pavyzdžiui, 1077 GPS, 1087 GLONASS, 1097 Galileo, 1127 BeiDou) ir bazinės stoties padėties pranešimą (1005 ar 1006).
+
+</Steps>
+
+## 5 patikra: RTK float, bet niekada ne RTK fixed {/* #check-5 */}
+
+- Duokite antenai atvirą dangų. Medžiai, pastatai ir paties drono elektronika sukelia daugiakryptį sklidimą ir triukšmą.
+- Palaukite. Šaltas startas gali trukti minutę ar dvi net esant geroms sąlygoms.
+- Pasirinkite artimesnę bazinę stotį. Tikslumas ir fiksacijos tikimybė mažėja didėjant atstumui iki bazinės stoties.
+- **Paskutinė pataisa** skiltyje **GPS kokybė** turėtų likti kelių sekundžių. Jei ji auga, pataisos ryšyje praranda duomenis.
+
+## Problema išlieka {#still-not-working}
+
+[Atsisiųskite žurnalus](./collect-logs.mdx) pasirinkę **NTRIP klientas** ir siųskite juos el. paštu **support@uavmatrix.com** kartu su savo pataisų paslaugos teikėju ir GPS modeliu. Visas sąrankos aprašymas: [RTK nustatymas su NTRIP serveriu](../guides/rtk-ntrip-caster.mdx).
+
+Susiję: [NTRIP / RTK nustatymai](../uavcast-pro/flight-controller/ntrip-rtk.mdx)

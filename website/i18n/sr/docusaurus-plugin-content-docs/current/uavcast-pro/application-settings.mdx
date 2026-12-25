@@ -1,0 +1,87 @@
+---
+title: "UAVcast-Pro podešavanja, zapisi i rezervna kopija baze podataka"
+description: "Promenite veb port i jezik programa UAVcast-Pro, preuzmite zapise za podršku uz režim za otklanjanje grešaka i napravite, vratite ili resetujte bazu podešavanja sa stranice Aplikacija."
+sidebar_position: 11
+sidebar_label: "Podešavanja i zapisi"
+---
+
+# Podešavanja aplikacije, zapisi i rezervne kopije
+
+Stranica **Aplikacija** sadrži sve o samom programu UAVcast-Pro: licencu, ažuriranja, podešavanja interfejsa, preuzimanje zapisa i bazu podešavanja. Stranicu vidi samo administrator, a to je jedina koja radi i pre nego što se uređaj licencira. Otvorite **Upravljanje → Aplikacija**.
+
+<Screenshot id="uavcast-pro/application" alt="Stranica Aplikacija sa Upravljanjem licencama i Ažuriranjem aplikacije levo, i karticama Podešavanja, Beleženje i Baza podataka desno" caption="Upravljanje → Aplikacija." />
+
+| Kartica | Opisano u |
+|---|---|
+| **Upravljanje licencama** | [Licenciranje i aktivacija](../get-started/license-activation.mdx) |
+| **Ažuriraj aplikaciju** | [Ažuriranje programa UAVcast-Pro](../get-started/updating.mdx) |
+| **Podešavanja**, **Beleženje**, **Baza podataka** | Ova stranica |
+
+## Podešavanja {#settings}
+
+| Podešavanje | Podrazumevano | Vrednosti | Napomene |
+|---|---|---|---|
+| **Pogledajte uputstvo** | | | Ponovo pokreće vođeni obilazak interfejsa. |
+| **Tamna tema** | Uključeno | Uključeno, isključeno | Čuva se za svaki pregledač. Isto i u prekidaču teme u gornjoj traci. |
+| **Port servera** | `80` | 1–65535 | Port veb-interfejsa. Pogledajte ispod. |
+| **Jezik** | Jezik pregledača, inače engleski | English, Español, 简体中文, 繁體中文, Italiano, Nederlands, Polski, Português, Русский, Türkçe | Isto i u korisničkom meniju pri dnu bočne trake. |
+
+### Promena porta veb-interfejsa {#change-the-web-interface-port}
+
+<Steps>
+
+1. Unesite novi port u **Port servera**.
+2. Izaberite **Pošalji i ponovo pokreni server**. Pojaviće se dijalog sa **Novi URL**, na primer `http://192.168.1.50:8080`.
+3. Sačekajte nekoliko sekundi i otvorite novi URL.
+
+</Steps>
+
+Sačuvane oznake i veze na staru adresu prestaju da rade. Promenjen port prikazuje upozorenje *The server port has been changed from the default port 80.* Od programa UAVcast-Pro 6.5.3 port se zadržava pri ažuriranju; ranije verzije su ga vraćale na 80.
+
+## Beleženje {#logging}
+
+UAVcast-Pro beleži svaku uslugu posebno. Kad nešto krene naopako, preuzmite zapise i pošaljite ih podršci.
+
+<Steps>
+
+1. Uključite **Režim za otklanjanje grešaka** da dobijete više detalja. Ponovite problem.
+2. U polju **Izaberite zapise za preuzimanje** ostavite **Svi zapisi** ili izaberite jednu uslugu.
+3. U polju **Izaberite vremenski opseg** izaberite period koji obuhvata problem (od **Poslednjih 10 minuta** do **Sve vreme**).
+4. Izaberite **Preuzmi**. Dobićete zip datoteku.
+5. Pošaljite je e-poštom na support@uavmatrix.com uz kratak opis šta se dogodilo. Zatim ponovo isključite **Režim za otklanjanje grešaka**.
+
+</Steps>
+
+Preuzimanje sadrži snimak `diagnostics.txt` (podešavanja, serijske portove, događaje napajanja i USB-a) koji ubrzava podršku.
+
+| Zapis | Obuhvata |
+|---|---|
+| **Mavlink menadžer**, **Mavlink izdavač** | Veza sa kontrolerom leta, prosleđivanje ka zemaljskim stanicama |
+| **Server kamere**, **Detektor kamere** | Video pipeline, otkrivanje kamere |
+| **Menadžer modema**, **Detektor modema** | Veza modema, pokušaji APN-a |
+| **VPN menadžer** | ZeroTier i Tailscale |
+| **NTRIP klijent** | RTK korekcije |
+| **DNS menadžer** | Ažuriranja dinamičkog DNS-a |
+| **Upravljanje licencama** | Aktivacija i provera licence na svaka 4 sata |
+| **Ažuriranje aplikacije**, **Instalacioni program aplikacija** | Ažuriranja i instalacije |
+| **Backend API server** | Interni API |
+
+**Očisti sve zapise** briše sve datoteke zapisa. Ne može se vratiti, pa to uradite pre nego što ponovite problem ako želite čist zapis. Na dronu se zapisi nalaze u `/opt/uavcast-pro/logs`.
+
+Svaka stranica ima i konzolu **Zapisi akcija** koja prikazuje živi zapis usluge te stranice.
+
+## Baza podataka {#database}
+
+Sva podešavanja (zemaljske stanice, kontroler leta, kamera, modem, VPN, NTRIP, korisnici, kontrolne table, injektori, podaci o licenci) nalaze se u jednoj SQLite bazi, `/opt/uavcast-pro/uavcast.db`.
+
+| Radnja | Šta radi |
+|---|---|
+| **Napravi rezervnu kopiju baze podataka** | Preuzima bazu kao `uavcast_backup.db`. |
+| **Vrati bazu podataka** | Otprema `.db` rezervnu kopiju i zamenjuje trenutna podešavanja, uključujući i korisnike. |
+| **Resetuj bazu podataka** | Vraća podešavanja zemaljskih stanica, kontrolera leta, kamere, VPN-a i dinamičkog DNS-a na podrazumevana. Korisnici, licenca, modem, NTRIP, podešavanja snimanja, kontrolne table, injektori i uparivanje sa Fleet Managerom ostaju. Ne može se poništiti. |
+
+Koristite rezervne kopije da sačuvate proverenu konfiguraciju pre izmena ili da drugi dron podesite na isti način. Posle vraćanja izvršite ponovno pokretanje uređaja da bi se sve usluge pokrenule sa vraćenim podešavanjima.
+
+:::note Vraćanje na drugi hardver
+Podaci o licenci u bazi vezani su za uređaj sa kog potiču. Posle vraćanja rezervne kopije na drugom Raspberry Pi-ju ili SD kartici aktivirajte licencu na novom uređaju. Vraćanje takođe prenosi korisnike i lozinke iz rezervne kopije.
+:::

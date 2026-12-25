@@ -1,0 +1,145 @@
+---
+title: "Transmiteți live video de la dronă pe YouTube, Twitch sau Facebook cu MavCraft GCS"
+description: "Unde găsiți cheia de transmisie YouTube, unde o lipiți în MavCraft GCS și cum porniți transmisia live cu HUD peste video. Și Twitch, Facebook, orice server RTMP și SRT."
+sidebar_position: 1
+sidebar_label: "Transmisie live"
+---
+
+# Transmisie live
+
+**Transmisia live** trimite video-ul de la dronă, cu HUD-ul desenat peste el, direct din MavCraft pe YouTube, Twitch, Facebook, pe serverul dumneavoastră sau pe un receptor de transmisie. Nu aveți nevoie de OBS sau de alt program.
+
+Deschideți fila **Video** din marginea din dreapta și deschideți secțiunea **Transmisie live**.
+
+## Transmisie pe YouTube {#youtube}
+
+Aveți nevoie de un lucru de la YouTube: **cheia de transmisie**. Îi spune YouTube căruia canal îi aparține video-ul.
+
+### 1. Copiați cheia de transmisie {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Unde se află cheia de transmisie în YouTube Studio." />
+
+1. În MavCraft, faceți clic pe **Deschide YouTube Studio** din secțiunea Transmisie live și conectați-vă la canalul dumneavoastră.
+2. Faceți clic pe **Creează** din dreapta sus, apoi pe **Transmisie live**.
+3. Faceți clic pe **Flux** din meniul din stânga. Prima dată, faceți clic pe **Creează flux** și dați-i un titlu.
+4. Lângă **Cheie de transmisie**, faceți clic pe **Copiază**.
+
+Nu aveți nevoie de adresa transmisiei de pe pagina aceea. MavCraft cunoaște deja adresa YouTube și trimite video-ul criptat.
+
+:::note Prima dată pe acest canal?
+YouTube poate lua **până la 24 de ore** ca să activeze transmisia live, iar canalul trebuie verificat. Faceți asta cu o zi înainte de a avea nevoie. Vezi [Primii pași cu transmisia live](https://support.google.com/youtube/answer/2474026) din Ajutorul YouTube.
+:::
+
+### 2. Lipiți-o în MavCraft și porniți transmisia {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Secțiunea Transmisie live cu cinci repere numerotate: Transmite către setat la YouTube, câmpul Cheie de transmisie completat cu puncte, Trimite setat la Video + HUD, rata de biți și butonul portocaliu Începe transmisia live">
+
+1. Setați **Transmite către** pe **YouTube**.
+2. Lipiți cheia în **Cheie de transmisie** și apăsați **Enter**. Ea se salvează în trusa de chei (keychain) a acestui calculator, deci faceți asta o singură dată.
+3. Alegeți ce se trimite, în câmpul **Trimite**. **Video + HUD** este varianta obișnuită.
+4. Lăsați dimensiunea și rata de biți așa cum sunt pentru o primă încercare. Vezi [Calitatea imaginii](#quality).
+5. Faceți clic pe **Începe transmisia live**.
+
+</Showcase>
+
+### 3. Verificați că transmiteți live {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Partea de jos a secțiunii Transmisie live în timpul transmisiei: un buton Oprește transmisia și o linie cu un punct roșu, Live, 1280×720, 30 fps, 4.1 Mbit/s, codificator GPU, sunet pornit" reverse>
+
+Linia de sub buton arată **Live** când YouTube a acceptat video-ul. Asta durează câteva secunde.
+
+O insignă roșie **LIVE** cu timpul de transmisie rămâne în bara de sus pe fiecare pagină, ca să nu uitați că transmiteți. Faceți clic pe ea ca să reveniți la aceste setări.
+
+![Insigna LIVE cu timpul de transmisie din bara de sus](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio arată imaginea câteva secunde mai târziu. Dacă **pornirea automată** este dezactivată pentru transmisia dumneavoastră, apăsați și **Începe transmisia live** în YouTube Studio.
+
+Când ați terminat, faceți clic pe **Oprește transmisia** în MavCraft.
+
+:::tip Încercați întâi în privat
+Setați transmisia pe **Privat** sau **Nelistat** în YouTube Studio înainte de un test. Spectatorii văd tot ce arată HUD-ul.
+:::
+
+:::warning Păstrați cheia de transmisie secretă
+Oricine are cheia dumneavoastră poate transmite pe canalul dumneavoastră. MavCraft nu arată niciodată o cheie salvată, iar ea nu se scrie niciodată în fișierele de setări sau în jurnale. Dacă o cheie a fost scursă, de exemplu într-o captură de ecran, faceți clic pe **Resetează** de lângă ea în YouTube Studio și lipiți cheia nouă în MavCraft.
+:::
+
+## Twitch, Facebook și alte servere RTMP {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Secțiunea Transmisie live cu Transmite către setat la RTMP, o adresă de server care începe cu rtmps://live.example.com/app și o cheie de transmisie afișată cu puncte">
+
+1. Setați **Transmite către** pe **RTMP**.
+2. Scrieți adresa de **Server** din tabelul de mai jos.
+3. Lipiți **Cheia de transmisie** și apăsați **Enter**.
+4. Faceți clic pe **Începe transmisia live**.
+
+Dacă ați primit o adresă lungă, cu cheia la final, lipiți-o integral în **Server**. MavCraft mută cheia în câmpul ei.
+
+</Showcase>
+
+| Serviciu | Server | Unde găsiți cheia |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | Adresa **Server URL**, afișată lângă cheie | Live Producer › Streaming software |
+| Vimeo, Wowza și altele | Adresa RTMP sau RTMPS din setările evenimentului | Aceeași pagină |
+| Propriul server MediaMTX sau nginx-rtmp | `rtmp://192.168.1.10/live` | Orice nume doriți, de exemplu `drone` |
+
+Alegeți o adresă care începe cu `rtmps://` când serviciul o oferă. Video-ul este atunci criptat pe drum.
+
+## SRT, pentru un centru de comandă sau un realizator de transmisii {#srt}
+
+SRT retrimite video-ul pierdut, deci face față mai bine unei rețele slabe decât RTMP. Folosiți-l când receptorul îl cere.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Secțiunea Transmisie live cu Transmite către setat la SRT: server 203.0.113.5:9000, ID-ul transmisiei și fraza de acces afișate cu puncte și o latență de 200 ms" reverse>
+
+1. Setați **Transmite către** pe **SRT**.
+2. În **Server**, scrieți gazda și portul receptorului, de exemplu `203.0.113.5:9000`.
+3. Completați **ID-ul transmisiei** și **Fraza de acces** dacă le-ați primit. O frază de acces are între 10 și 79 de caractere și criptează transmisia.
+4. Setați **Latență**. Folosiți aproximativ de patru ori timpul dus-întors până la receptor, și mai mult pe o rețea slabă. 200 ms este un început bun.
+5. Faceți clic pe **Începe transmisia live**.
+
+</Showcase>
+
+Puteți lipi și o adresă SRT completă în **Server**. MavCraft completează celelalte câmpuri din ea:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Ca să testați cu [MediaMTX](https://mediamtx.org) în propria rețea, folosiți serverul `192.168.1.10:8890` și ID-ul transmisiei `publish:drone`. Apoi deschideți `http://192.168.1.10:8888/drone` într-un browser ca să urmăriți.
+
+## Calitatea imaginii {#quality}
+
+| Conexiunea dumneavoastră la internet | Dimensiune | Rată cadre | Rată de biți |
+| --- | --- | --- | --- |
+| 4G slab, aproximativ 3 Mbit/s în sus | 480p | 25 | 1500 kbit/s |
+| 4G sau 5G normal, 6 Mbit/s în sus sau mai mult | 720p | 30 | 4000 kbit/s (implicit) |
+| Rapidă, 12 Mbit/s în sus sau mai mult | 1080p | 30 | 8000 kbit/s |
+
+Acestea sunt puncte de plecare bune. Viteza dumneavoastră de încărcare ar trebui să fie de aproximativ o dată și jumătate rata de biți, pentru că o conexiune nu este niciodată constantă. YouTube are propria listă de [rate de biți recomandate](https://support.google.com/youtube/answer/2853702).
+
+- **Trimite:** **Video + HUD** desenează instrumentele pe video. **Doar HUD** trimite instrumentele fără imaginea camerei. **Doar video** transmite fluxul camerei așa cum este, ceea ce consumă aproape deloc CPU.
+- **HUD:** instrumente **Complet** sau **Minimal** în transmisie. Asta nu schimbă ecranul dumneavoastră.
+- **Sunet:** trimite sunetul video-ului principal, chiar dacă difuzoarele dumneavoastră sunt oprite. Îl puteți schimba în timp ce transmiteți.
+
+Celelalte setări sunt blocate cât timp transmiteți. Opriți transmisia ca să le schimbați.
+
+## Dacă nu funcționează {#troubleshooting}
+
+| Mesaj | Ce trebuie făcut |
+| --- | --- |
+| **Se așteaptă video** | Video-ul principal nu rulează încă. Porniți-l din [Video › Sursă](./video.mdx#source). |
+| **Serverul a refuzat transmisia. Verificați cheia de transmisie** | Copiați din nou cheia. Asigurați-vă că este cheia pentru acest canal și că nu a fost resetată. |
+| **Serverul închide mereu conexiunea** | Cheia este greșită sau transmisia live nu este activată încă pentru canal. |
+| **Numele serverului nu a fost găsit** sau **Serverul nu poate fi contactat** | Verificați adresa serverului și conexiunea la internet a acestui calculator. Unele rețele de companie blochează portul 1935 (RTMP). Încercați o adresă `rtmps://`. |
+| **Conexiunea la internet nu ține pasul** | Scădeți mai întâi **Rata de biți**, apoi **Dimensiunea**. |
+| **Acest calculator nu poate procesa transmisia suficient de repede** | Scădeți **Dimensiunea** sau **Rata cadre**, sau folosiți **Doar video**. |
+| **Receptorul nu răspunde** (SRT) | Verificați adresa și faptul că receptorul rulează și ascultă pe acel port UDP. |
+| **Frază de acces greșită, sau doar o parte folosește una** (SRT) | Scrieți aceeași frază de acces pe ambele părți sau lăsați-o goală pe ambele. |
+| **Se reconectează** | Conexiunea s-a pierdut. MavCraft continuă să încerce singur. |
+
+Când transmiteți [demo-ul](../connections.mdx#demo), HUD-ul are ștampila **DEMO**, ca nimeni să nu-l ia drept un zbor real.
+
+Ca să trimiteți imaginea unui program din propria rețea, vezi [Ieșire HUD](./hud-output.mdx).

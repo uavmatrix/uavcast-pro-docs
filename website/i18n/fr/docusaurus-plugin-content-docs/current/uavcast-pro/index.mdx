@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro : toutes les pages de l’interface web"
+description: "Référence de l’interface web d’UAVcast-Pro : tableau de bord, contrôleur de vol, carte de vol, stations sol, caméra, modem, VPN, appairage Fleet Manager, utilisateurs et réglages."
+sidebar_position: 1
+sidebar_label: "Vue d’ensemble"
+---
+
+# UAVcast-Pro
+
+Cette section explique chaque page de l’interface web d’UAVcast-Pro, dans l’ordre de la barre latérale de l’application. Chaque page indique à quoi sert l’écran, comment le configurer, et liste chaque réglage avec sa valeur par défaut. Vous découvrez UAVcast-Pro ? Commencez par le [démarrage rapide](../get-started/quick-start.mdx).
+
+## Opérations {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Tableau de bord" description="État du contrôleur de vol, du GPS, des liaisons, de la vidéo et de l’alimentation d’un seul coup d’œil." />
+  <Card href="/uavcast-pro/data-streams/" title="Flux de données" description="Tableaux de bord en direct personnalisés pour toute valeur MAVLink ou de capteur." />
+  <Card href="/uavcast-pro/flight-controller/" title="Contrôleur de vol" description="Liaison USB ou UART avec détection automatique du port et du débit, NTRIP/RTK et injecteurs." />
+  <Card href="/uavcast-pro/flight-map/" title="Carte de vol" description="Carte en direct, HUD de cockpit, armement et désarmement, modes de vol, missions, radio, inspecteur et analyse des journaux." />
+  <Card href="/uavcast-pro/ground-stations/" title="Stations sol et vidéo" description="Destinations, et configuration pas à pas de Mission Planner, QGroundControl, GStreamer, Android et VLC." />
+</CardGrid>
+
+## Connectivité {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="Modems 4G/LTE HiLink et classiques, avec APN automatique." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Réseau privé virtuel" description="Le VPN de Fleet Manager, ou votre propre réseau Tailscale ou ZeroTier." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="DNS dynamique" description="Garder un nom d’hôte pointé vers l’adresse IP publique du drone." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Réseaux" description="Interfaces et priorité entre Wi-Fi et modem." />
+</CardGrid>
+
+## Médias {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Réglages de la caméra" description="Caméras CSI et USB, résolution, débit, H.264 à faible latence en UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Deux caméras" description="Changement par canal RC ou double flux." />
+  <Card href="/uavcast-pro/camera/audio/" title="Audio" description="Son du micro dans l’aperçu et vers les stations sol." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Enregistrements" description="Enregistrement vidéo et télémétrie sur le drone, avec revue de vol." />
+</CardGrid>
+
+## Gestion {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Gestion de flotte" description="Appairer le drone avec UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Utilisateurs" description="Connexion administrateur et utilisateurs en lecture seule." />
+  <Card href="/uavcast-pro/application-settings/" title="Application" description="Port, langue, journaux pour le support, sauvegarde et restauration de la base." />
+</CardGrid>
+
+## Ports en un coup d’œil {#ports-at-a-glance}
+
+| Port | Sens | Usage |
+|---|---|---|
+| TCP 80 | Navigateur → drone | Interface web (configurable) et injecteurs HTTP |
+| UDP 14550 | Drone → station sol | Télémétrie MAVLink (par destination, configurable) |
+| UDP 5600 | Drone → station sol | Vidéo, caméra 1 (par destination, configurable) |
+| UDP 5601 | Drone → station sol | Vidéo, caméra 2 avec double flux (Port vidéo + 1 par défaut) |
+| UDP 5602 | Drone → station sol | Audio (Port vidéo + 2) |
+| TCP 8889, UDP 8189 | Navigateur → drone | Aperçu en direct (signalisation et média WebRTC) |
+| TCP 8883 | Drone → Fleet Manager | Connexion à Fleet Manager (MQTT sur TLS) |
+| TCP 2101 | Drone → serveur NTRIP | Corrections RTK (port du serveur) |
+| UDP 14600 | Capteur → drone | Injecteur UDP (par défaut, configurable) |

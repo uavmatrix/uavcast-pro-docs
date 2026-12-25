@@ -1,0 +1,145 @@
+---
+title: "Dronų vaizdo transliacija tiesiogiai į YouTube, Twitch ar Facebook su MavCraft GCS"
+description: "Kur rasti YouTube transliacijos raktą, kur jį įklijuoti MavCraft GCS ir kaip transliuoti tiesiogiai su HUD ant vaizdo. Taip pat Twitch, Facebook, bet koks RTMP serveris ir SRT."
+sidebar_position: 1
+sidebar_label: "Eiti tiesiogiai"
+---
+
+# Eiti tiesiogiai
+
+**Eiti tiesiogiai** siunčia dronų vaizdą su ant jo nupieštu HUD tiesiai iš MavCraft į YouTube, Twitch, Facebook, jūsų serverį ar transliacijos imtuvą. OBS ar kitos programos jums nereikia.
+
+Atidarykite skirtuką **Vaizdas** dešiniajame krašte ir atverkite skyrių **Eiti tiesiogiai**.
+
+## Transliacija į YouTube {#youtube}
+
+Iš YouTube jums reikia vieno dalyko: jūsų **transliacijos rakto**. Jis nurodo YouTube, kuriam kanalui priklauso vaizdas.
+
+### 1. Transliacijos rakto nukopijavimas {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Kur YouTube Studio yra transliacijos raktas." />
+
+1. MavCraft programoje skyriuje **Eiti tiesiogiai** spustelėkite **Atverti YouTube Studio** ir prisijunkite prie savo kanalo.
+2. Viršutiniame dešiniajame kampe spustelėkite **Create**, tada **Go live**.
+3. Kairiajame meniu spustelėkite **Stream**. Pirmą kartą spustelėkite **Create stream** ir įveskite pavadinimą.
+4. Šalia **Stream key** spustelėkite **Copy**.
+
+Tos srauto URL nereikia. MavCraft jau žino YouTube adresą ir siunčia vaizdą užšifruotą.
+
+:::note Pirmas kartas šiame kanale?
+YouTube tiesioginei transliacijai įjungti gali prireikti **iki 24 valandų**, o kanalą reikia patvirtinti. Tai padarykite likus dienai iki reikalingos transliacijos. Žr. [Get started with live streaming](https://support.google.com/youtube/answer/2474026) YouTube pagalboje.
+:::
+
+### 2. Rakto įklijavimas į MavCraft ir tiesioginė transliacija {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Skyrius Eiti tiesiogiai su penkiais numeruotais žymekliais: Transliuoti į nustatyta į YouTube, laukas Transliacijos raktas užpildytas taškeliais, Siųsti nustatyta į Vaizdas + HUD, bitų srautas ir oranžinis mygtukas Eiti tiesiogiai">
+
+1. Nustatykite **Transliuoti į** į **YouTube**.
+2. Įklijuokite raktą į lauką **Transliacijos raktas** ir paspauskite **Enter**. Jis įrašomas šio kompiuterio raktinėje, todėl tai darote tik vieną kartą.
+3. Pasirinkite, ką **Siųsti**. Dažniausiai naudojamas **Vaizdas + HUD**.
+4. Pirmam bandymui palikite dydį ir bitų srautą, kaip yra. Žr. [Vaizdo kokybė](#quality).
+5. Spustelėkite **Eiti tiesiogiai**.
+
+</Showcase>
+
+### 3. Tiesioginės transliacijos patikrinimas {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Eiti tiesiogiai skyriaus apačia transliacijos metu: mygtukas Sustabdyti transliaciją ir eilutė su raudonu tašku, Tiesiogiai, 1280×720, 30 kadrų per sekundę, 4,1 Mbit/s, GPU koderis, garsas įjungtas" reverse>
+
+Eilutė po mygtuku rodo **Tiesiogiai**, kai YouTube priima vaizdą. Tai trunka kelias sekundes.
+
+Viršutinėje juostoje visuose puslapiuose lieka raudonas žymuo **TIESIOGIAI** su transliacijos trukme, kad niekada nepamirštumėte, jog transliacija įjungta. Spustelėkite jį, kad grįžtumėte į šiuos nustatymus.
+
+![Raudonas žymuo TIESIOGIAI su transliacijos trukme viršutinėje juostoje](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio vaizdą parodo kelias sekundes vėliau. Jei jūsų transliacijai išjungta **auto-start**, dar paspauskite **Go live** YouTube Studio.
+
+Baigę spustelėkite **Sustabdyti transliaciją** MavCraft programoje.
+
+:::tip Pirmiausia išbandykite privačiai
+Prieš bandymą YouTube Studio nustatykite transliaciją kaip **Private** arba **Unlisted**. Žiūrovai mato viską, ką rodo HUD.
+:::
+
+:::warning Transliacijos raktą laikykite paslaptyje
+Kiekvienas, turintis jūsų raktą, gali transliuoti į jūsų kanalą. MavCraft niekada nerodo įrašyto rakto, o jis niekada neįrašomas į nustatymų failus ar žurnalus. Jei raktas nutekėjo, pavyzdžiui, ekrano kopijoje, YouTube Studio šalia jo spustelėkite **Reset** ir įklijuokite naują raktą į MavCraft.
+:::
+
+## Twitch, Facebook ir kiti RTMP serveriai {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Skyrius Eiti tiesiogiai su nustatymu Transliuoti į – RTMP, serverio adresu, prasidedančiu rtmps://live.example.com/app, ir transliacijos raktu, rodomu taškeliais">
+
+1. Nustatykite **Transliuoti į** į **RTMP**.
+2. Įveskite **Serveris** adresą iš lentelės žemiau.
+3. Įklijuokite **Transliacijos raktas** ir paspauskite **Enter**.
+4. Spustelėkite **Eiti tiesiogiai**.
+
+Jei gavote vieną ilgą adresą, kurio gale yra raktas, įklijuokite visą jį į **Serveris**. MavCraft perkelia raktą į jo lauką.
+
+</Showcase>
+
+| Paslauga | Serveris | Kur rasti raktą |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | **Server URL**, rodomas šalia rakto | Live Producer › Streaming software |
+| Vimeo, Wowza ir kiti | RTMP arba RTMPS adresas renginio nustatymuose | Ta pati vieta |
+| Jūsų MediaMTX arba nginx-rtmp serveris | `rtmp://192.168.1.10/live` | Bet koks pavadinimas, pavyzdžiui, `drone` |
+
+Jei paslauga siūlo, pasirinkite adresą, prasidedantį `rtmps://`. Tada vaizdas kelyje užšifruojamas.
+
+## SRT, skirtas valdymo centrui ar transliuotojui {#srt}
+
+SRT pakartotinai siunčia prarastus vaizdo paketus, todėl su prastu tinklu tvarkosi geriau nei RTMP. Naudokite jį, kai to reikalauja imtuvas.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Skyrius Eiti tiesiogiai su nustatymu Transliuoti į – SRT, serveris 203.0.113.5:9000, transliacijos ID ir slaptafrazė rodomi taškeliais, o vėlavimas 200 ms" reverse>
+
+1. Nustatykite **Transliuoti į** į **SRT**.
+2. Lauke **Serveris** įveskite imtuvo adresą ir prievadą, pavyzdžiui, `203.0.113.5:9000`.
+3. Jei gavote, užpildykite **Transliacijos ID** ir **Slaptafrazė**. Slaptafrazė turi nuo 10 iki 79 simbolių ir šifruoja srautą.
+4. Nustatykite **Vėlavimas**. Naudokite maždaug keturis kartus didesnį už atsako laiką iki imtuvo, o prastame tinkle – dar didesnį. 200 ms yra geras pradas.
+5. Spustelėkite **Eiti tiesiogiai**.
+
+</Showcase>
+
+Taip pat galite įklijuoti visą SRT adresą į **Serveris**. MavCraft iš jo užpildo kitus laukus:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Norėdami išbandyti su [MediaMTX](https://mediamtx.org) savo tinkle, naudokite serverį `192.168.1.10:8890` ir transliacijos ID `publish:drone`. Tada stebėjimui atverkite `http://192.168.1.10:8888/drone` naršyklėje.
+
+## Vaizdo kokybė {#quality}
+
+| Jūsų interneto ryšys | Dydis | Kadrų dažnis | Bitų srautas |
+| --- | --- | --- | --- |
+| Silpnas 4G, apie 3 Mbit/s įkėlimui | 480p | 25 | 1500 kbit/s |
+| Įprastas 4G arba 5G, 6 Mbit/s įkėlimui ar daugiau | 720p | 30 | 4000 kbit/s (numatytoji) |
+| Greitas, 12 Mbit/s įkėlimui ar daugiau | 1080p | 30 | 8000 kbit/s |
+
+Tai geros pradinės reikšmės. Įkėlimo greitis turėtų būti maždaug pusantro karto didesnis nei bitų srautas, nes ryšys niekada nėra stabilus. YouTube turi savo [rekomenduojamų bitų srautų](https://support.google.com/youtube/answer/2853702) sąrašą.
+
+- **Siųsti:** **Vaizdas + HUD** piešia prietaisus ant vaizdo. **Tik HUD** siunčia tik prietaisus be kameros vaizdo. **Tik vaizdas** perduoda paties kameros srautą nepakeistą, todėl beveik nenaudoja procesoriaus.
+- **HUD:** **Pilnas** arba **Minimalus** prietaisai transliacijoje. Tai nekeičia jūsų ekrano.
+- **Garsas:** siunčia pagrindinio vaizdo garsą, net kai jūsų garsiakalbiai išjungti. Jį galite perjungti ir tada, kai esate tiesiogiai.
+
+Kiti nustatymai tiesioginės transliacijos metu užrakinti. Norėdami juos pakeisti, sustabdykite transliaciją.
+
+## Trikčių šalinimas {#troubleshooting}
+
+| Pranešimas | Ką daryti |
+| --- | --- |
+| **Laukiama vaizdo** | Pagrindinis vaizdas dar negroja. Paleiskite jį skiltyje [Vaizdas › Šaltinis](./video.mdx#source). |
+| **Serveris atmetė transliaciją. Patikrinkite transliacijos raktą** | Nukopijuokite raktą dar kartą. Įsitikinkite, kad tai šio kanalo raktas ir jis nebuvo atstatytas. |
+| **Serveris nuolat nutraukia ryšį** | Raktas neteisingas arba šiam kanalui dar neįjungta tiesioginė transliacija. |
+| **Nerastas serverio pavadinimas** arba **Nepavyksta pasiekti serverio** | Patikrinkite serverio adresą ir šio kompiuterio interneto ryšį. Kai kurie įmonių tinklai blokuoja 1935 prievadą (RTMP). Pabandykite adresą `rtmps://`. |
+| **Interneto ryšys nespėja** | Sumažinkite **Bitų srautą**, tada **Dydį**. |
+| **Šis kompiuteris nespėja pakankamai greitai atvaizduoti srauto** | Sumažinkite **Dydį** arba **Kadrų dažnį**, arba naudokite **Tik vaizdas**. |
+| **Imtuvas neatsako** (SRT) | Patikrinkite adresą ir ar imtuvas veikia bei klauso to UDP prievado. |
+| **Neteisinga slaptafrazė arba tik viena pusė naudoja slaptafrazę** (SRT) | Abiejose pusėse įveskite tą pačią slaptafrazę arba abiejose palikite tuščią lauką. |
+| **Jungiamasi iš naujo** | Ryšys nutrūko. MavCraft bando pati, be jūsų pagalbos. |
+
+Transliuojant [demonstraciją](../connections.mdx#demo), HUD pažymėtas **DEMO**, kad niekas nepainiotų jo su tikru skrydžiu.
+
+Jei norite siųsti vaizdą programai savo tinkle, žr. [HUD išvestis](./hud-output.mdx).

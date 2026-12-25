@@ -1,0 +1,89 @@
+---
+title: "Ponovno uparivanje, uklanjanje ili prenos drona u aplikaciji Fleet Manager"
+sidebar_label: "Ponovno uparivanje, uklanjanje, prenos"
+description: "Ponovo upari dron kada to Fleet Manager zatraži, uklonite ga iz organizacije, prebacite u drugu organizaciju ili zamenite njegov prateći računar."
+sidebar_position: 5
+---
+
+# Ponovno uparivanje, uklanjanje ili prenos drona
+
+Dron pripada jednoj organizaciji u jednom trenutku. Ova stranica obuhvata tri radnje sa postojećim dronom: ponovo ga upariti, ukloniti ili prebaciti u drugu organizaciju.
+
+## Ponovno uparivanje drona {#re-pair-a-drone}
+
+Ponovno uparivanje obnavlja sertifikat veze drona. Dron u aplikaciji Fleet Manager zadržava svoj zapis: ime, istoriju telemetrije, sačuvane letove i dodele strimova ostaju kakvi su bili.
+
+Potrebno vam je kada:
+
+- Fleet Manager na dronu prikazuje **Potrebno ponovno uparivanje**, ili baner **Ovaj dron mora ponovo da se upari** na njegovoj stranici. Fleet Manager je prešao na noviji, strožiji sertifikat, a ovaj dron i dalje ima stari.
+- Neko je u UAVcast-Pro izabrao **Prekini vezu sa flotom**.
+
+<Screenshot id="fleet-manager/drone-detail--repair-required" alt="Stranica drona sa banerom Ovaj dron mora ponovo da se upari" caption="Stranica drona sa banerom Ovaj dron mora ponovo da se upari, koji objašnjava korake Prekini vezu i Poveži se sa Fleet Manager-om." />
+
+<Steps>
+
+1. U interfejsu UAVcast-Pro na dronu otvorite **Upravljanje flotom** i izaberite **Prekini vezu sa flotom**. Potvrdite **Prekinuti vezu sa flotom?** Ako stranica već prikazuje **Poveži se sa Fleet Manager-om**, preskočite ovaj korak.
+2. Izaberite **Poveži se sa Fleet Manager-om** da biste dobili novi osmocifreni kod.
+3. U aplikaciji Fleet Manager idite na **Flota → Upari uređaj**, izaberite **istu organizaciju** i unesite kod. Pratite čarobnjak kao u [Dodavanje prvog drona](../pair-uav.mdx).
+
+</Steps>
+
+Nemojte prvo ukloniti dron u aplikaciji Fleet Manager. Uklanjanjem se briše njegova istorija, a ponovnim uparivanjem se ona zadržava.
+
+## Uklanjanje drona {#remove-a-drone}
+
+Koristite ovo kada je dron povučen iz upotrebe, prodat ili prelazi u drugu organizaciju. Samo vlasnici i administratori.
+
+<Steps>
+
+1. Otvorite [stranicu drona](./uav-details.mdx) i izaberite **Ukloni**.
+2. Potvrdite **Izbriši dron**.
+
+</Steps>
+
+Ako je dron na mreži, Fleet Manager prvo traži od UAVcast-Pro da poništi uparivanje i čeka do 5 sekundi na odgovor. Zatim UAVcast-Pro ponovo prikazuje **Poveži se sa Fleet Manager-om** i napušta VPN organizacije.
+
+Ako je dron van mreže ili ne odgovara, **UAVcast ne odgovara** pita da li želite da nastavite. **Ipak izbriši** uklanja dron samo iz aplikacije Fleet Manager. Zatim, sledeći put kada možete da dođete do drona, sami izaberite **Prekini vezu sa flotom** u UAVcast-Pro. Do tada dron i dalje misli da je uparen.
+
+<Screenshot id="fleet-manager/drone-detail--delete" alt="Dijalog Izbriši dron sa upozorenjem da će telemetrija i istorija komandi biti uklonjene" caption="Dijalog Izbriši dron za povučenu letelicu, sa upozorenjem da će svi podaci telemetrije i istorija komandi biti trajno uklonjeni." />
+
+### Šta uklanjanje briše {#what-removing-deletes}
+
+| Obrisano | Zadržano |
+|---|---|
+| Zapis drona i njegovo ime | Stavke u **Nedavne aktivnosti** |
+| Sva sačuvana telemetrija i istorija letova, uključujući sačuvane letove | Sačuvane misije (pripadaju organizaciji) |
+| Istorija komandi i dodele strimova | Licenca UAVcast-Pro, koja ostaje aktivirana na dronu |
+| VPN uređaj drona | |
+
+:::warning Ovo se ne može poništiti
+Pre uklanjanja drona ne postoji izvoz istorije letova. Ako su vam podaci potrebni, prvo reprodukujte ili snimite ono što vam treba sa stranice [Istorija letova](../map/flight-history.mdx).
+:::
+
+## Prebacivanje drona u drugu organizaciju {#move-a-drone-to-another-organization}
+
+Fleet Manager nema dugme za prenos jednog drona, jer istorija ostaje kod organizacije koja ju je zabeležila. Da biste premestili dron:
+
+<Steps>
+
+1. U trenutnoj organizaciji [uklonite dron](#remove-a-drone). Njegova istorija u njoj se briše.
+2. Proverite da licencu UAVcast-Pro za dron poseduje član nove organizacije. Pogledajte [Licence](../licenses.mdx).
+3. U novoj organizaciji [uparite dron](../pair-uav.mdx).
+
+</Steps>
+
+Ako pokušate da uparite dron koji još pripada drugoj organizaciji, Fleet Manager se zaustavlja uz poruku **Ovaj dron je već uparen sa nekom organizacijom**. Samo vlasnik ili administrator te organizacije može da ga oslobodi.
+
+Ako treba da predate **celu flotu** sa istorijom (na primer kada se firma proda), umesto toga zadržite organizaciju i [prenesite vlasništvo](../team/index.mdx#transfer-ownership) novom vlasniku.
+
+## Zamena pratećeg računara {#replace-the-companion-computer}
+
+Fleet Manager prepoznaje dron po ID-ju uređaja koji UAVcast-Pro računa iz serijskog broja CPU-a na pratećem računaru i njegovog diska za pokretanje (SD kartica ili SSD). Novi prateći računar, ili nova SD kartica ili SSD u istom računaru, pojavljuje se kao **nov** dron. Ponovna instalacija UAVcast-Pro na istoj ploči i istom disku zadržava isti ID uređaja.
+
+<Steps>
+
+1. Uklonite stari dron u aplikaciji Fleet Manager (ili ga zadržite dok vam ne bude potrebna njegova istorija).
+2. Instalirajte UAVcast-Pro na novi računar i aktivirajte licencu. Pogledajte [Aktivacija licence](../../get-started/license-activation.mdx).
+3. Uparite ga kao nov dron i ponovo napravite dodele strimova.
+
+</Steps>

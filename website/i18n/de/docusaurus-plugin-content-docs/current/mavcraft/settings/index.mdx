@@ -1,0 +1,94 @@
+---
+title: "MavCraft-GCS-Einstellungen: jede Seitenleiste und jeder Abschnitt erklärt"
+description: "Was jede Einstellungs-Seitenleiste von MavCraft GCS tut, mit einer Bildanleitung für jeden Abschnitt: Fahrzeug, Ausgänge, Preflight, Sicherheit, Warnungen, Video, Livestream, Karte und App-Einstellungen."
+sidebar_label: "Einstellungs-Seitenleisten"
+---
+
+# Einstellungs-Seitenleisten
+
+Die Einstellungen öffnen sich in Seitenleisten. Die Fahrzeug-Seitenleisten liegen am **rechten Rand** der Ansicht Fliegen, ein Reiter pro Seitenleiste. Die App-Seitenleisten liegen in der **linken Leiste**. Jede Einstellung erreichen Sie mit höchstens drei Klicks.
+
+![Die Fahrzeug-Seitenleiste geöffnet rechts neben der Ansicht Fliegen](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Livestream starten" description="Auf YouTube, Twitch, Facebook oder einen SRT-Empfänger streamen, Schritt für Schritt." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Stream finden, das HUD über dem Video, Dekodierung und Aufnahmen." />
+  <Card href="/mavcraft/settings/hud-output/" title="HUD-Ausgabe" description="Das Video mit dem HUD an OBS, VLC oder eine andere Bodenstation senden." />
+  <Card href="/mavcraft/settings/vehicle/" title="Fahrzeug, Ausgänge und Preflight" description="Scharf schalten, Modus wechseln, Servos und Relais bewegen und die Checkliste." />
+  <Card href="/mavcraft/settings/safety/" title="Sicherheit" description="Was das Fahrzeug bei niedrigem Akku oder verlorener Verbindung tut, und der Geofence." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Warnungen" description="Pop-ups, Stimme, Warnstufen und Ihre eigenen Warnregeln." />
+  <Card href="/mavcraft/settings/map/" title="Karte" description="Kartenanbieter, 3D-Ansicht, Offline-Karten und API-Schlüssel." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Kartenoverlays" description="Luftraum, Wetter, Luftverkehr, Beschriftungen und Richtungslinien." />
+  <Card href="/mavcraft/settings/app/" title="App, Protokolle und Hilfe" description="Design, Sprache, Einheiten, Updates, Flugprotokolle und Diagnose." />
+</CardGrid>
+
+## Eine Seitenleiste verwenden {#using-a-drawer}
+
+- **Öffnen** Sie eine Seitenleiste, indem Sie auf ihren Reiter klicken. Klicken Sie den Reiter erneut an oder drücken Sie **ESC**, um sie zu schließen. Ein Klick außerhalb einer nicht angehefteten Seitenleiste schließt sie ebenfalls.
+- **Pinnen** Sie eine Seitenleiste mit dem Pin-Symbol, damit sie offen bleibt, während Sie die Karte nutzen.
+- **Breite ändern** einer Seitenleiste durch Ziehen an ihrer inneren Kante. Ein Doppelklick auf die Kante setzt die Breite zurück.
+- Mit den zwei Symbolen oben in einer Einstellungs-Seitenleiste können Sie alle Abschnitte **Alle einklappen** oder **Alle ausklappen**.
+- **Weiterlesen** in einem geöffneten Abschnitt öffnet die Anleitung zu diesem Abschnitt in Ihrem Browser.
+- Eine Warnung in einer Seitenleiste steht oben in ihr, mit einer Schaltfläche zu der Seitenleiste, die sie behebt.
+
+:::tip
+Drücken Sie **Ctrl+K** (**⌘K** auf dem Mac) und tippen Sie ein, wonach Sie suchen. Die Suche findet Einstellungen nach Namen und öffnet die richtige Seitenleiste und den richtigen Abschnitt.
+:::
+
+## Fahrzeug {#vehicle}
+
+Der Reiter **Fahrzeug** gilt für das Fahrzeug vor Ihnen: scharf schalten, starten, zurückkehren, landen und den Flugmodus wechseln, seinen Zustand prüfen und die Setup-Seiten öffnen. Siehe [Fahrzeug](./vehicle.mdx).
+
+## Ausgänge {#outputs}
+
+Der Reiter **Ausgänge** bewegt Servos und schaltet Relais von Hand, etwa für einen Greifer, ein Licht oder einen Kameraauslöser. Siehe [Ausgänge](./vehicle.mdx#outputs).
+
+## Preflight {#preflight}
+
+Der Reiter **Preflight** zeigt die Checkliste vor dem Flug, mit Prüfungen, die MavCraft für Sie übernimmt, und Prüfungen, die Sie selbst abhaken. Siehe [Preflight](./vehicle.mdx#preflight).
+
+## Sicherheit {#safety}
+
+Der Reiter **Sicherheit** legt die Failsafes fest: was das Fahrzeug tut, wenn der Akku niedrig ist, die Funkverbindung oder die Bodenstation verloren geht oder es den Geofence erreicht. Siehe [Sicherheit](./safety.mdx).
+
+## Warnungen {#messages-and-alerts}
+
+Der Reiter **Warnungen** legt fest, wie Sie von Problemen erfahren: Pop-ups, Stimme, Warnstufen und Ihre eigenen Regeln. Siehe [Warnungen](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Der Reiter **Video** legt fest, woher das Video kommt und wie es angezeigt, aufgezeichnet und weitergeleitet wird.
+
+- [Video](./video.mdx): die Quelle, das HUD über dem Video, die Dekodierung und Aufnahmen.
+- [Livestream starten](./go-live.mdx): Streams zu YouTube, Twitch, Facebook oder an einen SRT-Empfänger.
+- [HUD-Ausgabe](./hud-output.mdx): das Video mit dem HUD an andere Programme senden.
+
+## Karte {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Die Seitenleiste Karte mit geschlossenen Abschnitten" reverse>
+
+Der Reiter **Karte** steuert die Karte und was auf ihr gezeigt wird.
+
+- [Karte](./map.mdx): Anbieter, 3D-Ansicht, Synthetic Vision, Offline-Karten, API-Schlüssel und der Kachel-Cache.
+- [Kartenoverlays](./map-overlays.mdx): Luftraum, Wetter, die Telemetrieleiste, Richtungslinien, Beschriftungen, Luftverkehr, Planungsstandards und die Cursor-Info-Box.
+
+</Showcase>
+
+## Status {#status}
+
+Der Reiter **Status** listet jeden Live-Wert auf, den das Fahrzeug sendet. Markieren Sie einen Wert mit einem Stern, um ihn einem Gadget **Schnellwerte** hinzuzufügen, oder fügen Sie ihn direkt im Gadget hinzu. Siehe [Gadgets](../gadgets.mdx#quick-values).
+
+## Teilen {#share}
+
+Der Reiter **Teilen** erstellt einen privaten, Ende-zu-Ende-verschlüsselten Weblink zu dieser Karte und den Fahrzeugen, die Sie auswählen. Jeder mit dem Link kann im Browser zusehen, und niemand, der zusieht, kann etwas steuern. Sie wählen den Titel, die Fahrzeuge, was geteilt wird, die Videoqualität, wie lange der Link gilt und wie viele Personen zusehen können.
+
+Wie das funktioniert und was gespeichert wird und was nicht, steht unter [Teilen-Link und Datenschutz](../share.mdx).
+
+## App-Seitenleisten {#app-drawers}
+
+Die linke Leiste enthält die App-weiten Seitenleisten.
+
+- **Verbindungen:** öffnen Sie über das Verbindungs-Chip in der oberen Leiste. Siehe [Verbindungen](../connections.mdx).
+- **Protokolle:** die Flugprotokolle auf diesem Computer, mit Wiedergabe. Siehe [Protokolle](./app.mdx#logs).
+- **App:** Design, Sprache, Einheiten, Erweiterungen, Updates und der [KI-Assistent](../ai-assistant.mdx). Siehe [App](./app.mdx).
+- **Hilfe:** Diagnose für den Support, Links und Tastenkürzel. Siehe [Hilfe](./app.mdx#help).

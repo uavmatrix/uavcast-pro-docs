@@ -1,0 +1,148 @@
+---
+title: "Glosarium telemetri drone dan 4G"
+sidebar_label: "Glosarium"
+description: "Penjelasan sederhana istilah di dokumentasi UAVcast-Pro dan Fleet Manager: MAVLink, GCS, heartbeat, APN, HiLink, NTRIP, RTCM, VRS, ZeroTier, Tailscale."
+sidebar_position: 6
+---
+
+# Glosarium
+
+### AGL / AMSL {#agl--amsl}
+
+Ketinggian di atas permukaan tanah (di sini: di atas titik lepas landas) dan di atas permukaan laut rata-rata. UAVcast-Pro memakai istilah ini sejak v6.5.0, menggantikan REL dan MSL.
+
+### APN (Access Point Name) {#apn-access-point-name}
+
+Nama gateway operator yang dipakai modem seluler untuk terhubung. UAVcast-Pro mendeteksinya secara otomatis saat **Access Point Name (opsional)** kosong.
+
+### ArduPilot {#ardupilot}
+
+Firmware autopilot open-source untuk multikopter, pesawat, VTOL, rover, dan kapal. UAVcast-Pro bekerja dengan ArduPilot dan dengan flight controller MAVLink lainnya, seperti PX4. Tombol mode terbangnya memakai nama mode ArduPilot.
+
+### Kunci autentikasi {#auth-key}
+
+Kunci Tailscale yang memasukkan perangkat ke tailnet tanpa browser. Fleet Manager memakai kunci autentikasi untuk menempatkan stasiun darat di VPN organisasi.
+
+### Bitrate {#bitrate}
+
+Jumlah bit per detik yang dihasilkan encoder video. Angka ini harus muat dalam uplink koneksi Anda, dengan ruang cadangan.
+
+### Kamera CSI {#csi-camera}
+
+Kamera yang terhubung ke konektor kabel pita Raspberry Pi, misalnya Camera Module 3.
+
+### Tujuan {#destination}
+
+Di UAVcast-Pro, entri stasiun darat di bawah **Stasiun Darat**: alamat IP dengan port telemetri dan port video.
+
+### Dual stream {#dual-stream}
+
+Men-stream dua kamera ke stasiun darat sekaligus, di dua port video.
+
+### Fleet Manager {#fleet-manager}
+
+Dasbor web UAVmatrix untuk memantau dan mengendalikan banyak drone UAVcast-Pro dalam satu organisasi.
+
+### GCS (stasiun kontrol darat) {#gcs-ground-control-station}
+
+Perangkat lunak, beserta komputer tempat ia berjalan, yang Anda gunakan untuk memantau dan mengendalikan drone: QGroundControl, Mission Planner, MAVProxy.
+
+### Failsafe GCS {#gcs-failsafe}
+
+Pengaturan flight controller yang membuat drone bertindak sendiri (kembali, mendarat, atau loiter) saat drone tidak lagi menerima data dari stasiun darat.
+
+### GGA {#gga}
+
+Kalimat NMEA yang berisi posisi Anda. VRS dan caster NTRIP dengan mountpoint terdekat memerlukannya untuk menghitung koreksi bagi lokasi Anda.
+
+### H.264 {#h264}
+
+Format kompresi video yang dikirim UAVcast-Pro. Setiap stasiun darat yang umum bisa mendekodenya.
+
+### Heartbeat {#heartbeat}
+
+Pesan MAVLink yang dikirim flight controller sekitar sekali per detik untuk menyatakan “Saya di sini”. *Tanpa heartbeat* berarti link tidak membawa MAVLink yang bisa dibaca.
+
+### Modem HiLink {#hilink-modem}
+
+Modem USB dengan router bawaan yang terhubung sendiri dan terlihat di Linux sebagai adaptor jaringan.
+
+### Injektor {#injector}
+
+Listener UAVcast-Pro (HTTP, UDP, atau serial) yang mengubah nilai sensor Anda sendiri menjadi pesan MAVLink `NAMED_VALUE_FLOAT`.
+
+### Keyframe {#keyframe}
+
+Frame video lengkap yang bisa dijadikan titik awal oleh dekoder. Keyframe yang lebih sering membantu pulih lebih cepat dari kehilangan paket. Diatur dengan **Kecepatan Pemulihan Stream**.
+
+### MAVLink {#mavlink}
+
+Protokol pesan antara flight controller dan stasiun darat.
+
+### Mountpoint {#mountpoint}
+
+Aliran koreksi bernama pada caster NTRIP, biasanya terkait dengan satu stasiun base atau satu layanan VRS.
+
+### MQTT {#mqtt}
+
+Protokol pesan yang dipakai drone untuk berkomunikasi dengan Fleet Manager, dienkripsi dengan TLS di port 8883.
+
+### NTRIP / caster NTRIP {#ntrip--ntrip-caster}
+
+Protokol sekaligus servernya untuk men-stream koreksi GNSS lewat internet.
+
+### Kode pemasangan {#pairing-code}
+
+Kode 8 digit yang ditampilkan UAVcast-Pro saat Anda menghubungkan drone ke Fleet Manager. Berlaku 5 menit dan hanya bisa dipakai sekali.
+
+### Hanya baca (tujuan) {#read-only-destination}
+
+Tujuan stasiun darat yang menerima telemetri tetapi tidak bisa mengubah apa pun di kendaraan: perintah, perubahan mode, serta penulisan parameter dan misi dari tujuan ini diblokir. Ini berlaku sejak UAVcast-Pro 6.5.3. Pada versi sebelumnya, Hanya baca tidak memblokir penulisan parameter.
+
+### Hanya baca (pengguna) {#read-only-user}
+
+Peran pengguna UAVcast-Pro yang bisa melihat halaman tetapi tidak bisa mengubah pengaturan atau mengendalikan drone.
+
+### RTCM3 {#rtcm3}
+
+Format pesan standar untuk koreksi GNSS.
+
+### RTK, RTK Float, RTK Fixed {#rtk-rtk-float-rtk-fixed}
+
+Penentuan posisi kinematik real-time dengan koreksi. Float adalah solusi perkiraan; Fixed adalah solusi tingkat sentimeter.
+
+### RTP / UDP {#rtp--udp}
+
+Protokol transport yang dipakai UAVcast-Pro untuk video dan telemetri: cepat, tanpa pengiriman ulang, sehingga latensi tetap rendah.
+
+### SERIALx_PROTOCOL / SERIALx_BAUD {#serialx_protocol--serialx_baud}
+
+Parameter ArduPilot yang menentukan protokol apa yang dipakai port serial (2 = MAVLink2) dan seberapa cepat.
+
+### Binding stream {#stream-binding}
+
+Di Fleet Manager, link yang mengirim video dan telemetri satu drone ke satu stasiun darat lewat port tersendiri.
+
+### sysid / compid {#sysid--compid}
+
+ID sistem MAVLink (kendaraan mana) dan ID komponen (bagian mana dari kendaraan itu). Flight controller biasanya memakai sysid 1, compid 1.
+
+### Tailnet {#tailnet}
+
+Jaringan Tailscale pribadi.
+
+### Tailscale {#tailscale}
+
+VPN berbasis WireGuard. UAVcast-Pro bisa bergabung ke tailnet Anda atau ke jaringan organisasi Fleet Manager.
+
+### UAVnet {#uavnet}
+
+Pengontrol jaringan ZeroTier yang dihosting UAVmatrix di uavnet.uavmatrix.com. Layanan ini akan dihentikan dan digantikan oleh VPN Fleet Manager. Pengguna yang ada sebaiknya pindah ke Fleet Manager.
+
+### VRS (stasiun referensi virtual) {#vrs-virtual-reference-station}
+
+Layanan koreksi yang menghitung koreksi untuk posisi Anda dari jaringan stasiun base. Memerlukan GGA upstream.
+
+### ZeroTier {#zerotier}
+
+VPN peer-to-peer. UAVcast-Pro bisa bergabung ke jaringan ZeroTier Anda sendiri.

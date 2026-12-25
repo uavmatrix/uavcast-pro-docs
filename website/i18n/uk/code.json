@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Купити UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Переглянути тарифи та ціни"
+  },
+  "buy.boxAria": {
+    "message": "Купити ліцензію UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager входить до ліцензії UAVcast-Pro. Кожен дрон, який ви сполучаєте, потребує однієї ліцензії."
+  },
+  "buy.activateText": {
+    "message": "Щоб активувати дрон, потрібна ліцензія UAVcast-Pro. Придбайте її в магазині UAVmatrix."
+  },
+  "doc.aiPrompt": {
+    "message": "Прочитай {url} і допоможи мені з цим. Я використовую {product}."
+  },
+  "doc.readingTime": {
+    "message": "Читання: {n} хв"
+  },
+  "doc.copyPageTitle": {
+    "message": "Копіювати цю сторінку в Markdown для нотаток або ШІ-асистента"
+  },
+  "doc.copied": {
+    "message": "Скопійовано"
+  },
+  "doc.copyFailed": {
+    "message": "Не вдалося скопіювати"
+  },
+  "doc.copyPage": {
+    "message": "Копіювати сторінку"
+  },
+  "doc.pageActions": {
+    "message": "Більше дій зі сторінкою: копіювати, відкрити в ШІ-асистенті, переглянути як Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Копіювати сторінку в Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Для нотаток або будь-якого ШІ-асистента"
+  },
+  "doc.openChatGPT": {
+    "message": "Відкрити в ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Запитати ChatGPT про цю сторінку"
+  },
+  "doc.openClaude": {
+    "message": "Відкрити в Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "Запитати Claude про цю сторінку"
+  },
+  "doc.viewMarkdown": {
+    "message": "Переглянути як Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Текстова версія цієї сторінки"
+  },
+  "doc.edit": {
+    "message": "Редагувати"
+  },
+  "feedback.question": {
+    "message": "Чи була ця сторінка корисною?"
+  },
+  "feedback.yes": {
+    "message": "Так"
+  },
+  "feedback.no": {
+    "message": "Ні"
+  },
+  "feedback.thanks": {
+    "message": "Дякуємо, що повідомили."
+  },
+  "feedback.what": {
+    "message": "Чого бракувало або що було не так? Ми читаємо кожен відгук."
+  },
+  "feedback.placeholder": {
+    "message": "Наприклад: у моїй версії цей параметр має іншу назву"
+  },
+  "feedback.send": {
+    "message": "Надіслати відгук"
+  },
+  "feedback.or": {
+    "message": "або"
+  },
+  "feedback.issue": {
+    "message": "створити задачу на GitHub"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "написати в підтримку"
+  },
+  "install.copied": {
+    "message": "Скопійовано"
+  },
+  "install.copyAria": {
+    "message": "Копіювати команду встановлення"
+  },
+  "install.copy": {
+    "message": "Копіювати"
+  },
+  "install.oneCommand": {
+    "message": "Встановлення однією командою"
+  },
+  "install.docNote": {
+    "message": "Запускайте її на супутньому комп’ютері (64-бітна Raspberry Pi OS, Debian або Ubuntu, з інтернетом). Кроки нижче пояснюють, що вона робить і як підготувати пристрій."
+  },
+  "install.heroLabel": {
+    "message": "Встановити UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Інші способи та вимоги"
+  },
+  "q.mp": {
+    "message": "Відео в Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Відео в QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer у Windows"
+  },
+  "q.pairing": {
+    "message": "Код сполучення"
+  },
+  "q.apn": {
+    "message": "Налаштування APN"
+  },
+  "q.heartbeat": {
+    "message": "Немає MAVLink heartbeat"
+  },
+  "goal.first.tag": {
+    "message": "Почніть тут"
+  },
+  "goal.first.title": {
+    "message": "Налаштовую перший дрон"
+  },
+  "goal.first.body": {
+    "message": "Встановіть UAVcast-Pro на супутньому комп’ютері, під’єднайте польотний контролер і отримуйте відео наживо в наземній станції."
+  },
+  "goal.first.quick": {
+    "message": "Швидкий старт"
+  },
+  "goal.first.mp": {
+    "message": "Відео в Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Відео в QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Додайте наземну станцію"
+  },
+  "goal.first.license": {
+    "message": "Активуйте ліцензію"
+  },
+  "goal.first.hw": {
+    "message": "Вимоги до обладнання"
+  },
+  "goal.fleet.tag": {
+    "message": "Власники та адміністратори"
+  },
+  "goal.fleet.title": {
+    "message": "Керую флотом"
+  },
+  "goal.fleet.body": {
+    "message": "Додайте дрони, наземні станції та ліцензії до однієї організації, стежте за кожним польотом на карті наживо і давайте своїй команді потрібний доступ."
+  },
+  "goal.fleet.org": {
+    "message": "Створити організацію"
+  },
+  "goal.fleet.pair": {
+    "message": "Сполучити дрон за кодом"
+  },
+  "goal.fleet.team": {
+    "message": "Ролі Власник, Адміністратор і Спостерігач"
+  },
+  "goal.fleet.overview": {
+    "message": "Огляд Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Інтегрую через API"
+  },
+  "goal.api.body": {
+    "message": "Передавайте власні значення датчиків у потік MAVLink, отримуйте відео у власній програмі та спрямовуйте телеметрію до інших інструментів."
+  },
+  "goal.api.injectors": {
+    "message": "Інжектори телеметрії (HTTP, UDP, послідовний порт)"
+  },
+  "goal.api.video": {
+    "message": "Прийом відео через GStreamer у Windows"
+  },
+  "goal.api.ports": {
+    "message": "Порти та протоколи"
+  },
+  "goal.api.streams": {
+    "message": "Панелі Потоків даних"
+  },
+  "goal.broken.tag": {
+    "message": "Почніть із симптому"
+  },
+  "goal.broken.title": {
+    "message": "Щось не працює"
+  },
+  "goal.broken.body": {
+    "message": "Кожне рішення перелічує перевірки в порядку, який вирішує більшість випадків, з точним налаштуванням, на яке варто звернути увагу."
+  },
+  "goal.broken.video": {
+    "message": "Немає відео в наземній станції"
+  },
+  "goal.broken.hb": {
+    "message": "Немає MAVLink heartbeat"
+  },
+  "goal.broken.logs": {
+    "message": "Зберіть журнали для підтримки"
+  },
+  "goal.broken.all": {
+    "message": "Усе про усунення несправностей"
+  },
+  "feat.video": {
+    "message": "Передавання відео"
+  },
+  "feat.video.desc": {
+    "message": "H.264 через UDP, дві камери, запис"
+  },
+  "feat.gcs": {
+    "message": "Телеметрія та GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl та інші"
+  },
+  "feat.modem": {
+    "message": "Мобільні модеми"
+  },
+  "feat.modem.desc": {
+    "message": "Модеми HiLink і PPP, автоматичний APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Доступ до дрона без переадресації портів"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Сантиметрове позиціонування через мобільний зв’язок"
+  },
+  "feat.inj": {
+    "message": "Інжектори"
+  },
+  "feat.inj.desc": {
+    "message": "Ваші датчики як нативні значення MAVLink"
+  },
+  "pl.u.install": {
+    "message": "Встановлення"
+  },
+  "pl.u.camera": {
+    "message": "Передавання відео"
+  },
+  "pl.u.modem": {
+    "message": "Мобільні модеми"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Налаштування організації"
+  },
+  "pl.f.pair": {
+    "message": "Сполучення першого дрона"
+  },
+  "pl.f.map": {
+    "message": "Карта наживо та телеметрія"
+  },
+  "pl.f.team": {
+    "message": "Учасники та ролі"
+  },
+  "start.quick.meta": {
+    "message": "Посібник · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Швидкий старт"
+  },
+  "start.quick.desc": {
+    "message": "Від чистої SD-картки до відео й телеметрії наживо в наземній станції."
+  },
+  "start.quick.step0": {
+    "message": "Запишіть 64-бітну ОС"
+  },
+  "start.quick.step1": {
+    "message": "Запустіть інсталятор"
+  },
+  "start.quick.step2": {
+    "message": "Під’єднайте польотний контролер"
+  },
+  "start.quick.step3": {
+    "message": "Додайте наземну станцію"
+  },
+  "start.hw.meta": {
+    "message": "Довідка"
+  },
+  "start.hw.title": {
+    "message": "Вимоги до обладнання"
+  },
+  "start.hw.desc": {
+    "message": "Супутні комп’ютери, польотні контролери, камери та модеми. Перевірте це перед покупкою деталей."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Будь-який комп’ютер Linux arm64 або amd64"
+  },
+  "start.hw.b2": {
+    "message": "Будь-який польотний контролер MAVLink (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB- та HiLink LTE-модеми"
+  },
+  "start.license.meta": {
+    "message": "Ліцензування"
+  },
+  "start.license.title": {
+    "message": "Активація ліцензії"
+  },
+  "start.license.desc": {
+    "message": "Активуйте ключ на пристрої, перенесіть його на нове обладнання та дізнайтеся, як працюють слоти для пристроїв."
+  },
+  "start.license.step0": {
+    "message": "Придбайте ключ у магазині UAVmatrix"
+  },
+  "start.license.step1": {
+    "message": "Відкрийте Застосунок › Керування ліцензіями"
+  },
+  "start.license.step2": {
+    "message": "Введіть ключ, коли є інтернет"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: телеметрія та відео"
+  },
+  "pop.mp.desc": {
+    "message": "Телеметрія через UDP 14550 і джерело відео GStreamer для HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: телеметрія та відео"
+  },
+  "pop.qgc.desc": {
+    "message": "Телеметрія та відео H.264 через UDP 5600, на комп’ютері та Android."
+  },
+  "pop.gstwin": {
+    "message": "Прийом відео через GStreamer у Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "Встановіть потрібну збірку GStreamer і відтворіть потік з дрона."
+  },
+  "pop.4g": {
+    "message": "Політ за межами прямої видимості через 4G"
+  },
+  "pop.4g.desc": {
+    "message": "Модем, VPN Fleet Manager, телеметрія та відео в QGroundControl або Mission Planner."
+  },
+  "pop.pair": {
+    "message": "Сполучення дрона з Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "Введіть 8-значний код, який показує UAVcast-Pro, у Fleet Manager."
+  },
+  "pop.modem": {
+    "message": "Налаштування мобільного модема"
+  },
+  "pop.modem.desc": {
+    "message": "Модем HiLink або PPP, APN і автоматичне підключення."
+  },
+  "pop.gcs": {
+    "message": "Підключення Mission Planner або QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Телеметрія через UDP 14550 і відео через UDP 5600 до кожної наземної станції."
+  },
+  "pop.rtk": {
+    "message": "RTK через 4G з NTRIP-кастером"
+  },
+  "pop.rtk.desc": {
+    "message": "RTCM3-поправки від кастера до польотного контролера для RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "Прив’язки потоків і призначення портів"
+  },
+  "pop.bind.desc": {
+    "message": "Як кілька дронів використовують одну наземну станцію."
+  },
+  "pop.rec": {
+    "message": "Запис польотів і їх перегляд"
+  },
+  "pop.rec.desc": {
+    "message": "Відео та телеметрія на дроні, відтворені на одній шкалі часу."
+  },
+  "pop.ts": {
+    "message": "Віддалений доступ через Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Доступ до дрона у вашому tailnet через LTE без переадресації портів."
+  },
+  "pop.multi": {
+    "message": "Передавання на кілька наземних станцій"
+  },
+  "pop.multi.desc": {
+    "message": "Пілот, оператор корисного навантаження та спостерігачі на одному дроні."
+  },
+  "pop.onboard": {
+    "message": "Підключення флоту через Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Ліцензії, назви, сполучення, VPN і прив’язки потоків для багатьох дронів."
+  },
+  "ts.video": {
+    "message": "Немає відео в QGroundControl або Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Немає MAVLink heartbeat від польотного контролера"
+  },
+  "ts.telemetry": {
+    "message": "Немає телеметрії в наземній станції"
+  },
+  "ts.license": {
+    "message": "Ключ ліцензії не активується"
+  },
+  "ts.modem": {
+    "message": "Модем підключається, але інтернету немає"
+  },
+  "ts.web": {
+    "message": "Вебінтерфейс не відкривається"
+  },
+  "ts.offline": {
+    "message": "Дрон показує «Не в мережі» у Fleet Manager"
+  },
+  "ts.power": {
+    "message": "Недостатня напруга та тротлінг"
+  },
+  "recent.2026-11-24": {
+    "message": "Ліцензії, придбані з іншою адресою електронної пошти, можна прив’язати до вашого облікового запису."
+  },
+  "recent.2026-11-21": {
+    "message": "Виправлення для камери: більше немає «Insufficient permissions», а відео продовжує працювати, коли попередній перегляд наживо вимкнено."
+  },
+  "recent.2026-11-16": {
+    "message": "Запис з камери, керування сховищем і плеєр для аналізу польоту."
+  },
+  "recent.2026-11-09": {
+    "message": "Звук камери через Opus і швидше відновлення NTRIP/RTK після розриву з’єднання."
+  },
+  "area.getStarted": {
+    "message": "Початок роботи"
+  },
+  "area.getStarted.blurb": {
+    "message": "Встановлення, активація та перший політ"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Програмне забезпечення для супутнього комп’ютера дрона"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Дрони, наземні станції та люди в одному місці"
+  },
+  "area.guides": {
+    "message": "Посібники"
+  },
+  "area.guides.blurb": {
+    "message": "Покрокові інструкції для конкретних завдань"
+  },
+  "area.troubleshooting": {
+    "message": "Усунення несправностей"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Почніть із симптому"
+  },
+  "area.reference": {
+    "message": "Довідка"
+  },
+  "area.reference.blurb": {
+    "message": "Порти, налаштування, підтримуване обладнання"
+  },
+  "nav.getStarted": {
+    "message": "Початок роботи"
+  },
+  "nav.guides": {
+    "message": "Посібники"
+  },
+  "nav.troubleshooting": {
+    "message": "Усунення несправностей"
+  },
+  "nav.reference": {
+    "message": "Довідка"
+  },
+  "nav.changelog": {
+    "message": "Журнал змін"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Програмне забезпечення для супутнього комп’ютера дрона"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Дрони, ліцензії та люди в одному місці"
+  },
+  "product.all": {
+    "message": "Уся документація"
+  },
+  "product.all.sub": {
+    "message": "Головна сторінка, посібники та довідка"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Безкоштовна наземна станція для Windows, macOS і Linux"
+  },
+  "product.fleetApp": {
+    "message": "Відкрити Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Увійдіть в організацію"
+  },
+  "buy.license": {
+    "message": "Купити ліцензію"
+  },
+  "home.mavcraft.download": {
+    "message": "Завантажити для Windows, macOS і Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "Порівняти з Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "Вихідний код на GitHub"
+  },
+  "home.chip": {
+    "message": "Документація UAVmatrix · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Налаштовуйте, літайте і керуйте."
+  },
+  "home.titleLine2": {
+    "message": "Швидко знаходьте відповідь."
+  },
+  "home.subApps": {
+    "message": "Посібники та довідка для кожного застосунку UAVmatrix: від першого запуску до флоту, що передає відео та телеметрію наживо через 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Шукайте посібники, налаштування та тексти помилок"
+  },
+  "home.popular": {
+    "message": "Популярне:"
+  },
+  "home.uavcast.kicker": {
+    "message": "На дроні"
+  },
+  "home.uavcast.short": {
+    "message": "Зв’язок 4G/5G, дві камери наживо та телеметрія MAVLink з Raspberry Pi або Jetson на дроні."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "Карта польоту UAVcast-Pro з двома камерами наживо"
+  },
+  "home.mavcraft.kicker": {
+    "message": "На вашому комп’ютері"
+  },
+  "home.mavcraft.free": {
+    "message": "Безкоштовно · відкритий код"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Альфа"
+  },
+  "home.mavcraft.short": {
+    "message": "Сучасна наземна станція для дронів ArduPilot і PX4. Під’єднується напряму до UAVcast-Pro, без налаштування VPN."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS, під’єднаний до UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "У браузері"
+  },
+  "home.fleet.short": {
+    "message": "Дрони, наземні станції та люди в одній організації, з кожним польотом на карті наживо."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Карта наживо у Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "Почніть з вашої мети"
+  },
+  "home.goals.title": {
+    "message": "Оберіть шлях, який відповідає вашій справі"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Переглядайте за функціями"
+  },
+  "home.start.kicker": {
+    "message": "Почніть тут"
+  },
+  "home.start.title": {
+    "message": "Уперше з UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "Популярні статті"
+  },
+  "home.popular.filter": {
+    "message": "Фільтр статей"
+  },
+  "home.popular.all": {
+    "message": "Усі"
+  },
+  "home.popular.allGuides": {
+    "message": "Усі посібники"
+  },
+  "home.trouble.title": {
+    "message": "Щось не працює?"
+  },
+  "home.trouble.all": {
+    "message": "Усі рішення"
+  },
+  "home.trouble.foot": {
+    "message": "Звертаєтеся в підтримку? Додайте архів журналів з {path} в UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "Застосунок › Журналювання"
+  },
+  "home.trouble.how": {
+    "message": "Як"
+  },
+  "home.copy": {
+    "message": "Копіювати {value}"
+  },
+  "home.support.kicker": {
+    "message": "Зв’язатися з підтримкою"
+  },
+  "home.support.title": {
+    "message": "Досі не виходить? Поговоріть із тими, хто це створює."
+  },
+  "home.support.body": {
+    "message": "Підтримку ведуть розробники UAVcast-Pro. Вкажіть версію UAVcast-Pro та архів журналів, і ми зазвичай відповідаємо однією відповіддю."
+  },
+  "home.support.email": {
+    "message": "Електронна пошта"
+  },
+  "home.support.emailBody": {
+    "message": "Питання ліцензії, встановлення та польотів. Додайте свої файли журналів."
+  },
+  "home.support.discord": {
+    "message": "Спільнота в Discord"
+  },
+  "home.support.discordBody": {
+    "message": "Питайте інших пілотів, діліться налаштуваннями та першими дізнавайтеся про нові випуски."
+  },
+  "home.support.join": {
+    "message": "Приєднатися до сервера"
+  },
+  "home.support.fm": {
+    "message": "У Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "Власники та адміністратори отримують допомогу від FleetBot і заявки в службу підтримки прямо в застосунку."
+  },
+  "home.support.fmLink": {
+    "message": "Підтримка Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Останні зміни"
+  },
+  "home.recent.all": {
+    "message": "Повний журнал змін"
+  },
+  "home.metaTitleApps": {
+    "message": "Документація UAVmatrix: UAVcast-Pro, MavCraft GCS і Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Встановлюйте UAVcast-Pro, передавайте відео дрона та телеметрію MAVLink через 4G/LTE в Mission Planner або QGroundControl і керуйте флотом за допомогою UAVmatrix Fleet Manager."
+  },
+  "searchPage.title": {
+    "message": "Пошук у документації"
+  },
+  "search.placeholder": {
+    "message": "Шукайте посібники, налаштування та тексти помилок"
+  },
+  "search.dialog": {
+    "message": "Пошук у документації"
+  },
+  "search.all": {
+    "message": "Усі"
+  },
+  "search.noIndex": {
+    "message": "Індекс пошуку створюється під час production-збірки. Виконайте npm run build, а потім npm run serve."
+  },
+  "searchPage.count": {
+    "message": "Результатів: {n} для «{q}»"
+  },
+  "searchPage.metaTitle": {
+    "message": "Пошук"
+  },
+  "searchPage.metaDescription": {
+    "message": "Пошук у документації UAVmatrix."
+  },
+  "home.schematic": {
+    "message": "Як ідуть дані: UAVcast-Pro на супутньому комп’ютері надсилає стан у Fleet Manager через MQTT з TLS на порту 8883, а відео та телеметрія MAVLink на наземну станцію через UDP-порти 5600 і 14550, напряму або через VPN WireGuard."
+  },
+  "home.schematic.aircraft": {
+    "message": "АПАРАТ"
+  },
+  "home.schematic.companion": {
+    "message": "Супутній комп’ютер"
+  },
+  "home.schematic.modem": {
+    "message": "LTE-модем · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "ХМАРА"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Стан, позиція, ліцензії"
+  },
+  "home.schematic.ground": {
+    "message": "НАЗЕМЛЯ"
+  },
+  "home.schematic.gcs": {
+    "message": "Наземна станція"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Напряму або через VPN WireGuard"
+  },
+  "home.schematic.link": {
+    "message": "ЗВ’ЯЗОК · МОБІЛЬНИЙ / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Темп."
+  },
+  "home.mini.uplink": {
+    "message": "Висхідний канал · останні 60 с"
+  },
+  "home.mini.armed": {
+    "message": "ОЗБРОЄНО"
+  },
+  "home.mini.online": {
+    "message": "В МЕРЕЖІ"
+  },
+  "home.mini.ago": {
+    "message": "4 год тому"
+  },
+  "search.other": {
+    "message": "Інше"
+  },
+  "search.close": {
+    "message": "Закрити пошук"
+  },
+  "search.scope": {
+    "message": "Обмежити результати"
+  },
+  "search.recent": {
+    "message": "Нещодавні"
+  },
+  "search.try": {
+    "message": "Спробуйте"
+  },
+  "search.none": {
+    "message": "Немає результатів для «{q}»."
+  },
+  "search.noneHint": {
+    "message": "Спробуйте назву налаштування або точний текст помилки чи запитайте в Discord."
+  },
+  "search.loading": {
+    "message": "Завантаження індексу пошуку…"
+  },
+  "search.navigate": {
+    "message": "для переходу"
+  },
+  "search.open": {
+    "message": "для відкриття"
+  },
+  "search.toClose": {
+    "message": "для закриття"
+  },
+  "search.offline": {
+    "message": "індекс без мережі"
+  },
+  "shot.close": {
+    "message": "Закрити"
+  },
+  "shot.placeholder": {
+    "message": "Місце для знімка екрана: {id}"
+  },
+  "shot.soon": {
+    "message": "Знімок екрана незабаром"
+  },
+  "shot.enlarge": {
+    "message": "Збільшити знімок екрана: {alt}"
+  },
+  "symptom.check": {
+    "message": "Перевірка {n}"
+  },
+  "symptom.step": {
+    "message": "Крок {n}"
+  },
+  "symptom.go": {
+    "message": "Перейти"
+  },
+  "symptom.see": {
+    "message": "Що ви бачите"
+  },
+  "symptom.cause": {
+    "message": "Імовірна причина"
+  },
+  "symptom.start": {
+    "message": "Почніть з"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Ілюстрація Mission Planner: у верхньому правому куті тип зв’язку UDP і кнопка Connect, далі діалог із запитом порту прослуховування, де введено 14550."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Ілюстрація Mission Planner: контекстне меню HUD з виділеним пунктом Video і його підпунктом Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Ілюстрація налаштувань застосунку QGroundControl: сторінка Video, де Source має значення UDP h.264 Video Stream, UDP-адреса 0.0.0.0:5600 і увімкнено Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Ілюстрація YouTube Studio: 1 кнопка Create у верхньому правому куті з пунктом Go live у меню, 2 пункт Stream у меню зліва, 3 поле Stream key з кнопкою Copy поруч."
+  },
+  "sketch.tag": {
+    "message": "Ілюстрація"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft на GitHub"
+  },
+  "footer.store": {
+    "message": "Магазин UAVmatrix"
+  },
+  "footer.install": {
+    "message": "Встановити UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Швидкий старт"
+  },
+  "footer.guides": {
+    "message": "Посібники"
+  },
+  "footer.troubleshooting": {
+    "message": "Усунення несправностей"
+  },
+  "footer.reference": {
+    "message": "Довідка"
+  },
+  "footer.changelog": {
+    "message": "Журнал змін"
+  },
+  "footer.contact": {
+    "message": "Зв’язатися з підтримкою"
+  },
+  "nav.brandDocs": {
+    "message": "Документація"
+  },
+  "footer.taglineApps": {
+    "message": "Зв’язок з дронами для професійних операторів: UAVcast-Pro на дроні, MavCraft GCS на вашому комп’ютері та Fleet Manager у браузері."
+  },
+  "footer.products": {
+    "message": "Продукти"
+  },
+  "footer.resources": {
+    "message": "Ресурси"
+  },
+  "footer.community": {
+    "message": "Спільнота"
+  },
+  "footer.language": {
+    "message": "Мова"
+  },
+  "nav.languageSoon": {
+    "message": "Незабаром"
+  },
+  "footer.privacy": {
+    "message": "Конфіденційність"
+  },
+  "footer.terms": {
+    "message": "Умови"
+  },
+  "footer.source": {
+    "message": "Вихідний код документації на GitHub"
+  },
+  "search.button": {
+    "message": "Пошук у документації…"
+  },
+  "toc.feedback": {
+    "message": "Залишити відгук"
+  },
+  "theme.common.editThisPage": {
+    "message": "Відредагувати цю сторінку"
+  },
+  "toc.top": {
+    "message": "Нагору"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Зміст цієї сторінки"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Скопійовано"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Копіювати в буфер обміну"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Копіювати"
+  },
+  "codeblock.code": {
+    "message": "Код"
+  },
+  "doc.lastUpdated": {
+    "message": "Останнє оновлення: {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Повідомити про проблему"
+  },
+  "nav.homeAria": {
+    "message": "Головна сторінка документації UAVmatrix"
+  },
+  "product.menuLabel": {
+    "message": "Продукти"
+  },
+  "nav.language": {
+    "message": "Мова"
+  },
+  "nav.theme": {
+    "message": "Перемкнути темний і світлий режим"
+  },
+  "nav.openMenu": {
+    "message": "Відкрити навігацію"
+  },
+  "nav.primary": {
+    "message": "Основна"
+  },
+  "nav.installTitle": {
+    "message": "Встановити UAVcast-Pro: команда встановлення в один рядок"
+  },
+  "nav.install": {
+    "message": "Встановити"
+  },
+  "nav.buyTitle": {
+    "message": "Купити UAVcast-Pro в магазині UAVmatrix"
+  },
+  "nav.buyNow": {
+    "message": "Купити"
+  },
+  "nav.signIn": {
+    "message": "Увійти"
+  },
+  "notFound.kicker": {
+    "message": "Сторінку не знайдено"
+  },
+  "theme.NotFound.title": {
+    "message": "Сторінку не знайдено"
+  },
+  "theme.NotFound.p1": {
+    "message": "На жаль, ми не змогли знайти сторінку, яку ви запитували."
+  },
+  "breadcrumbs.docs": {
+    "message": "Документація"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Сайдбар документації"
+  },
+  "sidebar.filter": {
+    "message": "Фільтр сторінок"
+  },
+  "sidebar.noMatch": {
+    "message": "Немає назв сторінок, що відповідають запиту. Спробуйте пошук (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Закрити сайдбар"
+  },
+  "drawer.areas": {
+    "message": "Документація"
+  },
+  "drawer.install": {
+    "message": "Встановити UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Посібник зі встановлення"
+  },
+  "drawer.buy": {
+    "message": "Ліцензія"
+  },
+  "drawer.mavcraft": {
+    "message": "Отримати MavCraft GCS, безкоштовно"
+  },
+  "nav.openFleet": {
+    "message": "Відкрити Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Перейти до головного меню"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "На сторінці стався збій."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Прокрутити до початку"
+  },
+  "theme.blog.archive.title": {
+    "message": "Архів"
+  },
+  "theme.blog.archive.description": {
+    "message": "Архів"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Навігація по сторінці списку блогів"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Наступні записи"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Попередні записи"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Навігація по сторінці посту блогу"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Наступний пост"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Попередній пост"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Переглянути всі теги"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "Автоматичний режим"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "Світлий режим"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "Темний режим"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Перемикання між темним та світлим режимом (зараз використовується {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Навігаційний ланцюжок поточної сторінки"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "сторінка документації"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Попередня сторінка"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Наступна сторінка"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Одна сторінка|{count} сторінки|{count} сторінок"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} з тегом \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Версія: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Це документація для майбутньої версії {siteTitle} {versionLabel}."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Це документація {siteTitle} для версії {versionLabel}, яка вже не підтримується."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Актуальна документація знаходиться на сторінці {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "остання версія"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Пряме посилання на {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " від {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Останнє оновлення{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Версії"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Теги:"
+  },
+  "theme.admonition.caution": {
+    "message": "обережно"
+  },
+  "theme.admonition.danger": {
+    "message": "небезпека"
+  },
+  "theme.admonition.info": {
+    "message": "інформація"
+  },
+  "theme.admonition.note": {
+    "message": "примітка"
+  },
+  "theme.admonition.tip": {
+    "message": "порада"
+  },
+  "theme.admonition.warning": {
+    "message": "попередження"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Закрити"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Навігація за останніми постами у блозі"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Розгорнути категорію в сайдбарі '{label}'"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Згорнути категорію в сайдбарі '{label}'"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(відкривається в новій вкладці)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Головна"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Мови"
+  },
+  "theme.NotFound.p2": {
+    "message": "Будь ласка, зверніться до власника сайту, з якого ви перейшли на це посилання, щоб повідомити, що посилання не працює."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Читати далі"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Докладніше про {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "{readingTime} хв. читання|{readingTime} хв. читання|{readingTime} хв. читання"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Перемикання обведення слів"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Головна сторінка"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Згорнути сайдбар"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Згорнути сайдбар"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Перемкнути сайдбар"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Розгорнути випадаючий список"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Згорнути випадаючий список"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Розгорнути сайдбар"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Розгорнути сайдбар"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count} запис|{count} записи|{count} записів"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} з тегом \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Автори"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Переглянути всіх авторів"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Цей автор ще не написав жодної публікації."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Непублічна сторінка"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Ця сторінка є непублічною. Пошукові системи її не індексуватимуть, і доступ до неї матимуть лише користувачі з прямим посиланням."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Чернетка"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Це чернетка. Ця сторінка видима лише в режимі розробки й буде виключена з фінальної збірки."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} елемент|{count} елементи|{count} елементів"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Спробуйте ще раз"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Перейти до основного вмісту"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Теги"
+  },
+  "nav.languageLabel": {
+    "message": "Мова · та сама, що в застосунку UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "Переклади ще готуються. Інтерфейс продукту вже доступний усіма цими мовами."
+  },
+  "nav.languageSearch": {
+    "message": "Пошук мов"
+  },
+  "nav.languageNone": {
+    "message": "Мову не знайдено"
+  }
+}

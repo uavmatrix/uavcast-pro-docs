@@ -1,0 +1,47 @@
+---
+title: "Fleet Managers instrumentpanel och aktivitetslogg"
+sidebar_label: "Instrumentpanel"
+description: "Överblicka Fleet Managers instrumentpanel: totalt och online-drönare, teamets storlek, drönarstatus, checklistan Komma igång och aktivitetsloggen."
+sidebar_position: 6
+---
+
+# Instrumentpanel
+
+**Instrumentpanelen** är första sidan efter inloggning. Den svarar på tre frågor: hur många drönare som är uppe just nu, vilka de är och vad ditt team har ändrat nyligen.
+
+<Screenshot id="fleet-manager/dashboard" alt="Fleet Managers instrumentpanel med fyra statistikkort, listan Drönarstatus och Senaste aktivitet" caption="Instrumentpanelen: de fyra statistikkorten, Drönarstatus med batteri och GPS per drönare, och Senaste aktivitet från teamet." />
+
+## Statistikkort {#stats-cards}
+
+| Kort | Visar |
+|---|---|
+| **Drönare totalt** | Drönare som är parkopplade till organisationen du har öppen (*I den här organisationen*). |
+| **Online** | Drönare i den här organisationen som är anslutna just nu, och som hördes från inom de senaste 20 sekunderna (*Anslutna just nu*). |
+| **Organisationer** | Organisationer du är medlem i. |
+| **Teammedlemmar** | Medlemmar i organisationen du har öppen. |
+
+Byt organisation i sidofältet för att se en annan organisations siffror.
+
+## Drönarstatus {#uav-status}
+
+En lista över dina senast sedda drönare med deras status, batteri och senaste incheckning. Välj en drönare för att öppna dess [drönarsida](./fleet/uav-details.mdx), eller **Visa alla** för att gå till [Flotta](./fleet/index.mdx).
+
+## Komma igång {#getting-started}
+
+Nya organisationer ser en checklista med två steg tills båda är klara:
+
+1. **Skapa eller gå med i en organisation** (**Gå till Team**)
+2. **Parkoppla en drönare (UAVcast)** (**Parkoppla enhet**), klart när organisationen har minst en drönare
+
+Följ [Lägg till din första drönare](./pair-uav.mdx) för det andra steget.
+
+## Senaste aktivitet {#recent-activity}
+
+De senaste 10 händelserna i din organisation, med vem som gjorde dem. Fleet Manager loggar bland annat:
+
+- drönare som parkopplats, parkopplats om och tagits bort
+- strömbindningar som skapats och tagits bort, markstationer som tilldelats
+- medlemmar som bjudits in, tagits bort och bytt roll, ägarbyten
+- VPN aktiverat eller inaktiverat
+
+Aktivitetsloggen sparas när en drönare eller medlem tas bort, så du kan fortfarande se vem som gjorde vad.

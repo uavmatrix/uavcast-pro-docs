@@ -1,0 +1,75 @@
+---
+title: "Postavke videa u MavCraft GCS-u: izvor, HUD preko videa, dekodiranje i snimanje"
+description: "Postavite video drona u MavCraft GCS-u: pronađite kameru ili upišite RTSP, UDP ili MJPEG adresu, stavite HUD preko videa, odaberite dekoder i snimajte na disk."
+sidebar_position: 2
+sidebar_label: "Video"
+---
+
+# Video
+
+Kartica **Video** na desnom rubu određuje odakle dolazi video te kako se prikazuje i snima. Za slanje videa gledateljima vidi [Idi uživo](./go-live.mdx) i [HUD izlaz](./hud-output.mdx).
+
+## Izvor {#source}
+
+<Showcase image="/img/mavcraft/settings/video-source.webp" alt="Odjeljak Izvor: polje za adresu s udp://0.0.0.0:5600, gumbi Prikaži i Zaustavi te Stanje: Video isključen">
+
+Upišite ili zalijepite adresu svog toka i kliknite **Prikaži**. **Stanje** vam govori što se događa.
+
+Ako ne znate adresu, koristite **Pronađi izvore videa** u sljedećem odjeljku.
+
+</Showcase>
+
+```text title="Adrese koje možete koristiti"
+udp://0.0.0.0:5600                        H.264 ili H.265 preko RTP-a, poslan na port 5600 na ovom računalu
+udp://239.255.0.1:5600                    isto, iz multicast grupe
+rtsp://192.168.1.20:8554/main             RTSP kamera ili poslužitelj
+rtsp://user:password@192.168.1.20/stream  RTSP kamera s prijavom
+http://192.168.1.20:8080/video            MJPEG na web stranici
+```
+
+Dron s UAVcast-Pro na [izravnoj vezi](../connections.mdx#connect-to-a-uavcast-drone-4g5g) ne treba adresu. Njegov video se pokreće sam.
+
+## Izvori {#sources}
+
+<Showcase image="/img/mavcraft/settings/video-sources.webp" alt="Odjeljak Izvori: Još nema pronađenog videa, gumb Pronađi izvore videa, gumb USB uređaji za snimanje i uključeno Automatski pokreni video" reverse>
+
+- **Pronađi izvore videa** traži tokove na mreži i navodi ih. Kliknite jedan da ga prikažete ili ga dodajte kao još jedan tok.
+- **USB uređaji za snimanje** navodi web kamere i HDMI sticke za snimanje na ovom računalu, na primjer prijemnik analognih ili digitalnih naočala.
+- **Automatski pokreni video** prikazuje prvi tok koji pronađe: na UDP-u 5600 do 5602, preko RTSP-a na vozilu ili onaj koji najavi kamera vozila.
+
+</Showcase>
+
+## Prikaz {#display}
+
+<Showcase image="/img/mavcraft/settings/video-display.webp" alt="Odjeljak Prikaz: HUD preklop Potpuno, Prati aktivno vozilo uključeno, Najviše tokova istovremeno 6, Glavni prikaz Karta, Omjer stranica Auto i glasnoća zvuka videa">
+
+- **HUD preklop:** instrumenti preko videa. Odaberite **Potpuno**, **Minimalno** ili **Isključeno**.
+- **Prati aktivno vozilo:** kad prijeđete na drugo vozilo, video se prebacuje na njegovu kameru.
+- **Najviše tokova istovremeno:** koliko video kartica može raditi zajedno. Smanjite na sporom računalu.
+- **Glavni prikaz:** hoće li karta ili video ispuniti prozor. Dvaput kliknite mali da ih zamijenite.
+- **Omjer stranica:** ostavite na **Auto** osim ako slika izgleda razvučeno.
+- **Glasnoća zvuka videa:** uključite zvuk jednog videa gumbom zvučnika na tom videu.
+
+</Showcase>
+
+## Dekodiranje {#decoding}
+
+<Showcase image="/img/mavcraft/settings/video-decoding.webp" alt="Odjeljak Dekodiranje: Dekoder videa Automatski i uključen Način niske latencije" reverse>
+
+- **Dekoder videa:** **Automatski** koristi grafičku karticu kad može, a inače softver. Odaberite drugi samo ako je slika pokvarena ili se zamrzava.
+- **Način niske latencije:** preskače kasne sličice za najkraće kašnjenje. Isključite ga za glatkiju sliku uz malo više kašnjenja, na primjer kad samo gledate ili snimate.
+
+</Showcase>
+
+## Lokalna pohrana videa {#storage}
+
+<Showcase image="/img/mavcraft/settings/video-storage.webp" alt="Odjeljak Lokalna pohrana videa: Format datoteke snimke MP4, Automatski briši spremljene snimke isključeno i Najveća zauzeta pohrana 20 GB">
+
+- **Format datoteke snimke:** MP4 radi svuda i može se reproducirati uz zapise letova. MKV čuva ono što je snimljeno ako se aplikacija ili računalo zaustave usred snimanja. H.265 tokovi uvijek se spremaju kao MKV.
+- **Automatski briši spremljene snimke:** kad je ovo uključeno, nova snimka briše najstarije kad je mapa veća od **Najveća zauzeta pohrana**.
+
+Snimanje pokrenite iz izbornika videa desnim klikom.
+
+</Showcase>
+
+Video je isključen dok ga ne pokrenete. [Demo](../connections.mdx#demo) prikazuje simuliranu kameru.

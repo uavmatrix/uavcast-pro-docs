@@ -1,0 +1,99 @@
+---
+title: "Liên kết chia sẻ MavCraft GCS: cách hoạt động, mã hóa và quyền riêng tư (GDPR)"
+description: "Cách liên kết chia sẻ MavCraft GCS hoạt động: mã hóa đầu cuối trên máy tính của bạn, máy chuyển tiếp UAVmatrix tại view.uavmatrix.com không đọc được dữ liệu, người xem chỉ được xem, liên kết hết hạn, và những gì được lưu hoặc không được lưu (GDPR)."
+sidebar_position: 10
+sidebar_label: "Liên kết chia sẻ và quyền riêng tư"
+---
+
+# Liên kết chia sẻ và quyền riêng tư
+
+Ngăn **Chia sẻ** tạo một liên kết web riêng tư tới bản đồ và các phương tiện bạn chọn. Bất kỳ ai bạn gửi liên kết cho đều có thể xem trực tiếp trên trình duyệt, điện thoại hoặc máy tính mà không cần cài đặt gì. Người xem không thể điều khiển bất cứ thứ gì.
+
+Trang này giải thích liên kết hoạt động thế nào, ai vận hành máy chủ mà liên kết đi qua, và chính xác những gì được lưu và không được lưu.
+
+## Tạo liên kết {#make-a-link}
+
+Mở tab **Chia sẻ** ở mép phải của chế độ xem Bay và chọn:
+
+- **Tiêu đề:** hiển thị ở đầu trang.
+- **Phương tiện:** tất cả phương tiện, kể cả những phương tiện kết nối sau này, hoặc chỉ những phương tiện bạn chọn.
+- **Nội dung chia sẻ:** vị trí và đường bay, độ cao và tốc độ, trạng thái, nhiệm vụ và hàng rào, video, và vị trí home. Home mặc định là tắt. Mọi thứ bạn bỏ chọn sẽ không bao giờ được gửi đi.
+- **Chất lượng video:** Tự động, Thấp, Trung bình hoặc Cao.
+- **Liên kết hết hạn sau:** 1, 4, 8 hoặc 24 giờ. Bạn có thể thêm một giờ khi đang chia sẻ, tối đa 24 giờ tổng cộng.
+- **Số người xem cùng lúc:** mặc định 25, tối đa 100.
+- **Tiếp tục chia sẻ sau khi MavCraft khởi động lại:** liên kết được giữ trong keychain của máy tính và sẽ quay lại khi MavCraft khởi động lần nữa. Nếu không bật, liên kết sẽ hết hạn khoảng 10 phút sau khi MavCraft đóng. Nếu bật, khoảng 1 giờ.
+
+Nhấn **Bắt đầu chia sẻ**, rồi sao chép liên kết hoặc hiện mã QR của nó. **Dừng chia sẻ** kết thúc liên kết ngay lập tức với mọi người.
+
+## Cách hoạt động {#how-it-works}
+
+![MavCraft mã hóa chế độ xem trên máy tính của bạn và gửi dữ liệu đã khóa tới máy chuyển tiếp UAVmatrix tại view.uavmatrix.com. Máy chuyển tiếp chuyển dữ liệu tới các trình duyệt mở liên kết. Khóa chỉ đi bên trong liên kết mà chính bạn gửi đi.](/img/mavcraft/share-how-it-works.svg)
+
+1. **MavCraft tạo một bí mật** trên máy tính của bạn: 22 ký tự ngẫu nhiên. Từ bí mật này, MavCraft suy ra hai thứ: một **channel id**, cho máy chuyển tiếp biết đây là liên kết nào, và một **khóa AES-256-GCM**, dùng để khóa dữ liệu.
+2. **MavCraft mã hóa mọi thứ trên máy tính của bạn**, gồm phương tiện, nhiệm vụ, hàng rào và video, trước khi bất cứ thứ gì rời khỏi máy.
+3. **Dữ liệu đã khóa được gửi tới máy chuyển tiếp UAVmatrix** tại `view.uavmatrix.com`, rồi chuyển tiếp cho mọi người đang xem liên kết đó. Máy chuyển tiếp chỉ có channel id. Nó không bao giờ có khóa, nên không thể đọc vị trí, tên, video hay bất kỳ thứ gì khác bạn chia sẻ.
+4. **Bạn tự gửi liên kết**, qua chat, e-mail hoặc mã QR. Liên kết có dạng `https://view.uavmatrix.com/#…`. Khóa nằm ở phần sau `#`. Trình duyệt không bao giờ gửi phần đó lên máy chủ, nên khóa không bao giờ tới máy chuyển tiếp, Cloudflare hay bất kỳ bên nào ở giữa.
+5. **Trình duyệt mở khóa dữ liệu** bằng khóa lấy từ liên kết, rồi hiển thị bản đồ, phương tiện và video.
+
+### Chỉ xem {#view-only}
+
+Trình duyệt của người xem chỉ gửi lại được một thứ: một tín hiệu keep-alive. Không có cách nào gửi lệnh, đổi cài đặt hay chạm tới phương tiện qua liên kết chia sẻ. Bản thân MavCraft chỉ biết có bao nhiêu người đang xem và khi nào liên kết kết thúc.
+
+### Liên kết hết hạn {#links-end}
+
+Liên kết kết thúc khi bạn nhấn **Dừng chia sẻ**, khi hết thời gian (tối đa 24 giờ), hoặc khi MavCraft đã vắng mặt 10 phút (1 giờ nếu bật **Tiếp tục chia sẻ sau khi MavCraft khởi động lại**). Sau đó trang sẽ báo liên kết đã kết thúc. Liên kết đã kết thúc không thể mở lại hay được khôi phục bởi bất kỳ ai, vì vậy hãy tạo liên kết mới nếu bạn muốn chia sẻ lần nữa.
+
+### Ai vận hành máy chuyển tiếp {#who-runs-the-relay}
+
+Máy chuyển tiếp do **UAVmatrix** vận hành, đơn vị này được điều hành bởi **Kodea Solutions Egeland ENK** (Na Uy, org. nr. 911 782 162). Máy chuyển tiếp chạy trên một máy chủ thuê từ **Hetzner Online GmbH**, với **Cloudflare** đặt phía trước để chống các cuộc tấn công. Cloudflare và Hetzner chỉ thấy dữ liệu chia sẻ đã mã hóa, giống như máy chuyển tiếp.
+
+Máy chuyển tiếp là một phần của dịch vụ UAVmatrix. Bản thân MavCraft miễn phí và là mã nguồn mở, còn mã mã hóa nằm trong [kho MavCraft](https://github.com/uavmatrix/mavcraft) công khai (`crates/mavcraft-share`).
+
+## Quyền riêng tư và GDPR {#privacy-and-gdpr}
+
+Chúng tôi xây dựng liên kết chia sẻ sao cho chúng tôi **không thể thấy những gì bạn chia sẻ**. Chúng tôi không lưu bất kỳ dữ liệu cá nhân nào về người chia sẻ hoặc người xem. Để vận hành dịch vụ và bảo vệ nó khỏi lạm dụng, máy chuyển tiếp có xử lý một lượng nhỏ dữ liệu kỹ thuật, được liệt kê đầy đủ dưới đây.
+
+### Những gì máy chuyển tiếp không thấy {#what-the-relay-cant-see}
+
+- Vị trí phương tiện, đường bay, độ cao, tên, nhiệm vụ, hàng rào, vị trí home hoặc video. Các dữ liệu này được mã hóa bằng một khóa mà chúng tôi không bao giờ có.
+- Khóa của liên kết hoặc toàn bộ liên kết.
+- Tiêu đề của phần chia sẻ.
+
+### Những gì máy chuyển tiếp giữ khi liên kết đang mở {#what-the-relay-keeps-while-a-link-is-open}
+
+- **Channel id** của mỗi liên kết đang mở, một giá trị băm của mã bí mật mà MavCraft dùng để quản lý liên kết, thời điểm tạo, thời điểm kết thúc, và giới hạn người xem. Dữ liệu này được lưu vào đĩa của máy chủ (`shares.json`) chỉ để các liên kết đang mở vẫn hoạt động nếu máy chuyển tiếp khởi động lại. Nó không chứa khóa và không có thông tin nào về bạn. Dữ liệu bị xóa khi liên kết kết thúc.
+- **Id của liên kết đã kết thúc** trong tối đa 25 giờ sau khi kết thúc, để không ai có thể mở một liên kết mới với cùng id. Sau đó id bị xóa.
+- **Khung dữ liệu đã mã hóa mới nhất** của mỗi loại (phương tiện, nhiệm vụ, đường bay), chỉ lưu trong bộ nhớ, để người mở liên kết thấy bản đồ ngay lập tức. Dữ liệu vẫn được mã hóa, và biến mất khi liên kết kết thúc.
+- **Địa chỉ IP, chỉ lưu trong bộ nhớ,** để giới hạn số liên kết một địa chỉ có thể tạo mỗi giờ và số lượt xem một địa chỉ có thể mở cùng lúc. Chúng không bao giờ được ghi vào đĩa hay nhật ký, và được xóa khi trang xem đóng hoặc sau một giờ.
+
+### Số liệu sử dụng ẩn danh {#anonymous-usage-counts}
+
+Máy chuyển tiếp lưu **bộ đếm theo ngày**, không có thông tin nào nhận diện người, liên kết hay địa chỉ IP. Các số liệu này giúp chúng tôi biết tính năng có được dùng và hoạt động tốt không:
+
+- Số liên kết đã tạo, số liên kết đã xem, số lần mở liên kết, số người xem cùng lúc cao nhất, và thời gian các liên kết tồn tại.
+- Cách liên kết kết thúc (dừng, hết hạn, hoặc MavCraft đã đóng).
+- Phiên bản MavCraft và hệ điều hành của người chia sẻ (ví dụ `0.2.30`, `windows`).
+- **Quốc gia** của người chia sẻ và của từng người xem, dưới dạng hai chữ cái (ví dụ `NO`). Thông tin này lấy từ tiêu đề quốc gia của Cloudflare. Bản thân địa chỉ IP không được lưu.
+- **Loại thiết bị** của người xem (điện thoại, máy tính bảng hoặc máy tính để bàn) và **trình duyệt** (Chrome, Edge, Safari, Firefox hoặc khác), đọc từ User-Agent của trình duyệt. Bản thân User-Agent không được lưu.
+- Video có được chia sẻ và xem hay không, và lượng dữ liệu đã mã hóa được chuyển tiếp.
+
+Các bộ đếm này được giữ trong **400 ngày**, rồi bị xóa. Vì chúng chỉ là tổng theo ngày, nên không thể truy ngược về bạn hay về một liên kết.
+
+### Những gì không được lưu {#what-isnt-kept}
+
+- **Không có nhật ký truy cập.** Ghi nhật ký truy cập của máy chủ web đã được tắt cho `view.uavmatrix.com`.
+- **Không có cookie và không có script theo dõi** trên trang xem. Trang chỉ ghi nhớ lựa chọn bản đồ sáng hoặc tối của bạn trong trình duyệt của chính bạn (local storage).
+- **Không có tài khoản.** Bạn không cần đăng nhập để chia sẻ hay xem.
+
+### Các dịch vụ khác liên quan {#other-services-involved}
+
+- **Cloudflare** xử lý kết nối tới `view.uavmatrix.com` và thấy địa chỉ IP của khách truy cập, như với mọi trang web đặt sau Cloudflare. Nó chỉ thấy dữ liệu chia sẻ đã mã hóa. Xem [chính sách quyền riêng tư của Cloudflare](https://www.cloudflare.com/privacypolicy/).
+- **Ô bản đồ** trên trang xem được tải từ [OpenFreeMap](https://openfreemap.org/), trực tiếp bởi trình duyệt của người xem. Giống mọi dịch vụ bản đồ khác, dịch vụ này thấy địa chỉ IP của người xem và khu vực bản đồ nào đang được hiển thị.
+
+### Quyền của bạn {#your-rights}
+
+Cơ sở pháp lý cho dữ liệu kỹ thuật nêu trên là lợi ích chính đáng của chúng tôi trong việc vận hành một dịch vụ hoạt động ổn định và an toàn (GDPR điều 6(1)(f)). Vì chúng tôi không lưu dữ liệu cá nhân về người chia sẻ hay người xem, thông thường sẽ không có gì về bạn mà chúng tôi có thể tra cứu, sửa hay xóa. Nếu có câu hỏi, hãy liên hệ [uavmatrix@uavmatrix.com](mailto:uavmatrix@uavmatrix.com) hoặc đọc [chính sách quyền riêng tư của UAVmatrix](https://uavmatrix.com/privacy-policy).
+
+### Giữ liên kết của bạn riêng tư {#keep-your-link-private}
+
+Bất kỳ ai có liên kết đều có thể xem cho tới khi liên kết kết thúc, vì vậy chỉ chia sẻ với những người bạn tin tưởng. Nếu liên kết đến nhầm người, hãy nhấn **Dừng chia sẻ** rồi tạo liên kết mới.

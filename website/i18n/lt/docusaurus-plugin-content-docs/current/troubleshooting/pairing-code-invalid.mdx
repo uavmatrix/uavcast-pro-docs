@@ -1,0 +1,65 @@
+---
+title: "Fleet Manager susiejimo kodas netinkamas arba pasibaigęs"
+sidebar_label: "Susiejimo kodas netinkamas arba pasibaigęs"
+description: "Ištaisykite klaidas Netinkamas susiejimo kodas, Šio susiejimo kodo galiojimas baigėsi ir Licencija nepriklauso nė vienam šios organizacijos nariui susiejant droną su Fleet Manager."
+sidebar_position: 15
+---
+
+# Fleet Manager susiejimo kodas netinkamas arba pasibaigęs
+
+Įvedėte UAVcast-Pro kodą Fleet Manager vedlyje **Susieti įrenginį**, ir jis buvo atmestas.
+
+Susiejimas veikia taip: **UAVcast-Pro parodo kodą, o jūs jį įvedate Fleet Manager**. Kodą sudaro 8 skaitmenys, o galioja jis 5 minučių.
+
+<Screenshot id="fleet-manager/pair-device--code-expired" alt="Fleet Manager susiejimo vedlys su klaidos pranešimu Šio susiejimo kodo galiojimas baigėsi" caption="Fleet Manager atmeta kodą: klaida rodoma pranešimu ties žingsniu Susiejimo kodas, čia – Šio susiejimo kodo galiojimas baigėsi." />
+
+| Klaida Fleet Manager | Priežastis | Ką daryti |
+|---|---|---|
+| **Susiejimo kodą turi sudaryti 8 skaitmenys** / **Įveskite tinkamą 8 skaitmenų kodą** | Per mažai skaitmenų arba yra raidžių | [1 patikra](#check-1) |
+| **Netinkamas susiejimo kodas** | Klaida rašant arba kodo niekada nebuvo | [1 patikra](#check-1) |
+| **Šio susiejimo kodo galiojimas baigėsi** | Praėjo daugiau nei 5 minutės | [2 patikra](#check-2) |
+| **Šis susiejimo kodas jau panaudotas** | Kodas jau buvo panaudotas vieną kartą | [2 patikra](#check-2) |
+| **Licencija nepriklauso nė vienam šios organizacijos nariui** | Drono licencija priklauso paskyrai ne iš organizacijos | [3 patikra](#check-3) |
+| **Neteisingas licencijos raktas** / **Licencijos galiojimas baigėsi** / **Už licenciją grąžinti pinigai** | Drono licencija parduotuvėje negalioja | [4 patikra](#check-4) |
+| **Šis dronas jau susietas su organizacija** | Dronas susietas su kita organizacija | [5 patikra](#check-5) |
+| **Per daug bandymų. Palaukite minutę ir bandykite dar kartą.** | Ribojimas po kelių bandymų | Palaukite minutę |
+
+## 1 patikra: įveskite dabartinį kodą {/* #check-1 */}
+
+<Steps>
+
+1. Programoje UAVcast-Pro eikite į **Parko valdymas** ir paspauskite **Prisijungti prie Fleet Manager**.
+2. Nukopijuokite 8 skaitmenis, rodomus po **Susiejimo kodas**.
+3. Fleet Manager eikite į **Parkas → Susieti įrenginį**, pasirinkite organizaciją ir įveskite kodą lauke **Įveskite susiejimo kodą**.
+
+</Steps>
+
+## 2 patikra: gaukite naują kodą {/* #check-2 */}
+
+Kodas galioja 5 minučių ir veikia tik vieną kartą. Kai **Baigiasi po** pasiekia nulį, UAVcast-Pro vėl paspauskite **Prisijungti prie Fleet Manager** ir gausite naują kodą. Jei UAVcast-Pro apskritai negali gauti kodo, rodomas pranešimas *Unable to connect to Fleet Manager. Please check your internet connection.*: pirmiausia ištaisykite drono interneto ryšį.
+
+## 3 patikra: licencija priklauso asmeniui ne iš organizacijos {/* #check-3 */}
+
+Fleet Manager priima droną tik tada, kai UAVcast-Pro licenciją nusipirko organizacijos, į kurią susiejate, narys. Atitiktis nustatoma pagal parduotuvės paskyros, kuriai priklauso licencija, el. pašto adresą.
+
+Ištaisykite vienu iš šių būdų:
+
+- Pakvieskite licenciją nusipirkusią paskyrą į organizaciją (**Komanda**), tada susiekite iš naujo.
+- Susiekite į organizaciją, kurios nariu yra licencijos savininkas.
+- Jei licenciją nusipirkote kitu savo el. pašto adresu, paprašykite **support@uavmatrix.com** pridėti tą adresą kaip licencijos el. paštą prie jūsų Fleet Manager naudotojo.
+
+Žr. [Licencijos Fleet Manager](../fleet-manager/licenses.mdx).
+
+## 4 patikra: licencija negalioja {/* #check-4 */}
+
+Drone atidarykite **Programa → Licencijų tvarkytuvė** ir patikrinkite **Licencijos būsena**. Pasibaigusią ar grąžintą licenciją reikia atnaujinti [uavmatrix.com](https://uavmatrix.com). Jei UAVcast-Pro pats neturi aktyvios licencijos, jis negali prašyti kodo (*No valid license found. Please activate your license first.*): žr. [Licencija neaktyvuojasi](./license-activation-failed.mdx).
+
+## 5 patikra: dronas jau susietas kitur {/* #check-5 */}
+
+Dronas priklauso vienai organizacijai. Norėdami jį perkelti, pirmiausia pašalinkite jį iš senosios organizacijos. Susiejimas iš naujo į tą pačią organizaciją leidžiamas ir išsaugo drono istoriją. Žr. [Drono pašalinimas ar perkėlimas](../fleet-manager/fleet/remove-or-transfer.mdx).
+
+## Susiejimas vis dar atmetamas {#still-refused}
+
+Siųskite tikslų klaidos tekstą, drono pavadinimą (hostname) ir organizacijos pavadinimą el. paštu **support@uavmatrix.com**.
+
+Susiję: [Fleet Manager susiejimas UAVcast-Pro](../uavcast-pro/fleet-pairing.mdx) · [Pirmojo drono susiejimas](../fleet-manager/pair-uav.mdx)

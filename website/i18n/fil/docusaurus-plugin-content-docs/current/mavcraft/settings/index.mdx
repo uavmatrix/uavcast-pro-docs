@@ -1,0 +1,94 @@
+---
+title: "Mga settings drawer ng MavCraft GCS: bawat drawer at seksyon, ipinaliwanag"
+description: "Ano ang ginagawa ng bawat settings drawer ng MavCraft GCS, may picture guide para sa bawat seksyon: sasakyan, mga output, preflight, kaligtasan, mga alerto, video, Mag-live, mapa at mga setting ng app."
+sidebar_label: "Mga settings drawer"
+---
+
+# Mga settings drawer
+
+Nagbubukas ang mga setting sa mga drawer. Nasa **kanang gilid** ng Fly view ang mga drawer ng sasakyan, isang tab kada drawer. Nasa **left rail** ang mga drawer ng app. Nasa loob ng tatlong click ang bawat setting.
+
+![Ang drawer ng Sasakyan na nakabukas sa kanan ng Fly view](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Mag-live" description="I-stream sa YouTube, Twitch, Facebook o SRT receiver, hakbang-hakbang." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Hanapin ang stream, ang HUD sa ibabaw ng video, decoding at mga recording." />
+  <Card href="/mavcraft/settings/hud-output/" title="HUD output" description="Ipadala ang video na may HUD sa OBS, VLC o ibang ground station." />
+  <Card href="/mavcraft/settings/vehicle/" title="Sasakyan, Mga output at Preflight" description="I-arm, baguhin ang mode, igalaw ang servo at relay, at ang checklist." />
+  <Card href="/mavcraft/settings/safety/" title="Kaligtasan" description="Ang ginagawa ng sasakyan kapag mababa ang baterya o nawala ang link, at ang geofence." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Mga alerto" description="Mga pop-up, boses, antas ng babala at sarili mong mga warning rule." />
+  <Card href="/mavcraft/settings/map/" title="Mapa" description="Mga map provider, 3D view, offline na mapa at API key." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Map overlays" description="Airspace, panahon, trapiko sa himpapawid, mga label at direction line." />
+  <Card href="/mavcraft/settings/app/" title="App, Mga log at Tulong" description="Tema, wika, unit, update, flight log at diagnostics." />
+</CardGrid>
+
+## Paggamit ng drawer {#using-a-drawer}
+
+- **Buksan** ang drawer sa pag-click sa tab nito. I-click ulit ang tab, o pindutin ang **Esc**, para isara ito. Isinasara rin ito ng pag-click sa labas ng drawer na hindi naka-pin.
+- **I-pin** ang drawer gamit ang pin icon, para manatili itong bukas habang ginagamit mo ang mapa.
+- **I-resize** ang drawer sa pag-drag sa loob nitong gilid. I-double-click ang gilid para ibalik ang orihinal na lapad.
+- **Itupi lahat** o **Palawakin lahat** ang mga seksyon gamit ang dalawang icon sa itaas ng settings drawer.
+- **Magbasa pa** sa bukas na seksyon ay bubuksan ang gabay para sa seksyong iyon sa browser mo.
+- Nakalista sa itaas ng drawer ang babala, may button papunta sa drawer na nag-aayos nito.
+
+:::tip
+Pindutin ang **Ctrl+K** (**⌘K** sa Mac) at i-type ang hinahanap mo. Hahanapin nito ang mga setting ayon sa pangalan at bubuksan ang tamang drawer at seksyon.
+:::
+
+## Sasakyan {#vehicle}
+
+Para sa sasakyang nasa harap mo ang tab na **Sasakyan**: i-arm, lumipad, bumalik, lumapag at palitan ang flight mode, suriin ang kalusugan nito, at buksan ang mga setup page. Tingnan ang [Sasakyan](./vehicle.mdx).
+
+## Mga output {#outputs}
+
+Ginagalaw ng tab na **Mga output** ang mga servo at binubuksan-sinasara ang mga relay nang manu-mano, para sa gripper, ilaw o camera trigger. Tingnan ang [Mga output](./vehicle.mdx#outputs).
+
+## Preflight {#preflight}
+
+Ipinapakita ng tab na **Preflight** ang checklist bago ka lumipad, kasama ang mga tsek na ginagawa ng MavCraft para sa iyo at ang mga tsek na ikaw mismo ang lalagyan ng tsek. Tingnan ang [Preflight](./vehicle.mdx#preflight).
+
+## Kaligtasan {#safety}
+
+Itinatakda ng tab na **Kaligtasan** ang mga failsafe: ang ginagawa ng sasakyan kapag mababa ang baterya, nawala ang radyo o ang ground station, o umabot ito sa geofence. Tingnan ang [Kaligtasan](./safety.mdx).
+
+## Mga alerto {#messages-and-alerts}
+
+Itinatakda ng tab na **Mga alerto** kung paano ka nakakatanggap ng balita tungkol sa mga problema: mga pop-up, boses, antas ng babala at sarili mong mga patakaran. Tingnan ang [Mga alerto](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Itinatakda ng tab na **Video** kung saan galing ang video at kung paano ito ipinapakita, nire-record at ipinapadala.
+
+- [Video](./video.mdx): ang pinagmulan, ang HUD sa ibabaw ng video, decoding at mga recording.
+- [Mag-live](./go-live.mdx): mag-stream sa YouTube, Twitch, Facebook o SRT receiver.
+- [HUD output](./hud-output.mdx): ipadala ang video na may HUD sa ibang program.
+
+## Mapa {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Ang drawer ng Mapa na may nakasarang seksyon" reverse>
+
+Kinokontrol ng tab na **Mapa** ang mapa at kung ano ang iginuguhit dito.
+
+- [Mapa](./map.mdx): provider, 3D view, synthetic vision, offline na mapa, API key at tile cache.
+- [Map overlays](./map-overlays.mdx): airspace, panahon, ang telemetry strip, mga direction line, label, trapiko sa himpapawid, mga default sa pagpaplano at ang cursor info box.
+
+</Showcase>
+
+## Status {#status}
+
+Inililista ng tab na **Status** ang bawat live value na ipinapadala ng sasakyan. Lagyan ng bituin ang isang value para idagdag ito sa gadget na **Quick values**, o idagdag ito mula mismo sa gadget. Tingnan ang [Mga gadget](../gadgets.mdx#quick-values).
+
+## Ibahagi {#share}
+
+Gumagawa ang tab na **Ibahagi** ng pribado at end-to-end na naka-encrypt na web link papunta sa mapang ito at sa mga sasakyang pipiliin mo. Sinumang may link ay puwedeng manood sa browser, at walang nanonood na makakakontrol ng anuman. Pipiliin mo ang pamagat, ang mga sasakyan, kung ano ang ibabahagi, kalidad ng video, gaano katagal mananatili ang link, at kung ilang tao ang puwedeng manood.
+
+Tingnan ang [Share link at privacy](../share.mdx) para malaman kung paano ito gumagana, at kung ano ang naka-store at hindi.
+
+## Mga drawer ng app {#app-drawers}
+
+Nasa left rail ang mga drawer na sakop ang buong app.
+
+- **Mga koneksyon:** buksan mula sa link chip sa top bar. Tingnan ang [Mga koneksyon](../connections.mdx).
+- **Mga log:** ang mga flight log sa computer na ito, kasama ang replay. Tingnan ang [Mga log](./app.mdx#logs).
+- **App:** tema, wika, unit, plugin, update, at ang [AI assistant](../ai-assistant.mdx). Tingnan ang [App](./app.mdx).
+- **Tulong:** diagnostics para sa support, mga link at shortcut. Tingnan ang [Tulong](./app.mdx#help).

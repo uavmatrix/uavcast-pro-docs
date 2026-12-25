@@ -1,0 +1,145 @@
+---
+title: "Drohnenvideo live auf YouTube, Twitch oder Facebook streamen mit MavCraft GCS"
+description: "Wo Sie Ihren YouTube-Streamschlüssel finden, wo Sie ihn in MavCraft GCS eintragen und wie Sie mit dem HUD über dem Video live gehen. Außerdem Twitch, Facebook, jeder RTMP-Server und SRT."
+sidebar_position: 1
+sidebar_label: "Livestream starten"
+---
+
+# Livestream starten
+
+**Livestream starten** sendet das Video der Drohne mit dem darübergelegten HUD direkt aus MavCraft zu YouTube, Twitch, Facebook, Ihrem eigenen Server oder einem Übertragungsempfänger. Sie brauchen dafür kein OBS und kein anderes Programm.
+
+Öffnen Sie den Reiter **Video** am rechten Rand und öffnen Sie den Bereich **Livestream starten**.
+
+## Zu YouTube streamen {#youtube}
+
+Sie brauchen eine Sache von YouTube: Ihren **Streamschlüssel**. Er sagt YouTube, zu welchem Kanal das Video gehört.
+
+### 1. Streamschlüssel kopieren {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Wo der Streamschlüssel in YouTube Studio steht." />
+
+1. Klicken Sie in MavCraft im Bereich Livestream starten auf **YouTube Studio öffnen** und melden Sie sich bei Ihrem Kanal an.
+2. Klicken Sie oben rechts auf **Erstellen** und dann auf **Livestream starten**.
+3. Klicken Sie im linken Menü auf **Stream**. Klicken Sie beim ersten Mal auf **Stream erstellen** und geben Sie ihm einen Titel.
+4. Klicken Sie neben **Streamschlüssel** auf **Kopieren**.
+
+Die Stream-URL auf dieser Seite brauchen Sie nicht. MavCraft kennt die Adresse von YouTube bereits und sendet das Video verschlüsselt.
+
+:::note Zum ersten Mal auf diesem Kanal?
+YouTube kann **bis zu 24 Stunden** brauchen, um Livestreaming einzuschalten, und der Kanal muss bestätigt sein. Erledigen Sie das am Tag vor dem Einsatz. Siehe [Erste Schritte mit Livestreaming](https://support.google.com/youtube/answer/2474026) in der YouTube-Hilfe.
+:::
+
+### 2. In MavCraft eintragen und live gehen {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Der Bereich Livestream starten mit fünf nummerierten Markierungen: Übertragen an auf YouTube gestellt, das Feld Streamschlüssel mit Punkten gefüllt, Senden auf Video + HUD, die Bitrate und der orangefarbene Button Livestream starten">
+
+1. Stellen Sie **Übertragen an** auf **YouTube**.
+2. Fügen Sie den Schlüssel in **Streamschlüssel** ein und drücken Sie die **Eingabetaste**. Er wird im Schlüsselbund dieses Computers gespeichert, Sie müssen das also nur einmal tun.
+3. Wählen Sie bei **Senden**, was gesendet wird. **Video + HUD** ist der übliche Wert.
+4. Lassen Sie Größe und Bitrate für den ersten Versuch unverändert. Siehe [Bildqualität](#quality).
+5. Klicken Sie auf **Livestream starten**.
+
+</Showcase>
+
+### 3. Prüfen, ob Sie live sind {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Der untere Teil des Bereichs Livestream starten während der Übertragung: ein Button Streaming beenden und eine Zeile mit rotem Punkt, Live, 1280×720, 30 fps, 4,1 Mbit/s, GPU-Encoder, Ton an" reverse>
+
+Die Zeile unter dem Button zeigt **Live**, sobald YouTube das Video angenommen hat. Das dauert einige Sekunden.
+
+Ein rotes **LIVE**-Chip mit der Sendezeit bleibt auf jeder Seite in der oberen Leiste, damit Sie nie vergessen, dass es läuft. Klicken Sie darauf, um zurück zu diesen Einstellungen zu gelangen.
+
+![Das LIVE-Chip mit der Sendezeit in der oberen Leiste](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio zeigt das Bild einige Sekunden später. Wenn **Automatischer Start** für Ihren Stream aus ist, drücken Sie zusätzlich in YouTube Studio auf **Livestream starten**.
+
+Klicken Sie in MavCraft auf **Streaming beenden**, wenn Sie fertig sind.
+
+:::tip Zuerst privat testen
+Stellen Sie den Stream vor einem Test in YouTube Studio auf **Privat** oder **Nicht gelistet**. Zuschauer sehen alles, was das HUD zeigt.
+:::
+
+:::warning Halten Sie den Streamschlüssel geheim
+Wer Ihren Schlüssel hat, kann auf Ihren Kanal streamen. MavCraft zeigt einen gespeicherten Schlüssel nie an, und er wird nie in Einstellungsdateien oder Protokolle geschrieben. Wenn ein Schlüssel durchgesickert ist, etwa in einem Screenshot, klicken Sie in YouTube Studio daneben auf **Zurücksetzen** und fügen Sie den neuen in MavCraft ein.
+:::
+
+## Twitch, Facebook und andere RTMP-Server {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Der Bereich Livestream starten mit Übertragen an auf RTMP, einer Server-Adresse, die mit rtmps://live.example.com/app beginnt, und einem als Punkte angezeigten Streamschlüssel">
+
+1. Stellen Sie **Übertragen an** auf **RTMP**.
+2. Tragen Sie bei **Server** die Adresse aus der Tabelle unten ein.
+3. Fügen Sie den **Streamschlüssel** ein und drücken Sie die **Eingabetaste**.
+4. Klicken Sie auf **Livestream starten**.
+
+Wenn Sie eine lange Adresse mit dem Schlüssel am Ende erhalten haben, fügen Sie alles in **Server** ein. MavCraft verschiebt den Schlüssel in sein eigenes Feld.
+
+</Showcase>
+
+| Dienst | Server | Wo Sie den Schlüssel finden |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator-Dashboard › Einstellungen › Stream, **Primärer Streamschlüssel** |
+| Facebook | Die **Server-URL**, die neben dem Schlüssel steht | Live Producer › Streaming-Software |
+| Vimeo, Wowza und andere | Die RTMP- oder RTMPS-Adresse in den Einstellungen des Events | Dieselbe Seite |
+| Ihr eigener MediaMTX- oder nginx-rtmp-Server | `rtmp://192.168.1.10/live` | Ein Name Ihrer Wahl, zum Beispiel `drone` |
+
+Wählen Sie eine Adresse, die mit `rtmps://` beginnt, wenn der Dienst eine anbietet. Das Video wird dann auf dem Weg verschlüsselt.
+
+## SRT für eine Einsatzzentrale oder einen Sender {#srt}
+
+SRT sendet verlorene Videodaten erneut, daher kommt es mit einem schwachen Netzwerk besser zurecht als RTMP. Nutzen Sie es, wenn der Empfänger es verlangt.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Der Bereich Livestream starten mit Übertragen an auf SRT: Server 203.0.113.5:9000, Stream-ID und Passphrase als Punkte, und eine Latenz von 200 ms" reverse>
+
+1. Stellen Sie **Übertragen an** auf **SRT**.
+2. Tragen Sie bei **Server** Host und Port des Empfängers ein, zum Beispiel `203.0.113.5:9000`.
+3. Füllen Sie **Stream-ID** und **Passphrase** aus, wenn Sie sie erhalten haben. Eine Passphrase hat 10 bis 79 Zeichen und verschlüsselt den Stream.
+4. Stellen Sie die **Latenz** ein. Nehmen Sie etwa das Vierfache der Hin- und Rückzeit zum Empfänger, bei einem schwachen Netzwerk mehr. 200 ms ist ein guter Anfang.
+5. Klicken Sie auf **Livestream starten**.
+
+</Showcase>
+
+Sie können auch eine komplette SRT-Adresse in **Server** einfügen. MavCraft füllt daraus die anderen Felder aus:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Um mit [MediaMTX](https://mediamtx.org) in Ihrem eigenen Netzwerk zu testen, verwenden Sie den Server `192.168.1.10:8890` und die Stream-ID `publish:drone`. Öffnen Sie dann `http://192.168.1.10:8888/drone` in einem Browser, um zuzusehen.
+
+## Bildqualität {#quality}
+
+| Ihre Internetverbindung | Größe | Bildrate | Bitrate |
+| --- | --- | --- | --- |
+| Schwaches 4G, etwa 3 Mbit/s Upload | 480p | 25 | 1500 kbit/s |
+| Normales 4G oder 5G, 6 Mbit/s Upload oder mehr | 720p | 30 | 4000 kbit/s (der Standard) |
+| Schnell, 12 Mbit/s Upload oder mehr | 1080p | 30 | 8000 kbit/s |
+
+Das sind gute Ausgangswerte. Ihre Upload-Geschwindigkeit sollte etwa das Anderthalbfache der Bitrate betragen, weil eine Verbindung nie gleichmäßig ist. YouTube hat eine eigene Liste mit [empfohlenen Bitraten](https://support.google.com/youtube/answer/2853702).
+
+- **Senden:** **Video + HUD** zeichnet die Anzeigen auf das Video. **Nur HUD** sendet die Anzeigen ohne Kamerabild. **Nur Video** gibt den eigenen Stream der Kamera unverändert weiter, was fast keine Rechenleistung braucht.
+- **HUD:** **Vollständig** oder **Minimal** für die Anzeigen im Stream. Das ändert Ihren eigenen Bildschirm nicht.
+- **Ton:** sendet den Ton des Hauptvideos, auch wenn Ihre eigenen Lautsprecher aus sind. Sie können ihn auch während des Livestreams umschalten.
+
+Die übrigen Einstellungen sind während des Livestreams gesperrt. Beenden Sie den Stream, um sie zu ändern.
+
+## Wenn es nicht funktioniert {#troubleshooting}
+
+| Meldung | Was zu tun ist |
+| --- | --- |
+| **Warte auf Video** | Das Hauptvideo läuft noch nicht. Starten Sie es unter [Video › Quelle](./video.mdx#source). |
+| **Der Server hat den Stream abgelehnt. Prüfen Sie den Streamschlüssel** | Kopieren Sie den Schlüssel erneut. Achten Sie darauf, dass es der Schlüssel für diesen Kanal ist und dass er nicht zurückgesetzt wurde. |
+| **Der Server schließt die Verbindung immer wieder** | Der Schlüssel ist falsch, oder Livestreaming ist für den Kanal noch nicht eingeschaltet. |
+| **Der Name des Servers wurde nicht gefunden** oder **Der Server ist nicht erreichbar** | Prüfen Sie die Serveradresse und die Internetverbindung dieses Computers. Manche Firmennetzwerke blockieren Port 1935 (RTMP). Probieren Sie eine `rtmps://`-Adresse. |
+| **Die Internetverbindung kommt nicht mehr hinterher** | Senken Sie die **Bitrate**, dann die **Größe**. |
+| **Dieser Computer schafft den Stream nicht schnell genug** | Senken Sie die **Größe** oder die **Bildrate** oder verwenden Sie **Nur Video**. |
+| **Der Empfänger antwortet nicht** (SRT) | Prüfen Sie die Adresse und ob der Empfänger läuft und auf diesem UDP-Port hört. |
+| **Falsche Passphrase, oder nur eine Seite verwendet eine** (SRT) | Geben Sie auf beiden Seiten dieselbe Passphrase ein oder lassen Sie sie auf beiden Seiten leer. |
+| **Verbindung wird neu aufgebaut** | Die Verbindung ist abgebrochen. MavCraft versucht es selbstständig weiter. |
+
+Wenn Sie die [Demo](../connections.mdx#demo) streamen, wird das HUD mit **DEMO** gekennzeichnet, damit niemand es für einen echten Flug hält.
+
+Um das Bild stattdessen an ein Programm in Ihrem eigenen Netzwerk zu senden, siehe [HUD-Ausgabe](./hud-output.mdx).

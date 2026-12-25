@@ -1,0 +1,68 @@
+---
+title: "UAVcast-Pron asennus epäonnistuu"
+description: "Korjaa UAVcast-Pron asennusvirheet, kuten No installation candidate found tai failed dependencies: tarkista 64-bittinen käyttöjärjestelmä, internet, levytila ja asennuslokki."
+sidebar_position: 10
+---
+
+# Asennus epäonnistuu
+
+Ajoit komennon `curl -fsSL https://install.uavmatrix.com | sudo bash` ja se pysähtyi virheeseen, jäi jumiin tai päättyi ilman toimivaa verkkokäyttöliittymää.
+
+<SymptomTable rows={[
+  {symptom: 'No installation candidate for … found!', cause: '32-bittinen käyttöjärjestelmä tai tukematon arkkitehtuuri', start: '#check-1'},
+  {symptom: 'Failed to update package lists, or Failed to install dependencies', cause: 'Ei internetiä tai rikkinäinen apt-asetus', start: '#check-2'},
+  {symptom: 'Jumittuu pitkäksi aikaa Pi Zero 2 W:llä', cause: 'Vähän muistia ja hidas tallennustila', start: '#check-3'},
+  {symptom: 'Service failed to start', cause: 'Komponentti ei käynnistynyt asennuksen jälkeen', start: '#check-4'},
+]} />
+
+## Tarkistus 1: 64-bittinen käyttöjärjestelmä {/* #check-1 */}
+
+UAVcast-Pro v6 vaatii 64-bittisen käyttöjärjestelmän: arm64:n tai amd64:n (x86-tietokoneet). arm64-arkkitehtuurilla muut kortit kuin Raspberry Pi (Jetson ja muut ARM-kortit) vaativat UAVcast-Pro 6.5.3:n tai uudemman. Vanhemmat asennusohjelmat pysähtyvät viestiin *Device is not a Raspberry Pi*.
+
+```bash
+dpkg --print-architecture   # pitää tulostaa arm64 tai amd64
+uname -m                    # aarch64 tai x86_64
+```
+
+Jos näet `armhf`, `armv7l` tai `i686`, käyttöjärjestelmäsi on 32-bittinen. Kirjoita **Raspberry Pi OS (64-bit)** SD-kortille Raspberry Pi Imagerilla ja asenna UAVcast-Pro uudelleen. Tuettuja järjestelmiä ovat Raspberry Pi OS, Debian ja Ubuntu. Katso [Tuetut laitteistot](../reference/supported-hardware.mdx).
+
+## Tarkistus 2: Internet ja apt {/* #check-2 */}
+
+Asennusohjelma lataa UAVcast-Pron ja järjestelmäpaketit sekä asentaa ZeroTierin ja Tailscalen.
+
+<Steps>
+
+1. Tarkista internet-yhteys: `curl -I https://install.uavmatrix.com`.
+2. Aja `sudo apt update` käsin ja korjaa näytettävät virheet, esimerkiksi kolmannen osapuolen tietovaraston vanhentunut avain.
+3. Aja asennusohjelma uudelleen. Sen ajaminen useammin kuin kerran on turvallista.
+
+</Steps>
+
+## Tarkistus 3: Vähätehoiset kortit {/* #check-3 */}
+
+Raspberry Pi Zero 2 W:llä asennus kestää paljon kauemmin kuin Pi 4:llä tai 5:llä, ja asennusohjelma näyttää arvion ajasta. Anna sen valmistua. Käytä nopeaa SD-korttia ja vakaata virtalähdettä: asennuksen aikana tapahtuva alijännitteestä johtuva uudelleenkäynnistys jättää asennuksen kesken.
+
+## Tarkistus 4: Lue asennuslokki {/* #check-4 */}
+
+Asennusohjelma kirjoittaa kaiken tiedostoon `/opt/uavcast-pro/installer.log`.
+
+```bash
+sudo tail -n 100 /opt/uavcast-pro/installer.log
+```
+
+Katso viimeisiä virherivejä. Jos asennusohjelma pysähtyy ennen kuin se ehtii luoda kansion `/opt/uavcast-pro`, loki on tiedostossa `/tmp/uavcast-installer.log`.
+
+## Asenna tietty versio {#install-a-specific-version}
+
+Jos haluat listata arkkitehtuurillesi saatavilla olevat versiot tai asentaa jonkin niistä:
+
+```bash
+curl -fsSL https://install.uavmatrix.com | bash -s -- -l          # näytä versiot
+curl -fsSL https://install.uavmatrix.com | sudo bash -s -- -b 6.5.2  # asenna 6.5.2
+```
+
+## Vieläkö epäonnistuu? {#still-failing}
+
+Lähetä osoitteeseen **support@uavmatrix.com** tiedosto `/opt/uavcast-pro/installer.log`, komentojen `cat /etc/os-release` ja `dpkg --print-architecture` tulosteet sekä kortin malli.
+
+Aiheeseen liittyvää: [Asenna UAVcast-Pro](../get-started/installation.mdx)

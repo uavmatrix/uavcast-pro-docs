@@ -1,0 +1,194 @@
+---
+title: "MavCraft GCS agentų valdymas: AI agentai per MCP skraido simuliatorius, o kiekviena komanda tikrinama"
+description: "Kaip veikia MavCraft GCS agentų valdymas: Agent MCP įskiepis, vietinis MCP serveris Claude Code, Claude Desktop ir kitiems AI agentams, Claude Desktop konfigūracija, HTTP parinktis ir prieigos žetonas, tipizuoti veiksmai vietoj neapdorotų MAVLink, komandų vartai, planai su sutartimis, patvirtinimai ir kodėl šioje alfa versijoje valdyti galima tik simuliatorius."
+sidebar_position: 2
+sidebar_label: "Agentų valdymas (MCP)"
+---
+
+# Agentų valdymas (MCP)
+
+Agentų valdymas leidžia AI agentui jūsų kompiuteryje, pavyzdžiui, **Claude Code** ar **Claude Desktop**, matyti jūsų aparatus ir skraidinti juos per MavCraft GCS. Jis kalba **Model Context Protocol (MCP)** kalba, todėl jį gali naudoti bet kuris MCP klientas.
+
+Agentų valdymą teikia įskiepis **Agent MCP** (`com.uavmatrix.agent-mcp`), oficialus įskiepis skiltyje **Sukūrė UAVmatrix** puslapyje [Įskiepiai](./index.mdx). Tai įskiepis su visiška prieiga: mažesnė programa, veikianti šalia MavCraft, aptarnaujanti MCP šiame kompiuteryje ir pasiekianti MavCraft tik per įskiepio API. Kiekviena skrydžio komanda, kurią jis perduoda, eina per tuos pačius komandų vartus ir prižiūrėtoją kaip ir bet kurio kito skraidančio įskiepio. Pašalinus jį arba jį išjungus, sustoja jo serveris ir visi jo paleisti darbai. Jis turi raudoną ženklelį **Skraido droną**; žr. [Skraido droną](./index.mdx#flies-the-drone).
+
+Šioje alfa versijoje jis gali valdyti tik **simuliatorius** (įmontuotą simuliatorių, ArduPilot SITL, PX4 SITL su SIH ar Gazebo). PX4 laikomas simuliatoriumi tik tada, kai jo simuliacija įjungta, o ne todėl, kad plokštėje yra įmontuotas simuliatorius. Tikras aparatas atmetamas, kad ir ką leistumėte.
+
+:::info Anksčiau tai buvo įmontuota
+Ankstesnėse MavCraft versijose Agent MCP buvo įmontuotas į programą, o jo nustatymai buvo skiltyje **Programa** › **Agentų valdymas (MCP)**. Dabar tai įskiepis iš registro. Pirmą kartą paleidus naują versiją, MavCraft vieną kartą pasako, kur jis perkeltas. Jūsų ribos išsaugomos kaip **Programa** › **Įskiepiai** › **Skrydžio įskiepių ribos**. Senas prievadas, numatytasis lygis ir kiekvieno aparato lygiai nekeliami: nustatykite prievadą įskiepio puslapyje ir iš naujo leiskite kiekvieną droną skiltyje **Skrydžio prieiga**. Klientus, nustatytus su `mavcraft --mcp-stdio` ar senuoju žetonu, reikia nustatyti iš naujo, naudojant įskiepio puslapio kopijavimo mygtukus.
+:::
+
+:::tip Agentas niekada nesiunčia MAVLink
+Agentas gali prašyti tik tipizuotų veiksmų: pakilti, nuskristi į tašką, keisti aukštį, skristi ratu, laikyti padėtį, grįžti namo, nutūpti, paleisti, pristabdyti ar tęsti misiją, keisti greitį, disarmuoti. Jis negali siųsti MAVLink žinutės, pasirinkti skrydžio režimo ar įrašyti parametro, ir API to taip pat negali. MavCraft nusprendžia, ką kiekvienas veiksmas reiškia kiekviename aparate, patikrina jį prieš tai ir stebi, kol jis vykdomas.
+:::
+
+Tai atskira nuo [AI asistento](../ai-assistant.mdx), kuris aparatų visai nevaldo.
+
+## Trumpai {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Įskiepio id** | `com.uavmatrix.agent-mcp` |
+| **Skiltis** | **Sukūrė UAVmatrix**. Sukurtas iš šaltinio kodo ir pasirašytas įskiepių registro. |
+| **Skraido droną** | Taip. Jis turi `flight.command`, todėl turi raudoną ženklelį. |
+| **Leidimai** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Aparatai** | Daugiasukiai (copter), lėktuvai, VTOL, roveriai ir valtys, kaip nurodyta jo manifeste. Šioje alfa versijoje – tik simuliatoriai. |
+| **Įdiegimas** | **Įskiepiai** › **Sukūrė UAVmatrix** › **Agent MCP** › **Įdiegti**, tada leiskite kiekvieną droną skiltyje **Skrydžio prieiga** |
+| **Šaltinis** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) įskiepių registre |
+
+Jo manifestas prasideda taip:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` reiškia, kad jo programa veikia su jūsų naudotojo paskyros teisėmis, todėl ji yra atvirojo kodo ir ją sukuria registras, o ne įkelia kas nors kitas. Žr. [Įskiepiai su visiška prieiga](/mavcraft/plugins/developers/full-access.mdx).
+
+## Kaip tai susiję {#how-it-fits-together}
+
+![Agentų valdymo schema: AI agentai jungiasi prie Agent MCP įskiepio serverio šiame kompiuteryje, kuris perduoda užklausas per komandų vartus, prižiūrėtoją ir MavCraft branduolį modeliuotiems dronams. Telemetrija grįžta prižiūrėtojui, o įvykiai grįžta agentui.](/img/mavcraft/agent/architecture.svg)
+
+*Agentai pasiekia MavCraft tik per įskiepio MCP serverį šiame kompiuteryje, o įskiepis pasiekia MavCraft tik per API. Komandos keliauja žemyn per vartus, prižiūrėtoją ir branduolį iki simuliatorių. Telemetrija grįžta prižiūrėtojui 20 kartų per sekundę. Įvykiai ir rezultatai grįžta agentui, kuris juos skaito su `job_status`.*
+
+## Įjunkite {#turn-it-on}
+
+1. Kairiojoje juostoje atverkite **Įskiepiai**, pasirinkite **Agent MCP** skiltyje **Sukūrė UAVmatrix** ir spustelėkite **Įdiegti**. Sutikite su jo leidimais ir pažymėkite langelį **Skraido droną**.
+2. Įskiepio puslapyje, skiltyje **Skrydžio prieiga**, kiekvienam dronui pasirinkite, ką įskiepis gali daryti: **Ne (tik stebėti)**, **Klausti kiekvieno darbo** (kiekvienas darbas laukia, kol paspausite **Patvirtinti**) arba **Be klausimo**, ir **Kiek laiko**: **Ši sesija** arba **Visada**. Šioje versijoje tikri dronai rodomi kaip atmesti. Sustabdymas, grįžimas namo ir nutūpimas niekada nelaukia patvirtinimo.
+3. Puslapyje rodomas **MCP serveris adresu http://127.0.0.1:8749/mcp**. Prie serverio galima prisijungti tik iš šio kompiuterio. Norėdami naudoti kitą prievadą, tame pačiame puslapyje pakeiskite **Prievadas** įskiepio nustatymuose.
+4. Nustatykite ribas: **Programa** › **Įskiepiai** › **Skrydžio įskiepių ribos**: didžiausias aukštis virš namų padėties, toliausias atstumas nuo namų, didžiausias greitis, mažiausias akumuliatoriaus įkrovimas, didžiausias posvyris ir ilgiausias darbas. Jos taikomos visiems skraidantiems įskiepiams. Planas gali jas padaryti griežtesnes, bet niekada švelnesnes.
+
+## Prisijunkite prie Claude Code ar Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Klientai, kurie paleidžia procesą, naudoja įskiepio stdio tiltą. Tiltas perduoda kiekvieną užklausą veikiančiam įskiepio serveriui, todėl **pirmiausia paleiskite MavCraft**, su įjungtu įskiepiu.
+
+- **Claude Code**: įskiepio puslapyje spustelėkite **Claude Code komanda** ir įklijuokite ją į terminalą. Ji paleidžia `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** ir kiti stdio klientai: spustelėkite **Kliento konfigūracija (stdio)** ir įtraukite ją į kliento konfigūraciją (Claude Desktop atveju – `claude_desktop_config.json`). Ji turi tokią formą, su tiksliais keliais:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Programa nukopijuoja save į savo duomenų aplanką, todėl šis kelias išlieka toks pats, kai įskiepis atnaujinamas. Įskiepio duomenų aplankas yra `plugins/data/com.uavmatrix.agent-mcp` MavCraft programos duomenų aplanke (Windows sistemoje – `%APPDATA%\com.uavmatrix.oxide\`). Pakeitę kliento konfigūraciją, paleiskite klientą iš naujo.
+
+## Prisijunkite per HTTP klientą {#connect-an-http-client}
+
+Klientai, jungiantys prie adreso, naudoja HTTP parinktį. Serveris klauso `http://127.0.0.1:8749/mcp` (arba jūsų nustatytu prievadu), ir kiekvienoje užklausoje turi būti prieigos (bearer) žetonas.
+
+1. Atverkite Agent MCP įskiepio puslapį, kai įskiepis įjungtas.
+2. Spustelėkite **Kliento konfigūracija (HTTP)**. Ji nukopijuoja JSON bloką su adresu ir žetonu. Žetonas puslapyje niekada nerodomas, todėl nukopijuokite jį tiesiai į savo klientą.
+3. Įklijuokite jį į kliento MCP nustatymus. Ji turi tokią formą, o vietoj vietos rezervavimo ženklo – jūsų žetonas:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Žetonas sukuriamas, kai įskiepis pirmą kartą paleidžiamas, ir išsaugomas kartu su prievadu faile `server.json` įskiepio duomenų aplanke, kurį skaityti gali tik jūsų naudotojas. Norėdami gauti naują žetoną, išjunkite įskiepį, ištrinkite `server.json` ir vėl jį įjunkite. Serveris tada priims tik naują žetoną, todėl atnaujinkite visus klientus.
+
+Žetoną laikykite paslaptyje. Kiekvienas, kuris jį turi ir gali pasiekti `127.0.0.1` iš šio kompiuterio, gali prašyti veiksmų, kuriuos leidote skiltyje Skrydžio prieiga.
+
+Prisijungę paklauskite agento maždaug taip: „Pakelk simuliatorių iki 20 m, nuskrisk 50 m į rytus, minutę skriski ratu aplink bokštą 30 m spinduliu ir parskraidink namo.“
+
+## Saugumo modelis {#security-model}
+
+Tarp agento ir aparato stovi šeši sluoksniai. Kiekvienas tikrina savarankiškai, o nesėkmė bet kuriame sluoksnyje sustabdo veiksmą.
+
+![Šeši įdėti sluoksniai iš išorės į vidų: nepatikimas AI agentas, prieiga tik vietinė, komandų vartai (tikrina kiekvieno aparato lygį), prižiūrėtojas, MavCraft komandų saugumas ir parašai, o centre – autopilotas su savo geozona, failsafe ir patikromis prieš armavimą.](/img/mavcraft/agent/security-layers.svg)
+
+*Išoriniai sluoksniai yra mažiausiai patikimi. Agentas laikomas nepatikimu, todėl vidiniai sluoksniai nepriklauso nuo to, ką jis sako. Šioje versijoje valdomi tik simuliatoriai: tikri dronai atmetami.*
+
+- **Tik vietinis.** Serveris klauso `127.0.0.1`. Prie jo negalima prisijungti iš kito kompiuterio ar iš jūsų tinklo.
+- **Prieigos žetonas.** Kiekvienoje užklausoje turi būti `Authorization: Bearer <token>`. Užklausa be teisingo žetono gauna `401`. Žetonas tikrinamas taip, kad neatskleistų, kiek jo sutapo.
+- **Host patikra.** `Host` antraštėje turi būti šio serverio grįžtamojo ryšio adresas ir prievadas (`127.0.0.1`, `localhost` arba `[::1]`, su prievadu). Bet kas kita gauna `403`. Tai blokuoja DNS perrišimo (DNS-rebinding) atakas iš tinklalapio.
+- **Origin patikra.** Užklausa be `Origin` antraštės, pavyzdžiui, iš darbalaukio kliento, leidžiama. Užklausa iš naršyklės turi ateiti iš grįžtamojo ryšio šaltinio. Bet kuri kita svetainė gauna `403`.
+- **Tik MCP kelias.** Serveris atsako tik į `/mcp`, niekur kitur.
+- **Žetono failas.** `server.json` yra įskiepio duomenų aplanke, kurį Unix tipo sistemose skaityti gali tik jūsų naudotojas. Windows sistemoje jis yra jūsų naudotojo programų duomenų aplanke.
+- **Valdymas.** Serveris veikia tik tol, kol įjungtas Agent MCP įskiepis. Jį išjungus, pašalinus, paspaudus **Išjungti visus įskiepius** ar uždarius MavCraft, sustoja serveris ir visi veikiantys darbai; aparatai laikosi vietoje.
+- **Skrydžio prieiga kiekvienam dronui.** Kiekvienas dronas turi savo leidimą skiltyje **Skrydžio prieiga** įskiepio puslapyje: **Ne (tik stebėti)**, **Klausti kiekvieno darbo** arba **Be klausimo**, šiai sesijai arba visada. Be leidimo įskiepis mato droną, bet negali jo valdyti. Vartai perskaito leidimą prieš priimdami bet kurią komandą tam dronui, o **Atšaukti** sustabdo jo veikiantį darbą (dronas laikosi vietoje).
+- **Tik simuliatoriai.** Šioje versijoje tikras aparatas atmetamas, koks bebūtų lygis. Atmetamas ir aparatas, kurio simuliatoriumi dar nepatvirtinta.
+- **Jokio neapdoroto MAVLink.** Serveris siūlo tik tipizuotus veiksmus. Žr. toliau esančius komandų vartus.
+- **Auditas.** Kiekvienas įvykdytas planas, įskaitant atmestus ir atskirus veiksmus, kiekviena išsiųsta komanda, kiekvienas patvirtinimas, nutraukimas ir sutarties įvykis bei kiekvieno darbo pabaiga įrašomi į `plugin-flight-audit.jsonl` MavCraft žurnalų aplanke, su įskiepio id. Tik skaitymo užklausos ir planų tikrinimai, kurie nieko nevykdo, pavyzdžiui, aparatų sąrašas, darbo būsenos skaitymas ar plano tikrinimas, neįrašomi.
+
+**Planuojama, dar nepadaryta:** skaitmeninis dvynys, galimybių atlasas, *siūlymo* lygis tarp tik stebėti ir Klausti kiekvieno darbo kiekvienam dronui, operatoriaus buvimo signalas (heartbeat) ir INAV plokščių valdymas. Nė vieno iš jų šioje versijoje nėra, todėl nė vienas nepatenka į aukščiau aprašytus sluoksnius.
+
+Tada paklauskite agento, pavyzdžiui: „Pakelk simuliatorių iki 20 m, nuskrisk 50 m į rytus, minutę skriski ratu aplink bokštą 30 m spinduliu ir parskraidink namo.“
+
+## Kaip tikrinama komanda {#how-a-command-is-checked}
+
+Kiekvienas veiksmas eina per tuos pačius vartus tokia tvarka, prieš bet ką išsiunčiant:
+
+1. **Koks aparatas**: pavadinimas ar id atitinka tiksliai vieną aparatą, kurį agentas gali matyti.
+2. **Jūsų leidimas**: įskiepis įjungtas, jo Skrydžio prieiga aparatui leidžia komandas, tai simuliatorius, MavCraft nėra tik peržiūros režime ar neatkuria žurnalo, ir aparato nelaiko kitas darbas.
+3. **Ką aparatas gali**: jo paties komandų lentelė, pagal jo firmware, rėmą ir VTOL tipą. Roveris negali pakilti; lėktuvas negali kabėti vietoje, nebent tai QuadPlane.
+4. **Patikrintas receptas**: veiksmas patikrintas simuliacijoje šiam firmware, rėmui ir versijai (žemiau). Kitoms versijoms lieka tik laikyti padėtį, grįžti, nutūpti ir disarmuoti.
+5. **Aparato būsena**: šviežias ryšys, 3D fiksavimas ir namų padėtis viskam, kas juda, skrenda ar stovi ant žemės, kaip reikalauja veiksmas, ir pakankamas akumuliatorius. Daugiasukis ar lėktuvas armuojamas tik pakilimu; roveris armuojamas per komandą nuvykti į tašką.
+6. **Jūsų ribos**: aukštis, atstumas nuo namų, greitis ir apskritimo dydis tilptų į jūsų ribas ir į plano ribas.
+
+Atmetimas grįžta agentui su priežastimi, kad jis galėtų ištaisyti planą.
+
+![Šešių patikrų schema eilės tvarka: kuris aparatas, jūsų leidimas, ką aparatas gali, patikrintas receptas, aparato būsena ir jūsų ribos. Kiekviena nesėkminga patikra atmeta užklausą su kodu.](/img/mavcraft/agent/gate.svg)
+
+*Užklausa sustoja ties pirmąja nesėkminga patikra, o priežastis grąžinama agentui. Užklausa, kuri išlaiko visas šešias, tampa viena komanda vienam aparatui, kurią tada stebi prižiūrėtojas.*
+
+## Planai, sutartys ir prižiūrėtojas {#plans-contracts-and-the-supervisor}
+
+Agentas siunčia **planą**: aparatus, žingsnius ir kiekvienam žingsniui, kas turi įvykti iki kada (**expect**, pavyzdžiui, „20 m per 40 s“) ir kas niekada neturi įvykti (**never**, pavyzdžiui, „posvyris virš 35°“). Jei agentas jų nenurodo, MavCraft prideda protingus lūkesčius, o jūsų ribos visada galioja.
+
+Darbui vykstant, MavCraft tikrina kiekvieną sutartį 20 kartų per sekundę, nuo tos akimirkos, kai aparatas priima komandą. Jūsų ribos stebimos nuo tos akimirkos, kai komanda išsiunčiama. Kai sutartis pažeidžiama, MavCraft veikia pati, pagal **nutraukimo laiptus**: laikyti padėtį, tada grįžti namo, jei problema išlieka, tada nutūpti. Mažas akumuliatoriaus lygis pradeda nuo grįžimo namo. Po grįžimo namo dėl posvyrio ar kilimo greičio problemos aparatas nutūpia, jei ir toliau neatitinka sutarties; dėl bet kokios kitos problemos darbas perduoda grįžimą namo autopiloto RTL ir atleidžia aparatą. Komanda, į kurią aparatas niekada neatsako, traktuojama taip pat, nes ji vis tiek galėjo pasiekti aparatą. Kiekvieną žingsnį matote darbo kortelėje.
+
+Pradėta misija stebima iki pabaigos (misija įskrista iki galo arba aparatas nutupo ir disarmuotas), o jūsų ribos visą laiką galioja. Daugiasukio grįžimas namo stebimas, kol jis nutupia, o roverio – kol grįžta namo; lėktuvo grįžimas baigiasi sukimusi ratu virš namų, todėl planas po to negali disarmuoti lėktuvo. Pakeitus ribą nustatymuose, ji iš karto taikoma veikiantiems darbams, o atšaukus dronui Skrydžio prieigą, jo darbas sustoja.
+
+**Visada laimite jūs.** Jei jūs (arba paties aparato failsafe) pakeičiate, ką aparatas daro, darbas atleidžia aparatą ir nebesiunčia nieko daugiau, net vidury nutraukimo laiptų ar tarp dviejų žingsnių. Jei ryšys nutrūksta, valdo paties aparato failsafe.
+
+![Vieno aparato būsenų schema darbe: Armavimas, Komanda, Stebėjimas ir Baigta, su piloto perėmimu, kuris leidžia darbui atleisti aparatą, nutraukimo laiptais: laikyti padėtį, grįžti namo ir nutūpti, ir baigtimis Laikoma, Perimta ir Prarasta.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Vieno aparato kelias per darbą. Režimas, kurio nėra darbo paties režimuose, pavyzdžiui, STABILIZE, MANUAL ar POSCTL, traktuojamas kaip piloto perėmimas: darbas atleidžia aparatą, o pilotas visada laimi.*
+
+## Darbai viršutinėje juostoje {#jobs-in-the-top-bar}
+
+Kol įskiepis turi darbą, viršutinėje juostoje rodoma žymė, pavyzdžiui, **Agent MCP skraido DF3**. Darbas, kuris laukia jūsų, pats atsiveria savo kortele: perskaitykite žingsnius ir spustelėkite **Patvirtinti** arba **Atmesti**. Darbas, nepatvirtintas per 2 min., pasibaigia. Veikiantis darbas turi **Stabdyti** (aparatas laikosi vietoje); **Sustabdyti visus** sustabdo visus darbus. Išjungus įskiepį, sustoja ir visi darbai.
+
+Kiekvienas planas, patvirtinimas, komanda ir sustabdymas įrašomi į `plugin-flight-audit.jsonl` MavCraft žurnalų aplanke.
+
+## Patikrinti receptai {#proven-recipes}
+
+| Aparatas | Versijos | Veiksmai |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | visi dvylika |
+| ArduPlane | 4.6, 4.7 | pakilti, nuskristi į, keisti aukštį, keisti greitį, laikyti padėtį, grįžti namo |
+| ArduPlane QuadPlane | 4.6, 4.7 | pakilti, nuskristi į, laikyti padėtį, grįžti namo, nutūpti, disarmuoti |
+| ArduRover | 4.6, 4.7 | nuskristi į, keisti greitį, laikyti padėtį, grįžti namo, disarmuoti |
+| PX4 daugiasukis | 1.16, 1.18 | pakilti, nuskristi į, keisti aukštį, skristi ratu, laikyti padėtį, grįžti namo, nutūpti, disarmuoti |
+
+Kiekviena eilutė nuo pradžios iki galo įskraidinama prieš simuliatorių MavCraft testų rinkinyje, prieš įtraukiant ją į sąrašą. Tradiciniai sraigtasparniai nepatenka į ArduCopter eilutę. Laikyti padėtį, grįžti namo, nutūpti ir disarmuoti veikia bet kuriame aparate, kuris tai turi.
+
+## Verta žinoti {#good-to-know}
+
+- Nuskristi į ir skristi ratu vienam planui skiriamas vienas aparatas. Vienu metu vienam aparatui – vienas darbas.
+- Aukščio ribos ir patikros taikomos tik daugiasukiams ir lėktuvams. Lėktuvai gali posvyriuoti bent iki 75°, kol juos sustabdo posvyrio patikra.
+- Aparatų pavadinimai ir pranešimai agentui pasiekia kaip duomenys. MavCraft pasako agentui nevykdyti juose esančių nurodymų.
+- Ribos naudoja metrus, m/s ir procentus.
+- INAV ir Betaflight plokštės nuskaitomos per MSP, bet nevaldomos: jos nėra simuliatoriai, todėl vartai atmeta kiekvieną agento užklausą joms.

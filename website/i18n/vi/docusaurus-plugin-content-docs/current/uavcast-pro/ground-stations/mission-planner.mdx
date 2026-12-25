@@ -1,0 +1,89 @@
+---
+title: "Truyền video và telemetry của UAVcast-Pro tới Mission Planner"
+description: "Kết nối Mission Planner với drone UAVcast-Pro: MAVLink qua UDP 14550, video H.264 trực tiếp trong HUD với nguồn GStreamer chính xác, tường lửa Windows, camera thứ hai và các lỗi thường gặp."
+sidebar_position: 2
+sidebar_label: "Mission Planner"
+---
+
+# Mission Planner
+
+Mission Planner nhận telemetry của UAVcast-Pro qua cổng UDP 14550 và hiển thị video trực tiếp trong HUD thông qua một nguồn GStreamer ở cổng 5600. Telemetry chỉ cần một lần nhấn; video cần dán một pipeline một lần, và Mission Planner sẽ ghi nhớ nó.
+
+## Trước khi bắt đầu {#before-you-begin}
+
+- Trên drone, thêm một đích trên [Trạm mặt đất](./index.mdx) với địa chỉ IP của PC này (địa chỉ VPN khi dùng 4G), bật **Bật telemetry**, và bật **Bật video** nếu muốn xem video.
+- Camera đang phát luồng ở **Camera → Cài đặt camera**.
+- Mission Planner bản hiện tại trên Windows. Tìm địa chỉ IP của PC này bằng `ipconfig` trong Command Prompt.
+
+## Kết nối telemetry {#connect-telemetry}
+
+<Steps>
+
+1. Ở góc trên bên phải của Mission Planner, chọn **UDP** trong danh sách kết nối. Tốc độ baud sẽ bị bỏ qua.
+2. Chọn **Connect**.
+3. Khi được hỏi cổng lắng nghe, giữ `14550` (hoặc **Cổng telemetry** bạn đã đặt trên drone) và chọn **OK**.
+4. Mission Planner tải các tham số, và phương tiện xuất hiện trên bản đồ.
+
+</Steps>
+
+<Screenshot id="gcs/mission-planner--connected" url="Mission Planner" alt="Mission Planner ở chế độ Flight Data, đã kết nối qua UDP: hộp kết nối phía trên bên phải hiển thị UDP, liên kết UDP14550-1-QUADRO và nút DISCONNECT; HUD hiển thị DISARMED, Unhealthy AHRS và GPS: No Fix" caption="Đã kết nối. Hộp phía trên bên phải hiển thị UDP và kết nối UDP14550-1-QUADRO, còn nút giờ là DISCONNECT. Đây là thiết lập thử nghiệm không có GPS, nên HUD hiển thị DISARMED, Unhealthy AHRS và GPS: No Fix." />
+
+## Hiển thị video trong HUD {#show-the-video-in-the-hud}
+
+<Steps>
+
+1. Nhấn chuột phải vào HUD (đường chân trời nhân tạo) và chọn **Video → Set GStreamer Source**.
+2. Dán pipeline này và chọn **OK**:
+
+   ```text title="Camera 1, cổng 5600"
+   udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+   ```
+
+3. Video thay thế nền HUD trong vài giây. Dữ liệu bay vẫn nằm trên video.
+
+</Steps>
+
+<UiSketch variant="mission-planner-gstreamer" caption="Mission Planner, đơn giản hóa. (1) Nhấn chuột phải vào HUD, (2) Video, (3) Set GStreamer Source, rồi dán pipeline." />
+
+Mission Planner dùng bản GStreamer riêng cho HUD, nên bạn không cần cài riêng từ [GStreamer trên Windows](./gstreamer-windows.mdx) cho việc này. Nếu Mission Planner đề nghị tải GStreamer, hãy để nó tải.
+
+Giữ nguyên phần cuối của pipeline như đã hiển thị: Mission Planner cần `video/x-raw,format=BGRA ! appsink name=outsink` để vẽ hình ảnh. Chỉ đổi cổng.
+
+### Độ trễ thấp {#lower-latency}
+
+`rtpjitterbuffer` làm mượt các gói tin đến muộn, đổi lại là độ trễ khoảng 200 ms. Khi đường truyền tốt, bạn có thể giảm độ trễ này:
+
+```text title="Độ trễ thấp, cổng 5600"
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer latency=0 ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink sync=false
+```
+
+Qua 4G yếu, hãy giữ jitter buffer mặc định; hình ảnh sẽ ít bị vỡ hơn.
+
+## Cho phép Mission Planner qua tường lửa Windows {#allow-mission-planner-through-the-windows-firewall}
+
+Windows sẽ hỏi lần đầu Mission Planner lắng nghe trên mạng. Hãy cho phép trên mạng **Private** và **Public**. Bộ điều hợp ZeroTier hoặc Tailscale thường được xếp vào **Public**, nên chỉ đánh dấu Private sẽ chặn VPN.
+
+Nếu bạn đã bỏ qua hộp thoại, hãy mở cổng trong PowerShell với quyền quản trị viên:
+
+```powershell title="Administrator PowerShell"
+New-NetFirewallRule -DisplayName "UAVcast-Pro telemetry" -Direction Inbound -Protocol UDP -LocalPort 14550 -Action Allow
+New-NetFirewallRule -DisplayName "UAVcast-Pro video" -Direction Inbound -Protocol UDP -LocalPort 5600-5602 -Action Allow
+```
+
+## Camera thứ hai (luồng kép) {#second-camera-dual-stream}
+
+Khi bật [luồng kép](../camera/multi-camera.mdx), camera 2 được gửi tới **Cổng video (Camera 2)**, mặc định là `5601`. HUD của Mission Planner chỉ hiển thị một nguồn. Khi cần camera 2, hãy đổi nguồn HUD sang cổng 5601, hoặc xem camera 2 trong một cửa sổ GStreamer riêng: xem [GStreamer trên Windows](./gstreamer-windows.mdx).
+
+Mission Planner bỏ qua âm thanh (Cổng video + 2). Hãy phát nó bằng GStreamer.
+
+## Các sự cố thường gặp {#common-problems}
+
+| Triệu chứng | Nguyên nhân và cách khắc phục |
+|---|---|
+| Kết nối được qua Wi-Fi, nhưng không có gì qua 4G | Đích đang dùng IP LAN. Hãy dùng địa chỉ IP VPN của PC này. |
+| *No heartbeat packets received* | Drone không gửi tới PC này: sai IP, **Bật telemetry** đang tắt, hoặc tường lửa chặn UDP 14550. |
+| Có telemetry nhưng HUD vẫn đen | **Bật video** đang tắt cho đích này, camera không chạy, hoặc UDP 5600 bị chặn. Thử với [GStreamer trên Windows](./gstreamer-windows.mdx). |
+| Video đứng hình hoặc nhòe xám | Mất gói tin. Giảm tốc độ bit trên drone và đặt **Tốc độ phục hồi luồng** là 15–30 khung hình. |
+| Video dừng khi một chương trình khác mở ra | Chỉ một chương trình có thể lắng nghe trên một cổng UDP. Đóng cửa sổ GStreamer hoặc QGroundControl đang dùng 5600. |
+
+Thêm các kiểm tra khác: [Không có video trong QGroundControl hoặc Mission Planner](../../troubleshooting/no-video-in-gcs.mdx) và [Không có telemetry trong trạm mặt đất](../../troubleshooting/no-telemetry-in-gcs.mdx).

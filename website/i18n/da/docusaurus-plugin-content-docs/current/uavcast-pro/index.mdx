@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro-dokumentation: alle sider i webgrænsefladen"
+description: "Reference til UAVcast-Pro-webgrænsefladen: dashboard, flycontroller, flykort, jordstationer, kamera, modem, VPN, parring med Fleet Manager, brugere og indstillinger."
+sidebar_position: 1
+sidebar_label: "Oversigt"
+---
+
+# UAVcast-Pro
+
+Dette afsnit forklarer alle sider i UAVcast-Pro-webgrænsefladen, i samme rækkefølge som sidepanelet i appen. Hver side forklarer, hvad skærmen er til, hvordan du sætter den op, og lister alle indstillinger med deres standardværdier. Ny i UAVcast-Pro? Start med [Hurtig start](../get-started/quick-start.mdx).
+
+## Drift {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Dashboard" description="Status for flycontroller, GPS, forbindelser, video og strøm på ét overblik." />
+  <Card href="/uavcast-pro/data-streams/" title="Datastrømme" description="Egne live-dashboards for enhver MAVLink- eller sensorværdi." />
+  <Card href="/uavcast-pro/flight-controller/" title="Flycontroller" description="USB- eller UART-forbindelse med automatisk registrering af port og baudrate, NTRIP/RTK og injektorer." />
+  <Card href="/uavcast-pro/flight-map/" title="Flykort" description="Live-kort, cockpit-HUD, armering og afarmering, flyvetilstande, missioner, radio, inspektør og analyse af logfiler." />
+  <Card href="/uavcast-pro/ground-stations/" title="Jordstationer og video" description="Destinationer og trin-for-trin-opsætning af Mission Planner, QGroundControl, GStreamer, Android og VLC." />
+</CardGrid>
+
+## Forbindelser {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="HiLink- og traditionelle 4G/LTE-modemmer med automatisk APN." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Virtuelt privat netværk" description="Fleet Managers VPN eller dit eget Tailscale- eller ZeroTier-netværk." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dynamisk DNS" description="Hold et værtsnavn pegende på dronens offentlige IP-adresse." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Netværk" description="Grænseflader og prioritet mellem Wi-Fi og modem." />
+</CardGrid>
+
+## Medier {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Kameraindstillinger" description="CSI- og USB-kameraer, opløsning, bitrate og H.264 med lav latens over UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="To kameraer" description="RC-kanalskift eller dobbelt stream." />
+  <Card href="/uavcast-pro/camera/audio/" title="Lyd" description="Mikrofonlyd i forhåndsvisningen og til jordstationer." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Optagelser" description="Optagelse af video og telemetri på dronen med flyvegennemgang." />
+</CardGrid>
+
+## Administration {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Flådestyring" description="Par dronen med UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Brugere" description="Administratorlogin og brugere med kun visning." />
+  <Card href="/uavcast-pro/application-settings/" title="Applikation" description="Port, sprog, logfiler til support, sikkerhedskopi og gendannelse af database." />
+</CardGrid>
+
+## Porte i oversigt {#ports-at-a-glance}
+
+| Port | Retning | Bruges til |
+|---|---|---|
+| TCP 80 | Browser → drone | Webgrænseflade (kan konfigureres) og HTTP-injektorer |
+| UDP 14550 | Drone → jordstation | MAVLink-telemetri (pr. destination, kan konfigureres) |
+| UDP 5600 | Drone → jordstation | Video, kamera 1 (pr. destination, kan konfigureres) |
+| UDP 5601 | Drone → jordstation | Video, kamera 2 med dobbelt stream (standard Videoport + 1) |
+| UDP 5602 | Drone → jordstation | Lyd (Videoport + 2) |
+| TCP 8889, UDP 8189 | Browser → drone | Live-forhåndsvisning (WebRTC-signalering og medie) |
+| TCP 8883 | Drone → Fleet Manager | Forbindelse til Fleet Manager (MQTT over TLS) |
+| TCP 2101 | Drone → NTRIP-caster | RTK-korrektioner (casterens port) |
+| UDP 14600 | Sensor → drone | UDP-injektor (standard, kan konfigureres) |

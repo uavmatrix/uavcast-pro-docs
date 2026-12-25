@@ -1,0 +1,60 @@
+---
+title: "Fleet Manager : logiciel de gestion de flotte de drones"
+description: "UAVmatrix Fleet Manager affiche chaque drone UAVcast-Pro sur une seule carte en direct, avec pilotage à distance, missions, diffusion par VPN vers les stations sol et rôles d’équipe."
+sidebar_position: 1
+---
+
+# Fleet Manager
+
+UAVmatrix Fleet Manager est une application web, accessible sur [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com), pour piloter de nombreux drones depuis un seul endroit. Chaque drone qui fait tourner UAVcast-Pro peut être appairé à votre organisation. Ensuite, vous le voyez sur une carte en direct, vous ouvrez son terminal, vous envoyez des commandes, vous chargez des missions et vous dirigez sa vidéo et sa télémétrie vers les stations sol de vos pilotes.
+
+<Screenshot id="fleet-manager/dashboard" alt="Tableau de bord de Fleet Manager avec les cartes de statistiques, la liste État des drones et l’Activité récente" caption="Tableau de bord : cartes de statistiques, liste État des drones et Activité récente de plusieurs membres de l’équipe." />
+
+## Ce que vous pouvez faire {#what-you-can-do-with-it}
+
+<CardGrid>
+  <Card href="/fleet-manager/pair-uav/" title="Ajouter votre premier drone" description="Appairez un drone UAVcast-Pro avec un code à 8 chiffres en deux minutes environ." />
+  <Card href="/fleet-manager/map/" title="Suivre la flotte en direct" description="Tous les drones sur une seule carte, avec anneaux d’état, une trace de 5 minutes et le mode de suivi." />
+  <Card href="/fleet-manager/fleet/remote-control/" title="Piloter les drones à distance" description="Modes de vol, armement et désarmement, missions et calibration avant vol depuis le navigateur." />
+  <Card href="/fleet-manager/network/stream-bindings/" title="Diffuser vers les stations sol" description="Envoyez la vidéo et le MAVLink de nombreux drones vers QGroundControl ou Mission Planner, par VPN." />
+  <Card href="/fleet-manager/team/" title="Inviter votre équipe" description="Rôles Propriétaire, Administrateur et Observateur, par organisation." />
+  <Card href="/fleet-manager/missions/" title="Planifier des missions" description="Tracez des waypoints, enregistrez les missions de l’organisation et envoyez-les à n’importe quel drone." />
+</CardGrid>
+
+## Fonctionnement {#how-it-fits-together}
+
+Fleet Manager ne communique jamais directement avec le contrôleur de vol. C’est UAVcast-Pro, sur l’ordinateur compagnon du drone, qui s’en charge, et il garde une seule connexion chiffrée vers Fleet Manager :
+
+1. **Appairage.** UAVcast-Pro demande à Fleet Manager un code d’appairage. Vous saisissez le code dans Fleet Manager. Fleet Manager remet ensuite au drone son propre certificat client.
+2. **Canal de contrôle.** Le drone se connecte au broker MQTT de Fleet Manager en TLS, sur le port **8883**, avec ce certificat. La télémétrie, les heartbeats, les commandes, les sessions de terminal et l’accès à distance à l’interface web d’UAVcast-Pro passent tous par cette connexion. Elle fonctionne à travers le NAT et les réseaux mobiles, car le drone se connecte toujours vers l’extérieur.
+3. **Canal de données (facultatif).** La vidéo et le MAVLink vers une station sol passent de pair à pair par le VPN privé de votre organisation, un réseau WireGuard exploité par Fleet Manager. Sans VPN, Fleet Manager affiche et pilote toujours le drone, mais il n’achemine pas les flux.
+
+## Concepts {#concepts}
+
+| Terme | Signification dans Fleet Manager |
+|---|---|
+| **Organisation** | Votre entreprise ou votre équipe. Les drones, les missions, le réseau VPN et les membres appartiennent à une seule organisation. Chaque utilisateur peut posséder une organisation et être membre d’autant d’autres qu’il le souhaite. |
+| **Drone** | Un drone (ou un rover, un bateau ou un autre véhicule) qui fait tourner UAVcast-Pro, appairé à une seule organisation à la fois. Fleet Manager l’identifie grâce à un ID d’appareil que UAVcast-Pro dérive du numéro de série du processeur et du disque de démarrage de l’ordinateur compagnon. Il garde donc son identité après un redémarrage ou un changement de réseau. |
+| **Appairage** | Liaison d’un drone à une organisation au moyen d’un code à 8 chiffres affiché par UAVcast-Pro. Le code est valide pendant 5 minutes. |
+| **Station sol (GCS)** | Un ordinateur portable ou un PC qui fait tourner QGroundControl, Mission Planner ou un logiciel similaire, rattaché au VPN de votre organisation pour recevoir les flux. |
+| **Affectation de flux** | Une règle qui dit « envoyer la vidéo et la télémétrie de ce drone vers cette station sol ». Chaque affectation a ses propres ports UDP, si bien qu’une même station sol peut recevoir plusieurs drones en même temps. |
+| **Rôles** | **Propriétaire**, **Administrateur** ou **Observateur**, défini par organisation. Les observateurs peuvent consulter ; les administrateurs et le propriétaire peuvent appairer, piloter et configurer. Voir [Rôles et autorisations](./team/roles-and-permissions.mdx). |
+| **Licences et emplacements** | Chaque drone appairé a besoin d’une licence UAVcast-Pro active, appartenant à un membre de l’organisation. Les membres de l’équipe ne consomment pas d’emplacements. Voir [Licences](./licenses.mdx). |
+| **État et alertes** | Indicateurs en ligne, hors ligne, PAS DE MAVLINK et GPS sur la carte et dans la liste de la flotte, ainsi que les annonces système. Voir [Indicateurs d’état et notifications](./alerts-and-status.mdx). |
+
+## Ce qu’il vous faut {#what-you-need}
+
+Fleet Manager est inclus dans votre licence UAVcast-Pro : pas d’abonnement séparé, ni d’emplacement supplémentaire.
+
+<BuyLicense variant="fleet" />
+
+- Un compte UAVmatrix (le même que celui que vous utilisez sur [uavmatrix.com](https://uavmatrix.com) pour acheter des licences).
+- Au moins un ordinateur compagnon avec UAVcast-Pro installé et sa licence activée. Voir [Installation](../get-started/installation.mdx) et [Activer votre licence](../get-started/license-activation.mdx).
+- Une connexion Internet sur le drone, avec le HTTPS sortant (443) et le TCP **8883** ouverts.
+
+## Pour commencer {#start-here}
+
+1. [Configurer votre organisation](./set-up-organization.mdx)
+2. [Ajouter votre premier drone](./pair-uav.mdx)
+3. [Connecter une station sol](./connect-gcs.mdx)
+4. [Inviter votre équipe](./team/index.mdx)

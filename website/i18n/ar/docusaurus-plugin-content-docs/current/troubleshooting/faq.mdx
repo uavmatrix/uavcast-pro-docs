@@ -1,0 +1,106 @@
+---
+title: "الأسئلة الشائعة حول UAVcast-Pro وFleet Manager"
+sidebar_label: "الأسئلة الشائعة"
+description: "إجابات قصيرة عن عتاد UAVcast-Pro ومودمات LTE ومحطات التحكم والمنافذ والعمل دون إنترنت والترخيص والتحديثات والتسجيل وإقران Fleet Manager."
+sidebar_position: 17
+---
+
+# الأسئلة الشائعة
+
+## العتاد والإعداد {#hardware-and-setup}
+
+### هل أحتاج إلى مودم LTE؟ {#do-i-need-an-lte-modem}
+
+لا. تعمل UAVcast-Pro عبر أي اتصال IP: 4G/LTE أو Wi-Fi أو Ethernet. المودم هو ما يتيح لك الطيران خارج نطاق Wi-Fi. يجرّب كثير من المشغّلين على Wi-Fi ثم ينتقلون إلى المودم قبل الطيران، عبر **الشبكات ← أولوية الشبكة ← أولوية المودم (الوضع الخارجي)**.
+
+### أي حواسيب تستطيع تشغيل UAVcast-Pro؟ {#which-computers-can-run-uavcast-pro}
+
+أي لوحة أو حاسوب 64 بت على arm64 أو amd64 يعمل بـ Raspberry Pi OS أو Debian أو Ubuntu: Raspberry Pi Zero 2 W وRaspberry Pi 3 و4 و5، وNVIDIA Jetson، وOrange Pi، وحواسيب x86 المصغّرة. يُعد Raspberry Pi 4 أو 5 الخيار المريح للفيديو. انظر [العتاد المدعوم](../reference/supported-hardware.mdx).
+
+### أي وحدات تحكم في الطيران مدعومة؟ {#which-flight-controllers-are-supported}
+
+أي وحدة تحكم في الطيران تتحدث MAVLink عبر USB أو منفذ TELEM: ArduPilot (Copter وPlane وRover وVTOL وأنواع المركبات الأخرى) وPX4، على لوحات عائلتي Pixhawk وCube ولوحات Matek وما شابهها. يعمل القياس عن بُعد والفيديو والتوجيه إلى محطات التحكم الأرضية مع أي منها. تستخدم أزرار أوضاع الطيران في خريطة الطيران وFleet Manager أسماء أوضاع ArduPilot؛ ومع PX4 غيّر الأوضاع من محطة التحكم الأرضية.
+
+### هل يمكنني الاتصال عبر منفذ USB في وحدة التحكم في الطيران؟ {#can-i-connect-over-the-flight-controllers-usb-port}
+
+نعم، وهذا أبسط خيار: وصّلها واترك **المنفذ** على **تلقائي**. استخدم كابلًا قصيرًا يحمل البيانات. انظر [لا توجد نبضة MAVLink](./no-mavlink-heartbeat.mdx) إذا لم تُكتشف.
+
+## محطات التحكم الأرضية والشبكة {#ground-stations-and-network}
+
+### أي محطات التحكم الأرضية تعمل؟ {#which-ground-stations-work}
+
+أي برنامج يقبل MAVLink عبر UDP، بما في ذلك QGroundControl وMission Planner وMAVProxy. الفيديو بترميز H.264 عبر RTP/UDP، وهو ما يشغّله QGroundControl وMission Planner مباشرة. يعمل GStreamer وVLC أيضًا: انظر [محطات التحكم الأرضية والفيديو](../uavcast-pro/ground-stations/index.mdx).
+
+### هل يستطيع عدة أشخاص المشاهدة في الوقت نفسه؟ {#can-several-ground-stations-watch-at-the-same-time}
+
+نعم. أضف وجهة واحدة لكل حاسوب ضمن **محطات التحكم الأرضية**، ولكل وجهة مفاتيحها الخاصة للفيديو والقياس عن بُعد. استخدم **للقراءة فقط** للمحطات التي يجب أن تكتفي بالمشاهدة. انظر [البث إلى عدة محطات تحكم أرضية](../guides/multiple-ground-stations.mdx).
+
+### أي منافذ تستخدمها UAVcast-Pro؟ {#which-ports-does-uavcast-pro-use}
+
+افتراضيًا يُرسل القياس عن بُعد إلى UDP **14550**، والفيديو إلى UDP **5600** على كل محطة تحكم أرضية. تستخدم الكاميرا الثانية منفذ الفيديو + 1، والصوت منفذ الفيديو + 2. واجهة الويب على المنفذ **80**. القائمة الكاملة في [المنافذ والبروتوكولات](../reference/ports-and-protocols.mdx).
+
+### هل أحتاج إلى إعادة توجيه المنافذ على الراوتر؟ {#do-i-need-port-forwarding-on-my-router}
+
+لا. عبر 4G، ضع الدرون ومحطة التحكم الأرضية على VPN نفسها: VPN الخاصة بـ Fleet Manager (مضمّنة مع ترخيصك)، أو شبكة Tailscale أو ZeroTier الخاصة بك. يرسل الدرون القياس عن بُعد والفيديو إلى عنوان VPN لمحطة التحكم الأرضية. انظر [الطيران خارج مدى الرؤية عبر 4G](../guides/bvlos-4g.mdx).
+
+### هل ما زال بإمكاني الاتصال عبر TCP 5760؟ {#can-i-still-connect-over-tcp-5760}
+
+لا. منذ الإصدار 6.5.0 أُغلق TCP 5760، بحيث لا تحصل على البيانات إلا محطات التحكم التي تضيفها. أضف حاسوبك كوجهة واستخدم UDP.
+
+### هل يعمل بدون إنترنت؟ {#does-it-work-without-internet}
+
+نعم. يبدأ الاتصال بوحدة التحكم في الطيران والقياس عن بُعد والفيديو عند تشغيل الجهاز دون انتظار الإنترنت، فتعمل شبكة Wi-Fi محلية أو وصلة راديو. يحتاج تفعيل الترخيص إلى إنترنت مرة واحدة. بعد ذلك، لا يُعطَّل الجهاز إذا فشل فحص الترخيص بسبب انقطاع الاتصال.
+
+## الترخيص والحساب {#license-and-account}
+
+<BuyLicense />
+
+### ترخيصي لا يُفعَّل. ماذا أفعل؟ {#my-license-wont-activate-what-now}
+
+راجع [تعذّر تفعيل الترخيص](./license-activation-failed.mdx). الأسباب المعتادة هي مفتاح مكتوب بشكل خاطئ، أو عدم وجود خانة جهاز فارغة، أو عدم وجود إنترنت على الجهاز.
+
+### ماذا يحدث عند انتهاء صلاحية ترخيصي؟ {#what-happens-when-my-license-expires}
+
+تُقفل UAVcast-Pro: تفتح واجهة الويب **التطبيق** فقط، وتتوقف القياسات عن بُعد والفيديو والخدمات الأخرى حتى تجدّد. جدّد من المتجر قبل تاريخ الانتهاء، ثم تحقّق من المفتاح على الدرون. انظر [عند انتهاء صلاحية الترخيص](../get-started/license-activation.mdx#when-a-license-expires).
+
+### هل Fleet Manager مضمّن في ترخيصي؟ {#is-fleet-manager-included-with-my-license}
+
+نعم. Fleet Manager، بما في ذلك شبكة VPN الخاصة به، مضمّن مع ترخيص UAVcast-Pro دون تكلفة إضافية.
+
+### استبدلت بطاقة SD. هل أحتاج إلى ترخيص جديد؟ {#i-replaced-the-sd-card-do-i-need-a-new-license}
+
+لا، لكن الجهاز يُعدّ جديدًا ويأخذ خانة. ألغِ تسجيل المدخل القديم من **التطبيق ← إدارة التراخيص ← الأجهزة المفعّلة**.
+
+### هل Fleet Manager منتج منفصل؟ {#is-fleet-manager-a-separate-product}
+
+Fleet Manager هو لوحة الويب الخاصة بـ UAVmatrix لإدارة عدد كبير من الدرون على [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com). يأتي مضمّنًا مع ترخيص UAVcast-Pro. تسجّل الدخول بحساب uavmatrix.com الخاص بك، ويحتاج كل درون تقرنه إلى ترخيص UAVcast-Pro فعّال يملكه عضو في مؤسستك. انظر [Fleet Manager](../fleet-manager/index.mdx).
+
+### كيف أقرن درونًا مع Fleet Manager؟ {#how-do-i-pair-a-drone-with-fleet-manager}
+
+في UAVcast-Pro، افتح **إدارة الأسطول** واضغط **الاتصال بـ Fleet Manager**. أدخل الرمز المكوّن من 8 أرقام في Fleet Manager تحت **الأسطول ← إقران جهاز** خلال 5 دقائق. انظر [اقرن أول درون لك](../fleet-manager/pair-uav.mdx)، وإذا فشل الأمر فانظر [رمز الاقتران غير صالح أو منتهي الصلاحية](./pairing-code-invalid.mdx).
+
+## التحديثات والبيانات {#updates-and-data}
+
+### كيف أحدّث UAVcast-Pro؟ {#how-do-i-update-uavcast-pro}
+
+اذهب إلى **التطبيق ← تحديث التطبيق**، واختر إصدارًا في **اختر الإصدار للتحديث**، ثم اضغط **التحديث الآن**. إذا ظهرت البطاقة **إعادة تشغيل معلّقة**، فاضغط **أعد التشغيل الآن**. يمكنك أيضًا تشغيل المثبّت مرة أخرى.
+
+### هل يمكنني استيراد الإعدادات من الإصدار 4 أو 5؟ {#can-i-import-settings-from-v4-or-v5}
+
+لا. يستخدم الإصدار 6 قاعدة بيانات جديدة، لذا أعد الإعداد بعد تثبيت جديد. داخل الإصدار 6، استخدم **التطبيق ← قاعدة البيانات ← نسخ قاعدة البيانات احتياطيًا** و**استعادة قاعدة البيانات** لنقل الإعدادات بين التثبيتات.
+
+### هل يستطيع UAVcast-Pro تسجيل الفيديو؟ {#can-uavcast-pro-record-video}
+
+نعم، منذ الإصدار 6.5.1. يسجّل الكاميرا 1 والكاميرا 2 من خريطة الطيران، أو تلقائيًا أثناء تسليح الدرون، مع سجل القياس عن بُعد. انظر [سجّل الرحلات وراجعها](../guides/recording-flight-review.mdx).
+
+### أين تحتفظ UAVcast-Pro بملفاتها؟ {#where-does-uavcast-pro-keep-its-files}
+
+في `/opt/uavcast-pro`: قاعدة البيانات `uavcast.db`، ومجلدات `logs/` و`recordings/` و`missions/`. انظر [الخدمات والملفات](../reference/services-and-files.mdx).
+
+### نسيت كلمة مرور المسؤول {#i-forgot-the-admin-password}
+
+لا توجد إعادة تعيين لكلمة المرور في واجهة الويب. يستطيع مسؤول آخر حذف مستخدمك تحت **المستخدمون** ثم إنشاؤه من جديد. إذا كنت المسؤول الوحيد، فالاسترداد لا يتم ذاتيًا: تواصل مع **support@uavmatrix.com** بالتفاصيل المذكورة في [نسيت كلمة مرور المسؤول](../uavcast-pro/users.mdx#forgot-the-admin-password).
+
+### أين أحصل على المساعدة؟ {#where-do-i-get-help}
+
+اجمع السجلات كما هو موضح في [جمع السجلات للدعم الفني](./collect-logs.mdx)، ثم أرسل بريدًا إلكترونيًا إلى **support@uavmatrix.com**، أو اسأل في [خادم UAVmatrix على Discord](https://discord.gg/xwqMTXh).

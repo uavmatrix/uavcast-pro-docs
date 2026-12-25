@@ -1,0 +1,90 @@
+---
+title: "Lisensen i UAVcast-Pro aktiveres ikke"
+sidebar_label: "Lisensen aktiveres ikke"
+description: "Fiks Ugyldig lisensnøkkel, Maks antall aktiveringer er nådd og Aktivering av lisensen mislyktes i UAVcast-Pro: nøkkelen, internett, ledige plasser og byttet maskinvare."
+sidebar_position: 7
+---
+
+# Lisensen i UAVcast-Pro aktiveres ikke
+
+Du skriver inn nøkkelen under **App → Lisensbehandler**, trykker på **Valider**, og får en feil i stedet for **Lisensen er aktivert**. Inntil en lisens er aktiv på denne enheten, sender alle sider deg tilbake til **App**.
+
+<BuyLicense />
+
+<Screenshot id="uavcast-pro/application--license-activated" alt="App-siden, Lisensbehandler med felt for lisensnøkkel, Lisensdetaljer og tabellen Aktiverte enheter" caption="App → Lisensbehandler på en aktivert enhet: Lisensdetaljer og tabellen Aktiverte enheter, med denne enheten merket Gjeldende." />
+
+<SymptomTable rows={[
+  {symptom: 'Ugyldig lisensnøkkel, eller ugyldig format på lisensnøkkelen', cause: 'Skrivefeil, mellomrom, eller en nøkkel til et annet produkt', start: '#check-1'},
+  {symptom: 'Maks antall aktiveringer er nådd', cause: 'Alle enhetsplassene på nøkkelen er i bruk', start: '#check-2'},
+  {symptom: 'Fungerte før, spør igjen etter nytt SD-kort eller nytt kort', cause: 'Enheten regnes som en ny enhet', start: '#check-3'},
+  {symptom: 'Aktivering av lisensen mislyktes, eller ingenting skjer', cause: 'Ingen internett, eller feil klokkeslett på enheten', start: '#check-4'},
+  {symptom: 'Kan ikke koble til lisenstjenesten', cause: 'Bakgrunnstjenesten i UAVcast-Pro kjører ikke', start: '#check-5'},
+  {symptom: 'Lisensstatus: Utløpt', cause: 'En lisens med tidsbegrenset varighet gikk ut', start: '#check-6'},
+]} />
+
+## Sjekk 1: Selve nøkkelen {/* #check-1 */}
+
+<Steps>
+
+1. Kopier nøkkelen fra bestillings-e-posten din, eller fra kontoen din på [uavmatrix.com](https://uavmatrix.com), og lim den inn i feltet **Lisensnøkkel**. Å skrive den inn for hånd er den vanligste kilden til feil.
+2. Sjekk at det ikke er mellomrom før eller etter nøkkelen.
+3. Trykk på **Valider**.
+
+</Steps>
+
+## Sjekk 2: Frigjør en enhetsplass {/* #check-2 */}
+
+Hver lisens tillater et fast antall enheter (**Tillatte enheter**). Når **Gjenstående enheter** er 0, mislykkes aktiveringen med **Maks antall aktiveringer er nådd. Fjern en annen enhet først, eller oppgrader lisensen.**
+
+<Steps>
+
+1. På en enhet der lisensen er aktiv, åpner du **App → Lisensbehandler → Aktiverte enheter**.
+2. Finn enheten du ikke bruker lenger, og trykk på **Avregistrer**. Plassen blir ledig med én gang.
+3. Aktiver den nye enheten.
+
+</Steps>
+
+Hvis du ikke kommer til noen aktiverte enheter, kontakt **support@uavmatrix.com** med lisensnøkkelen, så kan de frigjøre en plass. For å få flere plasser kjøper du flere enheter til lisensen på [uavmatrix.com](https://uavmatrix.com).
+
+## Sjekk 3: Du byttet SD-kort eller kort {/* #check-3 */}
+
+Lisensen er knyttet til maskinvaren, også lagringsenheten. Et nytt SD-kort, en ny SSD eller et nytt kort regnes som en ny enhet og tar en ny plass. Avregistrer den gamle oppføringen i **Aktiverte enheter**, før eller etter at du flytter den, som i sjekk 2. **Lisensen er allerede aktivert på denne enheten** er ikke en feil: nøkkelen var allerede aktiv her.
+
+## Sjekk 4: Internettilgang og klokke {/* #check-4 */}
+
+Aktivering kontakter lisensserveren til UAVmatrix over HTTPS (port 443), så enheten trenger fungerende internett akkurat da.
+
+<Steps>
+
+1. På enheten kjører du `curl -I https://uavmatrix.com`. Du bør få et HTTP-svar, ikke et tidsavbrudd.
+2. Hvis du er på et mobilmodem, sjekk at det faktisk har internett: [Modemet har ikke internett](./modem-no-internet.mdx).
+3. Sjekk datoen med `date`. En enhet med feil klokke kan ikke åpne HTTPS-forbindelser. Kort uten sanntidsklokke henter tiden fra internett etter oppstart, så vent et minutt etter oppstart og prøv igjen.
+
+</Steps>
+
+## Sjekk 5: Kan ikke koble til lisenstjenesten {/* #check-5 */}
+
+Denne meldingen betyr at nettgrensesnittet ikke når bakgrunnstjenesten i UAVcast-Pro, ikke internett. Start den på nytt og prøv igjen:
+
+```bash
+sudo systemctl restart uavcast-factory
+sudo systemctl status uavcast-factory
+```
+
+Hvis den ikke forblir **active (running)**, [samler du loggene](./collect-logs.mdx) med **Lisensbehandler** valgt.
+
+## Sjekk 6: Utløpt lisens {/* #check-6 */}
+
+Lisensdetaljene viser **Lisensstatus:** og **Utløpsdato:**. En utløpt lisens må fornyes på [uavmatrix.com](https://uavmatrix.com).
+
+:::note 64-bit-operativsystem
+UAVcast-Pro v6 kjører bare på et 64-bit-OS. Hvis du har kommet hit, er OS-en i orden. På et 32-bit-OS stopper installasjonsprogrammet allerede med *No installation candidate*.
+:::
+
+## Fortsatt feil? {#still-failing}
+
+[Last ned loggene](./collect-logs.mdx) med **Lisensbehandler** valgt. De inneholder svarkoden fra lisensserveren, for eksempel `code 550` for ingen ledige plasser. Send dem sammen med de fire første og fire siste tegnene i nøkkelen din til **support@uavmatrix.com**.
+
+Bruker du Fleet Manager? En lisens som aktiveres fint, kan likevel bli avvist ved paring. Se [Paringskoden er ugyldig eller utløpt](./pairing-code-invalid.mdx).
+
+Se også: [Aktiver lisensen din](../get-started/license-activation.mdx)

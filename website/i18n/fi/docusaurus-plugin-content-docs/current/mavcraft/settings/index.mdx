@@ -1,0 +1,94 @@
+---
+title: "MavCraft GCS:n asetukset: jokainen sivupaneeli ja osio selitettynä"
+description: "Mitä kukin MavCraft GCS:n asetussivupaneeli tekee, kuvaopas jokaiselle osiolle: kulkuneuvo, lähdöt, lentoonlähtötarkistus, turvallisuus, hälytykset, video, lähetä suorana, kartta ja sovellusasetukset."
+sidebar_label: "Asetussivupaneelit"
+---
+
+# Asetusten sivupaneelit
+
+Asetukset avautuvat sivupaneeleissa. Kulkuneuvon sivupaneelit ovat Lennä-näkymän **oikeassa reunassa**, yksi välilehti kutakin sivupaneelia kohden. Sovelluksen sivupaneelit ovat **vasemmassa reunassa**. Jokainen asetus on enintään kolmen napsautuksen päässä.
+
+![Kulkuneuvon sivupaneeli auki Lennä-näkymän oikealla puolella](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Lähetä suorana" description="Lähetä YouTubeen, Twitchiin, Facebookiin tai SRT-vastaanottimeen askel askeleelta." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Etsi virta, videon päällä oleva HUD, videon purku ja tallenteet." />
+  <Card href="/mavcraft/settings/hud-output/" title="HUD-ulostulo" description="Lähetä video HUD:n kanssa OBS:ään, VLC:hen tai toiseen maa-asemaan." />
+  <Card href="/mavcraft/settings/vehicle/" title="Ilma-alus, lähdöt ja lentoonlähtötarkistus" description="Armaa, vaihda tilaa, siirrä servoja ja releitä sekä tarkistuslistaa." />
+  <Card href="/mavcraft/settings/safety/" title="Turvallisuus" description="Mitä kulkuneuvo tekee matalalla akulla tai menetetyn yhteyden jälkeen, sekä geoaita." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Viestit ja hälytykset" description="Ponnahdusviestit, ääni, varoitustasot ja omat varoitussäännöt." />
+  <Card href="/mavcraft/settings/map/" title="Kartta" description="Karttapalvelut, 3D-näkymä, offline-kartat ja API-avaimet." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Karttapeitot" description="Ilmatila, sää, ilmaliikenne, tunnisteet ja suuntaviivat." />
+  <Card href="/mavcraft/settings/app/" title="Sovellus, lokit ja ohje" description="Teema, kieli, yksiköt, päivitykset, lentolokit ja diagnostiikka." />
+</CardGrid>
+
+## Sivupaneelin käyttö {#using-a-drawer}
+
+- **Avaa** sivupaneeli napsauttamalla sen välilehteä. Sulje se napsauttamalla välilehteä uudelleen tai painamalla **Esc**. Painallus kiinnittämättömän sivupaneelin ulkopuolella sulkee sen.
+- **Kiinnitä** sivupaneeli nastakuvakkeella, jolloin se pysyy auki, kun käytät karttaa.
+- **Muuta kokoa** vetämällä sivupaneelin sisäreunaa. Palauta leveys kaksoisnapsauttamalla reunaa.
+- **Pienennä kaikki** tai **Laajenna kaikki** osiot kahdella kuvakkeella asetussivupaneelin yläreunassa.
+- **Lue lisää** avoimessa osiossa avaa osion ohjeen selaimessasi.
+- Sivupaneelin varoitus luetellaan sen yläreunassa, ja painike vie sivupaneeliin, jossa se korjataan.
+
+:::tip
+Paina **Ctrl+K** (Macilla **⌘K**) ja kirjoita, mitä etsit. Se löytää asetukset nimellä ja avaa oikean sivupaneelin ja osion.
+:::
+
+## Ilma-alus {#vehicle}
+
+**Ilma-alus**-välilehti on edessäsi olevaa kulkuneuvoa varten: armaa, nouse, palaa, laskeudu ja vaihda lentotilaa, tarkista sen kunto ja avaa asetussivut. Katso [Ilma-alus, lähdöt ja lentoonlähtötarkistus](./vehicle.mdx).
+
+## Lähdöt {#outputs}
+
+**Lähdöt**-välilehdellä siirrät käsin servoja ja kytket releitä, esimerkiksi tarttujaa, valoa tai kameran laukaisijaa varten. Katso [Lähdöt](./vehicle.mdx#outputs).
+
+## Lentoonlähtötarkistus {#preflight}
+
+**Lentoonlähtötarkistus**-välilehti näyttää tarkistuslistan ennen lentoa. Siinä ovat tarkistukset, jotka MavCraft tekee puolestasi, ja tarkistukset, jotka rastitat itse. Katso [Lentoonlähtötarkistus](./vehicle.mdx#preflight).
+
+## Turvallisuus {#safety}
+
+**Turvallisuus**-välilehti asettaa failsafet: mitä kulkuneuvo tekee, kun akku on matala, radio tai maa-asema menetetään tai se saavuttaa geoaidan. Katso [Turvallisuus](./safety.mdx).
+
+## Viestit ja hälytykset {#messages-and-alerts}
+
+**Hälytykset**-välilehti asettaa, miten kuulet ongelmista: ponnahdusviestit, ääni, varoitustasot ja omat sääntösi. Katso [Viestit ja hälytykset](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+**Video**-välilehti asettaa, mistä video tulee ja miten se näytetään, tallennetaan ja lähetetään eteenpäin.
+
+- [Video](./video.mdx): lähde, videon päällä oleva HUD, purku ja tallenteet.
+- [Lähetä suorana](./go-live.mdx): lähetä YouTubeen, Twitchiin, Facebookiin tai SRT-vastaanottimeen.
+- [HUD-ulostulo](./hud-output.mdx): lähetä video HUD:n kanssa muille ohjelmille.
+
+## Kartta {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Kartta-sivupaneeli, osiot suljettuina" reverse>
+
+**Kartta**-välilehti ohjaa karttaa ja sitä, mitä kartalle piirretään.
+
+- [Kartta](./map.mdx): palveluntarjoaja, 3D-näkymä, synteettinen näkö, offline-kartat, API-avaimet ja laattavälimuisti.
+- [Karttapeitot](./map-overlays.mdx): ilmatila, sää, telemetriakaista, suuntaviivat, tunnisteet, ilmaliikenne, suunnittelun oletukset ja osoittimen tietoruutu.
+
+</Showcase>
+
+## Tila {#status}
+
+**Tila**-välilehti luettelee kaikki kulkuneuvon lähettämät reaaliaikaiset arvot. Tähditä arvo lisätäksesi sen **Pikaarvot**-mittariin, tai lisää se mittarista itsestään. Katso [Mittarit](../gadgets.mdx#quick-values).
+
+## Jaa {#share}
+
+**Jaa**-välilehti luo yksityisen, päästä päähän salatun web-linkin tähän karttaan ja valitsemiisi kulkuneuvoihin. Kuka tahansa, jolla on linkki, voi katsoa sen selaimessa, eikä katsoja voi ohjata mitään. Valitset otsikon, kulkuneuvot, mitä jaetaan, videon laadun, kuinka kauan linkki on voimassa ja kuinka monta ihmistä voi katsoa.
+
+Katso [Jakolinkki ja yksityisyys](../share.mdx), miten se toimii, sekä mitä tallennetaan ja mitä ei.
+
+## Sovelluksen sivupaneelit {#app-drawers}
+
+Vasemmassa reunassa ovat koko sovelluksen sivupaneelit.
+
+- **Yhteydet:** avaa yläpalkin linkkisirusta. Katso [Yhteydet](../connections.mdx).
+- **Lokit:** tämän tietokoneen lentolokit, toistolla. Katso [Lokit](./app.mdx#logs).
+- **Sovellus:** teema, kieli, yksiköt, liitännäiset, päivitykset ja [tekoälyavustaja](../ai-assistant.mdx). Katso [Sovellus](./app.mdx).
+- **Ohje:** diagnostiikka tukea varten, linkit ja pikanäppäimet. Katso [Ohje](./app.mdx#help).

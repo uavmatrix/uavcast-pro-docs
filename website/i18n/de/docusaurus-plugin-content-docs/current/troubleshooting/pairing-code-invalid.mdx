@@ -1,0 +1,65 @@
+---
+title: "Kopplungscode für Fleet Manager ungültig oder abgelaufen"
+sidebar_label: "Kopplungscode ungültig oder abgelaufen"
+description: "Hilfe bei Ungültiger Kopplungscode, Dieser Kopplungscode ist abgelaufen oder Die Lizenz gehört keinem Mitglied dieser Organisation bei der Kopplung eines UAV mit Fleet Manager."
+sidebar_position: 15
+---
+
+# Kopplungscode ungültig oder abgelaufen
+
+Sie haben den Code aus UAVcast-Pro im Assistenten **Gerät koppeln** von Fleet Manager eingegeben, und er wurde abgelehnt.
+
+Die Kopplung läuft in dieser Richtung: **UAVcast-Pro zeigt den Code, Sie tippen ihn in Fleet Manager ein**. Der Code hat 8 Ziffern und ist 5 Minuten gültig.
+
+<Screenshot id="fleet-manager/pair-device--code-expired" alt="Fleet Manager, Assistent Gerät koppeln, mit der Fehlermeldung Dieser Kopplungscode ist abgelaufen" caption="Fleet Manager lehnt einen Code ab: Der Fehler erscheint als Hinweis im Schritt Kopplungscode, hier Dieser Kopplungscode ist abgelaufen." />
+
+| Fehler in Fleet Manager | Ursache | Abhilfe |
+|---|---|---|
+| **Der Kopplungscode muss 8 Ziffern haben** / **Bitte geben Sie einen gültigen 8-stelligen Code ein** | Zu wenige Ziffern, oder Buchstaben | [Prüfung 1](#check-1) |
+| **Ungültiger Kopplungscode** | Ein Tippfehler oder ein Code, den es nie gab | [Prüfung 1](#check-1) |
+| **Dieser Kopplungscode ist abgelaufen** | Mehr als 5 Minuten sind vergangen | [Prüfung 2](#check-2) |
+| **Dieser Kopplungscode wurde bereits verwendet** | Der Code wurde schon einmal benutzt | [Prüfung 2](#check-2) |
+| **Die Lizenz gehört keinem Mitglied dieser Organisation** | Die Lizenz der Drohne gehört einem Konto außerhalb der Organisation | [Prüfung 3](#check-3) |
+| **Ungültiger Lizenzschlüssel** / **Die Lizenz ist abgelaufen** / **Die Lizenz wurde erstattet** | Die Lizenz der Drohne ist im Shop nicht gültig | [Prüfung 4](#check-4) |
+| **Dieses UAV ist bereits mit einer Organisation gekoppelt** | Mit einer anderen Organisation gekoppelt | [Prüfung 5](#check-5) |
+| **Zu viele Versuche. Bitte warten Sie eine Minute und versuchen Sie es erneut.** | Begrenzung nach wiederholten Versuchen | Warten Sie eine Minute |
+
+## Prüfung 1: Den aktuellen Code eingeben {/* #check-1 */}
+
+<Steps>
+
+1. Drücken Sie in UAVcast-Pro unter **Flottenverwaltung** auf **Mit Fleet Manager verbinden**.
+2. Kopieren Sie die 8 Ziffern unter **Kopplungscode**.
+3. Gehen Sie in Fleet Manager zu **Flotte → Gerät koppeln**, wählen Sie die Organisation und geben Sie den Code unter **Kopplungscode eingeben** ein.
+
+</Steps>
+
+## Prüfung 2: Einen neuen Code holen {/* #check-2 */}
+
+Ein Code ist 5 Minuten gültig und funktioniert nur einmal. Erreicht **Läuft ab in** null, drücken Sie in UAVcast-Pro erneut auf **Mit Fleet Manager verbinden**, um einen neuen Code zu bekommen. Kann UAVcast-Pro gar keinen Code abrufen, zeigt es *Keine Verbindung zu Fleet Manager möglich. Bitte prüfen Sie Ihre Internetverbindung.* Beheben Sie dann zuerst das Internet der Drohne.
+
+## Prüfung 3: Lizenz gehört jemandem außerhalb der Organisation {/* #check-3 */}
+
+Fleet Manager nimmt nur eine Drohne an, deren UAVcast-Pro-Lizenz ein Mitglied der Organisation gekauft hat, in die Sie koppeln. Die Zuordnung erfolgt über die E-Mail-Adresse des Shop-Kontos, dem die Lizenz gehört.
+
+Beheben Sie das auf eine dieser Arten:
+
+- Laden Sie das Konto, das die Lizenz gekauft hat, in die Organisation ein (**Team**), und koppeln Sie danach erneut.
+- Koppeln Sie in eine Organisation, in der der Lizenzinhaber Mitglied ist.
+- Wurde die Lizenz mit einer anderen E-Mail-Adresse von Ihnen gekauft, bitten Sie **support@uavmatrix.com**, diese Adresse als Lizenz-E-Mail an Ihrem Fleet-Manager-Benutzer hinzuzufügen.
+
+Siehe [Lizenzen in Fleet Manager](../fleet-manager/licenses.mdx).
+
+## Prüfung 4: Lizenz nicht gültig {/* #check-4 */}
+
+Öffnen Sie auf der Drohne **Anwendung → Lizenzverwaltung** und prüfen Sie den **Lizenzstatus**. Eine abgelaufene oder erstattete Lizenz muss auf [uavmatrix.com](https://uavmatrix.com) verlängert werden. Hat UAVcast-Pro selbst keine aktive Lizenz, kann es keinen Code anfordern (*Keine gültige Lizenz gefunden. Aktivieren Sie zuerst Ihre Lizenz.*). Siehe [Lizenz lässt sich nicht aktivieren](./license-activation-failed.mdx).
+
+## Prüfung 5: Schon woanders gekoppelt {/* #check-5 */}
+
+Ein UAV gehört zu einer Organisation. Zum Verschieben entfernen Sie es zuerst aus der alten Organisation. Eine erneute Kopplung in dieselbe Organisation ist erlaubt und behält die Historie des UAV. Siehe [UAV entfernen oder übertragen](../fleet-manager/fleet/remove-or-transfer.mdx).
+
+## Immer noch abgelehnt? {#still-refused}
+
+Schicken Sie den genauen Fehlertext, den Hostnamen des UAV und den Namen der Organisation an **support@uavmatrix.com**.
+
+Siehe auch: [Fleet-Manager-Kopplung in UAVcast-Pro](../uavcast-pro/fleet-pairing.mdx) · [Erstes UAV koppeln](../fleet-manager/pair-uav.mdx)

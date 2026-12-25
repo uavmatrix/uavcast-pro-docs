@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro-Dokumentation: jede Seite der Weboberfläche"
+description: "Referenz zur Weboberfläche von UAVcast-Pro: Dashboard, Flugcontroller, Flugkarte, Bodenstationen, Kamera, Modem, VPN, Kopplung mit Fleet Manager, Benutzer und Einstellungen."
+sidebar_position: 1
+sidebar_label: "Übersicht"
+---
+
+# UAVcast-Pro
+
+Dieser Abschnitt erklärt jede Seite der Weboberfläche von UAVcast-Pro, in der Reihenfolge der Seitenleiste der App. Jede Seite sagt Ihnen, wofür der Bildschirm da ist, wie Sie ihn einrichten, und listet jede Einstellung mit ihrem Standardwert. Neu bei UAVcast-Pro? Beginnen Sie mit der [Kurzanleitung](../get-started/quick-start.mdx).
+
+## Betrieb {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Dashboard" description="Zustand von Flugcontroller, GPS, Verbindungen, Video und Strom auf einen Blick." />
+  <Card href="/uavcast-pro/data-streams/" title="Datenströme" description="Eigene Live-Dashboards für jeden MAVLink- oder Sensorwert." />
+  <Card href="/uavcast-pro/flight-controller/" title="Flugcontroller" description="USB- oder UART-Verbindung mit automatischer Erkennung von Port und Baudrate, NTRIP/RTK und Injektoren." />
+  <Card href="/uavcast-pro/flight-map/" title="Flugkarte" description="Live-Karte, Cockpit-HUD, scharf und unscharf schalten, Flugmodi, Missionen, Funk, Inspektor und Protokollanalyse." />
+  <Card href="/uavcast-pro/ground-stations/" title="Bodenstationen und Video" description="Ziele sowie Schritt-für-Schritt-Einrichtung für Mission Planner, QGroundControl, GStreamer, Android und VLC." />
+</CardGrid>
+
+## Konnektivität {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="HiLink- und klassische 4G/LTE-Modems mit automatischem APN." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Virtuelles privates Netzwerk" description="Das VPN von Fleet Manager oder Ihr eigenes Tailscale- oder ZeroTier-Netz." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dynamisches DNS" description="Einen Hostnamen auf die öffentliche IP-Adresse der Drohne zeigen lassen." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Netzwerke" description="Schnittstellen und Vorrang von WLAN gegenüber Modem." />
+</CardGrid>
+
+## Medien {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Kameraeinstellungen" description="CSI- und USB-Kameras, Auflösung, Bitrate, latenzarmes H.264 über UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Zwei Kameras" description="RC-Kanal-Umschaltung oder Doppelstream." />
+  <Card href="/uavcast-pro/camera/audio/" title="Audio" description="Mikrofonton in der Vorschau und an Bodenstationen." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Aufnahmen" description="Aufnahme von Video und Telemetrie auf der Drohne, mit Flugrückschau." />
+</CardGrid>
+
+## Verwaltung {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Flottenverwaltung" description="Die Drohne mit UAVmatrix Fleet Manager koppeln." />
+  <Card href="/uavcast-pro/users/" title="Benutzer" description="Administrator-Login und Benutzer mit Nur-Lesen-Rechten." />
+  <Card href="/uavcast-pro/application-settings/" title="Anwendung" description="Port, Sprache, Logs für den Support, Datenbanksicherung und Wiederherstellung." />
+</CardGrid>
+
+## Ports auf einen Blick {#ports-at-a-glance}
+
+| Port | Richtung | Verwendet für |
+|---|---|---|
+| TCP 80 | Browser → Drohne | Weboberfläche (einstellbar) und HTTP-Injektoren |
+| UDP 14550 | Drohne → Bodenstation | MAVLink-Telemetrie (je Ziel, einstellbar) |
+| UDP 5600 | Drohne → Bodenstation | Video, Kamera 1 (je Ziel, einstellbar) |
+| UDP 5601 | Drohne → Bodenstation | Video, Kamera 2 bei Doppelstream (standardmäßig Videoport + 1) |
+| UDP 5602 | Drohne → Bodenstation | Audio (Videoport + 2) |
+| TCP 8889, UDP 8189 | Browser → Drohne | Livevorschau (WebRTC-Signalisierung und Medien) |
+| TCP 8883 | Drohne → Fleet Manager | Verbindung zum Fleet Manager (MQTT über TLS) |
+| TCP 2101 | Drohne → NTRIP-Caster | RTK-Korrekturen (Port des Casters) |
+| UDP 14600 | Sensor → Drohne | UDP-Injektor (Standard, einstellbar) |

@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Kjøp UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Se planer og priser"
+  },
+  "buy.boxAria": {
+    "message": "Kjøp en UAVcast-Pro-lisens"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager følger med en UAVcast-Pro-lisens. Hver drone du parer, trenger én."
+  },
+  "buy.activateText": {
+    "message": "Du trenger en UAVcast-Pro-lisens for å aktivere dronen. Kjøp en i UAVmatrix-butikken."
+  },
+  "doc.aiPrompt": {
+    "message": "Les {url} og hjelp meg med det. Jeg bruker {product}."
+  },
+  "doc.readingTime": {
+    "message": "{n} min lesing"
+  },
+  "doc.copyPageTitle": {
+    "message": "Kopier denne siden som Markdown, for notater eller en KI-assistent"
+  },
+  "doc.copied": {
+    "message": "Kopiert"
+  },
+  "doc.copyFailed": {
+    "message": "Kopiering mislyktes"
+  },
+  "doc.copyPage": {
+    "message": "Kopier side"
+  },
+  "doc.pageActions": {
+    "message": "Flere handlinger for siden: kopier, åpne i en KI-assistent, vis som Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Kopier side som Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "For notater eller en hvilken som helst KI-assistent"
+  },
+  "doc.openChatGPT": {
+    "message": "Åpne i ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Spør ChatGPT om denne siden"
+  },
+  "doc.openClaude": {
+    "message": "Åpne i Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "Spør Claude om denne siden"
+  },
+  "doc.viewMarkdown": {
+    "message": "Vis som Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Tekstversjon av denne siden"
+  },
+  "doc.edit": {
+    "message": "Rediger"
+  },
+  "feedback.question": {
+    "message": "Var denne siden til hjelp?"
+  },
+  "feedback.yes": {
+    "message": "Ja"
+  },
+  "feedback.no": {
+    "message": "Nei"
+  },
+  "feedback.thanks": {
+    "message": "Takk for at du gir oss beskjed."
+  },
+  "feedback.what": {
+    "message": "Hva manglet eller var feil? Vi leser alle rapporter."
+  },
+  "feedback.placeholder": {
+    "message": "For eksempel: innstillingen har et annet navn i min versjon"
+  },
+  "feedback.send": {
+    "message": "Send tilbakemelding"
+  },
+  "feedback.or": {
+    "message": "eller"
+  },
+  "feedback.issue": {
+    "message": "åpne en sak på GitHub"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "e-post til support"
+  },
+  "install.copied": {
+    "message": "Kopiert"
+  },
+  "install.copyAria": {
+    "message": "Kopier installasjonskommandoen"
+  },
+  "install.copy": {
+    "message": "Kopier"
+  },
+  "install.oneCommand": {
+    "message": "Installer med én kommando"
+  },
+  "install.docNote": {
+    "message": "Kjør den på følgedatamaskinen (64-bit Raspberry Pi OS, Debian eller Ubuntu, med internett). Trinnene under forklarer hva den gjør og hvordan du klargjør enheten."
+  },
+  "install.heroLabel": {
+    "message": "Installer UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Andre metoder og krav"
+  },
+  "q.mp": {
+    "message": "Video i Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Video i QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer på Windows"
+  },
+  "q.pairing": {
+    "message": "Paringskode"
+  },
+  "q.apn": {
+    "message": "APN-innstillinger"
+  },
+  "q.heartbeat": {
+    "message": "Ingen MAVLink-heartbeat"
+  },
+  "goal.first.tag": {
+    "message": "Start her"
+  },
+  "goal.first.title": {
+    "message": "Jeg setter opp min første drone"
+  },
+  "goal.first.body": {
+    "message": "Installer UAVcast-Pro på følgedatamaskinen, koble til flykontrolleren og få direkte video i bakkestasjonen."
+  },
+  "goal.first.quick": {
+    "message": "Hurtigstart"
+  },
+  "goal.first.mp": {
+    "message": "Video i Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Video i QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Legg til bakkestasjonen"
+  },
+  "goal.first.license": {
+    "message": "Aktiver lisensen din"
+  },
+  "goal.first.hw": {
+    "message": "Krav til maskinvare"
+  },
+  "goal.fleet.tag": {
+    "message": "Eiere og administratorer"
+  },
+  "goal.fleet.title": {
+    "message": "Jeg administrerer en flåte"
+  },
+  "goal.fleet.body": {
+    "message": "Samle droner, bakkestasjoner og lisenser i én organisasjon, følg hver flyging på et direkte kart og gi teamet ditt riktig tilgang."
+  },
+  "goal.fleet.org": {
+    "message": "Opprett en organisasjon"
+  },
+  "goal.fleet.pair": {
+    "message": "Par en drone med en kode"
+  },
+  "goal.fleet.team": {
+    "message": "Roller: Eier, Administrator og Leser"
+  },
+  "goal.fleet.overview": {
+    "message": "Oversikt over Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Jeg integrerer via API"
+  },
+  "goal.api.body": {
+    "message": "Send egne sensorverdier inn i MAVLink-strømmen, motta videoen i egen programvare og send telemetri videre til flere verktøy."
+  },
+  "goal.api.injectors": {
+    "message": "Telemetriinjektorer (HTTP, UDP, seriell)"
+  },
+  "goal.api.video": {
+    "message": "Motta video med GStreamer på Windows"
+  },
+  "goal.api.ports": {
+    "message": "Porter og protokoller"
+  },
+  "goal.api.streams": {
+    "message": "Dashbord for datastrømmer"
+  },
+  "goal.broken.tag": {
+    "message": "Start fra symptomet"
+  },
+  "goal.broken.title": {
+    "message": "Noe fungerer ikke"
+  },
+  "goal.broken.body": {
+    "message": "Hver løsning lister opp kontrollene i den rekkefølgen som løser de fleste tilfeller, med innstillingen du skal se på."
+  },
+  "goal.broken.video": {
+    "message": "Ingen video i bakkestasjonen"
+  },
+  "goal.broken.hb": {
+    "message": "Ingen MAVLink-heartbeat"
+  },
+  "goal.broken.logs": {
+    "message": "Samle logger til support"
+  },
+  "goal.broken.all": {
+    "message": "All feilsøking"
+  },
+  "feat.video": {
+    "message": "Videostrømming"
+  },
+  "feat.video.desc": {
+    "message": "H.264 over UDP, to kameraer, opptak"
+  },
+  "feat.gcs": {
+    "message": "Telemetri og GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl og flere"
+  },
+  "feat.modem": {
+    "message": "Mobilmodemer"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink- og stick-modemer, automatisk APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Nå dronen uten portvideresending"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Centimeterposisjonering over mobilforbindelsen"
+  },
+  "feat.inj": {
+    "message": "Injektorer"
+  },
+  "feat.inj.desc": {
+    "message": "Sensorene dine som egne MAVLink-verdier"
+  },
+  "pl.u.install": {
+    "message": "Installasjon"
+  },
+  "pl.u.camera": {
+    "message": "Videostrømming"
+  },
+  "pl.u.modem": {
+    "message": "Mobilmodemer"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Sett opp organisasjonen din"
+  },
+  "pl.f.pair": {
+    "message": "Par din første UAV"
+  },
+  "pl.f.map": {
+    "message": "Direkte kart og telemetri"
+  },
+  "pl.f.team": {
+    "message": "Medlemmer og roller"
+  },
+  "start.quick.meta": {
+    "message": "Veiledning · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Hurtigstart"
+  },
+  "start.quick.desc": {
+    "message": "Fra et tomt SD-kort til direkte video og telemetri i bakkestasjonen."
+  },
+  "start.quick.step0": {
+    "message": "Flash et 64-bit operativsystem"
+  },
+  "start.quick.step1": {
+    "message": "Kjør installasjonsprogrammet"
+  },
+  "start.quick.step2": {
+    "message": "Koble til flykontrolleren"
+  },
+  "start.quick.step3": {
+    "message": "Legg til bakkestasjonen"
+  },
+  "start.hw.meta": {
+    "message": "Referanse"
+  },
+  "start.hw.title": {
+    "message": "Krav til maskinvare"
+  },
+  "start.hw.desc": {
+    "message": "Følgedatamaskiner, flykontrollere, kameraer og modemer. Sjekk dette før du kjøper deler."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Enhver arm64- eller amd64-Linux-datamaskin"
+  },
+  "start.hw.b2": {
+    "message": "Enhver MAVLink-flykontroller (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB- og HiLink-LTE-modemer"
+  },
+  "start.license.meta": {
+    "message": "Lisensiering"
+  },
+  "start.license.title": {
+    "message": "Aktiver lisensen din"
+  },
+  "start.license.desc": {
+    "message": "Aktiver en nøkkel på en enhet, flytt den til ny maskinvare og se hvordan enhetsplasser fungerer."
+  },
+  "start.license.step0": {
+    "message": "Kjøp en nøkkel i UAVmatrix-butikken"
+  },
+  "start.license.step1": {
+    "message": "Åpne App › Lisensadministrasjon"
+  },
+  "start.license.step2": {
+    "message": "Skriv inn nøkkelen når du er på nett"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetri og video"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetri på UDP 14550 og GStreamer-videokilden for HUD-et."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetri og video"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetri og H.264-video på UDP 5600, på PC og Android."
+  },
+  "pop.gstwin": {
+    "message": "Motta video med GStreamer på Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "Installer riktig GStreamer-versjon og spill av strømmen fra dronen."
+  },
+  "pop.4g": {
+    "message": "Fly utenfor synsrekkevidde over 4G"
+  },
+  "pop.4g.desc": {
+    "message": "Modem, VPN fra Fleet Manager, telemetri og video til QGroundControl eller Mission Planner."
+  },
+  "pop.pair": {
+    "message": "Par en drone med Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "Skriv inn den 8-sifrede koden som UAVcast-Pro viser, i Fleet Manager."
+  },
+  "pop.modem": {
+    "message": "Sett opp en mobilmodem"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink- eller stick-modem, APN og automatisk tilkobling."
+  },
+  "pop.gcs": {
+    "message": "Koble til Mission Planner eller QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetri på UDP 14550 og video på UDP 5600 til hver bakkestasjon."
+  },
+  "pop.rtk": {
+    "message": "RTK over 4G med en NTRIP-caster"
+  },
+  "pop.rtk.desc": {
+    "message": "RTCM3-korreksjoner fra en caster til flykontrolleren for RTK fast."
+  },
+  "pop.bind": {
+    "message": "Strømbindinger og portoppsett"
+  },
+  "pop.bind.desc": {
+    "message": "Hvordan flere droner deler én bakkestasjon."
+  },
+  "pop.rec": {
+    "message": "Ta opp flyginger og gå gjennom dem"
+  },
+  "pop.rec.desc": {
+    "message": "Video og telemetri på dronen, spilt av på én tidslinje."
+  },
+  "pop.ts": {
+    "message": "Fjerntilgang med Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Nå dronen i tailnettet ditt over LTE, uten portvideresending."
+  },
+  "pop.multi": {
+    "message": "Send til flere bakkestasjoner"
+  },
+  "pop.multi.desc": {
+    "message": "Pilot, nyttelastoperatør og observatører på én drone."
+  },
+  "pop.onboard": {
+    "message": "Legg inn en flåte i Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Lisenser, navngiving, paring, VPN og strømbindinger for mange droner."
+  },
+  "ts.video": {
+    "message": "Ingen video i QGroundControl eller Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Ingen MAVLink-heartbeat fra flykontrolleren"
+  },
+  "ts.telemetry": {
+    "message": "Ingen telemetri i bakkestasjonen"
+  },
+  "ts.license": {
+    "message": "Lisensnøkkelen aktiveres ikke"
+  },
+  "ts.modem": {
+    "message": "Modemet kobler seg til, men får ikke internett"
+  },
+  "ts.web": {
+    "message": "Nettgrensesnittet åpnes ikke"
+  },
+  "ts.offline": {
+    "message": "Dronen viser Frakoblet i Fleet Manager"
+  },
+  "ts.power": {
+    "message": "For lav spenning og strupping"
+  },
+  "recent.2026-11-24": {
+    "message": "Lisenser kjøpt med en annen e-postadresse kan knyttes til kontoen din."
+  },
+  "recent.2026-11-21": {
+    "message": "Kamerarettelser: ingen mer “Insufficient permissions”, og video fortsetter å gå når den direkte forhåndsvisningen er av."
+  },
+  "recent.2026-11-16": {
+    "message": "Kameraopptak, lagringshåndtering og avspilleren for flygjennomgang."
+  },
+  "recent.2026-11-09": {
+    "message": "Kameralyd over Opus og raskere NTRIP/RTK-gjenoppretting etter et brudd i forbindelsen."
+  },
+  "area.getStarted": {
+    "message": "Kom i gang"
+  },
+  "area.getStarted.blurb": {
+    "message": "Installer, aktiver og fly for første gang"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Programvare for følgedatamaskinen på dronen"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Droner, bakkestasjoner og personer på ett sted"
+  },
+  "area.guides": {
+    "message": "Veiledninger"
+  },
+  "area.guides.blurb": {
+    "message": "Trinnvise veiledninger for oppgaver"
+  },
+  "area.troubleshooting": {
+    "message": "Feilsøking"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Start fra symptomet"
+  },
+  "area.reference": {
+    "message": "Referanse"
+  },
+  "area.reference.blurb": {
+    "message": "Porter, innstillinger, støttet maskinvare"
+  },
+  "nav.getStarted": {
+    "message": "Kom i gang"
+  },
+  "nav.guides": {
+    "message": "Veiledninger"
+  },
+  "nav.troubleshooting": {
+    "message": "Feilsøking"
+  },
+  "nav.reference": {
+    "message": "Referanse"
+  },
+  "nav.changelog": {
+    "message": "Endringslogg"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Programvare for følgedatamaskinen på dronen"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Droner, lisenser og personer på ett sted"
+  },
+  "product.all": {
+    "message": "All dokumentasjon"
+  },
+  "product.all.sub": {
+    "message": "Startside, veiledninger og referanse"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Gratis bakkestasjon for Windows, macOS og Linux"
+  },
+  "product.fleetApp": {
+    "message": "Åpne Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Logg inn i organisasjonen din"
+  },
+  "buy.license": {
+    "message": "Kjøp en lisens"
+  },
+  "home.mavcraft.download": {
+    "message": "Last ned for Windows, macOS og Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "Sammenlign med Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "Kildekode på GitHub"
+  },
+  "home.chip": {
+    "message": "UAVmatrix-dokumentasjon · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Sett opp, fly og administrer."
+  },
+  "home.titleLine2": {
+    "message": "Finn svaret raskt."
+  },
+  "home.subApps": {
+    "message": "Veiledninger og referanse for hver UAVmatrix-app, fra første oppstart til en flåte som strømmer direkte video og telemetri over 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Søk i veiledninger, innstillinger og feilmeldinger"
+  },
+  "home.popular": {
+    "message": "Populært:"
+  },
+  "home.uavcast.kicker": {
+    "message": "På dronen"
+  },
+  "home.uavcast.short": {
+    "message": "4G/5G-forbindelse, to direkte kameraer og MAVLink-telemetri fra en Raspberry Pi eller Jetson på dronen."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "Flykart i UAVcast-Pro med to direkte kameraer"
+  },
+  "home.mavcraft.kicker": {
+    "message": "På datamaskinen din"
+  },
+  "home.mavcraft.free": {
+    "message": "Gratis · åpen kildekode"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alfa"
+  },
+  "home.mavcraft.short": {
+    "message": "En moderne bakkestasjon for ArduPilot- og PX4-droner. Kobler seg direkte til UAVcast-Pro, uten VPN å sette opp."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS koblet til UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "I nettleseren"
+  },
+  "home.fleet.short": {
+    "message": "Droner, bakkestasjoner og personer i én organisasjon, med hver flyging på et direkte kart."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Direkte kart i Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "Start med målet ditt"
+  },
+  "home.goals.title": {
+    "message": "Velg veien som passer til det du gjør"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Bla etter funksjon"
+  },
+  "home.start.kicker": {
+    "message": "Start her"
+  },
+  "home.start.title": {
+    "message": "Ny med UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "Populære artikler"
+  },
+  "home.popular.filter": {
+    "message": "Filtrer artikler"
+  },
+  "home.popular.all": {
+    "message": "Alle"
+  },
+  "home.popular.allGuides": {
+    "message": "Alle veiledninger"
+  },
+  "home.trouble.title": {
+    "message": "Noe fungerer ikke?"
+  },
+  "home.trouble.all": {
+    "message": "Alle løsninger"
+  },
+  "home.trouble.foot": {
+    "message": "Kontakter du support? Legg ved logg-arkivet fra {path} i UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "App › Logging"
+  },
+  "home.trouble.how": {
+    "message": "Hvordan"
+  },
+  "home.copy": {
+    "message": "Kopier {value}"
+  },
+  "home.support.kicker": {
+    "message": "Kontakt support"
+  },
+  "home.support.title": {
+    "message": "Fortsatt fast? Snakk med folkene som bygger det."
+  },
+  "home.support.body": {
+    "message": "Support håndteres av utviklerne av UAVcast-Pro. Oppgi UAVcast-Pro-versjonen din og logg-arkivet, så kan vi vanligvis svare i ett svar."
+  },
+  "home.support.email": {
+    "message": "E-post"
+  },
+  "home.support.emailBody": {
+    "message": "Lisens-, installasjons- og flyproblemer. Legg ved loggfilene dine."
+  },
+  "home.support.discord": {
+    "message": "Discord-fellesskap"
+  },
+  "home.support.discordBody": {
+    "message": "Spør andre piloter, del oppsett og få nyheter om utgivelser først."
+  },
+  "home.support.join": {
+    "message": "Bli med på serveren"
+  },
+  "home.support.fm": {
+    "message": "I Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "Eiere og administratorer får hjelp av FleetBot og supportsaker i appen."
+  },
+  "home.support.fmLink": {
+    "message": "Støtte for Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Nylige endringer"
+  },
+  "home.recent.all": {
+    "message": "Hele endringsloggen"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix-dokumentasjon: UAVcast-Pro, MavCraft GCS og Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Installer UAVcast-Pro, send dronevideo og MAVLink-telemetri over 4G/LTE til Mission Planner eller QGroundControl, og administrer flåten din med UAVmatrix Fleet Manager."
+  },
+  "searchPage.title": {
+    "message": "Søk i dokumentasjonen"
+  },
+  "search.placeholder": {
+    "message": "Søk i veiledninger, innstillinger og feilmeldinger"
+  },
+  "search.dialog": {
+    "message": "Søk i dokumentasjonen"
+  },
+  "search.all": {
+    "message": "Alle"
+  },
+  "search.noIndex": {
+    "message": "Søkeindeksen lages av produksjonsbygget. Kjør npm run build, og deretter npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} treff for “{q}”"
+  },
+  "searchPage.metaTitle": {
+    "message": "Søk"
+  },
+  "searchPage.metaDescription": {
+    "message": "Søk i UAVmatrix-dokumentasjonen."
+  },
+  "home.schematic": {
+    "message": "Slik flyter dataene: UAVcast-Pro på følgedatamaskinen sender status til Fleet Manager over MQTT med TLS på port 8883, og video og MAVLink-telemetri til bakkestasjonen på UDP-portene 5600 og 14550, direkte eller over en WireGuard-VPN."
+  },
+  "home.schematic.aircraft": {
+    "message": "FARTØY"
+  },
+  "home.schematic.companion": {
+    "message": "Følgedatamaskin"
+  },
+  "home.schematic.modem": {
+    "message": "LTE-modem · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "SKY"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Status, posisjon, lisenser"
+  },
+  "home.schematic.ground": {
+    "message": "BAKKE"
+  },
+  "home.schematic.gcs": {
+    "message": "Bakkestasjon"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Direkte, eller over en WireGuard-VPN"
+  },
+  "home.schematic.link": {
+    "message": "FORBINDELSE · MOBIL / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Temp"
+  },
+  "home.mini.uplink": {
+    "message": "Opplink · siste 60 s"
+  },
+  "home.mini.armed": {
+    "message": "ARMERT"
+  },
+  "home.mini.online": {
+    "message": "PÅ NETT"
+  },
+  "home.mini.ago": {
+    "message": "for 4 t siden"
+  },
+  "search.other": {
+    "message": "Annet"
+  },
+  "search.close": {
+    "message": "Lukk søk"
+  },
+  "search.scope": {
+    "message": "Begrens treff til"
+  },
+  "search.recent": {
+    "message": "Nylig"
+  },
+  "search.try": {
+    "message": "Prøv"
+  },
+  "search.none": {
+    "message": "Ingen treff for “{q}”."
+  },
+  "search.noneHint": {
+    "message": "Prøv navnet på en innstilling eller den eksakte feilmeldingen, eller spør på Discord."
+  },
+  "search.loading": {
+    "message": "Laster søkeindeks…"
+  },
+  "search.navigate": {
+    "message": "for å navigere"
+  },
+  "search.open": {
+    "message": "for å åpne"
+  },
+  "search.toClose": {
+    "message": "for å lukke"
+  },
+  "search.offline": {
+    "message": "frakoblet indeks"
+  },
+  "shot.close": {
+    "message": "Lukk"
+  },
+  "shot.placeholder": {
+    "message": "Plassholder for skjermbilde: {id}"
+  },
+  "shot.soon": {
+    "message": "Skjermbilde kommer snart"
+  },
+  "shot.enlarge": {
+    "message": "Forstørr skjermbilde: {alt}"
+  },
+  "symptom.check": {
+    "message": "Kontroll {n}"
+  },
+  "symptom.step": {
+    "message": "Steg {n}"
+  },
+  "symptom.go": {
+    "message": "Gå"
+  },
+  "symptom.see": {
+    "message": "Det du ser"
+  },
+  "symptom.cause": {
+    "message": "Sannsynlig årsak"
+  },
+  "symptom.start": {
+    "message": "Start på"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Illustrasjon av Mission Planner: øverst til høyre er forbindelsestypen satt til UDP, og knappen Connect, og så en dialog som ber om lytteporten, med 14550 skrevet inn."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Illustrasjon av Mission Planner: høyreklikkmeny på HUD-et med Video uthevet, og undermenyen Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Illustrasjon av QGroundControl-programinnstillinger: videosiden med Source satt til UDP h.264 Video Stream, UDP-adressen 0.0.0.0:5600 og Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Illustrasjon av YouTube Studio: 1 knappen Create øverst til høyre med Go live i menyen, 2 Stream i menyen til venstre, 3 feltet Stream key med en Copy-knapp ved siden av."
+  },
+  "sketch.tag": {
+    "message": "Illustrasjon"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft på GitHub"
+  },
+  "footer.store": {
+    "message": "UAVmatrix-butikken"
+  },
+  "footer.install": {
+    "message": "Installer UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Hurtigstart"
+  },
+  "footer.guides": {
+    "message": "Veiledninger"
+  },
+  "footer.troubleshooting": {
+    "message": "Feilsøking"
+  },
+  "footer.reference": {
+    "message": "Referanse"
+  },
+  "footer.changelog": {
+    "message": "Endringslogg"
+  },
+  "footer.contact": {
+    "message": "Kontakt support"
+  },
+  "nav.brandDocs": {
+    "message": "Dokumentasjon"
+  },
+  "footer.taglineApps": {
+    "message": "Droneforbindelse for profesjonelle operatører: UAVcast-Pro på dronen, MavCraft GCS på datamaskinen og Fleet Manager i nettleseren."
+  },
+  "footer.products": {
+    "message": "Produkter"
+  },
+  "footer.resources": {
+    "message": "Ressurser"
+  },
+  "footer.community": {
+    "message": "Fellesskap"
+  },
+  "footer.language": {
+    "message": "Språk"
+  },
+  "nav.languageSoon": {
+    "message": "Snart"
+  },
+  "footer.privacy": {
+    "message": "Personvern"
+  },
+  "footer.terms": {
+    "message": "Vilkår"
+  },
+  "footer.source": {
+    "message": "Kildekode for dokumentasjonen på GitHub"
+  },
+  "search.button": {
+    "message": "Søk i dokumentasjonen…"
+  },
+  "toc.feedback": {
+    "message": "Gi tilbakemelding"
+  },
+  "theme.common.editThisPage": {
+    "message": "Rediger denne siden"
+  },
+  "toc.top": {
+    "message": "Tilbake til toppen"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "På denne siden"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Kopiert"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Kopier koden til utklippstavlen"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Kopiere"
+  },
+  "codeblock.code": {
+    "message": "Kode"
+  },
+  "doc.lastUpdated": {
+    "message": "Sist oppdatert {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Meld et problem"
+  },
+  "nav.homeAria": {
+    "message": "Startside for UAVmatrix-dokumentasjonen"
+  },
+  "product.menuLabel": {
+    "message": "Produkter"
+  },
+  "nav.language": {
+    "message": "Språk"
+  },
+  "nav.theme": {
+    "message": "Bytt mellom mørk og lys modus"
+  },
+  "nav.openMenu": {
+    "message": "Åpne navigasjon"
+  },
+  "nav.primary": {
+    "message": "Hoved"
+  },
+  "nav.installTitle": {
+    "message": "Installer UAVcast-Pro: installasjonskommandoen på én linje"
+  },
+  "nav.install": {
+    "message": "Installer"
+  },
+  "nav.buyTitle": {
+    "message": "Kjøp UAVcast-Pro i UAVmatrix-butikken"
+  },
+  "nav.buyNow": {
+    "message": "Kjøp nå"
+  },
+  "nav.signIn": {
+    "message": "Logg inn"
+  },
+  "notFound.kicker": {
+    "message": "Siden finnes ikke"
+  },
+  "theme.NotFound.title": {
+    "message": "Siden ble ikke funnet"
+  },
+  "theme.NotFound.p1": {
+    "message": "Vi kunne ikke finne det du lette etter."
+  },
+  "breadcrumbs.docs": {
+    "message": "Dokumentasjon"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Dokumenter sidefelt"
+  },
+  "sidebar.filter": {
+    "message": "Filtrer sider"
+  },
+  "sidebar.noMatch": {
+    "message": "Ingen sidetitler samsvarer. Prøv søk (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Lukk navigasjonslinjen"
+  },
+  "drawer.areas": {
+    "message": "Dokumentasjon"
+  },
+  "drawer.install": {
+    "message": "Installer UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Installasjonsveiledning"
+  },
+  "drawer.buy": {
+    "message": "Lisens"
+  },
+  "drawer.mavcraft": {
+    "message": "Hent MavCraft GCS, gratis"
+  },
+  "nav.openFleet": {
+    "message": "Åpne Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Tilbake til hovedmenyen"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Denne siden krasjet."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Rull tilbake til toppen"
+  },
+  "theme.blog.archive.title": {
+    "message": "Arkiv"
+  },
+  "theme.blog.archive.description": {
+    "message": "Arkiv"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Navigering av bloggliste"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Nyere innlegg"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Eldre innlegg"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Navigering på blogginnlegg"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Nyere innlegg"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Eldre innlegg"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Vis alle tagger"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "systemmodus"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "lys utseende"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "mørk utseende"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Bytt mellom mørk og lys utseende (nå {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Søkvei"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Dokumenter side"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Forrige"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Neste"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Ett dokument merket|{count} dokumenter merket"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} med \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Versjon: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Dette er uutgitt dokumentasjon for {siteTitle} {versionLabel} versjon."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Dette er dokumentasjon for {siteTitle} {versionLabel}, som ikke lenger vedlikeholdes aktivt."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "For oppdatert dokumentasjon, se {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "siste Versjon"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Direkte lenke til {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " den {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " av {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Sist oppdatert{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Versjoner"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Tagger:"
+  },
+  "theme.admonition.caution": {
+    "message": "forsiktig"
+  },
+  "theme.admonition.danger": {
+    "message": "fare"
+  },
+  "theme.admonition.info": {
+    "message": "info"
+  },
+  "theme.admonition.note": {
+    "message": "merknad"
+  },
+  "theme.admonition.tip": {
+    "message": "tips"
+  },
+  "theme.admonition.warning": {
+    "message": "advarsel"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Lukk"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Navigering av siste blogginnlegg"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Utvid sidepanelkategorien «{label}»"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Skjul sidepanelkategorien «{label}»"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(åpnes i ny fane)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Hoved"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Språk"
+  },
+  "theme.NotFound.p2": {
+    "message": "Kontakt eieren av nettstedet som koblet deg til den opprinnelige nettadressen og la dem få vite at koblingen deres er ødelagt."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Les mer"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Les mer om {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Ett min lesetid|{readingTime} min lesetid"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Slå tekstbryting av/på"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Hjemmeside"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Skjul sidepanelet"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Skjul sidefeltet"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Vis/skjul navigasjonslinjen"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Utvid nedtrekksmenyen"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Skjul nedtrekksmenyen"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Utvid sidefeltet"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Utvid sidefeltet"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Ett innlegg|{count} innlegg"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} merket med \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Forfattere"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Denne forfatteren har ikke skrevet noen innlegg ennå."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Uoppført side"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Denne siden er ikke oppført. Søkemotorer vil ikke indeksere den, og bare brukere som har en direkte lenke kan få tilgang til den."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Utkast-side"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Denne siden er et utkast. Den vises bare i utviklingsmodus og tas ikke med i produksjonsbygget."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 artikkel|{count} artikler"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Prøv på nytt"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Gå til hovedinnhold"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Tagger"
+  },
+  "nav.languageLabel": {
+    "message": "Språk · samme som UAVcast-Pro-appen"
+  },
+  "nav.languageFoot": {
+    "message": "Oversettelser er på vei. Produktgrensesnittet finnes allerede på alle disse språkene."
+  },
+  "nav.languageSearch": {
+    "message": "Søk etter språk"
+  },
+  "nav.languageNone": {
+    "message": "Fant ingen språk"
+  }
+}

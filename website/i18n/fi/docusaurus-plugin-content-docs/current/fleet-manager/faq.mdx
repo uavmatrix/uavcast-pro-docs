@@ -1,0 +1,88 @@
+---
+title: "Fleet Manager UKK - dronelaivaston hallinnan kysymykset"
+sidebar_label: "UKK"
+description: "Vastauksia yleisiin Fleet Manager -kysymyksiin: dronien määrä, lisenssit, VPN, maa-asemat, ArduPilot ja PX4, tietojen säilytys ja dronen siirtäminen."
+sidebar_position: 18
+---
+
+# Fleet Manager UKK
+
+### Mitä Fleet Managerin käyttö vaatii? {#what-do-i-need-to-use-fleet-manager}
+
+UAVmatrix-tili sekä dronet, joissa on UAVcast-Pro ja aktivoitu lisenssi. Jokaisen dronen lisenssin on omistettava organisaatiosi jäsen. Katso [Lisenssit ja laitepaikat](./licenses.mdx).
+
+### Maksaako Fleet Manager lisää? {#does-fleet-manager-cost-extra}
+
+Ei. Fleet Manager kuuluu UAVcast-Pro-lisenssiin. Erillistä tilausta ei ole, eikä tiimin jäsenistä peritä maksua.
+
+### Montako dronea voin hallita? {#how-many-drones-can-i-manage}
+
+Fleet Manager itse ei aseta rajaa. Jokainen drone tarvitsee oman UAVcast-Pro-lisenssiaktivointinsa, joten dronien määrä riippuu lisensseistäsi ja laitepaikoistasi.
+
+### Tarvitseeko tiimin jäsen lisenssin? {#do-team-members-need-a-license}
+
+Ei. Kutsu niin monta ylläpitäjää ja katselijaa kuin tarvitset. Katso [Kutsu tiimisi](./team/index.mdx).
+
+### Mitkä roolit ovat käytössä? {#which-roles-are-there}
+
+**Omistaja**, **Ylläpitäjä** ja **Katselija**. Roolia ”Jäsen” ei ole. Katso [Roolit ja oikeudet](./team/roles-and-permissions.mdx).
+
+### Mistä parituskoodi tulee? {#where-does-the-pairing-code-come-from}
+
+Dronelta. Avaa UAVcast-Prossa **Parven hallinta → Yhdistä Fleet Manageriin**. Siinä näkyy 8-numeroinen koodi, joka on voimassa 5 minuuttia. Kirjoita koodi Fleet Manageriin kohtaan **Parvi → Parita laite**. Katso [Lisää ensimmäinen drone](./pair-uav.mdx).
+
+### Toimiiko Fleet Manager 4G/LTE-verkossa? {#does-fleet-manager-work-over-4glte}
+
+Kyllä. Drone yhdistää Fleet Manageriin ulospäin TCP-portissa 8883, joten se toimii operaattorin NAT-verkon takana ilman julkista IP-osoitetta. Operaattori ei saa estää porttia 8883.
+
+### Tarvitsenko VPN:n? {#do-i-need-the-vpn}
+
+Vain, jos haluat lähettää videon ja telemetrian dronelta maa-asemille Fleet Managerin kautta. Kartta, telemetria, komennot, lentosuunnitelmat, pääte ja etäyhteys UAVcast-Proon toimivat kaikki ilman sitä. Katso [Verkko ja VPN](./network/index.mdx).
+
+### Voiko yksi maa-asema vastaanottaa useita dronia? {#can-one-ground-station-receive-several-drones}
+
+Kyllä. Jokainen [striimikytkentä](./network/stream-bindings.mdx) saa omat porttinsa maa-asemalta, ja niihin mahtuu toinen kamera sekä ääni. Ensimmäinen drone käyttää portteja 5600 / 14550.
+
+### Voinko jatkaa oman ZeroTier- tai Tailscale-verkon käyttöä? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Kyllä, jos et tarvitse Fleet Managerin striimikytkentöjä. Voit kieltäytyä VPN:stä paritettaessa. Jos hyväksyt, drone, joka on jo Tailscale-verkossa, siirretään organisaatiosi verkkoon. ZeroTier-verkossa oleva drone säilyttää ZeroTier-verkkonsa ja liittyy organisaation verkkoon sen rinnalle. ZeroTier-yhteys katkaistaan vain, kun poistat dronen parituksen.
+
+### Toimiiko se ArduPilotin ja PX4:n kanssa? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager toimii kaikkien MAVLink-lentokontrollerien kanssa, joihin UAVcast-Pro puhuu, ArduPilotin tai PX4:n. Elävä kartta, telemetria, tila, pääte ja striimikytkennät ovat samat. Lentotilojen säätimet käyttävät Copterin, Planen, Roverin ja Subin ArduPilot-tiloja, ja lentosuunnitelmien komentolista noudattaa ArduPilotin nimityksiä. Siksi PX4:llä vaihdat tilat ja suunnittelet lentosuunnitelmat maa-aseman kautta.
+
+### Voinko lentää dronea pelkällä Fleet Managerilla? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+Fleet Manager voi vaihtaa lentotiloja, armata dronen sekä käynnistää, keskeyttää ja lopettaa lentosuunnitelmia. Sitä ei ole tehty manuaaliseen tikkuohjaukseen. Pidä lentäjä aina hallinnassa maa-aseman tai kaukosäätimen kanssa ja noudata paikallisia määräyksiä.
+
+### Kuinka kauan lentohistoria säilytetään? {#how-long-is-flight-history-kept}
+
+Oletuksena enintään 1 vuosi. Omistajat ja ylläpitäjät voivat lyhentää sen 7, 14, 30, 60 tai 90 päivään tai 6 kuukauteen. Katso [Lentohistoria](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Voinko viedä lentolokit? {#can-i-export-flight-logs}
+
+Ei tällä hetkellä. Fleet Manager toistaa lennot kartalla, mutta se ei vie tiedostoja eikä tallenna `.tlog`-tiedostoja, DataFlash-lokeja tai videota.
+
+### Lähettääkö Fleet Manager hälytyksiä sähköpostilla? {#does-fleet-manager-send-alerts-by-email}
+
+Ei vielä. Tila näkyy reaaliajassa kartalla, parvilistassa ja dronien sivuilla. Katso [Tilamerkit ja ilmoitukset](./alerts-and-status.mdx).
+
+### Mitä tapahtuu, kun drone menettää yhteytensä? {#what-happens-when-a-drone-loses-its-connection}
+
+20 sekunnin datattomuuden jälkeen drone näkyy **OFFLINE**-tilassa, ja se yhdistyy uudelleen itsestään, kun yhteys palaa. Lentokontrollerin omat failsafet päättävät, mitä kone tekee. Fleet Manager ei anna yhteyden katketessa mitään komentoja.
+
+### Miten siirrän dronen toiseen organisaatioon? {#how-do-i-move-a-drone-to-another-organization}
+
+Poista drone nykyisestä organisaatiosta (tämä poistaa sen historian siellä) ja parita se sitten uuteen organisaatioon. Katso [Poista tai siirrä drone](./fleet/remove-or-transfer.mdx).
+
+### Ostin lisenssit toisella sähköpostilla. Mitä nyt? {#i-bought-licenses-with-a-different-email-what-now}
+
+Kutsu se sähköposti organisaatioon, tai pyydä tukea lisäämään se tilillesi ylimääräiseksi lisenssisähköpostiksi. Katso [Toisella sähköpostilla ostetut lisenssit](./licenses.mdx#licenses-bought-with-another-email).
+
+### Onko mobiilisovellusta? {#is-there-a-mobile-app}
+
+Selaimessa on puhelimelle sopiva [kevyt näkymä](./lite-view.mdx).
+
+### Ovatko tietoni turvassa? {#is-my-data-safe}
+
+Jokaisella dronella on oma TLS-asiakasvarmenteensa, jokaisella organisaatiolla on oma salattu VPN:nsä, ja roolit valvotaan palvelimella. Katso [Tietoturva ja yksityisyys](./security.mdx).

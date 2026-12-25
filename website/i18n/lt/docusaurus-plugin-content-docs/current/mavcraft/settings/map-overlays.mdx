@@ -1,0 +1,139 @@
+---
+title: "Žemėlapio perdangos MavCraft GCS: oro erdvė, orai, ADS-B eismas ir žymos"
+description: "Rodykite oro erdvę, oro uostus, lietaus radarą, vėją ir oro eismą MavCraft GCS žemėlapyje, gaukite nemokamą openAIP raktą ir pasirinkite žymas, krypčių linijas bei planavimo numatytąsias reikšmes."
+sidebar_position: 8
+sidebar_label: "Žemėlapio perdangos"
+---
+
+# Žemėlapio perdangos
+
+Šiuose skyriuose skirtuke **Žemėlapis** pasirenkama, kas piešiama ant žemėlapio. Patį žemėlapį žr. [Žemėlapis](./map.mdx).
+
+## Oro erdvė ir oro uostai {#airspace}
+
+<Showcase image="/img/mavcraft/settings/map-airspace.webp" alt="Skyrius Oro erdvė ir oro uostai: Oro erdvė įjungta, tipai Draudžiama, Ribojama, Pavojinga, Kontroliuojama ir Kita, slėpti virš 1500 m, užpildymas, misijos patikra ir laukas openAIP raktui">
+
+Oro erdvei reikia nemokamo openAIP rakto:
+
+1. Susikurkite paskyrą [openaip.net](https://www.openaip.net) ir prisijunkite.
+2. Atidarykite savo profilį ir eikite į **API clients**.
+3. Sukurkite klientą ir nukopijuokite jo **API key**.
+4. Įklijuokite jį į **openAIP raktas** ir spustelėkite **Įrašyti**.
+
+Tada pasirinkite, kurių tipų rodyti, ir slėpkite oro erdvę, prasidedančią aukštai virš jūsų, naudodami **Slėpti virš**. **Misijos patikra** Plane įspėja, kai maršrutas kerta oro erdvę arba artėja prie oro uosto.
+
+</Showcase>
+
+- **Siųsti, kai žemėlapis juda** įkelia oro erdvę rodomoms šalims ir ją išsaugo skrydžiui be interneto.
+- **OpenAir failai** importuoja failą iš jūsų aviacijos institucijos ar klubo. Raktas nereikalingas.
+- **Oro uostai**, **Sraigtasparnių aikštelės** ir **Zona aplink oro uostus** raktų nereikia. Vieną kartą spustelėkite **Atnaujinti**, kad atsisiųstumėte oro uostų sąrašą.
+
+:::warning
+Tai skirta tik planavimui. Prieš skrydį visada patikrinkite oficialius žemėlapius ir NOTAM.
+:::
+
+## Orai {#weather}
+
+<Showcase image="/img/mavcraft/settings/map-weather-radar.webp" alt="Pirmoji Orų skyriaus dalis: lietaus radaras su šaltiniu, nepermatomumu ir animacija, bei vėjas su aukščiu, stiliumi, tankiu, orų juosta ir prognoze" reverse>
+
+- **Rodyti lietaus radarą:** paskutinių dviejų valandų lietus, rodomas judančiu vaizdu. **Radaro šaltinis** taip pat gali būti NEXRAD JAV arba jūsų pačių adresas.
+- **Rodyti vėją:** vėjas rodomas judančiomis linijomis ar rodyklėmis. **Aukštis: Auto** seka jūsų aparatą.
+- **Oro juosta žemėlapyje:** laiko ir aukščio slankikliai tiesiai žemėlapyje.
+- **Prognozė:** vėjas iki 12 valandų į priekį.
+
+</Showcase>
+
+<Showcase image="/img/mavcraft/settings/map-weather-limits.webp" alt="Antroji Orų skyriaus dalis: pakilimo vietos apžvalgos vieta, mygtukas Atidaryti apžvalgą, Pridėti orų valdiklį ir Mano ribos vėjui, gūsiams, lietui, perkūnijai, temperatūrai ir Kp indeksui">
+
+**Atidaryti apžvalgą** rodo orus jūsų pakilimo vietoje valandą po valandos ir pagal **Mano ribos** palyginimą sako **Galima**, **Atsargiai** arba **Negalima**. Ribas nustatykite pagal savo drono instrukciją.
+
+Vėjo žemėlapiai nemokami nekomerciniam naudojimui. Komerciniai naudotojai skyriaus apačioje įveda savo [Open-Meteo](https://open-meteo.com/en/pricing) raktą.
+
+</Showcase>
+
+## Įskiepio sluoksniai {#plugin-layers}
+
+Įskiepiai gali pridėti savo žemėlapio sluoksnių, pavyzdžiui, NOTAM ar laivų eismo. Įdiegę įskiepį, čia matysite jo sluoksnius, kiekvieną su jungikliu. Žr. [Įskiepiai](../plugins/index.mdx).
+
+## Telemetrijos juosta {#telemetry-strip}
+
+<Showcase image="/img/mavcraft/settings/map-tele-strip.webp" alt="Skyrius Telemetrijos juosta: Rodyti skrydžio rodinyje įjungta, teksto dydis Įprastas ir langelis kiekvienai reikšmei" reverse>
+
+Nedidelė kortelė skrydžio rodinyje su svarbiausiais skaičiais. Pasirinkite teksto dydį ir pažymėkite reikšmes, kurių norite.
+
+</Showcase>
+
+## Krypčių linijos {#direction-lines}
+
+<Showcase image="/img/mavcraft/settings/map-lines.webp" alt="Skyrius Krypčių linijos: jungikliai kursui, nav, maršruto taškui, keliui ir posūkiui su spalvomis, linijos ilgis, vėjo rodyklė, detalės užvedus pelę, aparato piktograma ir piktogramos dydis">
+
+Spalvotos linijos rodo, kur nukreiptas aparatas ir kur jis skrenda. **Rodyti legendą** ant žemėlapio uždeda linijų pavadinimus.
+
+Šiame skyriuje taip pat yra **Vėjo rodyklė**, kliūtys iš **artumo** jutiklių, detalės, kurias matote užvedę pelę ant aparato, ir aparato piktogramos dydis bei išvaizda.
+
+</Showcase>
+
+| Linija | Spalva | Rodo |
+| --- | --- | --- |
+| Kursas | Raudona | Kur nukreiptas nosis |
+| Nav | Žalia | Kursas, kurio nori autopilotas |
+| Maršruto taškas | Oranžinė | Kryptis į dabartinį maršruto tašką |
+| Kelias | Juoda | Kur aparatas iš tikrųjų juda |
+| Posūkis | Žydra | Kreivė, kuria jis skrenda dabar |
+
+## Aparatų žymos {#vehicle-labels}
+
+<Showcase image="/img/mavcraft/settings/map-vehicle-label.webp" alt="Skyrius Aparatų žymos: rodyti nustatyta į Parkas, pasirinkti Pavadinimas, Režimas, Aukštis ir Akumuliatorius, %" reverse>
+
+Žyma virš kiekvieno aparato. **Parkas** rodo žymas, kai aparatų yra daugiau nei vienas. Spustelėkite reikšmes, kurių norite žymoje. Čia taip pat rodomos jūsų pačių Lua skriptų reikšmės:
+
+```lua
+gcs:send_named_float("TANK", 7.5)
+```
+
+</Showcase>
+
+## ADS-B eismas {#ads-b-traffic}
+
+<Showcase image="/img/mavcraft/settings/map-adsb.webp" alt="Skyrius ADS-B eismas: Rodyti eismą įjungta, Rodyti demonstracinį eismą, pozyvinis ženklas ir aukštis, eismo šaltinis Tik aparatas">
+
+Rodo pilotuojamus orlaivius šalia jūsų. **Eismo šaltinis** nurodo, iš kur jie ateina:
+
+- **Tik aparatas:** ADS-B imtuvas ant drono.
+- **Vietinis imtuvas (SBS):** dump1090, readsb ar PiAware jūsų tinkle. Įveskite jo adresą ir prievadą, paprastai `30003`.
+- **Internetas:** nemokamas, bet kelias sekundes vėluoja ir turi spragų. Niekada nenaudokite jo, kad išvengtumėte susidūrimo.
+
+**Rodyti demonstracinį eismą** rodo išgalvotus orlaivius, kad pamatytumėte, kaip tai atrodo.
+
+</Showcase>
+
+### Planeriai ir artumo įspėjimai {#ogn}
+
+<Showcase image="/img/mavcraft/settings/map-ogn.webp" alt="Planeriai (OGN) su išjungta Rodyti planerius ir paraplanerius, ir artumo įspėjimų atstumai: įspėjimas, kai arčiau nei 1000 m ir 150 m vertikaliai, patarimas, kai arčiau nei 3000 m ir 300 m vertikaliai" reverse>
+
+- **Rodyti planerius ir paraplanerius:** prideda FLARM, FANET ir OGN sekiklius iš Open Glider Network per internetą.
+- **Įspėjimas, jei arčiau nei** ir **Patarimas, jei arčiau nei:** kaip arti turi būti orlaivis, šonu ir aukščiu, kad būtumėte įspėti. Taip pat gausite įspėjimą, jei jo kryptis per 30 sekundžių priartins jį taip arti.
+
+</Showcase>
+
+## Planavimas {#planning}
+
+<Showcase image="/img/mavcraft/settings/map-planning.webp" alt="Skyrius Planavimas: numatytasis aukštis 30 m, pakilimo aukštis 10 m, aukščio atskaita Santykinė, tikrinti aukštį išjungta, maršruto taško tipas Tiesus, laikymas, priėmimo spindulys ir skrydžio greitis">
+
+Pradinės reikšmės naujiems maršruto taškams [Plane](../plan.mdx). Jau turimi maršruto taškai nesikeičia.
+
+- **Aukščio atskaita:** nuo ko matuojamas aukštis: namų padėties, jūros lygio ar žemės po aparatu.
+- **Tikrinti aukštį:** naujų maršruto taškų aukštis išlieka toks pat virš žemės, net kalvose.
+- **Maršruto taško tipas:** **Tiesus** skrenda iš taško į tašką. **Splainas** skrenda sklandžia kreive (ArduCopter ir Rover).
+- **Priėmimo spindulys:** 0 reiškia aparato nustatymą.
+- **Skrydžio greitis (laikams):** naudojamas tik skrydžio trukmei apskaičiuoti.
+
+</Showcase>
+
+## Žymeklio informacija {#cursor-info}
+
+<Showcase image="/img/mavcraft/settings/map-cursor-info.webp" alt="Skyrius Žymeklio informacija: langelis Žymeklio informacija įjungtas, padėtis Žymeklis ir koordinatės Dešimtainės" reverse>
+
+Nedidelis langelis Plano žemėlapyje su padėtimi ir žemės aukščiu po pele bei atstumu nuo paskutinio maršruto taško ir nuo namų padėties. Jis gali sekti pelę arba likti kampe. **Koordinatės** gali būti dešimtainės, laipsniais, minutėmis ir sekundėmis arba MGRS.
+
+</Showcase>

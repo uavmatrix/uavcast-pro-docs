@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Beli UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Lihat paket dan harga"
+  },
+  "buy.boxAria": {
+    "message": "Beli lisensi UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager sudah termasuk dalam lisensi UAVcast-Pro. Setiap drone yang Anda pasangkan memerlukan satu lisensi."
+  },
+  "buy.activateText": {
+    "message": "Anda memerlukan lisensi UAVcast-Pro untuk mengaktifkan drone. Belilah satu di toko UAVmatrix."
+  },
+  "doc.aiPrompt": {
+    "message": "Baca {url} dan bantu saya. Saya memakai {product}."
+  },
+  "doc.readingTime": {
+    "message": "Baca {n} mnt"
+  },
+  "doc.copyPageTitle": {
+    "message": "Salin halaman ini sebagai Markdown, untuk catatan atau asisten AI"
+  },
+  "doc.copied": {
+    "message": "Tersalin"
+  },
+  "doc.copyFailed": {
+    "message": "Gagal menyalin"
+  },
+  "doc.copyPage": {
+    "message": "Salin halaman"
+  },
+  "doc.pageActions": {
+    "message": "Aksi halaman lainnya: salin, buka di asisten AI, lihat sebagai Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Salin halaman sebagai Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Untuk catatan atau asisten AI mana pun"
+  },
+  "doc.openChatGPT": {
+    "message": "Buka di ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Tanyakan tentang halaman ini ke ChatGPT"
+  },
+  "doc.openClaude": {
+    "message": "Buka di Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "Tanyakan tentang halaman ini ke Claude"
+  },
+  "doc.viewMarkdown": {
+    "message": "Lihat sebagai Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Versi teks biasa dari halaman ini"
+  },
+  "doc.edit": {
+    "message": "Sunting"
+  },
+  "feedback.question": {
+    "message": "Apakah halaman ini membantu?"
+  },
+  "feedback.yes": {
+    "message": "Ya"
+  },
+  "feedback.no": {
+    "message": "Tidak"
+  },
+  "feedback.thanks": {
+    "message": "Terima kasih telah memberi tahu kami."
+  },
+  "feedback.what": {
+    "message": "Apa yang kurang atau salah? Kami membaca setiap laporan."
+  },
+  "feedback.placeholder": {
+    "message": "Contoh: pengaturannya bernama lain di versi saya"
+  },
+  "feedback.send": {
+    "message": "Kirim umpan balik"
+  },
+  "feedback.or": {
+    "message": "atau"
+  },
+  "feedback.issue": {
+    "message": "buka isu GitHub"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "email dukungan"
+  },
+  "install.copied": {
+    "message": "Tersalin"
+  },
+  "install.copyAria": {
+    "message": "Salin perintah instalasi"
+  },
+  "install.copy": {
+    "message": "Salin"
+  },
+  "install.oneCommand": {
+    "message": "Instal dengan satu perintah"
+  },
+  "install.docNote": {
+    "message": "Jalankan di komputer pendamping (Raspberry Pi OS 64-bit, Debian, atau Ubuntu, dengan internet). Langkah di bawah menjelaskan apa yang dilakukannya dan cara menyiapkan perangkat."
+  },
+  "install.heroLabel": {
+    "message": "Instal UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Metode lain dan persyaratan"
+  },
+  "q.mp": {
+    "message": "Video di Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Video di QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer di Windows"
+  },
+  "q.pairing": {
+    "message": "Kode pemasangan"
+  },
+  "q.apn": {
+    "message": "Pengaturan APN"
+  },
+  "q.heartbeat": {
+    "message": "Tidak ada heartbeat MAVLink"
+  },
+  "goal.first.tag": {
+    "message": "Mulai di sini"
+  },
+  "goal.first.title": {
+    "message": "Saya sedang menyiapkan drone pertama"
+  },
+  "goal.first.body": {
+    "message": "Pasang UAVcast-Pro di komputer pendamping, sambungkan flight controller, dan dapatkan video langsung di stasiun darat Anda."
+  },
+  "goal.first.quick": {
+    "message": "Mulai cepat"
+  },
+  "goal.first.mp": {
+    "message": "Video di Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Video di QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Tambahkan stasiun darat Anda"
+  },
+  "goal.first.license": {
+    "message": "Aktifkan lisensi Anda"
+  },
+  "goal.first.hw": {
+    "message": "Persyaratan perangkat keras"
+  },
+  "goal.fleet.tag": {
+    "message": "Pemilik dan admin"
+  },
+  "goal.fleet.title": {
+    "message": "Saya mengelola armada"
+  },
+  "goal.fleet.body": {
+    "message": "Satukan drone, stasiun darat, dan lisensi dalam satu organisasi, pantau setiap penerbangan di peta langsung, dan berikan akses yang tepat kepada tim Anda."
+  },
+  "goal.fleet.org": {
+    "message": "Buat organisasi"
+  },
+  "goal.fleet.pair": {
+    "message": "Pasangkan drone dengan kode"
+  },
+  "goal.fleet.team": {
+    "message": "Peran Owner, Admin, dan Viewer"
+  },
+  "goal.fleet.overview": {
+    "message": "Ikhtisar Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Saya mengintegrasikan lewat API"
+  },
+  "goal.api.body": {
+    "message": "Kirim nilai sensor Anda sendiri ke stream MAVLink, terima video di perangkat lunak Anda sendiri, dan teruskan telemetri ke lebih banyak alat."
+  },
+  "goal.api.injectors": {
+    "message": "Injektor telemetri (HTTP, UDP, serial)"
+  },
+  "goal.api.video": {
+    "message": "Terima video dengan GStreamer di Windows"
+  },
+  "goal.api.ports": {
+    "message": "Port dan protokol"
+  },
+  "goal.api.streams": {
+    "message": "Dasbor Aliran Data"
+  },
+  "goal.broken.tag": {
+    "message": "Mulai dari gejalanya"
+  },
+  "goal.broken.title": {
+    "message": "Ada yang tidak berfungsi"
+  },
+  "goal.broken.body": {
+    "message": "Setiap perbaikan mencantumkan pemeriksaan dalam urutan yang menyelesaikan sebagian besar kasus, dengan pengaturan tepat yang perlu dilihat."
+  },
+  "goal.broken.video": {
+    "message": "Tidak ada video di stasiun darat"
+  },
+  "goal.broken.hb": {
+    "message": "Tidak ada heartbeat MAVLink"
+  },
+  "goal.broken.logs": {
+    "message": "Kumpulkan log untuk dukungan"
+  },
+  "goal.broken.all": {
+    "message": "Semua pemecahan masalah"
+  },
+  "feat.video": {
+    "message": "Streaming video"
+  },
+  "feat.video.desc": {
+    "message": "H.264 lewat UDP, dua kamera, perekaman"
+  },
+  "feat.gcs": {
+    "message": "Telemetri & GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl, dan lainnya"
+  },
+  "feat.modem": {
+    "message": "Modem seluler"
+  },
+  "feat.modem.desc": {
+    "message": "Modem HiLink dan stick, APN otomatis"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Jangkau drone tanpa port forwarding"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Posisi sentimeter lewat link seluler"
+  },
+  "feat.inj": {
+    "message": "Injektor"
+  },
+  "feat.inj.desc": {
+    "message": "Sensor Anda sebagai nilai MAVLink asli"
+  },
+  "pl.u.install": {
+    "message": "Instalasi"
+  },
+  "pl.u.camera": {
+    "message": "Streaming video"
+  },
+  "pl.u.modem": {
+    "message": "Modem seluler"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Siapkan organisasi Anda"
+  },
+  "pl.f.pair": {
+    "message": "Pasangkan UAV pertama Anda"
+  },
+  "pl.f.map": {
+    "message": "Peta langsung & telemetri"
+  },
+  "pl.f.team": {
+    "message": "Anggota & peran"
+  },
+  "start.quick.meta": {
+    "message": "Tutorial · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Mulai cepat"
+  },
+  "start.quick.desc": {
+    "message": "Dari kartu SD kosong sampai video dan telemetri langsung di stasiun darat Anda."
+  },
+  "start.quick.step0": {
+    "message": "Tulis OS 64-bit"
+  },
+  "start.quick.step1": {
+    "message": "Jalankan installer"
+  },
+  "start.quick.step2": {
+    "message": "Sambungkan flight controller"
+  },
+  "start.quick.step3": {
+    "message": "Tambahkan stasiun darat Anda"
+  },
+  "start.hw.meta": {
+    "message": "Referensi"
+  },
+  "start.hw.title": {
+    "message": "Persyaratan perangkat keras"
+  },
+  "start.hw.desc": {
+    "message": "Komputer pendamping, flight controller, kamera, dan modem. Periksa ini sebelum membeli suku cadang."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Komputer Linux arm64 atau amd64 apa pun"
+  },
+  "start.hw.b2": {
+    "message": "Flight controller MAVLink apa pun (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "Modem USB dan HiLink LTE"
+  },
+  "start.license.meta": {
+    "message": "Lisensi"
+  },
+  "start.license.title": {
+    "message": "Aktifkan lisensi Anda"
+  },
+  "start.license.desc": {
+    "message": "Aktifkan kunci di satu perangkat, pindahkan ke perangkat keras baru, dan lihat cara kerja slot perangkat."
+  },
+  "start.license.step0": {
+    "message": "Beli kunci di toko UAVmatrix"
+  },
+  "start.license.step1": {
+    "message": "Buka Aplikasi › Manajer lisensi"
+  },
+  "start.license.step2": {
+    "message": "Masukkan kunci saat online"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetri dan video"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetri di UDP 14550 dan sumber video GStreamer untuk HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetri dan video"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetri dan video H.264 di UDP 5600, di desktop dan Android."
+  },
+  "pop.gstwin": {
+    "message": "Terima video dengan GStreamer di Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "Pasang build GStreamer yang tepat dan putar stream dari drone."
+  },
+  "pop.4g": {
+    "message": "Terbang di luar jarak pandang lewat 4G"
+  },
+  "pop.4g.desc": {
+    "message": "Modem, VPN Fleet Manager, telemetri, dan video ke QGroundControl atau Mission Planner."
+  },
+  "pop.pair": {
+    "message": "Pasangkan drone dengan Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "Masukkan kode 8 digit yang ditampilkan UAVcast-Pro ke Fleet Manager."
+  },
+  "pop.modem": {
+    "message": "Siapkan modem seluler"
+  },
+  "pop.modem.desc": {
+    "message": "Modem HiLink atau stick, APN, dan koneksi otomatis."
+  },
+  "pop.gcs": {
+    "message": "Hubungkan Mission Planner atau QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetri di UDP 14550 dan video di UDP 5600 ke setiap stasiun darat."
+  },
+  "pop.rtk": {
+    "message": "RTK lewat 4G dengan caster NTRIP"
+  },
+  "pop.rtk.desc": {
+    "message": "Koreksi RTCM3 dari caster ke flight controller untuk RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "Binding stream dan penetapan port"
+  },
+  "pop.bind.desc": {
+    "message": "Cara beberapa drone berbagi satu stasiun darat."
+  },
+  "pop.rec": {
+    "message": "Rekam penerbangan dan tinjau ulang"
+  },
+  "pop.rec.desc": {
+    "message": "Video dan telemetri di drone, diputar ulang dalam satu lini waktu."
+  },
+  "pop.ts": {
+    "message": "Akses jarak jauh dengan Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Jangkau drone di tailnet Anda lewat LTE, tanpa port forwarding."
+  },
+  "pop.multi": {
+    "message": "Kirim ke beberapa stasiun darat"
+  },
+  "pop.multi.desc": {
+    "message": "Pilot, operator muatan, dan pengamat di satu drone."
+  },
+  "pop.onboard": {
+    "message": "Siapkan armada dengan Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Lisensi, penamaan, pemasangan, VPN, dan binding stream untuk banyak drone."
+  },
+  "ts.video": {
+    "message": "Tidak ada video di QGroundControl atau Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Tidak ada heartbeat MAVLink dari flight controller"
+  },
+  "ts.telemetry": {
+    "message": "Tidak ada telemetri di stasiun darat"
+  },
+  "ts.license": {
+    "message": "Kunci lisensi tidak bisa diaktifkan"
+  },
+  "ts.modem": {
+    "message": "Modem tersambung tetapi tidak ada internet"
+  },
+  "ts.web": {
+    "message": "Antarmuka web tidak bisa dibuka"
+  },
+  "ts.offline": {
+    "message": "Drone menampilkan Luring di Fleet Manager"
+  },
+  "ts.power": {
+    "message": "Undervoltage dan throttling"
+  },
+  "recent.2026-11-24": {
+    "message": "Lisensi yang dibeli dengan alamat e-mail lain bisa ditautkan ke akun Anda."
+  },
+  "recent.2026-11-21": {
+    "message": "Perbaikan kamera: tidak ada lagi “Izin tidak cukup”, dan video tetap berjalan saat pratinjau langsung mati."
+  },
+  "recent.2026-11-16": {
+    "message": "Perekaman kamera, pengelolaan penyimpanan, dan pemutar tinjauan penerbangan."
+  },
+  "recent.2026-11-09": {
+    "message": "Audio kamera lewat Opus dan pemulihan NTRIP/RTK yang lebih cepat setelah koneksi terputus."
+  },
+  "area.getStarted": {
+    "message": "Mulai"
+  },
+  "area.getStarted.blurb": {
+    "message": "Pasang, aktifkan, dan terbang untuk pertama kali"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Perangkat lunak untuk komputer pendamping drone"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Drone, stasiun darat, dan orang dalam satu tempat"
+  },
+  "area.guides": {
+    "message": "Panduan"
+  },
+  "area.guides.blurb": {
+    "message": "Panduan langkah demi langkah per tugas"
+  },
+  "area.troubleshooting": {
+    "message": "Pemecahan masalah"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Mulai dari gejalanya"
+  },
+  "area.reference": {
+    "message": "Referensi"
+  },
+  "area.reference.blurb": {
+    "message": "Port, pengaturan, perangkat keras yang didukung"
+  },
+  "nav.getStarted": {
+    "message": "Mulai"
+  },
+  "nav.guides": {
+    "message": "Panduan"
+  },
+  "nav.troubleshooting": {
+    "message": "Pemecahan masalah"
+  },
+  "nav.reference": {
+    "message": "Referensi"
+  },
+  "nav.changelog": {
+    "message": "Log perubahan"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Perangkat lunak untuk komputer pendamping drone"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Drone, lisensi, dan orang dalam satu tempat"
+  },
+  "product.all": {
+    "message": "Semua dokumentasi"
+  },
+  "product.all.sub": {
+    "message": "Halaman awal, panduan, dan referensi"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Stasiun darat gratis untuk Windows, macOS, dan Linux"
+  },
+  "product.fleetApp": {
+    "message": "Buka Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Masuk ke organisasi Anda"
+  },
+  "buy.license": {
+    "message": "Beli lisensi"
+  },
+  "home.mavcraft.download": {
+    "message": "Unduh untuk Windows, macOS, dan Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "Bandingkan dengan Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "Kode sumber di GitHub"
+  },
+  "home.chip": {
+    "message": "Dokumentasi UAVmatrix · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Pasang, terbangkan, dan kelola."
+  },
+  "home.titleLine2": {
+    "message": "Temukan jawaban dengan cepat."
+  },
+  "home.subApps": {
+    "message": "Panduan dan referensi untuk setiap aplikasi UAVmatrix, dari boot pertama sampai armada yang mengalirkan video dan telemetri langsung lewat 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Cari panduan, pengaturan, dan pesan galat"
+  },
+  "home.popular": {
+    "message": "Populer:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Di drone"
+  },
+  "home.uavcast.short": {
+    "message": "Link 4G/5G, dua kamera langsung, dan telemetri MAVLink dari Raspberry Pi atau Jetson di drone."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "Peta penerbangan UAVcast-Pro dengan dua kamera langsung"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Di komputer Anda"
+  },
+  "home.mavcraft.free": {
+    "message": "Gratis · open source"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alpha"
+  },
+  "home.mavcraft.short": {
+    "message": "Stasiun darat modern untuk drone ArduPilot dan PX4. Terhubung langsung ke UAVcast-Pro, tanpa perlu mengatur VPN."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS terhubung ke UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "Di browser"
+  },
+  "home.fleet.short": {
+    "message": "Drone, stasiun darat, dan orang dalam satu organisasi, dengan setiap penerbangan di peta langsung."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Peta langsung Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "Mulai dari tujuan Anda"
+  },
+  "home.goals.title": {
+    "message": "Pilih jalur yang sesuai dengan yang sedang Anda kerjakan"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Jelajahi per fitur"
+  },
+  "home.start.kicker": {
+    "message": "Mulai di sini"
+  },
+  "home.start.title": {
+    "message": "Baru mengenal UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "Artikel populer"
+  },
+  "home.popular.filter": {
+    "message": "Saring artikel"
+  },
+  "home.popular.all": {
+    "message": "Semua"
+  },
+  "home.popular.allGuides": {
+    "message": "Semua panduan"
+  },
+  "home.trouble.title": {
+    "message": "Ada yang tidak berfungsi?"
+  },
+  "home.trouble.all": {
+    "message": "Semua perbaikan"
+  },
+  "home.trouble.foot": {
+    "message": "Menghubungi dukungan? Lampirkan arsip log dari {path} di UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "Aplikasi › Logging"
+  },
+  "home.trouble.how": {
+    "message": "Caranya"
+  },
+  "home.copy": {
+    "message": "Salin {value}"
+  },
+  "home.support.kicker": {
+    "message": "Hubungi dukungan"
+  },
+  "home.support.title": {
+    "message": "Masih buntu? Bicaralah dengan orang-orang yang membuatnya."
+  },
+  "home.support.body": {
+    "message": "Dukungan ditangani oleh pengembang UAVcast-Pro. Sertakan versi UAVcast-Pro dan arsip log Anda, dan kami biasanya bisa menjawab dalam satu balasan."
+  },
+  "home.support.email": {
+    "message": "E-mail"
+  },
+  "home.support.emailBody": {
+    "message": "Masalah lisensi, instalasi, dan penerbangan. Lampirkan berkas log Anda."
+  },
+  "home.support.discord": {
+    "message": "Komunitas Discord"
+  },
+  "home.support.discordBody": {
+    "message": "Tanyakan kepada pilot lain, bagikan pengaturan, dan dapatkan kabar rilis lebih dulu."
+  },
+  "home.support.join": {
+    "message": "Bergabung ke server"
+  },
+  "home.support.fm": {
+    "message": "Di Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "Owner dan admin mendapat bantuan dari FleetBot dan tiket dukungan di dalam aplikasi."
+  },
+  "home.support.fmLink": {
+    "message": "Dukungan Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Perubahan terbaru"
+  },
+  "home.recent.all": {
+    "message": "Log perubahan lengkap"
+  },
+  "home.metaTitleApps": {
+    "message": "Dokumentasi UAVmatrix: dokumentasi UAVcast-Pro, MavCraft GCS, dan Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Pasang UAVcast-Pro, alirkan video drone dan telemetri MAVLink lewat 4G/LTE ke Mission Planner atau QGroundControl, dan kelola armada Anda dengan Fleet Manager UAVmatrix."
+  },
+  "searchPage.title": {
+    "message": "Cari di dokumentasi"
+  },
+  "search.placeholder": {
+    "message": "Cari panduan, pengaturan, dan pesan galat"
+  },
+  "search.dialog": {
+    "message": "Cari dokumentasi"
+  },
+  "search.all": {
+    "message": "Semua"
+  },
+  "search.noIndex": {
+    "message": "Indeks pencarian dibuat oleh build produksi. Jalankan npm run build, lalu npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} hasil untuk “{q}”"
+  },
+  "searchPage.metaTitle": {
+    "message": "Cari"
+  },
+  "searchPage.metaDescription": {
+    "message": "Cari di dokumentasi UAVmatrix."
+  },
+  "home.schematic": {
+    "message": "Alur data: UAVcast-Pro di komputer pendamping mengirim status ke Fleet Manager lewat MQTT dengan TLS di port 8883, dan video serta telemetri MAVLink ke stasiun darat di port UDP 5600 dan 14550, langsung atau lewat VPN WireGuard."
+  },
+  "home.schematic.aircraft": {
+    "message": "PESAWAT"
+  },
+  "home.schematic.companion": {
+    "message": "Komputer pendamping"
+  },
+  "home.schematic.modem": {
+    "message": "Modem LTE · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "CLOUD"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Status, posisi, lisensi"
+  },
+  "home.schematic.ground": {
+    "message": "DARAT"
+  },
+  "home.schematic.gcs": {
+    "message": "Stasiun darat"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Langsung, atau lewat VPN WireGuard"
+  },
+  "home.schematic.link": {
+    "message": "LINK · SELULER / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Suhu"
+  },
+  "home.mini.uplink": {
+    "message": "Uplink · 60 dtk terakhir"
+  },
+  "home.mini.armed": {
+    "message": "ARMED"
+  },
+  "home.mini.online": {
+    "message": "DARING"
+  },
+  "home.mini.ago": {
+    "message": "4 jam lalu"
+  },
+  "search.other": {
+    "message": "Lainnya"
+  },
+  "search.close": {
+    "message": "Tutup pencarian"
+  },
+  "search.scope": {
+    "message": "Batasi hasil ke"
+  },
+  "search.recent": {
+    "message": "Terbaru"
+  },
+  "search.try": {
+    "message": "Coba"
+  },
+  "search.none": {
+    "message": "Tidak ada hasil untuk “{q}”."
+  },
+  "search.noneHint": {
+    "message": "Coba nama pengaturan atau teks galat yang persis, atau tanyakan di Discord."
+  },
+  "search.loading": {
+    "message": "Memuat indeks pencarian…"
+  },
+  "search.navigate": {
+    "message": "untuk navigasi"
+  },
+  "search.open": {
+    "message": "untuk membuka"
+  },
+  "search.toClose": {
+    "message": "untuk menutup"
+  },
+  "search.offline": {
+    "message": "indeks luring"
+  },
+  "shot.close": {
+    "message": "Tutup"
+  },
+  "shot.placeholder": {
+    "message": "Tempat tangkapan layar: {id}"
+  },
+  "shot.soon": {
+    "message": "Tangkapan layar segera hadir"
+  },
+  "shot.enlarge": {
+    "message": "Perbesar tangkapan layar: {alt}"
+  },
+  "symptom.check": {
+    "message": "Pemeriksaan {n}"
+  },
+  "symptom.step": {
+    "message": "Langkah {n}"
+  },
+  "symptom.go": {
+    "message": "Buka"
+  },
+  "symptom.see": {
+    "message": "Yang Anda lihat"
+  },
+  "symptom.cause": {
+    "message": "Kemungkinan penyebab"
+  },
+  "symptom.start": {
+    "message": "Mulai di"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Ilustrasi Mission Planner: di pojok kanan atas, jenis koneksi diatur ke UDP dan tombol Connect, lalu dialog yang meminta port dengar dengan 14550 terisi."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Ilustrasi Mission Planner: menu klik kanan di HUD dengan Video disorot dan item submenunya Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Ilustrasi Application Settings QGroundControl: halaman Video dengan Source diatur ke UDP h.264 Video Stream, alamat UDP 0.0.0.0:5600, dan Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Ilustrasi YouTube Studio: 1 tombol Create di pojok kanan atas dengan Go live di menunya, 2 Stream di menu kiri, 3 kolom Stream key dengan tombol Copy di sebelahnya."
+  },
+  "sketch.tag": {
+    "message": "Ilustrasi"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft di GitHub"
+  },
+  "footer.store": {
+    "message": "Toko UAVmatrix"
+  },
+  "footer.install": {
+    "message": "Pasang UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Mulai cepat"
+  },
+  "footer.guides": {
+    "message": "Panduan"
+  },
+  "footer.troubleshooting": {
+    "message": "Pemecahan masalah"
+  },
+  "footer.reference": {
+    "message": "Referensi"
+  },
+  "footer.changelog": {
+    "message": "Log perubahan"
+  },
+  "footer.contact": {
+    "message": "Hubungi dukungan"
+  },
+  "nav.brandDocs": {
+    "message": "Dokumentasi"
+  },
+  "footer.taglineApps": {
+    "message": "Konektivitas drone untuk operator profesional: UAVcast-Pro di drone, MavCraft GCS di komputer Anda, dan Fleet Manager di browser."
+  },
+  "footer.products": {
+    "message": "Produk"
+  },
+  "footer.resources": {
+    "message": "Sumber daya"
+  },
+  "footer.community": {
+    "message": "Komunitas"
+  },
+  "footer.language": {
+    "message": "Bahasa"
+  },
+  "nav.languageSoon": {
+    "message": "Segera"
+  },
+  "footer.privacy": {
+    "message": "Privasi"
+  },
+  "footer.terms": {
+    "message": "Ketentuan"
+  },
+  "footer.source": {
+    "message": "Sumber dokumentasi di GitHub"
+  },
+  "search.button": {
+    "message": "Cari dokumentasi…"
+  },
+  "toc.feedback": {
+    "message": "Beri umpan balik"
+  },
+  "theme.common.editThisPage": {
+    "message": "Sunting halaman ini"
+  },
+  "toc.top": {
+    "message": "Kembali ke atas"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Pada halaman ini"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Disalin"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Salin kode ke papan klip"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Salin"
+  },
+  "codeblock.code": {
+    "message": "Kode"
+  },
+  "doc.lastUpdated": {
+    "message": "Terakhir diperbarui {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Laporkan masalah"
+  },
+  "nav.homeAria": {
+    "message": "Beranda dokumentasi UAVmatrix"
+  },
+  "product.menuLabel": {
+    "message": "Produk"
+  },
+  "nav.language": {
+    "message": "Bahasa"
+  },
+  "nav.theme": {
+    "message": "Ganti mode gelap dan terang"
+  },
+  "nav.openMenu": {
+    "message": "Buka navigasi"
+  },
+  "nav.primary": {
+    "message": "Utama"
+  },
+  "nav.installTitle": {
+    "message": "Pasang UAVcast-Pro: perintah instalasi satu baris"
+  },
+  "nav.install": {
+    "message": "Pasang"
+  },
+  "nav.buyTitle": {
+    "message": "Beli UAVcast-Pro di toko UAVmatrix"
+  },
+  "nav.buyNow": {
+    "message": "Beli sekarang"
+  },
+  "nav.signIn": {
+    "message": "Masuk"
+  },
+  "notFound.kicker": {
+    "message": "Halaman tidak ditemukan"
+  },
+  "theme.NotFound.title": {
+    "message": "Halaman Tak Ditemukan"
+  },
+  "theme.NotFound.p1": {
+    "message": "Kami tak dapat menemukan yang anda cari."
+  },
+  "breadcrumbs.docs": {
+    "message": "Dokumentasi"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Bilah sisi dokumentasi"
+  },
+  "sidebar.filter": {
+    "message": "Saring halaman"
+  },
+  "sidebar.noMatch": {
+    "message": "Tidak ada judul halaman yang cocok. Coba cari (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Tutup bilah sisi"
+  },
+  "drawer.areas": {
+    "message": "Dokumentasi"
+  },
+  "drawer.install": {
+    "message": "Pasang UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Panduan instalasi"
+  },
+  "drawer.buy": {
+    "message": "Lisensi"
+  },
+  "drawer.mavcraft": {
+    "message": "Dapatkan MavCraft GCS, gratis"
+  },
+  "nav.openFleet": {
+    "message": "Buka Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Kembali ke menu utama"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Terjadi kesalahan."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Gulir kembali ke atas"
+  },
+  "theme.blog.archive.title": {
+    "message": "Arsip"
+  },
+  "theme.blog.archive.description": {
+    "message": "Arsip"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Navigasi entri blog"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Entri lebih baru"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Entri lebih lama"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Navigasi halaman pos blog"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Pos lebih baru"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Pos lebih lama"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Lihat Semua Tag"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "mode sistem"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "modus terang"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "modus gelap"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Ubah antara modus gelap dan modus terang (saat ini {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Runut navigasi"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Halaman dokumentasi"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Sebelum"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Berikut"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Satu dokumentasi memiliki tag|{count} dokumentasi memiliki tag"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} dengan \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Versi: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Ini adalah dokumentasi yang belum dirilis untuk {siteTitle} {versionLabel}."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Ini adalah dokumentasi untuk {siteTitle} {versionLabel}, yang tidak lagi aktif dikelola."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Untuk dokumentasi terbaru, lihat {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "versi terbaru"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Taut langsung ke {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " pada {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " oleh {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Diperbaharui{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Versi"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Tag:"
+  },
+  "theme.admonition.caution": {
+    "message": "waspada"
+  },
+  "theme.admonition.danger": {
+    "message": "bahaya"
+  },
+  "theme.admonition.info": {
+    "message": "info"
+  },
+  "theme.admonition.note": {
+    "message": "catatan"
+  },
+  "theme.admonition.tip": {
+    "message": "tips"
+  },
+  "theme.admonition.warning": {
+    "message": "peringatan"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Tutup"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Navigasi pos blog terbaru"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Perluas kategori bilah sisi '{label}'"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Ciutkan kategori bilah sisi '{label}'"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(dibuka di tab baru)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Utama"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Bahasa"
+  },
+  "theme.NotFound.p2": {
+    "message": "Silakan hubungi pemilik situs yang mengarahkan anda ke URL asli dan beri tahu mereka bahwa tautan mereka salah."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Baca Selengkapnya"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Baca selengkapnya mengenai {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Satu menit membaca|{readingTime} menit membaca"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Alihkan pembungkus kata"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Halaman utama"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Ciutkan bilah sisi"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Ciutkan bilah sisi"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Alihkan bilah sisi"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Perluas menu"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Ciutkan menu"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Perluas bilah sisi"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Perluas bilah sisi"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Satu pos|{count} pos"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} memiliki tag \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Penulis"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Penulis ini belum menulis posting apa pun."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Halaman tak terdaftar"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Halaman ini tidak terdaftar. Mesin pencari tidak akan mengindeksnya, dan hanya pengguna yang memiliki tautan langsung yang dapat mengaksesnya."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Halaman draf"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Halaman ini masih draf. Hanya terlihat di mode pengembangan dan tidak disertakan dalam build produksi."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 butir|{count} butir"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Coba kembali"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Lewati ke konten utama"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Tag"
+  },
+  "nav.languageLabel": {
+    "message": "Bahasa · sama dengan aplikasi UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "Terjemahan sedang disiapkan. Antarmuka produk sudah tersedia dalam semua bahasa ini."
+  },
+  "nav.languageSearch": {
+    "message": "Cari bahasa"
+  },
+  "nav.languageNone": {
+    "message": "Bahasa tidak ditemukan"
+  }
+}

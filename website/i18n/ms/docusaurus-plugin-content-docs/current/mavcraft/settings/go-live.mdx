@@ -1,0 +1,145 @@
+---
+title: "Strim video drone secara langsung ke YouTube, Twitch atau Facebook dengan MavCraft GCS"
+description: "Di mana mencari kunci strim YouTube anda, di mana menampalnya dalam MavCraft GCS, dan cara bersiaran langsung dengan HUD pada video. Juga Twitch, Facebook, sebarang pelayan RTMP dan SRT."
+sidebar_position: 1
+sidebar_label: "Siaran langsung"
+---
+
+# Siaran langsung
+
+**Siaran langsung** menghantar video drone, dengan HUD dilukis di atasnya, terus dari MavCraft ke YouTube, Twitch, Facebook, pelayan anda sendiri atau penerima siaran. Anda tidak perlu OBS atau program lain.
+
+Buka tab **Video** di tepi kanan dan buka bahagian **Siaran langsung**.
+
+## Strim ke YouTube {#youtube}
+
+Anda perlukan satu perkara daripada YouTube: **kunci strim** anda. Ia memberitahu YouTube saluran mana yang memiliki video itu.
+
+### 1. Salin kunci strim {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Di mana kunci strim dalam YouTube Studio." />
+
+1. Dalam MavCraft, klik **Buka YouTube Studio** dalam bahagian Siaran langsung, dan log masuk ke saluran anda.
+2. Klik **Cipta** di bahagian kanan atas, kemudian **Siaran langsung**.
+3. Klik **Strim** dalam menu di sebelah kiri. Kali pertama, klik **Cipta strim** dan beri tajuk kepadanya.
+4. Di sebelah **Kunci strim**, klik **Salin**.
+
+Anda tidak perlukan URL strim di halaman itu. MavCraft sudah tahu alamat YouTube dan menghantar video dengan disulitkan.
+
+:::note Kali pertama di saluran ini?
+YouTube mungkin mengambil **sehingga 24 jam** untuk mengaktifkan siaran langsung, dan saluran mesti disahkan. Lakukannya sehari sebelum anda memerlukannya. Lihat [Mulakan siaran langsung](https://support.google.com/youtube/answer/2474026) dalam Bantuan YouTube.
+:::
+
+### 2. Tampal dalam MavCraft dan mulakan siaran {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Bahagian Siaran langsung dengan lima tanda bernombor: Strim ke ditetapkan kepada YouTube, medan Kunci strim diisi dengan titik, Hantar ditetapkan kepada Video + HUD, kadar bit, dan butang Siaran langsung berwarna oren">
+
+1. Tetapkan **Strim ke** kepada **YouTube**.
+2. Tampal kunci dalam **Kunci strim** dan tekan **Enter**. Ia disimpan dalam rantai kunci komputer ini, jadi anda hanya perlu buat sekali sahaja.
+3. Pilih apa yang akan **dihantar** di bawah **Hantar**. **Video + HUD** ialah pilihan biasa.
+4. Kekalkan saiz dan kadar bit seperti sedia ada untuk percubaan pertama. Lihat [Kualiti gambar](#quality).
+5. Klik **Siaran langsung**.
+
+</Showcase>
+
+### 3. Semak anda sedang bersiaran {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Bahagian bawah Siaran langsung semasa strim: butang Hentikan strim dan baris dengan titik merah, Langsung, 1280×720, 30 fps, 4.1 Mbit/s, pengekod GPU, bunyi dihidupkan" reverse>
+
+Baris di bawah butang memaparkan **Langsung** apabila YouTube telah menerima video. Ini mengambil beberapa saat.
+
+Cip merah **LANGSUNG** dengan masa siaran kekal di bar atas pada setiap halaman, supaya anda tidak lupa ia sedang dihidupkan. Klik padanya untuk kembali ke tetapan ini.
+
+![Cip LANGSUNG dengan masa siaran dalam bar atas](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio memaparkan gambar beberapa saat kemudian. Jika **auto-start** dimatikan untuk strim anda, tekan juga **Siaran langsung** dalam YouTube Studio.
+
+Klik **Hentikan strim** dalam MavCraft apabila anda sudah selesai.
+
+:::tip Cuba dahulu secara persendirian
+Tetapkan strim kepada **Peribadi** atau **Tidak disenaraikan** dalam YouTube Studio sebelum ujian. Penonton melihat segala yang dipaparkan HUD.
+:::
+
+:::warning Rahsiakan kunci strim
+Sesiapa yang mempunyai kunci anda boleh membuat strim ke saluran anda. MavCraft tidak pernah memaparkan kunci yang disimpan, dan ia tidak pernah ditulis ke fail tetapan atau log. Jika kunci bocor, contohnya dalam tangkapan skrin, klik **Set semula** di sebelahnya dalam YouTube Studio dan tampal yang baharu dalam MavCraft.
+:::
+
+## Twitch, Facebook dan pelayan RTMP lain {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Bahagian Siaran langsung dengan Strim ke ditetapkan kepada RTMP, alamat pelayan yang bermula dengan rtmps://live.example.com/app, dan kunci strim dipaparkan sebagai titik">
+
+1. Tetapkan **Strim ke** kepada **RTMP**.
+2. Taip alamat **Pelayan** dari jadual di bawah.
+3. Tampal **Kunci strim** dan tekan **Enter**.
+4. Klik **Siaran langsung**.
+
+Jika anda diberi satu alamat panjang dengan kunci di hujungnya, tampal semuanya dalam **Pelayan**. MavCraft memindahkan kunci ke medannya sendiri.
+
+</Showcase>
+
+| Perkhidmatan | Pelayan | Di mana mencari kunci |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | **URL pelayan** yang dipaparkan di sebelah kunci | Live Producer › Streaming software |
+| Vimeo, Wowza dan lain-lain | Alamat RTMP atau RTMPS dalam tetapan acara | Halaman yang sama |
+| Pelayan MediaMTX atau nginx-rtmp anda sendiri | `rtmp://192.168.1.10/live` | Apa-apa nama yang anda suka, contohnya `drone` |
+
+Pilih alamat yang bermula dengan `rtmps://` apabila perkhidmatan menawarkannya. Video kemudian disulitkan semasa dalam perjalanan.
+
+## SRT, untuk pusat kawalan atau penyiar {#srt}
+
+SRT menghantar semula video yang hilang, jadi ia lebih baik menangani rangkaian yang lemah berbanding RTMP. Gunakannya apabila penerima memintanya.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Bahagian Siaran langsung dengan Strim ke ditetapkan kepada SRT: pelayan 203.0.113.5:9000, ID strim dan frasa laluan dipaparkan sebagai titik, dan kelewatan 200 ms" reverse>
+
+1. Tetapkan **Strim ke** kepada **SRT**.
+2. Dalam **Pelayan**, taip hos dan port penerima, contohnya `203.0.113.5:9000`.
+3. Isi **ID strim** dan **Frasa laluan** jika anda diberikannya. Frasa laluan mempunyai 10 hingga 79 aksara dan menyulitkan strim.
+4. Tetapkan **Kelewatan**. Gunakan kira-kira empat kali masa pergi-balik ke penerima, dan lebih jika rangkaian lemah. 200 ms ialah permulaan yang baik.
+5. Klik **Siaran langsung**.
+
+</Showcase>
+
+Anda juga boleh menampal alamat SRT penuh dalam **Pelayan**. MavCraft mengisi medan lain daripadanya:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Untuk menguji dengan [MediaMTX](https://mediamtx.org) pada rangkaian anda sendiri, gunakan pelayan `192.168.1.10:8890` dan ID strim `publish:drone`. Kemudian buka `http://192.168.1.10:8888/drone` dalam pelayar untuk menonton.
+
+## Kualiti gambar {#quality}
+
+| Sambungan internet anda | Saiz | Kadar bingkai | Kadar bit |
+| --- | --- | --- | --- |
+| 4G lemah, kira-kira 3 Mbit/s naik | 480p | 25 | 1500 kbit/s |
+| 4G atau 5G biasa, 6 Mbit/s naik atau lebih | 720p | 30 | 4000 kbit/s (lalai) |
+| Pantas, 12 Mbit/s naik atau lebih | 1080p | 30 | 8000 kbit/s |
+
+Ini ialah titik permulaan yang baik. Kelajuan muat naik anda sepatutnya kira-kira satu setengah kali kadar bit, kerana sambungan tidak pernah stabil. YouTube mempunyai senarai [kadar bit yang disyorkan](https://support.google.com/youtube/answer/2853702) sendiri.
+
+- **Hantar:** **Video + HUD** melukis instrumen pada video. **HUD sahaja** menghantar instrumen tanpa gambar kamera. **Video sahaja** menghantar strim kamera sendiri seperti sedia ada, yang hampir tidak menggunakan CPU.
+- **HUD:** **Penuh** atau **Minimum** instrumen dalam strim. Ini tidak menukar skrin anda sendiri.
+- **Bunyi:** menghantar bunyi video utama, walaupun pembesar suara anda dimatikan. Anda boleh menukarnya semasa bersiaran.
+
+Tetapan lain dikunci semasa anda bersiaran. Hentikan strim untuk menukarnya.
+
+## Jika ia tidak berfungsi {#troubleshooting}
+
+| Mesej | Apa yang perlu dilakukan |
+| --- | --- |
+| **Menunggu video** | Video utama belum dimainkan. Mulakannya di bawah [Video › Sumber](./video.mdx#source). |
+| **Pelayan menolak strim. Semak kunci strim** | Salin kunci sekali lagi. Pastikan ia kunci untuk saluran ini dan ia belum disetkan semula. |
+| **Pelayan terus menutup sambungan** | Kunci salah, atau siaran langsung belum dihidupkan untuk saluran itu. |
+| **Nama pelayan tidak dijumpai** atau **Tidak dapat mencapai pelayan** | Semak alamat pelayan dan sambungan internet komputer ini. Sesetengah rangkaian syarikat menyekat port 1935 (RTMP). Cuba alamat `rtmps://`. |
+| **Sambungan internet tidak dapat mengikut** | Turunkan **Kadar bit**, kemudian **Saiz**. |
+| **Komputer ini tidak dapat melukis strim cukup pantas** | Turunkan **Saiz** atau **Kadar bingkai**, atau guna **Video sahaja**. |
+| **Penerima tidak menjawab** (SRT) | Semak alamat, dan pastikan penerima sedang berjalan dan mendengar pada port UDP itu. |
+| **Frasa laluan salah, atau hanya satu pihak menggunakan frasa laluan** (SRT) | Taip frasa laluan yang sama di kedua-dua pihak, atau biarkan kosong di kedua-duanya. |
+| **Menyambung semula** | Sambungan terputus. MavCraft terus mencuba sendiri. |
+
+Apabila anda membuat strim [demo](../connections.mdx#demo), HUD dicap **DEMO**, supaya tiada siapa menyangkanya penerbangan sebenar.
+
+Untuk menghantar gambar ke program di rangkaian anda sendiri, lihat [Output HUD](./hud-output.mdx).

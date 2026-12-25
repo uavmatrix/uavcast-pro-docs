@@ -1,0 +1,46 @@
+---
+title: "Tampilan ringkas Fleet Manager untuk ponsel di lapangan"
+sidebar_label: "Tampilan ringkas"
+description: "Tampilan ringkas adalah layar kontrol Fleet Manager untuk ponsel: daftar armada, baterai, GPS dan ketinggian langsung, mode terbang, serta mulai, jeda, dan RTL misi."
+sidebar_position: 13
+---
+
+# Tampilan ringkas
+
+**Kontrol Ringkas** adalah versi Fleet Manager untuk ponsel saat di lapangan: tombol besar, hanya yang penting, dan pembaruan langsung lewat data seluler ponsel Anda.
+
+## Buka tampilan ringkas {#open-lite-view}
+
+Di ponsel, masuk ke Fleet Manager, buka menu, lalu pilih **Armada → Tampilan ringkas**. Anda juga bisa langsung membuka `https://fleet-manager.uavmatrix.com/lite`. Tambahkan ke layar utama agar bisa dibuka dengan satu ketukan.
+
+## Daftar armada {#fleet-list}
+
+Daftar menampilkan setiap drone dengan status dan baterainya (oranye di bawah 40 %, merah di bawah 20 %), indikator **Pembaruan langsung aktif**, dan jumlah **n daring / n total**. Ketuk drone untuk membuka layar kontrolnya.
+
+<Screenshot id="fleet-manager/lite" alt="Daftar armada Tampilan ringkas di ponsel dengan beberapa drone, status, dan baterai" caption="Tampilan ringkas di ponsel 390 × 844: daftar Armada dengan 33 daring / 46 total, mode terbang dan baterai tiap drone." />
+
+## Layar drone {#drone-screen}
+
+- Banner untuk **Kendaraan armed** dan **Failsafe aktif**.
+- Kartu untuk **Baterai**, **GPS**, **Ketinggian**, dan **Kecepatan**.
+- **ID perangkat**, **Organisasi**, **Posisi**, dan **Lihat detail lengkap** (membuka halaman UAV lengkap).
+
+<Screenshot id="fleet-manager/lite--drone" alt="Layar drone Tampilan ringkas dengan banner armed, kartu status, dan tombol kontrol" caption="Tampilan ringkas untuk drone yang armed dalam mode AUTO: banner Kendaraan armed, kartu Baterai, GPS, Ketinggian, dan Kecepatan, serta kontrol mode dan misi." />
+
+### Status keselamatan {#safety-status}
+
+Tampilan ringkas menampilkan **ARMED** (*Motor aktif - berhati-hatilah*) atau **DISARMED** (*Aman didekati*), tetapi tidak memiliki tombol arm atau disarm: **Demi keselamatan, arm/disarm sebaiknya dilakukan melalui stasiun kendali darat Anda (QGC, Mission Planner).**
+
+### Mode terbang (Pemilik dan Admin) {#flight-mode-owner-and-admin}
+
+**Akses cepat** menampilkan mode yang paling sering Anda pakai untuk jenis kendaraan, dan **Semua mode** menampilkan daftar lengkapnya. Mode yang aman langsung berganti setelah konfirmasi sederhana. Mode navigasi dan mode berbahaya meminta **Ubah ke *MODE*?** dengan pengecekan yang lebih ketat, seperti di [panel kontrol](./fleet/remote-control.mdx#flight-mode).
+
+### Kontrol misi (Pemilik dan Admin) {#mission-control-owner-and-admin}
+
+Untuk misi yang sudah ada di drone:
+
+- **Mulai** / **Lanjutkan**, **Jeda**, **RTL**, dan **Hentikan**, masing-masing dengan konfirmasi. Rover memakai HOLD, bukan LOITER, untuk menjeda dan menghentikan.
+- **Lompat ke waypoint**: pilih nomor dengan − dan +, lalu pilih **Lompat ke WP n**. **Saat ini di waypoint n** menampilkan kemajuannya.
+- **Muat ulang data misi** memuat ulang misi dari drone.
+
+Jika drone tidak memiliki misi, Anda melihat **Tidak ada misi dimuat**. Unggah misi dari [Misi](./missions.mdx) di komputer dulu.

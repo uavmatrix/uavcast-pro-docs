@@ -1,0 +1,85 @@
+---
+title: "NTRIP RTK korekcije ne stižu"
+sidebar_label: "RTK korekcije ne stižu"
+description: "NTRIP zapeo na Povezivanju, nema proslijeđenih RTCM poruka ili nema RTK fiksa? Provjerite adresu poslužitelja, port, mountpoint, vjerodajnice, GGA uzvodno i GPS prijemnik."
+sidebar_position: 12
+---
+
+# RTK korekcije ne stižu
+
+Pod **Kontroler leta → NTRIP / RTK** status ne dolazi do **Prijenos korekcija**, **Proslijeđene RTCM poruke** ostaje na nuli, ili korekcije teku, ali kontroler leta nikad ne prelazi preko **3D fiks** ili **RTK float**.
+
+Lanac ima četiri karike: internet → poslužitelj → UAVcast-Pro → kontroler leta → GPS prijemnik. Pronađite prvu koja puca.
+
+<Screenshot id="uavcast-pro/flight-controller--ntrip" alt="Kartica NTRIP / RTK sa statusnim panelom, brojačima, redom odgovora poslužitelja i karticom kvalitete GPS-a" caption="Kontroler leta → NTRIP / RTK na uređaju bez konfiguriranog poslužitelja: status Disabled, brojači na nuli i prazan odgovor poslužitelja. Ispravno stanje je Prijenos korekcija, odgovor poslužitelja 200 i brojači koji rastu." />
+
+<SymptomTable rows={[
+  {symptom: 'Status Povezivanje ili Error, nema odgovora poslužitelja', cause: 'Kriv domaćin ili port, neslaganje TLS-a ili nema interneta', start: '#check-1'},
+  {symptom: 'Odgovor poslužitelja 401 Unauthorized', cause: 'Kriv korisnik, lozinka ili mountpoint', start: '#check-2'},
+  {symptom: 'Zapis kaže da je poslužitelj vratio sourcetable', cause: 'Naziv mountpointa je kriv', start: '#check-2'},
+  {symptom: 'Spojeno, ali nema RTCM podataka, ponovno se spaja svakih nekoliko sekundi', cause: 'Poslužitelj prvo treba GGA poziciju', start: '#check-3'},
+  {symptom: 'RTCM proslijeđen, fiks ostaje na 3D fiks', cause: 'Veza s kontrolerom leta ne radi ili prijemnik ne može RTK', start: '#check-4'},
+  {symptom: 'RTK float, nikad RTK fiks', cause: 'Vidljivost neba, udaljenost od baze ili vrijeme', start: '#check-5'},
+]} />
+
+## Provjera 1: Dođite do poslužitelja {/* #check-1 */}
+
+<Steps>
+
+1. Provjerite **Adresa poslužitelja** i **Port**. Većina javnih poslužitelja koristi običan TCP na portu `2101`.
+2. **Koristi TLS (HTTPS)** mora odgovarati poslužitelju. Komercijalni poslužitelji (Trimble, Hexagon, Topcon i drugi) često traže TLS, obično i dalje na portu 2101, ponekad 2102 ili 443. Javni poslužitelji obično ne koriste TLS.
+3. Provjerite ima li dron internet. Na **Nadzorna ploča → Mobilna mreža** trebalo bi biti spojeno. Ako nije, pogledajte [Modem spojen, bez interneta](./modem-no-internet.mdx).
+4. Neki mobilni paketi blokiraju neobične izlazne portove. Ako poslužitelj nudi port 443, probajte njega.
+
+</Steps>
+
+## Provjera 2: Vjerodajnice i mountpoint {/* #check-2 */}
+
+<Steps>
+
+1. Pritisnite **Testiraj vezu**. **Poslužitelj je prihvatio vjerodajnice.** znači da su korisničko ime i lozinka ispravni.
+2. Za rtk2go.com kao **Korisničko ime** upotrijebite stvarnu e-mail adresu, a **Lozinku** ostavite praznu.
+3. Pritisnite **Pregledaj mountpointe** i odaberite mountpoint s popisa umjesto da upisujete naziv. Preferirajte onaj blizu mjesta na kojem letite.
+
+</Steps>
+
+Ako poslužitelj umjesto podataka odgovori svojim sourcetableom, zapis NTRIP-a kaže *caster returned sourcetable — check mountpoint*. Naziv mountpointa je krivi ili više ne postoji.
+
+## Provjera 3: Pošaljite GGA uzvodno {/* #check-3 */}
+
+Poslužitelji s VRS-om i poslužitelji s najbližim mountpointom šalju korekcije tek kad znaju gdje se nalazite. Stupac **NMEA** u pregledniku mountpointa za njih kaže **Obavezno**.
+
+<Steps>
+
+1. Uključite **Šalji GGA uzvodno** (zadano uključeno). **Interval slanja (sekunde)** zadano je 10.
+2. **Izvor pozicije**: **Uživo pozicija s kontrolera leta** je ispravno u letu. Dok kontroler leta ne javi GPS fiks, UAVcast-Pro koristi **Fiksna ručna pozicija**, pa za testove na radnoj klupi upišite zemljopisnu širinu i dužinu blizu sebe.
+3. Pratite kako se ažurira **Zadnji poslani GGA**.
+
+</Steps>
+
+UAVcast-Pro se sam ponovno spaja kad poslužitelj utihne, a zapis pokazuje *no data from caster for …s — reconnecting*. Nakon kratkog prekida interneta korekcije se nastavljaju unutar nekoliko sekundi.
+
+## Provjera 4: Od UAVcast-Pro do prijemnika {/* #check-4 */}
+
+Korekcije do GPS-a stižu preko veze s kontrolerom leta, kao MAVLink `GPS_RTCM_DATA`.
+
+<Steps>
+
+1. Kontroler leta mora biti **Povezano** na **Kontroler leta → Veza**. Ako nije, pogledajte [Nema MAVLink heartbeata](./no-mavlink-heartbeat.mdx).
+2. Pogledajte karticu **Kvaliteta GPS-a**. **Nema RTK stanja s prijemnika** znači da kontroler leta nikad nije javio RTK status. Spojeni GPS obično ne može raditi RTK: treba vam RTK prijemnik s mjerenjem faze nosioca, poput u-blox F9P, Here3+ ili Septentrio Mosaic. Standardni navigacijski modul M8N ili M10 ne radi RTK.
+3. **Nedavne vrste poruka** trebale bi uključivati konstelacije koje vaš prijemnik koristi (na primjer 1077 GPS, 1087 GLONASS, 1097 Galileo, 1127 BeiDou) i poruku o poziciji baze (1005 ili 1006).
+
+</Steps>
+
+## Provjera 5: RTK float, ali nikad RTK fiks {/* #check-5 */}
+
+- Dajte anteni otvoreno nebo. Drveće, zgrade i vlastita elektronika drona uzrokuju višestazni signal i šum.
+- Pričekajte. Hladni start može trajati minutu ili dvije i u dobrim uvjetima.
+- Odaberite bližu bazu. Točnost i šansa za fiks padaju s udaljenošću od bazne stanice.
+- **Zadnja korekcija** u **Kvaliteta GPS-a** trebala bi ostati na nekoliko sekundi. Ako raste, korekcije se gube na vezi.
+
+## Još uvijek ne radi? {#still-not-working}
+
+[Preuzmite zapise](./collect-logs.mdx) s odabranim **NTRIP klijent** i pošaljite ih, sa svojim pružateljem poslužitelja i modelom GPS-a, na **support@uavmatrix.com**. Cijela postava opisana je u [Postavljanje RTK-a s NTRIP poslužiteljem](../guides/rtk-ntrip-caster.mdx).
+
+Povezano: [Postavke NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx)

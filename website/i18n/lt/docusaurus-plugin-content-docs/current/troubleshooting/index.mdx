@@ -1,0 +1,41 @@
+---
+title: "Trikčių šalinimas: UAVcast-Pro ir Fleet Manager"
+description: "Ištaisykite vaizdo, MAVLink heartbeat, modemo ir VPN problemas, licencijos klaidas ir Fleet Manager susiejimą. Pradėkite nuo to, ką matote, ir sekite patikras."
+sidebar_position: 1
+---
+
+# Trikčių šalinimas
+
+Pradėkite nuo simptomo. Kiekviename toliau pateikiamame puslapyje tikėtinos priežastys surikiuotos pagal tai, kaip dažnai jos pasitaiko lauke, o patikros sunumeruotos ir naudoja tikslius pavadinimus iš UAVcast-Pro ir Fleet Manager sąsajų.
+
+:::tip Pirmiausia patikrinkite valdymo skydelį
+Atidarykite **Valdymo skydelis** programoje UAVcast-Pro. Būsenos kortelėje visa būklė apibendrinta vienoje eilutėje (**Visos sistemos veikia įprastai** arba problemų ir įspėjimų skaičius), o kiekvienai sričiai skirta atskira eilutė: **Skrydžio valdiklis**, **Antžeminė stotis**, **Mobilusis ryšys**, **VPN**, **RTK pataisos**, **Vaizdas** ir **Maitinimo šaltinis**. Pirmoji raudona eilutė dažniausiai yra vieta, nuo kurios reikia pradėti.
+:::
+
+<Screenshot id="uavcast-pro/dashboard" alt="UAVcast-Pro valdymo skydelis: būsenos kortelėje 2 problemos, GPS (nėra fiksacijos) ir VPN (neprijungtas)" caption="Valdymo skydelis → būsenos kortelė. Eilutės su problema tampa raudonos ir įskaičiuojamos į problemų žymeklį; čia tai GPS (nėra fiksacijos) ir VPN (neprijungtas)." />
+
+## Simptomai ir priežastys {#match-your-symptom}
+
+| Ką matote | Tikėtina priežastis | Kur eiti |
+|---|---|---|
+| Telemetrija veikia, bet vaizdo sritis QGroundControl ar Mission Planner juoda | **Įjungti vaizdą** išjungtas tai antžeminei stočiai, neteisingas IP arba ugniasienė | [Nėra vaizdo antžeminėje stotyje](./no-video-in-gcs.mdx) |
+| Vaizdas stringa, išsitepa pilkai arba atsilieka sekundėmis | Bitų srautas per didelis ryšiui arba raktiniai kadrai siunčiami per retai | [Vaizdas stringa, vėluoja ar išsitepa per 4G](./choppy-or-delayed-video.mdx) |
+| Puslapyje **Skrydžio valdiklis** rodoma **Nėra gyvybės signalo**, **Laukiama įrenginio** arba **Nustatomas perdavimo greitis** | Kabelis, laidai, prievadas arba perdavimo sparta | [Nėra MAVLink heartbeat signalo](./no-mavlink-heartbeat.mdx) |
+| UAVcast-Pro rodo skrydžio valdiklį kaip **Prisijungta**, o antžeminė stotis vis laukia ryšio | Telemetrija nesiunčiama antžeminei stotiai arba antžeminė stotis neklauso | [Nėra telemetrijos antžeminėje stotyje](./no-telemetry-in-gcs.mdx) |
+| **Kamerų nėra** lauke **Pasirinkti kamerą** | CSI kameros sistema neįdiegta, nutrūkęs juostinis kabelis arba USB kamera nematoma | [Kamera nerandama](./camera-not-detected.mdx) |
+| **Neteisingas licencijos raktas**, **Pasiektas didžiausias aktyvacijų skaičius** arba **Nepavyko aktyvuoti licencijos** | Neteisingas raktas, nėra laisvos įrenginio vietos arba nėra interneto | [Licencija neaktyvuojasi](./license-activation-failed.mdx) |
+| Modemas rodo signalą ir operatorių, bet nieko neįkrauna | APN, tinklo prioritetas arba SIM kortelės duomenys | [4G modemas prijungtas, bet interneto nėra](./modem-no-internet.mdx) |
+| Naršyklė nepasiekia `http://<device-ip>/` po diegimo | Neteisingas adresas, paslauga neveikia arba prievadas pakeistas | [UAVcast-Pro žiniatinklio sąsaja neatsidaro](./web-interface-wont-open.mdx) |
+| Diegimo programa sustoja su klaida | 32 bitų OS, nėra interneto arba mažai vietos diske | [Diegimas nepavyksta](./installation-fails.mdx) |
+| ZeroTier ar Tailscale rodo prijungtą ryšį, bet į droną neįmanoma pasiekti (ping arba atidaryti) | Narys nepatvirtintas, neteisingas tinklas arba antžeminė stotis nėra VPN tinkle | [VPN prijungtas, bet dronas nepasiekiamas](./vpn-cant-reach-drone.mdx) |
+| NTRIP būsena nėra **Siunčiamos pataisos**, arba pataisa niekada nepasiekia **RTK fixed** | NTRIP serverio nustatymai, GGA arba imtuvas, kuris nemoka RTK | [RTK pataisos nepasiekia](./rtk-corrections-not-arriving.mdx) |
+| **Įtampa per žema – naudokite galingesnį maitinimo šaltinį** arba **Sulėtinta (dėl karščio ar maitinimo)** | Silpnas maitinimo šaltinis ar laidas, perkaitimas | [Per žema įtampa ir CPU sulėtinimas](./undervoltage-and-throttling.mdx) |
+| Dronas programoje Fleet Manager rodomas kaip **Neprisijungta** | Dronas neturi interneto, MQTT prievadas užblokuotas arba reikia susieti iš naujo | [Dronas Fleet Manager rodomas kaip neprisijungęs](./drone-offline-fleet-manager.mdx) |
+| **Netinkamas susiejimo kodas**, **Šio susiejimo kodo galiojimas baigėsi** arba **Licencija nepriklauso nė vienam šios organizacijos nariui** | Kodas įvestas neteisingai arba pasenęs, arba licencija priklauso asmeniui ne iš organizacijos | [Susiejimo kodas netinkamas arba pasibaigęs](./pairing-code-invalid.mdx) |
+
+## Problema išlieka {#still-stuck}
+
+1. [Surinkite žurnalų failus](./collect-logs.mdx). Atsisiųstame archyve yra `diagnostics.txt` nuotrauka su jūsų nustatymais ir įranga, todėl palaikymo komandai nereikės jų klausti.
+2. Atsiųskite failus el. paštu **support@uavmatrix.com** nurodydami UAVcast-Pro versiją, naudojamą įrangą ir tai, ką jau išbandėte. Taip pat galite paklausti [UAVmatrix Discord](https://discord.gg/xwqMTXh) serveryje.
+
+Trumpi atsakymai į dažniausius klausimus pateikti [DUK](./faq.mdx) puslapyje.

@@ -1,0 +1,90 @@
+---
+title: "Lesen UAVcast-Pro tidak akan diaktifkan"
+sidebar_label: "Lesen tidak akan diaktifkan"
+description: "Betulkan Kunci lesen tidak sah, Had pengaktifan telah dicapai dan Pengaktifan lesen gagal dalam UAVcast-Pro: kunci, internet, slot kosong dan perkakasan yang diganti."
+sidebar_position: 7
+---
+
+# Lesen UAVcast-Pro tidak akan diaktifkan
+
+Anda memasukkan kunci di bawah **Aplikasi → Pengurus Lesen**, menekan **Sahkan**, dan mendapat ralat dan bukannya **Lesen berjaya diaktifkan**. Selagi lesen tidak aktif pada peranti ini, setiap halaman akan menghantar anda kembali ke **Aplikasi**.
+
+<BuyLicense />
+
+<Screenshot id="uavcast-pro/application--license-activated" alt="Halaman Aplikasi dengan Pengurus Lesen, medan kunci lesen, Butiran Lesen dan jadual Peranti Diaktifkan" caption="Aplikasi → Pengurus Lesen pada peranti yang telah diaktifkan: Butiran Lesen dan jadual Peranti Diaktifkan, dengan peranti ini ditanda Semasa." />
+
+<SymptomTable rows={[
+  {symptom: 'Kunci lesen tidak sah, atau Format kunci lesen tidak sah', cause: 'Salah taip, ruang tambahan, atau kunci untuk produk lain', start: '#check-1'},
+  {symptom: 'Had pengaktifan telah dicapai', cause: 'Semua slot peranti pada kunci sedang digunakan', start: '#check-2'},
+  {symptom: 'Berjaya sebelum ini, tetapi bertanya semula selepas kad SD atau papan baharu', cause: 'Peranti itu dikira sebagai peranti baharu', start: '#check-3'},
+  {symptom: 'Pengaktifan lesen gagal, atau tiada apa yang berlaku', cause: 'Tiada internet, atau masa yang salah pada peranti', start: '#check-4'},
+  {symptom: 'Tidak dapat bersambung ke perkhidmatan lesen', cause: 'Perkhidmatan latar belakang UAVcast-Pro tidak berjalan', start: '#check-5'},
+  {symptom: 'Status Lesen: Tamat tempoh', cause: 'Lesen berasaskan masa telah tamat', start: '#check-6'},
+]} />
+
+## Semakan 1: Kunci itu sendiri {/* #check-1 */}
+
+<Steps>
+
+1. Salin kunci dari e-mel pesanan anda atau dari akaun anda di [uavmatrix.com](https://uavmatrix.com), dan tampalkannya dalam medan **Kunci lesen**. Menaip dengan tangan ialah punca ralat yang paling biasa.
+2. Pastikan tiada ruang sebelum atau selepas kunci.
+3. Tekan **Sahkan**.
+
+</Steps>
+
+## Semakan 2: Kosongkan slot peranti {/* #check-2 */}
+
+Setiap lesen membenarkan bilangan peranti yang tetap (**Peranti Dibenarkan**). Apabila **Baki Peranti** ialah 0, pengaktifan gagal dengan **Had pengaktifan telah dicapai. Sila nyahaktifkan peranti lain dahulu atau naik taraf lesen anda.**
+
+<Steps>
+
+1. Pada mana-mana peranti yang lesen itu aktif, buka **Aplikasi → Pengurus Lesen → Peranti Diaktifkan**.
+2. Cari peranti yang tidak lagi anda gunakan dan tekan **Nyahdaftar**. Slot itu dibebaskan serta-merta.
+3. Aktifkan peranti baharu.
+
+</Steps>
+
+Jika anda tidak dapat mencapai mana-mana peranti yang diaktifkan, hubungi **support@uavmatrix.com** dengan kunci lesen, dan mereka boleh membebaskan satu slot. Untuk menambah slot, beli lebih banyak peranti untuk lesen itu di [uavmatrix.com](https://uavmatrix.com).
+
+## Semakan 3: Anda menggantikan kad SD atau papan {/* #check-3 */}
+
+Lesen dikaitkan dengan perkakasan, termasuk peranti storan. Kad SD baharu, SSD baharu atau papan baharu dikira sebagai peranti baharu dan mengambil slot baharu. Nyahdaftarkan entri lama dalam **Peranti Diaktifkan** sama ada sebelum atau selepas anda berpindah, seperti dalam semakan 2. **Lesen sudah diaktifkan pada peranti ini** bukan ralat: kunci itu memang sudah aktif di sini.
+
+## Semakan 4: Sambungan internet dan masa {/* #check-4 */}
+
+Pengaktifan menghubungi pelayan lesen UAVmatrix melalui HTTPS (port 443), jadi peranti perlu mempunyai internet yang berfungsi pada masa itu.
+
+<Steps>
+
+1. Pada peranti, jalankan `curl -I https://uavmatrix.com`. Anda sepatutnya mendapat respons HTTP, bukan tamat masa.
+2. Jika anda menggunakan modem selular, semak bahawa ia benar-benar mempunyai internet: [Modem bersambung, tiada internet](./modem-no-internet.mdx).
+3. Semak tarikh dengan `date`. Peranti dengan jam yang salah tidak dapat membuka sambungan HTTPS. Papan tanpa jam masa nyata menetapkan masa dari internet selepas but, jadi tunggu seminit selepas but dan cuba lagi.
+
+</Steps>
+
+## Semakan 5: Tidak dapat bersambung ke perkhidmatan lesen {/* #check-5 */}
+
+Mesej ini bermaksud antara muka web tidak dapat mencapai perkhidmatan latar belakang UAVcast-Pro sendiri, bukan internet. Mulakan semulanya dan cuba lagi:
+
+```bash
+sudo systemctl restart uavcast-factory
+sudo systemctl status uavcast-factory
+```
+
+Jika ia tidak kekal **active (running)**, [kumpul log](./collect-logs.mdx) dengan **Pengurus Lesen** dipilih.
+
+## Semakan 6: Lesen tamat tempoh {/* #check-6 */}
+
+Butiran lesen memaparkan **Status Lesen:** dan **Tarikh Tamat Tempoh:**. Lesen yang telah tamat tempoh mesti diperbaharui di [uavmatrix.com](https://uavmatrix.com).
+
+:::note Sistem operasi 64-bit
+UAVcast-Pro v6 hanya berjalan pada OS 64-bit. Jika anda sudah sampai ke sini, OS itu tidak bermasalah; pada OS 32-bit, pemasang sudah berhenti dengan *No installation candidate*.
+:::
+
+## Masih gagal? {#still-failing}
+
+[Muat turun log](./collect-logs.mdx) dengan **Pengurus Lesen** dipilih. Ia mengandungi kod respons daripada pelayan lesen, contohnya `code 550` untuk tiada slot kosong. Hantar bersama empat aksara pertama dan empat aksara terakhir kunci anda kepada **support@uavmatrix.com**.
+
+Menggunakan Fleet Manager? Lesen yang diaktifkan dengan baik masih boleh ditolak semasa pemasangan. Lihat [Kod pemasangan tidak sah atau tamat tempoh](./pairing-code-invalid.mdx).
+
+Berkaitan: [Aktifkan lesen anda](../get-started/license-activation.mdx)

@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro-dokumentaatio: jokainen verkkokäyttöliittymän sivu"
+description: "Viite UAVcast-Pron verkkokäyttöliittymälle: yleisnäkymä, lentokontrolleri, lentokartta, maa-asemat, kamera, modeemi, VPN, Fleet Managerin paritus, käyttäjät ja asetukset."
+sidebar_position: 1
+sidebar_label: "Yleiskatsaus"
+---
+
+# UAVcast-Pro
+
+Tämä osio kertoo jokaisesta UAVcast-Pron verkkokäyttöliittymän sivusta sovelluksen sivupalkin järjestyksessä. Jokaisella sivulla kerrotaan, mihin näkymä on tarkoitettu, miten se otetaan käyttöön ja luetellaan jokainen asetus oletusarvoineen. Oletko uusi UAVcast-Pron kanssa? Aloita [pika-aloitusohjeesta](../get-started/quick-start.mdx).
+
+## Käyttö {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Yleisnäkymä" description="Lentokontrollerin, GPS:n, yhteyksien, videon ja virransyötön kunto yhdellä silmäyksellä." />
+  <Card href="/uavcast-pro/data-streams/" title="Datavirrat" description="Omat live-kojelaudat mille tahansa MAVLink- tai anturiarvolle." />
+  <Card href="/uavcast-pro/flight-controller/" title="Lentokontrolleri" description="USB- tai UART-yhteys automaattisella portin ja siirtonopeuden tunnistuksella, NTRIP/RTK ja injektorit." />
+  <Card href="/uavcast-pro/flight-map/" title="Lentokartta" description="Live-kartta, ohjaamon HUD, armaus ja disarmaus, tilat, tehtävät, radio, Inspector ja lokianalyysi." />
+  <Card href="/uavcast-pro/ground-stations/" title="Maa-asemat ja video" description="Kohteet sekä vaiheittaiset ohjeet Mission Plannerille, QGroundControlille, GStreamerille, Androidille ja VLC:lle." />
+</CardGrid>
+
+## Yhteydet {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modeemi" description="HiLink- ja perinteiset 4G/LTE-modeemit automaattisella APN:llä." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="VPN (virtuaalinen yksityisverkko)" description="Fleet Managerin VPN tai oma Tailscale- tai ZeroTier-verkko." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dynaaminen DNS" description="Pidä isäntänimi osoittamassa dronen julkiseen IP-osoitteeseen." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Verkot" description="Liitännät sekä Wi-Fi- ja modeemin prioriteetti." />
+</CardGrid>
+
+## Media {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Kameran asetukset" description="CSI- ja USB-kamerat, resoluutio, bittinopeus, matalan viiveen H.264 UDP:n yli." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Kaksi kameraa" description="RC-kanavan vaihto tai kaksoisvirta." />
+  <Card href="/uavcast-pro/camera/audio/" title="Ääni" description="Mikrofonin ääni esikatselussa ja maa-asemille." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Tallenteet" description="Dronella tehtävä video- ja telemetriatallennus lennon katselulla." />
+</CardGrid>
+
+## Hallinta {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Laivastonhallinta" description="Paritä drone UAVmatrix Fleet Manageriin." />
+  <Card href="/uavcast-pro/users/" title="Käyttäjät" description="Ylläpitäjän kirjautuminen ja vain luku -käyttäjät." />
+  <Card href="/uavcast-pro/application-settings/" title="Sovellus" description="Portti, kieli, lokit tukea varten sekä tietokannan varmuuskopiointi ja palautus." />
+</CardGrid>
+
+## Porttien yleiskatsaus {#ports-at-a-glance}
+
+| Portti | Suunta | Käyttö |
+|---|---|---|
+| TCP 80 | Selain → drone | Verkkokäyttöliittymä (muutettavissa) ja HTTP-injektorit |
+| UDP 14550 | Drone → maa-asema | MAVLink-telemetria (kohdekohtainen, muutettavissa) |
+| UDP 5600 | Drone → maa-asema | Video, kamera 1 (kohdekohtainen, muutettavissa) |
+| UDP 5601 | Drone → maa-asema | Video, kamera 2 kaksoisvirralla (oletuksena Videoportti + 1) |
+| UDP 5602 | Drone → maa-asema | Ääni (Videoportti + 2) |
+| TCP 8889, UDP 8189 | Selain → drone | Live-esikatselu (WebRTC-signalointi ja media) |
+| TCP 8883 | Drone → Fleet Manager | Fleet Manager -yhteys (MQTT TLS:n yli) |
+| TCP 2101 | Drone → NTRIP-palvelin | RTK-korjaukset (palvelimen portti) |
+| UDP 14600 | Anturi → drone | UDP-injektori (oletus, muutettavissa) |

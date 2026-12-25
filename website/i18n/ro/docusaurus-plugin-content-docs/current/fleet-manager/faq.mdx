@@ -1,0 +1,88 @@
+---
+title: "Întrebări frecvente despre Fleet Manager - gestionarea flotei de drone"
+sidebar_label: "Întrebări frecvente"
+description: "Răspunsuri la întrebările frecvente despre Fleet Manager: limitele de drone, licențele, VPN-ul, stațiile de sol, ArduPilot și PX4, păstrarea datelor și mutarea dronelor."
+sidebar_position: 18
+---
+
+# Întrebări frecvente despre Fleet Manager
+
+### Ce trebuie ca să folosesc Fleet Manager? {#what-do-i-need-to-use-fleet-manager}
+
+Un cont UAVmatrix, plus drone cu UAVcast-Pro și cu o licență activată. Licența fiecărei drone trebuie să aparțină unui membru al organizației. Consultați [Licențe și locuri](./licenses.mdx).
+
+### Fleet Manager costă în plus? {#does-fleet-manager-cost-extra}
+
+Nu. Fleet Manager este inclus în licența UAVcast-Pro. Nu există un abonament separat, iar membrii echipei nu plătesc nimic.
+
+### Câte drone pot gestiona? {#how-many-drones-can-i-manage}
+
+Fleet Manager nu impune el însuși o limită. Fiecare dronă are nevoie de propria activare a licenței UAVcast-Pro, așa că numărul de drone depinde de licențele și locurile pentru dispozitive pe care le aveți.
+
+### Membrii echipei au nevoie de licență? {#do-team-members-need-a-license}
+
+Nu. Puteți invita oricâți administratori și observatori aveți nevoie. Consultați [Invitarea echipei](./team/index.mdx).
+
+### Ce roluri există? {#which-roles-are-there}
+
+**Proprietar**, **Administrator** și **Observator**. Nu există rolul „Membru”. Consultați [Roluri și permisiuni](./team/roles-and-permissions.mdx).
+
+### De unde vine codul de asociere? {#where-does-the-pairing-code-come-from}
+
+De la dronă. În UAVcast-Pro, deschideți **Gestionarea flotei → Conectează-te la Fleet Manager**. Apare un cod de 8 cifre, valabil 5 minute. Îl introduceți în Fleet Manager la **Flotă → Asociază dispozitiv**. Consultați [Adăugarea primei drone](./pair-uav.mdx).
+
+### Fleet Manager funcționează prin 4G/LTE? {#does-fleet-manager-work-over-4glte}
+
+Da. Drona se conectează spre exterior la Fleet Manager pe TCP 8883, deci funcționează și în spatele NAT-ului operatorului mobil, fără IP public. Operatorul mobil nu trebuie să blocheze portul 8883.
+
+### Am nevoie de VPN? {#do-i-need-the-vpn}
+
+Doar pentru a trimite video și telemetria de la drone către stațiile de sol prin Fleet Manager. Harta, telemetria, comenzile, misiunile, terminalul și accesul de la distanță la UAVcast-Pro funcționează toate fără el. Consultați [Rețea și VPN](./network/index.mdx).
+
+### O stație de sol poate primi mai multe drone? {#can-one-ground-station-receive-several-drones}
+
+Da. Fiecare [atribuire de flux](./network/stream-bindings.mdx) primește propriul bloc de porturi pe acea stație de sol, cu loc pentru a doua cameră și pentru audio. Prima dronă folosește 5600 / 14550.
+
+### Pot folosi în continuare propria rețea ZeroTier sau Tailscale? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Da, dacă nu aveți nevoie de atribuirile de fluxuri din Fleet Manager. Puteți refuza VPN-ul la asociere. Dacă îl acceptați, o dronă deja într-o rețea Tailscale este mutată în rețeaua organizației. O dronă din ZeroTier își păstrează rețeaua ZeroTier și se alătură rețelei organizației alături de aceasta; ZeroTier este părăsit doar când dezasociați drona.
+
+### Funcționează cu ArduPilot și PX4? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager funcționează cu orice controler de zbor MAVLink cu care vorbește UAVcast-Pro, ArduPilot sau PX4: harta în timp real, telemetria, starea, terminalul și atribuirile de fluxuri sunt aceleași. Comenzile de mod de zbor folosesc modurile ArduPilot pentru Copter, Plane, Rover și Sub, iar lista comenzilor de misiune urmează denumirea ArduPilot. Așadar, pe PX4 schimbați modurile și planificați misiunile din stația de sol.
+
+### Pot zbura o dronă doar din Fleet Manager? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+Fleet Manager poate schimba modurile de zbor, poate armare dronele și poate porni, pune pe pauză și opri misiunile. Nu este făcut pentru comandă manuală cu manșele. Păstrați întotdeauna un pilot cu o stație de sol sau un emițător RC în control și respectați reglementările locale.
+
+### Cât timp este păstrat istoricul zborurilor? {#how-long-is-flight-history-kept}
+
+Până la 1 an, implicit. Proprietarii și administratorii o pot reduce la 7, 14, 30, 60 sau 90 de zile sau la 6 luni. Consultați [Istoricul zborurilor](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Pot exporta jurnalele de zbor? {#can-i-export-flight-logs}
+
+Deocamdată nu. Fleet Manager reproduce zborurile pe hartă, dar nu exportă fișiere și nu stochează `.tlog`, DataFlash sau video.
+
+### Fleet Manager trimite alerte prin e-mail? {#does-fleet-manager-send-alerts-by-email}
+
+Încă nu. Starea este afișată în timp real pe hartă, în lista flotei și pe paginile dronelor. Consultați [Indicatoarele de stare și notificările](./alerts-and-status.mdx).
+
+### Ce se întâmplă când o dronă își pierde conexiunea? {#what-happens-when-a-drone-loses-its-connection}
+
+După 20 de secunde fără date, drona apare ca **OFFLINE**, iar când legătura revine se reconectează singură. Failsafe-urile controlerului de zbor decid ce face aeronava; Fleet Manager nu trimite nicio comandă la pierderea conexiunii.
+
+### Cum mut o dronă într-o altă organizație? {#how-do-i-move-a-drone-to-another-organization}
+
+Eliminați-o din organizația actuală (aceasta îi șterge istoricul de acolo), apoi asociați-o în cea nouă. Consultați [Eliminarea sau transferul unei drone](./fleet/remove-or-transfer.mdx).
+
+### Licențele au fost cumpărate cu alt e-mail. Ce fac? {#i-bought-licenses-with-a-different-email-what-now}
+
+Invitați în organizație acel e-mail sau cereți suportului UAVmatrix să adauge e-mailul ca e-mail suplimentar de licență la contul Fleet Manager. Consultați [Licențe cumpărate cu alt e-mail](./licenses.mdx#licenses-bought-with-another-email).
+
+### Există o aplicație mobilă? {#is-there-a-mobile-app}
+
+Există o [vizualizare simplificată](./lite-view.mdx), potrivită pentru telefon, în browser.
+
+### Datele mele sunt în siguranță? {#is-my-data-safe}
+
+Fiecare dronă are propriul certificat TLS de client, fiecare organizație are propriul VPN criptat, iar rolurile sunt aplicate pe server. Consultați [Securitate și confidențialitate](./security.mdx).

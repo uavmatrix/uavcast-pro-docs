@@ -1,0 +1,90 @@
+---
+title: "UAVcast-Pro licencija neaktyvuojasi"
+sidebar_label: "Licencija neaktyvuojasi"
+description: "Ištaisykite klaidas Neteisingas licencijos raktas, Pasiektas didžiausias aktyvacijų skaičius ir Nepavyko aktyvuoti licencijos: raktas, internetas, laisvos vietos ir pakeista įranga."
+sidebar_position: 7
+---
+
+# UAVcast-Pro licencija neaktyvuojasi
+
+Raktą įvedate **Programa → Licencijų tvarkytuvė**, paspaudžiate **Patikrinti** ir gaunate klaidą vietoj **Licencija sėkmingai aktyvuota**. Kol įrenginyje nėra aktyvios licencijos, visi puslapiai grąžina jus į **Programa**.
+
+<BuyLicense />
+
+<Screenshot id="uavcast-pro/application--license-activated" alt="Programos puslapis Licencijų tvarkytuvė su licencijos rakto lauku, licencijos duomenimis ir aktyvintų įrenginių lentele" caption="Programa → Licencijų tvarkytuvė aktyvuotame įrenginyje: licencijos duomenys ir lentelė Aktyvinti įrenginiai, kurioje šis įrenginys pažymėtas kaip Dabartinis." />
+
+<SymptomTable rows={[
+  {symptom: 'Neteisingas licencijos raktas arba neteisingas licencijos rakto formatas', cause: 'Klaida rašant, tarpai arba kito produkto raktas', start: '#check-1'},
+  {symptom: 'Pasiektas didžiausias aktyvacijų skaičius', cause: 'Visos įrenginių vietos pagal raktą jau užimtos', start: '#check-2'},
+  {symptom: 'Veikė anksčiau, bet po naujos SD kortelės ar plokštės vėl prašo aktyvinti', cause: 'Įrenginys laikomas nauju', start: '#check-3'},
+  {symptom: 'Nepavyko aktyvuoti licencijos arba nieko neįvyksta', cause: 'Nėra interneto arba neteisingas laikas įrenginyje', start: '#check-4'},
+  {symptom: 'Negalima prisijungti prie licencijų paslaugos', cause: 'UAVcast-Pro fono paslauga neveikia', start: '#check-5'},
+  {symptom: 'Licencijos būsena: Baigėsi', cause: 'Terminuota licencija baigėsi', start: '#check-6'},
+]} />
+
+## 1 patikra: pats raktas {/* #check-1 */}
+
+<Steps>
+
+1. Nukopijuokite raktą iš užsakymo laiško ar savo paskyros [uavmatrix.com](https://uavmatrix.com) ir įklijuokite į lauką **Licencijos raktas**. Rankiniu būdu įvedant dažniausiai daromos klaidos.
+2. Įsitikinkite, kad prieš raktą ir po jo nėra tarpų.
+3. Paspauskite **Patikrinti**.
+
+</Steps>
+
+## 2 patikra: įrenginio vietos atlaisvinimas {/* #check-2 */}
+
+Kiekviena licencija leidžia tam tikrą įrenginių skaičių (**Leidžiami įrenginiai**). Kai **Likę įrenginiai** yra 0, aktyvavimas nepavyksta su klaida **Pasiektas didžiausias aktyvacijų skaičius. Pirma deaktyvuokite kitą įrenginį arba atnaujinkite licenciją.**
+
+<Steps>
+
+1. Bet kuriame įrenginyje, kuriame licencija aktyvi, atidarykite **Programa → Licencijų tvarkytuvė → Aktyvinti įrenginiai**.
+2. Raskite įrenginį, kurio nebenaudojate, ir paspauskite **Išregistruoti**. Vieta iš karto atlaisvinama.
+3. Aktyvuokite naują įrenginį.
+
+</Steps>
+
+Jei nepasiekiate nė vieno aktyvuoto įrenginio, susisiekite el. paštu **support@uavmatrix.com**, nurodydami licencijos raktą, ir jie gali atlaisvinti vietą. Norėdami pridėti vietų, įsigykite daugiau įrenginių šiai licencijai [uavmatrix.com](https://uavmatrix.com).
+
+## 3 patikra: pakeitėte SD kortelę ar plokštę {/* #check-3 */}
+
+Licencija susieta su įranga, įskaitant saugyklos įrenginį. Nauja SD kortelė, naujas SSD ar nauja plokštė laikoma nauju įrenginiu ir užima naują vietą. Senąjį įrašą lentelėje **Aktyvinti įrenginiai** išregistruokite prieš perkeldami arba po perkėlimo, kaip nurodyta 2 patikroje. **Ši licencija jau aktyvuota šiame įrenginyje** nėra klaida: raktas čia jau buvo aktyvus.
+
+## 4 patikra: interneto prieiga ir laikas {/* #check-4 */}
+
+Aktyvavimas kreipiasi į UAVmatrix licencijų serverį per HTTPS (prievadas 443), todėl įrenginiui tuo metu reikia veikiančio interneto.
+
+<Steps>
+
+1. Įrenginyje paleiskite `curl -I https://uavmatrix.com`. Turėtumėte gauti HTTP atsakymą, o ne laiko viršijimą.
+2. Jei naudojate mobilųjį modemą, patikrinkite, ar jis iš tikrųjų turi internetą: [4G modemas prijungtas, bet interneto nėra](./modem-no-internet.mdx).
+3. Patikrinkite datą komanda `date`. Įrenginys su neteisingu laikrodžiu negali atidaryti HTTPS ryšių. Plokštės be realaus laikrodžio laiką nustato iš interneto po paleidimo, todėl palaukite minutę po įjungimo ir bandykite dar kartą.
+
+</Steps>
+
+## 5 patikra: negalima prisijungti prie licencijų paslaugos {/* #check-5 */}
+
+Šis pranešimas reiškia, kad žiniatinklio sąsaja negali pasiekti UAVcast-Pro fono paslaugos, o ne interneto. Paleiskite ją iš naujo ir bandykite dar kartą:
+
+```bash
+sudo systemctl restart uavcast-factory
+sudo systemctl status uavcast-factory
+```
+
+Jei ji nelieka būsenoje **active (running)**, [surinkite žurnalus](./collect-logs.mdx) pasirinkę **Licencijų tvarkytuvė**.
+
+## 6 patikra: pasibaigusi licencija {/* #check-6 */}
+
+Licencijos duomenyse rodomi **Licencijos būsena:** ir **Galiojimo pabaigos data:**. Pasibaigusią licenciją reikia pratęsti [uavmatrix.com](https://uavmatrix.com).
+
+:::note 64 bitų operacinė sistema
+UAVcast-Pro v6 veikia tik 64 bitų OS. Jei jau čia atėjote, OS tinka; 32 bitų OS diegimo programa jau sustoja su *No installation candidate*.
+:::
+
+## Problema išlieka {#still-failing}
+
+[Atsisiųskite žurnalus](./collect-logs.mdx) pasirinkę **Licencijų tvarkytuvė**. Juose yra licencijos serverio atsakymo kodas, pavyzdžiui, `code 550`, kai laisvų vietų nėra. Siųskite juos el. paštu **support@uavmatrix.com** kartu su savo rakto pirmais ir paskutiniais keturiais simboliais.
+
+Naudojate Fleet Manager? Licencija, kuri aktyvuojasi normaliai, gali būti atmesta susiejant. Žr. [Susiejimo kodas netinkamas arba pasibaigęs](./pairing-code-invalid.mdx).
+
+Susiję: [Aktyvinkite licenciją](../get-started/license-activation.mdx)

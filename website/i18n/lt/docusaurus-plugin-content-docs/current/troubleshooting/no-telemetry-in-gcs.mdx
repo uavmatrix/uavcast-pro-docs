@@ -1,0 +1,69 @@
+---
+title: "Nėra telemetrijos QGroundControl ar Mission Planner"
+sidebar_label: "Nėra telemetrijos antžeminėje stotyje"
+description: "Skrydžio valdiklis prijungtas UAVcast-Pro, bet QGroundControl ar Mission Planner vis laukia? Patikrinkite Įjungti telemetriją, IP adresą, UDP 14550 ir VPN."
+sidebar_position: 5
+---
+
+# Nėra telemetrijos QGroundControl ar Mission Planner
+
+UAVcast-Pro rodo skrydžio valdiklį kaip **Prisijungta**, bet QGroundControl rodo *Waiting for vehicle connection*, o Mission Planner baigiasi laikas su *No heartbeat packets received*. Dronas girdi skrydžio valdiklį; telemetrija tiesiog nepasiekia jūsų antžeminės stoties.
+
+Jei pačiame UAVcast-Pro rodoma **Nėra gyvybės signalo**, pirmiausia ištaisykite tai: [Nėra MAVLink heartbeat signalo](./no-mavlink-heartbeat.mdx).
+
+<SymptomTable rows={[
+  {symptom: 'Valdymo skydelis: Antžeminė stotis Nenustatyta arba Nesiunčiama', cause: 'Nėra paskirties vietos arba išjungta Įjungti telemetriją', start: '#check-1'},
+  {symptom: 'Valdymo skydelis rodo Siunčiama antžeminei stotiai, bet antžeminė stotis nieko nemato', cause: 'Neteisingas IP, ugniasienė arba antžeminė stotis klauso kito prievado', start: '#check-2'},
+  {symptom: 'Veikė Wi-Fi, bet per 4G neveikia', cause: 'Paskirties vieta yra vietinis IP, o ne VPN IP', start: '#check-3'},
+  {symptom: 'Anksčiau jungėsi per TCP 5760, po naujinimo nebeveikia', cause: 'TCP 5760 uždarytas v6.5.0', start: '#check-4'},
+  {symptom: 'Telemetrija rodoma, bet komandos ir režimų keitimas neveikia', cause: 'Tai paskirties vietai įjungtas Tik skaitymui', start: '#check-5'},
+]} />
+
+## 1 patikra: ar telemetrija siunčiama? {/* #check-1 */}
+
+<Steps>
+
+1. Atidarykite **Valdymo skydelis** ir perskaitykite eilutę **Antžeminė stotis** būsenos kortelėje.
+   - **Nenustatyta**: paskirties vietos nėra. Pridėkite ją 2 žingsnyje.
+   - **Nesiunčiama**: paskirties vieta yra, bet nieko neišsiunčiama.
+   - **Siunčiama antžeminei stotiai … · n paketų/s**: telemetrija išeina iš drono. Eikite į 2 patikrą.
+2. Eikite į **Antžeminės stotys**. Jei sąrašas tuščias, paspauskite **Pridėti paskirties vietą**.
+3. Savo kompiuterio kortelėje įjunkite **Įjungti galinį tašką** ir **Įjungti telemetriją**. Ir vaizdas, ir telemetrija naujoje paskirties vietoje išjungti.
+4. Kompiuterio IPv4 adresą įveskite į **Paskirties IP arba serveris** ir palikite **Telemetrijos prievadas** reikšmę `14550`.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/ground-control--telemetry-enabled" alt="Telemetrijos dalis paskirties vietoje su įjungtu Įjungti telemetriją ir išjungtu Tik skaitymui" caption="Antžeminės stotys: paskirties vieta su įjungta telemetrija." />
+
+:::note Netinkami adresai praleidžiami
+UAVcast-Pro priima tik IPv4 adresus, pavyzdžiui, `192.168.1.10`. Jei bandote išsaugoti kompiuterio vardą, gaunate klaidą *Enter a valid IPv4 address, for example 192.168.1.10.* Trūkstamas ar neteisingas adresas neįtraukiamas į telemetrijos maršrutizatorių, o skrydžio valdiklio puslapio **Ryšio patikrinimas** jį nurodo.
+:::
+
+## 2 patikra: įsitikinkite, kad antžeminė stotis klauso {/* #check-2 */}
+
+UAVcast-Pro siunčia MAVLink per UDP į nustatytą adresą ir prievadą. Antžeminė stotis turi klausyti to prievado.
+
+- **QGroundControl** pagal numatytuosius nustatymus klauso UDP 14550. Jei pakeitėte **Telemetrijos prievadas**, pridėkite UDP ryšio nuorodą tame pačiame prievade skiltyje Application Settings → Comm Links.
+- **Mission Planner**: viršutiniame dešiniajame kampe esančiame išskleidžiamajame sąraše pasirinkite **UDP**, paspauskite **Connect** ir priimkite prievadą `14550`.
+- Tik viena programa gali klausyti prievado. Uždarykite MAVProxy, antrą QGroundControl ar kitą įrankį, kuris gali užimti 14550.
+- Ugniasienėje leiskite įeinantį UDP 14550. Komandos aprašytos [Nėra vaizdo, 3 patikra](./no-video-in-gcs.mdx#check-3).
+
+## 3 patikra: per 4G naudokite VPN adresą {/* #check-3 */}
+
+Per 4G dronas nepasiekia vietinio adreso, pavyzdžiui, `192.168.1.20`. Į lauką **Paskirties IP arba serveris** įveskite savo kompiuterio VPN adresą (Fleet Manager VPN, Tailscale ar ZeroTier).
+
+Iš kompiuterio komanda ping patikrinkite droną jo VPN adresu. Jei ping nepavyksta, problema yra VPN: žr. [VPN prijungtas, bet dronas nepasiekiamas](./vpn-cant-reach-drone.mdx).
+
+## 4 patikra: TCP 5760 nebeveikia {/* #check-4 */}
+
+Nuo v6.5.0 telemetrijos maršrutizatorius nepriima TCP ryšių prievade 5760, todėl duomenis gauna tik pridėtos ir įjungtos antžeminės stotys. Jei anksčiau Mission Planner jungėte per TCP 5760, pridėkite savo kompiuterį kaip paskirties vietą ir jungkitės per UDP.
+
+## 5 patikra: komandos ignoruojamos {/* #check-5 */}
+
+Jei telemetrija rodoma, bet armavimas, režimų keitimas ar misijų įkėlimas nieko nedaro, patikrinkite jungiklį **Tik skaitymui** toje paskirties vietoje. **Tik skaitymui** blokuoja viską, kas keistų droną (komandas, režimų keitimą, parametrų ir misijų įrašymą), todėl antžeminė stotis gali tik stebėti. Tai galioja nuo UAVcast-Pro 6.5.3; ankstesnėse versijose **Tik skaitymui** neblokuoja parametrų įrašymo. Kai kurios antžeminės stotys šiame režime rodo įspėjimus, nes dalis jų užklausų lieka neatsakytos.
+
+## Telemetrijos nėra ir toliau {#still-nothing}
+
+[Atsisiųskite žurnalus](./collect-logs.mdx) pasirinkę **Mavlink tvarkytuvė** ir siųskite juos el. paštu **support@uavmatrix.com**. Nurodykite, kurią antžeminę stotį naudojate, ir jos IP adresą.
+
+Susiję: [Antžeminės stotys](../uavcast-pro/ground-stations/index.mdx) · [Prievadai ir protokolai](../reference/ports-and-protocols.mdx)

@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro ドキュメント: Web 画面のすべてのページ"
+description: "UAVcast-Pro の Web 画面のリファレンスです。ダッシュボード、フライトコントローラー、飛行マップ、地上局、カメラ、モデム、VPN、Fleet Manager とのペアリング、ユーザー、設定を解説します。"
+sidebar_position: 1
+sidebar_label: "概要"
+---
+
+# UAVcast-Pro
+
+このセクションでは、UAVcast-Pro の Web 画面のすべてのページを、アプリのサイドバーの順に説明します。各ページでは、その画面の役割と設定の手順を紹介し、既定値を含むすべての設定項目を一覧にしています。UAVcast-Pro を初めて使う場合は、まず[クイックスタート](../get-started/quick-start.mdx)をご覧ください。
+
+## 運用 {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="ダッシュボード" description="フライトコントローラー、GPS、リンク、映像、電源の状態をひと目で確認できます。" />
+  <Card href="/uavcast-pro/data-streams/" title="データストリーム" description="MAVLink の値やセンサーの値を表示する、自分専用のライブダッシュボードです。" />
+  <Card href="/uavcast-pro/flight-controller/" title="フライトコントローラー" description="USB または UART でリンクします。ポートとボーレートを自動で検出し、NTRIP/RTK とインジェクターを設定できます。" />
+  <Card href="/uavcast-pro/flight-map/" title="飛行マップ" description="ライブマップ、コックピット HUD、アーム / ディスアーム、モード、ミッション、無線、インスペクター、ログ解析。" />
+  <Card href="/uavcast-pro/ground-stations/" title="地上局と映像" description="送信先の設定と、Mission Planner、QGroundControl、GStreamer、Android、VLC の手順を順番に説明します。" />
+</CardGrid>
+
+## 接続 {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="モデム" description="HiLink 方式と従来方式の 4G/LTE モデムに対応し、APN を自動で設定します。" />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="仮想プライベートネットワーク" description="Fleet Manager の VPN、または独自の Tailscale や ZeroTier のネットワークを使えます。" />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="ダイナミック DNS" description="ホスト名を、機体のグローバル IP アドレスに向けたままにします。" />
+  <Card href="/uavcast-pro/connectivity/networks/" title="ネットワーク" description="インターフェースと、Wi-Fi とモデムの優先順位。" />
+</CardGrid>
+
+## 映像・音声 {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="カメラ設定" description="CSI カメラと USB カメラ、解像度、ビットレート、UDP による低遅延の H.264。" />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="2 台のカメラ" description="RC チャンネルによる切り替え、またはデュアル配信。" />
+  <Card href="/uavcast-pro/camera/audio/" title="音声" description="プレビューと地上局へ送るマイクの音声。" />
+  <Card href="/uavcast-pro/camera/recordings/" title="録画" description="機体上での映像とテレメトリの録画、およびフライトレビュー。" />
+</CardGrid>
+
+## 管理 {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="フリート管理" description="ドローンを UAVmatrix Fleet Manager とペアリングします。" />
+  <Card href="/uavcast-pro/users/" title="ユーザー" description="管理者のログインと、読み取り専用ユーザー。" />
+  <Card href="/uavcast-pro/application-settings/" title="アプリケーション" description="ポート、言語、サポート用のログ、データベースのバックアップと復元。" />
+</CardGrid>
+
+## ポート一覧 {#ports-at-a-glance}
+
+| ポート | 方向 | 用途 |
+|---|---|---|
+| TCP 80 | ブラウザ → ドローン | Web 画面（変更可能）と HTTP インジェクター |
+| UDP 14550 | ドローン → 地上局 | MAVLink テレメトリ（送信先ごと、変更可能） |
+| UDP 5600 | ドローン → 地上局 | 映像、カメラ 1（送信先ごと、変更可能） |
+| UDP 5601 | ドローン → 地上局 | 映像、デュアル配信時のカメラ 2（既定では映像ポート + 1） |
+| UDP 5602 | ドローン → 地上局 | 音声（映像ポート + 2） |
+| TCP 8889、UDP 8189 | ブラウザ → ドローン | ライブプレビュー（WebRTC のシグナリングとメディア） |
+| TCP 8883 | ドローン → Fleet Manager | Fleet Manager との接続（TLS 上の MQTT） |
+| TCP 2101 | ドローン → NTRIP キャスター | RTK 補正データ（キャスターのポート） |
+| UDP 14600 | センサー → ドローン | UDP インジェクター（既定値、変更可能） |

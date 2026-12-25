@@ -1,0 +1,89 @@
+---
+title: "UAVcast-Pro videó és telemetria küldése a Mission Plannerbe"
+description: "Csatlakoztassa a Mission Plannert egy UAVcast-Pro drónhoz: MAVLink UDP 14550-en, élő H.264-videó a HUD-ban a pontos GStreamer-forrással, Windows tűzfal, második kamera és gyakori hibák."
+sidebar_position: 2
+sidebar_label: "Mission Planner"
+---
+
+# Mission Planner
+
+A Mission Planner az UAVcast-Pro telemetriáját az UDP 14550-es porton fogadja, az élő videót pedig a HUD-ban jeleníti meg az 5600-as porton megadott GStreamer-forrással. A telemetriához egy kattintás kell; a videóhoz egyszer be kell illeszteni egy pipeline-t, amelyet a Mission Planner megjegyez.
+
+## Mielőtt elkezdi {#before-you-begin}
+
+- A drónon legyen cél a [Földi állomások](./index.mdx) oldalon ezzel a PC-vel (4G-n a VPN-címével), a **Telemetria engedélyezése** bekapcsolva, a videóhoz pedig a **Videó engedélyezése** is.
+- A kamera adatfolyama be van kapcsolva a **Kamera → Kamerabeállítások** menüpontban.
+- Friss Mission Planner Windows alatt. Ezen PC IP-címét az `ipconfig` paranccsal találja meg a Parancssorban.
+
+## Telemetria csatlakoztatása {#connect-telemetry}
+
+<Steps>
+
+1. A Mission Planner jobb felső sarkában a kapcsolat legördülő listából válassza a **UDP**-t. A baud-sebesség figyelmen kívül marad.
+2. Válassza a **Connect** gombot.
+3. Amikor a figyelési portot kéri, hagyja a `14550`-et (vagy a drónon beállított **Telemetriaport**-ot), és válassza az **OK** gombot.
+4. A Mission Planner letölti a paramétereket, és a drón megjelenik a térképen.
+
+</Steps>
+
+<Screenshot id="gcs/mission-planner--connected" url="Mission Planner" alt="Mission Planner Flight Data nézete, UDP-n csatlakozva: a jobb felső dobozban az UDP és a UDP14550-1-QUADRO kapcsolat látszik, a gomb DISCONNECT; a HUD DISARMED, Unhealthy AHRS és GPS: No Fix üzenetet mutat" caption="Csatlakoztatva. A jobb felső dobozban az UDP és a UDP14550-1-QUADRO kapcsolat látszik, a gomb most DISCONNECT. Ez egy GPS nélküli padi beállítás, ezért a HUD DISARMED, Unhealthy AHRS és GPS: No Fix üzenetet mutat." />
+
+## A videó megjelenítése a HUD-ban {#show-the-video-in-the-hud}
+
+<Steps>
+
+1. Kattintson jobb gombbal a HUD-ra (a mesterséges horizontra), és válassza a **Video → Set GStreamer Source** lehetőséget.
+2. Illessze be ezt a pipeline-t, és válassza az **OK** gombot:
+
+   ```text title="1. kamera, 5600-as port"
+   udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+   ```
+
+3. A videó néhány másodpercen belül a HUD hátterét váltja fel. A repülési adatok a videó fölött maradnak.
+
+</Steps>
+
+<UiSketch variant="mission-planner-gstreamer" caption="Mission Planner, egyszerűsítve. (1) Kattintson jobb gombbal a HUD-ra, (2) Video, (3) Set GStreamer Source, majd illessze be a pipeline-t." />
+
+A Mission Planner a HUD-hoz a saját GStreamer-példányát használja, ezért ehhez nem kell külön telepíteni a [GStreamer Windows-on](./gstreamer-windows.mdx) részben leírt verziót. Ha a Mission Planner GStreamer letöltését ajánlja, engedje.
+
+A pipeline végét pontosan úgy tartsa meg, ahogy látja: a Mission Plannernek a `video/x-raw,format=BGRA ! appsink name=outsink` részre van szüksége a kép megrajzolásához. Csak a portot változtassa.
+
+### Kisebb késleltetés {#lower-latency}
+
+Az `rtpjitterbuffer` kb. 200 ms késleltetés árán simítja ki a későn érkező csomagokat. Jó kapcsolaton ezt csökkentheti:
+
+```text title="Kisebb késleltetés, 5600-as port"
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer latency=0 ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink sync=false
+```
+
+Gyenge 4G-kapcsolaton tartsa meg az alapértelmezett jitter-puffert; a kép kevésbé törik szét.
+
+## A Mission Planner engedélyezése a Windows tűzfalon {#allow-mission-planner-through-the-windows-firewall}
+
+Windows az első alkalommal kérdezi meg, amikor a Mission Planner hálózaton figyelni kezd. Engedélyezze a **Private** és a **Public** hálózaton. A ZeroTier- vagy Tailscale-adaptert gyakran **Public**-nak sorolja be a rendszer, ezért ha csak a Private-t jelöli be, a VPN blokkolódik.
+
+Ha elutasította a kérdést, rendszergazdai PowerShellben nyissa meg a portokat:
+
+```powershell title="Rendszergazdai PowerShell"
+New-NetFirewallRule -DisplayName "UAVcast-Pro telemetry" -Direction Inbound -Protocol UDP -LocalPort 14550 -Action Allow
+New-NetFirewallRule -DisplayName "UAVcast-Pro video" -Direction Inbound -Protocol UDP -LocalPort 5600-5602 -Action Allow
+```
+
+## Második kamera (kettős adatfolyam) {#second-camera-dual-stream}
+
+A [kettős adatfolyam](../camera/multi-camera.mdx) bekapcsolásakor a 2. kamera a **Videóport (2. kamera)** portra megy, alapértelmezetten `5601`-re. A Mission Planner HUD-ja egy forrást mutat. Vagy átkapcsolja a HUD forrását az 5601-es portra, amikor a 2. kamerát szeretné látni, vagy a 2. kamerát egy külön GStreamer-ablakban nézi: lásd [GStreamer Windows-on](./gstreamer-windows.mdx).
+
+A hangot (Videóport + 2) a Mission Planner figyelmen kívül hagyja. Játssza le a GStreamerrel.
+
+## Gyakori problémák {#common-problems}
+
+| Tünet | Ok és megoldás |
+|---|---|
+| Wi-Fi-n csatlakozik, 4G-n semmi | A cél a LAN IP-címet használja. Használja ezen PC VPN IP-címét. |
+| *No heartbeat packets received* | A drón nem küld ennek a PC-nek: rossz IP-cím, a **Telemetria engedélyezése** ki van kapcsolva, vagy a tűzfal blokkolja az UDP 14550-et. |
+| A telemetria működik, a HUD fekete marad | A **Videó engedélyezése** ki van kapcsolva ennél a célnál, a kamera nem fut, vagy az UDP 5600 blokkolva van. Teszteljen a [GStreamer Windows-on](./gstreamer-windows.mdx) résszel. |
+| A videó megfagy vagy szürkén szétkenődik | Csomagvesztés. Csökkentse a bitrátát a drónon, és állítsa az **Adatfolyam-helyreállítási sebesség** értékét 15–30 képkockára. |
+| A videó leáll, amikor egy másik program megnyílik | Egy UDP-portot egyszerre csak egy program figyelhet. Zárja be azt a GStreamer-ablakot vagy QGroundControlt, amely szintén az 5600-at használja. |
+
+További ellenőrzések: [Nincs videó a QGroundControlban vagy a Mission Plannerben](../../troubleshooting/no-video-in-gcs.mdx) és [Nincs telemetria a földi állomáson](../../troubleshooting/no-telemetry-in-gcs.mdx).

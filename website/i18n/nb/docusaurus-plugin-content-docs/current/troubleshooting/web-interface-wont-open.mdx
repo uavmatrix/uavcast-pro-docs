@@ -1,0 +1,80 @@
+---
+title: "Nettgrensesnittet i UAVcast-Pro åpnes ikke etter installasjonen"
+sidebar_label: "Nettgrensesnittet åpnes ikke"
+description: "Får du ikke åpnet UAVcast-Pro på enhetens IP-adresse etter installasjonen? Finn riktig adresse, sjekk tjenesten uavcast-web, serverporten og port 80."
+sidebar_position: 9
+---
+
+# Nettgrensesnittet åpnes ikke
+
+Installasjonsprogrammet ble ferdig, men `http://<device-ip>/` får tidsavbrudd, forbindelsen avvises, eller siden viser et annet programs side.
+
+<SymptomTable rows={[
+  {symptom: 'Tidsavbrudd, eller siden laster aldri', cause: 'Feil adresse, eller du er på et annet nettverk', start: '#check-1'},
+  {symptom: 'Forbindelsen avvises', cause: 'Webtjenesten kjører ikke', start: '#check-2'},
+  {symptom: 'En annen nettside, for eksempel nginx eller Apache', cause: 'Noe annet bruker port 80', start: '#check-3'},
+  {symptom: 'Fungerte før, sluttet etter en endring av innstillinger', cause: 'Serverporten ble endret', start: '#check-4'},
+  {symptom: 'Laster, men alle sider hopper til App', cause: 'Ingen aktiv lisens ennå', start: '#check-5'},
+]} />
+
+## Sjekk 1: Bruk riktig adresse {/* #check-1 */}
+
+Nettgrensesnittet kjører på **port 80** som standard, så adressen er bare `http://<device-ip>/`.
+
+<Steps>
+
+1. Finn IP-adressen til enheten. Installasjonsprogrammet skriver den ut til slutt. På enheten kan du også kjøre `hostname -I`.
+2. På en Raspberry Pi med standard vertsnavn prøver du `http://raspberrypi.local/`.
+3. Bruk `http://`, ikke `https://`. Nettgrensesnittet bruker ikke HTTPS.
+4. Sjekk at datamaskinen din er på samme nettverk som enheten, eller på samme VPN. Over 4G må du bruke dronens VPN-adresse.
+
+</Steps>
+
+## Sjekk 2: Kjører webtjenesten? {/* #check-2 */}
+
+Kjør dette på enheten:
+
+```bash
+sudo systemctl status uavcast-web
+```
+
+Den skal si **active (running)**. Hvis ikke, start den og les hvorfor den stoppet:
+
+```bash
+sudo systemctl restart uavcast-web
+journalctl -u uavcast-web --since "1 hour ago"
+```
+
+Nettgrensesnittet trenger også bakgrunnstjenestene. Sjekk dem på samme måte: `uavcast-factory`, `mavlink-manager`, `uavcast-camera` og `redis-server`. Hele listen står i [Tjenester og filer](../reference/services-and-files.mdx).
+
+## Sjekk 3: Port 80 er allerede i bruk {/* #check-3 */}
+
+Hvis en annen webserver er installert på enheten, kan den holde på port 80. Finn ut hvem som lytter:
+
+```bash
+sudo ss -ltnp | grep ':80 '
+```
+
+Stopp og deaktiver den andre serveren (for eksempel `sudo systemctl disable --now nginx`), og start deretter `uavcast-web` på nytt.
+
+## Sjekk 4: Serverporten er endret {/* #check-4 */}
+
+**App → Innstillinger → Serverport** flytter nettgrensesnittet til en annen port, og adressen blir `http://<device-ip>:<port>/`. Hvis du ikke husker porten, les den av på enheten:
+
+```bash
+grep SERVER_PORT /etc/systemd/system/uavcast-web.service
+```
+
+## Sjekk 5: Alle sider går til App {/* #check-5 */}
+
+Det er forventet til en lisens er aktiv på enheten. Aktiver den under **App → Lisensbehandler**. Hvis det mislykkes, se [Lisensen aktiveres ikke](./license-activation-failed.mdx).
+
+## Sjekk 6: Installasjonen ble ikke fullført {/* #check-6 */}
+
+Hvis `uavcast-web` ikke finnes (`Unit uavcast-web.service could not be found`), stoppet installasjonen tidlig. Se [Installasjonen feiler](./installation-fails.mdx).
+
+## Fortsatt uten hell? {#still-no-luck}
+
+Send utdata fra `systemctl status uavcast-web` og `journalctl -u uavcast-web --since yesterday`, pluss `/opt/uavcast-pro/installer.log`, til **support@uavmatrix.com**.
+
+Se også: [Installer UAVcast-Pro](../get-started/installation.mdx) · [Appinnstillinger](../uavcast-pro/application-settings.mdx)

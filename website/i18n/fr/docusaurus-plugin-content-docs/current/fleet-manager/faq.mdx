@@ -1,0 +1,88 @@
+---
+title: "Questions fréquentes sur Fleet Manager : gestion de flotte de drones"
+sidebar_label: "FAQ"
+description: "Réponses aux questions courantes sur Fleet Manager : limite de drones, licences, VPN, stations sol, ArduPilot et PX4, conservation des données et déplacement des drones."
+sidebar_position: 18
+---
+
+# Questions fréquentes sur Fleet Manager
+
+### De quoi ai-je besoin pour utiliser Fleet Manager ? {#what-do-i-need-to-use-fleet-manager}
+
+Un compte UAVmatrix, et des drones équipés d’UAVcast-Pro avec une licence activée. La licence de chaque drone doit appartenir à un membre de votre organisation. Voir [Licences et emplacements](./licenses.mdx).
+
+### Fleet Manager coûte-t-il plus cher ? {#does-fleet-manager-cost-extra}
+
+Non. Fleet Manager est inclus dans votre licence UAVcast-Pro. Il n’y a pas d’abonnement séparé, et les membres de l’équipe sont gratuits.
+
+### Combien de drones puis-je gérer ? {#how-many-drones-can-i-manage}
+
+Fleet Manager ne fixe aucune limite. Chaque drone nécessite sa propre activation de licence UAVcast-Pro : le nombre de drones dépend donc des licences et des emplacements d’appareil que vous possédez.
+
+### Les membres de l’équipe ont-ils besoin d’une licence ? {#do-team-members-need-a-license}
+
+Non. Invitez autant d’administrateurs et d’observateurs que vous le souhaitez. Voir [Inviter votre équipe](./team/index.mdx).
+
+### Quels sont les rôles ? {#which-roles-are-there}
+
+**Propriétaire**, **Administrateur** et **Observateur**. Il n’existe pas de rôle « Membre ». Voir [Rôles et autorisations](./team/roles-and-permissions.mdx).
+
+### D’où vient le code d’appairage ? {#where-does-the-pairing-code-come-from}
+
+Du drone. Dans UAVcast-Pro, ouvrez **Gestion de flotte → Connecter à Fleet Manager**. Il affiche un code à 8 chiffres valide pendant 5 minutes. Saisissez-le dans Fleet Manager sous **Flotte → Appairer un appareil**. Voir [Ajouter votre premier drone](./pair-uav.mdx).
+
+### Fleet Manager fonctionne-t-il en 4G/LTE ? {#does-fleet-manager-work-over-4glte}
+
+Oui. Le drone se connecte vers l’extérieur à Fleet Manager sur le port TCP 8883. Il fonctionne donc derrière le NAT de l’opérateur mobile, sans adresse IP publique. L’opérateur ne doit pas bloquer le port 8883.
+
+### Ai-je besoin du VPN ? {#do-i-need-the-vpn}
+
+Uniquement pour envoyer la vidéo et la télémétrie des drones vers les stations sol via Fleet Manager. La carte, la télémétrie, les commandes, les missions, le terminal et l’accès à distance à UAVcast-Pro fonctionnent sans lui. Voir [Réseau et VPN](./network/index.mdx).
+
+### Une station sol peut-elle recevoir plusieurs drones ? {#can-one-ground-station-receive-several-drones}
+
+Oui. Chaque [affectation de flux](./network/stream-bindings.mdx) reçoit son propre bloc de ports sur cette station sol, avec de la place pour une deuxième caméra et l’audio. Le premier drone utilise 5600 / 14550.
+
+### Puis-je continuer à utiliser mon propre réseau ZeroTier ou Tailscale ? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Oui, si vous n’avez pas besoin des affectations de flux de Fleet Manager. Vous pouvez refuser le VPN lors de l’appairage. Si vous l’acceptez, un drone déjà sur un réseau Tailscale est déplacé vers le réseau de votre organisation. Un drone sur ZeroTier conserve son réseau ZeroTier et rejoint en parallèle le réseau de l’organisation ; ZeroTier n’est quitté que lorsque vous désappairez le drone.
+
+### Fonctionne-t-il avec ArduPilot et PX4 ? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager fonctionne avec tout contrôleur de vol MAVLink auquel UAVcast-Pro se connecte, ArduPilot ou PX4 : la carte en direct, la télémétrie, l’état, le terminal et les affectations de flux sont identiques. Les commandes de mode de vol utilisent les modes d’ArduPilot pour Copter, Plane, Rover et Sub, et la liste des commandes de mission suit la nomenclature d’ArduPilot. Sur PX4, changez les modes et planifiez les missions depuis votre station sol.
+
+### Puis-je piloter un drone uniquement depuis Fleet Manager ? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+Fleet Manager peut changer les modes, armer le drone et démarrer, mettre en pause ou arrêter des missions. Il n’est pas conçu pour un pilotage manuel au manche. Gardez toujours un pilote aux commandes depuis une station sol ou une radiocommande, et respectez la réglementation locale.
+
+### Combien de temps l’historique de vol est-il conservé ? {#how-long-is-flight-history-kept}
+
+Un an au maximum par défaut. Les propriétaires et les administrateurs peuvent le réduire à 7, 14, 30, 60 ou 90 jours, ou à 6 mois. Voir [Historique de vol](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Puis-je exporter les journaux de vol ? {#can-i-export-flight-logs}
+
+Pas pour le moment. Fleet Manager rejoue les vols sur la carte, mais n’exporte pas de fichiers et ne conserve ni `.tlog`, ni DataFlash, ni vidéo.
+
+### Fleet Manager envoie-t-il des alertes par e-mail ? {#does-fleet-manager-send-alerts-by-email}
+
+Pas encore. L’état est affiché en direct sur la carte, dans la liste de la flotte et sur les pages des drones. Voir [Indicateurs d’état et notifications](./alerts-and-status.mdx).
+
+### Que se passe-t-il quand un drone perd sa connexion ? {#what-happens-when-a-drone-loses-its-connection}
+
+Après 20 secondes sans données, il apparaît **HORS LIGNE**, puis il se reconnecte automatiquement lorsque sa liaison revient. Ce sont les failsafes du contrôleur de vol qui décident de ce que fait l’aéronef ; Fleet Manager n’envoie aucune commande en cas de perte de connexion.
+
+### Comment déplacer un drone vers une autre organisation ? {#how-do-i-move-a-drone-to-another-organization}
+
+Retirez-le de l’organisation actuelle (cela supprime son historique là-bas), puis appairez-le dans la nouvelle. Voir [Retirer ou transférer un drone](./fleet/remove-or-transfer.mdx).
+
+### J’ai acheté des licences avec une autre adresse e-mail. Que faire ? {#i-bought-licenses-with-a-different-email-what-now}
+
+Invitez cette adresse dans l’organisation, ou demandez au support de l’ajouter comme adresse e-mail de licence supplémentaire sur votre compte. Voir [Licences achetées avec une autre adresse e-mail](./licenses.mdx#licenses-bought-with-another-email).
+
+### Existe-t-il une application mobile ? {#is-there-a-mobile-app}
+
+Il existe une [vue allégée](./lite-view.mdx) adaptée aux téléphones, dans le navigateur.
+
+### Mes données sont-elles en sécurité ? {#is-my-data-safe}
+
+Chaque drone possède son propre certificat client TLS, chaque organisation dispose de son propre VPN chiffré, et les rôles sont contrôlés côté serveur. Voir [Sécurité et confidentialité](./security.mdx).

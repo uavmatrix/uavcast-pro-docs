@@ -1,0 +1,60 @@
+---
+title: "Fleet Manager - phần mềm quản lý đội drone"
+description: "UAVmatrix Fleet Manager theo dõi mọi drone UAVcast-Pro trên một bản đồ trực tiếp, với điều khiển từ xa, nhiệm vụ, VPN truyền luồng tới trạm mặt đất và vai trò nhóm."
+sidebar_position: 1
+---
+
+# Fleet Manager
+
+UAVmatrix Fleet Manager là ứng dụng web tại [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com), dùng để điều hành nhiều drone từ một nơi. Mỗi drone chạy UAVcast-Pro đều có thể ghép nối vào tổ chức của bạn. Sau đó, bạn thấy drone trên bản đồ trực tiếp, mở terminal của nó, gửi lệnh, tải nhiệm vụ lên và chuyển video cùng telemetry tới các trạm mặt đất mà phi công của bạn dùng.
+
+<Screenshot id="fleet-manager/dashboard" alt="Bảng điều khiển Fleet Manager với thẻ thống kê, danh sách Trạng thái UAV và Hoạt động gần đây" caption="Bảng điều khiển: thẻ thống kê, danh sách Trạng thái UAV và Hoạt động gần đây từ nhiều thành viên trong nhóm." />
+
+## Bạn có thể làm gì với ứng dụng này {#what-you-can-do-with-it}
+
+<CardGrid>
+  <Card href="/fleet-manager/pair-uav/" title="Thêm drone đầu tiên" description="Ghép nối drone UAVcast-Pro bằng mã 8 chữ số trong khoảng hai phút." />
+  <Card href="/fleet-manager/map/" title="Theo dõi đội bay trực tiếp" description="Mọi drone trên một bản đồ, với vòng trạng thái, vệt bay 5 phút và chế độ theo dõi." />
+  <Card href="/fleet-manager/fleet/remote-control/" title="Điều khiển drone từ xa" description="Chế độ bay, arm và disarm, nhiệm vụ và hiệu chuẩn trước chuyến bay ngay trên trình duyệt." />
+  <Card href="/fleet-manager/network/stream-bindings/" title="Truyền luồng tới trạm mặt đất" description="Gửi video và MAVLink từ nhiều drone tới QGroundControl hoặc Mission Planner qua VPN." />
+  <Card href="/fleet-manager/team/" title="Mời nhóm của bạn" description="Vai trò Chủ sở hữu, Quản trị viên và Người xem cho từng tổ chức." />
+  <Card href="/fleet-manager/missions/" title="Lập kế hoạch nhiệm vụ" description="Vẽ điểm đường bay, lưu nhiệm vụ cho tổ chức và tải lên bất kỳ drone nào." />
+</CardGrid>
+
+## Cách các phần kết hợp {#how-it-fits-together}
+
+Fleet Manager không bao giờ giao tiếp trực tiếp với bộ điều khiển bay. UAVcast-Pro trên máy tính đồng hành của drone làm việc đó, và giữ một kết nối mã hóa duy nhất tới Fleet Manager:
+
+1. **Ghép nối.** UAVcast-Pro yêu cầu Fleet Manager cấp mã ghép nối. Bạn nhập mã vào Fleet Manager. Sau đó Fleet Manager cấp cho drone chứng chỉ máy khách riêng của nó.
+2. **Kênh điều khiển.** Drone kết nối tới bộ môi giới MQTT của Fleet Manager qua TLS trên cổng **8883**, xác thực bằng chứng chỉ đó. Telemetry, heartbeat, lệnh, phiên terminal và truy cập từ xa tới giao diện web UAVcast-Pro đều đi qua kết nối này. Kết nối hoạt động qua NAT và mạng di động vì drone luôn chủ động kết nối ra ngoài.
+3. **Kênh dữ liệu (tùy chọn).** Video và MAVLink tới trạm mặt đất truyền trực tiếp giữa các thiết bị qua VPN riêng của tổ chức bạn, một mạng WireGuard do Fleet Manager vận hành. Khi không có VPN, Fleet Manager vẫn hiển thị và điều khiển drone, nhưng không định tuyến luồng.
+
+## Khái niệm {#concepts}
+
+| Thuật ngữ | Ý nghĩa trong Fleet Manager |
+|---|---|
+| **Tổ chức** | Công ty hoặc nhóm của bạn. Drone, nhiệm vụ, mạng VPN và thành viên thuộc về một tổ chức. Mỗi người dùng có thể sở hữu một tổ chức và là thành viên của bất kỳ số tổ chức nào khác. |
+| **UAV** | Một drone (hoặc rover, thuyền hay phương tiện khác) chạy UAVcast-Pro, tại một thời điểm chỉ ghép nối với một tổ chức. Fleet Manager nhận diện nó bằng ID thiết bị do UAVcast-Pro tạo từ số serial CPU và đĩa khởi động của máy tính đồng hành, nên ID vẫn giữ nguyên qua các lần khởi động lại và khi đổi mạng. |
+| **Ghép nối** | Liên kết một UAV với tổ chức bằng mã 8 chữ số mà UAVcast-Pro hiển thị. Mã có hiệu lực trong 5 phút. |
+| **Trạm mặt đất (GCS)** | Laptop hoặc PC chạy QGroundControl, Mission Planner hoặc phần mềm tương tự, tham gia VPN của tổ chức để nhận luồng. |
+| **Liên kết luồng** | Quy tắc “gửi video và telemetry của UAV này tới trạm mặt đất kia”. Mỗi liên kết có các cổng UDP riêng, nên một trạm mặt đất có thể nhận nhiều drone cùng lúc. |
+| **Vai trò** | **Chủ sở hữu**, **Quản trị viên** hoặc **Người xem**, đặt cho từng tổ chức. Người xem chỉ được theo dõi; Quản trị viên và Chủ sở hữu có thể ghép nối, điều khiển và cấu hình. Xem [Vai trò và quyền hạn](./team/roles-and-permissions.mdx). |
+| **Giấy phép và suất** | Mỗi UAV đã ghép nối cần một giấy phép UAVcast-Pro đang hoạt động, thuộc về một thành viên của tổ chức. Thành viên nhóm không chiếm suất. Xem [Giấy phép](./licenses.mdx). |
+| **Trạng thái và cảnh báo** | Cảnh báo trực tuyến, ngoại tuyến, không có MAVLink và GPS trên bản đồ và danh sách đội bay, cùng thông báo hệ thống. Xem [Chỉ báo trạng thái và thông báo](./alerts-and-status.mdx). |
+
+## Bạn cần gì {#what-you-need}
+
+Fleet Manager được bao gồm trong giấy phép UAVcast-Pro của bạn: không có gói đăng ký riêng, không có suất thêm.
+
+<BuyLicense variant="fleet" />
+
+- Một tài khoản UAVmatrix (cùng tài khoản bạn dùng tại [uavmatrix.com](https://uavmatrix.com) để mua giấy phép).
+- Ít nhất một máy tính đồng hành đã cài UAVcast-Pro và đã kích hoạt giấy phép. Xem [Cài đặt](../get-started/installation.mdx) và [Kích hoạt giấy phép](../get-started/license-activation.mdx).
+- Drone có internet với HTTPS đi ra (443) và TCP **8883** được mở.
+
+## Bắt đầu tại đây {#start-here}
+
+1. [Thiết lập tổ chức](./set-up-organization.mdx)
+2. [Thêm drone đầu tiên](./pair-uav.mdx)
+3. [Kết nối trạm mặt đất](./connect-gcs.mdx)
+4. [Mời nhóm của bạn](./team/index.mdx)

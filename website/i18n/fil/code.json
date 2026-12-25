@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Bilhin ang UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Tingnan ang mga plano at presyo"
+  },
+  "buy.boxAria": {
+    "message": "Bumili ng license ng UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Kasama ang Fleet Manager sa license ng UAVcast-Pro. Kailangan ng isa ang bawat drone na ipa-pair mo."
+  },
+  "buy.activateText": {
+    "message": "Kailangan mo ng license ng UAVcast-Pro para ma-activate ang drone. Bumili ng isa sa UAVmatrix store."
+  },
+  "doc.aiPrompt": {
+    "message": "Basahin ang {url} at tulungan mo ako dito. Gamit ko ang {product}."
+  },
+  "doc.readingTime": {
+    "message": "{n} min na basahin"
+  },
+  "doc.copyPageTitle": {
+    "message": "Kopyahin ang page na ito bilang Markdown, para sa mga tala o AI assistant"
+  },
+  "doc.copied": {
+    "message": "Nakopya"
+  },
+  "doc.copyFailed": {
+    "message": "Hindi nakopya"
+  },
+  "doc.copyPage": {
+    "message": "Kopyahin ang page"
+  },
+  "doc.pageActions": {
+    "message": "Higit pang aksyon sa page: kopyahin, buksan sa AI assistant, tingnan bilang Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Kopyahin ang page bilang Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Para sa mga tala o anumang AI assistant"
+  },
+  "doc.openChatGPT": {
+    "message": "Buksan sa ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Itanong sa ChatGPT ang tungkol sa page na ito"
+  },
+  "doc.openClaude": {
+    "message": "Buksan sa Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "Itanong sa Claude ang tungkol sa page na ito"
+  },
+  "doc.viewMarkdown": {
+    "message": "Tingnan bilang Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Plain text na bersyon ng page na ito"
+  },
+  "doc.edit": {
+    "message": "I-edit"
+  },
+  "feedback.question": {
+    "message": "Nakatulong ba ang page na ito?"
+  },
+  "feedback.yes": {
+    "message": "Oo"
+  },
+  "feedback.no": {
+    "message": "Hindi"
+  },
+  "feedback.thanks": {
+    "message": "Salamat sa pagsabi sa amin."
+  },
+  "feedback.what": {
+    "message": "Ano ang kulang o mali? Binabasa namin ang bawat ulat."
+  },
+  "feedback.placeholder": {
+    "message": "Halimbawa: iba ang pangalan ng setting sa bersyon ko"
+  },
+  "feedback.send": {
+    "message": "Ipadala ang feedback"
+  },
+  "feedback.or": {
+    "message": "o"
+  },
+  "feedback.issue": {
+    "message": "magbukas ng GitHub issue"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "mag-email sa support"
+  },
+  "install.copied": {
+    "message": "Nakopya"
+  },
+  "install.copyAria": {
+    "message": "Kopyahin ang install command"
+  },
+  "install.copy": {
+    "message": "Kopyahin"
+  },
+  "install.oneCommand": {
+    "message": "I-install sa isang command"
+  },
+  "install.docNote": {
+    "message": "Patakbuhin ito sa companion computer (64-bit Raspberry Pi OS, Debian o Ubuntu, may internet). Ipinapaliwanag ng mga hakbang sa ibaba kung ano ang ginagawa nito at kung paano ihahanda ang device."
+  },
+  "install.heroLabel": {
+    "message": "I-install ang UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Iba pang paraan at kinakailangan"
+  },
+  "q.mp": {
+    "message": "Video sa Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Video sa QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer sa Windows"
+  },
+  "q.pairing": {
+    "message": "Pairing code"
+  },
+  "q.apn": {
+    "message": "Mga setting ng APN"
+  },
+  "q.heartbeat": {
+    "message": "Walang MAVLink heartbeat"
+  },
+  "goal.first.tag": {
+    "message": "Magsimula dito"
+  },
+  "goal.first.title": {
+    "message": "Nagse-set up ako ng unang drone ko"
+  },
+  "goal.first.body": {
+    "message": "I-install ang UAVcast-Pro sa companion computer, ikonekta ang flight controller at kumuha ng live na video sa ground station mo."
+  },
+  "goal.first.quick": {
+    "message": "Mabilisang simula"
+  },
+  "goal.first.mp": {
+    "message": "Video sa Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Video sa QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Idagdag ang ground station mo"
+  },
+  "goal.first.license": {
+    "message": "I-activate ang license mo"
+  },
+  "goal.first.hw": {
+    "message": "Mga kinakailangan sa hardware"
+  },
+  "goal.fleet.tag": {
+    "message": "Mga owner at admin"
+  },
+  "goal.fleet.title": {
+    "message": "Nagma-manage ako ng fleet"
+  },
+  "goal.fleet.body": {
+    "message": "Pagsamahin sa iisang organisasyon ang mga drone, ground station at license, sundan ang bawat flight sa live na mapa, at bigyan ang team mo ng tamang access."
+  },
+  "goal.fleet.org": {
+    "message": "Gumawa ng organisasyon"
+  },
+  "goal.fleet.pair": {
+    "message": "I-pair ang drone gamit ang code"
+  },
+  "goal.fleet.team": {
+    "message": "Mga role na Owner, Admin at Viewer"
+  },
+  "goal.fleet.overview": {
+    "message": "Pangkalahatang-ideya ng Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Nag-i-integrate ako gamit ang API"
+  },
+  "goal.api.body": {
+    "message": "Ipasok ang sarili kong sensor value sa MAVLink stream, tanggapin ang video sa sarili kong software at ipadala ang telemetry sa mas maraming tool."
+  },
+  "goal.api.injectors": {
+    "message": "Mga telemetry injector (HTTP, UDP, serial)"
+  },
+  "goal.api.video": {
+    "message": "Tumanggap ng video gamit ang GStreamer sa Windows"
+  },
+  "goal.api.ports": {
+    "message": "Mga port at protocol"
+  },
+  "goal.api.streams": {
+    "message": "Mga dashboard ng Data Streams"
+  },
+  "goal.broken.tag": {
+    "message": "Magsimula sa sintomas"
+  },
+  "goal.broken.title": {
+    "message": "May hindi gumagana"
+  },
+  "goal.broken.body": {
+    "message": "Bawat ayos ay naglilista ng mga pagsusuri ayon sa pagkakasunod-sunod na nakakalutas sa karamihan ng kaso, kasama ang eksaktong setting na titingnan."
+  },
+  "goal.broken.video": {
+    "message": "Walang video sa ground station"
+  },
+  "goal.broken.hb": {
+    "message": "Walang MAVLink heartbeat"
+  },
+  "goal.broken.logs": {
+    "message": "Mangolekta ng log para sa support"
+  },
+  "goal.broken.all": {
+    "message": "Lahat ng pag-troubleshoot"
+  },
+  "feat.video": {
+    "message": "Video streaming"
+  },
+  "feat.video.desc": {
+    "message": "H.264 sa UDP, dalawang camera, recording"
+  },
+  "feat.gcs": {
+    "message": "Telemetry at GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl, at iba pa"
+  },
+  "feat.modem": {
+    "message": "Cellular modem"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink at stick na modem, awtomatikong APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Maabot ang drone nang walang port forwarding"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Centimeter na positioning sa cell link"
+  },
+  "feat.inj": {
+    "message": "Injectors"
+  },
+  "feat.inj.desc": {
+    "message": "Ang mga sensor mo bilang native na MAVLink value"
+  },
+  "pl.u.install": {
+    "message": "Installation"
+  },
+  "pl.u.camera": {
+    "message": "Video streaming"
+  },
+  "pl.u.modem": {
+    "message": "Cellular modem"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "I-set up ang organisasyon mo"
+  },
+  "pl.f.pair": {
+    "message": "I-pair ang unang UAV mo"
+  },
+  "pl.f.map": {
+    "message": "Live na mapa at telemetry"
+  },
+  "pl.f.team": {
+    "message": "Mga miyembro at role"
+  },
+  "start.quick.meta": {
+    "message": "Tutorial · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Mabilisang simula"
+  },
+  "start.quick.desc": {
+    "message": "Mula sa blangkong SD card hanggang sa live na video at telemetry sa ground station mo."
+  },
+  "start.quick.step0": {
+    "message": "I-flash ang 64-bit na OS"
+  },
+  "start.quick.step1": {
+    "message": "Patakbuhin ang installer"
+  },
+  "start.quick.step2": {
+    "message": "Ikonekta ang flight controller"
+  },
+  "start.quick.step3": {
+    "message": "Idagdag ang ground station mo"
+  },
+  "start.hw.meta": {
+    "message": "Reference"
+  },
+  "start.hw.title": {
+    "message": "Mga kinakailangan sa hardware"
+  },
+  "start.hw.desc": {
+    "message": "Mga companion computer, flight controller, camera at modem. Tingnan ito bago ka bumili ng mga piyesa."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Anumang arm64 o amd64 na Linux computer"
+  },
+  "start.hw.b2": {
+    "message": "Anumang MAVLink flight controller (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB at HiLink LTE na modem"
+  },
+  "start.license.meta": {
+    "message": "Licensing"
+  },
+  "start.license.title": {
+    "message": "I-activate ang license mo"
+  },
+  "start.license.desc": {
+    "message": "I-activate ang key sa isang device, ilipat ito sa bagong hardware, at tingnan kung paano gumagana ang device slot."
+  },
+  "start.license.step0": {
+    "message": "Bumili ng key sa UAVmatrix store"
+  },
+  "start.license.step1": {
+    "message": "Buksan ang Application › License Manager"
+  },
+  "start.license.step2": {
+    "message": "Ilagay ang key habang online"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetry at video"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetry sa UDP 14550 at ang GStreamer video source para sa HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetry at video"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetry at H.264 video sa UDP 5600, sa desktop at Android."
+  },
+  "pop.gstwin": {
+    "message": "Tumanggap ng video gamit ang GStreamer sa Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "I-install ang tamang GStreamer build at i-play ang stream mula sa drone."
+  },
+  "pop.4g": {
+    "message": "Lumipad nang lampas sa visual range sa 4G"
+  },
+  "pop.4g.desc": {
+    "message": "Modem, Fleet Manager VPN, telemetry at video papunta sa QGroundControl o Mission Planner."
+  },
+  "pop.pair": {
+    "message": "I-pair ang drone sa Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "Ilagay sa Fleet Manager ang 8-digit na code na ipinapakita ng UAVcast-Pro."
+  },
+  "pop.modem": {
+    "message": "I-set up ang cellular modem"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink o stick na modem, APN at awtomatikong koneksyon."
+  },
+  "pop.gcs": {
+    "message": "Ikonekta ang Mission Planner o QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetry sa UDP 14550 at video sa UDP 5600 papunta sa bawat ground station."
+  },
+  "pop.rtk": {
+    "message": "RTK sa 4G gamit ang NTRIP caster"
+  },
+  "pop.rtk.desc": {
+    "message": "RTCM3 correction mula sa caster papunta sa flight controller para sa RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "Mga stream binding at pagtatalaga ng port"
+  },
+  "pop.bind.desc": {
+    "message": "Paano nagbabahagi ng iisang ground station ang ilang drone."
+  },
+  "pop.rec": {
+    "message": "I-record ang mga flight at i-review ang mga ito"
+  },
+  "pop.rec.desc": {
+    "message": "Video at telemetry sa drone, ini-replay sa iisang timeline."
+  },
+  "pop.ts": {
+    "message": "Remote access gamit ang Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Abutin ang drone sa tailnet mo sa LTE, nang walang port forwarding."
+  },
+  "pop.multi": {
+    "message": "Mag-stream sa maraming ground station"
+  },
+  "pop.multi.desc": {
+    "message": "Piloto, payload operator at mga tagamasid sa iisang drone."
+  },
+  "pop.onboard": {
+    "message": "I-onboard ang fleet gamit ang Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Mga license, pagpapangalan, pagpa-pair, VPN at stream binding para sa maraming drone."
+  },
+  "ts.video": {
+    "message": "Walang video sa QGroundControl o Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Walang MAVLink heartbeat mula sa flight controller"
+  },
+  "ts.telemetry": {
+    "message": "Walang telemetry sa ground station"
+  },
+  "ts.license": {
+    "message": "Hindi nag-a-activate ang license key"
+  },
+  "ts.modem": {
+    "message": "Nakakonekta ang modem pero walang internet"
+  },
+  "ts.web": {
+    "message": "Hindi bumubukas ang web interface"
+  },
+  "ts.offline": {
+    "message": "Nagpapakitang Offline ang drone sa Fleet Manager"
+  },
+  "ts.power": {
+    "message": "Undervoltage at throttling"
+  },
+  "recent.2026-11-24": {
+    "message": "Maaaring i-link sa account mo ang mga license na binili gamit ang ibang email address."
+  },
+  "recent.2026-11-21": {
+    "message": "Mga ayos sa camera: wala na ang “Insufficient permissions”, at tuloy ang video kahit naka-off ang live preview."
+  },
+  "recent.2026-11-16": {
+    "message": "Camera recording, pamamahala ng storage at ang flight review player."
+  },
+  "recent.2026-11-09": {
+    "message": "Camera audio sa Opus at mas mabilis na pagbawi ng NTRIP/RTK pagkatapos maputol ang koneksyon."
+  },
+  "area.getStarted": {
+    "message": "Magsimula"
+  },
+  "area.getStarted.blurb": {
+    "message": "Mag-install, mag-activate at lumipad sa unang pagkakataon"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Software para sa companion computer ng drone"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Mga drone, ground station at tao sa iisang lugar"
+  },
+  "area.guides": {
+    "message": "Mga gabay"
+  },
+  "area.guides.blurb": {
+    "message": "Mga hakbang-hakbang na gabay ayon sa gawain"
+  },
+  "area.troubleshooting": {
+    "message": "Pag-troubleshoot"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Magsimula sa sintomas"
+  },
+  "area.reference": {
+    "message": "Reference"
+  },
+  "area.reference.blurb": {
+    "message": "Mga port, setting, suportadong hardware"
+  },
+  "nav.getStarted": {
+    "message": "Magsimula"
+  },
+  "nav.guides": {
+    "message": "Mga gabay"
+  },
+  "nav.troubleshooting": {
+    "message": "Pag-troubleshoot"
+  },
+  "nav.reference": {
+    "message": "Reference"
+  },
+  "nav.changelog": {
+    "message": "Changelog"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Software para sa companion computer ng drone"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Mga drone, license at tao sa iisang lugar"
+  },
+  "product.all": {
+    "message": "Lahat ng dokumentasyon"
+  },
+  "product.all.sub": {
+    "message": "Start page, mga gabay at reference"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Libreng ground station para sa Windows, macOS at Linux"
+  },
+  "product.fleetApp": {
+    "message": "Buksan ang Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Mag-sign in sa organisasyon mo"
+  },
+  "buy.license": {
+    "message": "Bumili ng license"
+  },
+  "home.mavcraft.download": {
+    "message": "I-download para sa Windows, macOS at Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "Ihambing sa Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "Source code sa GitHub"
+  },
+  "home.chip": {
+    "message": "UAVmatrix Docs · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "I-set up, lumipad at i-manage."
+  },
+  "home.titleLine2": {
+    "message": "Hanapin agad ang sagot."
+  },
+  "home.subApps": {
+    "message": "Mga gabay at reference para sa bawat app ng UAVmatrix, mula sa unang boot hanggang sa fleet na nagsa-stream ng live na video at telemetry sa 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Maghanap ng mga gabay, setting at error message"
+  },
+  "home.popular": {
+    "message": "Sikat:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Sa drone"
+  },
+  "home.uavcast.short": {
+    "message": "4G/5G link, dalawang live na camera at MAVLink telemetry mula sa Raspberry Pi o Jetson sa drone."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "Flight map ng UAVcast-Pro na may dalawang live na camera"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Sa computer mo"
+  },
+  "home.mavcraft.free": {
+    "message": "Libre · open source"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alpha"
+  },
+  "home.mavcraft.short": {
+    "message": "Modernong ground station para sa ArduPilot at PX4 na drone. Direktang kumokonekta sa UAVcast-Pro, walang VPN na kailangang i-set up."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS na konektado sa UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "Sa browser"
+  },
+  "home.fleet.short": {
+    "message": "Mga drone, ground station at tao sa iisang organisasyon, na may bawat flight sa live na mapa."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Live na mapa ng Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "Magsimula sa layunin mo"
+  },
+  "home.goals.title": {
+    "message": "Piliin ang landas na tugma sa ginagawa mo"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Mag-browse ayon sa feature"
+  },
+  "home.start.kicker": {
+    "message": "Magsimula dito"
+  },
+  "home.start.title": {
+    "message": "Bago ka pa lang sa UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "Mga sikat na artikulo"
+  },
+  "home.popular.filter": {
+    "message": "I-filter ang mga artikulo"
+  },
+  "home.popular.all": {
+    "message": "Lahat"
+  },
+  "home.popular.allGuides": {
+    "message": "Lahat ng gabay"
+  },
+  "home.trouble.title": {
+    "message": "May hindi gumagana?"
+  },
+  "home.trouble.all": {
+    "message": "Lahat ng ayos"
+  },
+  "home.trouble.foot": {
+    "message": "Makikipag-ugnayan sa support? Ilakip ang log archive mula sa {path} sa UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "Application › Logging"
+  },
+  "home.trouble.how": {
+    "message": "Paano"
+  },
+  "home.copy": {
+    "message": "Kopyahin ang {value}"
+  },
+  "home.support.kicker": {
+    "message": "Makipag-ugnayan sa support"
+  },
+  "home.support.title": {
+    "message": "Natigil pa rin? Kausapin ang mga gumagawa nito."
+  },
+  "home.support.body": {
+    "message": "Ang support ay hawak ng mga developer ng UAVcast-Pro. Isama ang bersyon ng UAVcast-Pro at ang log archive, at kadalasan ay masasagot namin sa isang reply."
+  },
+  "home.support.email": {
+    "message": "Email"
+  },
+  "home.support.emailBody": {
+    "message": "Mga isyu sa license, installation at paglipad. Ilakip ang mga logfile mo."
+  },
+  "home.support.discord": {
+    "message": "Discord community"
+  },
+  "home.support.discordBody": {
+    "message": "Magtanong sa ibang piloto, magbahagi ng setup at makauna sa balita ng release."
+  },
+  "home.support.join": {
+    "message": "Sumali sa server"
+  },
+  "home.support.fm": {
+    "message": "Sa Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "Nakakakuha ng tulong ang mga owner at admin mula sa FleetBot at mga support ticket sa loob ng app."
+  },
+  "home.support.fmLink": {
+    "message": "Support ng Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Mga kamakailang pagbabago"
+  },
+  "home.recent.all": {
+    "message": "Buong changelog"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix Docs: dokumentasyon ng UAVcast-Pro, MavCraft GCS at Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "I-install ang UAVcast-Pro, mag-stream ng video ng drone at MAVLink telemetry sa 4G/LTE papunta sa Mission Planner o QGroundControl, at i-manage ang fleet mo gamit ang UAVmatrix Fleet Manager."
+  },
+  "searchPage.title": {
+    "message": "Maghanap sa docs"
+  },
+  "search.placeholder": {
+    "message": "Maghanap ng mga gabay, setting at error message"
+  },
+  "search.dialog": {
+    "message": "Maghanap sa dokumentasyon"
+  },
+  "search.all": {
+    "message": "Lahat"
+  },
+  "search.noIndex": {
+    "message": "Ginagawa ang search index ng production build. Patakbuhin ang npm run build, pagkatapos npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} resulta para sa “{q}”"
+  },
+  "searchPage.metaTitle": {
+    "message": "Maghanap"
+  },
+  "searchPage.metaDescription": {
+    "message": "Maghanap sa dokumentasyon ng UAVmatrix."
+  },
+  "home.schematic": {
+    "message": "Paano dumadaloy ang data: ipinapadala ng UAVcast-Pro sa companion computer ang status sa Fleet Manager sa MQTT na may TLS sa port 8883, at ang video at MAVLink telemetry sa ground station sa UDP port 5600 at 14550, direkta o sa WireGuard VPN."
+  },
+  "home.schematic.aircraft": {
+    "message": "SASAKYANG LIPAD"
+  },
+  "home.schematic.companion": {
+    "message": "Companion computer"
+  },
+  "home.schematic.modem": {
+    "message": "LTE modem · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "CLOUD"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Status, posisyon, license"
+  },
+  "home.schematic.ground": {
+    "message": "GROUND"
+  },
+  "home.schematic.gcs": {
+    "message": "Ground station"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Direkta, o sa WireGuard VPN"
+  },
+  "home.schematic.link": {
+    "message": "KONEKSYON · CELLULAR / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Temp"
+  },
+  "home.mini.uplink": {
+    "message": "Uplink · huling 60 s"
+  },
+  "home.mini.armed": {
+    "message": "NAKA-ARM"
+  },
+  "home.mini.online": {
+    "message": "ONLINE"
+  },
+  "home.mini.ago": {
+    "message": "4 h ang nakalipas"
+  },
+  "search.other": {
+    "message": "Iba pa"
+  },
+  "search.close": {
+    "message": "Isara ang search"
+  },
+  "search.scope": {
+    "message": "Limitahan ang resulta sa"
+  },
+  "search.recent": {
+    "message": "Kamakailan"
+  },
+  "search.try": {
+    "message": "Subukan"
+  },
+  "search.none": {
+    "message": "Walang resulta para sa “{q}”."
+  },
+  "search.noneHint": {
+    "message": "Subukan ang pangalan ng setting o eksaktong error message, o magtanong sa Discord."
+  },
+  "search.loading": {
+    "message": "Naglo-load ng search index…"
+  },
+  "search.navigate": {
+    "message": "para mag-navigate"
+  },
+  "search.open": {
+    "message": "para magbukas"
+  },
+  "search.toClose": {
+    "message": "para magsara"
+  },
+  "search.offline": {
+    "message": "offline index"
+  },
+  "shot.close": {
+    "message": "Isara"
+  },
+  "shot.placeholder": {
+    "message": "Placeholder ng screenshot: {id}"
+  },
+  "shot.soon": {
+    "message": "Malapit nang dumating ang screenshot"
+  },
+  "shot.enlarge": {
+    "message": "Palakihin ang screenshot: {alt}"
+  },
+  "symptom.check": {
+    "message": "Pagsusuri {n}"
+  },
+  "symptom.step": {
+    "message": "Hakbang {n}"
+  },
+  "symptom.go": {
+    "message": "Pumunta"
+  },
+  "symptom.see": {
+    "message": "Ano ang makikita mo"
+  },
+  "symptom.cause": {
+    "message": "Malamang na sanhi"
+  },
+  "symptom.start": {
+    "message": "Magsimula sa"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Larawan ng Mission Planner: sa kanang itaas, nakatakda sa UDP ang connection type at ang button na Connect, at isang dialog na humihingi ng listen port na may nakalagay na 14550."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Larawan ng Mission Planner: right-click menu sa HUD na naka-highlight ang Video at ang sub-item nitong Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Larawan ng Application Settings ng QGroundControl: ang pahina ng Video na may Source na nakatakda sa UDP h.264 Video Stream, ang UDP address na 0.0.0.0:5600 at Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Larawan ng YouTube Studio: 1 ang button na Create sa kanang itaas na may Go live sa menu nito, 2 ang Stream sa menu sa kaliwa, 3 ang field na Stream key na may button na Copy sa tabi."
+  },
+  "sketch.tag": {
+    "message": "Larawan"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft sa GitHub"
+  },
+  "footer.store": {
+    "message": "UAVmatrix store"
+  },
+  "footer.install": {
+    "message": "I-install ang UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Mabilisang simula"
+  },
+  "footer.guides": {
+    "message": "Mga gabay"
+  },
+  "footer.troubleshooting": {
+    "message": "Pag-troubleshoot"
+  },
+  "footer.reference": {
+    "message": "Reference"
+  },
+  "footer.changelog": {
+    "message": "Changelog"
+  },
+  "footer.contact": {
+    "message": "Makipag-ugnayan sa support"
+  },
+  "nav.brandDocs": {
+    "message": "Docs"
+  },
+  "footer.taglineApps": {
+    "message": "Drone connectivity para sa mga propesyonal na operator: UAVcast-Pro sa drone, MavCraft GCS sa computer mo at Fleet Manager sa browser."
+  },
+  "footer.products": {
+    "message": "Mga produkto"
+  },
+  "footer.resources": {
+    "message": "Mga resource"
+  },
+  "footer.community": {
+    "message": "Komunidad"
+  },
+  "footer.language": {
+    "message": "Wika"
+  },
+  "nav.languageSoon": {
+    "message": "Malapit na"
+  },
+  "footer.privacy": {
+    "message": "Privacy"
+  },
+  "footer.terms": {
+    "message": "Mga tuntunin"
+  },
+  "footer.source": {
+    "message": "Source ng docs sa GitHub"
+  },
+  "search.button": {
+    "message": "Maghanap sa dokumentasyon…"
+  },
+  "toc.feedback": {
+    "message": "Magbigay ng feedback"
+  },
+  "theme.common.editThisPage": {
+    "message": "I-edit ang page"
+  },
+  "toc.top": {
+    "message": "Balik sa itaas"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Sa pahinang ito"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Kinopya"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Kopyahin ang code sa clipboard"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Kopyahin"
+  },
+  "codeblock.code": {
+    "message": "Code"
+  },
+  "doc.lastUpdated": {
+    "message": "Huling na-update noong {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Mag-ulat ng isyu"
+  },
+  "nav.homeAria": {
+    "message": "Home ng UAVmatrix Docs"
+  },
+  "product.menuLabel": {
+    "message": "Mga produkto"
+  },
+  "nav.language": {
+    "message": "Wika"
+  },
+  "nav.theme": {
+    "message": "Lumipat sa madilim o maliwanag na mode"
+  },
+  "nav.openMenu": {
+    "message": "Buksan ang navigation"
+  },
+  "nav.primary": {
+    "message": "Pangunahin"
+  },
+  "nav.installTitle": {
+    "message": "I-install ang UAVcast-Pro: ang one-line install command"
+  },
+  "nav.install": {
+    "message": "I-install"
+  },
+  "nav.buyTitle": {
+    "message": "Bumili ng UAVcast-Pro sa UAVmatrix store"
+  },
+  "nav.buyNow": {
+    "message": "Bumili ngayon"
+  },
+  "nav.signIn": {
+    "message": "Mag-sign in"
+  },
+  "notFound.kicker": {
+    "message": "Hindi nahanap ang page"
+  },
+  "theme.NotFound.title": {
+    "message": "Hindi Nahanap ang Pahina"
+  },
+  "theme.NotFound.p1": {
+    "message": "Hindi namin mahanap ang iyong hinananap."
+  },
+  "breadcrumbs.docs": {
+    "message": "Docs"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Sidebar ng docs"
+  },
+  "sidebar.filter": {
+    "message": "I-filter ang mga page"
+  },
+  "sidebar.noMatch": {
+    "message": "Walang tumutugmang pamagat ng page. Subukan ang search (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Isara ang navigation bar"
+  },
+  "drawer.areas": {
+    "message": "Dokumentasyon"
+  },
+  "drawer.install": {
+    "message": "I-install ang UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Gabay sa installation"
+  },
+  "drawer.buy": {
+    "message": "License"
+  },
+  "drawer.mavcraft": {
+    "message": "Kunin ang MavCraft GCS, libre"
+  },
+  "nav.openFleet": {
+    "message": "Buksan ang Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Balik sa main menu"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Nag-crash ang page na ito."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Mag-scroll pabalik sa itaas"
+  },
+  "theme.blog.archive.title": {
+    "message": "Archive"
+  },
+  "theme.blog.archive.description": {
+    "message": "Archive"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Nabegasyón para sa pahina na listahan ng blog"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Mas bagong mga éntri"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Mas lumang mga éntri"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Nabegasyón para sa page ng blog post"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Mas Bagong Post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Mas Lumang Post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Tingnan Lahat ng mga Tag"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "system mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "light mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "dark mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Lumipat sa madilim o maliwanag na mode (kasalukuyan: {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Docs Pages"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Naraaan"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Sumunod"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Isang doc ang may tag|{count} na doc ang may tag"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} na may \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Bersyon: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Ito ay hindi pa nailalabas na dokumentasyón para sa bersiyón na {siteTitle} {versionLabel}."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Ito ay dokumentasyón para sa {siteTitle} {versionLabel} na hindi na aktibong mine-maintain."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Para sa up-to-date na dokumentasyón, tingnan ang {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "pinakahuling bersiyón"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Direktang link patungo sa {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " noong {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " ni {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Huling inapdeyt{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Mga bersyon"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Mga Tag:"
+  },
+  "theme.admonition.caution": {
+    "message": "pag-iingat"
+  },
+  "theme.admonition.danger": {
+    "message": "panganib"
+  },
+  "theme.admonition.info": {
+    "message": "impormasyon"
+  },
+  "theme.admonition.note": {
+    "message": "tala"
+  },
+  "theme.admonition.tip": {
+    "message": "tip"
+  },
+  "theme.admonition.warning": {
+    "message": "babala"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Isara"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Nabigasyon ng mga kamakailang post sa blog"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Palawakin ang sidebar category '{label}'"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Tiklupin ang sidebar category '{label}'"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(bubukas sa bagong tab)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Pangunahin"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Mga wika"
+  },
+  "theme.NotFound.p2": {
+    "message": "Mangyaring makipag-ugnayan sa may-ari ng site na nag-link sa iyo sa orihinal na URL at sabihin sa kanila na ang kanilang link ay putol."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Basahin Pa"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Basahin pa ang tungkol sa {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Isang minutong basahin|{readingTime} minutong basahin"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "I-toggle ang word wrap"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Home page"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Itupî ang sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Itupî ang sidebar"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "I-toggle ang navigation bar"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Palawakin ang dropdown"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Tiklupin ang dropdown"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Palakihin ang sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Palakihin ang sidebar"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Isang post|{count} na mga post"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} na may tag na \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Mga author"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Wala pang post ang author na ito."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Hindi nakalista ang page"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Hindi nakalista ang page na ito. Hindi ito iindeksin ng mga search engine, at tanging mga user na may direktang link ang makakapunta dito."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Draft na page"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Draft ang page na ito. Makikita lang ito sa dev at hindi isasama sa production build."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 item|{count} na item"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Subukan ulit"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Lumaktaw patungo sa pangunahing content"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Mga Tag"
+  },
+  "nav.languageSearch": {
+    "message": "Maghanap ng wika"
+  },
+  "nav.languageNone": {
+    "message": "Walang nahanap na wika"
+  },
+  "nav.languageLabel": {
+    "message": "Wika · pareho sa app ng UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "Ginagawa pa ang mga salin. Available na sa lahat ng wikang ito ang UI ng produkto."
+  }
+}

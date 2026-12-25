@@ -1,0 +1,72 @@
+---
+title: "Nastavenie organizácie vo Fleet Manager"
+sidebar_label: "Nastavenie organizácie"
+description: "Prihláste sa do Fleet Manager cez účet UAVmatrix, vytvorte organizáciu, do ktorej patria vaše drony a tím, a prepínajte, premenujte alebo odstráňte ju."
+sidebar_position: 2
+---
+
+# Nastavenie organizácie
+
+Všetko vo Fleet Manager patrí organizácii: drony, misie, sieť VPN, priradenia streamov a členovia tímu. Vytvorte ju skôr, než spárujete prvý dron.
+
+## Prihlásenie {#sign-in}
+
+Fleet Manager nemá vlastné heslo. Prihlasuje vás cez váš účet UAVmatrix, ten istý, ktorý používate na [uavmatrix.com](https://uavmatrix.com) na nákup a správu licencií UAVcast-Pro.
+
+<Steps>
+
+1. Prejdite na [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) a vyberte **Prihlásiť sa** (alebo **Začať**).
+2. Prihláste sa na stránke UAVmatrix, na ktorú vás presmeruje. Ak ešte účet nemáte, vytvorte ho tam.
+3. Vrátite sa na **Nástenku** vo Fleet Manageri.
+
+</Steps>
+
+:::tip Prihláste sa e-mailom, ktorý vlastní vaše licencie
+Fleet Manager prijme dron iba vtedy, keď jeho licenciu UAVcast-Pro vlastní člen organizácie, párovaný podľa e-mailu. Ak sa prihlásite účtom, ktorým ste licencie kúpili, neskôr vám ušetrí žiadosť o podporu. Pozri [Licencie](./licenses.mdx).
+:::
+
+Údaje profilu (meno, e-mail, heslo) spravujete vo svojom účte UAVmatrix, nie vo Fleet Manageri. **Nastavenia → Profil** na to odkazuje.
+
+## Vytvorenie organizácie {#create-the-organization}
+
+<Steps>
+
+1. Otvorte prepínač organizácií v hornej časti bočného panela a vyberte **Vytvoriť organizáciu**. Ak zatiaľ nemáte žiadnu organizáciu, stránky ako **Flotila** a **Sieť** zobrazia **Zatiaľ žiadna organizácia** s tlačidlom **Vytvoriť organizáciu**.
+2. Zadajte **Názov organizácie** (2 až 50 znakov), napríklad názov firmy alebo „Prieskumná prevádzka sever“. Ak chcete, pridajte **Popis (voliteľné)**.
+3. Vyberte **Vytvoriť**.
+
+</Steps>
+
+<Screenshot id="fleet-manager/onboarding--create-organization" alt="Dialóg Vytvoriť organizáciu s poľami Názov organizácie a Popis" caption="Dialóg Vytvoriť organizáciu vyplnený názvom firmy, napríklad Nordic Aerial Survey AS." />
+
+Stanete sa **Vlastníkom** organizácie. Fleet Manager na pozadí vytvorí aj súkromnú sieť VPN pre organizáciu. Zostane vypnutá, kým ju [nezapnete](./network/index.mdx).
+
+:::note Jedna organizácia na vlastníka
+Každý používateľ môže vytvoriť (vlastniť) jednu organizáciu. Ak skúsite vytvoriť druhú, Fleet Manager odpovie **Už vlastníte organizáciu**. Môžete však byť správcom alebo pozorovateľom v ľubovoľnom počte ďalších organizácií, napríklad u zákazníka alebo partnera.
+:::
+
+## Prepínanie medzi organizáciami {#switch-between-organizations}
+
+Ak patríte do viacerých organizácií, prepínač v hornej časti bočného panela ich vypíše v časti **Organizácie**. Organizácia, ktorú vyberiete, určuje, čo zobrazujú **Flotila**, **Mapa flotily**, **Misie**, **Sieť** a nástenka. Fleet Manager si vašu voľbu zapamätá v tomto prehliadači.
+
+<Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Otvorený prepínač organizácií v bočnom paneli so zoznamom dvoch organizácií" caption="Otvorený prepínač organizácií so zoznamom Nordwind Aerial Services a Nordwind R&D Sandbox." />
+
+## Premenovanie alebo odstránenie organizácie {#rename-or-delete-the-organization}
+
+Otvorte **Nastavenia → Organizácie**. Karta vypíše organizácie, v ktorých ste Vlastník alebo Správca.
+
+- **Premenovanie alebo zmena popisu:** Vlastník alebo Správca. Upravte **Názov** alebo **Popis** a vyberte **Uložiť zmeny**.
+- **Odstránenie:** iba Vlastník. Vyberte **Odstrániť organizáciu** a potvrďte. Tým sa odstránia všetky drony, ich história telemetrie, misie, priradenia streamov a členstvá v tíme. Nedá sa to vrátiť späť.
+
+<Screenshot id="fleet-manager/settings--organizations" alt="Karta Organizácie v Nastaveniach s názvom, popisom a tlačidlom Odstrániť organizáciu" caption="Nastavenia → Organizácie pre vlastníka s tlačidlami Uložiť zmeny a Odstrániť organizáciu." />
+
+:::warning Pred odstránením organizácie odpárujte drony
+Odstránenie organizácie dronom nič nepovie. Budú sa pokúšať znova pripojiť, kým na každom nevyberiete **Odpojiť od flotily** v UAVcast-Pro. Odstráňte drony najprv zo stránky UAV (pozri [Odstránenie alebo prevod dronu](./fleet/remove-or-transfer.mdx)), aby ich Fleet Manager odpároval za vás.
+:::
+
+Ak chcete organizáciu odovzdať niekomu inému, [preneste vlastníctvo](./team/index.mdx#transfer-ownership).
+
+## Ďalšie kroky {#next-steps}
+
+- [Pridajte prvý dron](./pair-uav.mdx)
+- [Pozvite tím](./team/index.mdx)

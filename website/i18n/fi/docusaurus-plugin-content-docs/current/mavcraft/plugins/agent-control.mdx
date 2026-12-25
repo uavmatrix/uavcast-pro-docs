@@ -1,0 +1,194 @@
+---
+title: "Agentinhallinta (MCP) MavCraft GCS:ssä: anna tekoälyagenttien lentää simulaattoreita MCP:n kautta, jokainen komento tarkistettuna"
+description: "Näin MavCraft GCS:n agentinhallinta toimii: Agent MCP -liitännäinen, paikallinen MCP-palvelin Claude Codelle, Claude Desktopille ja muille tekoälyagenteille, Claude Desktopin asetukset, HTTP-vaihtoehto ja bearer-token, tyypitetyt toiminnot raa'an MAVLinkin sijaan, komentoportti, suunnitelmat ehtoineen, hyväksynnät ja miksi tässä alfassa voi komentaa vain simulaattoreita."
+sidebar_position: 2
+sidebar_label: "Agentinhallinta (MCP)"
+---
+
+# Agentinhallinta (MCP)
+
+Agentinhallinnan avulla tietokoneesi tekoälyagentti, kuten **Claude Code** tai **Claude Desktop**, näkee kulkuneuvosi ja voi lentää niitä MavCraft GCS:n kautta. Se puhuu **Model Context Protocol (MCP)** -protokollaa, joten mikä tahansa MCP-asiakas voi käyttää sitä.
+
+Agentinhallinnan tarjoaa **Agent MCP** -liitännäinen (`com.uavmatrix.agent-mcp`), virallinen liitännäinen osiossa **UAVmatrixilta** sivulla [Liitännäiset](./index.mdx). Se on täyden pääsyn liitännäinen: pieni ohjelma, joka toimii MavCraftin rinnalla, palvelee MCP:tä tällä tietokoneella ja tavoittaa MavCraftin vain liitännäisrajapinnan kautta. Jokainen lentokomento, jonka se välittää, kulkee saman komentoportin ja valvojan kautta kuin minkä tahansa muun lentävän liitännäisen komennot. Liitännäisen poistaminen tai pois kytkeminen pysäyttää sen palvelimen ja jokaisen ajon, jonka se on käynnistänyt. Siinä on punainen **Lentää dronea** -merkki; katso [Lentää dronea](./index.mdx#flies-the-drone).
+
+Se voi komentaa **simulaattoreita** vain tässä alfassa (sisäänrakennettu simulaattori, ArduPilot SITL, PX4 SITL SIH:lla tai Gazebolla). PX4 lasketaan simulaattoriksi vain silloin, kun sen simulaatio on kytketty päälle, eikä sen mukaan, onko kortissa sisäänrakennettu simulaattori. Oikeaa kulkuneuvoa ei hyväksytä, mitä sallitkin.
+
+:::info Aiemmin se oli sisäänrakennettu
+Aiemmissa MavCraft-versioissa Agent MCP oli sisäänrakennettu sovellukseen, ja sen asetukset olivat kohdassa **Sovellus** › **Agentinhallinta (MCP)**. Nyt se on liitännäinen liitännäisrekisteristä. Kun uusi versio käynnistyy ensimmäisen kerran, MavCraft kertoo kerran, minne asetukset siirtyivät. Rajasi säilyvät kohdassa **Sovellus** › **Liitännäiset** › **Rajat lentäville liitännäisille**. Vanhaa porttia, oletustasoa ja kulkuneuvokohtaisia tasoja ei siirretä: aseta portti liitännäisen sivulla ja salli jokainen drone uudelleen kohdassa **Lentooikeus**. Asiakkaat, jotka on otettu käyttöön komennolla `mavcraft --mcp-stdio` tai vanhalla tunnuksella, täytyy määrittää uudelleen liitännäisen sivun kopiopainikkeilla.
+:::
+
+:::tip Agentti ei koskaan lähetä MAVLinkiä
+Agentti voi pyytää vain tyypitettyjä toimintoja: nousta ilmaan, lentää pisteeseen, muuttaa korkeutta, kiertää, pitää paikallaan, palata kotiin, laskeutua, käynnistää, keskeyttää tai jatkaa lentosuunnitelmaa, muuttaa nopeutta tai disarmata. Se ei voi lähettää MAVLink-viestiä, valita lentotilaa tai kirjoittaa parametria, eikä isäntärajapinnallakaan ole siihen keinoa. MavCraft päättää, mitä kukin toiminto tarkoittaa kullakin kulkuneuvolla, tarkistaa sen ennen lähetystä ja seuraa sitä suorituksen aikana.
+:::
+
+Tämä on erillään [tekoälyavustajasta](../ai-assistant.mdx), joka ei komenna kulkuneuvoja lainkaan.
+
+## Lyhyesti {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Liitännäisen tunnus** | `com.uavmatrix.agent-mcp` |
+| **Osio** | **UAVmatrixilta**. Rakennettu lähdekoodista ja allekirjoitettu liitännäisrekisterin toimesta. |
+| **Lentää dronea** | Kyllä. Sillä on `flight.command`, joten siinä on punainen merkki. |
+| **Oikeudet** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Kulkuneuvot** | Kopteri, lentokone, VTOL, maa-ajoneuvo ja vene, niin kuin sen manifesti luettelee. Tässä alfassa vain simulaattorit. |
+| **Asenna** | **Liitännäiset** › **UAVmatrixilta** › **Agent MCP** › **Asenna**, sitten salli jokainen drone kohdassa **Lentooikeus** |
+| **Lähde** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) liitännäisrekisterissä |
+
+Sen manifesti alkaa näin:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` tarkoittaa, että sen ohjelma toimii käyttäjätilisi oikeuksilla. Siksi se on avointa lähdekoodia ja rekisteri rakentaa sen, eikä sitä ladata valmiina. Katso [Täyden pääsyn liitännäiset](/mavcraft/plugins/developers/full-access.mdx).
+
+## Näin osat toimivat yhdessä {#how-it-fits-together}
+
+![Kaavio agentinhallinnasta: tekoälyagentit yhdistyvät tämän tietokoneen Agent MCP -liitännäisen palvelimeen, joka välittää pyynnöt komentoportin, valvojan ja MavCraftin ytimen kautta simuloituihin dronetteihin. Telemetria palaa valvojalle ja tapahtumat palaavat agentille.](/img/mavcraft/agent/architecture.svg)
+
+*Agentit tavoittavat MavCraftin vain liitännäisen MCP-palvelimen kautta tällä tietokoneella, ja liitännäinen tavoittaa MavCraftin vain isäntärajapinnan kautta. Komennot kulkevat alas portin, valvojan ja ytimen kautta simulaattoreihin. Telemetria palaa valvojalle 20 kertaa sekunnissa. Tapahtumat ja tulokset palaavat agentille, joka lukee ne komennolla `job_status`.*
+
+## Ota käyttöön {#turn-it-on}
+
+1. Avaa **Liitännäiset** vasemmasta reunasta, valitse **Agent MCP** kohdasta **UAVmatrixilta** ja napsauta **Asenna**. Hyväksy sen oikeudet ja rastita ruutu **Lentää dronea**.
+2. Liitännäisen sivulla kohdassa **Lentooikeus** valitse jokaiselle dronelle, mitä liitännäinen saa tehdä: **Ei (vain näkee)**, **Kysy jokaisesta tehtävästä** (jokainen tehtävä odottaa, kunnes painat **Hyväksy**) tai **Kysymättä**. Valitse myös **Kuinka kauan**: **Tämä istunto** tai **Aina**. Oikeat dronet näkyvät tässä versiossa hylättyinä. Pysäyttäminen, kotiinpaluu ja laskeutuminen eivät koskaan odota hyväksyntää.
+3. Sivulla lukee **MCP-palvelin osoitteessa http://127.0.0.1:8749/mcp**. Palvelin on tavoitettavissa vain tältä tietokoneelta. Jos haluat toisen portin, muuta **Portti** liitännäisen asetuksista samalla sivulla.
+4. Aseta rajasi kohdassa **Sovellus** › **Liitännäiset** › **Rajat lentäville liitännäisille**: suurin korkeus kotipisteen yläpuolella, suurin etäisyys kotipisteestä, suurin nopeus, alin akkutaso, suurin kallistus ja pisin tehtävä. Ne koskevat jokaista lentävää liitännäistä. Suunnitelma voi tehdä rajoista vain tiukempia, ei väljempiä.
+
+## Yhdistä Claude Code tai Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Prosessin käynnistävät asiakkaat käyttävät liitännäisen stdio-siltaa. Silta välittää jokaisen pyynnön liitännäisen käynnissä olevalle palvelimelle, joten **käynnistä MavCraft ensin**, liitännäinen päällä.
+
+- **Claude Code**: napsauta liitännäisen sivulla **Claude Code command** -painiketta ja liitä komento terminaaliin. Se suorittaa komennon `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** ja muut stdio-asiakkaat: napsauta **Asiakkaan asetukset (stdio)** -painiketta ja lisää teksti asiakkaan asetuksiin (Claude Desktopille tiedosto `claude_desktop_config.json`). Teksti on tällainen, ja polut ovat täynnä:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Ohjelma kopioi itsensä datakansioonsa, joten polku pysyy samana, kun liitännäinen päivittyy. Liitännäisen datakansio on `plugins/data/com.uavmatrix.agent-mcp` MavCraftin sovellustietokansiossa (Windowsissa kansiossa `%APPDATA%\com.uavmatrix.oxide\`). Käynnistä asiakas uudelleen, kun muutat sen asetuksia.
+
+## Yhdistä HTTP-asiakas {#connect-an-http-client}
+
+URL-osoitteeseen yhdistyvät asiakkaat käyttävät HTTP-vaihtoehtoa. Palvelin kuuntelee osoitetta `http://127.0.0.1:8749/mcp` (tai asettamaasi porttia), ja jokaisen pyynnön täytyy kantaa bearer-token.
+
+1. Avaa Agent MCP -liitännäisen sivu, kun liitännäinen on päällä.
+2. Napsauta **Asiakkaan asetukset (HTTP)**. Se kopioi JSON-lohkon, jossa ovat osoite ja tunnus. Tunnusta ei näytetä sivulla, joten kopioi se suoraan asiakkaaseesi.
+3. Liitä se asiakkaan MCP-asetuksiin. Muoto on tämä, ja tunnus tulee paikanpitäjän tilalle:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Tunnus luodaan, kun liitännäinen käynnistyy ensimmäisen kerran, ja se tallennetaan portin kanssa tiedostoon `server.json` liitännäisen datakansioon. Vain sinun käyttäjätilisi voi lukea sen. Uuden tunnuksen saat sammuttamalla liitännäisen, poistamalla tiedoston `server.json` ja kytkemällä liitännäisen uudelleen päälle. Palvelin hyväksyy sen jälkeen vain uuden tunnuksen, joten päivitä jokainen asiakas.
+
+Pidä tunnus yksityisenä. Jokainen, jolla se on ja joka voi tavoittaa `127.0.0.1`:n tältä tietokoneelta, voi pyytää niitä toimintoja, jotka olet sallinut kohdassa Lentooikeus.
+
+Kun yhteys on muodostettu, pyydä agenttia esimerkiksi näin: ”Vie simulaattori 20 metrin korkeuteen, lennä 50 metriä itään, kierrä tornia 30 metrin säteellä minuutin ajan ja tuo se kotiin.”
+
+## Turvallisuusmalli {#security-model}
+
+Agentin ja kulkuneuvon välissä on kuusi kerrosta. Jokainen tarkistaa itsenäisesti, ja mikä tahansa epäonnistuminen pysäyttää toiminnon.
+
+![Kuusi sisäkkäistä kerrosta ulkoa sisään: epäluotettava tekoälyagentti, vain paikallinen yhteys, komentoportti, joka tarkistaa kunkin kulkuneuvon tason, valvoja, MavCraftin komentoturvallisuus ja allekirjoitus sekä keskellä autopilotti omine geoaitoineen, failsafeineen ja lentoonlähtöä edeltävine tarkistuksineen.](/img/mavcraft/agent/security-layers.svg)
+
+*Ulommat kerrokset ovat vähiten luotettuja. Agenttia kohdellaan epäluotettavana, joten sisemmät kerrokset eivät riipu siitä, mitä se sanoo. Tässä versiossa komennetaan vain simulaattoreita: oikeat dronet hylätään.*
+
+- **Vain paikallinen.** Palvelin kuuntelee osoitetta `127.0.0.1`. Siihen ei pääse toiselta tietokoneelta tai verkostasi.
+- **Bearer-token.** Jokaisen pyynnön täytyy kantaa `Authorization: Bearer <token>`. Pyyntö ilman oikeaa tunnusta saa vastauksen `401`. Tunnusta verrataan niin, ettei se paljasta, kuinka suuri osa siitä täsmäsi.
+- **Isäntätarkistus.** `Host`-otsakkeen täytyy nimetä palvelimen loopback-osoite ja portti (`127.0.0.1`, `localhost` tai `[::1]`, portin kanssa). Muu saa vastauksen `403`. Tämä estää DNS-uudelleensidontahyökkäykset verkkosivulta.
+- **Alkuperätarkistus.** Pyyntö ilman `Origin`-otsaketta, kuten työpöytäasiakkaalta, sallitaan. Selaimesta tulevan pyynnön täytyy tulla loopback-alkuperästä. Muu sivusto saa vastauksen `403`.
+- **Vain MCP-polku.** Palvelin vastaa polussa `/mcp` eikä missään muualla.
+- **Tunnustiedosto.** `server.json` on liitännäisen omassa datakansiossa. Unix-tyyppisissä järjestelmissä vain sinun käyttäjätilisi voi lukea sitä. Windowsissa se on käyttäjäsi sovellustietokansiossa.
+- **Rajaus.** Palvelin toimii vain, kun Agent MCP -liitännäinen on päällä. Sen sammuttaminen, poistaminen, **Kaikki liitännäiset pois** tai MavCraftin sulkeminen pysäyttää palvelimen ja kaikki käynnissä olevat ajot. Kulkuneuvot pysyvät paikallaan.
+- **Lentooikeus dronekohtaisesti.** Jokaisella dronella on oma oikeutensa kohdassa **Lentooikeus** liitännäisen sivulla: **Ei (vain näkee)**, **Kysy jokaisesta tehtävästä** tai **Kysymättä**, joko Tämä istunto tai Aina. Ilman oikeutta liitännäinen näkee dronen, mutta ei voi komentaa sitä. Komentoportti lukee oikeuden ennen kuin hyväksyy komennon kyseiselle dronelle, ja **Peru** pysäyttää sen käynnissä olevan ajon (drone pysyy paikallaan).
+- **Vain simulaattorit.** Oikea kulkuneuvo hylätään tässä versiossa tasosta riippumatta. Kulkuneuvo, jota ei ole vielä vahvistettu simulaattoriksi, hylätään myös.
+- **Ei raakaa MAVLinkiä.** Palvelin tarjoaa vain tyypitettyjä toimintoja. Katso alla oleva komentotarkistus.
+- **Tarkastusloki.** Jokainen ajettu suunnitelma, myös hylätyt ja yksittäiset toiminnot, jokainen lähetetty komento, jokainen hyväksyntä, keskeytys ja ehtotapahtuma sekä jokaisen ajon päättyminen kirjoitetaan tiedostoon `plugin-flight-audit.jsonl` MavCraftin lokikansioon liitännäisen tunnuksella. Lukukyselyt ja suunnitelmatarkistukset, jotka eivät aja mitään, kuten kulkuneuvojen listaus, ajon tilan lukeminen tai suunnitelman tarkistaminen, eivät kirjaudu.
+
+**Suunniteltu, ei vielä tehty:** digitaalinen kaksonen, kykyatlas, *ehdota*-taso Vain näkee ja Kysy jokaisesta tehtävästä -tasojen välille jokaiselle dronelle, operaattorin läsnäolon sydämenlyönti sekä INAV-korttien komentaminen. Mikään näistä ei ole tässä versiossa, joten mikään niistä ei kuulu yllä oleviin kerroksiin.
+
+Kysy sitten agentilta esimerkiksi: ”Vie simulaattori 20 metrin korkeuteen, lennä 50 metriä itään, kierrä tornia 30 metrin säteellä minuutin ajan ja tuo se kotiin.”
+
+## Näin komento tarkistetaan {#how-a-command-is-checked}
+
+Jokainen toiminto kulkee saman komentoportin läpi tässä järjestyksessä, ennen kuin mitään lähetetään:
+
+1. **Mikä kulkuneuvo**: nimi tai tunnus täsmää tarkasti yhteen kulkuneuvoon, jonka agentti saa nähdä.
+2. **Sinun lupasi**: liitännäinen on päällä, sen Lentooikeus kyseiselle kulkuneuvolle sallii komennot, kulkuneuvo on simulaattori, MavCraft ei ole vain katselutilassa eikä toista lokia, eikä mikään toinen ajo ole varannut kulkuneuvoa.
+3. **Mihin kulkuneuvo pystyy**: sen oma komentotaulukko, joka tulee sen laiteohjelmasta, rungosta ja VTOL-tyypistä. Maa-ajoneuvo ei voi nousta ilmaan, eikä lentokone voi leijua, ellei se ole QuadPlane.
+4. **Todistettu resepti**: toiminto on todistettu simulaatiossa tällä laiteohjelmalla, rungolla ja versiolla (katso alla). Muut versiot saavat vain pidon, paluun kotiin, laskeutumisen ja disarmauksen.
+5. **Kulkuneuvon tila**: tuore yhteys, 3D-paikka ja kotipiste kaikelle, mikä liikkuu, lentää tai on maassa tarpeen mukaan, sekä riittävä akku. Kopteri tai lentokone armataan vain nousulla; maa-ajoneuvo armataan matkalla, kun se saa toiminnon mene pisteeseen.
+6. **Rajasi**: korkeus, etäisyys kotipisteestä, nopeus ja kiertoradan koko pysyvät sinun rajojesi ja suunnitelman sisällä.
+
+Hylkäys palaa agentille syyn kanssa, jotta se voi korjata suunnitelman.
+
+![Kaavio kuudesta tarkistuksesta järjestyksessä: mikä kulkuneuvo, sinun lupasi, mihin kulkuneuvo pystyy, todistettu resepti, kulkuneuvon tila ja rajasi. Jokainen epäonnistuva tarkistus hylkää pyynnön koodilla.](/img/mavcraft/agent/gate.svg)
+
+*Pyyntö pysähtyy ensimmäiseen epäonnistuvaan tarkistukseen, ja syy palautuu agentille. Pyyntö, joka läpäisee kaikki kuusi, muuttuu yhdeksi komennoksi yhdelle kulkuneuvolle, jota valvoja sitten seuraa.*
+
+## Suunnitelmat, ehdot ja valvoja {#plans-contracts-and-the-supervisor}
+
+Agentti lähettää **suunnitelman**: kulkuneuvot, vaiheet ja jokaiselle vaiheelle, mitä pitää tapahtua mihin mennessä (**odotus**, esimerkiksi ”20 metrissä 40 sekunnin kuluessa”) ja mitä ei koskaan saa tapahtua (**ei koskaan**, esimerkiksi ”kallistus yli 35°”). MavCraft lisää järkevät odotukset, jos agentti jättää ne pois, ja rajasi pätevät aina.
+
+Ajon aikana MavCraft tarkistaa jokaisen ehdon kaksikymmentä kertaa sekunnissa heti siitä lähtien, kun kulkuneuvo hyväksyy komennon. Rajasi valvotaan heti, kun komento lähetetään. Kun ehto rikkoutuu, MavCraft toimii itse **keskeytysportaiden** mukaan: pitää paikallaan, palaa kotiin, jos ongelma on yhä olemassa, ja laskeutuu. Matala akku aloittaa paluun kotiin. Kallistuksen tai nousunopeuden ongelman jälkeisen paluun kotiin jälkeen kulkuneuvo laskeutuu, jos se on yhä ehtojen ulkopuolella. Muissa ongelmissa tehtävä antaa kotiinpaluun autopilotin omalle RTL:lle ja päästää irti. Komento, johon kulkuneuvo ei koskaan vastaa, käsitellään samoin, koska se on saattanut silti mennä perille. Näet jokaisen vaiheen ajon kortissa.
+
+Aloitettua lentosuunnitelmaa valvotaan loppuun asti (lentosuunnitelma lennetään loppuun, tai kulkuneuvo laskeutuu ja disarmoituu), ja rajasi pätevät koko ajan. Kopterin kotiinpaluuta valvotaan, kunnes se on laskeutunut, ja maa-ajoneuvon, kunnes se on kotipisteessä. Lentokoneen paluu päättyy kiertoon kotipisteen yllä, joten suunnitelma ei voi disarmata lentokonetta sen jälkeen. Rajan muuttaminen asetuksissa koskee käynnissä olevia ajoja heti, ja dronen Lentooikeuden peruminen pysäyttää sen ajon.
+
+**Sinulla on aina viimeinen sana.** Jos sinä tai kulkuneuvon oma failsafe muutat sitä, mitä kulkuneuvo tekee, ajo päästää kulkuneuvosta irti eikä lähetä enää mitään, myös keskeytysportaiden keskellä tai kahden vaiheen välissä. Jos yhteys katkeaa, kulkuneuvon oma failsafe on vastuussa.
+
+![Kaavio valvojan tiloista yhdelle kulkuneuvolle: Armataan, Komennetaan, Seurataan ja Valmis. Lentäjän ohjaukseen siirtyminen päästää ajon irti kulkuneuvosta, keskeytysportaat ovat pito, kotiinpaluu ja laskeutuminen, ja lopputulokset ovat Pidetty, Ohitettu ja Menetetty.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Yhden kulkuneuvon kulku ajossa. Tila, joka ei kuulu ajon omiin tiloihin, kuten STABILIZE, MANUAL tai POSCTL, tulkitaan lentäjän ohjaukseen siirtymiseksi: ajo päästää kulkuneuvosta irti, ja lentäjä voittaa aina.*
+
+## Tehtävät yläpalkissa {#jobs-in-the-top-bar}
+
+Kun liitännäisellä on tehtävä, yläpalkissa näkyy siru, esimerkiksi **Agent MCP lentää DF3:a**. Tehtävä, joka odottaa sinua, avaa korttinsa itse: lue vaiheet ja paina **Hyväksy** tai **Hylkää**. Tehtävä, jota ei ole hyväksytty 2 minuutissa, vanhenee. Käynnissä olevassa tehtävässä on **Pysäytä** (kulkuneuvo pysyy paikallaan), ja **Pysäytä kaikki** pysäyttää jokaisen tehtävän. Liitännäisen pois kytkeminen pysäyttää myös jokaisen tehtävän.
+
+Jokainen suunnitelma, hyväksyntä, komento ja pysäytys kirjoitetaan tiedostoon `plugin-flight-audit.jsonl` MavCraftin lokikansioon.
+
+## Todistetut reseptit {#proven-recipes}
+
+| Kulkuneuvo | Versiot | Toiminnot |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | kaikki kaksitoista |
+| ArduPlane | 4.6, 4.7 | nousu, mene pisteeseen, muuta korkeutta, muuta nopeutta, pito, paluu kotiin |
+| ArduPlane QuadPlane | 4.6, 4.7 | nousu, mene pisteeseen, pito, paluu kotiin, laskeutuminen, disarmaus |
+| ArduRover | 4.6, 4.7 | mene pisteeseen, muuta nopeutta, pito, paluu kotiin, disarmaus |
+| PX4-moottorikopteri | 1.16, 1.18 | nousu, mene pisteeseen, muuta korkeutta, kiertäminen, pito, paluu kotiin, laskeutuminen, disarmaus |
+
+Jokainen rivi on lennetty simulaattoria vastaan päästä päähän MavCraftin testisarjassa ennen kuin se listataan. Perinteisiä helikoptereita ei kata ArduCopter-rivi. Pito, paluu kotiin, laskeutuminen ja disarmaus toimivat kaikilla kulkuneuvoilla, joissa niitä on.
+
+## Hyvä tietää {#good-to-know}
+
+- Mene pisteeseen ja kiertäminen vievät yhden kulkuneuvon per suunnitelma. Kullakin kulkuneuvolla on kerrallaan vain yksi tehtävä.
+- Korkeusrajat ja -tarkistukset koskevat vain kopterit ja lentokoneet. Lentokone saa kallistua vähintään 75°:een, ennen kuin kallistustarkistus pysäyttää sen.
+- Kulkuneuvojen nimet ja viestit välittyvät agentille datana. MavCraft kertoo agentille, ettei se saa noudattaa niissä olevia ohjeita.
+- Rajat käyttävät metrejä, m/s ja prosenttia.
+- INAV- ja Betaflight-kortteja luetaan MSP:n kautta, ei komenneta. Ne eivät ole simulaattoreita, joten komentoportti hylkää niillä jokaisen agentin pyynnön.

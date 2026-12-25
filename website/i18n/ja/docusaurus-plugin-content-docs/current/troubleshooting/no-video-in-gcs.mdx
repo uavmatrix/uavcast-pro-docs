@@ -1,0 +1,153 @@
+---
+title: "QGroundControl や Mission Planner で映像が出ない"
+sidebar_label: グラウンドステーションで映像が出ない
+description: "テレメトリは届くのに QGroundControl や Mission Planner の映像が真っ黒？ カメラ、映像を有効にする設定、送信先の IP、UDP 5600、GCS の設定を確認します。"
+sidebar_position: 2
+---
+
+# QGroundControl や Mission Planner で映像が出ない
+
+テレメトリは届いてドローンが地図に表示されるのに、映像のエリアが真っ黒のままか、QGroundControl の映像ウィンドウに **WAITING FOR VIDEO** と表示されます。順番に確認してください。多くの場合は確認 2 か 3 で解決します。
+
+<Screenshot id="gcs/qgroundcontrol--fly-view" url="QGroundControl" alt="ArduPilot 機に接続された QGroundControl の Fly view。ツールバーには Not Ready と Stabilize、地図には 5 つのウェイポイントのミッション、機体には No GPS Lock for Vehicle、左下の映像ウィンドウには WAITING FOR VIDEO と表示されている" caption="QGroundControl で見える症状：テレメトリは届いています（ツールバーに Not Ready と Stabilize、この試験環境には GPS がないため No GPS Lock）。それでも左下の映像ウィンドウには WAITING FOR VIDEO と表示されています。" />
+
+<SymptomTable rows={[
+  {symptom: 'GCS と UAVcast-Pro のライブプレビューの両方で映像が真っ黒', cause: 'ドローン側でカメラが動いていない', start: '#check-1'},
+  {symptom: 'ライブプレビューは映るが、グラウンドステーションは真っ黒のまま', cause: 'そのグラウンドステーションで映像を有効にする設定がオフ、または IP が間違っている', start: '#check-2'},
+  {symptom: '自宅の Wi-Fi では動いたが、4G では真っ黒', cause: '送信先がローカルの IP になっていて、VPN の IP ではない', start: '#check-2'},
+  {symptom: 'すべて正しく見えるのに、Windows で真っ黒のまま', cause: 'ファイアウォールが UDP ポート 5600 の受信をブロックしている', start: '#check-3'},
+  {symptom: 'QGroundControl では映像が出るが、Mission Planner では出ない', cause: 'Mission Planner に GStreamer のソースが設定されていない', start: '#check-4'},
+]} />
+
+## 確認 1：カメラがドローン上で配信しているか確認する {/* #check-1 */}
+
+ドローンが映像を出していない場合は、グラウンドステーションの設定をいくら変えても効果はありません。
+
+<Steps>
+
+1. UAVcast-Pro の Web 画面を開き、**Camera → Camera settings** に進みます。
+2. **Enable Camera?** が **Yes** になっていて、**Select Camera** でカメラが選ばれていることを確認します。
+3. ダッシュボードの **Video** の行が **Running** になっているか確認します。止まっている場合は、カメラのページで **Start** を押してください（カメラが動いている間、ボタンには **Restart** と表示されます）。
+4. **Enable Live Preview?** をオンにして、**Live Preview** を確認します。映像が映ればカメラは動いているので、確認 2 へ進めます。
+5. **Select Camera** に **No cameras available** と表示される場合は、[カメラが検出されない](./camera-not-detected.mdx) へ進んでください。
+
+</Steps>
+
+<Screenshot id="uavcast-pro/camera" alt="CAM 1 が有効で、Live Preview のパネルに No Video Available と表示されている UAVcast-Pro のカメラ設定ページ" caption="CAM 1 を有効にした Camera → Camera settings。Enable Live Preview? にチェックを入れるまで、Live Preview には No Video Available と表示されます。" />
+
+:::note プレビューはグラウンドステーションへの配信ではありません
+ブラウザーのプレビューは、内蔵のメディアサーバー（ポート 8889 の WebRTC）を経由します。グラウンドステーションは、UDP で別の H.264 ストリームを受け取ります。プレビューが映ることは、カメラが動いていることの証明にはなりますが、UDP のストリームがノートパソコンに届いていることの証明にはなりません。
+:::
+
+カメラのページの **Action Logs** に、カメラが解像度に対応していないと表示される場合は、**Resolution** で別の値を選んでください。UAVcast-Pro は対応する最大のサイズに切り替え、使ったサイズをログに記録します。
+
+## 確認 2：グラウンドステーションの送信先を確認する {/* #check-2 */}
+
+UAVcast-Pro は、映像が有効になっている送信先にだけ映像を送ります。テレメトリと映像には別々のスイッチがあり、**新しい送信先では両方ともオフ**になっています。
+
+<Steps>
+
+1. **Ground Control Stations** を開き、グラウンドステーションのソフトを動かしているコンピューターのカードを探します。
+2. **Enable Endpoint** と **Enable Video** の両方がオンになっていることを確認します。
+3. **Destination IP or Host** を確認します。ドローン側から見た、グラウンドステーションのコンピューターの IPv4 アドレスである必要があります。ホスト名は受け付けられません。
+4. **Video Port** が `5600`、またはグラウンドステーションが待ち受けているポートになっていることを確認します。
+5. 項目は、フィールドを離れるか Enter を押したときに保存されます。緑のチェックマークが表示されれば保存されています。
+
+</Steps>
+
+<Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Video Port が 5600 で、Enable Video のスイッチがオンになっている" caption="Ground Control Stations。Enable Video がオンで、Video Port が 5600 の送信先。" />
+
+:::warning 4G で飛ばす場合は VPN の IP を使う
+セルラー回線では、ドローンはノートパソコンのローカルのアドレス（`192.168.1.20` など）に届きません。Fleet Manager の VPN、Tailscale、または ZeroTier で、ノートパソコンに割り当てられたアドレスを使ってください。Windows では `ipconfig` を実行して、Tailscale または ZeroTier のアダプターを探します。
+:::
+
+Fleet Manager を使っていますか？ ストリームバインディングを追加すると送信先が自動で作られ、同じグラウンドステーションに接続する機体ごとに別のポートが割り当てられます。5600 ではなく、バインディングに表示される映像ポートを確認してください。[ストリームバインディング](../fleet-manager/network/stream-bindings.mdx) をご覧ください。
+
+## 確認 3：ファイアウォールで UDP 5600 を許可する {/* #check-3 */}
+
+映像は、受信する UDP の通信として届きます。Windows ではこれがデフォルトでブロックされます。テレメトリはグラウンドステーションの例外設定によって届いている場合でも、映像はブロックされたままのことがあります。
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+**管理者として PowerShell を開き**、次のコマンドを実行します。
+
+```powershell title="PowerShell (管理者)"
+New-NetFirewallRule -DisplayName "UAV Video" -Direction Inbound -Protocol UDP -LocalPort 5600 -Action Allow
+New-NetFirewallRule -DisplayName "MAVLink Telemetry" -Direction Inbound -Protocol UDP -LocalPort 14550 -Action Allow
+```
+
+ZeroTier と Tailscale のアダプターは、多くの場合 *Public* のネットワークに分類されます。この方法で作成したルールは、すべてのプロファイルに適用されます。
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash title="UFW"
+sudo ufw allow 5600/udp comment 'UAV Video'
+sudo ufw allow 14550/udp comment 'MAVLink Telemetry'
+```
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+macOS のファイアウォールは、承認したアプリの受信 UDP を許可します。QGroundControl を初めて起動したときに *Deny* を選んだ場合は、**System Settings → Network → Firewall → Options** で再度許可してください。
+
+</TabItem>
+</Tabs>
+
+## 確認 4：グラウンドステーションで映像を設定する {/* #check-4 */}
+
+<Tabs>
+<TabItem value="qgc" label="QGroundControl" default>
+
+<Steps>
+
+1. 「Q」アイコンをクリックし、**Application Settings** を選びます。
+2. 映像の設定を開きます（**Video**。古いバージョンでは **General → Video**）。
+3. **Source** を **UDP h.264 Video Stream** に設定し、UDP のアドレスがポート `5600` を使っていることを確認します（新しいバージョンでは **UDP URL** が `0.0.0.0:5600`、古いバージョンでは **UDP Port** が `5600`）。
+4. Fly view に戻ります。数秒以内に映像のタイルに映像が表示されるはずです。
+
+</Steps>
+
+</TabItem>
+<TabItem value="mp" label="Mission Planner">
+
+Mission Planner は HUD に映像を表示します。黒いままの場合は、ソースを手動で設定します。
+
+<Steps>
+
+1. HUD を右クリックし、**Video → Set GStreamer Source** を選びます。
+2. 次のパイプラインを貼り付けて、確定します。
+
+</Steps>
+
+```text title="Mission Planner の GStreamer ソース"
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+```
+
+</TabItem>
+</Tabs>
+
+## 確認 5：グラウンドステーションを使わずにストリームをテストする {/* #check-5 */}
+
+グラウンドステーションのソフトを使わずに確認します。映像のウィンドウが開けば、ドローン、ネットワーク、ファイアウォールは問題なく、原因はグラウンドステーションの設定にあります。
+
+```bash title="Windows、Linux、macOS 共通"
+gst-launch-1.0 -v udpsrc port=5600 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! autovideosink sync=false
+```
+
+:::warning Windows では Complete を選ぶ
+GStreamer（MSVC 64 ビットのランタイム）をインストールするときは、**Complete** を選んでください。**Typical** では H.264 のデコーダーが含まれず、コマンドが `no element "avdec_h264"` で失敗します。
+:::
+
+グラウンドステーションを再び開く前に、テストを終了してください。ポート 5600 を待ち受けられるのは、一度に 1 つのプログラムだけです。受信側の設定手順は、[Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx)、[QGroundControl](../uavcast-pro/ground-stations/qgroundcontrol.mdx)、そして [Windows](../uavcast-pro/ground-stations/gstreamer-windows.mdx)、[Linux](../uavcast-pro/ground-stations/gstreamer-linux.mdx)、[macOS](../uavcast-pro/ground-stations/gstreamer-macos.mdx) の GStreamer のページをご覧ください。
+
+:::tip 映像は出ているが、4G でカクつく場合
+[映像がカクつく、または遅延する](./choppy-or-delayed-video.mdx) をご覧ください。
+:::
+
+## それでも映像が出ない場合 {#still-no-video}
+
+ログの一覧で **Camera Server** を選んで[ログをダウンロード](./collect-logs.mdx)し、UAVcast-Pro のバージョン、カメラの機種、使用しているグラウンドステーションを添えて **support@uavmatrix.com** に送ってください。
+
+関連：[カメラ設定](../uavcast-pro/camera/index.mdx) · [Ground Control Stations](../uavcast-pro/ground-stations/index.mdx)

@@ -1,11 +1,11 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import clsx from 'clsx';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import {useColorMode} from '@docusaurus/theme-common';
 import {translate} from '@docusaurus/Translate';
 import Icon from '@site/src/components/Icon';
+import {useImage} from '@site/src/hooks/useImage';
 import {track} from '@site/src/analytics';
 import type {ScreenshotManifest} from '../../../plugins/screenshots';
 
@@ -89,10 +89,10 @@ function Placeholder({id}: {id: string}) {
 export default function Screenshot({id, alt, caption, url, frame = 'browser'}: ScreenshotProps) {
   const manifest = (usePluginData('uavmatrix-screenshots') ?? {}) as ScreenshotManifest;
   const entry = manifest[id];
-  const light = useBaseUrl(`/img/screenshots/${id}.webp`);
-  const dark = useBaseUrl(`/img/screenshots/${id}.dark.webp`);
-  const lightSmall = useBaseUrl(`/img/screenshots/${id}.w1440.webp`);
-  const darkSmall = useBaseUrl(`/img/screenshots/${id}.dark.w1440.webp`);
+  const light = useImage(`/img/screenshots/${id}.webp`);
+  const dark = useImage(`/img/screenshots/${id}.dark.webp`);
+  const lightSmall = useImage(`/img/screenshots/${id}.w1440.webp`);
+  const darkSmall = useImage(`/img/screenshots/${id}.dark.w1440.webp`);
   // Variants exist only in production builds (written by the plugin's postBuild).
   const srcSetLight = prod && entry?.small ? `${lightSmall} 1440w, ${light} ${entry.w}w` : undefined;
   const srcSetDark = prod && entry?.dark?.small ? `${darkSmall} 1440w, ${dark} ${entry.dark.w}w` : undefined;

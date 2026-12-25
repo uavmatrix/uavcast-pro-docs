@@ -9,11 +9,10 @@ import {useColorMode} from '@docusaurus/theme-common';
 import {useNavbarMobileSidebar} from '@docusaurus/theme-common/internal';
 import SearchBar from '@theme/SearchBar';
 import Icon from '@site/src/components/Icon';
-import {track} from '@site/src/analytics';
+import LocalePicker from '@site/src/components/LocalePicker';
 import Menu from '@site/src/components/Menu';
 import {APPS, PRODUCTS, TOP_NAV} from '@site/src/data/navigation';
 import {useDocResolver} from '@site/src/hooks/useDocResolver';
-import {useLocales} from '@site/src/hooks/useLocales';
 import {useInstallLinks} from '@site/src/components/InstallCommand';
 import {useStoreLinks} from '@site/src/components/BuyLicense';
 
@@ -105,11 +104,11 @@ function ProductMenu() {
   );
 }
 
-/** Short code for the language button: EN, ES … and 简 / 繁 for the two Chinese locales. */
+/** Short code for the language button: EN, ES, SR … and 简 / 繁 for the two Chinese locales. */
 function localeCode(locale: string): string {
   if (locale === 'zh-Hans') return '简';
   if (locale === 'zh-Hant') return '繁';
-  return locale.toUpperCase();
+  return locale.split('-')[0].toUpperCase();
 }
 
 /**
@@ -141,57 +140,20 @@ function useBarCollapse(ref: React.RefObject<HTMLDivElement | null>, deps: unkno
 }
 
 export function LocaleMenu({compact}: {compact?: boolean}) {
-  const locales = useLocales();
-  const current = locales.find((l) => l.current)!;
+  const {i18n} = useDocusaurusContext();
   return (
     <Menu
       align="right"
+      popup="dialog"
       className="uvm-lang"
       ariaLabel={translate({id: 'nav.language', message: 'Language'})}
-      label={translate({id: 'nav.languageLabel', message: 'Language · same as the UAVcast-Pro app'})}
       button={
         <>
           <Icon name="globe" />
-          {!compact && <span className="uvm-mono uvm-lang__code">{localeCode(current.locale)}</span>}
+          {!compact && <span className="uvm-mono uvm-lang__code">{localeCode(i18n.currentLocale)}</span>}
         </>
       }>
-      {(close) => (
-        <>
-          <div className="uvm-lang__grid">
-            {locales.map((l) =>
-              l.published ? (
-                <Link
-                  key={l.locale}
-                  to={l.href}
-                  lang={l.htmlLang}
-                  hrefLang={l.htmlLang}
-                  role="menuitemradio"
-                  aria-checked={l.current}
-                  className="uvm-mi"
-                  onClick={() => {
-                    if (!l.current) track('docs_locale_switch', {from: current.locale, to: l.locale}, {beacon: true});
-                    close();
-                  }}
-                  autoAddBaseUrl={false}>
-                  <span className="uvm-lang__name">{l.label}</span>
-                  <span className="uvm-lang__prefix">{l.prefix}</span>
-                </Link>
-              ) : (
-                <span key={l.locale} className="uvm-mi uvm-mi--disabled" role="menuitemradio" aria-checked={false} aria-disabled="true" lang={l.htmlLang} tabIndex={-1}>
-                  <span className="uvm-lang__name">{l.label}</span>
-                  <span className="uvm-lang__soon">{translate({id: 'nav.languageSoon', message: 'Soon'})}</span>
-                </span>
-              ),
-            )}
-          </div>
-          <div className="uvm-menu__foot">
-            {translate({
-              id: 'nav.languageFoot',
-              message: 'Translations are on the way. The product UI is already available in all of these languages.',
-            })}
-          </div>
-        </>
-      )}
+      {(close) => <LocalePicker autoFocus onPick={close} />}
     </Menu>
   );
 }

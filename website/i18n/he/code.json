@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "קנו את UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "מסלולים ותמחור"
+  },
+  "buy.boxAria": {
+    "message": "קנו רישיון UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager כלול ברישיון UAVcast-Pro. לכל רחפן שתזווגו נדרש רישיון אחד."
+  },
+  "buy.activateText": {
+    "message": "כדי להפעיל את הרחפן צריך רישיון UAVcast-Pro. קנו אחד בחנות UAVmatrix."
+  },
+  "doc.aiPrompt": {
+    "message": "קראו את {url} ועזרו לי בנושא. אני משתמש ב-{product}."
+  },
+  "doc.readingTime": {
+    "message": "זמן קריאה: {n} דקות"
+  },
+  "doc.copyPageTitle": {
+    "message": "העתיקו את העמוד כ-Markdown, להערות או לעוזר בינה מלאכותית"
+  },
+  "doc.copied": {
+    "message": "הועתק"
+  },
+  "doc.copyFailed": {
+    "message": "ההעתקה נכשלה"
+  },
+  "doc.copyPage": {
+    "message": "העתק עמוד"
+  },
+  "doc.pageActions": {
+    "message": "פעולות נוספות לעמוד: העתקה, פתיחה בעוזר בינה מלאכותית, הצגה כ-Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "העתק את העמוד כ-Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "להערות או לכל עוזר בינה מלאכותית"
+  },
+  "doc.openChatGPT": {
+    "message": "פתח ב-ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "שאל את ChatGPT על העמוד הזה"
+  },
+  "doc.openClaude": {
+    "message": "פתח ב-Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "שאל את Claude על העמוד הזה"
+  },
+  "doc.viewMarkdown": {
+    "message": "הצג כ-Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "גרסת טקסט פשוט של העמוד הזה"
+  },
+  "doc.edit": {
+    "message": "ערוך"
+  },
+  "feedback.question": {
+    "message": "האם העמוד עזר לכם?"
+  },
+  "feedback.yes": {
+    "message": "כן"
+  },
+  "feedback.no": {
+    "message": "לא"
+  },
+  "feedback.thanks": {
+    "message": "תודה שהודעתם לנו."
+  },
+  "feedback.what": {
+    "message": "מה היה חסר או שגוי? אנחנו קוראים כל דיווח."
+  },
+  "feedback.placeholder": {
+    "message": "לדוגמה: ההגדרה נקראת אחרת בגרסה שלי"
+  },
+  "feedback.send": {
+    "message": "שלחו משוב"
+  },
+  "feedback.or": {
+    "message": "או"
+  },
+  "feedback.issue": {
+    "message": "פתחו בעיה ב-GitHub"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "פנו לתמיכה בדוא״ל"
+  },
+  "install.copied": {
+    "message": "הועתק"
+  },
+  "install.copyAria": {
+    "message": "העתק את פקודת ההתקנה"
+  },
+  "install.copy": {
+    "message": "העתק"
+  },
+  "install.oneCommand": {
+    "message": "התקנה בפקודה אחת"
+  },
+  "install.docNote": {
+    "message": "הריצו אותה על המחשב הנלווה (Raspberry Pi OS 64 ביט, Debian או Ubuntu, עם אינטרנט). השלבים שלהלן מסבירים מה היא עושה ואיך מכינים את ההתקן."
+  },
+  "install.heroLabel": {
+    "message": "התקן את UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "שיטות אחרות ודרישות"
+  },
+  "q.mp": {
+    "message": "וידאו ב-Mission Planner"
+  },
+  "q.qgc": {
+    "message": "וידאו ב-QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer ב-Windows"
+  },
+  "q.pairing": {
+    "message": "קוד זיווג"
+  },
+  "q.apn": {
+    "message": "הגדרות APN"
+  },
+  "q.heartbeat": {
+    "message": "אין heartbeat ב-MAVLink"
+  },
+  "goal.first.tag": {
+    "message": "התחילו כאן"
+  },
+  "goal.first.title": {
+    "message": "אני מגדיר את הרחפן הראשון שלי"
+  },
+  "goal.first.body": {
+    "message": "התקינו את UAVcast-Pro על המחשב הנלווה, חברו את בקר הטיסה וקבלו וידאו חי בתחנת הקרקע."
+  },
+  "goal.first.quick": {
+    "message": "התחלה מהירה"
+  },
+  "goal.first.mp": {
+    "message": "וידאו ב-Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "וידאו ב-QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "הוספת תחנת הקרקע"
+  },
+  "goal.first.license": {
+    "message": "הפעלת הרישיון"
+  },
+  "goal.first.hw": {
+    "message": "דרישות חומרה"
+  },
+  "goal.fleet.tag": {
+    "message": "בעלים ומנהלים"
+  },
+  "goal.fleet.title": {
+    "message": "אני מנהל צי"
+  },
+  "goal.fleet.body": {
+    "message": "הכניסו רחפנים, תחנות קרקע ורישיונות לארגון אחד, עקבו אחרי כל טיסה על מפה חיה ותנו לצוות שלכם את ההרשאות הנכונות."
+  },
+  "goal.fleet.org": {
+    "message": "יצירת ארגון"
+  },
+  "goal.fleet.pair": {
+    "message": "זיווג רחפן עם קוד"
+  },
+  "goal.fleet.team": {
+    "message": "תפקידי בעלים, מנהל וצופה"
+  },
+  "goal.fleet.overview": {
+    "message": "סקירה של Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "ממשקים: HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "אני משלב דרך API"
+  },
+  "goal.api.body": {
+    "message": "שלחו ערכי חיישנים משלכם לזרם MAVLink, קבלו את הווידאו בתוכנה שלכם והעבירו את הטלמטריה לכלים נוספים."
+  },
+  "goal.api.injectors": {
+    "message": "מזיני טלמטריה (HTTP, UDP, טורי)"
+  },
+  "goal.api.video": {
+    "message": "קבלת וידאו עם GStreamer ב-Windows"
+  },
+  "goal.api.ports": {
+    "message": "פורטים ופרוטוקולים"
+  },
+  "goal.api.streams": {
+    "message": "לוחות Data Streams"
+  },
+  "goal.broken.tag": {
+    "message": "התחילו מהתסמין"
+  },
+  "goal.broken.title": {
+    "message": "משהו לא עובד"
+  },
+  "goal.broken.body": {
+    "message": "לכל תיקון יש בדיקות לפי הסדר שפותר את רוב המקרים, עם ההגדרה המדויקת שצריך לבדוק."
+  },
+  "goal.broken.video": {
+    "message": "אין וידאו בתחנת הקרקע"
+  },
+  "goal.broken.hb": {
+    "message": "אין heartbeat ב-MAVLink"
+  },
+  "goal.broken.logs": {
+    "message": "איסוף יומנים לתמיכה"
+  },
+  "goal.broken.all": {
+    "message": "כל פתרונות התקלות"
+  },
+  "feat.video": {
+    "message": "שידור וידאו"
+  },
+  "feat.video.desc": {
+    "message": "H.264 ב-UDP, שתי מצלמות, הקלטה"
+  },
+  "feat.gcs": {
+    "message": "טלמטריה ותחנת קרקע"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl ועוד"
+  },
+  "feat.modem": {
+    "message": "מודמים סלולריים"
+  },
+  "feat.modem.desc": {
+    "message": "מודמי HiLink ומודמי מקל, APN אוטומטי"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "הגעה לרחפן בלי הפניית פורטים"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "מיקום ברמת סנטימטר דרך קישור הסלולר"
+  },
+  "feat.inj": {
+    "message": "מזינים"
+  },
+  "feat.inj.desc": {
+    "message": "החיישנים שלכם כערכי MAVLink מקוריים"
+  },
+  "pl.u.install": {
+    "message": "התקנה"
+  },
+  "pl.u.camera": {
+    "message": "שידור וידאו"
+  },
+  "pl.u.modem": {
+    "message": "מודמים סלולריים"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "הגדרת הארגון שלכם"
+  },
+  "pl.f.pair": {
+    "message": "זיווג הרחפן הראשון"
+  },
+  "pl.f.map": {
+    "message": "מפה חיה וטלמטריה"
+  },
+  "pl.f.team": {
+    "message": "חברים ותפקידים"
+  },
+  "start.quick.meta": {
+    "message": "מדריך · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "התחלה מהירה"
+  },
+  "start.quick.desc": {
+    "message": "מכרטיס SD ריק ועד וידאו וטלמטריה חיים בתחנת הקרקע."
+  },
+  "start.quick.step0": {
+    "message": "צריבת מערכת הפעלה 64 ביט"
+  },
+  "start.quick.step1": {
+    "message": "הרצת תוכנית ההתקנה"
+  },
+  "start.quick.step2": {
+    "message": "חיבור בקר הטיסה"
+  },
+  "start.quick.step3": {
+    "message": "הוספת תחנת הקרקע"
+  },
+  "start.hw.meta": {
+    "message": "מדריך עזר"
+  },
+  "start.hw.title": {
+    "message": "דרישות חומרה"
+  },
+  "start.hw.desc": {
+    "message": "מחשבים נלווים, בקרי טיסה, מצלמות ומודמים. בדקו את זה לפני שאתם קונים חלקים."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson או Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "כל מחשב Linux מסוג arm64 או amd64"
+  },
+  "start.hw.b2": {
+    "message": "כל בקר טיסה תואם MAVLink (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "מודמי USB ו-HiLink LTE"
+  },
+  "start.license.meta": {
+    "message": "רישוי"
+  },
+  "start.license.title": {
+    "message": "הפעלת הרישיון"
+  },
+  "start.license.desc": {
+    "message": "הפעילו מפתח על התקן, העבירו אותו לחומרה חדשה ולמדו איך עובדים מקומות ההתקנים."
+  },
+  "start.license.step0": {
+    "message": "קנו מפתח בחנות UAVmatrix"
+  },
+  "start.license.step1": {
+    "message": "פתחו יישום › ניהול רישיונות"
+  },
+  "start.license.step2": {
+    "message": "הזינו את המפתח כשאתם מחוברים לאינטרנט"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: טלמטריה וווידאו"
+  },
+  "pop.mp.desc": {
+    "message": "טלמטריה ב-UDP 14550 ומקור הווידאו של GStreamer עבור ה-HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: טלמטריה וווידאו"
+  },
+  "pop.qgc.desc": {
+    "message": "טלמטריה ווידאו H.264 ב-UDP 5600, במחשב ובאנדרואיד."
+  },
+  "pop.gstwin": {
+    "message": "קבלת וידאו עם GStreamer ב-Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "התקינו את גרסת GStreamer המתאימה והפעילו את הזרם מהרחפן."
+  },
+  "pop.4g": {
+    "message": "טיסה מעבר לקו הראייה ב-4G"
+  },
+  "pop.4g.desc": {
+    "message": "מודם, VPN של Fleet Manager, טלמטריה וווידאו ל-QGroundControl או Mission Planner."
+  },
+  "pop.pair": {
+    "message": "זיווג רחפן עם Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "הזינו ב-Fleet Manager את הקוד בן 8 הספרות ש-UAVcast-Pro מציג."
+  },
+  "pop.modem": {
+    "message": "הגדרת מודם סלולרי"
+  },
+  "pop.modem.desc": {
+    "message": "מודם HiLink או מקל, APN וחיבור אוטומטי."
+  },
+  "pop.gcs": {
+    "message": "חיבור Mission Planner או QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "טלמטריה ב-UDP 14550 ווידאו ב-UDP 5600 לכל תחנת קרקע."
+  },
+  "pop.rtk": {
+    "message": "RTK ב-4G עם שרת NTRIP"
+  },
+  "pop.rtk.desc": {
+    "message": "תיקוני RTCM3 משרת אל בקר הטיסה לקבלת RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "שיוכי שידור והקצאת פורטים"
+  },
+  "pop.bind.desc": {
+    "message": "איך כמה רחפנים חולקים תחנת קרקע אחת."
+  },
+  "pop.rec": {
+    "message": "הקלטת טיסות וניתוחן"
+  },
+  "pop.rec.desc": {
+    "message": "וידאו וטלמטריה ברחפן, מופעלים מחדש על ציר זמן אחד."
+  },
+  "pop.ts": {
+    "message": "גישה מרחוק עם Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "הגעה לרחפן ב-tailnet שלכם דרך LTE, בלי הפניית פורטים."
+  },
+  "pop.multi": {
+    "message": "שידור למספר תחנות קרקע"
+  },
+  "pop.multi.desc": {
+    "message": "טייס, מפעיל מטען וצופים על רחפן אחד."
+  },
+  "pop.onboard": {
+    "message": "הטמעת צי עם Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "רישיונות, מתן שמות, זיווג, VPN ושיוכי שידור לרחפנים רבים."
+  },
+  "ts.video": {
+    "message": "אין וידאו ב-QGroundControl או ב-Mission Planner"
+  },
+  "ts.hb": {
+    "message": "אין heartbeat מבקר הטיסה"
+  },
+  "ts.telemetry": {
+    "message": "אין טלמטריה בתחנת הקרקע"
+  },
+  "ts.license": {
+    "message": "מפתח הרישיון לא מופעל"
+  },
+  "ts.modem": {
+    "message": "המודם מתחבר אבל אין אינטרנט"
+  },
+  "ts.web": {
+    "message": "ממשק הווב לא נפתח"
+  },
+  "ts.offline": {
+    "message": "הרחפן מציג לא מקוון ב-Fleet Manager"
+  },
+  "ts.power": {
+    "message": "מתח נמוך והגבלת ביצועים"
+  },
+  "recent.2026-11-24": {
+    "message": "רישיונות שנרכשו עם כתובת דוא״ל אחרת יכולים להיות מקושרים לחשבון שלכם."
+  },
+  "recent.2026-11-21": {
+    "message": "תיקוני מצלמה: אין עוד ״הרשאות לא מספיקות״, והווידאו ממשיך לפעול כשהתצוגה החיה כבויה."
+  },
+  "recent.2026-11-16": {
+    "message": "הקלטת מצלמה, ניהול אחסון ונגן ניתוח הטיסה."
+  },
+  "recent.2026-11-09": {
+    "message": "שמע מצלמה ב-Opus והתאוששות מהירה יותר של NTRIP/RTK אחרי ניתוק קישור."
+  },
+  "area.getStarted": {
+    "message": "התחלה"
+  },
+  "area.getStarted.blurb": {
+    "message": "התקנה, הפעלה וטיסה ראשונה"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "תוכנה למחשב הנלווה של הרחפן"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "רחפנים, תחנות קרקע ואנשים במקום אחד"
+  },
+  "area.guides": {
+    "message": "מדריכים"
+  },
+  "area.guides.blurb": {
+    "message": "הדרכות לפי משימה"
+  },
+  "area.troubleshooting": {
+    "message": "פתרון תקלות"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "התחילו מהתסמין"
+  },
+  "area.reference": {
+    "message": "מדריך עזר"
+  },
+  "area.reference.blurb": {
+    "message": "פורטים, הגדרות, חומרה נתמכת"
+  },
+  "nav.getStarted": {
+    "message": "התחלה"
+  },
+  "nav.guides": {
+    "message": "מדריכים"
+  },
+  "nav.troubleshooting": {
+    "message": "פתרון תקלות"
+  },
+  "nav.reference": {
+    "message": "עזר"
+  },
+  "nav.changelog": {
+    "message": "יומן שינויים"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "תוכנה למחשב הנלווה של הרחפן"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "רחפנים, רישיונות ואנשים במקום אחד"
+  },
+  "product.all": {
+    "message": "כל התיעוד"
+  },
+  "product.all.sub": {
+    "message": "עמוד הבית, מדריכים ומדריך עזר"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "תחנת קרקע חינמית ל-Windows, macOS ו-Linux"
+  },
+  "product.fleetApp": {
+    "message": "פתיחת Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "התחברות לארגון שלכם"
+  },
+  "buy.license": {
+    "message": "קניית רישיון"
+  },
+  "home.mavcraft.download": {
+    "message": "הורדה ל-Windows, macOS ו-Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "השוואה ל-Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "קוד המקור ב-GitHub"
+  },
+  "home.chip": {
+    "message": "תיעוד UAVmatrix · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "הגדרה, טיסה וניהול."
+  },
+  "home.titleLine2": {
+    "message": "מוצאים את התשובה מהר."
+  },
+  "home.subApps": {
+    "message": "מדריכים ועזר לכל יישומי UAVmatrix, מההפעלה הראשונה ועד צי ששולח וידאו וטלמטריה חיים ב-4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "חיפוש במדריכים, הגדרות והודעות שגיאה"
+  },
+  "home.popular": {
+    "message": "פופולרי:"
+  },
+  "home.uavcast.kicker": {
+    "message": "ברחפן"
+  },
+  "home.uavcast.short": {
+    "message": "קישור 4G/5G, שתי מצלמות חיות וטלמטריית MAVLink מ-Raspberry Pi או Jetson שברחפן."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "מפת טיסה של UAVcast-Pro עם שתי מצלמות חיות"
+  },
+  "home.mavcraft.kicker": {
+    "message": "במחשב שלכם"
+  },
+  "home.mavcraft.free": {
+    "message": "חינמי · קוד פתוח"
+  },
+  "home.mavcraft.alpha": {
+    "message": "אלפא"
+  },
+  "home.mavcraft.short": {
+    "message": "תחנת קרקע מודרנית לרחפנים של ArduPilot ו-PX4. מתחברת ישירות ל-UAVcast-Pro, בלי VPN להגדיר."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS מחובר ל-UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "בדפדפן"
+  },
+  "home.fleet.short": {
+    "message": "רחפנים, תחנות קרקע ואנשים בארגון אחד, עם כל טיסה על מפה חיה."
+  },
+  "home.fleet.imgAlt": {
+    "message": "מפה חיה של Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "התחילו מהמטרה שלכם"
+  },
+  "home.goals.title": {
+    "message": "בחרו את המסלול שמתאים למה שאתם עושים"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "עיון לפי תכונה"
+  },
+  "home.start.kicker": {
+    "message": "התחילו כאן"
+  },
+  "home.start.title": {
+    "message": "חדשים ב-UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "מאמרים פופולריים"
+  },
+  "home.popular.filter": {
+    "message": "סינון מאמרים"
+  },
+  "home.popular.all": {
+    "message": "הכול"
+  },
+  "home.popular.allGuides": {
+    "message": "כל המדריכים"
+  },
+  "home.trouble.title": {
+    "message": "משהו לא עובד?"
+  },
+  "home.trouble.all": {
+    "message": "כל התיקונים"
+  },
+  "home.trouble.foot": {
+    "message": "פונים לתמיכה? צרפו את ארכיון היומנים מ-{path} ב-UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "יישום › רישום"
+  },
+  "home.trouble.how": {
+    "message": "איך"
+  },
+  "home.copy": {
+    "message": "העתק {value}"
+  },
+  "home.support.kicker": {
+    "message": "פנייה לתמיכה"
+  },
+  "home.support.title": {
+    "message": "עדיין תקועים? דברו עם האנשים שבונים את זה."
+  },
+  "home.support.body": {
+    "message": "התמיכה מטופלת על ידי מפתחי UAVcast-Pro. צינו את גרסת UAVcast-Pro ואת ארכיון היומנים, ולרוב נוכל לענות בתשובה אחת."
+  },
+  "home.support.email": {
+    "message": "דוא״ל"
+  },
+  "home.support.emailBody": {
+    "message": "בעיות רישיון, התקנה וטיסה. צרפו את קובצי היומן שלכם."
+  },
+  "home.support.discord": {
+    "message": "קהילת Discord"
+  },
+  "home.support.discordBody": {
+    "message": "שאלו טייסים אחרים, שתפו הגדרות וקבלו קודם חדשות על גרסאות."
+  },
+  "home.support.join": {
+    "message": "הצטרפו לשרת"
+  },
+  "home.support.fm": {
+    "message": "ב-Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "בעלים ומנהלים מקבלים עזרה מ-FleetBot ומפניות תמיכה בתוך היישום."
+  },
+  "home.support.fmLink": {
+    "message": "תמיכה של Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "שינויים אחרונים"
+  },
+  "home.recent.all": {
+    "message": "יומן השינויים המלא"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix Docs: תיעוד של UAVcast-Pro, MavCraft GCS ו-Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "התקינו את UAVcast-Pro, שדרו וידאו של רחפן וטלמטריית MAVLink ב-4G/LTE אל Mission Planner או QGroundControl, ונהלו את הצי שלכם עם Fleet Manager של UAVmatrix."
+  },
+  "searchPage.title": {
+    "message": "חיפוש במסמכים"
+  },
+  "search.placeholder": {
+    "message": "חיפוש במדריכים, הגדרות והודעות שגיאה"
+  },
+  "search.dialog": {
+    "message": "חיפוש בתיעוד"
+  },
+  "search.all": {
+    "message": "הכול"
+  },
+  "search.noIndex": {
+    "message": "אינדקס החיפוש נוצר בבנייה לייצור. הריצו npm run build ואז npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} תוצאות עבור ״{q}״"
+  },
+  "searchPage.metaTitle": {
+    "message": "חיפוש"
+  },
+  "searchPage.metaDescription": {
+    "message": "חיפוש בתיעוד של UAVmatrix."
+  },
+  "home.schematic": {
+    "message": "איך הנתונים זורמים: UAVcast-Pro במחשב הנלווה שולח סטטוס ל-Fleet Manager דרך MQTT עם TLS בפורט 8883, וווידאו וטלמטריית MAVLink לתחנת הקרקע ב-UDP בפורטים 5600 ו-14550, ישירות או דרך VPN של WireGuard."
+  },
+  "home.schematic.aircraft": {
+    "message": "כלי טיס"
+  },
+  "home.schematic.companion": {
+    "message": "מחשב נלווה"
+  },
+  "home.schematic.modem": {
+    "message": "מודם LTE · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "ענן"
+  },
+  "home.schematic.cloudBody": {
+    "message": "סטטוס, מיקום, רישיונות"
+  },
+  "home.schematic.ground": {
+    "message": "קרקע"
+  },
+  "home.schematic.gcs": {
+    "message": "תחנת קרקע"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "ישירות, או דרך VPN של WireGuard"
+  },
+  "home.schematic.link": {
+    "message": "קישור · סלולרי / WI-FI / אתרנט"
+  },
+  "home.mini.temp": {
+    "message": "טמפ׳"
+  },
+  "home.mini.uplink": {
+    "message": "עלייה · 60 השניות האחרונות"
+  },
+  "home.mini.armed": {
+    "message": "מחומש"
+  },
+  "home.mini.online": {
+    "message": "מקוון"
+  },
+  "home.mini.ago": {
+    "message": "לפני 4 שעות"
+  },
+  "search.other": {
+    "message": "אחר"
+  },
+  "search.close": {
+    "message": "סגירת חיפוש"
+  },
+  "search.scope": {
+    "message": "הגבלת התוצאות ל"
+  },
+  "search.recent": {
+    "message": "אחרונים"
+  },
+  "search.try": {
+    "message": "נסו"
+  },
+  "search.none": {
+    "message": "אין תוצאות עבור ״{q}״."
+  },
+  "search.noneHint": {
+    "message": "נסו שם של הגדרה או את הודעת השגיאה המדויקת, או שאלו ב-Discord."
+  },
+  "search.loading": {
+    "message": "טוען את אינדקס החיפוש…"
+  },
+  "search.navigate": {
+    "message": "לניווט"
+  },
+  "search.open": {
+    "message": "לפתיחה"
+  },
+  "search.toClose": {
+    "message": "לסגירה"
+  },
+  "search.offline": {
+    "message": "אינדקס לא מקוון"
+  },
+  "shot.close": {
+    "message": "סגירה"
+  },
+  "shot.placeholder": {
+    "message": "מקום לצילום מסך: {id}"
+  },
+  "shot.soon": {
+    "message": "צילום מסך בקרוב"
+  },
+  "shot.enlarge": {
+    "message": "הגדלת צילום המסך: {alt}"
+  },
+  "symptom.check": {
+    "message": "בדיקה {n}"
+  },
+  "symptom.step": {
+    "message": "שלב {n}"
+  },
+  "symptom.go": {
+    "message": "מעבר"
+  },
+  "symptom.see": {
+    "message": "מה רואים"
+  },
+  "symptom.cause": {
+    "message": "סיבה סבירה"
+  },
+  "symptom.start": {
+    "message": "להתחיל ב"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "איור של Mission Planner: בפינה הימנית העליונה סוג החיבור מוגדר ל-UDP וכפתור Connect, ואז תיבת דו-שיח שמבקשת את פורט ההאזנה עם 14550 מוזן."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "איור של Mission Planner: תפריט לחיצה ימנית על ה-HUD עם Video מודגש ופריט המשנה שלו Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "איור של הגדרות היישום ב-QGroundControl: עמוד Video עם Source מוגדר ל-UDP h.264 Video Stream, כתובת ה-UDP 0.0.0.0:5600 ו-Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "איור של YouTube Studio: 1 כפתור Create בפינה הימנית העליונה עם Go live בתפריט שלו, 2 Stream בתפריט בצד שמאל, 3 שדה Stream key עם כפתור Copy לידו."
+  },
+  "sketch.tag": {
+    "message": "איור"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft ב-GitHub"
+  },
+  "footer.store": {
+    "message": "חנות UAVmatrix"
+  },
+  "footer.install": {
+    "message": "התקן את UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "התחלה מהירה"
+  },
+  "footer.guides": {
+    "message": "מדריכים"
+  },
+  "footer.troubleshooting": {
+    "message": "פתרון תקלות"
+  },
+  "footer.reference": {
+    "message": "עזר"
+  },
+  "footer.changelog": {
+    "message": "יומן שינויים"
+  },
+  "footer.contact": {
+    "message": "פנייה לתמיכה"
+  },
+  "nav.brandDocs": {
+    "message": "תיעוד"
+  },
+  "footer.taglineApps": {
+    "message": "קישוריות לרחפנים למפעילים מקצועיים: UAVcast-Pro על הרחפן, MavCraft GCS על המחשב שלכם ו-Fleet Manager בדפדפן."
+  },
+  "footer.products": {
+    "message": "מוצרים"
+  },
+  "footer.resources": {
+    "message": "משאבים"
+  },
+  "footer.community": {
+    "message": "קהילה"
+  },
+  "footer.language": {
+    "message": "שפה"
+  },
+  "nav.languageSoon": {
+    "message": "בקרוב"
+  },
+  "footer.privacy": {
+    "message": "פרטיות"
+  },
+  "footer.terms": {
+    "message": "תנאים"
+  },
+  "footer.source": {
+    "message": "קוד התיעוד ב-GitHub"
+  },
+  "search.button": {
+    "message": "חיפוש בתיעוד…"
+  },
+  "toc.feedback": {
+    "message": "שלחו משוב"
+  },
+  "theme.common.editThisPage": {
+    "message": "ערוך דף זה"
+  },
+  "toc.top": {
+    "message": "חזרה לראש העמוד"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "בעמוד זה"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "הועתק"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "העתק קוד ללוח העריכה"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "העתק"
+  },
+  "codeblock.code": {
+    "message": "קוד"
+  },
+  "doc.lastUpdated": {
+    "message": "עודכן לאחרונה ב-{date}"
+  },
+  "doc.reportIssue": {
+    "message": "דווחו על בעיה"
+  },
+  "nav.homeAria": {
+    "message": "דף הבית של UAVmatrix Docs"
+  },
+  "product.menuLabel": {
+    "message": "מוצרים"
+  },
+  "nav.language": {
+    "message": "שפה"
+  },
+  "nav.theme": {
+    "message": "מעבר בין מצב כהה ובהיר"
+  },
+  "nav.openMenu": {
+    "message": "פתיחת ניווט"
+  },
+  "nav.primary": {
+    "message": "ראשי"
+  },
+  "nav.installTitle": {
+    "message": "התקנת UAVcast-Pro: פקודת ההתקנה בשורה אחת"
+  },
+  "nav.install": {
+    "message": "התקנה"
+  },
+  "nav.buyTitle": {
+    "message": "קנו את UAVcast-Pro בחנות UAVmatrix"
+  },
+  "nav.buyNow": {
+    "message": "קנו עכשיו"
+  },
+  "nav.signIn": {
+    "message": "התחברות"
+  },
+  "notFound.kicker": {
+    "message": "העמוד לא נמצא"
+  },
+  "theme.NotFound.title": {
+    "message": "דף לא נמצא"
+  },
+  "theme.NotFound.p1": {
+    "message": "אנחנו לא מוצאים את מה שאתה מנסה לחפש."
+  },
+  "breadcrumbs.docs": {
+    "message": "תיעוד"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "סרגל הצד של התיעוד"
+  },
+  "sidebar.filter": {
+    "message": "סינון עמודים"
+  },
+  "sidebar.noMatch": {
+    "message": "אין כותרות עמודים מתאימות. נסו חיפוש (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "סגירת סרגל הניווט"
+  },
+  "drawer.areas": {
+    "message": "תיעוד"
+  },
+  "drawer.install": {
+    "message": "התקן את UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "מדריך התקנה"
+  },
+  "drawer.buy": {
+    "message": "רישיון"
+  },
+  "drawer.mavcraft": {
+    "message": "קבלו את MavCraft GCS בחינם"
+  },
+  "nav.openFleet": {
+    "message": "פתיחת Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← חזרה לתפריט הראשי"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "העמוד קרס."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "גלילה לראש הדף"
+  },
+  "theme.blog.archive.title": {
+    "message": "ארכיון"
+  },
+  "theme.blog.archive.description": {
+    "message": "ארכיון"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "רשימת דפי הבלוג"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "הכי חדש"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "ישן יותר"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "רשימת חדשות של הבלוג"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "חדש יותר"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "ישן יותר"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "כל התגיות"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "מצב מערכת"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "מצב בהיר"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "מצב כהה"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "מעבר בין מצב כהה ובהיר (כרגע {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "פירורי לחם"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "רשימת דוקומנטאציה"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "הקודם"
+  },
+  "theme.docs.paginator.next": {
+    "message": "הבא"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "מסמך אחד עם תג|{count} מסמכים עם תג"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} עם ״{tagName}״"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "גרסה: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "דוקומנטאציה שעדיין לא יצאה לאוויר ל {siteTitle} {versionLabel} גרסא."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "דוקומנטאציה זו {siteTitle} {versionLabel}, כבר לא נתמכת."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "לדוקומנטאציה עדכנית, ראה {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "גרסא אחרונה"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "קישור ישיר אל {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " בתאריך {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " על ידי {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "עודכן{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "גרסאות"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "תגיות:"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "סגור"
+  },
+  "theme.admonition.caution": {
+    "message": "זהירות"
+  },
+  "theme.admonition.danger": {
+    "message": "סכנה"
+  },
+  "theme.admonition.info": {
+    "message": "מידע"
+  },
+  "theme.admonition.note": {
+    "message": "הערה"
+  },
+  "theme.admonition.tip": {
+    "message": "טיפ"
+  },
+  "theme.admonition.warning": {
+    "message": "אזהרה"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "מעבר לרשומות אחרונות בבלוג"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "הרחבת קטגוריה ״{label}״ בסרגל הצד"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "כיווץ קטגוריה ״{label}״ בסרגל הצד"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(נפתח בכרטיסייה חדשה)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "ראשי"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "שפות"
+  },
+  "theme.NotFound.p2": {
+    "message": "הקישור אינו תקין, אנא פנה למנהל האתר ממנו קיבלת קישור זה."
+  },
+  "theme.blog.post.readMore": {
+    "message": "קרא עוד..."
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "קראו עוד על {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "דקת קריאה|{readingTime} דקות קריאה|{readingTime} דקות קריאה|{readingTime} דקות קריאה"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "מעבר בין גלישת שורות"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "עמוד הבית"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "סגור"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "סגור"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "הצגה או הסתרה של סרגל הניווט"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "הרחבת התפריט"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "כיווץ התפריט"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "פתח"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "פתח"
+  },
+  "theme.blog.post.plurals": {
+    "message": "רשומה אחת|{count} רשומות|{count} רשומות|{count} רשומות"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} עם התגית \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "כותבים"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "הכותב הזה עוד לא כתב פוסטים."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "עמוד לא רשום"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "העמוד הזה לא רשום. מנועי חיפוש לא יאנדקסו אותו, ורק מי שיש לו קישור ישיר יכול להגיע אליו."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "עמוד טיוטה"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "העמוד הזה הוא טיוטה. הוא יוצג רק בסביבת הפיתוח ולא ייכלל בבנייה לייצור."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "פריט אחד|{count} פריטים"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "נסו שוב"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "דלג לתוכן הראשי"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "תגיות"
+  },
+  "nav.languageSearch": {
+    "message": "חיפוש שפות"
+  },
+  "nav.languageNone": {
+    "message": "לא נמצאה שפה"
+  },
+  "nav.languageLabel": {
+    "message": "שפה · כמו באפליקציית UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "התרגומים בדרך. ממשק המוצר כבר זמין בכל השפות האלה."
+  }
+}

@@ -1,0 +1,73 @@
+---
+title: "Plánování misí a jejich nahrání do dronu v aplikaci Fleet Manager"
+sidebar_label: "Mise"
+description: "Kreslete na mapě mise z bodů trasy, vybírejte příkazy MAVLink a rámce výšky, ukládejte mise pro celou organizaci a nahrát je do libovolného online dronu."
+sidebar_position: 9
+---
+
+# Mise
+
+**Mise** (v postranním panelu **Správa flotily → Mise**) je plánovač bodů trasy v prohlížeči. Mise se ukládají pro organizaci, takže je může načíst kdokoli z týmu a vlastník nebo správce je může nahrát do libovolného online dronu.
+
+<Screenshot id="fleet-manager/missions" alt="Plánovač mise s průzkumným vzorem bodů trasy na satelitní mapě" caption="Plánovač mise ve stylu Satelit s průzkumnou mřížkou z 18 bodů trasy, Vzlet a Návrat na start, a záhlavím s 18 body trasy a celkovou vzdáleností." />
+
+Pozorovatelé mohou otevírat a prohlížet uložené mise. Ukládání, nahrání a mazání vyžadují roli Vlastník nebo Správce.
+
+## Naplánování mise {#plan-a-mission}
+
+<Steps>
+
+1. Vyberte **Vytvořit novou** (nebo **Mise → Nová mise**).
+2. Kliknutím na mapu přidejte body trasy. Bod přesunete tažením. Při umísťování ukazuje **Další WP** vzdálenost od předchozího bodu (**Předchozí:**) a od domova (**Domov:**).
+3. Otevřete šuplík bodů trasy (**n Body trasy**) a upravte každý řádek: **Příkaz**, **Parametry**, **Výška**, **Rámec** a **Poloměr**. Řádky přetažením seřadíte. Řádek **H** je domov.
+4. Nastavte **Výchozí:** pro nové body v horní části šuplíku: **Výška** (výchozí 50 m) a **Poloměr WP** (výchozí 30 m).
+
+</Steps>
+
+<Screenshot id="fleet-manager/missions--waypoint-drawer" alt="Šuplík bodů trasy se sloupci pro příkaz, parametry, souřadnice, výšku, rámec, poloměr a vzdálenost" caption="Šuplík bodů trasy s řádkem Vzlet, několika řádky Bod trasy, řádkem Změnit rychlost a Návrat na start, rámec nastavený na Relativní." />
+
+### Rámce výšky {#altitude-frames}
+
+| Rámec | Výška se měří od |
+|---|---|
+| **Relativní** (výchozí) | Pozice domova |
+| **Absolutní** | Střední hladiny moře |
+| **Terén** | Země pod bodem trasy (potřebuje data o terénu v řídicí jednotce) |
+
+### Příkazy {#commands}
+
+Výběr **Příkaz** lze prohledávat a zobrazuje příkazy mise MAVLink, kterým ArduPilot rozumí, seskupené takto:
+
+- **Navigace:** Waypoint, Takeoff, Land, Return to Launch, Loiter Unlim, Loiter Turns, Loiter Time, Loiter to Alt, Spline Waypoint, Vtol Takeoff, Vtol Land, Payload Place, Delay a další.
+- **Podmínky:** Delay, Change Alt, Distance, Yaw.
+- **Příkazy Do:** Change Speed, Set ROI Location, Set Servo, Set Relay, Jump, Digicam Control, Set Cam Trigg Dist, Mount Control, Gripper, Parachute, VTOL Transition a další.
+
+Příkazy s parametry (například doba čekání, počet kroužení, rychlost nebo PWM serva) mají upravitelná pole v části **Parametry**.
+
+Limity: výška 0 až 10 000 m, poloměr 1 až 1 000 m, alespoň jeden bod trasy.
+
+## Uložení {#save}
+
+Vyberte **Uložit**, zadejte **Název** (až 100 znaků) a volitelně **Popis**, a potvrďte **Uložit misi**. Záhlaví ukazuje **Neuloženo**, dokud jsou nějaké změny; **Aktualizovat misi** je uloží. Uložené mise otevřete přes **Mise → Uložené mise**.
+
+## Nahrání do dronu {#upload-to-a-drone}
+
+<Steps>
+
+1. Misi uložte. Neuloženou misi nelze nahrát (**Mise není uložená**).
+2. Vyberte **Nahrát do dronu**, v části **Vyberte dron** zvolte dron a potvrďte.
+3. Počkejte na potvrzení. Pokud dron neodpoví, nahrání po 30 sekundách vyprší.
+
+</Steps>
+
+<Screenshot id="fleet-manager/missions--upload" alt="Dialog Nahrát misi do dronu se seznamem online dronů" caption="Dialog Nahrát misi do dronu s online drony na výběr." />
+
+Abyste s ní letěli, vyberte misi na [ovládacím panelu](./fleet/remote-control.mdx#mission) dronu a vyberte **Spustit**. Pokud se mise v dronu liší od té, kterou jste vybrali, panel nabídne **Nahrát a spustit**.
+
+## Načtení mise z dronu {#read-a-mission-from-a-drone}
+
+V části **Mise → Načíst z dronu** vyberte online dron. Jeho aktuální mise se načte do plánovače jako **Mise z _name_**. Uložte ji, pokud chcete mít kopii, například před přepsáním.
+
+:::warning Před letem zkontrolujte misi ve své pozemní stanici
+Fleet Manager nahraje přesně to, co jste naplánovali. Před automatickým letem zkontrolujte misi a failsafe vozidla v QGroundControl nebo Mission Planner, stejně jako u kteréhokoli jiného plánovacího nástroje.
+:::

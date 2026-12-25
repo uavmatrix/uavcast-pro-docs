@@ -276,7 +276,7 @@ const SECTION_TITLES: Record<string, string> = {
   reference: 'Reference',
 };
 
-export default function markdownExportPlugin(context: LoadContext): Plugin {
+export default function markdownExportPlugin(context: LoadContext, options: {publishedLocales: string[]}): Plugin {
   let ordered: DocInfo[] = [];
   return {
     name: 'uavmatrix-markdown-export',
@@ -337,12 +337,14 @@ export default function markdownExportPlugin(context: LoadContext): Plugin {
       }
       const order = Object.keys(SECTION_TITLES);
       const sections = [...groups.keys()].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+      const prefixes = options.publishedLocales.filter((l) => l !== context.i18n.defaultLocale).map((l) => context.i18n.localeConfigs[l].baseUrl);
+      const translations = prefixes.length > 1 ? `${prefixes.slice(0, -1).join(', ')} and ${prefixes.at(-1)}` : prefixes.join('');
       const llms = [
         '# UAVmatrix Docs',
         '',
         '> Documentation for UAVcast-Pro (software on a drone\'s companion computer that streams MAVLink telemetry and H.264 video to ground stations over 4G/LTE, Wi-Fi or a VPN) and UAVmatrix Fleet Manager (the web dashboard for managing drones, ground stations and teams).',
         '',
-        `Every page below is also available as HTML without the .md suffix. Translations exist under /es/, /it/, /nl/, /pl/, /pt/, /ru/, /tr/, /zh-cn/ and /zh-tw/ with the same paths. The full English documentation in one file: ${site}${baseUrl}llms-full.txt`,
+        `Every page below is also available as HTML without the .md suffix. Translations exist with the same paths under ${translations}. The full English documentation in one file: ${site}${baseUrl}llms-full.txt`,
         '',
         ...sections.flatMap((s) => [`## ${SECTION_TITLES[s] ?? s}`, '', ...groups.get(s)!, '']),
       ].join('\n');

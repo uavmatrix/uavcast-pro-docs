@@ -1,0 +1,58 @@
+---
+title: "Přehled UAVcast-Pro: stav dronu, spojení a napájení"
+description: "Přečtěte přehled UAVcast-Pro a zkontrolujte řídicí jednotku, GPS, baterii, spojení s pozemní stanicí, mobilní síť, VPN, RTK, video a napájení, teplotu Raspberry Pi a omezení výkonu."
+sidebar_position: 2
+sidebar_label: "Přehled"
+---
+
+# Přehled
+
+Přehled je kontrolní seznam před letem pro palubní počítač. Jedna stavová karta ukáže, zda jsou řídicí jednotka, GPS, baterie, spojení s pozemní stanicí, modem, VPN, RTK, video a napájení v pořádku, se souhrnem jako *Všechny systémy v pořádku* nebo *2 problémy*. Níže najdete informace o systému, síťový provoz, paměť a úložiště. Otevřete **Přehled** v bočním panelu.
+
+<Screenshot id="uavcast-pro/dashboard" alt="Přehled UAVcast-Pro se stavovou kartou ukazující 2 problémy, informace o systému s teplotou a graf síťového provozu" caption="Přehled na testovací jednotce: dva problémy (bez GPS fixu, VPN nepřipojeno), informace o systému a síťový provoz." />
+
+## Stavová karta {#status-card}
+
+Karta má tři skupiny. Každý řádek má barevnou tečku: zelená je v pořádku, žlutá značí varování, červená problém.
+
+| Řádek | Příklady hodnot | Co dělat, když není zelený |
+|---|---|---|
+| **Řídicí jednotka** | *Armováno*, *Odzbrojeno*, *Spojení zastaveno*, *Připojování…* | Viz [Řídicí jednotka](./flight-controller/index.mdx). |
+| **GPS** | *3D fix · 14 družic*, *RTK pevný*, *Bez fixu*, *Bez GPS* | Počkejte na fix venku, nebo zkontrolujte zapojení GPS. |
+| **Baterie** | napětí a procento | Nabijte baterii, nebo zkontrolujte nastavení měření baterie na řídicí jednotce. |
+| **Pozemní stanice** | *Odesílá na 2 · 16 paketů/s*, *Neodesílá se*, *Nastaveno: 1 · čeká na řídicí jednotku*, *Nic nenastaveno* | Viz [Pozemní stanice](./ground-stations/index.mdx). |
+| **Mobilní síť** | operátor a signál, *Modem nenalezen* | Viz [Mobilní modem](./connectivity/cellular-modem.mdx). |
+| **VPN** | *Připojeno*, *Nepřipojeno*, *Vypnuto* | Viz [VPN](./connectivity/vpn.mdx). |
+| **Korekce RTK** | *Připojování…*, *Chyba – zkontrolujte nastavení*, *Vypnuto* | Viz [NTRIP / RTK](./flight-controller/ntrip-rtk.mdx). |
+| **Video** | *Běží*, *Zastaveno*, *Vypnuto* | Viz [Kamera](./camera/index.mdx). |
+| **Dynamický DNS** | *Běží*, *Vypnuto* | Viz [Dynamický DNS](./connectivity/dynamic-dns.mdx). |
+| **Napájení** | *Stabilní*, *Napětí je příliš nízké – použijte silnější napájecí zdroj*, *Zpomaleno (teplem nebo napájením)*, *Napětí od startu kleslo* | Viz [Napájení](#power-and-temperature). |
+
+*Služba selhala – restartuje se* u kteréhokoli řádku znamená, že služba spadla a restartuje se automaticky. Pokud se to opakuje, stáhněte logy v **Aplikace → Logování**.
+
+## Napájení a teplota {#power-and-temperature}
+
+Na Raspberry Pi zobrazuje **Informace o systému** **Napájení**, **Omezení CPU** a **Teplotu**:
+
+- **Napětí je příliš nízké – použijte silnější napájecí zdroj**: Pi je právě podpětí. To způsobuje resety USB, takže může vypadnout modem nebo řídicí jednotka. Před letem napájení opravte.
+- **Napětí od startu kleslo**: stalo se to někdy od zapnutí. Často ho způsobují špičky vysílání modemu.
+- **Zpomaleno (teplem nebo napájením)**: CPU je omezené. Nejdříve trpí kódování videa. Přidejte chladič nebo proudění vzduchu, nebo opravte napájení.
+
+Pruh teploty zčervená, jak se Pi blíží bodu omezení výkonu.
+
+## Další karty {#other-cards}
+
+| Karta | Zobrazuje |
+|---|---|
+| **Informace o systému** | **Operační systém**, **Hardware** (CPU a jádra), **Doba běhu**, napájení a **Teplota**. |
+| **Síťový provoz** | Celkové hodnoty a rychlosti přijímání a odesílání pro každé rozhraní. Vyberte **Posledních 50** až **Posledních 1000** vzorků. Hodí se, když chcete zjistit, kolik dat video spotřebuje na modemu. |
+| **Využití paměti** | **Celkem**, **Využito** a **Volné**. Data se sbírají každých 10 sekund. |
+| **Úložiště** | **Celkem**, **Využito** a **Volné** pro každý oddíl. |
+
+Grafy potřebují po startu několik minut dat, než něco ukážou.
+
+## Prohlídka rozhraní {#guided-tour}
+
+Když poprvé otevřete webové rozhraní, prohlídka vám nabídne průvodce hlavními stránkami. Můžete zvolit **Přeskočit prohlídku**, nebo **Už nezobrazovat**. Znovu ji spustíte v **Aplikace → Nastavení → Spustit prohlídku**.
+
+Problémy s napájením podrobně: [Podpětí a omezení výkonu](../troubleshooting/undervoltage-and-throttling.mdx).

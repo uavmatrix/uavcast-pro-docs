@@ -79,7 +79,7 @@ export default function Icon({
 }) {
   return (
     <svg
-      className={clsx('uvm-i', className)}
+      className={clsx('uvm-i', `uvm-i--${name}`, className)}
       viewBox="0 0 24 24"
       width={size ?? 16}
       height={size ?? 16}

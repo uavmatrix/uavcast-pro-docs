@@ -1,0 +1,99 @@
+---
+title: "Linkul de partajare MavCraft GCS: cum funcționează, criptarea și confidențialitatea (GDPR)"
+description: "Cum funcționează un link de partajare MavCraft GCS: criptare de la un capăt la altul pe calculatorul dumneavoastră, releul UAVmatrix de la view.uavmatrix.com care nu poate citi datele, vizualizare doar, expirarea linkului și ce se stochează exact și ce nu (GDPR)."
+sidebar_position: 10
+sidebar_label: "Linkul de partajare și confidențialitatea"
+---
+
+# Linkul de partajare și confidențialitatea
+
+Panoul **Partajare** creează un link web privat către harta dumneavoastră și vehiculele pe care le alegeți. Oricine căruia îi trimiteți linkul poate urmări live, într-un browser, pe telefon sau pe calculator, fără să instaleze nimic. Nimeni care urmărește nu poate controla nimic.
+
+Această pagină explică cum funcționează linkul, cine operează serverul prin care trece și exact ce se stochează și ce nu.
+
+## Crearea unui link {#make-a-link}
+
+Deschideți fila **Partajare** de pe marginea din dreapta a vizualizării Zbor și alegeți:
+
+- **Titlu:** apare sus, în pagină.
+- **Vehicule:** toate vehiculele, inclusiv cele care se conectează mai târziu, sau doar cele pe care le alegeți.
+- **Ce se partajează:** poziția și traseul, altitudinea și viteza, starea, misiunea și geofence-ul, video-ul și poziția de start. Poziția de start este oprită implicit. Tot ce lăsați oprit nu este trimis niciodată.
+- **Calitatea video:** Auto, Scăzută, Medie sau Ridicată.
+- **Linkul se termină după:** 1, 4, 8 sau 24 de ore. Puteți adăuga o oră în timpul partajării, până la 24 de ore în total.
+- **Persoane care urmăresc în același timp:** implicit 25, cel mult 100.
+- **Continuă partajarea după ce MavCraft repornește:** linkul este păstrat în keychain-ul calculatorului și revine când pornește din nou MavCraft. Fără asta, linkul se termină la aproximativ 10 minute după ce se închide MavCraft. Cu ea, la aproximativ 1 oră.
+
+Apăsați **Începe partajarea**, apoi copiați linkul sau arătați codul lui QR. **Oprește partajarea** încheie imediat linkul pentru toată lumea.
+
+## Cum funcționează {#how-it-works}
+
+![MavCraft criptează vizualizarea pe calculatorul dumneavoastră și trimite datele blocate către releul UAVmatrix de la view.uavmatrix.com. Releul le trimite browserelor care deschid linkul. Cheia călătorește doar în linkul pe care îl trimiteți singur.](/img/mavcraft/share-how-it-works.svg)
+
+1. **MavCraft creează un secret** pe calculatorul dumneavoastră: 22 de caractere aleatorii. Din el MavCraft derivă două lucruri: un **ID de canal**, care îi spune releului ce link este acesta, și o **cheie AES-256-GCM**, care blochează datele.
+2. **MavCraft criptează totul pe calculatorul dumneavoastră**, vehiculele, misiunea, geofence-urile și video-ul, înainte ca ceva să iasă din el.
+3. **Datele blocate ajung la releul UAVmatrix** de la `view.uavmatrix.com`, care le trimite mai departe tuturor celor care urmăresc linkul respectiv. Releul are doar ID-ul canalului. Nu are niciodată cheia, așa că nu poate citi pozițiile, numele, video-ul sau orice altceva partajat.
+4. **Trimiteți singur linkul**, prin chat, e-mail sau cod QR. Arată ca `https://view.uavmatrix.com/#…`. Cheia este în partea de după `#`. Browserele nu trimit niciodată partea aceasta către un server, deci cheia nu ajunge la releu, la Cloudflare sau la altcineva din mijloc.
+5. **Browserul deblochează datele** cu cheia din link și arată harta, vehiculele și video-ul.
+
+### Vizualizare doar {#view-only}
+
+Browserul unui spectator poate trimite un singur lucru înapoi: un semnal de menținere a conexiunii. Nu există nicio cale ca un link de partajare să trimită comenzi, să schimbe setări sau să ajungă la vehicul. MavCraft însuși aude doar câți oameni urmăresc și când se termină linkul.
+
+### Expirarea linkurilor {#links-end}
+
+Un link se termină când apăsați **Oprește partajarea**, când i-a expirat timpul (cel mult 24 de ore) sau când MavCraft a fost închis 10 minute (1 oră, cu **Continuă partajarea după ce MavCraft repornește**). După aceea, pagina spune că linkul s-a încheiat. Un link încheiat nu mai poate fi deschis și nu poate fi readus de nimeni, așa că faceți un link nou dacă vreți să partajați din nou.
+
+### Cine operează releul {#who-runs-the-relay}
+
+Releul este operat de **UAVmatrix**, care este administrat de **Kodea Solutions Egeland ENK** (Norvegia, nr. org. 911 782 162). Rulează pe un server închiriat de la **Hetzner Online GmbH**, cu **Cloudflare** în față, pentru protecție împotriva atacurilor. Cloudflare și Hetzner văd doar date de partajare criptate, la fel ca releul.
+
+Releul face parte din serviciul UAVmatrix. MavCraft în sine este gratuit și open source, iar codul de criptare se află în [depozitul public MavCraft](https://github.com/uavmatrix/mavcraft) (`crates/mavcraft-share`).
+
+## Confidențialitate și GDPR {#privacy-and-gdpr}
+
+Am construit linkul de partajare astfel încât **nu putem vedea ce partajați**. Nu păstrăm date personale despre persoana care partajează sau despre cei care urmăresc. Ca să rulăm serviciul și să-l protejăm împotriva abuzurilor, releul prelucrează totuși o cantitate mică de date tehnice, enumerate aici integral.
+
+### Ce nu poate vedea releul {#what-the-relay-cant-see}
+
+- Pozițiile vehiculelor, traseele, altitudinile, numele, misiunile, geofence-urile, poziția de start sau video-ul. Acestea sunt criptate cu o cheie pe care noi nu o avem niciodată.
+- Cheia linkului sau linkul complet.
+- Titlul partajării.
+
+### Ce păstrează releul cât timp un link este deschis {#what-the-relay-keeps-while-a-link-is-open}
+
+- **ID-ul de canal** al fiecărui link deschis, o valoare hash a jetonului secret pe care îl folosește MavCraft ca să-l gestioneze, momentul creării, momentul încheierii și limita de spectatori. Asta este salvat pe discul serverului (`shares.json`) doar ca linkurile deschise să continue să funcționeze dacă releul repornește. Nu conține nicio cheie și nimic despre dumneavoastră. Se șterge când linkul se termină.
+- **ID-ul unui link încheiat**, timp de până la 25 de ore după încheiere, ca nimeni să nu poată crea un link nou cu același ID. Apoi se șterge.
+- **Cel mai recent cadru criptat** de fiecare fel (vehicule, misiune, trasee), doar în memorie, ca cine deschide linkul să vadă harta imediat. Este tot criptat și dispare când linkul se termină.
+- **Adrese IP, doar în memorie,** ca să limităm câte linkuri poate crea o adresă pe oră și câte vizualizări poate avea deschise. Nu sunt scrise niciodată pe disc sau în jurnale și sunt uitate când se închide vizualizarea sau după o oră.
+
+### Statistici anonime de utilizare {#anonymous-usage-counts}
+
+Releul păstrează **contoare pe zi**, fără nimic care să identifice o persoană, un link sau o adresă IP. Ele ne ajută să vedem dacă funcția este folosită și dacă merge bine:
+
+- Linkuri create, linkuri urmărite, de câte ori a fost deschis un link, cel mai mare număr de persoane care urmăreau în același timp și cât au durat linkurile.
+- Cum s-au încheiat linkurile (oprite, expirate sau MavCraft dispărut).
+- Versiunea MavCraft a expeditorului și sistemul de operare (de exemplu `0.2.30`, `windows`).
+- **Țara** expeditorului și a fiecărui spectator, ca două litere (de exemplu `NO`). Vine din antetul de țară al Cloudflare. Adresa IP în sine nu este stocată.
+- **Tipul dispozitivului** spectatorului (telefon, tabletă sau calculator) și **browserul** (Chrome, Edge, Safari, Firefox sau altul), citite din User-Agent-ul browserului. User-Agent-ul în sine nu este stocat.
+- Dacă a fost partajat și urmărit video-ul și cât trafic criptat a fost trimis mai departe.
+
+Aceste contoare se păstrează **400 de zile**, apoi se șterg. Fiind doar totaluri pe zi, nu pot fi urmărite înapoi până la dumneavoastră sau la un link.
+
+### Ce nu se păstrează {#what-isnt-kept}
+
+- **Niciun jurnal de acces.** Jurnalizarea accesului pe serverul web este oprită pentru `view.uavmatrix.com`.
+- **Niciun cookie și niciun script de urmărire** pe pagina spectatorului. Reține doar alegerea dumneavoastră de hartă luminoasă sau întunecată, în browserul dumneavoastră (local storage).
+- **Niciun cont.** Nu vă autentificați ca să partajați sau să urmăriți.
+
+### Alte servicii implicate {#other-services-involved}
+
+- **Cloudflare** se ocupă de conexiunea către `view.uavmatrix.com` și vede adresa IP a vizitatorului, ca la orice site din spatele Cloudflare. Vede doar date de partajare criptate. Vezi [politica de confidențialitate Cloudflare](https://www.cloudflare.com/privacypolicy/).
+- **Plăcile hărții** de pe pagina spectatorului sunt încărcate de la [OpenFreeMap](https://openfreemap.org/), direct de browserul spectatorului. Ca orice serviciu de hărți, acesta vede adresa IP a spectatorului și ce zonă de hartă este afișată.
+
+### Drepturile dumneavoastră {#your-rights}
+
+Baza legală pentru datele tehnice de mai sus este interesul nostru legitim de a rula un serviciu sigur și funcțional (articolul 6 alineatul (1) litera (f) din GDPR). Întrucât nu păstrăm date personale despre expeditori sau spectatori, de obicei nu există nimic despre dumneavoastră pe care l-am putea căuta, corecta sau șterge. Dacă aveți întrebări, scrieți-ne la [uavmatrix@uavmatrix.com](mailto:uavmatrix@uavmatrix.com) sau citiți [politica de confidențialitate UAVmatrix](https://uavmatrix.com/privacy-policy).
+
+### Păstrați linkul privat {#keep-your-link-private}
+
+Oricine are linkul poate urmări până se termină, așa că partajați-l doar cu persoane de încredere. Dacă un link ajunge la persoana greșită, apăsați **Oprește partajarea** și faceți unul nou.

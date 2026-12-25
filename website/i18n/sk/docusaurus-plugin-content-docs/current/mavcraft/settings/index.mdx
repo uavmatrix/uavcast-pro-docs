@@ -1,0 +1,94 @@
+---
+title: "Nastavenia MavCraft GCS: každý panel a sekcia vysvetlená"
+description: "Čo robí každý panel nastavení MavCraft GCS, s obrázkovým sprievodcom pre každú sekciu: vozidlo, výstupy, predletová kontrola, bezpečnosť, správy a upozornenia, video, vysielanie naživo, mapa, prekrytia mapy a nastavenia aplikácie."
+sidebar_label: "Panely nastavení"
+---
+
+# Panely nastavení
+
+Nastavenia sa otvárajú v paneloch. Panely vozidla sú na **pravom okraji** zobrazenia Let, jedna karta na panel. Panely aplikácie sú v **ľavom paneli**. Každé nastavenie je do troch kliknutí.
+
+![Panel Vozidlo otvorený vpravo v zobrazení Let](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Vysielať naživo" description="Vysielanie na YouTube, Twitch, Facebook alebo na prijímač SRT, krok za krokom." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Nájdenie streamu, HUD nad videom, dekódovanie a nahrávky." />
+  <Card href="/mavcraft/settings/hud-output/" title="Výstup HUD" description="Odoslanie videa s HUD do OBS, VLC alebo inej pozemnej stanice." />
+  <Card href="/mavcraft/settings/vehicle/" title="Vozidlo, Výstupy a Predletová kontrola" description="Armovanie, zmena režimu, pohyb servami a reléami a kontrolný zoznam." />
+  <Card href="/mavcraft/settings/safety/" title="Bezpečnosť" description="Čo vozidlo robí pri nízkej batérii alebo strate spojenia, a geofence." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Správy a upozornenia" description="Vyskakovacie okná, hlas, úrovne varovaní a vaše vlastné pravidlá varovaní." />
+  <Card href="/mavcraft/settings/map/" title="Mapa" description="Poskytovatelia máp, pohľad 3D, offline mapy a API kľúče." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Prekrytia mapy" description="Vzdušný priestor, počasie, letecká premávka, popisky a smerové čiary." />
+  <Card href="/mavcraft/settings/app/" title="Aplikácia, Záznamy a Pomocník" description="Motív, jazyk, jednotky, aktualizácie, letové záznamy a diagnostika." />
+</CardGrid>
+
+## Používanie panela {#using-a-drawer}
+
+- **Otvorte** panel kliknutím na jeho kartu. Na zatvorenie kliknite znova na kartu alebo stlačte **ESC**. Kliknutie mimo nepripnutého panela ho tiež zatvorí.
+- **Pripnite** panel ikonou špendlíka, aby zostal otvorený, kým používate mapu.
+- **Zmeňte veľkosť** panela potiahnutím jeho vnútorného okraja. Dvojitým kliknutím na okraj obnovíte jeho šírku.
+- **Zbaliť všetko** alebo **Rozbaliť všetko** sekcie pomocou dvoch ikon hore v paneli nastavení.
+- **Čítať viac** v otvorenej sekcii otvorí sprievodcu pre túto sekciu vo vašom prehliadači.
+- Varovanie v paneli sa zobrazí hore v paneli spolu s tlačidlom na panel, v ktorom sa to opraví.
+
+:::tip
+Stlačte **Ctrl+K** (na Macu **⌘K**) a napíšte, čo hľadáte. Nájde nastavenia podľa názvu a otvorí správny panel a sekciu.
+:::
+
+## Vozidlo {#vehicle}
+
+Karta **Vozidlo** slúži pre vozidlo pred vami: armovanie, vzlet, návrat, pristátie a zmena letového režimu, kontrola stavu a otvorenie stránok konfigurácie. Pozri [Vozidlo](./vehicle.mdx).
+
+## Výstupy {#outputs}
+
+Karta **Výstupy** ručne posúva servá a prepína relé, napríklad pre uchopovač, svetlo alebo spúšť kamery. Pozri [Výstupy](./vehicle.mdx#outputs).
+
+## Predletová kontrola {#preflight}
+
+Karta **Predletová kontrola** zobrazuje kontrolný zoznam pred letom, s kontrolami, ktoré za vás robí MavCraft, a kontrolami, ktoré odškrtnete sami. Pozri [Predletová kontrola](./vehicle.mdx#preflight).
+
+## Bezpečnosť {#safety}
+
+Karta **Bezpečnosť** nastavuje failsafe: čo vozidlo urobí, keď je batéria slabá, keď sa stratí rádio alebo pozemná stanica, alebo keď dosiahne geofence. Pozri [Bezpečnosť](./safety.mdx).
+
+## Správy a upozornenia {#messages-and-alerts}
+
+Karta **Správy a upozornenia** nastavuje, ako sa dozviete o problémoch: vyskakovacie okná, hlas, úrovne varovaní a vaše vlastné pravidlá. Pozri [Správy a upozornenia](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Karta **Video** nastavuje, odkiaľ video prichádza a ako sa zobrazuje, nahráva a ďalej posiela.
+
+- [Video](./video.mdx): zdroj, HUD nad videom, dekódovanie a nahrávky.
+- [Vysielať naživo](./go-live.mdx): vysielanie na YouTube, Twitch, Facebook alebo na prijímač SRT.
+- [Výstup HUD](./hud-output.mdx): odoslanie videa s HUD do iných programov.
+
+## Mapa {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Panel Mapa so zatvorenými sekciami" reverse>
+
+Karta **Mapa** ovláda mapu a to, čo sa na nej kreslí.
+
+- [Mapa](./map.mdx): poskytovateľ, pohľad 3D, syntetické videnie, offline mapy, API kľúče a vyrovnávacia pamäť dlaždíc.
+- [Prekrytia mapy](./map-overlays.mdx): vzdušný priestor, počasie, pás telemetrie, smerové čiary, popisky, letecká premávka, predvolené hodnoty plánovania a informačný box kurzora.
+
+</Showcase>
+
+## Stav {#status}
+
+Karta **Stav** zobrazuje každú živú hodnotu, ktorú vozidlo posiela. Označte hodnotu hviezdičkou, ak ju chcete pridať do gadgetu **Rýchle hodnoty**, alebo ju pridajte priamo z gadgetu. Pozri [Gadgety](../gadgets.mdx#quick-values).
+
+## Zdieľať {#share}
+
+Karta **Zdieľať** vytvorí súkromný webový odkaz na túto mapu a vozidlá, ktoré vyberiete, zašifrovaný end-to-end. Každý, kto má odkaz, môže sledovať v prehliadači, a nikto sledujúci nemôže nič ovládať. Vy vyberiete názov, vozidlá, čo sa má zdieľať, kvalitu videa, ako dlho odkaz platí a koľko ľudí môže sledovať.
+
+Pozri [Zdieľaný odkaz a súkromie](../share.mdx), kde je popísané, ako to funguje a čo sa ukladá a čo nie.
+
+## Panely aplikácie {#app-drawers}
+
+Ľavý panel obsahuje panely pre celú aplikáciu.
+
+- **Pripojenia:** otvorte zo štítka spojenia na hornom paneli. Pozri [Pripojenia](../connections.mdx).
+- **Záznamy:** letové záznamy na tomto počítači s prehrávaním. Pozri [Záznamy](./app.mdx#logs).
+- **Aplikácia:** motív, jazyk, jednotky, doplnky, aktualizácie a [AI asistent](../ai-assistant.mdx). Pozri [Aplikácia](./app.mdx).
+- **Pomocník:** diagnostika pre podporu, odkazy a klávesové skratky. Pozri [Pomocník](./app.mdx#help).

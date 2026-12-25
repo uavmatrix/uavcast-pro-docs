@@ -1,0 +1,99 @@
+---
+title: "Odkaz na zdieľanie v MavCraft GCS: ako funguje, šifrovanie a súkromie (GDPR)"
+description: "Ako funguje odkaz na zdieľanie v MavCraft GCS: šifrovanie na vašom počítači, prenos cez reléový server UAVmatrix na view.uavmatrix.com, ktorý nemôže čítať vaše údaje, zobrazenie len na čítanie, vypršanie odkazu a presne to, čo sa ukladá a čo nie (GDPR)."
+sidebar_position: 10
+sidebar_label: "Odkaz na zdieľanie a súkromie"
+---
+
+# Odkaz na zdieľanie a súkromie
+
+Panel **Zdieľať** vytvorí súkromný webový odkaz na vašu mapu a vozidlá, ktoré vyberiete. Každý, komu odkaz pošlete, môže sledovať naživo v prehliadači v telefóne alebo počítači bez inštalovania čohokoľvek. Nikto, kto sleduje, nemôže nič ovládať.
+
+Táto stránka vysvetľuje, ako odkaz funguje, kto prevádzkuje server, cez ktorý ide, a presne čo sa ukladá a čo nie.
+
+## Vytvorenie odkazu {#make-a-link}
+
+Otvorte kartu **Zdieľať** na pravom okraji zobrazenia Let a zvoľte:
+
+- **Názov:** zobrazí sa v hornej časti stránky.
+- **Vozidlá:** všetky vozidlá vrátane tých, ktoré sa pripoja neskôr, alebo len tie, ktoré vyberiete.
+- **Čo zdieľať:** pozícia a stopa, výška a rýchlosť, stav, misia a geofence, video a domovská poloha. Domovská poloha je predvolene vypnutá. Čokoľvek, čo necháte vypnuté, sa nikdy neodošle.
+- **Kvalita videa:** Auto, Nízka, Stredná alebo Vysoká.
+- **Odkaz skončí po:** 1, 4, 8 alebo 24 hodinách. Počas zdieľania môžete pridať hodinu, najviac však 24 hodín celkom.
+- **Ľudia sledujúci naraz:** predvolene 25, najviac 100.
+- **Pokračovať v zdieľaní po reštarte MavCraftu:** odkaz sa uchová v kľúčenke vášho počítača a vráti sa, keď sa MavCraft znova spustí. Bez toho odkaz skončí približne 10 minút po zatvorení MavCraftu. S ním približne po 1 hodine.
+
+Stlačte **Začať zdieľanie**, potom skopírujte odkaz alebo zobrazte jeho QR kód. **Zastaviť zdieľanie** ukončí odkaz okamžite pre všetkých.
+
+## Ako to funguje {#how-it-works}
+
+![MavCraft zašifruje zobrazenie na vašom počítači a pošle uzamknuté údaje reléovému serveru UAVmatrix na view.uavmatrix.com. Ten ich preposiela prehliadačom, ktoré otvoria odkaz. Kľúč putuje len v odkaze, ktorý pošlete sami.](/img/mavcraft/share-how-it-works.svg)
+
+1. **MavCraft vytvorí tajomstvo** na vašom počítači: 22 náhodných znakov. Z neho MavCraft odvodí dve veci: **identifikátor kanála**, ktorý serveru povie, o aký odkaz ide, a **kľúč AES-256-GCM**, ktorý uzamkne údaje.
+2. **MavCraft zašifruje všetko na vašom počítači**: vozidlá, misiu, geofence a video, skôr než čokoľvek opustí počítač.
+3. **Uzamknuté údaje idú na reléový server UAVmatrix** na `view.uavmatrix.com`, ktorý ich preposiela všetkým, kto sleduje tento odkaz. Server má len identifikátor kanála. Nikdy nemá kľúč, takže nemôže čítať polohy, názvy, video ani nič iné, čo zdieľate.
+4. **Odkaz pošlete sami**, cez chat, e-mail alebo QR kód. Vyzerá takto: `https://view.uavmatrix.com/#…`. Kľúč je v časti za `#`. Prehliadače túto časť nikdy neposielajú na server, takže kľúč sa nedostane k reléovému serveru, k Cloudflare ani k nikomu inému medzi tým.
+5. **Prehliadač odomkne údaje** kľúčom z odkazu a zobrazí mapu, vozidlá a video.
+
+### Len na prezeranie {#view-only}
+
+Prehliadač diváka môže poslať späť len jednu vec: keep-alive signál. Cez odkaz na zdieľanie sa nedá poslať príkaz, zmeniť nastavenia ani sa dostať k vozidlu. MavCraft sám zistí len to, koľko ľudí sleduje, a kedy odkaz skončí.
+
+### Ukončenie odkazov {#links-end}
+
+Odkaz skončí, keď stlačíte **Zastaviť zdieľanie**, keď uplynie jeho čas (najviac 24 hodín), alebo keď MavCraft zmizne na 10 minút (1 hodinu pri **Pokračovať v zdieľaní po reštarte MavCraftu**). Potom stránka uvedie, že odkaz skončil. Skončený odkaz sa nedá znova otvoriť ani obnoviť nikým, takže ak chcete zdieľať znova, vytvorte nový odkaz.
+
+### Kto prevádzkuje reléový server {#who-runs-the-relay}
+
+Reléový server prevádzkuje **UAVmatrix**, ktorý prevádzkuje **Kodea Solutions Egeland ENK** (Nórsko, org. č. 911 782 162). Beží na serveri prenajatom od **Hetzner Online GmbH**, pred ním je **Cloudflare** na ochranu pred útokmi. Cloudflare a Hetzner vidia vždy len zašifrované údaje zdieľania, rovnako ako reléový server.
+
+Reléový server je súčasťou služby UAVmatrix. MavCraft sám je bezplatný a s otvoreným zdrojovým kódom a kód šifrovania je vo verejnom [repozitári MavCraft](https://github.com/uavmatrix/mavcraft) (`crates/mavcraft-share`).
+
+## Súkromie a GDPR {#privacy-and-gdpr}
+
+Odkaz na zdieľanie sme navrhli tak, aby sme **nemohli vidieť, čo zdieľate**. Neuchovávame žiadne osobné údaje o tom, kto zdieľa, ani o divákoch. Na prevádzku služby a na jej ochranu pred zneužitím však reléový server spracúva malé množstvo technických údajov, ktoré sú tu uvedené úplne.
+
+### Čo reléový server nevidí {#what-the-relay-cant-see}
+
+- Polohy vozidiel, stopy, výšky, názvy, misie, geofence, domovská poloha alebo video. Sú zašifrované kľúčom, ktorý nikdy nemáme.
+- Kľúč odkazu ani celý odkaz.
+- Názov zdieľania.
+
+### Čo reléový server uchováva, kým je odkaz otvorený {#what-the-relay-keeps-while-a-link-is-open}
+
+- **Identifikátor kanála** každého otvoreného odkazu, hash tajného tokenu, ktorým MavCraft odkaz spravuje, kedy bol vytvorený, kedy skončí a limit divákov. Ukladá sa na disk servera (`shares.json`) len preto, aby otvorené odkazy fungovali aj po reštarte servera. Neobsahuje kľúč ani nič o vás. Pri skončení odkazu sa odstráni.
+- **Identifikátor skončeného odkazu** až na 25 hodín po skončení, aby nikto nemohol vytvoriť nový odkaz s rovnakým identifikátorom. Potom sa odstráni.
+- **Najnovší zašifrovaný snímok** každého druhu (vozidlá, misia, stopy), len v pamäti, aby človek, ktorý odkaz otvorí, hneď uvidel mapu. Je stále zašifrovaný a pri skončení odkazu zmizne.
+- **IP adresy, len v pamäti,** aby sa obmedzilo, koľko odkazov môže jedna adresa vytvoriť za hodinu a koľko zobrazení môže mať otvorených. Nikdy sa nezapisujú na disk ani do záznamov a zabudnú sa, keď sa zobrazenie zatvorí alebo po uplynutí hodiny.
+
+### Anonymné štatistiky používania {#anonymous-usage-counts}
+
+Reléový server vedie **počítadlá po dňoch**, bez čohokoľvek, čo identifikuje osobu, odkaz alebo IP adresu. Pomáhajú nám vidieť, či sa funkcia používa a funguje dobre:
+
+- Vytvorené odkazy, sledované odkazy, počet otvorení odkazu, najviac ľudí sledujúcich naraz a ako dlho odkazy trvali.
+- Ako odkazy skončili (zastavené, vypršané alebo MavCraft zmizol).
+- Verzia MavCraftu a operačný systém odosielateľa (napríklad `0.2.30`, `windows`).
+- **Krajina** odosielateľa a každého diváka, ako dve písmená (napríklad `NO`). Pochádza z hlavičky krajiny Cloudflare. Samotná IP adresa sa neukladá.
+- **Typ zariadenia** diváka (telefón, tablet alebo počítač) a **prehliadač** (Chrome, Edge, Safari, Firefox alebo iný), načítaný z User-Agent prehliadača. Samotný User-Agent sa neukladá.
+- Či sa video zdieľalo a sledovalo a koľko zašifrovaných údajov sa preposlalo.
+
+Tieto počítadlá sa uchovávajú **400 dní**, potom sa odstránia. Keďže ide len o súčty po dňoch, nedajú sa vysledovať späť k vám ani k odkazu.
+
+### Čo sa neuchováva {#what-isnt-kept}
+
+- **Žiadne prístupové záznamy.** Zaznamenávanie prístupov webového servera je pre `view.uavmatrix.com` vypnuté.
+- **Žiadne cookies a žiadne sledovacie skripty** na stránke diváka. Zapamätá si len váš výber svetlého alebo tmavého motívu mapy vo vašom prehliadači (local storage).
+- **Žiadny účet.** Na zdieľanie ani na sledovanie sa neprihlasujete.
+
+### Ďalšie zapojené služby {#other-services-involved}
+
+- **Cloudflare** spracúva pripojenie k `view.uavmatrix.com` a vidí IP adresu návštevníka, ako pri každej webovej stránke za Cloudflare. Vidí len zašifrované údaje zdieľania. Pozri [zásady ochrany súkromia Cloudflare](https://www.cloudflare.com/privacypolicy/).
+- **Dlaždice mapy** na stránke diváka sa načítavajú z [OpenFreeMap](https://openfreemap.org/) priamo prehliadačom diváka. Ako každá mapová služba vidí IP adresu diváka a to, ktorá oblasť mapy sa zobrazuje.
+
+### Vaše práva {#your-rights}
+
+Právny základ pre technické údaje uvedené vyššie je náš oprávnený záujem na prevádzkovaní funkčnej a bezpečnej služby (článok 6 ods. 1 písm. f) GDPR). Keďže o odosielateľoch a divákoch neukladáme osobné údaje, zvyčajne nie je nič, čo by sme o vás mohli vyhľadať, opraviť alebo vymazať. Ak máte otázky, kontaktujte nás na [uavmatrix@uavmatrix.com](mailto:uavmatrix@uavmatrix.com) alebo si prečítajte [zásady ochrany súkromia UAVmatrix](https://uavmatrix.com/privacy-policy).
+
+### Udržujte odkaz v súkromí {#keep-your-link-private}
+
+Každý, kto má odkaz, môže sledovať až do jeho skončenia, takže ho zdieľajte len s ľuďmi, ktorým dôverujete. Ak sa odkaz dostane k nesprávnej osobe, stlačte **Zastaviť zdieľanie** a vytvorte nový.

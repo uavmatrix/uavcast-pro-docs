@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro-dokumentation: varje sida i webbgränssnittet"
+description: "Referens för UAVcast-Pro:s webbgränssnitt: översikt, flygkontroller, flygkarta, markstationer, kamera, modem, VPN, parkoppling med Fleet Manager, användare och inställningar."
+sidebar_position: 1
+sidebar_label: "Översikt"
+---
+
+# UAVcast-Pro
+
+Det här avsnittet förklarar varje sida i UAVcast-Pro:s webbgränssnitt, i samma ordning som appens sidofält. Varje sida berättar vad skärmen är till för, hur du ställer in den och listar varje inställning med sitt standardvärde. Ny på UAVcast-Pro? Börja med [snabbstarten](../get-started/quick-start.mdx).
+
+## Drift {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Översikt" description="Flygkontrollens, GPS:ens, länkarnas, videons och strömmens hälsa i en blick." />
+  <Card href="/uavcast-pro/data-streams/" title="Dataströmmar" description="Egna livepaneler för valfritt MAVLink- eller sensorvärde." />
+  <Card href="/uavcast-pro/flight-controller/" title="Flygkontroller" description="USB- eller UART-länk med automatisk identifiering av port och baudhastighet, NTRIP/RTK och injektorer." />
+  <Card href="/uavcast-pro/flight-map/" title="Flygkarta" description="Livekarta, cockpit-HUD, armering och avarmering, flygläge, uppdrag, radio, inspektör och logganalys." />
+  <Card href="/uavcast-pro/ground-stations/" title="Markstationer och video" description="Mål, med steg-för-steg-guider för Mission Planner, QGroundControl, GStreamer, Android och VLC." />
+</CardGrid>
+
+## Anslutning {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="HiLink- och vanliga 4G/LTE-modem med automatisk APN." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Virtuellt privat nätverk" description="Fleet Manager-VPN:et, eller ditt eget Tailscale- eller ZeroTier-nätverk." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dynamisk DNS" description="Håll ett värdnamn pekat mot drönarens publika IP-adress." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Nätverk" description="Gränssnitt och prioritet mellan Wi-Fi och modem." />
+</CardGrid>
+
+## Media {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Kamerainställningar" description="CSI- och USB-kameror, upplösning, bitrate och H.264 med låg latens över UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Två kameror" description="Kamerabyte via RC-kanal eller dubbel ström." />
+  <Card href="/uavcast-pro/camera/audio/" title="Ljud" description="Mikrofonljud i förhandsvisningen och till markstationer." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Inspelningar" description="Inspelning av video och telemetri på drönaren, med flyggranskning." />
+</CardGrid>
+
+## Hantering {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Flotthantering" description="Parkoppla drönaren med UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Användare" description="Adminkonto och användare med endast läsning." />
+  <Card href="/uavcast-pro/application-settings/" title="Applikation" description="Port, språk, loggar för support, säkerhetskopiering och återställning av databasen." />
+</CardGrid>
+
+## Portar i korthet {#ports-at-a-glance}
+
+| Port | Riktning | Används till |
+|---|---|---|
+| TCP 80 | Webbläsare → drönare | Webbgränssnitt (kan ändras) och HTTP-injektorer |
+| UDP 14550 | Drönare → markstation | MAVLink-telemetri (per mål, kan ändras) |
+| UDP 5600 | Drönare → markstation | Video, kamera 1 (per mål, kan ändras) |
+| UDP 5601 | Drönare → markstation | Video, kamera 2 vid dubbel ström (Videoport + 1 som standard) |
+| UDP 5602 | Drönare → markstation | Ljud (Videoport + 2) |
+| TCP 8889, UDP 8189 | Webbläsare → drönare | Live-förhandsvisning (WebRTC-signalering och media) |
+| TCP 8883 | Drönare → Fleet Manager | Anslutning till Fleet Manager (MQTT över TLS) |
+| TCP 2101 | Drönare → NTRIP-caster | RTK-korrigeringar (casterns port) |
+| UDP 14600 | Sensor → drönare | UDP-injektor (standard, kan ändras) |

@@ -1,0 +1,194 @@
+---
+title: "Ovládanie agentmi (MCP) v MavCraft GCS: AI agenti lietajú so simulátormi cez MCP a každý príkaz sa kontroluje"
+description: "Ako funguje ovládanie agentmi v MavCraft GCS: plugin Agent MCP, lokálny server MCP pre Claude Code, Claude Desktop a ďalších AI agentov, nastavenie Claude Desktop, možnosť HTTP a bearer token, typované akcie namiesto surového MAVLinku, brána príkazov, plány so zmluvami, schvaľovanie a prečo sa v tejto alfa verzii dajú ovládať iba simulátory."
+sidebar_position: 2
+sidebar_label: "Ovládanie agentmi (MCP)"
+---
+
+# Ovládanie agentmi (MCP)
+
+Ovládanie agentmi umožní AI agentovi vo vašom počítači, napríklad **Claude Code** alebo **Claude Desktop**, vidieť vaše vozidlá a lietať nimi cez MavCraft GCS. Používa **Model Context Protocol (MCP)**, takže ho môže použiť ktorýkoľvek klient MCP.
+
+Ovládanie agentmi zabezpečuje plugin **Agent MCP** (`com.uavmatrix.agent-mcp`), oficiálny doplnok v sekcii **Od UAVmatrix** na stránke [Doplnky](./index.mdx). Je to doplnok s plným prístupom: malý program, ktorý beží vedľa MavCraftu, spúšťa server MCP na tomto počítači a k MavCraftu sa dostane iba cez API hostiteľa doplnkov. Každý letový príkaz, ktorý odovzdá ďalej, prejde tou istou bránou príkazov a supervízorom ako pri každom inom lietajúcom doplnku. Odstránenie alebo vypnutie pluginu zastaví jeho server a každú úlohu, ktorú spustil. Nesie červený štítok **Lieta dronom**; pozri [Lieta dronom](./index.mdx#flies-the-drone).
+
+Ovládanie agentmi môže v tejto alfa verzii ovládať iba **simulátory** (vstavaný simulátor, ArduPilot SITL, PX4 SITL so SIH alebo Gazebo). PX4 sa považuje za simulátor, iba keď je jeho simulácia zapnutá, nie preto, že doska má simulátor vstavaný. Skutočné vozidlo sa odmietne, nech povolíte čokoľvek.
+
+:::info Kedysi bol zabudovaný
+Staršie verzie MavCraftu mali Agent MCP zabudovaný priamo v aplikácii a jeho nastavenia boli v **Aplikácia** › **Ovládanie agentmi (MCP)**. Teraz je to plugin z katalógu. Pri prvom spustení novej verzie to MavCraft jedenkrát oznámi a povie, kam sa presunul. Vaše limity sa zachovajú ako **Aplikácia** › **Doplnky** › **Limity pre pluginy, ktoré lietajú**. Starý port, predvolená úroveň a úrovne pre jednotlivé vozidlá sa neprenesú: port nastavte na stránke pluginu a každý dron znova povoľte v **Prístup k letu**. Klienti nastavení pomocou `mavcraft --mcp-stdio` alebo starého tokenu sa musia nastaviť znova pomocou tlačidiel na kopírovanie na stránke pluginu.
+:::
+
+:::tip Agent nikdy neposiela MAVLink
+Agent môže žiadať iba typované akcie: vzlietnuť, letieť na bod, zmeniť výšku, krúžiť, podržať polohu, vrátiť sa domov, pristáť, spustiť, pozastaviť alebo pokračovať v misii, zmeniť rýchlosť, disarmovať. Nemôže poslať správu MAVLink, zvoliť letový režim ani zapísať parameter a rozhranie hostiteľa na to nemá žiadnu cestu. MavCraft rozhodne, čo každá akcia znamená pre každé vozidlo, skontroluje ju vopred a počas behu ju sleduje.
+:::
+
+Toto je oddelené od [AI asistenta](../ai-assistant.mdx), ktorý vozidlo vôbec neovláda.
+
+## Stručne {#at-a-glance}
+
+| | |
+| --- | --- |
+| **ID doplnku** | `com.uavmatrix.agent-mcp` |
+| **Sekcia** | **Od UAVmatrix**. Zostavený zo zdrojového kódu a podpísaný katalógom doplnkov. |
+| **Lieta dronom** | Áno. Má `flight.command`, preto nesie červený štítok. |
+| **Oprávnenia** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Vozidlá** | Kopter, lietadlo, VTOL, rover a loď, podľa jeho manifestu. V tejto alfa verzii iba simulátory. |
+| **Inštalácia** | **Doplnky** › **Od UAVmatrix** › **Agent MCP** › **Nainštalovať**, potom každý dron povoľte v **Prístup k letu** |
+| **Zdroj** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) v katalógu doplnkov |
+
+Jeho manifest začína takto:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` znamená, že jeho program beží s právami vášho používateľského účtu. Preto je open source a zostavuje ho katalóg, nie je nahraný ručne. Pozri [Doplnky s plným prístupom](/mavcraft/plugins/developers/full-access.mdx).
+
+## Ako to do seba zapadá {#how-it-fits-together}
+
+![Diagram ovládania agentmi: AI agenti sa pripájajú k serveru pluginu Agent MCP na tomto počítači, ktorý posiela požiadavky cez bránu príkazov, supervízor a jadro MavCraftu k simulovaným dronom. Telemetria sa vracia k supervízoru a udalosti sa vracajú agentovi.](/img/mavcraft/agent/architecture.svg)
+
+*Agenti sa k MavCraftu dostanú iba cez server pluginu na tomto počítači a plugin sa k MavCraftu dostane iba cez API hostiteľa. Príkazy idú dole cez bránu, supervízor a jadro k simulátorom. Telemetria sa vracia k supervízoru 20-krát za sekundu. Udalosti a výsledky sa vracajú agentovi, ktorý ich číta pomocou `job_status`.*
+
+## Zapnutie {#turn-it-on}
+
+1. Z ľavého panela otvorte **Doplnky**, vyberte **Agent MCP** v sekcii **Od UAVmatrix** a kliknite na **Nainštalovať**. Súhlaste s jeho oprávneniami a zaškrtnite políčko **Lieta dronom**.
+2. Na stránke pluginu v časti **Prístup k letu** zvoľte pre každý dron, čo smie plugin robiť: **Nie (iba pozerať)**, **Pýtať sa pri každej úlohe** (každá úloha čaká, kým stlačíte **Schváliť**) alebo **Bez pýtania**, a **Ako dlho**: **Táto relácia** alebo **Vždy**. Skutočné drony sa v tejto verzii zobrazujú ako odmietnuté. Zastavenie, návrat domov a pristátie nikdy nečakajú na schválenie.
+3. Stránka zobrazuje **MCP server na http://127.0.0.1:8749/mcp**. Server je dostupný iba z tohto počítača. Ak chcete iný port, zmeňte **Port** v nastaveniach pluginu na tej istej stránke.
+4. Nastavte svoje limity v **Aplikácia** › **Doplnky** › **Limity pre pluginy, ktoré lietajú**: najvyššia výška nad domovom, najväčšia vzdialenosť od domova, najvyššia rýchlosť, najnižšia batéria, najväčší náklon a najdlhšia úloha. Platia pre každý lietajúci doplnok. Plán ich môže sprísniť, nikdy nie uvoľniť.
+
+## Pripojenie Claude Code alebo Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Klienti, ktorí spúšťajú proces, používajú stdio most pluginu. Most preposiela každú požiadavku bežiacemu serveru pluginu, takže **najprv spustite MavCraft**, s zapnutým pluginom.
+
+- **Claude Code**: na stránke pluginu kliknite na **Príkaz pre Claude Code** a vložte ho do terminálu. Spustí `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** a ďalší stdio klienti: kliknite na **Konfigurácia klienta (stdio)** a pridajte ho do konfigurácie klienta (pre Claude Desktop je to `claude_desktop_config.json`). Má tento tvar, s doplnenými presnými cestami:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Program sa skopíruje sám do svojho dátového priečinka, takže táto cesta zostane rovnaká aj pri aktualizácii pluginu. Dátový priečinok pluginu je `plugins/data/com.uavmatrix.agent-mcp` v dátovom priečinku aplikácie MavCraft (v systéme Windows v `%APPDATA%\com.uavmatrix.oxide\`). Po zmene konfigurácie reštartujte klienta.
+
+## Pripojenie HTTP klienta {#connect-an-http-client}
+
+Klienti, ktorí sa pripájajú na URL, používajú možnosť HTTP. Server počúva na `http://127.0.0.1:8749/mcp` (alebo na porte, ktorý ste nastavili) a každá požiadavka musí niesť bearer token.
+
+1. Otvorte stránku pluginu Agent MCP so zapnutým pluginom.
+2. Kliknite na **Konfigurácia klienta (HTTP)**. Skopíruje sa blok JSON s URL a tokenom. Token sa na stránke nikdy nezobrazuje, takže ho skopírujte priamo do klienta.
+3. Vložte ho do nastavení MCP klienta. Má tento tvar, s vaším tokenom namiesto zástupného znaku:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Token sa vytvorí pri prvom spustení pluginu a uloží sa spolu s portom do súboru `server.json` v dátovom priečinku pluginu. Čítať ho môže iba váš používateľ. Ak chcete nový token, vypnite plugin, zmažte `server.json` a plugin znova zapnite. Server potom prijíma iba nový token, takže aktualizujte každého klienta.
+
+Token nezverejňujte. Každý, kto ho má a dosiahne `127.0.0.1` z tohto počítača, môže žiadať akcie, ktoré ste povolili v časti Prístup k letu.
+
+Keď sa pripojíte, opýtajte sa agenta niečo podobné: „Vzleť so simulátorom do výšky 20 m, preleť 50 m na východ, krúž okolo veže s polomerom 30 m jednu minútu a vráť ho domov.“
+
+## Bezpečnostný model {#security-model}
+
+Medzi agentom a vozidlom stojí šesť vrstiev. Každá kontroluje sama za seba a zlyhanie v ktorejkoľvek vrstve akciu zastaví.
+
+![Šesť vnorených vrstiev zvonka dnu: nedôveryhodný AI agent, iba lokálny prístup, brána príkazov (ktorá kontroluje úroveň každého vozidla), supervízor, bezpečnosť príkazov MavCraftu a podpisovanie, a v strede autopilot so svojím vlastným geofence, failsafe a kontrolami pred armovaním.](/img/mavcraft/agent/security-layers.svg)
+
+*Vonkajšie vrstvy sú najmenej dôveryhodné. Agent sa považuje za nedôveryhodný, takže vrstvy vnútri nezávisia od toho, čo hovorí. V tejto verzii sa ovládajú iba simulátory: skutočné drony sa odmietnu.*
+
+- **Iba lokálne.** Server počúva na `127.0.0.1`. Nedá sa dosiahnuť z iného počítača ani zo siete.
+- **Bearer token.** Každá požiadavka musí niesť `Authorization: Bearer <token>`. Požiadavka bez správneho tokenu dostane `401`. Token sa porovnáva tak, aby sa neprezradilo, koľko z neho sedelo.
+- **Kontrola hostiteľa.** Hlavička `Host` musí uvádzať loopback adresu a port tohto servera (`127.0.0.1`, `localhost` alebo `[::1]`, s portom). Čokoľvek iné dostane `403`. Tým sa blokujú útoky DNS rebinding z webovej stránky.
+- **Kontrola pôvodu.** Požiadavka bez hlavičky `Origin`, napríklad z desktopového klienta, je povolená. Požiadavka z prehliadača musí pochádzať z loopback pôvodu. Každá iná stránka dostane `403`.
+- **Iba cesta MCP.** Server odpovedá iba na `/mcp` a nikde inde.
+- **Súbor s tokenom.** `server.json` je v dátovom priečinku pluginu, v systémoch podobných Unixu ho číta iba váš používateľ. V systéme Windows je v priečinku s údajmi aplikácií vášho používateľa.
+- **Zapínanie.** Server beží iba vtedy, keď je plugin Agent MCP zapnutý. Vypnutie, odstránenie, stlačenie **Všetky doplnky vypnuté** alebo zatvorenie MavCraftu zastaví server a každú bežiacu úlohu; vozidlá podržia polohu.
+- **Prístup k letu pre každý dron.** Každý dron má vlastné povolenie v **Prístup k letu** na stránke pluginu: **Nie (iba pozerať)**, **Pýtať sa pri každej úlohe** alebo **Bez pýtania**, pre túto reláciu alebo natrvalo. Bez povolenia plugin dron vidí, ale nemôže ním ovládať. Brána prečíta povolenie skôr, než prijme ktorýkoľvek príkaz pre tento dron, a **Odobrať** zastaví jeho bežiacu úlohu (dron podrží polohu).
+- **Iba simulátory.** Skutočné vozidlo sa v tejto verzii odmietne, nech je úroveň akákoľvek. Odmietne sa aj vozidlo, ktoré ešte nebolo potvrdené ako simulátor.
+- **Žiadny surový MAVLink.** Server ponúka iba typované akcie. Pozri bránu príkazov nižšie.
+- **Auditný záznam.** Každý spustený plán vrátane odmietnutých a jednotlivých akcií, každý odoslaný príkaz, každé schválenie, prerušenie a udalosť zmluvy a koniec každej úlohy sa zapisuje do `plugin-flight-audit.jsonl` v priečinku záznamov MavCraftu s ID pluginu. Iba čítacie dopyty a kontroly plánu, ktoré nič nespúšťajú, napríklad výpis vozidiel, čítanie stavu úlohy alebo overenie plánu, sa nezapisujú.
+
+**Plánované, zatiaľ nevytvorené:** digitálny dvojník, atlas schopností, úroveň *navrhovať* medzi Nie (iba pozerať) a Pýtať sa pri každej úlohe pre každý dron, heartbeat prítomnosti operátora a ovládanie dosiek INAV. Žiadna z nich nie je v tejto verzii, takže žiadna nie je súčasťou vrstiev vyššie.
+
+Potom sa opýtajte agenta, napríklad: „Vzleť so simulátorom do výšky 20 m, preleť 50 m na východ, krúž okolo veže s polomerom 30 m jednu minútu a vráť ho domov.“
+
+## Ako sa príkaz kontroluje {#how-a-command-is-checked}
+
+Každá akcia prejde rovnakou bránou v tomto poradí, skôr než sa čokoľvek odošle:
+
+1. **Ktoré vozidlo**: názov alebo ID zodpovedá presne jednému vozidlu, ktoré agent smie vidieť.
+2. **Vaše povolenie**: plugin je zapnutý, jeho Prístup k letu pre vozidlo povoľuje príkazy, ide o simulátor, MavCraft nie je v režime iba na pozeranie ani neprehráva záznam a žiadna iná úloha nedrží vozidlo.
+3. **Čo vozidlo dokáže**: vlastná tabuľka príkazov podľa jeho firmvéru, rámu a typu VTOL. Rover nemôže vzlietnuť; lietadlo nemôže zostať na mieste, pokiaľ nie je QuadPlane.
+4. **Overený postup**: akcia je overená v simulácii na tomto firmvéri, ráme a verzii (pozri nižšie). Ostatné verzie dostanú iba podržanie polohy, návrat, pristátie a disarmovanie.
+5. **Stav vozidla**: čerstvé spojenie, 3D určenie polohy a domovská poloha pre všetko, čo sa hýbe, letí alebo stojí na zemi podľa toho, čo akcia vyžaduje, a dostatok batérie. Kopter alebo lietadlo sa armuje iba vzletom; rover sa armuje počas cesty príkazom na let na bod.
+6. **Vaše limity**: výška, vzdialenosť od domova, rýchlosť a veľkosť kruhu sú v rámci vašich limitov a limitov plánu.
+
+Odmietnutie sa vráti agentovi s dôvodom, aby mohol plán opraviť.
+
+![Diagram šiestich kontrol v poradí: ktoré vozidlo, vaše povolenie, čo vozidlo dokáže, overený postup, stav vozidla a vaše limity. Každá kontrola, ktorá zlyhá, odmietne požiadavku s kódom.](/img/mavcraft/agent/gate.svg)
+
+*Požiadavka sa zastaví pri prvej kontrole, ktorú nesplní, a dôvod sa vráti agentovi. Požiadavka, ktorá prejde všetkými šiestimi, sa stane jedným príkazom pre jedno vozidlo, ktorý potom supervízor sleduje.*
+
+## Plány, zmluvy a supervízor {#plans-contracts-and-the-supervisor}
+
+Agent pošle **plán**: vozidlá, kroky a pri každom kroku, čo sa musí stať dokedy (**expect**, napríklad „vo výške 20 m do 40 s“) a čo sa nesmie stať nikdy (**never**, napríklad „náklon nad 35°“). Ak agent tieto očakávania vynechá, MavCraft doplní rozumné, a vaše limity platia vždy.
+
+Počas behu úlohy MavCraft kontroluje každú zmluvu dvadsaťkrát za sekundu, od chvíle, keď vozidlo prijme príkaz. Vaše limity sa sledujú od chvíle, keď sa príkaz odošle. Keď sa zmluva poruší, koná sám podľa **rebríka prerušenia**: najprv podrží polohu, potom, ak problém pretrváva, sa vráti domov, a nakoniec pristane. Nízka batéria začína návratom domov. Po návrate domov kvôli problému so sklonom alebo stúpaním pristane vozidlo, ak je stále mimo zmluvy; pri akomkoľvek inom probléme úloha odovzdá návrat domov vlastnému RTL autopilota a vozidlo uvoľní. Príkaz, na ktorý vozidlo nikdy neodpovie, sa rieši rovnako, pretože mohol k vozidlu aj tak dorazit. Každý krok vidíte na karte úlohy.
+
+Spustená misia sa sleduje až do konca (misia doletená do cieľa, alebo vozidlo pristálo a bolo disarmované), a vaše limity platia počas celej doby. Návrat domov kopteru sa sleduje, kým nepristane, a návrat roveru, kým nedorazí domov; návrat lietadla končí krúžením nad domovom, takže plán po ňom nemôže lietadlo disarmovať. Zmena limitu v nastaveniach sa hneď uplatní na bežiace úlohy a odobratie Prístupu k letu pre dron zastaví jeho úlohu.
+
+**Vy máte vždy prednosť.** Ak vy (alebo vlastný failsafe vozidla) zmeníte, čo vozidlo robí, úloha ho uvoľní a neodošle nič ďalšie, a to aj uprostred rebríka prerušenia alebo medzi dvoma krokmi. Ak sa spojenie stratí, rozhoduje vlastný failsafe vozidla.
+
+![Diagram stavov supervízora pre jedno vozidlo: Armovanie, Vydávanie príkazov, Sledovanie a Dokončené, s prevzatím pilotom, ktoré vozidlo uvoľní úlohou, rebríkom prerušenia podržať, návrat domov a pristátie, a výsledkami Podržané, Prepísané a Stratené.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Cesta jedného vozidla úlohou. Režim, ktorý nie je v režimoch úlohy, napríklad STABILIZE, MANUAL alebo POSCTL, sa považuje za prevzatie pilotom: úloha vozidlo uvoľní a pilot má vždy prednosť.*
+
+## Úlohy na hornom paneli {#jobs-in-the-top-bar}
+
+Kým má plugin úlohu, na hornom paneli sa zobrazí štítok, napríklad **Agent MCP lieta s DF3**. Úloha, ktorá čaká na vás, sa sama otvorí na karte: prečítajte si kroky a stlačte **Schváliť** alebo **Zamietnuť**. Úloha, ktorá nie je schválená do 2 minút, expiruje. Bežiaca úloha má **Zastaviť** (vozidlo podrží polohu); **Zastaviť všetko** zastaví každú úlohu. Vypnutie pluginu zastaví aj každú úlohu.
+
+Každý plán, schválenie, príkaz a zastavenie sa zapisuje do `plugin-flight-audit.jsonl` v priečinku záznamov MavCraftu.
+
+## Overené postupy {#proven-recipes}
+
+| Vozidlo | Verzie | Akcie |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | všetkých dvanásť |
+| ArduPlane | 4.6, 4.7 | vzlet, let na bod, zmena výšky, zmena rýchlosti, podržanie polohy, návrat domov |
+| ArduPlane QuadPlane | 4.6, 4.7 | vzlet, let na bod, podržanie polohy, návrat domov, pristátie, disarmovanie |
+| ArduRover | 4.6, 4.7 | let na bod, zmena rýchlosti, podržanie polohy, návrat domov, disarmovanie |
+| PX4 multicopter | 1.16, 1.18 | vzlet, let na bod, zmena výšky, kruženie, podržanie polohy, návrat domov, pristátie, disarmovanie |
+
+Každý riadok sa pred zverejnením celý preletí na simulátore v testovacej sade MavCraftu. Klasické vrtuľníky ArduCopter riadok nepokrýva. Podržanie polohy, návrat domov, pristátie a disarmovanie fungujú na každom vozidle, ktoré ich má.
+
+## Dobré vedieť {#good-to-know}
+
+- Let na bod a kruženie berú jedno vozidlo na plán. Naraz jedna úloha na jedno vozidlo.
+- Limity výšky a kontroly platia iba pre kopter a lietadlá. Lietadlá sa môžu naklopiť aspoň o 75°, skôr než ich kontrola náklonu zastaví.
+- Názvy vozidiel a správy sa k agentovi dostávajú ako dáta. MavCraft agentovi povie, aby podľa nich nepostupoval.
+- Limity používajú metre, m/s a percentá.
+- Dosky INAV a Betaflight sa čítajú cez MSP, neovládajú sa: nie sú simulátory, takže brána odmietne každú požiadavku agenta na nich.

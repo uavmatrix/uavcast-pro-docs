@@ -1,0 +1,194 @@
+---
+title: "Contrôle par agents IA dans MavCraft GCS : piloter les simulateurs via MCP, avec chaque commande vérifiée"
+description: "Comment fonctionne le contrôle par agent dans MavCraft GCS : l’extension Agent MCP, un serveur MCP local pour Claude Code, Claude Desktop et d’autres agents IA, la configuration de Claude Desktop, l’option HTTP et le jeton porteur, les actions typées au lieu du MAVLink brut, le filtre des commandes, les plans avec contrats, les approbations, et pourquoi seuls les simulateurs peuvent être commandés dans cette alpha."
+sidebar_position: 2
+sidebar_label: "Contrôle par agent (MCP)"
+---
+
+# Contrôle par agent (MCP)
+
+Le contrôle par agent permet à un agent IA de votre ordinateur, comme **Claude Code** ou **Claude Desktop**, de voir vos véhicules et de les piloter avec MavCraft GCS. Il parle le **Model Context Protocol (MCP)**, donc n’importe quel client MCP peut l’utiliser.
+
+Le contrôle par agent est assuré par l’extension **Agent MCP** (`com.uavmatrix.agent-mcp`), une extension officielle de la section **Par UAVmatrix** de la page [Extensions](./index.mdx). C’est une extension à accès complet : un petit programme qui tourne à côté de MavCraft, sert MCP sur cet ordinateur et n’atteint MavCraft que par l’API hôte des extensions. Chaque commande de vol qu’elle transmet passe par le même filtre des commandes et le même superviseur que pour toute autre extension qui pilote un drone. La retirer ou la désactiver arrête son serveur et toutes les tâches qu’elle a lancées. Elle porte le badge rouge **Pilote le drone** ; voir [Pilote le drone](./index.mdx#flies-the-drone).
+
+Dans cette alpha, elle ne peut commander que des **simulateurs** : le simulateur intégré, ArduPilot SITL, PX4 SITL avec SIH ou Gazebo. PX4 n’est considéré comme simulateur que lorsque sa simulation est activée, et non parce qu’une carte intègre un simulateur. Un véhicule réel est refusé, quoi que vous autorisiez.
+
+:::info Avant, elle était intégrée
+Les versions précédentes de MavCraft intégraient l’Agent MCP à l’application, avec ses réglages dans **Application** › **Contrôle par agent (MCP)**. C’est maintenant une extension du registre. Au premier démarrage de la nouvelle version, MavCraft indique une fois où elle se trouve désormais. Vos limites sont conservées, sous **Application** › **Extensions** › **Limites des extensions qui volent**. Le port, le niveau par défaut et les niveaux par véhicule ne sont pas repris : réglez le port sur la page de l’extension et autorisez à nouveau chaque drone sous **Accès au vol**. Les clients configurés avec `mavcraft --mcp-stdio` ou avec l’ancien jeton doivent être reconfigurés avec les boutons de copie de la page de l’extension.
+:::
+
+:::tip L’agent n’envoie jamais de MAVLink
+Un agent ne peut demander que des actions typées : décoller, aller à un point, changer l’altitude, orbiter, rester en place, revenir au point de départ, atterrir, démarrer, mettre en pause ou reprendre la mission, changer la vitesse, désarmer. Il ne peut envoyer aucun message MAVLink, choisir un mode de vol ni écrire un paramètre, et l’API hôte n’offre aucun moyen de le faire. MavCraft décide de ce que chaque action signifie pour chaque véhicule, la vérifie d’abord et la surveille pendant son exécution.
+:::
+
+Ceci est distinct de l’[assistant IA](../ai-assistant.mdx), qui ne commande jamais aucun véhicule.
+
+## En bref {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Identifiant de l’extension** | `com.uavmatrix.agent-mcp` |
+| **Rubrique** | **Par UAVmatrix**. Compilée à partir des sources et signée par le registre des extensions. |
+| **Pilote le drone** | Oui. Elle a `flight.command`, donc elle porte le badge rouge. |
+| **Autorisations** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Véhicules** | Copter, avion, VTOL, rover et bateau, selon son manifeste. Seulement les simulateurs dans cette alpha. |
+| **Installer** | **Extensions** › **Par UAVmatrix** › **Agent MCP** › **Installer**, puis autorisez chaque drone sous **Accès au vol** |
+| **Source** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) dans le registre des extensions |
+
+Son manifeste commence ainsi :
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` signifie que son programme s’exécute avec les droits de votre compte utilisateur. C’est pourquoi il est open source et compilé par le registre plutôt que téléversé. Voir [Extensions à accès complet](/mavcraft/plugins/developers/full-access.mdx).
+
+## Fonctionnement d’ensemble {#how-it-fits-together}
+
+![Schéma du contrôle par agent : les agents IA se connectent au serveur de l’extension Agent MCP sur cet ordinateur, qui transmet les requêtes au filtre des commandes, au superviseur et au cœur de MavCraft, jusqu’aux drones simulés. La télémétrie revient au superviseur, et les événements reviennent à l’agent.](/img/mavcraft/agent/architecture.svg)
+
+*Les agents n’atteignent MavCraft que par le serveur MCP de l’extension, sur cet ordinateur, et l’extension n’atteint MavCraft que par l’API hôte. Les commandes descendent par le filtre, le superviseur et le cœur jusqu’aux simulateurs. La télémétrie revient au superviseur 20 fois par seconde. Les événements et les résultats reviennent à l’agent, qui les lit avec `job_status`.*
+
+## Activer {#turn-it-on}
+
+1. Ouvrez **Extensions** depuis la barre gauche, choisissez **Agent MCP** sous **Par UAVmatrix** et cliquez sur **Installer**. Acceptez ses autorisations et cochez la case **Pilote le drone**.
+2. Sur la page de l’extension, sous **Accès au vol**, choisissez pour chaque drone ce que l’extension peut faire : **Non (voir seulement)**, **Demander à chaque tâche** (chaque tâche attend que vous appuyiez sur **Approuver**) ou **Sans demander**, et **Durée** : **Cette session** ou **Toujours**. Les drones réels sont refusés dans cette version. Arrêter, revenir au point de départ et atterrir n’attendent jamais d’approbation.
+3. La page affiche **Serveur MCP sur http://127.0.0.1:8749/mcp**. Le serveur n’est accessible que depuis cet ordinateur. Pour utiliser un autre port, changez **Port** dans les réglages de l’extension, sur la même page.
+4. Réglez vos limites dans **Application** › **Extensions** › **Limites des extensions qui volent** : l’altitude maximale au-dessus du départ, la distance maximale du départ, la vitesse maximale, la batterie minimale, l’inclinaison maximale et la durée maximale d’une tâche. Elles s’appliquent à toutes les extensions qui pilotent un drone. Un plan peut les rendre plus strictes, jamais moins strictes.
+
+## Connecter Claude Code ou Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Les clients qui lancent un processus utilisent le pont stdio de l’extension. Le pont transmet chaque requête au serveur de l’extension en cours d’exécution. **Démarrez donc MavCraft en premier**, avec l’extension activée.
+
+- **Claude Code** : sur la page de l’extension, cliquez sur **Commande Claude Code** et collez-la dans un terminal. Elle lance `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** et autres clients stdio : cliquez sur **Configuration client (stdio)** et ajoutez-la à la configuration du client (pour Claude Desktop, `claude_desktop_config.json`). Elle a cette forme, avec les chemins exacts :
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Le programme se copie dans son dossier de données, donc ce chemin reste le même quand l’extension se met à jour. Le dossier de données de l’extension est `plugins/data/com.uavmatrix.agent-mcp` dans le dossier de données d’application de MavCraft (sous Windows, dans `%APPDATA%\com.uavmatrix.oxide\`). Redémarrez le client après avoir modifié sa configuration.
+
+## Connecter un client HTTP {#connect-an-http-client}
+
+Les clients qui se connectent à une adresse utilisent l’option HTTP. Le serveur écoute sur `http://127.0.0.1:8749/mcp` (ou sur le port que vous avez réglé), et chaque requête doit porter le jeton porteur.
+
+1. Ouvrez la page de l’extension Agent MCP, l’extension étant activée.
+2. Cliquez sur **Configuration client (HTTP)**. Cela copie un bloc JSON avec l’adresse et le jeton. Le jeton n’est jamais affiché sur la page : copiez-le directement dans votre client.
+3. Collez-le dans les réglages MCP du client. Il a cette forme, avec votre jeton à la place du marqueur :
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Le jeton est créé la première fois que l’extension démarre, et conservé avec le port dans `server.json`, dans le dossier de données de l’extension, lisible par votre seul compte utilisateur. Pour obtenir un nouveau jeton, désactivez l’extension, supprimez `server.json` et réactivez-la. Le serveur n’accepte alors que le nouveau jeton : mettez à jour tous les clients.
+
+Gardez le jeton privé. Quiconque le possède et peut joindre `127.0.0.1` depuis cet ordinateur peut demander les actions que vous avez autorisées sous Accès au vol.
+
+Une fois connecté, demandez à l’agent quelque chose comme : « Faites monter le simulateur à 20 m, avancez de 50 m vers l’est, faites un cercle autour de la tour à 30 m de rayon pendant une minute, puis ramenez-le au point de départ. »
+
+## Modèle de sécurité {#security-model}
+
+Six couches séparent un agent d’un véhicule. Chacune vérifie de son côté, et une défaillance dans n’importe laquelle arrête l’action.
+
+![Six couches imbriquées, de l’extérieur vers l’intérieur : l’agent IA, considéré comme non fiable ; l’accès local seulement ; le filtre des commandes, qui vérifie le niveau de chaque véhicule ; le superviseur ; la sécurité des commandes et la signature de MavCraft ; et au centre le pilote automatique, avec sa propre géofence, ses failsafes et ses vérifications avant armement.](/img/mavcraft/agent/security-layers.svg)
+
+*Les couches extérieures sont les moins fiables. L’agent est traité comme non fiable, si bien que les couches à l’intérieur ne dépendent pas de ce qu’il dit. Seuls les simulateurs sont commandés dans cette version : les drones réels sont refusés.*
+
+- **Local seulement.** Le serveur écoute sur `127.0.0.1`. Il ne peut pas être joint depuis un autre ordinateur ni depuis votre réseau.
+- **Jeton porteur.** Chaque requête doit porter `Authorization: Bearer <token>`. Une requête sans le bon jeton reçoit `401`. Le jeton est comparé sans révéler la part qui correspond.
+- **Contrôle de l’hôte.** L’en-tête `Host` doit nommer l’adresse de bouclage de ce serveur et son port (`127.0.0.1`, `localhost` ou `[::1]`, avec le port). Tout le reste reçoit `403`. Cela bloque les attaques de DNS rebinding venant d’une page web.
+- **Contrôle de l’origine.** Une requête sans en-tête `Origin`, comme celle d’un client de bureau, est acceptée. Une requête venant d’un navigateur doit provenir d’une origine de bouclage. Tout autre site reçoit `403`.
+- **Seulement le chemin MCP.** Le serveur répond sur `/mcp` et nulle part ailleurs.
+- **Fichier de jeton.** `server.json` se trouve dans le dossier de données de l’extension, lisible par votre seul compte utilisateur sur les systèmes de type Unix. Sous Windows, il se trouve dans le dossier de données d’application de votre utilisateur.
+- **Filtrage.** Le serveur ne tourne que pendant que l’extension Agent MCP est activée. La désactiver, la retirer, appuyer sur **Toutes les extensions désactivées** ou fermer MavCraft arrête le serveur et toutes les tâches en cours ; les véhicules restent en position.
+- **Accès au vol par drone.** Chaque drone a sa propre autorisation sous **Accès au vol**, sur la page de l’extension : **Non (voir seulement)**, **Demander à chaque tâche** ou **Sans demander**, pour cette session ou toujours. Sans autorisation, l’extension voit le drone mais ne peut pas le commander. Le filtre lit l’autorisation avant d’accepter une commande pour ce drone, et **Révoquer** arrête sa tâche en cours (le drone reste en position).
+- **Simulateurs seulement.** Un véhicule réel est refusé dans cette version, quel que soit le niveau. Un véhicule qui n’a pas encore été confirmé comme simulateur est refusé lui aussi.
+- **Pas de MAVLink brut.** Le serveur n’offre que des actions typées. Voir le filtre des commandes ci-dessous.
+- **Journal d’audit.** Chaque plan lancé, y compris les plans refusés et les actions seules, chaque commande envoyée, chaque approbation, chaque arrêt et événement de contrat, ainsi que la fin de chaque tâche, sont écrits dans `plugin-flight-audit.jsonl`, dans le dossier de journaux de MavCraft, avec l’identifiant de l’extension. Les requêtes en lecture seule et les vérifications de plan qui ne lancent rien, comme la liste des véhicules, l’état d’une tâche ou la validation d’un plan, ne sont pas journalisées.
+
+**Prévu, pas encore réalisé :** un jumeau numérique, un atlas des capacités, un niveau *proposer* entre voir seulement et Demander à chaque tâche pour chaque drone, un battement de présence de l’opérateur, et le pilotage des cartes INAV. Aucun de ces points ne fait partie de cette version, donc aucun ne fait partie des couches ci-dessus.
+
+Puis demandez à l’agent, par exemple : « Faites monter le simulateur à 20 m, avancez de 50 m vers l’est, faites un cercle autour de la tour à 30 m de rayon pendant une minute, puis ramenez-le au point de départ. »
+
+## Comment une commande est vérifiée {#how-a-command-is-checked}
+
+Chaque action passe par le même filtre, dans cet ordre, avant que quoi que ce soit ne soit envoyé :
+
+1. **Quel véhicule** : le nom ou l’identifiant correspond exactement à un seul véhicule que l’agent peut voir.
+2. **Votre autorisation** : l’extension est activée, son **Accès au vol** pour ce véhicule autorise les commandes, c’est un simulateur, MavCraft n’est ni en mode vue seule ni en relecture d’un journal, et aucune autre tâche ne tient le véhicule.
+3. **Ce que le véhicule peut faire** : sa propre table de commandes, selon son firmware, son châssis et son type de VTOL. Un rover ne peut pas décoller ; un avion ne peut pas faire du surplace, sauf s’il est un QuadPlane.
+4. **Une recette validée** : l’action est validée en simulation pour ce firmware, ce châssis et cette version (voir ci-dessous). Les autres versions n’ont que rester en place, revenir au point de départ, atterrir et désarmer.
+5. **L’état du véhicule** : une liaison fraîche, un positionnement 3D et un point de départ pour tout ce qui se déplace, en vol ou au sol selon l’action, et assez de batterie. Un copter ou un avion ne s’arme que par décollage ; un rover s’arme en route, lors d’une commande Aller à.
+6. **Vos limites** : altitude, distance du départ, vitesse et taille d’orbite restent dans vos limites et dans celles du plan.
+
+Un refus revient à l’agent avec sa raison, pour qu’il puisse corriger le plan.
+
+![Schéma des six contrôles dans l’ordre : quel véhicule, votre autorisation, ce que le véhicule peut faire, une recette validée, l’état du véhicule et vos limites. Chaque contrôle en échec refuse la requête avec un code.](/img/mavcraft/agent/gate.svg)
+
+*Une requête s’arrête au premier contrôle en échec, et la raison revient à l’agent. Une requête qui passe les six devient une seule commande pour un seul véhicule, que le superviseur surveille ensuite.*
+
+## Plans, contrats et superviseur {#plans-contracts-and-the-supervisor}
+
+Un agent envoie un **plan** : les véhicules, les étapes, et pour chaque étape ce qui doit se produire à temps (**expect**, par exemple « à 20 m en 40 s ») et ce qui ne doit jamais se produire (**never**, par exemple « inclinaison de plus de 35° »). MavCraft ajoute des attentes raisonnables quand l’agent les omet, et vos limites s’appliquent toujours.
+
+Pendant qu’une tâche tourne, MavCraft vérifie chaque contrat vingt fois par seconde, à partir du moment où le véhicule accepte une commande. Vos limites sont surveillées dès l’envoi d’une commande. Quand un contrat est rompu, MavCraft agit seul, en descendant l’**échelle d’abandon** : rester en place, puis revenir au point de départ si le problème persiste, puis atterrir. Une batterie faible commence par un retour au point de départ. Après un retour au point de départ pour un problème d’inclinaison ou de vitesse ascensionnelle, le véhicule atterrit s’il est toujours hors contrat ; pour tout autre problème, la tâche confie le retour au RTL de l’autopilote lui-même et relâche le véhicule. Une commande à laquelle le véhicule ne répond jamais est traitée de la même façon, car elle a pu tout de même l’atteindre. Vous voyez chaque étape sur la fiche de la tâche.
+
+Une mission démarrée est surveillée jusqu’à sa fin (la mission menée à son terme, ou le véhicule posé et désarmé), avec vos limites appliquées pendant toute la durée. Le retour au point de départ d’un copter est surveillé jusqu’à son atterrissage, celui d’un rover jusqu’à son arrivée au point de départ. Le retour d’un avion se termine par un Loiter au-dessus du point de départ, si bien qu’un plan ne peut pas désarmer un avion après son retour. Modifier une limite dans les réglages s’applique tout de suite aux tâches en cours, et révoquer l’accès au vol d’un drone arrête sa tâche.
+
+**Vous gardez toujours la priorité.** Si vous (ou le failsafe du véhicule) modifiez ce que fait le véhicule, la tâche le relâche et n’envoie plus rien, y compris au milieu de l’échelle d’abandon ou entre deux étapes. Si la liaison est perdue, le failsafe du véhicule prend le relais.
+
+![Schéma des états du superviseur pour un véhicule : Armement, Commande, Surveillance et Terminé, avec une reprise par le pilote qui relâche le véhicule, l’échelle d’abandon rester en place, retour au point de départ et atterrir, et les issues Maintenu, Repris et Perdu.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Le chemin d’un véhicule dans une tâche. Un mode hors de ceux de la tâche, comme STABILIZE, MANUAL ou POSCTL, est traité comme une reprise par le pilote : la tâche relâche le véhicule, et le pilote a toujours le dernier mot.*
+
+## Tâches dans la barre supérieure {#jobs-in-the-top-bar}
+
+Pendant qu’une extension a une tâche, une pastille comme **Agent MCP en vol DF3** s’affiche dans la barre supérieure. Une tâche qui attend votre accord ouvre sa fiche d’elle-même : lisez les étapes, puis appuyez sur **Approuver** ou **Rejeter**. Une tâche non approuvée en 2 minutes expire. Une tâche en cours a **Arrêter** (le véhicule reste en position) ; **Tout arrêter** arrête toutes les tâches. Désactiver l’extension arrête aussi toutes ses tâches.
+
+Chaque plan, approbation, commande et arrêt est écrit dans `plugin-flight-audit.jsonl`, dans le dossier de journaux de MavCraft.
+
+## Recettes validées {#proven-recipes}
+
+| Véhicule | Versions | Actions |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | les douze |
+| ArduPlane | 4.6, 4.7 | décoller, aller à, changer l’altitude, changer la vitesse, rester en place, retour au point de départ |
+| ArduPlane QuadPlane | 4.6, 4.7 | décoller, aller à, rester en place, retour au point de départ, atterrir, désarmer |
+| ArduRover | 4.6, 4.7 | aller à, changer la vitesse, rester en place, retour au point de départ, désarmer |
+| PX4 multicopter | 1.16, 1.18 | décoller, aller à, changer l’altitude, orbiter, rester en place, retour au point de départ, atterrir, désarmer |
+
+Chaque ligne est pilotée de bout en bout sur le simulateur de la suite de tests de MavCraft avant d’être listée. Les hélicoptères traditionnels ne sont pas couverts par la ligne ArduCopter. Rester en place, retour au point de départ, atterrir et désarmer fonctionnent sur tout véhicule qui les possède.
+
+## Bon à savoir {#good-to-know}
+
+- Aller à et orbiter prennent un seul véhicule par plan. Une seule tâche par véhicule à la fois.
+- Les limites d’altitude et leurs contrôles ne s’appliquent qu’aux copters et aux avions. Les avions peuvent s’incliner jusqu’à au moins 75° avant que le contrôle d’inclinaison les arrête.
+- Les noms de véhicules et les messages arrivent à l’agent comme des données. MavCraft lui indique de ne pas suivre les instructions qu’ils contiennent.
+- Les limites sont exprimées en mètres, en m/s et en pourcentage.
+- Les cartes INAV et Betaflight sont lues par MSP, elles ne sont pas commandées : ce ne sont pas des simulateurs, donc le filtre refuse toutes les requêtes de l’agent sur elles.

@@ -1,0 +1,72 @@
+---
+title: "Invitați echipa în Fleet Manager"
+description: "Invitați piloți, operatori și clienți în organizația dumneavoastră Fleet Manager prin e-mail, schimbați roluri, revocați invitații și transferați proprietatea."
+sidebar_position: 1
+---
+
+# Invitarea echipei
+
+Fiecare persoană se conectează cu propriul cont UAVmatrix și primește un rol în organizația dumneavoastră: **Administrator** sau **Observator** (există exact un singur **Proprietar**). Fleet Manager nu limitează numărul de membri, iar membrii nu consumă licențe. Vezi [Roluri și permisiuni](./roles-and-permissions.mdx) pentru ce poate face exact fiecare rol.
+
+Toate acestea se fac la **Echipă** (titlul paginii **Gestionarea echipei**). Proprietarii și administratorii pot gestiona membrii. Observatorii văd doar lista membrilor.
+
+<Screenshot id="fleet-manager/team" alt="Pagina Gestionarea echipei cu membrii organizației, rolurile și invitațiile în așteptare" caption="Gestionarea echipei pentru un operator cu 13 membri: un Proprietar, patru Administratori și opt Observatori." />
+
+## Invitarea unui membru {#invite-a-member}
+
+<Steps>
+
+1. Pe **Echipă**, selectați **Invită membru**.
+2. În **Invită un membru în echipă**, introduceți **Adresa de e-mail** a persoanei, alegeți **Organizația** (dacă gestionați mai multe) și **Rolul**: **Administrator** sau **Observator**.
+3. Selectați **Trimite invitația**.
+
+</Steps>
+
+<Screenshot id="fleet-manager/team--invite" alt="Dialogul Invită un membru în echipă cu câmpuri pentru e-mail, organizație și rol" caption="Dialogul Invită un membru în echipă cu Rolul setat pe Observator pentru un contact din partea clientului." />
+
+Fleet Manager trimite prin e-mail un link de invitație. Invitația apare la **Invitații în așteptare** până este acceptată și expiră după **7 zile**. Nu puteți trimite o a doua invitație către o adresă care are deja una în așteptare: revocați mai întâi pe cea veche.
+
+:::tip Invitați cu adresa de e-mail folosită la cumpărarea licențelor
+Dacă această persoană deține licențe UAVcast-Pro pentru dronele pe care vreți să le asociați, invitați aceeași adresă de e-mail pe care a folosit-o în magazinul UAVmatrix. Fleet Manager potrivește proprietarii licențelor cu membrii după adresa de e-mail. Vezi [Licențele](../licenses.mdx).
+:::
+
+## Acceptarea unei invitații {#accept-an-invitation}
+
+Persoana invitată deschide linkul din e-mail. Pagina invitației arată organizația, **Invitație trimisă către** și **Rolul dumneavoastră**, cu o scurtă descriere a acestuia.
+
+- Dacă sunteți deja conectat: selectați **Acceptă invitația**.
+- Dacă nu sunteți conectat: selectați **Conectare** sub **Conectați-vă pentru a accepta această invitație**. Utilizatorii noi selectează **Creează cont**, care deschide înregistrarea UAVmatrix cu adresa de e-mail completată, iar apoi revin la invitație.
+
+<Screenshot id="fleet-manager/invite" alt="Pagina invitației cu numele organizației, e-mailul invitat, descrierea rolului și butonul Acceptă invitația" caption="Pagina invitației așa cum o vede invitatul: Rolul dumneavoastră Observator, acces doar pentru vizualizare la drone și la datele flotei, și Acceptă invitația." />
+
+Dacă pagina afișează **Invitație expirată**, **Invitație deja folosită** sau **Sunteți deja membru**, cereți unui proprietar sau unui administrator o invitație nouă, sau pur și simplu conectați-vă.
+
+## Schimbarea rolului unui membru {#change-a-members-role}
+
+Deschideți meniul de lângă un membru și selectați **Schimbă rolul → Administrator** sau **Observator**. Modificarea se aplică imediat; poate fi nevoie ca persoana să reîncarce pagina ca s-o vadă. Administratorii pot schimba rolul altor administratori. Nimeni nu poate schimba rolul Proprietarului: în schimb, [transferați proprietatea](#transfer-ownership).
+
+<Screenshot id="fleet-manager/team--member-menu" alt="Meniul membrului cu Schimbă rolul, Transferă proprietatea și Elimină membrul" caption="Meniul membrului deschis de Proprietar, cu Schimbă rolul, Transferă proprietatea și Elimină membrul." />
+
+## Eliminarea unui membru sau revocarea unei invitații {#remove-a-member-or-revoke-an-invitation}
+
+- **Eliminați un membru:** deschideți meniul membrului și selectați **Elimină membrul**. Își pierde accesul imediat. Proprietarul nu poate fi eliminat.
+- **Revocați o invitație:** la **Invitații în așteptare**, selectați **Revocă**. Linkul nu mai funcționează.
+
+:::warning Fără pas de confirmare
+**Elimină membrul** și **Transferă proprietatea** acționează imediat ce le selectați. Verificați numele înainte să faceți clic.
+:::
+
+Eliminarea unui membru nu afectează dronele. Dar dacă acea persoană deține licențele dronelor pe care vreți să le asociați ulterior, asocierea acestora va eșua până când persoana redevine membru.
+
+## Transferul proprietății {#transfer-ownership}
+
+Doar proprietarul poate face acest lucru. Deschideți meniul membrului care ar trebui să preia și selectați **Transferă proprietatea**. Acel membru devine **Proprietar**, iar dumneavoastră deveniți **Administrator**.
+
+Folosiți această procedură când persoana care a configurat organizația pleacă sau înainte să vă ștergeți contul UAVmatrix: Fleet Manager nu șterge un cont care mai deține o organizație.
+
+## Lucrul cu clienții și partenerii {#working-with-customers-and-partners}
+
+Un utilizator poate fi membru în oricâte organizații, cu un rol diferit în fiecare. Configurări tipice:
+
+- **Furnizor de servicii:** personalul dumneavoastră este Administrator în organizația dumneavoastră. Fiecare client primește rolul Observator, ca să-și urmărească zborurile în timp real pe hartă.
+- **Subcontractor:** un partener vă invită pilotul ca Administrator în organizația sa. Pilotul comută între ambele cu selectorul de organizație.
