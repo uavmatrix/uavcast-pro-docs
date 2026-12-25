@@ -1,0 +1,94 @@
+---
+title: "MavCraft GCS-indstillinger: alle paneler og afsnit forklaret"
+description: "Hvad hvert MavCraft GCS-indstillingspanel gør, med en billedguide til hvert afsnit: køretøj, udgange, preflight, sikkerhed, alarmer, video, Gå live, kort og appindstillinger."
+sidebar_label: "Indstillingspaneler"
+---
+
+# Indstillingspaneler
+
+Indstillinger åbnes i paneler. Køretøjspanelerne sidder på **højre kant** af Fly-visningen, med én fane pr. panel. App-panelerne sidder i **venstre kant**. Hver indstilling er inden for tre klik.
+
+![Køretøjspanelet åbent til højre i Fly-visningen](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Gå live" description="Stream til YouTube, Twitch, Facebook eller en SRT-modtager, trin for trin." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Find en stream, HUD'et over videoen, afkodning og optagelser." />
+  <Card href="/mavcraft/settings/hud-output/" title="HUD-udgang" description="Send videoen med HUD'et til OBS, VLC eller en anden jordstation." />
+  <Card href="/mavcraft/settings/vehicle/" title="Køretøj, udgange og preflight" description="Armering, skift af flyvetilstand, flytning af servoer og relæer samt tjeklisten." />
+  <Card href="/mavcraft/settings/safety/" title="Sikkerhed" description="Hvad køretøjet gør ved lavt batteri eller tabt forbindelse, og geofencen." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Beskeder og advarsler" description="Pop-ups, stemme, advarselsniveauer og dine egne advarselsregler." />
+  <Card href="/mavcraft/settings/map/" title="Kort" description="Kortudbydere, 3D-visningen, offline-kort og API-nøgler." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Kortlag" description="Luftrum, vejr, lufttrafik, etiketter og retningslinjer." />
+  <Card href="/mavcraft/settings/app/" title="App, logs og hjælp" description="Tema, sprog, enheder, opdateringer, flyvelogs og diagnostik." />
+</CardGrid>
+
+## Brug et panel {#using-a-drawer}
+
+- **Åbn** et panel ved at klikke på dets fane. Klik på fanen igen, eller tryk på **Esc**, for at lukke det. Et tryk udenfor et panel, der ikke er fastgjort, lukker det også.
+- **Fastgør** et panel med pin-ikonet, så det forbliver åbent, mens du bruger kortet.
+- **Ændr størrelsen** på et panel ved at trække i dets indre kant. Dobbeltklik på kanten for at nulstille bredden.
+- **Skjul alle** eller **Vis alle** afsnit med de to ikoner øverst i et indstillingspanel.
+- **Læs mere** i et åbent afsnit åbner guiden for det afsnit i din browser.
+- En advarsel i et panel vises øverst i det, med en knap til det panel, der retter den.
+
+:::tip
+Tryk på **Ctrl+K** (**⌘K** på en Mac), og skriv det, du leder efter. Den finder indstillinger ud fra navn og åbner det rette panel og afsnit.
+:::
+
+## Køretøj {#vehicle}
+
+Fanen **Køretøj** er til det køretøj, der er foran dig: armere, lette, vende hjem, lande og skifte flyvetilstand, tjekke dets sundhed og åbne opsætningssiderne. Se [Køretøj](./vehicle.mdx).
+
+## Udgange {#outputs}
+
+Fanen **Udgange** flytter servoer og skifter relæer i hånden, til en griber, et lys eller en kameraudløser. Se [Udgange](./vehicle.mdx#outputs).
+
+## Preflight {#preflight}
+
+Fanen **Preflight** viser tjeklisten før flyvning, med kontroller MavCraft laver for dig, og kontroller du sætter kryds i selv. Se [Preflight](./vehicle.mdx#preflight).
+
+## Sikkerhed {#safety}
+
+Fanen **Sikkerhed** sætter failsafes: hvad køretøjet gør, når batteriet er lavt, radioen eller jordstationen er tabt, eller det når geofencen. Se [Sikkerhed](./safety.mdx).
+
+## Beskeder og advarsler {#messages-and-alerts}
+
+Fanen **Beskeder og advarsler** sætter, hvordan du hører om problemer: pop-ups, stemme, advarselsniveauer og dine egne regler. Se [Beskeder og advarsler](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Fanen **Video** sætter, hvor videoen kommer fra, og hvordan den vises, optages og sendes videre.
+
+- [Video](./video.mdx): kilden, HUD'et over videoen, afkodning og optagelser.
+- [Gå live](./go-live.mdx): stream til YouTube, Twitch, Facebook eller en SRT-modtager.
+- [HUD-udgang](./hud-output.mdx): send videoen med HUD'et til andre programmer.
+
+## Kort {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Kortpanelet med dets afsnit lukket" reverse>
+
+Fanen **Kort** styrer kortet og det, der tegnes på det.
+
+- [Kort](./map.mdx): udbyder, 3D-visning, syntetisk vision, offline-kort, API-nøgler og flisecachen.
+- [Kortlag](./map-overlays.mdx): luftrum, vejr, telemetristrimlen, retningslinjer, etiketter, lufttrafik, planlægningsstandarder og markørinfo-boksen.
+
+</Showcase>
+
+## Status {#status}
+
+Fanen **Status** lister hver live-værdi, køretøjet sender. Sæt en stjerne ved en værdi for at føje den til en gadget med **Hurtige værdier**, eller tilføj den fra selve gadgetten. Se [Gadgets](../gadgets.mdx#quick-values).
+
+## Del {#share}
+
+Fanen **Del** laver et privat, end-to-end krypteret weblink til dette kort og de køretøjer, du vælger. Alle med linket kan se med i en browser, og ingen, der ser med, kan styre noget. Du vælger titlen, køretøjerne, hvad der deles, videokvalitet, hvor længe linket varer, og hvor mange der kan se med.
+
+Se [Delingslink og privatliv](../share.mdx) for, hvordan det virker, og hvad der gemmes, og hvad der ikke gemmes.
+
+## App-paneler {#app-drawers}
+
+Venstre kant rummer app-paneler, der gælder hele appen.
+
+- **Forbindelser:** åbnes fra linkbrikken i topbjælken. Se [Forbindelser](../connections.mdx).
+- **Logs:** flyvelogs på denne computer, med afspilning. Se [Logs](./app.mdx#logs).
+- **App:** tema, sprog, enheder, udvidelser, opdateringer og [AI-assistenten](../ai-assistant.mdx). Se [App](./app.mdx).
+- **Hjælp:** diagnostik til support, links og genveje. Se [Hjælp](./app.mdx#help).

@@ -1,0 +1,130 @@
+---
+title: "Žemėlapio nustatymai MavCraft GCS: teikėjai, 3D, žemėlapiai be interneto ir API raktai"
+description: "Pasirinkite žemėlapio teikėją MavCraft GCS, įjunkite 3D reljefą ir sintetinį matymą, atsisiųskite žemėlapius skraidymui be interneto ir pridėkite Mapbox, Esri, MapTiler ar Google raktus."
+sidebar_position: 7
+sidebar_label: "Žemėlapis"
+---
+
+# Žemėlapis
+
+Skirtukas **Žemėlapis** dešiniajame krašte nustato, kokį žemėlapį matote. Tai, kas piešiama ant jo, žr. [Žemėlapio perdangos](./map-overlays.mdx). Visi nustatymai taikomi visiems žemėlapiams: Skrydis, Planas, 3D ir žemėlapiams atskiruose languose.
+
+## Žemėlapio teikėjas {#map}
+
+<Showcase image="/img/mavcraft/settings/map-base.webp" alt="Skyrius Žemėlapis: teikėjas OpenStreetMap, tipas Gatvė, tamsus žemėlapis išjungtas, aukštis Terrain Tiles ir reljefas aparatui įjungtas">
+
+- **Teikėjas:** OpenStreetMap veikia iš karto. Kai kuriems kitiems reikia rakto. Žr. [API raktai](#api-keys).
+- **Tipas:** gatvės, palydovinis, hibridinis arba reljefo, priklausomai nuo teikėjo.
+- **Tamsus žemėlapis:** naktį lengviau žiūrėti.
+- **Aukštis:** iš kur imami žemės aukščiai. Jie naudojami aukščiui po žymekliu, reljefo profiliui Plane ir 3D rodiniui.
+- **Reljefas aparatui:** siunčia žemės aukščius aparatui, kai jis to paprašo, todėl reljefo sekimo funkcija veikia be reljefo failų jo SD kortelėje.
+
+</Showcase>
+
+| Teikėjas | Apima | Reikia rakto | Atsisiuntimas neprisijungus |
+| --- | --- | --- | --- |
+| OpenStreetMap, OpenTopoMap | Pasaulis | Ne | Ne |
+| Kartverket | Norvegija | Ne | Taip |
+| USGS National Map | JAV | Ne | Taip |
+| Esri, Mapbox, MapTiler | Pasaulis | Taip | Ne, bet peržiūrėtos plytelės lieka talpykloje |
+| VWorld | Pietų Korėja | Taip | Ne |
+| Pasirinktinis plytelių serveris | Pagal pasirinkimą | Priklauso nuo serverio | Jei jūsų serveris leidžia |
+
+## 3D rodinys {#3d-view}
+
+<Showcase image="/img/mavcraft/settings/map-3d.webp" alt="Skyrius 3D rodinys: reljefas iš AWS Terrain Tiles, perdėjimas, pastatai Nėra, OSM pastatai arba Google Photorealistic 3D, ir laukai Cesium ion žetonui bei Google Maps Platform raktui" reverse>
+
+Perjunkite tarp 2D ir 3D mygtuku viršutinėje juostoje. 3D rodinys nemokamas. Jūsų žemėlapis išklojamas ant žemės paviršiaus.
+
+- **Reljefas:** AWS Terrain Tiles raktas nereikalingas, o atsisiųstose srityse veikia ir be interneto.
+- **Perdėjimas:** pakelia kalvas aukščiau, kad žemę būtų lengviau skaityti. Skaičiai lieka tikri.
+- **Pastatai ir 3D paviršius:** paprastiems pastatams reikia nemokamo Cesium ion žetono. Google Photorealistic 3D reikia jūsų Google Maps Platform rakto, o Google už jo naudojimą jums išrašo sąskaitą.
+- **Mano mėnesio Google seansų biudžetas:** MavCraft įspės, kai bus panaudota 80% jo.
+
+Raktai saugomi šio kompiuterio raktinėje.
+
+</Showcase>
+
+Norėdami gauti Cesium ion žetoną, susikurkite paskyrą [ion.cesium.com](https://ion.cesium.com), atverkite **Access Tokens** ir nukopijuokite numatytąjį žetoną.
+
+## Sintetinis matymas {#synthetic-vision}
+
+<Showcase image="/img/mavcraft/settings/map-synth.webp" alt="Skyrius Sintetinis matymas: reljefas už HUD įjungtas, Rodyti reljefo vaizdą, matymo kampas Atitinka HUD, kameros polinkis Fiksuotas, misijos kelias ir kiti aparatai įjungti">
+
+Rodo priekyje esantį reljefą taip, kaip jį mato aparatas.
+
+- **Reljefas už HUD:** naudojamas, kai po HUD nėra vaizdo.
+- **Rodyti reljefo vaizdą:** atveria reljefą lyg tai būtų kamera.
+- **Matymo kampas** ir **Kameros polinkis:** nustatykite juos taip, kaip jūsų tikrosios kameros, kad abu vaizdai sutaptų.
+- **Misijos kelias** ir **Kiti aparatai ir eismas:** piešiami reljefo vaizde.
+
+</Showcase>
+
+Sintetinis matymas yra pagalba, o ne jutiklis. Jame nematyti medžių, kranų ar elektros linijų.
+
+## Žemėlapiai be interneto {#offline-maps}
+
+<Showcase image="/img/mavcraft/settings/map-offline.webp" alt="Skyrius Žemėlapiai be interneto: naršymo talpykla, Šešėliuoti neįtrauktas sritis: Neprisijungus, ir mygtukai Pridėti sritį, Importuoti bei Eksportuoti" reverse>
+
+Atsisiųskite sritį namuose, tada skraidykite be interneto ryšio.
+
+1. Pasirinkite teikėją, leidžiantį atsisiuntimą, pavyzdžiui, Kartverket, USGS arba savo plytelių serverį.
+2. Spustelėkite **Pridėti sritį** ir žemėlapyje nubrėžkite sritį.
+3. Nustatykite **Mastelio lygiai**. Didesnis skaičius suteikia daugiau detalių ir didesnį atsisiuntimą. Spustelėkite **Atsisiųsti**.
+
+**Šešėliuoti neįtrauktas sritis** uždeda raštą ant tų žemėlapio dalių, kurios be interneto liks tuščios. **Importuoti** atveria MBTiles failą arba plytelių paketą iš kito kompiuterio. **Eksportuoti** išsaugo tokį failą.
+
+</Showcase>
+
+## API raktai {#api-keys}
+
+<Showcase image="/img/mavcraft/settings/map-tokens.webp" alt="Skyrius API raktai su tuščiais laukais Mapbox, Esri, MapTiler ir VWorld">
+
+Įklijuokite norimo teikėjo raktą, tada pasirinkite jį skiltyje **Teikėjas**. Raktai lieka šiame kompiuteryje.
+
+- **Mapbox:** [account.mapbox.com](https://account.mapbox.com) › **Tokens**. Naudokite viešą žetoną, prasidedantį `pk.`
+- **Esri:** API raktas iš [ArcGIS Location Platform](https://location.arcgis.com).
+- **MapTiler:** [cloud.maptiler.com](https://cloud.maptiler.com) › **API keys**.
+- **VWorld:** [vworld.kr](https://www.vworld.kr).
+
+</Showcase>
+
+## Mapbox stilius {#mapbox-style}
+
+<Showcase image="/img/mavcraft/settings/map-mapbox.webp" alt="Skyrius Mapbox stilius su laukais Paskyra ir Stilius" reverse>
+
+Naudokite žemėlapį, kurį sukūrėte Mapbox Studio. Studio programoje atverkite stiliaus meniu **Share** ir pažiūrėkite stiliaus URL. Jame yra abi reikšmės:
+
+```text
+mapbox://styles/<account>/<style>
+```
+
+Tada pasirinkite Mapbox kaip teikėją ir **Pasirinktinis** kaip tipą.
+
+</Showcase>
+
+## Pasirinktinis plytelių serveris {#custom-tile-server}
+
+<Showcase image="/img/mavcraft/settings/map-custom.webp" alt="Skyrius Pasirinktinis plytelių serveris su URL lauku, šaltinio nurodymo lauku ir mygtuku Naudoti pasirinktines plyteles">
+
+Įveskite savo plytelių serverio adresą ir spustelėkite **Naudoti pasirinktines plyteles**.
+
+- `{z}`, `{x}` ir `{y}` yra mastelio lygis, stulpelis ir eilutė.
+- `{-y}` skirtas serveriams, kurie eilutes skaičiuoja iš apačios (TMS).
+- `{s}` skirtas serveriams su subdomenais a, b ir c.
+
+</Showcase>
+
+```text title="Pavyzdžiai"
+https://tiles.example.com/{z}/{x}/{y}.png
+http://192.168.1.10:8080/styles/basic/{z}/{x}/{y}.png
+https://{s}.tiles.example.com/{z}/{x}/{-y}.png
+```
+
+## Plytelių talpykla {#tile-cache}
+
+<Showcase image="/img/mavcraft/settings/map-cache.webp" alt="Skyrius Plytelių talpykla: didžiausia diskinė talpykla 1024 MB ir didžiausia atminties talpykla 128 MB" reverse>
+
+Kiek vietos žemėlapio plytelės gali užimti naršant. Atsisiųstos sritys neprisijungus į šį ribojimą neįskaičiuojamos ir niekada nepašalinamos dėl jo.
+
+</Showcase>

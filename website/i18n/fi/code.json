@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Osta UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Katso paketit ja hinnat"
+  },
+  "buy.boxAria": {
+    "message": "Osta UAVcast-Pro-lisenssi"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager kuuluu UAVcast-Pro-lisenssiin. Jokainen parittamasi drone tarvitsee oman laitepaikkansa."
+  },
+  "buy.activateText": {
+    "message": "Dronen aktivointiin tarvitset UAVcast-Pro-lisenssin. Osta se UAVmatrix-kaupasta."
+  },
+  "doc.aiPrompt": {
+    "message": "Lue {url} ja auta minua siinä. Käytän tuotetta {product}."
+  },
+  "doc.readingTime": {
+    "message": "Lukuaika {n} min"
+  },
+  "doc.copyPageTitle": {
+    "message": "Kopioi tämä sivu Markdown-muodossa muistiinpanoihin tai tekoälyavustajalle"
+  },
+  "doc.copied": {
+    "message": "Kopioitu"
+  },
+  "doc.copyFailed": {
+    "message": "Kopiointi epäonnistui"
+  },
+  "doc.copyPage": {
+    "message": "Kopioi sivu"
+  },
+  "doc.pageActions": {
+    "message": "Lisää sivutoimintoja: kopioi, avaa tekoälyavustajassa, näytä Markdownina"
+  },
+  "doc.copyMarkdown": {
+    "message": "Kopioi sivu Markdownina"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Muistiinpanoihin tai mihin tahansa tekoälyavustajaan"
+  },
+  "doc.openChatGPT": {
+    "message": "Avaa ChatGPT:ssä"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Kysy ChatGPT:ltä tästä sivusta"
+  },
+  "doc.openClaude": {
+    "message": "Avaa Claudessa"
+  },
+  "doc.openClaudeSub": {
+    "message": "Kysy Claudelta tästä sivusta"
+  },
+  "doc.viewMarkdown": {
+    "message": "Näytä Markdownina"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Sivun pelkkä tekstiversio"
+  },
+  "doc.edit": {
+    "message": "Muokkaa"
+  },
+  "feedback.question": {
+    "message": "Oliko tästä sivusta apua?"
+  },
+  "feedback.yes": {
+    "message": "Kyllä"
+  },
+  "feedback.no": {
+    "message": "Ei"
+  },
+  "feedback.thanks": {
+    "message": "Kiitos palautteesta."
+  },
+  "feedback.what": {
+    "message": "Mitä puuttui tai oli väärin? Luemme jokaisen palautteen."
+  },
+  "feedback.placeholder": {
+    "message": "Esimerkiksi: asetuksella on eri nimi versiossani"
+  },
+  "feedback.send": {
+    "message": "Lähetä palaute"
+  },
+  "feedback.or": {
+    "message": "tai"
+  },
+  "feedback.issue": {
+    "message": "avaa GitHub-ongelma"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "lähetä sähköpostia tukeen"
+  },
+  "install.copied": {
+    "message": "Kopioitu"
+  },
+  "install.copyAria": {
+    "message": "Kopioi asennuskomento"
+  },
+  "install.copy": {
+    "message": "Kopioi"
+  },
+  "install.oneCommand": {
+    "message": "Asenna yhdellä komennolla"
+  },
+  "install.docNote": {
+    "message": "Aja se aputietokoneella (64-bittinen Raspberry Pi OS, Debian tai Ubuntu, internetyhteydellä). Alla olevat vaiheet kertovat, mitä komento tekee ja miten laite valmistellaan."
+  },
+  "install.heroLabel": {
+    "message": "Asenna UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Muut tavat ja vaatimukset"
+  },
+  "q.mp": {
+    "message": "Video Mission Plannerissa"
+  },
+  "q.qgc": {
+    "message": "Video QGroundControlissa"
+  },
+  "q.gstWin": {
+    "message": "GStreamer Windowsissa"
+  },
+  "q.pairing": {
+    "message": "Paritukoodi"
+  },
+  "q.apn": {
+    "message": "APN-asetukset"
+  },
+  "q.heartbeat": {
+    "message": "Ei MAVLink-heartbeatia"
+  },
+  "goal.first.tag": {
+    "message": "Aloita tästä"
+  },
+  "goal.first.title": {
+    "message": "Otan käyttöön ensimmäisen droneni"
+  },
+  "goal.first.body": {
+    "message": "Asenna UAVcast-Pro aputietokoneeseen, yhdistä lentokontrolleri ja saa live-video maa-asemaasi."
+  },
+  "goal.first.quick": {
+    "message": "Pikaopas"
+  },
+  "goal.first.mp": {
+    "message": "Video Mission Plannerissa"
+  },
+  "goal.first.qgc": {
+    "message": "Video QGroundControlissa"
+  },
+  "goal.first.gcs": {
+    "message": "Lisää maa-asema"
+  },
+  "goal.first.license": {
+    "message": "Aktivoi lisenssi"
+  },
+  "goal.first.hw": {
+    "message": "Laitevaatimukset"
+  },
+  "goal.fleet.tag": {
+    "message": "Omistajat ja ylläpitäjät"
+  },
+  "goal.fleet.title": {
+    "message": "Hallitsen laivastoa"
+  },
+  "goal.fleet.body": {
+    "message": "Tuo drone, maa-asemat ja lisenssit yhteen organisaatioon, seuraa jokaista lentoa live-kartalta ja anna tiimillesi oikeat käyttöoikeudet."
+  },
+  "goal.fleet.org": {
+    "message": "Luo organisaatio"
+  },
+  "goal.fleet.pair": {
+    "message": "Paritä drone koodilla"
+  },
+  "goal.fleet.team": {
+    "message": "Omistaja-, ylläpitäjä- ja katselijarooli"
+  },
+  "goal.fleet.overview": {
+    "message": "Fleet Managerin yleiskatsaus"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Integroin API:n kautta"
+  },
+  "goal.api.body": {
+    "message": "Syötä omat anturiarvosi MAVLink-virtaan, vastaanota video omalla ohjelmistollasi ja ohjaa telemetria useampiin työkaluihin."
+  },
+  "goal.api.injectors": {
+    "message": "Telemetriainjektorit (HTTP, UDP, sarja)"
+  },
+  "goal.api.video": {
+    "message": "Vastaanota video GStreamerilla Windowsissa"
+  },
+  "goal.api.ports": {
+    "message": "Portit ja protokollat"
+  },
+  "goal.api.streams": {
+    "message": "Datavirtojen kojelaudat"
+  },
+  "goal.broken.tag": {
+    "message": "Aloita oireesta"
+  },
+  "goal.broken.title": {
+    "message": "Jokin ei toimi"
+  },
+  "goal.broken.body": {
+    "message": "Jokainen korjaus listaa tarkistukset järjestyksessä, joka ratkaisee useimmat tapaukset, ja kertoo tarkan asetuksen, johon kannattaa katsoa."
+  },
+  "goal.broken.video": {
+    "message": "Ei videota maa-asemalla"
+  },
+  "goal.broken.hb": {
+    "message": "Ei MAVLink-heartbeatia"
+  },
+  "goal.broken.logs": {
+    "message": "Kerää lokit tukea varten"
+  },
+  "goal.broken.all": {
+    "message": "Kaikki vianmääritys"
+  },
+  "feat.video": {
+    "message": "Videon striimaus"
+  },
+  "feat.video.desc": {
+    "message": "H.264 UDP:n yli, kaksi kameraa, tallennus"
+  },
+  "feat.gcs": {
+    "message": "Telemetria ja GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl ja muut"
+  },
+  "feat.modem": {
+    "message": "Matkapuhelinmodeemit"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink- ja tikkumodeemit, automaattinen APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Tavoita drone ilman porttiohjausta"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Senttimetrin tarkkuinen paikannus matkapuhelinyhteyden yli"
+  },
+  "feat.inj": {
+    "message": "Injektorit"
+  },
+  "feat.inj.desc": {
+    "message": "Omat anturisi MAVLink-arvoina"
+  },
+  "pl.u.install": {
+    "message": "Asennus"
+  },
+  "pl.u.camera": {
+    "message": "Videon striimaus"
+  },
+  "pl.u.modem": {
+    "message": "Matkapuhelinmodeemit"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Määritä organisaatiosi"
+  },
+  "pl.f.pair": {
+    "message": "Paritä ensimmäinen UAV"
+  },
+  "pl.f.map": {
+    "message": "Live-kartta ja telemetria"
+  },
+  "pl.f.team": {
+    "message": "Jäsenet ja roolit"
+  },
+  "start.quick.meta": {
+    "message": "Opas · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Pikaopas"
+  },
+  "start.quick.desc": {
+    "message": "Tyhjästä SD-kortista live-videoon ja telemetriaan maa-asemallasi."
+  },
+  "start.quick.step0": {
+    "message": "Kirjoita 64-bittinen käyttöjärjestelmä"
+  },
+  "start.quick.step1": {
+    "message": "Aja asennusohjelma"
+  },
+  "start.quick.step2": {
+    "message": "Yhdistä lentokontrolleri"
+  },
+  "start.quick.step3": {
+    "message": "Lisää maa-asema"
+  },
+  "start.hw.meta": {
+    "message": "Viite"
+  },
+  "start.hw.title": {
+    "message": "Laitevaatimukset"
+  },
+  "start.hw.desc": {
+    "message": "Aputietokoneet, lentokontrollerit, kamerat ja modeemit. Tarkista tämä ennen osien ostamista."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Mikä tahansa arm64- tai amd64-Linux-tietokone"
+  },
+  "start.hw.b2": {
+    "message": "Mikä tahansa MAVLink-lentokontrolleri (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB- ja HiLink-LTE-modeemit"
+  },
+  "start.license.meta": {
+    "message": "Lisensointi"
+  },
+  "start.license.title": {
+    "message": "Aktivoi lisenssi"
+  },
+  "start.license.desc": {
+    "message": "Aktivoi avain laitteelle, siirrä se uuteen laitteistoon ja katso, miten laitepaikat toimivat."
+  },
+  "start.license.step0": {
+    "message": "Osta avain UAVmatrix-kaupasta"
+  },
+  "start.license.step1": {
+    "message": "Avaa Sovellus › Lisenssien hallinta"
+  },
+  "start.license.step2": {
+    "message": "Syötä avain, kun olet verkossa"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetria ja video"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetria UDP-portissa 14550 ja GStreamer-videolähde HUD:lle."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetria ja video"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetria ja H.264-video UDP-portissa 5600, työpöydällä ja Androidilla."
+  },
+  "pop.gstwin": {
+    "message": "Vastaanota video GStreamerilla Windowsissa"
+  },
+  "pop.gstwin.desc": {
+    "message": "Asenna oikea GStreamer-versio ja toista virta dronelta."
+  },
+  "pop.4g": {
+    "message": "Lento näköetäisyyden ulkopuolelle 4G:llä"
+  },
+  "pop.4g.desc": {
+    "message": "Modeemi, Fleet Managerin VPN, telemetria ja video QGroundControlille tai Mission Plannerille."
+  },
+  "pop.pair": {
+    "message": "Paritä drone Fleet Manageriin"
+  },
+  "pop.pair.desc": {
+    "message": "Syötä UAVcast-Pron näyttämä 8-numeroinen koodi Fleet Manageriin."
+  },
+  "pop.modem": {
+    "message": "Määritä matkapuhelinmodeemi"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink- tai tikkumodeemi, APN ja automaattinen yhteys."
+  },
+  "pop.gcs": {
+    "message": "Yhdistä Mission Planner tai QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetria UDP-portissa 14550 ja video UDP-portissa 5600 kullekin maa-asemalle."
+  },
+  "pop.rtk": {
+    "message": "RTK 4G:n yli NTRIP-palvelimella"
+  },
+  "pop.rtk.desc": {
+    "message": "RTCM3-korjaukset palvelimelta lentokontrollerille RTK fixed -tilaa varten."
+  },
+  "pop.bind": {
+    "message": "Striimikytkennät ja porttien määritys"
+  },
+  "pop.bind.desc": {
+    "message": "Miten useat drone jakavat yhden maa-aseman."
+  },
+  "pop.rec": {
+    "message": "Tallenna lennot ja tarkastele niitä"
+  },
+  "pop.rec.desc": {
+    "message": "Video ja telemetria dronella, toistettuna yhdellä aikajanalla."
+  },
+  "pop.ts": {
+    "message": "Etäkäyttö Tailscalella"
+  },
+  "pop.ts.desc": {
+    "message": "Tavoita drone tailnetissäsi LTE:n yli ilman porttiohjausta."
+  },
+  "pop.multi": {
+    "message": "Striimaa useisiin maa-asemiin"
+  },
+  "pop.multi.desc": {
+    "message": "Lentäjä, hyötykuorman operaattori ja tarkkailijat yhdellä dronella."
+  },
+  "pop.onboard": {
+    "message": "Ota laivasto käyttöön Fleet Managerilla"
+  },
+  "pop.onboard.desc": {
+    "message": "Lisenssit, nimeäminen, paritus, VPN ja striimikytkennät useille drooneille."
+  },
+  "ts.video": {
+    "message": "Ei videota QGroundControlissa tai Mission Plannerissa"
+  },
+  "ts.hb": {
+    "message": "Lentokontrollerilta ei tule MAVLink-heartbeatia"
+  },
+  "ts.telemetry": {
+    "message": "Ei telemetriaa maa-asemalla"
+  },
+  "ts.license": {
+    "message": "Lisenssiavain ei aktivoidu"
+  },
+  "ts.modem": {
+    "message": "Modeemi yhdistyy, mutta internet ei toimi"
+  },
+  "ts.web": {
+    "message": "Verkkokäyttöliittymä ei avaudu"
+  },
+  "ts.offline": {
+    "message": "Drone näkyy Offline-tilassa Fleet Managerissa"
+  },
+  "ts.power": {
+    "message": "Alijännite ja kuristus"
+  },
+  "recent.2026-11-24": {
+    "message": "Toisella sähköpostiosoitteella ostetut lisenssit voi liittää tiliisi."
+  },
+  "recent.2026-11-21": {
+    "message": "Kamerakorjauksia: ”Insufficient permissions” ei enää ilmesty, ja video jatkuu, kun live-esikatselu on pois päältä."
+  },
+  "recent.2026-11-16": {
+    "message": "Kameran tallennus, tallennustilan hallinta ja lennon tarkastelusoitin."
+  },
+  "recent.2026-11-09": {
+    "message": "Kameran ääni Opus-koodauksella ja nopeampi NTRIP/RTK-palautuminen katkon jälkeen."
+  },
+  "area.getStarted": {
+    "message": "Aloitus"
+  },
+  "area.getStarted.blurb": {
+    "message": "Asenna, aktivoi ja lennä ensimmäistä kertaa"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Ohjelmisto dronen aputietokoneelle"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Drone, maa-asemat ja ihmiset yhdessä paikassa"
+  },
+  "area.guides": {
+    "message": "Oppaat"
+  },
+  "area.guides.blurb": {
+    "message": "Tehtäväkohtaiset ohjeet"
+  },
+  "area.troubleshooting": {
+    "message": "Vianmääritys"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Aloita oireesta"
+  },
+  "area.reference": {
+    "message": "Viite"
+  },
+  "area.reference.blurb": {
+    "message": "Portit, asetukset, tuettu laitteisto"
+  },
+  "nav.getStarted": {
+    "message": "Aloitus"
+  },
+  "nav.guides": {
+    "message": "Oppaat"
+  },
+  "nav.troubleshooting": {
+    "message": "Vianmääritys"
+  },
+  "nav.reference": {
+    "message": "Viite"
+  },
+  "nav.changelog": {
+    "message": "Muutosloki"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Ohjelmisto dronen aputietokoneelle"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Dronet, lisenssit ja ihmiset yhdessä paikassa"
+  },
+  "product.all": {
+    "message": "Kaikki dokumentaatio"
+  },
+  "product.all.sub": {
+    "message": "Etusivu, oppaat ja viite"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Ilmainen maa-asema Windowsille, macOS:lle ja Linuxille"
+  },
+  "product.fleetApp": {
+    "message": "Avaa Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Kirjaudu organisaatioosi"
+  },
+  "buy.license": {
+    "message": "Osta lisenssi"
+  },
+  "home.mavcraft.download": {
+    "message": "Lataa Windowsille, macOS:lle ja Linuxille"
+  },
+  "home.mavcraft.compare": {
+    "message": "Vertaa Mission Plannerin kanssa"
+  },
+  "home.mavcraft.source": {
+    "message": "Lähdekoodi GitHubissa"
+  },
+  "home.chip": {
+    "message": "UAVmatrix-dokumentaatio · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Määritä, lennä ja hallitse."
+  },
+  "home.titleLine2": {
+    "message": "Löydä vastaus nopeasti."
+  },
+  "home.subApps": {
+    "message": "Oppaat ja viite jokaiselle UAVmatrix-sovellukselle ensikäynnistyksestä laivastoon, joka striimaa live-videota ja telemetriaa 4G/5G:n yli."
+  },
+  "home.searchPlaceholder": {
+    "message": "Hae oppaista, asetuksista ja virheilmoituksista"
+  },
+  "home.popular": {
+    "message": "Suosittuja:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Dronessa"
+  },
+  "home.uavcast.short": {
+    "message": "4G/5G-yhteys, kaksi live-kameraa ja MAVLink-telemetria dronen Raspberry Pi:ltä tai Jetsonilta."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "UAVcast-Pron lentokartta kahdella live-kameralla"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Tietokoneellasi"
+  },
+  "home.mavcraft.free": {
+    "message": "Ilmainen · avoimen lähdekoodin"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alfa"
+  },
+  "home.mavcraft.short": {
+    "message": "Nykyaikainen maa-asema ArduPilot- ja PX4-dronelle. Yhdistyy suoraan UAVcast-Proon, eikä VPN:ää tarvitse määrittää."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS yhdistettynä UAVcast-Proon"
+  },
+  "home.fleet.kicker": {
+    "message": "Selaimessa"
+  },
+  "home.fleet.short": {
+    "message": "Dronet, maa-asemat ja ihmiset yhdessä organisaatiossa, jokainen lento live-kartalla."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Fleet Managerin live-kartta"
+  },
+  "home.goals.kicker": {
+    "message": "Aloita tavoitteestasi"
+  },
+  "home.goals.title": {
+    "message": "Valitse polku, joka vastaa tekemistäsi"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Selaa ominaisuuden mukaan"
+  },
+  "home.start.kicker": {
+    "message": "Aloita tästä"
+  },
+  "home.start.title": {
+    "message": "Uusi UAVcast-Pron käyttäjä?"
+  },
+  "home.popular.kicker": {
+    "message": "Suositut artikkelit"
+  },
+  "home.popular.filter": {
+    "message": "Suodata artikkeleita"
+  },
+  "home.popular.all": {
+    "message": "Kaikki"
+  },
+  "home.popular.allGuides": {
+    "message": "Kaikki oppaat"
+  },
+  "home.trouble.title": {
+    "message": "Jokin ei toimi?"
+  },
+  "home.trouble.all": {
+    "message": "Kaikki korjaukset"
+  },
+  "home.trouble.foot": {
+    "message": "Oletko yhteydessä tukeen? Liitä lokiarkisto polusta {path} UAVcast-Prossa."
+  },
+  "home.trouble.path": {
+    "message": "Sovellus › Lokit"
+  },
+  "home.trouble.how": {
+    "message": "Miten"
+  },
+  "home.copy": {
+    "message": "Kopioi {value}"
+  },
+  "home.support.kicker": {
+    "message": "Ota yhteyttä tukeen"
+  },
+  "home.support.title": {
+    "message": "Yhä jumissa? Puhu niille, jotka sen rakentavat."
+  },
+  "home.support.body": {
+    "message": "Tukea hoitavat UAVcast-Pron kehittäjät. Liitä mukaan UAVcast-Pro-versiosi ja lokiarkisto, niin voimme yleensä vastata yhdellä viestillä."
+  },
+  "home.support.email": {
+    "message": "Sähköposti"
+  },
+  "home.support.emailBody": {
+    "message": "Lisenssi-, asennus- ja lentoongelmat. Liitä lokitiedostot."
+  },
+  "home.support.discord": {
+    "message": "Discord-yhteisö"
+  },
+  "home.support.discordBody": {
+    "message": "Kysy muilta lentäjiltä, jaa kokoonpanoja ja saa julkaisutiedot ensimmäisenä."
+  },
+  "home.support.join": {
+    "message": "Liity palvelimelle"
+  },
+  "home.support.fm": {
+    "message": "Fleet Managerissa"
+  },
+  "home.support.fmBody": {
+    "message": "Omistajat ja ylläpitäjät saavat apua FleetBotilta ja tukipyynnöistä sovelluksen sisällä."
+  },
+  "home.support.fmLink": {
+    "message": "Fleet Managerin tuki"
+  },
+  "home.recent.kicker": {
+    "message": "Viimeisimmät muutokset"
+  },
+  "home.recent.all": {
+    "message": "Koko muutosloki"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix-dokumentaatio: UAVcast-Pro, MavCraft GCS ja Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Asenna UAVcast-Pro, striimaa dronevideo ja MAVLink-telemetria 4G/LTE:n yli Mission Plannerille tai QGroundControlille ja hallitse laivastoasi UAVmatrix Fleet Managerilla."
+  },
+  "searchPage.title": {
+    "message": "Hae dokumentaatiosta"
+  },
+  "search.placeholder": {
+    "message": "Hae oppaista, asetuksista ja virheilmoituksista"
+  },
+  "search.dialog": {
+    "message": "Hae dokumentaatiosta"
+  },
+  "search.all": {
+    "message": "Kaikki"
+  },
+  "search.noIndex": {
+    "message": "Hakuindeksi luodaan tuotantoversion käännöksessä. Aja npm run build ja sen jälkeen npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} tulosta haulle ”{q}”"
+  },
+  "searchPage.metaTitle": {
+    "message": "Haku"
+  },
+  "searchPage.metaDescription": {
+    "message": "Hae UAVmatrix-dokumentaatiosta."
+  },
+  "home.schematic": {
+    "message": "Näin data kulkee: aputietokoneen UAVcast-Pro lähettää tilatiedot Fleet Managerille MQTT:llä TLS:n kanssa portissa 8883, ja video sekä MAVLink-telemetria maa-asemalle UDP-porteissa 5600 ja 14550, suoraan tai WireGuard-VPN:n kautta."
+  },
+  "home.schematic.aircraft": {
+    "message": "ILMA-ALUS"
+  },
+  "home.schematic.companion": {
+    "message": "Aputietokone"
+  },
+  "home.schematic.modem": {
+    "message": "LTE-modeemi · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "PILVI"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Tila, sijainti, lisenssit"
+  },
+  "home.schematic.ground": {
+    "message": "MAA"
+  },
+  "home.schematic.gcs": {
+    "message": "Maa-asema"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Suoraan tai WireGuard-VPN:n kautta"
+  },
+  "home.schematic.link": {
+    "message": "YHTEYS · MATKAPUHELIN / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Lämpö"
+  },
+  "home.mini.uplink": {
+    "message": "Ylälinkki · viimeiset 60 s"
+  },
+  "home.mini.armed": {
+    "message": "ARMATTU"
+  },
+  "home.mini.online": {
+    "message": "ONLINE"
+  },
+  "home.mini.ago": {
+    "message": "4 h sitten"
+  },
+  "search.other": {
+    "message": "Muut"
+  },
+  "search.close": {
+    "message": "Sulje haku"
+  },
+  "search.scope": {
+    "message": "Rajaa tulokset"
+  },
+  "search.recent": {
+    "message": "Viimeisimmät"
+  },
+  "search.try": {
+    "message": "Kokeile"
+  },
+  "search.none": {
+    "message": "Ei tuloksia haulle ”{q}”."
+  },
+  "search.noneHint": {
+    "message": "Kokeile asetuksen nimeä tai tarkkaa virheilmoitusta, tai kysy Discordissa."
+  },
+  "search.loading": {
+    "message": "Ladataan hakuindeksiä…"
+  },
+  "search.navigate": {
+    "message": "siirry"
+  },
+  "search.open": {
+    "message": "avaa"
+  },
+  "search.toClose": {
+    "message": "sulje"
+  },
+  "search.offline": {
+    "message": "offline-indeksi"
+  },
+  "shot.close": {
+    "message": "Sulje"
+  },
+  "shot.placeholder": {
+    "message": "Kuvakaappauksen paikka: {id}"
+  },
+  "shot.soon": {
+    "message": "Kuvakaappaus tulossa pian"
+  },
+  "shot.enlarge": {
+    "message": "Suurenna kuvakaappaus: {alt}"
+  },
+  "symptom.check": {
+    "message": "Tarkistus {n}"
+  },
+  "symptom.step": {
+    "message": "Vaihe {n}"
+  },
+  "symptom.go": {
+    "message": "Siirry"
+  },
+  "symptom.see": {
+    "message": "Mitä näet"
+  },
+  "symptom.cause": {
+    "message": "Todennäköinen syy"
+  },
+  "symptom.start": {
+    "message": "Aloita kohdasta"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Kuva Mission Plannerista: oikeassa yläkulmassa yhteystyyppi UDP ja Yhdistä-painike, sitten ikkuna, joka kysyy kuunteluporttia, ja siinä arvo 14550."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Kuva Mission Plannerista: HUD:n hiiren oikean painikkeen valikko, jossa Video on korostettuna ja sen alavalikon kohta Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Kuva QGroundControlin sovellusasetuksista: Video-sivu, jossa Lähde on UDP h.264 Video Stream, UDP-osoite 0.0.0.0:5600 ja Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Kuva YouTube Studiosta: 1 oikeassa yläkulmassa Luo-painike, jonka valikossa on Go live, 2 vasemman valikon Stream, 3 Stream key -kenttä ja sen vieressä Kopioi-painike."
+  },
+  "sketch.tag": {
+    "message": "Kuva"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft GitHubissa"
+  },
+  "footer.store": {
+    "message": "UAVmatrix-kauppa"
+  },
+  "footer.install": {
+    "message": "Asenna UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Pikaopas"
+  },
+  "footer.guides": {
+    "message": "Oppaat"
+  },
+  "footer.troubleshooting": {
+    "message": "Vianmääritys"
+  },
+  "footer.reference": {
+    "message": "Viite"
+  },
+  "footer.changelog": {
+    "message": "Muutosloki"
+  },
+  "footer.contact": {
+    "message": "Ota yhteyttä tukeen"
+  },
+  "nav.brandDocs": {
+    "message": "Dokumentaatio"
+  },
+  "footer.taglineApps": {
+    "message": "Dronen yhteydet ammattikäyttäjille: UAVcast-Pro dronessa, MavCraft GCS tietokoneella ja Fleet Manager selaimessa."
+  },
+  "footer.products": {
+    "message": "Tuotteet"
+  },
+  "footer.resources": {
+    "message": "Resurssit"
+  },
+  "footer.community": {
+    "message": "Yhteisö"
+  },
+  "footer.language": {
+    "message": "Kieli"
+  },
+  "nav.languageSoon": {
+    "message": "Pian"
+  },
+  "footer.privacy": {
+    "message": "Tietosuoja"
+  },
+  "footer.terms": {
+    "message": "Käyttöehdot"
+  },
+  "footer.source": {
+    "message": "Dokumentaation lähdekoodi GitHubissa"
+  },
+  "search.button": {
+    "message": "Hae dokumentaatiosta…"
+  },
+  "toc.feedback": {
+    "message": "Anna palautetta"
+  },
+  "theme.common.editThisPage": {
+    "message": "Muokkaa tätä sivua"
+  },
+  "toc.top": {
+    "message": "Takaisin alkuun"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Tällä sivulla"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Kopioitu"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Kopioi koodi leikepöydälle"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Kopioi"
+  },
+  "codeblock.code": {
+    "message": "Koodi"
+  },
+  "doc.lastUpdated": {
+    "message": "Viimeksi päivitetty {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Ilmoita ongelmasta"
+  },
+  "nav.homeAria": {
+    "message": "UAVmatrix-dokumentaation etusivu"
+  },
+  "product.menuLabel": {
+    "message": "Tuotteet"
+  },
+  "nav.language": {
+    "message": "Kieli"
+  },
+  "nav.theme": {
+    "message": "Vaihda tumman ja vaalean tilan välillä"
+  },
+  "nav.openMenu": {
+    "message": "Avaa valikko"
+  },
+  "nav.primary": {
+    "message": "Ensisijainen"
+  },
+  "nav.installTitle": {
+    "message": "Asenna UAVcast-Pro: yhden rivin asennuskomento"
+  },
+  "nav.install": {
+    "message": "Asenna"
+  },
+  "nav.buyTitle": {
+    "message": "Osta UAVcast-Pro UAVmatrix-kaupasta"
+  },
+  "nav.buyNow": {
+    "message": "Osta nyt"
+  },
+  "nav.signIn": {
+    "message": "Kirjaudu sisään"
+  },
+  "notFound.kicker": {
+    "message": "Sivua ei löytynyt"
+  },
+  "theme.NotFound.title": {
+    "message": "Sivua ei löytynyt"
+  },
+  "theme.NotFound.p1": {
+    "message": "Emme löytäneet etsimääsi."
+  },
+  "breadcrumbs.docs": {
+    "message": "Dokumentaatio"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Dokumentaation sivupalkki"
+  },
+  "sidebar.filter": {
+    "message": "Suodata sivuja"
+  },
+  "sidebar.noMatch": {
+    "message": "Yksikään sivun otsikko ei täsmää. Kokeile hakua (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Sulje navigointipalkki"
+  },
+  "drawer.areas": {
+    "message": "Dokumentaatio"
+  },
+  "drawer.install": {
+    "message": "Asenna UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Asennusohje"
+  },
+  "drawer.buy": {
+    "message": "Lisenssi"
+  },
+  "drawer.mavcraft": {
+    "message": "Hanki MavCraft GCS, ilmaiseksi"
+  },
+  "nav.openFleet": {
+    "message": "Avaa Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Takaisin päävalikkoon"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Tämä sivu kaatui."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Vieritä takaisin alkuun"
+  },
+  "theme.blog.archive.title": {
+    "message": "Arkisto"
+  },
+  "theme.blog.archive.description": {
+    "message": "Arkisto"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Blogiluettelon sivunavigointi"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Uudemmat merkinnät"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Vanhemmat merkinnät"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Blogimerkinnän sivunavigointi"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Uudempi merkintä"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Vanhempi merkintä"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Näytä kaikki tunnisteet"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "järjestelmän tila"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "vaalea tila"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "tumma tila"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Vaihda tumman ja vaalean tilan välillä (nyt {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Murupolku"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Dokumentaation sivut"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Edellinen"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Seuraava"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Yksi dokumentti merkitty|{count} dokumenttia merkitty"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} tunnisteella ”{tagName}”"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Versio: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Tämä on kohteen {siteTitle} {versionLabel} -version julkaisematonta dokumentaatiota."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Tämä on kohteen {siteTitle} {versionLabel} dokumentaatio, jota ei enää aktiivisesti ylläpidetä."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Ajantasainen dokumentaatio löytyy kohdasta {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "uusin versio"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Suora linkki otsikkoon {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " käyttäjältä {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Viimeksi päivitetty{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Versiot"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Tunnisteet:"
+  },
+  "theme.admonition.caution": {
+    "message": "varoitus"
+  },
+  "theme.admonition.danger": {
+    "message": "vaara"
+  },
+  "theme.admonition.info": {
+    "message": "tieto"
+  },
+  "theme.admonition.note": {
+    "message": "huomautus"
+  },
+  "theme.admonition.tip": {
+    "message": "vinkki"
+  },
+  "theme.admonition.warning": {
+    "message": "varoitus"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Sulje"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Blogin viimeisimpien merkintöjen navigointi"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Laajenna sivupalkin kategoria ’{label}’"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Supista sivupalkin kategoria ’{label}’"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(avautuu uuteen välilehteen)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Päävalikko"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Kielet"
+  },
+  "theme.NotFound.p2": {
+    "message": "Ota yhteyttä sivuston ylläpitäjään, joka linkitti sinut alkuperäiseen osoitteeseen, ja kerro hänelle, että linkki on rikki."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Lue lisää"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Lue lisää aiheesta {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Yhden minuutin lukuaika|Lukuaika {readingTime} min"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Vaihda rivitystä"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Etusivu"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Supista sivupalkki"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Supista sivupalkki"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Vaihda navigointipalkkia"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Laajenna pudotusvalikko"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Supista pudotusvalikko"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Laajenna sivupalkki"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Laajenna sivupalkki"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Yksi merkintä|{count} merkintää"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} tunnisteella ”{tagName}”"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Kirjoittajat"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Näytä kaikki kirjoittajat"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Tämä kirjoittaja ei ole vielä kirjoittanut merkintöjä."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Listaamaton sivu"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Tämä sivu ei ole listalla. Hakukoneet eivät indeksoi sitä, ja vain suoran linkin omaavat käyttäjät voivat avata sen."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Luonnossivu"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Tämä sivu on luonnos. Se näkyy vain kehitysympäristössä ja jätetään pois tuotantoversiosta."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 kohde|{count} kohdetta"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Yritä uudelleen"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Siirry pääsisältöön"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Tunnisteet"
+  },
+  "nav.languageSearch": {
+    "message": "Hae kieliä"
+  },
+  "nav.languageNone": {
+    "message": "Kieltä ei löytynyt"
+  },
+  "nav.languageLabel": {
+    "message": "Kieli · sama kuin UAVcast-Pro-sovelluksessa"
+  },
+  "nav.languageFoot": {
+    "message": "Käännöksiä tulossa. Tuotteen käyttöliittymä on jo saatavilla kaikilla näillä kielillä."
+  }
+}

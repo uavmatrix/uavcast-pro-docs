@@ -1,0 +1,68 @@
+---
+title: "L’installation d’UAVcast-Pro échoue"
+description: "Corrigez les erreurs de l’installateur UAVcast-Pro comme No installation candidate found ou failed dependencies : vérifiez l’OS 64 bits, l’internet, le disque et le journal d’installation."
+sidebar_position: 10
+---
+
+# L’installation échoue
+
+Vous avez lancé `curl -fsSL https://install.uavmatrix.com | sudo bash`, et l’installation s’est arrêtée avec une erreur, est restée bloquée, ou s’est terminée sans interface web fonctionnelle.
+
+<SymptomTable rows={[
+  {symptom: 'No installation candidate for … found!', cause: 'OS 32 bits ou architecture non prise en charge', start: '#check-1'},
+  {symptom: 'Failed to update package lists, ou Failed to install dependencies', cause: 'Pas d’internet, ou configuration apt cassée', start: '#check-2'},
+  {symptom: 'Bloqué longtemps sur un Pi Zero 2 W', cause: 'Mémoire faible et stockage lent', start: '#check-3'},
+  {symptom: 'Service failed to start', cause: 'Un composant n’a pas pu démarrer après l’installation', start: '#check-4'},
+]} />
+
+## Vérification 1 : système d’exploitation 64 bits {/* #check-1 */}
+
+UAVcast-Pro v6 demande un OS 64 bits : arm64 ou amd64 (PC x86). Sur arm64, les cartes autres qu’un Raspberry Pi (Jetson et autres cartes ARM) demandent UAVcast-Pro 6.5.3 ou une version ultérieure ; les anciens installateurs s’arrêtent avec *Device is not a Raspberry Pi*.
+
+```bash
+dpkg --print-architecture   # doit afficher arm64 ou amd64
+uname -m                    # aarch64 ou x86_64
+```
+
+Si vous voyez `armhf`, `armv7l` ou `i686`, vous êtes sur un OS 32 bits. Écrivez l’image **Raspberry Pi OS (64-bit)** avec Raspberry Pi Imager, puis relancez l’installation. Les systèmes pris en charge sont Raspberry Pi OS, Debian et Ubuntu ; voir [Matériel compatible](../reference/supported-hardware.mdx).
+
+## Vérification 2 : internet et apt {/* #check-2 */}
+
+L’installateur télécharge UAVcast-Pro et les paquets système, puis installe ZeroTier et Tailscale.
+
+<Steps>
+
+1. Vérifiez l’accès à internet : `curl -I https://install.uavmatrix.com`.
+2. Lancez `sudo apt update` à la main et corrigez les erreurs affichées, par exemple un dépôt tiers dont la clé a expiré.
+3. Relancez l’installateur. Il est sans risque de le lancer plusieurs fois.
+
+</Steps>
+
+## Vérification 3 : cartes à faible puissance {/* #check-3 */}
+
+Sur un Raspberry Pi Zero 2 W, l’installation prend beaucoup plus de temps que sur un Pi 4 ou 5, et l’installateur affiche une estimation. Laissez-le terminer. Utilisez une carte SD rapide et une alimentation stable : une coupure par sous-tension pendant l’installation laisse une installation inachevée.
+
+## Vérification 4 : lire le journal de l’installateur {/* #check-4 */}
+
+L’installateur écrit tout dans `/opt/uavcast-pro/installer.log`.
+
+```bash
+sudo tail -n 100 /opt/uavcast-pro/installer.log
+```
+
+Regardez les dernières lignes d’erreur. Si l’installateur échoue avant de pouvoir créer `/opt/uavcast-pro`, le journal se trouve dans `/tmp/uavcast-installer.log`.
+
+## Installer une version précise {#install-a-specific-version}
+
+Pour lister les versions disponibles pour votre architecture, ou en installer une :
+
+```bash
+curl -fsSL https://install.uavmatrix.com | bash -s -- -l          # lister les versions
+curl -fsSL https://install.uavmatrix.com | sudo bash -s -- -b 6.5.2  # installer la 6.5.2
+```
+
+## Toujours en échec ? {#still-failing}
+
+Envoyez `/opt/uavcast-pro/installer.log`, la sortie de `cat /etc/os-release` et de `dpkg --print-architecture`, ainsi que le modèle de votre carte, à **support@uavmatrix.com**.
+
+Voir aussi : [Installer UAVcast-Pro](../get-started/installation.mdx)

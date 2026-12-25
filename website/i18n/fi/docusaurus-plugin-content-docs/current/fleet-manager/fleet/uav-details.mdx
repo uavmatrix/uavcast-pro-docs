@@ -1,0 +1,68 @@
+---
+title: "Dronen tiedot - live-telemetria, SSH-pääte ja lokit"
+sidebar_label: "Dronen tiedot"
+description: "Dronen sivulla Fleet Managerissa näkyvät reaaliaikainen telemetria ja aputietokoneen kunto, SSH-pääte ja MAVLink-loki sekä uudelleenkäynnistys ja poisto."
+sidebar_position: 2
+---
+
+# Dronen tiedot
+
+Jokaisella dronella on oma sivunsa. Avaa se [Parvi](./index.mdx)-kortin painikkeesta **Tiedot**, kojelaudalta tai parituksen lopussa olevasta painikkeesta **Näytä drone**.
+
+Otsikossa näkyvät nimi, reaaliaikainen tilamerkki, tarvittaessa **Paritettava uudelleen**, organisaatio, laitteen **ID** ja **Viimeksi nähty**. Omistajat ja ylläpitäjät näkevät lisäksi painikkeet **Nimeä uudelleen** ja **Poista**.
+
+Sivulla on neljä välilehteä: **Yleiskatsaus**, **Pääte**, **Lokit** ja **Toiminnot**.
+
+## Yleiskatsaus {#overview}
+
+Reaaliaikaiset tiedot, jotka siirtyvät selaimeen heti kun ne saapuvat.
+
+<Screenshot id="fleet-manager/drone-detail" alt="Dronen tiedot, Yleiskatsaus-välilehti: UAVcast-sovelluksen kortti ja MAVLink / lentokontrolleri -kortti" caption="Yleiskatsaus-välilehti armatulle VTOL-koneelle AUTO-tilassa: UAVcast-sovelluksen kortti, jossa CPU-lämpö, CPU, Muisti ja Levy, sekä MAVLink / lentokontrolleri -kortti, jossa akku, GPS, korkeus ja suunta." />
+
+**UAVcast-sovellus** kuvaa aputietokonetta: yhteyden tilan (**Yhdistetty**, **Odotetaan tietoja...** tai **Yhdistetään...**), **Isäntänimi**, **Käyttöaika**, **CPU-lämpö**, **CPU**, muistin ja levyn käyttöasteet (**Muisti** ja **Levy**), UAVcast-Pro-palvelut ja niiden tilan sekä dronen verkko-osoitteet (LAN ja VPN). Siinä on myös painikkeet, joilla voi [avata UAVcast-Pron etänä](./remote-uavcast.mdx): **Avaa välityspalvelimella** ja, kun drone on VPN:ssä, **Avaa VPN:llä**.
+
+**MAVLink / lentokontrolleri** näyttää, mitä lentokontrolleri ilmoittaa: **ARMATTU** tai **DISARMATTU**, liput **FAILSAFE** ja **GCS-failsafe**, **Akku**, **GPS** (satelliitit ja paikannus), **Korkeus** ja **Suunta**.
+
+:::tip Seuraa CPU-lämpöä kuumina päivinä
+Kuuma Raspberry Pi hidastuu, ja video kärsii ensimmäisenä. Jos **CPU-lämpö** nousee lennon aikana, katso [Alijännite ja kuristus](../../troubleshooting/undervoltage-and-throttling.mdx).
+:::
+
+### Yhdistetyt maa-asemat {#connected-ground-stations}
+
+Korttien alla **Yhdistetyt maa-asemat** luettelee maa-asemat, jotka vastaanottavat dronen striimit. Mukana ovat kytkimet **Video** ja **Telemetria** sekä painikkeet **Tauko** / **Jatka**. **Lisää GCS** (omistajat ja ylläpitäjät) kytkee dronelle toisen maa-aseman. Se luo saman striimikytkennän kuin **Verkko → Striimikytkennät**, käyttäen kyseisen maa-aseman seuraavia vapaita portteja, ja lähettää uuden kohteen dronelle. Katso [Striimikytkennät](../network/stream-bindings.mdx).
+
+## Pääte {#terminal}
+
+SSH-istunto aputietokoneeseen selaimessa Fleet Managerin salatun yhteyden kautta. Ei tarvitse porttiohjausta eikä VPN:ää. Vain omistajat ja ylläpitäjät. Dronen on oltava online-tilassa.
+
+Avaa komentotulkki valitsemalla **Yhdistä**. Pikakomentopainikkeet suorittavat yleisiä tarkistuksia puolestasi: `df -h`, `free -h`, `top -bn1`, `ip a`, `ip r`, `uptime`, `dmesg` ja `ps aux`. **Katkaise** sulkee istunnon.
+
+<Screenshot id="fleet-manager/drone-detail--terminal" alt="Pääte-välilehti SSH-istunnolla, jossa näkyy df -h -tulos ja pikakomentopainikkeet" caption="Pääte-välilehti yhdistettynä kenttädroneen df -h -pikakomennon ajamisen jälkeen." />
+
+:::warning Tämä on live-komentotulkki ilma-aluksella
+Pääte on oikea komentotulkki aputietokoneella. Palvelujen tai verkon uudelleenkäynnistys lennon aikana voi katkaista telemetrian ja videon. Käytä sitä maassa, ellet tiedä, mitä komento tekee.
+:::
+
+## Lokit {#logs}
+
+Reaaliaikainen näkymä telemetria- ja heartbeat-viesteistä, jotka drone lähettää Fleet Managerille. Mukana ovat suodattimet **Telemetria** ja **Heartbeat**, **Automaattinen vieritys**, **Tauko** sekä tyhjennys. **Lataa lokit** tallentaa näytöllä näkyvän sisällön tekstitiedostoksi (`mavlink-log-<id>-<time>.txt`). Sen voi lähettää tukeen sähköpostilla tiketin numeron kanssa, sillä tikettiin voi liittää vain kuvia.
+
+Tämä on reaaliaikainen loki, ei lentolokiarkisto. Fleet Manager tallentaa telemetriaa [lentohistoriaan](../map/flight-history.mdx), mutta se ei tallenna eikä vie DataFlash- tai `.tlog`-tiedostoja. Ne pysyvät lentokontrollerilla ja maa-asemaohjelmistossasi.
+
+<Screenshot id="fleet-manager/drone-detail--logs" alt="Lokit-välilehti, jossa vierii telemetria- ja heartbeat-merkintöjä, sekä kytkimet Telemetria, Heartbeat ja Automaattinen vieritys" caption="Lokit-välilehti näyttää TELEMETRY- ja HEARTBEAT-merkintöjä. Kytkimet Telemetria, Heartbeat ja Automaattinen vieritys ovat päällä." />
+
+## Toiminnot {#actions}
+
+**Järjestelmätoiminnot** sisältää painikkeet **Käynnistä uudelleen** (käynnistää aputietokoneen uudelleen) ja **Sammuta** (sammuttaa aputietokoneen). Molemmat vaativat, että drone on online-tilassa. Vahvistukseksi kirjoitat toiminnon nimen.
+
+Nämä toiminnot kohdistuvat vain aputietokoneeseen, eivät lentokontrolleriin. Sammutusta ei voi peruuttaa etänä: joku joutuu katkaisemaan dronen virrat ja kytkemään ne uudelleen päälle.
+
+<Screenshot id="fleet-manager/drone-detail--actions" alt="Toiminnot-välilehti, jossa on Järjestelmätoiminnot-kortti ja painikkeet Käynnistä uudelleen ja Sammuta" caption="Toiminnot-välilehti, jolla on avoinna vahvistusikkuna, joka pyytää kirjoittamaan toiminnon nimen vahvistukseksi." />
+
+## Nimeä uudelleen {#rename}
+
+Valitse **Nimeä uudelleen**, kirjoita uusi nimi kohtaan **Muokkaa dronea** ja tallenna. Nimi synkronoituu UAVcast-Proon, kun drone on online-tilassa.
+
+## Poista {#remove}
+
+**Poista** poistaa dronen organisaatiosta ja purkaa sen paritukset. Katso [Dronen poisto tai siirto](./remove-or-transfer.mdx).

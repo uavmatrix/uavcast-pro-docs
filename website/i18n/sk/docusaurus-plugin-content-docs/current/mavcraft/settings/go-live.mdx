@@ -1,0 +1,145 @@
+---
+title: "Vysielanie videa z dronu naživo na YouTube, Twitch alebo Facebook v MavCraft GCS"
+description: "Kde nájdete kľúč streamu na YouTube, kam ho vložiť v MavCraft GCS a ako začať vysielať naživo s HUD nad videom. Aj Twitch, Facebook, ľubovoľný server RTMP a SRT."
+sidebar_position: 1
+sidebar_label: "Vysielať naživo"
+---
+
+# Vysielať naživo
+
+Funkcia **Vysielať naživo** posiela video z dronu s HUD nad ním priamo z MavCraftu na YouTube, Twitch, Facebook, na váš vlastný server alebo na prijímač vysielania. OBS ani iný program nepotrebujete.
+
+Otvorte kartu **Video** na pravom okraji a otvorte sekciu **Vysielať naživo**.
+
+## Vysielanie na YouTube {#youtube}
+
+Z YouTube potrebujete jednu vec: svoj **kľúč streamu**. Hovorí YouTube, ku ktorému kanálu video patrí.
+
+### 1. Skopírujte kľúč streamu {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Kde je kľúč streamu v YouTube Studio." />
+
+1. V MavCraft kliknite v sekcii Vysielať naživo na **Otvoriť YouTube Studio** a prihláste sa do svojho kanála.
+2. Vpravo hore kliknite na **Create** a potom na **Go live**.
+3. V ponuke vľavo kliknite na **Stream**. Prvýkrát kliknite na **Create stream** a zadajte názov.
+4. Vedľa **Stream key** kliknite na **Copy**.
+
+Na tej stránke URL streamu nepotrebujete. MavCraft adresu YouTube už pozná a video posiela zašifrované.
+
+:::note Prvýkrát na tomto kanáli?
+YouTube môže zapnutie živého vysielania trvať **až 24 hodín** a kanál musí byť overený. Urobte to deň pred tým, kedy to budete potrebovať. Pozri [Začíname so živým vysielaním](https://support.google.com/youtube/answer/2474026) v Pomocníkovi YouTube.
+:::
+
+### 2. Vložte ho do MavCraft a vysielajte {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Sekcia Vysielať naživo s piatimi očíslovanými značkami: Streamovať na nastavené na YouTube, pole Kľúč streamu vyplnené bodkami, Odoslať nastavené na Video + HUD, bitová rýchlosť a oranžové tlačidlo Vysielať naživo">
+
+1. Nastavte **Streamovať na** na **YouTube**.
+2. Vložte kľúč do **Kľúč streamu** a stlačte **Enter**. Uloží sa do kľúčenky tohto počítača, takže to urobíte iba raz.
+3. Vyberte, čo chcete **Odoslať**. Bežne **Video + HUD**.
+4. Veľkosť a bitovú rýchlosť pri prvom pokuse nechajte tak, ako sú. Pozri [Kvalita obrazu](#quality).
+5. Kliknite na **Vysielať naživo**.
+
+</Showcase>
+
+### 3. Skontrolujte, že vysielate {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Spodná časť sekcie Vysielať naživo počas vysielania: tlačidlo Zastaviť stream a riadok s červenou bodkou, Naživo, 1280×720, 30 fps, 4,1 Mbit/s, GPU kodér, zvuk zapnutý" reverse>
+
+Riadok pod tlačidlom zobrazí **Naživo**, keď YouTube video prijme. Trvá to niekoľko sekúnd.
+
+Červený štítok **NAŽIVO** s časom vysielania zostáva na hornom paneli na každej stránke, takže nikdy nezabudnete, že je zapnutý. Kliknutím na neho sa vrátite k týmto nastaveniam.
+
+![Štítok NAŽIVO s časom vysielania na hornom paneli](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio zobrazí obraz o niekoľko sekúnd neskôr. Ak je pri vašom streame vypnuté **auto-start**, stlačte aj **Go live** v YouTube Studio.
+
+Keď skončíte, kliknite v MavCraft na **Zastaviť stream**.
+
+:::tip Najprv to vyskúšajte v súkromí
+Pred skúškou nastavte stream v YouTube Studio na **Private** alebo **Unlisted**. Diváci uvidia všetko, čo HUD zobrazuje.
+:::
+
+:::warning Kľúč streamu nezverejňujte
+Každý, kto má váš kľúč, môže vysielať na váš kanál. MavCraft uložený kľúč nikdy nezobrazuje a nikdy sa nezapisuje do súborov nastavení ani záznamov. Ak kľúč unikol, napríklad na snímke obrazovky, kliknite vedľa neho na **Reset** v YouTube Studio a nový vložte do MavCraft.
+:::
+
+## Twitch, Facebook a ďalšie servery RTMP {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Sekcia Vysielať naživo s Streamovať na nastavené na RTMP, adresou servera začínajúcou rtmps://live.example.com/app a kľúčom streamu zobrazeným bodkami">
+
+1. Nastavte **Streamovať na** na **RTMP**.
+2. Napíšte adresu **Server** z tabuľky nižšie.
+3. Vložte **Kľúč streamu** a stlačte **Enter**.
+4. Kliknite na **Vysielať naživo**.
+
+Ak ste dostali jednu dlhú adresu s kľúčom na konci, vložte ju celú do **Server**. MavCraft kľúč presunie do jeho vlastného poľa.
+
+</Showcase>
+
+| Služba | Server | Kde nájdete kľúč |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | **Server URL**, ktorá je zobrazená vedľa kľúča | Live Producer › Streaming software |
+| Vimeo, Wowza a ďalšie | Adresa RTMP alebo RTMPS v nastaveniach udalosti | Rovnaká stránka |
+| Váš vlastný server MediaMTX alebo nginx-rtmp | `rtmp://192.168.1.10/live` | Ľubovoľný názov, napríklad `drone` |
+
+Ak služba ponúka adresu začínajúcu na `rtmps://`, vyberte ju. Video sa potom na ceste šifruje.
+
+## SRT, pre riadiace centrum alebo vysielateľa {#srt}
+
+SRT posiela stratené video znova, takže lepšie zvláda slabú sieť ako RTMP. Použite ho, keď to prijímač vyžaduje.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Sekcia Vysielať naživo s Streamovať na nastavené na SRT: server 203.0.113.5:9000, ID streamu a heslo zobrazené bodkami a oneskorenie 200 ms" reverse>
+
+1. Nastavte **Streamovať na** na **SRT**.
+2. Do **Server** napíšte hostiteľa a port prijímača, napríklad `203.0.113.5:9000`.
+3. Vyplňte **ID streamu** a **Heslo**, ak ste ich dostali. Heslo má 10 až 79 znakov a šifruje stream.
+4. Nastavte **Oneskorenie**. Použite približne štvornásobok času obehu k prijímaču a viac pri slabej sieti. Dobrý začiatok je 200 ms.
+5. Kliknite na **Vysielať naživo**.
+
+</Showcase>
+
+Do **Server** môžete vložiť aj celú adresu SRT. MavCraft z nej vyplní ostatné polia:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Ak chcete skúšať s [MediaMTX](https://mediamtx.org) vo svojej sieti, použite server `192.168.1.10:8890` a ID streamu `publish:drone`. Potom na sledovanie otvorte `http://192.168.1.10:8888/drone` v prehliadači.
+
+## Kvalita obrazu {#quality}
+
+| Vaše internetové pripojenie | Veľkosť | Snímková frekvencia | Bitová rýchlosť |
+| --- | --- | --- | --- |
+| Slabé 4G, približne 3 Mbit/s nahor | 480p | 25 | 1500 kbit/s |
+| Bežné 4G alebo 5G, 6 Mbit/s nahor alebo viac | 720p | 30 | 4000 kbit/s (predvolené) |
+| Rýchle, 12 Mbit/s nahor alebo viac | 1080p | 30 | 8000 kbit/s |
+
+Ide o dobré východiská. Vaša rýchlosť nahrávania by mala byť približne jeden a pol násobok bitovej rýchlosti, pretože pripojenie nikdy nie je stabilné. YouTube má vlastný zoznam [odporúčaných bitových rýchlostí](https://support.google.com/youtube/answer/2853702).
+
+- **Odoslať:** **Video + HUD** vykreslí prístroje na video. **Iba HUD** odošle prístroje bez obrazu z kamery. **Iba video** posiela vlastný stream kamery tak, ako je, a takmer nezaťažuje procesor.
+- **HUD:** **Úplný** alebo **Minimálny** prístroje v streame. Vašu vlastnú obrazovku to nemení.
+- **Zvuk:** posiela zvuk hlavného videa, aj keď sú vaše reproduktory vypnuté. Počas vysielania ho môžete prepnúť.
+
+Ostatné nastavenia sú počas vysielania zamknuté. Ak ich chcete zmeniť, zastavte stream.
+
+## Ak to nefunguje {#troubleshooting}
+
+| Správa | Čo robiť |
+| --- | --- |
+| **Čaká sa na video** | Hlavné video ešte nehrá. Spustite ho v [Video › Zdroj](./video.mdx#source). |
+| **Server odmietol stream. Skontrolujte kľúč streamu** | Skopírujte kľúč znova. Overte, že je to kľúč pre tento kanál a že nebol resetovaný. |
+| **Server stále ukončuje spojenie** | Kľúč je nesprávny, alebo živé vysielanie ešte nie je pre kanál zapnuté. |
+| **Názov servera sa nenašiel** alebo **Server nie je dostupný** | Skontrolujte adresu servera a internetové pripojenie tohto počítača. Niektoré firemné siete blokujú port 1935 (RTMP). Skúste adresu `rtmps://`. |
+| **Internetové pripojenie nestíha** | Znížte **Bitovú rýchlosť**, potom **Veľkosť**. |
+| **Tento počítač nestíha vykresľovať stream** | Znížte **Veľkosť** alebo **Snímkovú frekvenciu**, alebo použite **Iba video**. |
+| **Prijímač neodpovedá** (SRT) | Skontrolujte adresu a to, či prijímač beží a počúva na tomto porte UDP. |
+| **Nesprávne heslo, alebo ho používa iba jedna strana** (SRT) | Na oboch stranách zadajte rovnaké heslo, alebo ho na oboch stranách nechajte prázdne. |
+| **Znovu sa pripája** | Spojenie sa prerušilo. MavCraft sa pokúša pripojiť sám. |
+
+Keď vysielate [ukážku](../connections.mdx#demo), HUD má označenie **DEMO**, aby ho nikto nepovažoval za skutočný let.
+
+Ak chcete obraz poslať namiesto toho programu vo vašej sieti, pozri [Výstup HUD](./hud-output.mdx).

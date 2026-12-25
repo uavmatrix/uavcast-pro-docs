@@ -13,7 +13,7 @@ A telemetria chega e o drone aparece no mapa, mas a área de vídeo continua pre
 
 <SymptomTable rows={[
   {symptom: 'Vídeo preto na estação de controle terrestre e na pré-visualização ao vivo do UAVcast-Pro', cause: 'A câmera não está em execução no drone', start: '#check-1'},
-  {symptom: 'A pré-visualização funciona, a estação continua preta', cause: '**Ativar Vídeo** está desativado para esta estação, ou o IP está errado', start: '#check-2'},
+  {symptom: 'A pré-visualização funciona, a estação continua preta', cause: 'Ativar Vídeo está desativado para esta estação, ou o IP está errado', start: '#check-2'},
   {symptom: 'Funcionava no Wi-Fi de casa, preto pelo 4G', cause: 'O destino usa um IP local em vez do IP da VPN', start: '#check-2'},
   {symptom: 'Tudo parece certo, mas continua preto no Windows', cause: 'O firewall bloqueia UDP de entrada na porta 5600', start: '#check-3'},
   {symptom: 'O QGroundControl mostra vídeo, o Mission Planner não', cause: 'O Mission Planner não tem uma fonte GStreamer definida', start: '#check-4'},
@@ -33,7 +33,7 @@ Se o drone não estiver produzindo vídeo, nenhuma configuração da estação d
 
 </Steps>
 
-<Screenshot id="uavcast-pro/camera" alt="Página Configurações da câmera do UAVcast-Pro com CAM 1 ativada e o painel Visualização ao Vivo mostrando No Video Available" caption="Câmera → Configurações da câmera com CAM 1 ativada. A Visualização ao Vivo mostra No Video Available até que **Ativar Pré-visualização ao Vivo?** seja marcado." />
+<Screenshot id="uavcast-pro/camera" alt="Página Configurações da câmera do UAVcast-Pro com CAM 1 ativada e o painel Visualização ao Vivo mostrando No Video Available" caption="Câmera → Configurações da câmera com CAM 1 ativada. A Visualização ao Vivo mostra No Video Available até que Ativar Pré-visualização ao Vivo? seja marcado." />
 
 :::note A pré-visualização não é a transmissão da estação
 A pré-visualização no navegador passa pelo servidor de mídia integrado (WebRTC na porta 8889). A estação de controle terrestre recebe uma transmissão H.264 separada por UDP. Uma pré-visualização funcionando prova que a câmera funciona, mas não que a transmissão UDP chega ao seu notebook.

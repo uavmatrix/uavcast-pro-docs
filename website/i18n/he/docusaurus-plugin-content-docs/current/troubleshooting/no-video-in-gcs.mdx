@@ -1,0 +1,153 @@
+---
+title: "אין וידאו ב-QGroundControl או ב-Mission Planner"
+sidebar_label: "אין וידאו בתחנת הקרקע"
+description: "הטלמטריה עובדת, אבל הווידאו נשאר שחור ב-QGroundControl או ב-Mission Planner? בדקו את המצלמה, את האפשרות ״הפעל וידאו״, כתובת היעד, UDP 5600 ותחנת הקרקע."
+sidebar_position: 2
+---
+
+# אין וידאו ב-QGroundControl או ב-Mission Planner
+
+הטלמטריה מגיעה והרחפן מופיע על המפה, אבל אזור הווידאו נשאר שחור, או שחלון הווידאו של QGroundControl מציג **WAITING FOR VIDEO**. עברו על הבדיקות לפי הסדר. ברוב המקרים בדיקה 2 או 3 פותרת את הבעיה.
+
+<Screenshot id="gcs/qgroundcontrol--fly-view" url="QGroundControl" alt="תצוגת Fly view של QGroundControl מחוברת לכלי ArduPilot: סרגל כלים עם Not Ready ו-Stabilize, משימה של חמש נקודות דרך במפה עם No GPS Lock for Vehicle, וחלון הווידאו בפינה השמאלית התחתונה מציג WAITING FOR VIDEO" caption="התסמין ב-QGroundControl: הטלמטריה מגיעה (Not Ready ו-Stabilize בסרגל הכלים; No GPS Lock כי במערך הניסוי הזה אין GPS), אבל חלון הווידאו בפינה השמאלית התחתונה מציג WAITING FOR VIDEO." />
+
+<SymptomTable rows={[
+  {symptom: 'הווידאו שחור בתחנת הקרקע ובתצוגה החיה של UAVcast-Pro', cause: 'המצלמה לא פועלת ברחפן', start: '#check-1'},
+  {symptom: 'התצוגה החיה עובדת, תחנת הקרקע נשארת שחורה', cause: 'הפעל וידאו כבוי לתחנת הקרקע הזו, או שה-IP שגוי', start: '#check-2'},
+  {symptom: 'עבד ב-Wi-Fi בבית, שחור דרך 4G', cause: 'היעד משתמש ב-IP מקומי במקום ב-IP של ה-VPN', start: '#check-2'},
+  {symptom: 'הכול נראה תקין, ועדיין שחור ב-Windows', cause: 'חומת האש חוסמת UDP נכנס בפורט 5600', start: '#check-3'},
+  {symptom: 'QGroundControl מציג וידאו, Mission Planner לא', cause: 'ב-Mission Planner לא הוגדר מקור GStreamer', start: '#check-4'},
+]} />
+
+## בדיקה 1: וידוא שהמצלמה משדרת ברחפן {/* #check-1 */}
+
+אם הרחפן לא מפיק וידאו, שום הגדרה בתחנת הקרקע לא תעזור.
+
+<Steps>
+
+1. פתחו את ממשק הווב של UAVcast-Pro ועברו ל-**מצלמה ← הגדרות מצלמה**.
+2. ודאו ש-**להפעיל את המצלמה?** הוא **כן** ושמצלמה נבחרה ב-**בחר מצלמה**.
+3. ודאו שהמצלמה פועלת: השורה **וידאו** בלוח הבקרה צריכה להציג **פועל**. אם היא עצורה, לחצו על **התחל** בדף המצלמה (הכפתור קורא **הפעל מחדש** כשהמצלמה פועלת).
+4. הדליקו את **להפעיל תצוגה חיה?** והסתכלו על **תצוגה חיה**. אם אתם רואים תמונה, המצלמה עובדת ואפשר לעבור לבדיקה 2.
+5. אם **בחר מצלמה** מציג **אין מצלמות זמינות**, עברו ל-[המצלמה לא זוהתה](./camera-not-detected.mdx).
+
+</Steps>
+
+<Screenshot id="uavcast-pro/camera" alt="דף הגדרות המצלמה של UAVcast-Pro עם CAM 1 מופעלת ופאנל תצוגה חיה שמציג אין וידאו זמין" caption="מצלמה ← הגדרות מצלמה עם CAM 1 מופעלת. התצוגה החיה מציגה אין וידאו זמין, עד שמסמנים את התיבה ״להפעיל תצוגה חיה?״." />
+
+:::note התצוגה המקדימה אינה הזרם לתחנת הקרקע
+התצוגה המקדימה בדפדפן עוברת דרך שרת המדיה המובנה (WebRTC בפורט 8889). תחנת הקרקע מקבלת זרם H.264 נפרד מעל UDP. תצוגה שעובדת מוכיחה שהמצלמה עובדת, לא שזרם ה-UDP מגיע ללפטופ שלכם.
+:::
+
+אם **יומני פעולות** בדף המצלמה מציינים שמצלמה *does not support* רזולוציה, בחרו ערך אחר ב-**רזולוציה**. UAVcast-Pro עובר לגודל הנתמך הגדול ביותר ומתעד באיזה גודל השתמש.
+
+## בדיקה 2: בדיקת היעד של תחנת הקרקע {/* #check-2 */}
+
+UAVcast-Pro שולח וידאו רק ליעדים שבהם הווידאו דלוק. לטלמטריה ולווידאו יש מתגים נפרדים, ו-**שניהם כבויים ביעד חדש**.
+
+<Steps>
+
+1. עברו אל **תחנות קרקע** ומצאו את הכרטיס של המחשב שמריץ את תחנת הקרקע שלכם.
+2. ודאו ש-**הפעל נקודת קצה** ו-**הפעל וידאו** דלוקים שניהם.
+3. בדקו את **IP או מארח יעד**. זו חייבת להיות כתובת ה-IPv4 של מחשב תחנת הקרקע כפי שהרחפן רואה אותה. שמות מארח לא מתקבלים.
+4. ודאו ש-**פורט וידאו** הוא `5600`, או הפורט שבו תחנת הקרקע מאזינה.
+5. השדות נשמרים כשיוצאים מהם או לוחצים על Enter. סימן ירוק מאשר את השמירה.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/ground-control--video-enabled" alt="פורט וידאו 5600 ומתג הפעל וידאו דלוק" caption="תחנות קרקע: יעד עם הפעל וידאו דלוק ופורט וידאו 5600." />
+
+:::warning טסים דרך 4G? השתמשו בכתובת ה-VPN
+בקישור סלולרי הרחפן לא יכול להגיע לכתובת המקומית של הלפטופ שלכם (כמו `192.168.1.20`). השתמשו בכתובת שהלפטופ שלכם מקבל ב-VPN (Fleet Manager VPN, Tailscale או ZeroTier). ב-Windows הריצו `ipconfig` ומצאו את מתאם Tailscale או ZeroTier.
+:::
+
+משתמשים ב-Fleet Manager? היעדים נוצרים עבורכם כשמוסיפים קישור זרם, וכל רחפן נוסף באותה תחנת קרקע מקבל פורטים משלו. בדקו את פורט הווידאו המופיע בקישור, ולא את 5600. ראו [קישורי זרם](../fleet-manager/network/stream-bindings.mdx).
+
+## בדיקה 3: מתן הרשאה ל-UDP 5600 בחומת האש {/* #check-3 */}
+
+הווידאו מגיע כתעבורת UDP נכנסת. ב-Windows זה חסום כברירת מחדל, גם כשהטלמטריה עוברת, כי תחנת הקרקע ביקשה חריגה.
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+פתחו את **PowerShell as Administrator** והריצו:
+
+```powershell title="PowerShell (כמנהל)"
+New-NetFirewallRule -DisplayName "UAV Video" -Direction Inbound -Protocol UDP -LocalPort 5600 -Action Allow
+New-NetFirewallRule -DisplayName "MAVLink Telemetry" -Direction Inbound -Protocol UDP -LocalPort 14550 -Action Allow
+```
+
+מתאמי ZeroTier ו-Tailscale מסווגים לעיתים קרובות כרשת *Public*. כלל שנוצר כך חל על כל הפרופילים.
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash title="UFW"
+sudo ufw allow 5600/udp comment 'UAV Video'
+sudo ufw allow 14550/udp comment 'MAVLink Telemetry'
+```
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+חומת האש של macOS מאפשרת UDP נכנס לאפליקציות שאתם מאשרים. אם לחצתם על *דחה* כש-QGroundControl הופעל לראשונה, אפשרו לה שוב ב-**System Settings ← Network ← Firewall ← Options**.
+
+</TabItem>
+</Tabs>
+
+## בדיקה 4: הגדרת הווידאו בתחנת הקרקע {/* #check-4 */}
+
+<Tabs>
+<TabItem value="qgc" label="QGroundControl" default>
+
+<Steps>
+
+1. לחצו על סמל **Q**, ואז על **Application Settings**.
+2. פתחו את הגדרות הווידאו (**Video**, או **General ← Video** בגרסאות ישנות יותר).
+3. הגדירו את **Source** ל-**UDP h.264 Video Stream**, ובדקו שכתובת ה-UDP משתמשת בפורט `5600` (**UDP URL** `0.0.0.0:5600` בגרסאות הנוכחיות, **UDP Port** `5600` בגרסאות ישנות יותר).
+4. חזרו ל-Fly view. אריח הווידאו אמור להציג תמונה תוך כמה שניות.
+
+</Steps>
+
+</TabItem>
+<TabItem value="mp" label="Mission Planner">
+
+Mission Planner מציג את הווידאו ב-HUD. אם הוא נשאר שחור, הגדירו את המקור ידנית:
+
+<Steps>
+
+1. לחצו לחיצה ימנית על ה-HUD ובחרו **Video ← Set GStreamer Source**.
+2. הדביקו את הצינור הבא ואשרו:
+
+</Steps>
+
+```text title="מקור GStreamer של Mission Planner"
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+```
+
+</TabItem>
+</Tabs>
+
+## בדיקה 5: בדיקת הזרם בלי תחנת קרקע {/* #check-5 */}
+
+הבדיקה הזו מוציאה מהתמונה את תוכנת תחנת הקרקע. אם נפתח חלון עם וידאו, הרחפן, הרשת וחומת האש תקינים, והבעיה נמצאת בהגדרות תחנת הקרקע.
+
+```bash title="Windows, Linux ו-macOS"
+gst-launch-1.0 -v udpsrc port=5600 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! autovideosink sync=false
+```
+
+:::warning ב-Windows: בחרו בהתקנה המלאה
+כשאתם מתקינים את GStreamer (MSVC 64-bit runtime), בחרו **Complete**. ההתקנה Typical משמיטה את מפענח ה-H.264, והפקודה נכשלת עם `no element "avdec_h264"`.
+:::
+
+סגרו את הבדיקה לפני שאתם פותחים שוב את תחנת הקרקע: בכל רגע רק תוכנה אחת יכולה להאזין בפורט 5600. הגדרת המקלט צעד אחר צעד: [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx), [QGroundControl](../uavcast-pro/ground-stations/qgroundcontrol.mdx), ו-GStreamer ב-[Windows](../uavcast-pro/ground-stations/gstreamer-windows.mdx), ב-[Linux](../uavcast-pro/ground-stations/gstreamer-linux.mdx) או ב-[macOS](../uavcast-pro/ground-stations/gstreamer-macos.mdx).
+
+:::tip יש וידאו, אבל מקוטע ב-4G?
+ראו [וידאו מקוטע או מעוכב](./choppy-or-delayed-video.mdx).
+:::
+
+## אם עדיין אין וידאו {#still-no-video}
+
+[הורידו את היומנים](./collect-logs.mdx) כשנבחר **שרת מצלמה** ברשימת היומנים, ושלחו אותם אל **support@uavmatrix.com** יחד עם גרסת UAVcast-Pro, דגם המצלמה ותחנת הקרקע שאתם משתמשים בה.
+
+ראו גם: [הגדרות מצלמה](../uavcast-pro/camera/index.mdx) · [תחנות קרקע](../uavcast-pro/ground-stations/index.mdx)

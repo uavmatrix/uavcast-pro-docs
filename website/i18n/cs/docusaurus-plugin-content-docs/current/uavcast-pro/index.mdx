@@ -1,0 +1,60 @@
+---
+title: "Dokumentace UAVcast-Pro: každá stránka webového rozhraní"
+description: "Přehled webového rozhraní UAVcast-Pro: přehled, datové toky, řídicí jednotka, letová mapa, pozemní stanice, kamera, modem, VPN, párování s Fleet Manager, uživatelé a nastavení."
+sidebar_position: 1
+sidebar_label: "Úvod"
+---
+
+# UAVcast-Pro
+
+Tato sekce popisuje každou stránku webového rozhraní UAVcast-Pro v pořadí bočního panelu aplikace. Každá stránka vysvětluje, k čemu obrazovka slouží, jak ji nastavit, a uvádí každé nastavení s výchozí hodnotou. Jste s UAVcast-Pro noví? Začněte [Rychlým startem](../get-started/quick-start.mdx).
+
+## Provoz {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Přehled" description="Stav řídicí jednotky, GPS, spojení, videa a napájení na první pohled." />
+  <Card href="/uavcast-pro/data-streams/" title="Datové toky" description="Vlastní živé přehledy pro libovolnou hodnotu MAVLink nebo senzoru." />
+  <Card href="/uavcast-pro/flight-controller/" title="Řídicí jednotka" description="Spojení přes USB nebo UART s automatickým zjištěním portu a rychlosti, NTRIP/RTK a injektory." />
+  <Card href="/uavcast-pro/flight-map/" title="Letová mapa" description="Živá mapa, kokpitní HUD, armování a odarmování, režimy, mise, rádio, inspektor a analýza logů." />
+  <Card href="/uavcast-pro/ground-stations/" title="Pozemní stanice a video" description="Cíle a postupy krok za krokem pro Mission Planner, QGroundControl, GStreamer, Android a VLC." />
+</CardGrid>
+
+## Konektivita {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="HiLink a klasické modemy 4G/LTE s automatickým APN." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Virtuální privátní síť" description="VPN Fleet Manager, nebo vaše vlastní síť Tailscale či ZeroTier." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dynamický DNS" description="Udržujte název hostitele nasměrovaný na veřejnou IP adresu dronu." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Sítě" description="Rozhraní a priorita Wi-Fi proti modemu." />
+</CardGrid>
+
+## Média {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Nastavení kamery" description="Kamery CSI a USB, rozlišení, datový tok, nízkolatenční H.264 přes UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Dvě kamery" description="Přepínání kanálem RC, nebo dvojitý stream." />
+  <Card href="/uavcast-pro/camera/audio/" title="Zvuk" description="Zvuk z mikrofonu v náhledu a pro pozemní stanice." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Nahrávky" description="Nahrávání videa a telemetrie na dronu se zpětnou kontrolou letu." />
+</CardGrid>
+
+## Správa {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Správa flotily" description="Spárujte dron s UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Uživatelé" description="Přihlášení správce a uživatelé jen pro čtení." />
+  <Card href="/uavcast-pro/application-settings/" title="Aplikace" description="Port, jazyk, logy pro podporu, záloha a obnovení databáze." />
+</CardGrid>
+
+## Porty na první pohled {#ports-at-a-glance}
+
+| Port | Směr | K čemu slouží |
+|---|---|---|
+| TCP 80 | Prohlížeč → dron | Webové rozhraní (nastavitelné) a HTTP injektory |
+| UDP 14550 | Dron → pozemní stanice | Telemetrie MAVLink (pro každý cíl, nastavitelné) |
+| UDP 5600 | Dron → pozemní stanice | Video, kamera 1 (pro každý cíl, nastavitelné) |
+| UDP 5601 | Dron → pozemní stanice | Video, kamera 2 při dvojitém streamu (výchozí Port videa + 1) |
+| UDP 5602 | Dron → pozemní stanice | Zvuk (Port videa + 2) |
+| TCP 8889, UDP 8189 | Prohlížeč → dron | Živý náhled (signalizace a média WebRTC) |
+| TCP 8883 | Dron → Fleet Manager | Spojení s Fleet Manager (MQTT přes TLS) |
+| TCP 2101 | Dron → caster NTRIP | Korekce RTK (port casteru) |
+| UDP 14600 | Senzor → dron | UDP injektor (výchozí, nastavitelné) |

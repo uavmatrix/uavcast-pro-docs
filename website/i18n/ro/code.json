@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Cumpărați UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Vedeți planurile și prețurile"
+  },
+  "buy.boxAria": {
+    "message": "Cumpărați o licență UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager este inclus cu o licență UAVcast-Pro. Fiecare dronă asociată are nevoie de una."
+  },
+  "buy.activateText": {
+    "message": "Aveți nevoie de o licență UAVcast-Pro ca să activați drona. Cumpărați una din magazinul UAVmatrix."
+  },
+  "doc.aiPrompt": {
+    "message": "Citește {url} și ajută-mă cu el. Folosesc {product}."
+  },
+  "doc.readingTime": {
+    "message": "Citire de {n} min"
+  },
+  "doc.copyPageTitle": {
+    "message": "Copiați această pagină ca Markdown, pentru notițe sau un asistent AI"
+  },
+  "doc.copied": {
+    "message": "Copiat"
+  },
+  "doc.copyFailed": {
+    "message": "Copierea a eșuat"
+  },
+  "doc.copyPage": {
+    "message": "Copiază pagina"
+  },
+  "doc.pageActions": {
+    "message": "Mai multe acțiuni pentru pagină: copiere, deschidere într-un asistent AI, vizualizare ca Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Copiază pagina ca Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Pentru notițe sau orice asistent AI"
+  },
+  "doc.openChatGPT": {
+    "message": "Deschide în ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Întrebați ChatGPT despre această pagină"
+  },
+  "doc.openClaude": {
+    "message": "Deschide în Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "Întrebați Claude despre această pagină"
+  },
+  "doc.viewMarkdown": {
+    "message": "Vezi ca Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Versiunea în text simplu a acestei pagini"
+  },
+  "doc.edit": {
+    "message": "Editează"
+  },
+  "feedback.question": {
+    "message": "Această pagină v-a fost utilă?"
+  },
+  "feedback.yes": {
+    "message": "Da"
+  },
+  "feedback.no": {
+    "message": "Nu"
+  },
+  "feedback.thanks": {
+    "message": "Mulțumim că ne-ați spus."
+  },
+  "feedback.what": {
+    "message": "Ce lipsea sau ce era greșit? Citim fiecare raport."
+  },
+  "feedback.placeholder": {
+    "message": "De exemplu: setarea are alt nume în versiunea mea"
+  },
+  "feedback.send": {
+    "message": "Trimiteți feedback"
+  },
+  "feedback.or": {
+    "message": "sau"
+  },
+  "feedback.issue": {
+    "message": "deschideți o problemă pe GitHub"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "scrieți suportului"
+  },
+  "install.copied": {
+    "message": "Copiat"
+  },
+  "install.copyAria": {
+    "message": "Copiază comanda de instalare"
+  },
+  "install.copy": {
+    "message": "Copiază"
+  },
+  "install.oneCommand": {
+    "message": "Instalați dintr-o singură comandă"
+  },
+  "install.docNote": {
+    "message": "Rulați-o pe calculatorul companion (Raspberry Pi OS pe 64 de biți, Debian sau Ubuntu, cu internet). Pașii de mai jos explică ce face și cum pregătiți dispozitivul."
+  },
+  "install.heroLabel": {
+    "message": "Instalați UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Alte metode și cerințe"
+  },
+  "q.mp": {
+    "message": "Video în Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Video în QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer pe Windows"
+  },
+  "q.pairing": {
+    "message": "Cod de asociere"
+  },
+  "q.apn": {
+    "message": "Setări APN"
+  },
+  "q.heartbeat": {
+    "message": "Fără heartbeat MAVLink"
+  },
+  "goal.first.tag": {
+    "message": "Începeți aici"
+  },
+  "goal.first.title": {
+    "message": "Configurez prima mea dronă"
+  },
+  "goal.first.body": {
+    "message": "Instalați UAVcast-Pro pe calculatorul companion, conectați controlerul de zbor și primiți video în direct în stația la sol."
+  },
+  "goal.first.quick": {
+    "message": "Pornire rapidă"
+  },
+  "goal.first.mp": {
+    "message": "Video în Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Video în QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Adăugați stația la sol"
+  },
+  "goal.first.license": {
+    "message": "Activați licența"
+  },
+  "goal.first.hw": {
+    "message": "Cerințe hardware"
+  },
+  "goal.fleet.tag": {
+    "message": "Proprietari și administratori"
+  },
+  "goal.fleet.title": {
+    "message": "Administrez o flotă"
+  },
+  "goal.fleet.body": {
+    "message": "Aduceți drone, stații la sol și licențe într-o singură organizație, urmăriți fiecare zbor pe o hartă în direct și dați echipei acces potrivit."
+  },
+  "goal.fleet.org": {
+    "message": "Creați o organizație"
+  },
+  "goal.fleet.pair": {
+    "message": "Asociați o dronă cu un cod"
+  },
+  "goal.fleet.team": {
+    "message": "Rolurile Proprietar, Administrator și Observator"
+  },
+  "goal.fleet.overview": {
+    "message": "Prezentarea generală a Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Integrez prin API"
+  },
+  "goal.api.body": {
+    "message": "Trimiteți valorile proprilor senzori în fluxul MAVLink, primiți video în propriul software și trimiteți telemetria către mai multe unelte."
+  },
+  "goal.api.injectors": {
+    "message": "Injectori de telemetrie (HTTP, UDP, serial)"
+  },
+  "goal.api.video": {
+    "message": "Primiți video cu GStreamer pe Windows"
+  },
+  "goal.api.ports": {
+    "message": "Porturi și protocoale"
+  },
+  "goal.api.streams": {
+    "message": "Panouri Fluxuri de date"
+  },
+  "goal.broken.tag": {
+    "message": "Porniți de la simptom"
+  },
+  "goal.broken.title": {
+    "message": "Ceva nu funcționează"
+  },
+  "goal.broken.body": {
+    "message": "Fiecare remediere enumeră verificările în ordinea care rezolvă cele mai multe cazuri, cu setarea exactă de verificat."
+  },
+  "goal.broken.video": {
+    "message": "Nu există video în stația la sol"
+  },
+  "goal.broken.hb": {
+    "message": "Fără heartbeat MAVLink"
+  },
+  "goal.broken.logs": {
+    "message": "Colectați jurnalele pentru suport"
+  },
+  "goal.broken.all": {
+    "message": "Toată depanarea"
+  },
+  "feat.video": {
+    "message": "Transmitere video"
+  },
+  "feat.video.desc": {
+    "message": "H.264 prin UDP, două camere, înregistrare"
+  },
+  "feat.gcs": {
+    "message": "Telemetrie și GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl și altele"
+  },
+  "feat.modem": {
+    "message": "Modeme mobile"
+  },
+  "feat.modem.desc": {
+    "message": "Modemuri HiLink și stick, APN automat"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Ajungeți la dronă fără redirecționare de porturi"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Poziționare centimetrică prin legătura mobilă"
+  },
+  "feat.inj": {
+    "message": "Injectori"
+  },
+  "feat.inj.desc": {
+    "message": "Senzorii dumneavoastră ca valori MAVLink native"
+  },
+  "pl.u.install": {
+    "message": "Instalare"
+  },
+  "pl.u.camera": {
+    "message": "Transmitere video"
+  },
+  "pl.u.modem": {
+    "message": "Modeme mobile"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Configurați organizația"
+  },
+  "pl.f.pair": {
+    "message": "Asociați prima dronă"
+  },
+  "pl.f.map": {
+    "message": "Hartă în direct și telemetrie"
+  },
+  "pl.f.team": {
+    "message": "Membri și roluri"
+  },
+  "start.quick.meta": {
+    "message": "Tutorial · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Pornire rapidă"
+  },
+  "start.quick.desc": {
+    "message": "De la un card SD gol până la video și telemetrie în direct în stația la sol."
+  },
+  "start.quick.step0": {
+    "message": "Scrieți un sistem pe 64 de biți"
+  },
+  "start.quick.step1": {
+    "message": "Rulați instalatorul"
+  },
+  "start.quick.step2": {
+    "message": "Conectați controlerul de zbor"
+  },
+  "start.quick.step3": {
+    "message": "Adăugați stația la sol"
+  },
+  "start.hw.meta": {
+    "message": "Referință"
+  },
+  "start.hw.title": {
+    "message": "Cerințe hardware"
+  },
+  "start.hw.desc": {
+    "message": "Calculatoare companion, controlere de zbor, camere și modeme. Verificați-le înainte să cumpărați piese."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Orice calculator Linux arm64 sau amd64"
+  },
+  "start.hw.b2": {
+    "message": "Orice controler de zbor MAVLink (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "Modeme USB și HiLink LTE"
+  },
+  "start.license.meta": {
+    "message": "Licențiere"
+  },
+  "start.license.title": {
+    "message": "Activați licența"
+  },
+  "start.license.desc": {
+    "message": "Activați o cheie pe un dispozitiv, mutați-o pe alt hardware și aflați cum funcționează sloturile de dispozitive."
+  },
+  "start.license.step0": {
+    "message": "Cumpărați o cheie din magazinul UAVmatrix"
+  },
+  "start.license.step1": {
+    "message": "Deschideți Aplicație › Manager de licențe"
+  },
+  "start.license.step2": {
+    "message": "Introduceți cheia cât timp sunteți online"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetrie și video"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetrie pe UDP 14550 și sursa video GStreamer pentru HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetrie și video"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetrie și video H.264 pe UDP 5600, pe desktop și Android."
+  },
+  "pop.gstwin": {
+    "message": "Primiți video cu GStreamer pe Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "Instalați versiunea potrivită de GStreamer și redați fluxul de la dronă."
+  },
+  "pop.4g": {
+    "message": "Zburați dincolo de linia vizuală prin 4G"
+  },
+  "pop.4g.desc": {
+    "message": "Modem, VPN Fleet Manager, telemetrie și video către QGroundControl sau Mission Planner."
+  },
+  "pop.pair": {
+    "message": "Asociați o dronă cu Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "Introduceți în Fleet Manager codul de 8 cifre pe care îl afișează UAVcast-Pro."
+  },
+  "pop.modem": {
+    "message": "Configurați un modem mobil"
+  },
+  "pop.modem.desc": {
+    "message": "Modem HiLink sau stick, APN și conectare automată."
+  },
+  "pop.gcs": {
+    "message": "Conectați Mission Planner sau QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetrie pe UDP 14550 și video pe UDP 5600 către fiecare stație la sol."
+  },
+  "pop.rtk": {
+    "message": "RTK prin 4G cu un server NTRIP"
+  },
+  "pop.rtk.desc": {
+    "message": "Corecții RTCM3 de la un server către controlerul de zbor, pentru RTK fixat."
+  },
+  "pop.bind": {
+    "message": "Atribuiri de fluxuri și alocarea porturilor"
+  },
+  "pop.bind.desc": {
+    "message": "Cum mai multe drone folosesc aceeași stație la sol."
+  },
+  "pop.rec": {
+    "message": "Înregistrați zboruri și revizuiți-le"
+  },
+  "pop.rec.desc": {
+    "message": "Video și telemetrie pe dronă, redate pe o singură cronologie."
+  },
+  "pop.ts": {
+    "message": "Acces la distanță cu Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Ajungeți la dronă în tailnet-ul dumneavoastră prin LTE, fără redirecționare de porturi."
+  },
+  "pop.multi": {
+    "message": "Transmiteți către mai multe stații la sol"
+  },
+  "pop.multi.desc": {
+    "message": "Pilot, operator de sarcină utilă și observatori pe aceeași dronă."
+  },
+  "pop.onboard": {
+    "message": "Configurați o flotă cu Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Licențe, denumire, asociere, VPN și atribuiri de fluxuri pentru multe drone."
+  },
+  "ts.video": {
+    "message": "Nu există video în QGroundControl sau Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Fără heartbeat MAVLink de la controlerul de zbor"
+  },
+  "ts.telemetry": {
+    "message": "Nu există telemetrie în stația la sol"
+  },
+  "ts.license": {
+    "message": "Cheia de licență nu se activează"
+  },
+  "ts.modem": {
+    "message": "Modemul se conectează, dar nu are internet"
+  },
+  "ts.web": {
+    "message": "Interfața web nu se deschide"
+  },
+  "ts.offline": {
+    "message": "Drona apare Offline în Fleet Manager"
+  },
+  "ts.power": {
+    "message": "Subtensiune și limitare (throttling)"
+  },
+  "recent.2026-11-24": {
+    "message": "Licențele cumpărate cu o altă adresă de e-mail pot fi asociate contului dumneavoastră."
+  },
+  "recent.2026-11-21": {
+    "message": "Remedieri la cameră: nu mai apare „Insufficient permissions”, iar video-ul continuă când previzualizarea în direct este oprită."
+  },
+  "recent.2026-11-16": {
+    "message": "Înregistrare pe cameră, gestionarea stocării și playerul de analiză a zborului."
+  },
+  "recent.2026-11-09": {
+    "message": "Sunet de la cameră prin Opus și recuperare mai rapidă NTRIP/RTK după o conexiune întreruptă."
+  },
+  "area.getStarted": {
+    "message": "Începeți"
+  },
+  "area.getStarted.blurb": {
+    "message": "Instalare, activare și primul zbor"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Software pentru calculatorul companion al dronei"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Drone, stații la sol și oameni într-un singur loc"
+  },
+  "area.guides": {
+    "message": "Ghiduri"
+  },
+  "area.guides.blurb": {
+    "message": "Ghiduri pas cu pas pentru sarcini"
+  },
+  "area.troubleshooting": {
+    "message": "Depanare"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Porniți de la simptom"
+  },
+  "area.reference": {
+    "message": "Referință"
+  },
+  "area.reference.blurb": {
+    "message": "Porturi, setări, hardware suportat"
+  },
+  "nav.getStarted": {
+    "message": "Începeți"
+  },
+  "nav.guides": {
+    "message": "Ghiduri"
+  },
+  "nav.troubleshooting": {
+    "message": "Depanare"
+  },
+  "nav.reference": {
+    "message": "Referință"
+  },
+  "nav.changelog": {
+    "message": "Noutăți"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Software pentru calculatorul companion al dronei"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Drone, licențe și oameni într-un singur loc"
+  },
+  "product.all": {
+    "message": "Toată documentația"
+  },
+  "product.all.sub": {
+    "message": "Pagina de start, ghiduri și referință"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Stație la sol gratuită pentru Windows, macOS și Linux"
+  },
+  "product.fleetApp": {
+    "message": "Deschideți Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Conectați-vă la organizația dumneavoastră"
+  },
+  "buy.license": {
+    "message": "Cumpărați o licență"
+  },
+  "home.mavcraft.download": {
+    "message": "Descărcați pentru Windows, macOS și Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "Comparați cu Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "Codul sursă pe GitHub"
+  },
+  "home.chip": {
+    "message": "Documentație UAVmatrix · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Configurați, zburați și gestionați."
+  },
+  "home.titleLine2": {
+    "message": "Găsiți răspunsul rapid."
+  },
+  "home.subApps": {
+    "message": "Ghiduri și referință pentru fiecare aplicație UAVmatrix, de la prima pornire până la o flotă care transmite video și telemetrie în direct prin 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Căutați ghiduri, setări și mesaje de eroare"
+  },
+  "home.popular": {
+    "message": "Populare:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Pe dronă"
+  },
+  "home.uavcast.short": {
+    "message": "Legătură 4G/5G, două camere în direct și telemetrie MAVLink de la un Raspberry Pi sau Jetson de pe dronă."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "Harta de zbor UAVcast-Pro cu două camere în direct"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Pe calculatorul dumneavoastră"
+  },
+  "home.mavcraft.free": {
+    "message": "Gratuit · cod deschis"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alfa"
+  },
+  "home.mavcraft.short": {
+    "message": "O stație la sol modernă pentru drone ArduPilot și PX4. Se conectează direct la UAVcast-Pro, fără VPN de configurat."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS conectat la UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "În browser"
+  },
+  "home.fleet.short": {
+    "message": "Drone, stații la sol și oameni într-o singură organizație, cu fiecare zbor pe o hartă în direct."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Harta în direct din Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "Porniți de la obiectivul dumneavoastră"
+  },
+  "home.goals.title": {
+    "message": "Alegeți drumul care se potrivește cu ce faceți"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Răsfoiți după funcție"
+  },
+  "home.start.kicker": {
+    "message": "Începeți aici"
+  },
+  "home.start.title": {
+    "message": "Sunteți nou cu UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "Articole populare"
+  },
+  "home.popular.filter": {
+    "message": "Filtrați articolele"
+  },
+  "home.popular.all": {
+    "message": "Toate"
+  },
+  "home.popular.allGuides": {
+    "message": "Toate ghidurile"
+  },
+  "home.trouble.title": {
+    "message": "Ceva nu funcționează?"
+  },
+  "home.trouble.all": {
+    "message": "Toate remediile"
+  },
+  "home.trouble.foot": {
+    "message": "Contactați suportul? Atașați arhiva de jurnale din {path} din UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "Aplicație › Jurnalizare"
+  },
+  "home.trouble.how": {
+    "message": "Cum"
+  },
+  "home.copy": {
+    "message": "Copiază {value}"
+  },
+  "home.support.kicker": {
+    "message": "Contactați suportul"
+  },
+  "home.support.title": {
+    "message": "Tot blocat? Vorbiți cu cei care îl construiesc."
+  },
+  "home.support.body": {
+    "message": "Suportul este asigurat de dezvoltatorii UAVcast-Pro. Includeți versiunea UAVcast-Pro și arhiva de jurnale, iar de obicei putem răspunde dintr-un singur mesaj."
+  },
+  "home.support.email": {
+    "message": "E-mail"
+  },
+  "home.support.emailBody": {
+    "message": "Probleme cu licența, instalarea și zborurile. Atașați fișierele de jurnal."
+  },
+  "home.support.discord": {
+    "message": "Comunitatea Discord"
+  },
+  "home.support.discordBody": {
+    "message": "Întrebați alți piloți, împărtășiți configurații și aflați primii noutățile de lansare."
+  },
+  "home.support.join": {
+    "message": "Intrați pe server"
+  },
+  "home.support.fm": {
+    "message": "În Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "Proprietarii și administratorii primesc ajutor de la FleetBot și de la tichetele de suport din aplicație."
+  },
+  "home.support.fmLink": {
+    "message": "Suportul Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Modificări recente"
+  },
+  "home.recent.all": {
+    "message": "Toate noutățile"
+  },
+  "home.metaTitleApps": {
+    "message": "Documentația UAVmatrix: UAVcast-Pro, MavCraft GCS și Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Instalați UAVcast-Pro, transmiteți video de la dronă și telemetrie MAVLink prin 4G/LTE către Mission Planner sau QGroundControl și gestionați flota cu Fleet Manager de la UAVmatrix."
+  },
+  "searchPage.title": {
+    "message": "Căutați în documentație"
+  },
+  "search.placeholder": {
+    "message": "Căutați ghiduri, setări și mesaje de eroare"
+  },
+  "search.dialog": {
+    "message": "Căutați în documentație"
+  },
+  "search.all": {
+    "message": "Toate"
+  },
+  "search.noIndex": {
+    "message": "Indexul de căutare este creat de compilarea de producție. Rulați npm run build, apoi npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} rezultate pentru „{q}”"
+  },
+  "searchPage.metaTitle": {
+    "message": "Căutare"
+  },
+  "searchPage.metaDescription": {
+    "message": "Căutați în documentația UAVmatrix."
+  },
+  "home.schematic": {
+    "message": "Cum circulă datele: UAVcast-Pro de pe calculatorul companion trimite starea către Fleet Manager prin MQTT cu TLS pe portul 8883, iar video-ul și telemetria MAVLink către stația la sol pe porturile UDP 5600 și 14550, direct sau printr-un VPN WireGuard."
+  },
+  "home.schematic.aircraft": {
+    "message": "AERONAVĂ"
+  },
+  "home.schematic.companion": {
+    "message": "Calculator companion"
+  },
+  "home.schematic.modem": {
+    "message": "Modem LTE · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "CLOUD"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Stare, poziție, licențe"
+  },
+  "home.schematic.ground": {
+    "message": "SOL"
+  },
+  "home.schematic.gcs": {
+    "message": "Stație la sol"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Direct sau printr-un VPN WireGuard"
+  },
+  "home.schematic.link": {
+    "message": "LEGĂTURĂ · CELULAR / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Temp."
+  },
+  "home.mini.uplink": {
+    "message": "Uplink · ultimele 60 s"
+  },
+  "home.mini.armed": {
+    "message": "ARMATĂ"
+  },
+  "home.mini.online": {
+    "message": "ONLINE"
+  },
+  "home.mini.ago": {
+    "message": "acum 4 h"
+  },
+  "search.other": {
+    "message": "Altele"
+  },
+  "search.close": {
+    "message": "Închideți căutarea"
+  },
+  "search.scope": {
+    "message": "Limitați rezultatele la"
+  },
+  "search.recent": {
+    "message": "Recente"
+  },
+  "search.try": {
+    "message": "Încercați"
+  },
+  "search.none": {
+    "message": "Niciun rezultat pentru „{q}”."
+  },
+  "search.noneHint": {
+    "message": "Încercați numele unei setări sau mesajul exact de eroare, ori întrebați pe Discord."
+  },
+  "search.loading": {
+    "message": "Se încarcă indexul de căutare…"
+  },
+  "search.navigate": {
+    "message": "pentru navigare"
+  },
+  "search.open": {
+    "message": "pentru deschidere"
+  },
+  "search.toClose": {
+    "message": "pentru închidere"
+  },
+  "search.offline": {
+    "message": "index offline"
+  },
+  "shot.close": {
+    "message": "Închideți"
+  },
+  "shot.placeholder": {
+    "message": "Loc pentru captura de ecran: {id}"
+  },
+  "shot.soon": {
+    "message": "Captura de ecran va apărea în curând"
+  },
+  "shot.enlarge": {
+    "message": "Mărește captura de ecran: {alt}"
+  },
+  "symptom.check": {
+    "message": "Verificarea {n}"
+  },
+  "symptom.step": {
+    "message": "Pasul {n}"
+  },
+  "symptom.go": {
+    "message": "Mergeți"
+  },
+  "symptom.see": {
+    "message": "Ce vedeți"
+  },
+  "symptom.cause": {
+    "message": "Cauza probabilă"
+  },
+  "symptom.start": {
+    "message": "Începeți la"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Ilustrație Mission Planner: în colțul din dreapta sus, tipul conexiunii setat pe UDP și butonul Connect, apoi o fereastră care cere portul de ascultare, cu 14550 introdus."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Ilustrație Mission Planner: meniul clic dreapta pe HUD, cu Video evidențiat și elementul de submeniu Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Ilustrație QGroundControl Application Settings: pagina Video, cu Source setat pe UDP h.264 Video Stream, adresa UDP 0.0.0.0:5600 și Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Ilustrație YouTube Studio: 1 butonul Create din dreapta sus, cu Go live în meniu, 2 Stream în meniul din stânga, 3 câmpul Stream key, cu un buton Copy alături."
+  },
+  "sketch.tag": {
+    "message": "Ilustrație"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft pe GitHub"
+  },
+  "footer.store": {
+    "message": "Magazinul UAVmatrix"
+  },
+  "footer.install": {
+    "message": "Instalați UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Pornire rapidă"
+  },
+  "footer.guides": {
+    "message": "Ghiduri"
+  },
+  "footer.troubleshooting": {
+    "message": "Depanare"
+  },
+  "footer.reference": {
+    "message": "Referință"
+  },
+  "footer.changelog": {
+    "message": "Noutăți"
+  },
+  "footer.contact": {
+    "message": "Contactați suportul"
+  },
+  "nav.brandDocs": {
+    "message": "Documentație"
+  },
+  "footer.taglineApps": {
+    "message": "Conectivitate pentru drone, pentru operatorii profesioniști: UAVcast-Pro pe dronă, MavCraft GCS pe calculatorul dumneavoastră și Fleet Manager în browser."
+  },
+  "footer.products": {
+    "message": "Produse"
+  },
+  "footer.resources": {
+    "message": "Resurse"
+  },
+  "footer.community": {
+    "message": "Comunitate"
+  },
+  "footer.language": {
+    "message": "Limbă"
+  },
+  "nav.languageSoon": {
+    "message": "Curând"
+  },
+  "footer.privacy": {
+    "message": "Confidențialitate"
+  },
+  "footer.terms": {
+    "message": "Termeni"
+  },
+  "footer.source": {
+    "message": "Sursa documentației pe GitHub"
+  },
+  "search.button": {
+    "message": "Căutați în documentație…"
+  },
+  "toc.feedback": {
+    "message": "Trimiteți feedback"
+  },
+  "theme.common.editThisPage": {
+    "message": "Editați această pagină"
+  },
+  "toc.top": {
+    "message": "Înapoi sus"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Pe această pagină"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Copiat"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Copiați codul în clipboard"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Copiază"
+  },
+  "codeblock.code": {
+    "message": "Cod"
+  },
+  "doc.lastUpdated": {
+    "message": "Ultima actualizare {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Raportați o problemă"
+  },
+  "nav.homeAria": {
+    "message": "Pagina de start a documentației UAVmatrix"
+  },
+  "product.menuLabel": {
+    "message": "Produse"
+  },
+  "nav.language": {
+    "message": "Limbă"
+  },
+  "nav.theme": {
+    "message": "Comutați între modul întunecat și cel luminos"
+  },
+  "nav.openMenu": {
+    "message": "Deschideți navigarea"
+  },
+  "nav.primary": {
+    "message": "Principal"
+  },
+  "nav.installTitle": {
+    "message": "Instalați UAVcast-Pro: comanda de instalare dintr-o linie"
+  },
+  "nav.install": {
+    "message": "Instalare"
+  },
+  "nav.buyTitle": {
+    "message": "Cumpărați UAVcast-Pro din magazinul UAVmatrix"
+  },
+  "nav.buyNow": {
+    "message": "Cumpărați acum"
+  },
+  "nav.signIn": {
+    "message": "Conectare"
+  },
+  "notFound.kicker": {
+    "message": "Pagina nu a fost găsită"
+  },
+  "theme.NotFound.title": {
+    "message": "Pagina nu a fost găsită"
+  },
+  "theme.NotFound.p1": {
+    "message": "Nu am găsit ce căutați."
+  },
+  "breadcrumbs.docs": {
+    "message": "Documentație"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Bara laterală a documentației"
+  },
+  "sidebar.filter": {
+    "message": "Filtrați paginile"
+  },
+  "sidebar.noMatch": {
+    "message": "Niciun titlu de pagină nu corespunde. Încercați căutarea (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Închideți bara de navigare"
+  },
+  "drawer.areas": {
+    "message": "Documentație"
+  },
+  "drawer.install": {
+    "message": "Instalați UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Ghidul de instalare"
+  },
+  "drawer.buy": {
+    "message": "Licență"
+  },
+  "drawer.mavcraft": {
+    "message": "Obțineți MavCraft GCS, gratuit"
+  },
+  "nav.openFleet": {
+    "message": "Deschideți Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Înapoi la meniul principal"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Această pagină s-a blocat."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Derulați înapoi sus"
+  },
+  "theme.blog.archive.title": {
+    "message": "Arhivă"
+  },
+  "theme.blog.archive.description": {
+    "message": "Arhivă"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Navigarea paginilor listei de articole"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Intrări mai noi"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Intrări mai vechi"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Navigarea paginilor de articol"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Articol mai nou"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Articol mai vechi"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Vedeți toate etichetele"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "modul sistemului"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "modul luminos"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "modul întunecat"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Comutați între modul întunecat și cel luminos (acum {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Breadcrumb-uri"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Paginile documentației"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Anterior"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Următor"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Un document etichetat|{count} documente etichetate"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} cu «{tagName}»"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Versiunea: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Aceasta este documentația nepublicată pentru versiunea {versionLabel} a {siteTitle}."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Aceasta este documentația pentru {siteTitle} {versionLabel}, care nu mai este întreținută activ."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Pentru documentația actualizată, vedeți {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "ultima versiune"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Legătură directă către {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " pe {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " de {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Ultima actualizare{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Versiuni"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Etichete:"
+  },
+  "theme.admonition.caution": {
+    "message": "atenție"
+  },
+  "theme.admonition.danger": {
+    "message": "pericol"
+  },
+  "theme.admonition.info": {
+    "message": "informație"
+  },
+  "theme.admonition.note": {
+    "message": "notă"
+  },
+  "theme.admonition.tip": {
+    "message": "sfat"
+  },
+  "theme.admonition.warning": {
+    "message": "avertisment"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Închide"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Navigarea articolelor recente"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Extindeți categoria din bara laterală „{label}”"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Restrângeți categoria din bara laterală „{label}”"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(se deschide într-o filă nouă)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Principal"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Limbi"
+  },
+  "theme.NotFound.p2": {
+    "message": "Vă rugăm să contactați proprietarul site-ului care v-a trimis la adresa originală și să-i spuneți că linkul lui este defect."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Citiți mai mult"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Citiți mai mult despre {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Citire de 1 min|Citire de {readingTime} min"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Comutați încadrarea textului"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Pagina de start"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Restrângeți bara laterală"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Restrângeți bara laterală"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Comutați bara de navigare"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Extindeți lista"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Restrângeți lista"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Extindeți bara laterală"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Extindeți bara laterală"
+  },
+  "theme.blog.post.plurals": {
+    "message": "O postare|{count} postări"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} cu eticheta «{tagName}»"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Autori"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Vedeți toți autorii"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Acest autor nu a scris încă nicio postare."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Pagină nelistată"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Această pagină nu este listată. Motoarele de căutare nu o indexează, iar doar utilizatorii care au un link direct pot ajunge la ea."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Pagină ciornă"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Această pagină este o ciornă. Va fi vizibilă doar în mediul de dezvoltare și va fi exclusă din compilarea de producție."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 element|{count} elemente"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Încercați din nou"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Treceți la conținutul principal"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Etichete"
+  },
+  "nav.languageLabel": {
+    "message": "Limbă · aceeași ca în aplicația UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "Traducerile sunt în lucru. Interfața produsului este deja disponibilă în toate aceste limbi."
+  },
+  "nav.languageSearch": {
+    "message": "Caută limbi"
+  },
+  "nav.languageNone": {
+    "message": "Nu s-a găsit nicio limbă"
+  }
+}

@@ -1,0 +1,40 @@
+---
+title: "Piirrä live-telemetriaa ja analysoi .tlog-tiedostoja UAVcast-Prossa"
+description: "Piirrä MAVLink-telemetriaa live tai tallennetusta .tlog-tiedostosta UAVcast-Pro-lentoanalytiikassa. Valitse enintään 10 parametria, vertaa niitä ajassa ja tarkastele lentoa dronella."
+sidebar_position: 5
+sidebar_label: "Lentoanalytiikka"
+---
+
+# Lentoanalytiikka
+
+Lentoanalytiikka piirtää MAVLink-arvot ajan funktiona joko suoraan lentokontrollerilta tai tallennetusta `.tlog`-tiedostosta. Sillä voi tarkistaa esimerkiksi tärinän, akun jännitteen laskun, korkeuden pidon tai signaaliarvot kopioimatta lokeja tietokoneelle. Avaa **Lentokartta → Lentoanalytiikka**.
+
+<Screenshot id="uavcast-pro/flight-map--flight-analytics" alt="Lentoanalytiikka-välilehti, jossa lukee Lokitiedostoa ei ole ladattu, Avaa lokitiedosto -painike, Live-kytkin ja Parametrit-paneeli" caption="Lentoanalytiikka ennen lokin lataamista. Avaa lokitiedosto lataa .tlog-tiedoston." />
+
+## Piirrä live-telemetriaa {#plot-live-telemetry}
+
+<Steps>
+
+1. Valitse **Live**. Parametriluettelo täyttyy, kun viestit saapuvat. Jos näkyviin jää *Odotetaan MAVLink-dataa*, yhdistä ensin lentokontrolleri.
+2. Hae **Parametrit**-listalta ja rastita piirrettävät arvot. Voit piirtää kerralla enintään **10**.
+3. Ota **Kerää data** käyttöön, jos haluat tallentaa jokaisen pisteen (*Tallennetaan kaikki datapisteet*). Kun se on pois päältä, kaavio näyttää liukuvan ikkunan (*Viimeiset … pistettä*).
+
+</Steps>
+
+## Analysoi tallennettu loki {#analyze-a-recorded-log}
+
+<Steps>
+
+1. Valitse **Avaa lokitiedosto**.
+2. Valitse kohdasta **Valitse lokitiedosto** tallennettu `.tlog`. Telemetrialokit tulevat [Tallenteista](../camera/recordings.mdx) (oletuksena yksi jokaista armattua lentoa kohden).
+3. Rastita piirrettävät parametrit. Ylhäällä näkyvät tiedoston **Kesto** ja **Parametrit**-määrä.
+
+</Steps>
+
+**Tyhjennä kaikki** poistaa kaikki piirretyt parametrit.
+
+## Mistä lokit tulevat {#where-the-logs-come-from}
+
+Telemetria tallentuu dronella asetuksen **Tallenna telemetria** mukaan, joka löytyy kohdasta **Kamera → Tallenteet → Asetukset**: **Kun drone on Armattu** (oletus), **Aina yhdistettynä** tai **Pois**. Samat `.tlog`-tiedostot aukeavat Mission Plannerissa, MAVExplorerissa ja UAV Log Viewerissa.
+
+Lentokartan sivuvälilehti **Tallenteet** listaa samat telemetrialokit tiedoilla **Viestit**, **Maks. korkeus** ja **Etäisyys** ja antaa mahdollisuuden ladata lokin (**Lataa .tlog**), poistaa sen (**Poista**) tai toistaa sen (**Toista**). Toisto syöttää tallennetun telemetrian kartalle ikään kuin drone lentäisi.

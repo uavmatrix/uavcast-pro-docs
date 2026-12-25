@@ -1,0 +1,60 @@
+---
+title: "Dokumentasyon ng UAVcast-Pro: bawat page ng web interface"
+description: "Sanggunian para sa web interface ng UAVcast-Pro: dashboard, flight controller, flight map, ground station, camera, modem, VPN, pairing sa Fleet Manager, mga user at mga setting."
+sidebar_position: 1
+sidebar_label: "Pangkalahatang-ideya"
+---
+
+# UAVcast-Pro
+
+Ipinapaliwanag ng seksyong ito ang bawat page ng web interface ng UAVcast-Pro, ayon sa pagkakasunod sa sidebar ng app. Sinasabi ng bawat page kung para saan ang screen, paano ito i-set up, at inililista nito ang bawat setting kasama ang default nito. Bago ka pa lang sa UAVcast-Pro? Simulan sa [Mabilis na pagsisimula](../get-started/quick-start.mdx).
+
+## Operasyon {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Dashboard" description="Kalusugan ng flight controller, GPS, link, video at kuryente sa isang tingin." />
+  <Card href="/uavcast-pro/data-streams/" title="Data Streams" description="Sariling live dashboard para sa anumang MAVLink o sensor value." />
+  <Card href="/uavcast-pro/flight-controller/" title="Flight Controller" description="USB o UART na link na may automatic na pag-detect ng port at baud rate, NTRIP/RTK at mga injector." />
+  <Card href="/uavcast-pro/flight-map/" title="Flight Map" description="Live na mapa, cockpit HUD, arm/disarm, mga mode, misyon, radyo, inspector at pagsusuri ng log." />
+  <Card href="/uavcast-pro/ground-stations/" title="Ground control station at video" description="Mga destination, at hakbang-hakbang na setup para sa Mission Planner, QGroundControl, GStreamer, Android at VLC." />
+</CardGrid>
+
+## Koneksyon {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="HiLink at tradisyonal na 4G/LTE modem na may awtomatikong APN." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Virtual Private Network" description="Ang VPN ng Fleet Manager, o sarili mong Tailscale o ZeroTier network." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dynamic DNS" description="Panatilihing nakaturo ang isang hostname sa public IP ng drone." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Mga network" description="Mga interface at priyoridad ng Wi-Fi kumpara sa modem." />
+</CardGrid>
+
+## Media {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Mga setting ng camera" description="CSI at USB camera, resolution, bitrate, low-latency na H.264 over UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Dalawang camera" description="RC channel switching o dual stream." />
+  <Card href="/uavcast-pro/camera/audio/" title="Audio" description="Audio ng mikropono sa preview at sa mga ground station." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Mga recording" description="Pag-record ng video at telemetry sa drone, may pagsusuri ng flight." />
+</CardGrid>
+
+## Pamamahala {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Pamamahala ng fleet" description="I-pair ang drone sa UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Mga user" description="Admin login at mga read-only na user." />
+  <Card href="/uavcast-pro/application-settings/" title="Application" description="Port, wika, log para sa support, at database backup at restore." />
+</CardGrid>
+
+## Mga port sa isang sulyap {#ports-at-a-glance}
+
+| Port | Direksyon | Ginagamit para sa |
+|---|---|---|
+| TCP 80 | Browser → drone | Web interface (puwedeng baguhin) at mga HTTP injector |
+| UDP 14550 | Drone → ground station | MAVLink telemetry (bawat destination, puwedeng baguhin) |
+| UDP 5600 | Drone → ground station | Video, camera 1 (bawat destination, puwedeng baguhin) |
+| UDP 5601 | Drone → ground station | Video, camera 2 sa dual stream (Port ng Video + 1 bilang default) |
+| UDP 5602 | Drone → ground station | Audio (Port ng Video + 2) |
+| TCP 8889, UDP 8189 | Browser → drone | Live preview (WebRTC signalling at media) |
+| TCP 8883 | Drone → Fleet Manager | Koneksyon sa Fleet Manager (MQTT over TLS) |
+| TCP 2101 | Drone → NTRIP caster | RTK correction (port ng caster) |
+| UDP 14600 | Sensor → drone | UDP injector (default, puwedeng baguhin) |

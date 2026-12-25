@@ -1,0 +1,57 @@
+---
+title: "Offline ang drone sa Fleet Manager"
+sidebar_label: Offline ang drone sa Fleet Manager
+description: "Naka-pair na UAV na Offline o Kailangang i-pair muli sa Fleet Manager? Suriin ang internet ng drone, outbound port 8883, Pamamahala ng fleet sa UAVcast-Pro at ang license."
+sidebar_position: 14
+---
+
+# Offline ang drone sa Fleet Manager
+
+Naka-pair na ang UAV, pero ipinapakita ito ng Fleet Manager bilang **Offline** (kulay abo sa fleet map), frozen ang telemetry nito, o may badge na **Kailangang i-pair muli**.
+
+Minamarkahan ng Fleet Manager na offline ang isang UAV kapag wala itong natanggap na anuman mula rito sa loob ng 20 segundo. Nakikipag-usap ang drone sa Fleet Manager sa pamamagitan ng naka-encrypt na MQTT connection, gamit ang sarili nitong internet connection.
+
+<SymptomTable rows={[
+  {symptom: 'Offline, at sinasabi ng Pamamahala ng fleet ng UAVcast-Pro na Nadiskonekta', cause: 'Walang internet ang drone, o naka-block ang port 8883', start: '#check-1'},
+  {symptom: 'Badge na Kailangang i-pair muli, o Kailangang i-pair muli ang UAV na ito', cause: 'Luma ang certificate ng drone', start: '#check-2'},
+  {symptom: 'Offline agad pagkatapos i-reinstall o i-reset ang UAVcast-Pro', cause: 'Inalis ang pairing sa drone', start: '#check-3'},
+  {symptom: 'Online, pero walang posisyon o baterya', cause: 'Hindi nakakonekta ang flight controller sa UAVcast-Pro', start: '#check-4'},
+]} />
+
+## Suriin 1: Ang koneksyon ng drone sa Fleet Manager {/* #check-1 */}
+
+<Steps>
+
+1. Buksan ang UAVcast-Pro sa drone at pumunta sa **Pamamahala ng fleet**. Ipinapakita ng **Koneksyon sa Fleet** ang **Konektado** o **Nadiskonekta**, at ang **Huling Nakakonekta**.
+2. Kung **Nadiskonekta** ito, tiyaking may internet ang drone: ang row na **Cellular** sa dashboard, o `curl -I https://fleet-manager.uavmatrix.com` sa device. Ayusin muna ang link gamit ang [Naka-konekta ang modem pero walang internet](./modem-no-internet.mdx).
+3. Dapat makapagbukas ang drone ng **papalabas na TCP connection sa port 8883** (MQTT over TLS). May ilang company network, public Wi-Fi, at ilang IoT SIM plan na web port lang ang pinapayagan. Subukan ang ibang network, o hilingin sa provider na buksan ang 8883.
+4. Tingnan ang petsa at oras ng device gamit ang `date`. Gumagamit ng certificate ang connection, at nabibigo ito sa device na mali ang orasan.
+5. Tiyaking aktibo pa rin ang license ng drone (**Application → Pamamahala ng License**).
+
+</Steps>
+
+## Suriin 2: Kailangang i-pair muli {/* #check-2 */}
+
+Binago ng Fleet Manager ang paraan ng pagkonekta ng mga drone, kaya kailangang i-pair muli nang isang beses ang mga UAV na naka-pair bago ang pagbabagong iyon. Walang nawawala: pinapanatili ng UAV ang pangalan at history nito, at hindi mo kailangang alisin ito sa Fleet Manager.
+
+<Steps>
+
+1. Sa UAVcast-Pro sa drone, buksan ang **Pamamahala ng fleet** at pindutin ang **Idiskonekta sa Fleet**, saka kumpirmahin.
+2. Pindutin ang **Ikonekta sa Fleet Manager**. Lalabas ang 8-digit na **Pairing Code** kasama ang countdown.
+3. Sa Fleet Manager, pumunta sa **Fleet → I-pair ang device**, piliin ang organisasyon, at ilagay ang code.
+
+</Steps>
+
+## Suriin 3: Nawala sa drone ang pairing nito {/* #check-3 */}
+
+Ang reinstall na may kasamang database reset, ang **I-reset ang Database**, o ang **Idiskonekta sa Fleet** ay nag-aalis ng pairing sa drone, kaya tumitigil ito sa pag-report. I-pair ulit ito gaya ng sa suriin 2. Ang pag-pair sa parehong organisasyon ay ginagamit muli ang umiiral na UAV entry.
+
+## Suriin 4: Online, pero walang telemetry {/* #check-4 */}
+
+Nanggagaling ang posisyon, baterya, at flight mode sa flight controller. Kung online ang UAV pero walang laman ang mga field na iyon, hindi naririnig ng UAVcast-Pro ang flight controller: tingnan ang [Walang MAVLink heartbeat](./no-mavlink-heartbeat.mdx).
+
+## Offline pa rin? {#still-offline}
+
+[I-download ang mga log](./collect-logs.mdx) mula sa drone na may napiling **Lahat ng Log**, at ipadala ang mga ito sa **support@uavmatrix.com** kasama ang pangalan ng UAV at organisasyon. Ang iba pang problema sa Fleet Manager ay nakasaad sa [Troubleshooting sa Fleet Manager](../fleet-manager/troubleshooting.mdx).
+
+Kaugnay: [Pag-pair ng Fleet Manager sa UAVcast-Pro](../uavcast-pro/fleet-pairing.mdx)

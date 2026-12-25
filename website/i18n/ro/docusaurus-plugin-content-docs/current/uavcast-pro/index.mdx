@@ -1,0 +1,60 @@
+---
+title: "Documentația UAVcast-Pro: fiecare pagină a interfeței web"
+description: "Referință pentru interfața web UAVcast-Pro: panoul de control, controlerul de zbor, harta de zbor, stațiile de sol, camera, modemul, VPN-ul, asocierea cu Fleet Manager, utilizatorii și setările."
+sidebar_position: 1
+sidebar_label: "Prezentare generală"
+---
+
+# UAVcast-Pro
+
+Această secțiune explică fiecare pagină a interfeței web UAVcast-Pro, în ordinea barei laterale a aplicației. Fiecare pagină spune la ce folosește ecranul, cum se configurează și enumeră fiecare setare cu valoarea ei implicită. Sunteți nou în UAVcast-Pro? Începeți cu [Pornirea rapidă](../get-started/quick-start.mdx).
+
+## Operațiuni {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Panou de control" description="Starea controlerului de zbor, a GPS-ului, a legăturilor, a video-ului și a alimentării dintr-o privire." />
+  <Card href="/uavcast-pro/data-streams/" title="Fluxuri de date" description="Panouri live personalizate pentru orice valoare MAVLink sau de senzor." />
+  <Card href="/uavcast-pro/flight-controller/" title="Controler de zbor" description="Legătură USB sau UART, cu detectare automată a portului și a ratei baud, NTRIP/RTK și injectori." />
+  <Card href="/uavcast-pro/flight-map/" title="Harta de zbor" description="Hartă live, HUD de cockpit, armare și dezarmare, moduri, misiuni, radio, inspector și analiza jurnalelor." />
+  <Card href="/uavcast-pro/ground-stations/" title="Stații la sol și video" description="Destinații și configurarea pas cu pas pentru Mission Planner, QGroundControl, GStreamer, Android și VLC." />
+</CardGrid>
+
+## Conectivitate {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="Modemuri 4G/LTE HiLink și tradiționale, cu APN automat." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Rețea privată virtuală" description="VPN-ul Fleet Manager sau propria rețea Tailscale ori ZeroTier." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="DNS dinamic" description="Mențineți un nume de gazdă îndreptat către IP-ul public al dronei." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Rețele" description="Interfețe și prioritatea între Wi-Fi și modem." />
+</CardGrid>
+
+## Media {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Setări cameră" description="Camere CSI și USB, rezoluție, rată de biți, H.264 cu latență mică peste UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Două camere" description="Comutare pe canal RC sau flux dublu." />
+  <Card href="/uavcast-pro/camera/audio/" title="Audio" description="Sunetul de la microfon în previzualizare și către stațiile de sol." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Înregistrări" description="Înregistrarea video și a telemetriei pe dronă, cu revizuirea zborului." />
+</CardGrid>
+
+## Management {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Gestionarea flotei" description="Asociați drona cu UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Utilizatori" description="Autentificare de administrator și utilizatori cu acces doar la citire." />
+  <Card href="/uavcast-pro/application-settings/" title="Aplicație" description="Port, limbă, jurnale pentru suport, backup și restaurare a bazei de date." />
+</CardGrid>
+
+## Porturi pe scurt {#ports-at-a-glance}
+
+| Port | Direcție | Folosit pentru |
+|---|---|---|
+| TCP 80 | Browser → dronă | Interfața web (configurabilă) și injectorii HTTP |
+| UDP 14550 | Dronă → stație de sol | Telemetrie MAVLink (per destinație, configurabilă) |
+| UDP 5600 | Dronă → stație de sol | Video, camera 1 (per destinație, configurabil) |
+| UDP 5601 | Dronă → stație de sol | Video, camera 2 cu flux dublu (implicit Port video + 1) |
+| UDP 5602 | Dronă → stație de sol | Audio (Port video + 2) |
+| TCP 8889, UDP 8189 | Browser → dronă | Previzualizare în direct (semnalizare și media WebRTC) |
+| TCP 8883 | Dronă → Fleet Manager | Conexiunea cu Fleet Manager (MQTT peste TLS) |
+| TCP 2101 | Dronă → server NTRIP | Corecții RTK (portul serverului) |
+| UDP 14600 | Senzor → dronă | Injector UDP (implicit, configurabil) |

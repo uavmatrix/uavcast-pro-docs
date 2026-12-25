@@ -1,0 +1,67 @@
+---
+title: "Dronen etäohjaus - lentotilat, arm ja tehtävät"
+sidebar_label: "Etäohjaus"
+description: "Vaihda lentotiloja, armaa tai disarmaa dronet, suorita tehtäviä ja käynnistä lentoa edeltävä kalibrointi Fleet Managerin ohjauspaneelista turvatarkistuksin."
+sidebar_position: 3
+---
+
+# Etäohjaus
+
+**Dronen ohjauspaneeli** lähettää komennot lentokontrollerille UAVcast-Pron kautta Fleet Managerin salatun yhteyden yli. Se toimii millä tahansa dronen internet-yhteydellä, myös 4G:llä, eikä se tarvitse VPN:ää.
+
+Avaa paneeli [Parvi](./index.mdx)-kortin painikkeesta **Toiminnot** tai dronen ponnahdusikkunan painikkeesta **Ohjaimet** [Parven kartalla](../map/index.mdx). Kartalla paneelissa on lisäksi välilehdet **Pääte** ja **Lokit**.
+
+<Screenshot id="fleet-manager/control-panel" alt="Dronen ohjauspaneeli, jossa on sarakkeet Lentotila, Tehtävä ja Toiminnot armatulle quadcopterille" caption="Dronen ohjauspaneeli armatulle quadcopterille LOITER-tilassa: Lentotila-osiossa painikkeet RTL, Circle ja Loiter, Tehtävä-osiossa valittuna 18 välipisteen kartoituslento ja Toiminnot-osiossa Arm ja Disarm." />
+
+Vain **omistajat** ja **ylläpitäjät** voivat lähettää komentoja. Katso [Roolit ja käyttöoikeudet](../team/roles-and-permissions.mdx).
+
+:::danger Etäkomennot liikuttavat oikeaa ilma-alusta
+Fleet Managerin komento vaikuttaa ilma-alukseen samalla tavalla kuin jos maa-asema olisi lähettänyt sen. Pidä lentäjä maa-aseman tai kaukosäätimen kanssa hallinnassa jokaisella lennolla, noudata paikallisia sääntöjä etäohjatuille ja näköyhteyden ulkopuolisille lennoille (BVLOS), ja käytä Fleet Manageria valvonta- ja ohjaustyökaluna, älä ainoana yhteytenä.
+:::
+
+## Otsikkorivi {#header}
+
+Otsikkorivillä näkyvät dronen tila, liput **ARMATTU** ja **FAILSAFE**, merkki **GCS-failsafe**, kartan värinvalitsin (**Vaihda väriä kartalla**, ja **Palauta automaattinen**) sekä linkki **Tiedot**, joka vie [dronen sivulle](./uav-details.mdx).
+
+Jos lentokontrollerin GCS-failsafe on pois käytöstä, paneeli varoittaa: **GCS-failsafe ei ole käytössä. Ilman GCS-failsafea ajoneuvo ei palaa lähtöpaikkaan, jos se menettää yhteyden maa-asemaan.** Ota failsafe käyttöön maa-asemaohjelmistossasi (ArduPilot-parametri `FS_GCS_ENABLE`) ennen kuin lennät näköyhteyden ulkopuolelle.
+
+## Lentotila {#flight-mode}
+
+Valitse tila pudotusvalikosta tai käytä pikapainikkeita **RTL**, **Circle** ja **Loiter** (roverilla **Hold**). Jokaisesta tilanvaihdosta kysytään vahvistus, ja mitä vaarallisempi tila on, sitä tiukempi tarkistus on:
+
+| Vahvistus | Tilat |
+|---|---|
+| Yksinkertainen **Vaihdetaanko tilaan *MODE*?** | STABILIZE, ALT_HOLD, LOITER, POSHOLD, BRAKE, FLOWHOLD, HOLD, FBWA, FBWB, CRUISE, QHOVER, QLOITER, QSTABILIZE |
+| Vahvistus, jossa kerrotaan tilan toiminta | AUTO, GUIDED, RTL, SMART_RTL, CIRCLE, FOLLOW, ZIGZAG, QRTL, TAKEOFF, AVOID_ADSB, ACRO, MANUAL |
+| Kirjoita tilan nimi vahvistukseksi | LAND, SPORT, AUTOTUNE, FLIP, DRIFT, THROW, QLAND, QACRO, AUTOROTATE |
+
+<Screenshot id="fleet-manager/control-panel--mode-confirm" alt="Tilanvaihdon vahvistusikkuna, jossa pyydetään kirjoittamaan LAND vahvistukseksi" caption="Vahvistus LANDille, tilalle, joka on kirjoitettava vahvistukseksi." />
+
+Tilalistat ovat ArduPilotin (Copter, Plane, Rover ja Sub). PX4-lentokontrollerin kanssa vaihda tilat maa-asemasta.
+
+## Tehtävä {#mission}
+
+Suorittaa organisaatioosi tallennettuja [tehtäviä](../missions.mdx):
+
+- Valintakenttä **Valitse lentosuunnitelma** poimii tallennetun tehtävän. Laskuri näyttää nykyisen ja kaikkien välipisteiden määrän, esimerkiksi `3/18`, tai **Ei mitään**.
+- **Käynnistä** lukee ensin tehtävän dronelta ja vertaa sitä valitsemaasi tehtävään. Jos ne eroavat, **Lentosuunnitelmaa ei ole ladattu droneen** tarjoaa painikkeen **Lähetä ja käynnistä**.
+- **Lopeta**, **Lue** (hakee tehtävän dronelta) ja **Tyhjennä**.
+
+Jokainen toiminto kysyy vahvistuksen.
+
+## Toiminnot {#actions}
+
+- **Arm** ja **Disarm**. Armausikkunassa lukee **Tämä armaa dronen. Varmista ennen armausta, että kaikki ihmiset ovat loitolla potkureista.** Rastita **Pakota Arm (ohita lähtövalmiuden tarkistukset)** vain testipenkillä: se ohittaa tarkistukset, jotka estävät turvattoman nousun.
+- **Valitse toiminto... → Lentoa edeltävä kalibrointi** kalibroi gyroskoopin ja kiihtyvyysanturin tason. Pidä ajoneuvo täysin paikallaan vaakasuoralla alustalla ja valitse sitten **Aloita kalibrointi**.
+
+<Screenshot id="fleet-manager/control-panel--arm-confirm" alt="Armauksen vahvistusikkuna, jossa on potkurivaroitus ja Pakota Arm -valintaruutu" caption="Armausikkuna potkurivaroituksella. Ruutu Pakota Arm (ohita lähtövalmiuden tarkistukset) on rastittamaton." />
+
+Arm- ja disarm-toiminnot sekä lentoa edeltävä kalibrointi vaativat dronella UAVcast-Pro **6.3.0_rc13** -version tai uudemman. Vanhemmissa versioissa paneelissa lukee **UAVcast on päivitettävä**. Katso [Päivittäminen](../../get-started/updating.mdx).
+
+## Kun komento ei mene perille {#when-a-command-doesnt-go-through}
+
+- Dronen on oltava online-tilassa. Komennot offline-tilassa olevalle dronelle epäonnistuvat.
+- Fleet Manager odottaa, että drone vahvistaa jokaisen komennon. Jos lentokontrolleri hylkää komennon, esimerkiksi jos armaus epäonnistuu lähtövalmiuden tarkistusten takia, virhe näkyy paneelissa ja dronen tilaviesteissä.
+- Lentokontrollerin viestit (lähtövalmiuden virheet, tilanvaihdot) näkyvät kartalla dronen ponnahdusikkunassa ja välilehdellä [Lokit](./uav-details.mdx#logs).
+
+Puhelimen näytöille katso [Kevyt näkymä](../lite-view.mdx).

@@ -1,0 +1,106 @@
+---
+title: "שאלות נפוצות על UAVcast-Pro ו-Fleet Manager"
+sidebar_label: "שאלות נפוצות"
+description: "תשובות קצרות על חומרה של UAVcast-Pro, מודמי LTE, תחנות קרקע, פורטים, עבודה בלי אינטרנט, רישיונות, עדכונים, הקלטה וזיווג ל-Fleet Manager."
+sidebar_position: 17
+---
+
+# שאלות נפוצות
+
+## חומרה והתקנה {#hardware-and-setup}
+
+### צריך מודם LTE? {#do-i-need-an-lte-modem}
+
+לא. UAVcast-Pro עובד מעל כל חיבור IP: 4G/LTE, Wi-Fi או אתרנט. המודם הוא מה שמאפשר לטוס מעבר לטווח ה-Wi-Fi. הרבה טייסים בודקים על Wi-Fi ועוברים למודם לפני הטיסה דרך **רשתות ← עדיפות רשת ← עדיפות למודם (מצב חוץ)**.
+
+### אילו מחשבים יכולים להריץ את UAVcast-Pro? {#which-computers-can-run-uavcast-pro}
+
+כל לוח Linux או מחשב 64 סיביות בארכיטקטורה arm64 או amd64 שמריץ Raspberry Pi OS, Debian או Ubuntu: Raspberry Pi Zero 2 W, 3, 4 ו-5, NVIDIA Jetson, Orange Pi ומחשבי x86 קטנים. הבחירה הנוחה לוידאו היא ה-Raspberry Pi 4 או 5. ראו [חומרה נתמכת](../reference/supported-hardware.mdx).
+
+### אילו בקרי טיסה נתמכים? {#which-flight-controllers-are-supported}
+
+כל בקר טיסה שמדבר MAVLink דרך USB או פורט TELEM: ArduPilot (Copter, Plane, Rover, VTOL וסוגי הכלים האחרים) ו-PX4, על לוחות ממשפחת Pixhawk ו-Cube, Matek ודומים להם. טלמטריה, וידאו והעברה לתחנות קרקע עובדים עם כל אחד מהם. כפתורי מצב הטיסה במפת הטיסה וב-Fleet Manager משתמשים בשמות המצבים של ArduPilot. ב-PX4 החליפו מצבים מתחנת הקרקע שלכם.
+
+### אפשר להתחבר דרך פורט ה-USB של בקר הטיסה? {#can-i-connect-over-the-flight-controllers-usb-port}
+
+כן, וזו האפשרות הפשוטה ביותר: מחברים ומשאירים את **פורט** על **אוטומטי**. השתמשו בכבל קצר שמעביר נתונים. ראו [אין heartbeat מ-MAVLink](./no-mavlink-heartbeat.mdx) אם הבקר לא נמצא.
+
+## תחנות קרקע ורשת {#ground-stations-and-network}
+
+### אילו תחנות קרקע עובדות? {#which-ground-stations-work}
+
+כל תוכנה שמקבלת MAVLink דרך UDP, כולל QGroundControl, Mission Planner ו-MAVProxy. הווידאו הוא H.264 מעל RTP/UDP, ו-QGroundControl ו-Mission Planner מנגנים אותו ישירות. גם GStreamer ו-VLC עובדים: ראו [תחנות קרקע ווידאו](../uavcast-pro/ground-stations/index.mdx).
+
+### אפשר שכמה תחנות קרקע יצפו בו זמנית? {#can-several-ground-stations-watch-at-the-same-time}
+
+כן. הוסיפו יעד אחד לכל מחשב תחת **תחנות קרקע**, ולכל יעד מתגים משלו לווידאו ולטלמטריה. השתמשו ב-**לקריאה בלבד** לתחנות שצריכות רק לצפות. ראו [שידור לכמה תחנות קרקע](../guides/multiple-ground-stations.mdx).
+
+### אילו פורטים UAVcast-Pro משתמש בהם? {#which-ports-does-uavcast-pro-use}
+
+כברירת מחדל הטלמטריה נשלחת אל UDP **14550** והווידאו אל UDP **5600** בכל תחנת קרקע. מצלמה שנייה משתמשת בפורט הווידאו + 1, והשמע בפורט הווידאו + 2. ממשק הווב נמצא בפורט **80**. הרשימה המלאה נמצאת ב-[פורטים ופרוטוקולים](../reference/ports-and-protocols.mdx).
+
+### צריך הפניית פורטים בראוטר? {#do-i-need-port-forwarding-on-my-router}
+
+לא. ב-4G שימו את הרחפן ואת תחנת הקרקע באותו VPN: ה-VPN של Fleet Manager (כלול ברישיון שלכם), או רשת Tailscale או ZeroTier משלכם. הרחפן שולח טלמטריה ווידאו לכתובת ה-VPN של תחנת הקרקע. ראו [טיסה מעבר לטווח הראייה ב-4G](../guides/bvlos-4g.mdx).
+
+### עדיין אפשר להתחבר דרך TCP 5760? {#can-i-still-connect-over-tcp-5760}
+
+לא. מהגרסה v6.5.0, TCP 5760 סגור, כך שרק תחנות הקרקע שהוספתם מקבלות נתונים. הוסיפו את המחשב שלכם כיעד והשתמשו ב-UDP.
+
+### האם זה עובד בלי אינטרנט? {#does-it-work-without-internet}
+
+כן. הקישור לבקר הטיסה, הטלמטריה והווידאו מתחילים בהפעלה בלי לחכות לאינטרנט, כך שרשת Wi-Fi מקומית או קישור רדיו עובדים. הפעלת הרישיון דורשת אינטרנט פעם אחת. אחר כך, בדיקת רישיון שנכשלה כי החיבור אבד לא משביתה את ההתקן.
+
+## רישיון וחשבון {#license-and-account}
+
+<BuyLicense />
+
+### הרישיון שלי לא נפתח. מה עושים? {#my-license-wont-activate-what-now}
+
+ראו [לא ניתן להפעיל רישיון](./license-activation-failed.mdx). הסיבות הנפוצות הן מפתח שהוקלד בטעות, אין מקום פנוי להתקן, או שאין אינטרנט בהתקן.
+
+### מה קורה כשהרישיון פג? {#what-happens-when-my-license-expires}
+
+UAVcast-Pro ננעל: ממשק הווב נפתח רק ב-**יישום**, והטלמטריה, הווידאו ושאר השירותים נעצרים עד שתחדשו. חדשו בחנות לפני תאריך התפוגה, ואז אמתו את המפתח ברחפן. ראו [כשרישיון פג](../get-started/license-activation.mdx#when-a-license-expires).
+
+### האם Fleet Manager כלול ברישיון שלי? {#is-fleet-manager-included-with-my-license}
+
+כן. Fleet Manager, כולל ה-VPN שלו, כלול ברישיון UAVcast-Pro שלכם ללא תשלום נוסף.
+
+### החלפתי את כרטיס ה-SD. צריך רישיון חדש? {#i-replaced-the-sd-card-do-i-need-a-new-license}
+
+לא, אבל ההתקן נחשב חדש ותופס מקום. בטלו את הרישום של הרשומה הישנה תחת **יישום ← ניהול רישיונות ← התקנים מופעלים**.
+
+### האם Fleet Manager הוא מוצר נפרד? {#is-fleet-manager-a-separate-product}
+
+Fleet Manager הוא לוח הבקרה של UAVmatrix באינטרנט לניהול רחפנים רבים, בכתובת [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com). הוא כלול ברישיון UAVcast-Pro שלכם. מתחברים עם חשבון uavmatrix.com שלכם, ולכל רחפן שמזווגים נדרש רישיון UAVcast-Pro פעיל שבבעלות חבר בארגון שלכם. ראו [Fleet Manager](../fleet-manager/index.mdx).
+
+### איך מזווגים רחפן ל-Fleet Manager? {#how-do-i-pair-a-drone-with-fleet-manager}
+
+ב-UAVcast-Pro פתחו את **ניהול צי** ולחצו על **התחבר ל-Fleet Manager**. הזינו את הקוד בן 8 הספרות ב-Fleet Manager תחת **צי ← זווג מכשיר** תוך 5 דקות. ראו [זיווג הרחפן הראשון](../fleet-manager/pair-uav.mdx) ואם הזיווג נכשל, [קוד זיווג לא תקין או שפג תוקפו](./pairing-code-invalid.mdx).
+
+## עדכונים ונתונים {#updates-and-data}
+
+### איך מעדכנים את UAVcast-Pro? {#how-do-i-update-uavcast-pro}
+
+עברו ל-**יישום ← עדכן יישום**, בחרו גרסה תחת **בחר גרסה לעדכון** ולחצו על **עדכון עכשיו**. אם הכרטיס מציג **הפעלה מחדש ממתינה**, לחצו על **הפעל מחדש עכשיו**. אפשר גם להריץ את תוכנית ההתקנה שוב.
+
+### אפשר לייבא הגדרות מ-v4 או v5? {#can-i-import-settings-from-v4-or-v5}
+
+לא. ב-v6 יש מסד נתונים חדש, לכן מגדירים אותו מחדש אחרי התקנה חדשה. בתוך v6 השתמשו ב-**יישום ← מסד נתונים ← גבה מסד נתונים** וב-**שחזר מסד נתונים** כדי להעביר הגדרות בין התקנות.
+
+### האם UAVcast-Pro יכול להקליט וידאו? {#can-uavcast-pro-record-video}
+
+כן, מהגרסה v6.5.1. ההקלטה מתבצעת ממצלמה 1 ו-2 מתוך מפת הטיסה, או אוטומטית כשהרחפן מחומש, יחד עם יומן טלמטריה. ראו [הקלטת טיסות וניתוחן](../guides/recording-flight-review.mdx).
+
+### איפה UAVcast-Pro שומר את הקבצים שלו? {#where-does-uavcast-pro-keep-its-files}
+
+תחת `/opt/uavcast-pro`: מסד הנתונים `uavcast.db`, והתיקיות `logs/`, `recordings/` ו-`missions/`. ראו [שירותים וקבצים](../reference/services-and-files.mdx).
+
+### שכחתי את סיסמת המנהל. {#i-forgot-the-admin-password}
+
+בממשק הווב אין איפוס סיסמה. מנהל אחר יכול למחוק את המשתמש שלכם תחת **משתמשים** וליצור אותו מחדש. אם הייתם המנהל היחיד, השחזור לא מתבצע באופן עצמאי: פנו אל **support@uavmatrix.com** עם הפרטים המפורטים ב-[שכחתי את סיסמת המנהל](../uavcast-pro/users.mdx#forgot-the-admin-password).
+
+### איפה מקבלים עזרה? {#where-do-i-get-help}
+
+איספו את היומנים כמתואר ב-[איסוף יומנים לתמיכה](./collect-logs.mdx) ושלחו בדוא״ל אל **support@uavmatrix.com**, או שאלו ב-[הדיסקורד של UAVmatrix](https://discord.gg/xwqMTXh).

@@ -1,0 +1,139 @@
+---
+title: "Kartoverlegg i MavCraft GCS: luftrom, vær, ADS-B-trafikk og etiketter"
+description: "Vis luftrom, flyplasser, regnradar, vind og lufttrafikk på MavCraft GCS-kartet, få din gratis openAIP-nøkkel, og velg etiketter, retningslinjer og planleggingsstandarder."
+sidebar_position: 8
+sidebar_label: "Kartoverlegg"
+---
+
+# Kartoverlegg
+
+Disse seksjonene i **Kart**-fanen velger hva som tegnes oppå kartet. For selve kartet, se [Kart](./map.mdx).
+
+## Luftrom og flyplasser {#airspace}
+
+<Showcase image="/img/mavcraft/settings/map-airspace.webp" alt="Seksjonen Luftrom og flyplasser: Luftrom på, typene Forbudt, Restriktivt, Fare, Kontrollert og Annet, skjul over 1500 m, fyll, oppdragskontroll og et felt for openAIP-nøkkelen">
+
+Luftrom trenger en gratis nøkkel fra openAIP:
+
+1. Lag en konto på [openaip.net](https://www.openaip.net) og logg inn.
+2. Åpne profilen din og gå til **API clients**.
+3. Lag en klient og kopier **API key**.
+4. Lim den inn i **openAIP-nøkkel** og klikk på **Lagre**.
+
+Velg deretter hvilke typer som skal vises, og skjul luftrom som starter langt over deg med **Skjul over**. **Oppdragskontroll** advarer i Planlegg når ruten krysser luftrom eller kommer nær en flyplass.
+
+</Showcase>
+
+- **Hent når kartet flyttes** laster luftrom for landene i bildet, og beholder det for flyging frakoblet.
+- **OpenAir-filer** importerer en fil fra myndigheten eller klubben din. Den trenger ingen nøkkel.
+- **Flyplasser**, **Helikopterplasser** og **Sone rundt flyplasser** trenger ingen nøkkel. Klikk på **Oppdater** én gang for å laste ned flyplasslisten.
+
+:::warning
+Dette er bare for planlegging. Sjekk alltid de offisielle kartene og NOTAM-ene før du flyr.
+:::
+
+## Vær {#weather}
+
+<Showcase image="/img/mavcraft/settings/map-weather-radar.webp" alt="Den første delen av Vær-seksjonen: regnradar med kilde, ugjennomsiktighet og animasjon, og vind med høyde, stil, tetthet, værlinje og prognose" reverse>
+
+- **Vis regnradar:** regnet de siste to timene, i bevegelse. **Radarkilde** kan også være NEXRAD for USA, eller din egen adresse.
+- **Vis vind:** vind som bevegelige linjer eller piler. **Høyde: Auto** følger fartøyet ditt.
+- **Værlinje på kartet:** glidere for tid og høyde, rett på kartet.
+- **Prognose:** vind opptil 12 timer frem i tid.
+
+</Showcase>
+
+<Showcase image="/img/mavcraft/settings/map-weather-limits.webp" alt="Den andre delen av Vær-seksjonen: stedet for startbriefingen, Åpne briefing, Legg til værgadget, og Mine grenser for vind, vindkast, regn, torden, temperatur og Kp-indeks">
+
+**Åpne briefing** viser været på startstedet time for time, og sier **Gå**, **Forsiktig** eller **Ikke gå** ved å sammenligne det med **Mine grenser**. Sett grensene fra håndboken til dronen din.
+
+Vindkartene er gratis for ikke-kommersiell bruk. Kommersielle brukere legger inn sin egen [Open-Meteo](https://open-meteo.com/en/pricing)-nøkkel nederst i seksjonen.
+
+</Showcase>
+
+## Utvidelseslag {#plugin-layers}
+
+Utvidelser kan legge til egne kartlag, som NOTAM-er eller skipstrafikk. De står her med en bryter hver, når du har installert én. Se [Utvidelser](../plugins/index.mdx).
+
+## Telemetristripe {#telemetry-strip}
+
+<Showcase image="/img/mavcraft/settings/map-tele-strip.webp" alt="Seksjonen Telemetristripe: Vis på Fly-visningen på, tekststørrelse Normal, og et avkrysningsfelt for hver verdi" reverse>
+
+Et lite kort på Fly-visningen med de viktigste tallene. Velg tekststørrelse, og kryss av for verdiene du vil ha.
+
+</Showcase>
+
+## Retningslinjer {#direction-lines}
+
+<Showcase image="/img/mavcraft/settings/map-lines.webp" alt="Seksjonen Retningslinjer: brytere for kurs-, nav-, veipunkt-, bane- og svingelinjene med farger, linjelengde, vindpil, detaljer ved sveving, fartøyikon og ikonstørrelse">
+
+Fargede linjer viser hvor fartøyet peker, og hvor det skal. **Vis forklaring** setter navnene på linjene på kartet.
+
+Denne seksjonen har også **Vindpil**, hindringer fra nærhetssensorer, detaljene du ser når du holder musepekeren over et fartøy, og størrelsen og utseendet på fartøyikonet.
+
+</Showcase>
+
+| Linje | Farge | Viser |
+| --- | --- | --- |
+| Kurs | Rød | Hvor nesen peker |
+| Nav | Grønn | Kursen autopiloten vil ha |
+| Veipunkt | Oransje | Retningen til neste veipunkt |
+| Bane | Svart | Hvor fartøyet faktisk beveger seg |
+| Sving | Cyan | Kurven det flyr akkurat nå |
+
+## Fartøyetiketter {#vehicle-labels}
+
+<Showcase image="/img/mavcraft/settings/map-vehicle-label.webp" alt="Seksjonen Fartøyetiketter: Vis satt til Flåte, med Navn, Modus, Høyde og Batteri % valgt" reverse>
+
+En etikett over hvert fartøy. **Flåte** viser etiketter når det er mer enn ett fartøy. Klikk på verdiene du vil ha i etiketten. Verdier fra dine egne Lua-skript vises her også:
+
+```lua
+gcs:send_named_float("TANK", 7.5)
+```
+
+</Showcase>
+
+## ADS-B-trafikk {#ads-b-traffic}
+
+<Showcase image="/img/mavcraft/settings/map-adsb.webp" alt="Seksjonen ADS-B-trafikk: Vis trafikk på, Vis demotrafikk, kallesignal og høyde, og trafikkilde Bare fartøy">
+
+Viser bemannede fly i nærheten. **Trafikkilde** er hvor de kommer fra:
+
+- **Bare fartøy:** en ADS-B-mottaker på dronen.
+- **Lokal mottaker (SBS):** dump1090, readsb eller PiAware på nettverket ditt. Skriv inn adressen og porten, vanligvis `30003`.
+- **Internett:** gratis, men noen sekunder forsinket og med hull. Bruk den aldri for å unngå kollisjon.
+
+**Vis demotrafikk** viser oppdiktede fly, så du kan se hvordan det ser ut.
+
+</Showcase>
+
+### Seilfly og nærhetsvarsler {#ogn}
+
+<Showcase image="/img/mavcraft/settings/map-ogn.webp" alt="Seilfly (OGN) med Vis seilfly og paraglidere av, og avstandene for nærhetsvarsel: varsel innen 1000 m og 150 m vertikalt, informasjon innen 3000 m og 300 m vertikalt" reverse>
+
+- **Vis seilfly og paraglidere:** legger til FLARM-, FANET- og OGN-sporere fra Open Glider Network, over internett.
+- **Varsel innen** og **Informasjon innen:** hvor nær et fly må være, sideveis og i høyden, før du får varsel. Du får også et varsel når kursen gjør at det kommer så nær innen 30 sekunder.
+
+</Showcase>
+
+## Planlegging {#planning}
+
+<Showcase image="/img/mavcraft/settings/map-planning.webp" alt="Seksjonen Planlegging: standardhøyde 30 m, avgangshøyde 10 m, høyderamme Relativ, verifiser høyde av, veipunkttype Rett, hold, aksepteringsradius og krysshastighet">
+
+Startverdiene for nye veipunkter i [Planlegg](../plan.mdx). Veipunkter du allerede har, endres ikke.
+
+- **Høyderamme:** hva høyden måles fra: hjemposisjonen, havnivå eller bakken under.
+- **Verifiser høyde:** holder nye veipunkter i samme høyde over bakken, også i åser.
+- **Veipunkttype:** **Rett** går fra punkt til punkt. **Spline** flyr en jevn kurve (ArduCopter og Rover).
+- **Aksepteringsradius:** 0 bruker fartøyets egen innstilling.
+- **Krysshastighet (for tider):** brukes bare til å regne ut flytiden.
+
+</Showcase>
+
+## Markørinfo {#cursor-info}
+
+<Showcase image="/img/mavcraft/settings/map-cursor-info.webp" alt="Seksjonen Markørinfo: Markørinfo-boksen på, posisjon Markør og koordinater Desimal" reverse>
+
+En liten boks på Planlegg-kartet med posisjonen og bakkehøyden under musen, og avstanden fra siste veipunkt og fra hjemposisjonen. Den kan følge musen, eller stå i et hjørne. **Koordinater** kan være desimalgrader, grader-minutter-sekunder eller MGRS.
+
+</Showcase>

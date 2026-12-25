@@ -1,0 +1,34 @@
+---
+title: "UAVcast-Pro と Fleet Manager のガイド"
+description: "UAVcast-Pro の手順ガイド：4G での飛行、VPN によるリモートアクセス、複数の地上局、NTRIP での RTK、2 台のカメラ、フリートの導入。"
+sidebar_position: 1
+---
+
+# ガイド
+
+複数の機能を組み合わせて、実際の作業を最後まで進めるためのガイドです。各ガイドは最初に必要なものを示し、最後に動作の確認で終わります。
+
+## 接続 {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="4G 経由の目視外飛行" description="モデム、Fleet Manager の VPN、テレメトリと映像を QGroundControl か Mission Planner へ。" />
+  <Card href="/guides/remote-access-tailscale/" title="Tailscale による遠隔アクセス" description="ポート転送なしで、LTE 経由でテールネット上のドローンに接続します。" />
+  <Card href="/guides/multiple-ground-stations/" title="複数の地上局へ配信する" description="1 台のドローンを、パイロット、ペイロードオペレーター、読み取り専用のオブザーバーで使います。" />
+</CardGrid>
+
+## 位置情報と映像 {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="NTRIP キャスターを使った 4G 経由の RTK" description="RTK Fixed のため、キャスターからフライトコントローラーへ RTCM3 補正データを送ります。" />
+  <Card href="/guides/dual-camera-rc-switching/" title="2 台のカメラ：RC 切り替えまたはデュアル配信" description="送信機でカメラを切り替えるか、両方を同時に配信します。" />
+  <Card href="/uavcast-pro/ground-stations/" title="地上局で映像を受信する" description="Mission Planner、QGroundControl、Windows、Linux、macOS 向けの GStreamer、Android、VLC、RTSP。" />
+  <Card href="/guides/recording-flight-review/" title="フライトを録画して確認する" description="ドローン上の映像とテレメトリを、ひとつのタイムラインで再生します。" />
+</CardGrid>
+
+## フリート {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="Fleet Manager でフリートを導入する" description="20 台以上のドローンのための、ライセンス、名前付け、ペアリング、組織の VPN、ストリームバインディング。" />
+</CardGrid>
+
+うまく動かない場合は、[トラブルシューティング](../troubleshooting/index.mdx)から始めてください。

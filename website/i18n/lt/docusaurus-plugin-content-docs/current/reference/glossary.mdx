@@ -1,0 +1,148 @@
+---
+title: "Drono telemetrijos ir 4G žodynėlis"
+sidebar_label: "Žodynėlis"
+description: "Paprasti paaiškinimai UAVcast-Pro ir Fleet Manager dokumentacijos terminams: MAVLink, GCS, heartbeat, APN, HiLink, NTRIP, RTCM, VRS, ZeroTier, Tailscale."
+sidebar_position: 6
+---
+
+# Žodynėlis
+
+### AGL / AMSL {#agl--amsl}
+
+Aukštis virš žemės (čia – virš pakilimo taško) ir virš vidutinio jūros lygio. UAVcast-Pro šiuos terminus naudoja nuo v6.5.0; jie pakeitė REL ir MSL.
+
+### APN (Prieigos taško pavadinimas) {#apn-access-point-name}
+
+Operatoriaus šliuzo, per kurį jungiasi mobilusis modemas, pavadinimas. UAVcast-Pro jį aptinka automatiškai, kai laukas **Prieigos taško pavadinimas (neprivaloma)** tuščias.
+
+### ArduPilot {#ardupilot}
+
+Atvirasis autopiloto firmware multikopteriams, lėktuvams, VTOL, ropėms ir valtims. UAVcast-Pro veikia su ArduPilot ir su bet kuriuo kitu MAVLink skrydžio valdikliu, pavyzdžiui, PX4. Jo skrydžio režimų mygtukai naudoja ArduPilot režimų pavadinimus.
+
+### Autentifikavimo raktas {#auth-key}
+
+Tailscale raktas, kuris prijungia įrenginį prie tailnet be naršyklės. Fleet Manager naudoja autentifikavimo raktus, kad antžeminės stotys patektų į organizacijos VPN.
+
+### Bitų srautas {#bitrate}
+
+Kiek bitų per sekundę sukuria vaizdo koduotuvas. Jis turi tilpti į jūsų ryšio siuntimo pralaidumą su rezervu.
+
+### CSI kamera {#csi-camera}
+
+Kamera, prijungta prie Raspberry Pi juostinio kabelio jungties, pavyzdžiui, Camera Module 3.
+
+### Paskirties vieta {#destination}
+
+UAVcast-Pro antžeminės stoties įrašas skiltyje **Antžeminės stotys**: IP adresas su telemetrijos prievadu ir vaizdo prievadu.
+
+### Dvigubas srautas {#dual-stream}
+
+Dviejų kamerų transliavimas antžeminei stočiai tuo pačiu metu, dviem vaizdo prievadais.
+
+### Fleet Manager {#fleet-manager}
+
+UAVmatrix žiniatinklio suvestinė, skirta stebėti ir valdyti daug UAVcast-Pro dronų vienoje organizacijoje.
+
+### GCS (antžeminė valdymo stotis) {#gcs-ground-control-station}
+
+Programinė įranga ir kompiuteris, kuriuo stebite ir valdote droną: QGroundControl, Mission Planner, MAVProxy.
+
+### GCS failsafe {#gcs-failsafe}
+
+Skrydžio valdiklio nustatymas, dėl kurio dronas pats atlieka veiksmus (grįžta, nusileidžia, lieka vietoje), kai nustoja girdėti antžeminę stotį.
+
+### GGA {#gga}
+
+NMEA sakinys su jūsų padėtimi. VRS ir artimiausio montavimo taško NTRIP serveriams jo reikia, kad apskaičiuotų pataisas jūsų vietai.
+
+### H.264 {#h264}
+
+Vaizdo suspaudimo formatas, kurį siunčia UAVcast-Pro. Kiekviena įprasta antžeminė stotis gali jį iškoduoti.
+
+### Heartbeat signalas {#heartbeat}
+
+MAVLink pranešimas, kurį skrydžio valdiklis siunčia maždaug kartą per sekundę ir tarsi praneša: „esu čia“. *Nėra gyvybės signalo* reiškia, kad ryšys neperduoda skaitomo MAVLink.
+
+### HiLink modemas {#hilink-modem}
+
+USB modemas su įmontuotu maršrutizatoriumi. Jis prisijungia pats, o Linux sistemai atrodo kaip tinklo adapteris.
+
+### Injektorius {#injector}
+
+UAVcast-Pro klausytojas (HTTP, UDP ar nuoseklusis), kuris jūsų jutiklių reikšmes paverčia MAVLink `NAMED_VALUE_FLOAT` pranešimais.
+
+### Raktinis kadras {#keyframe}
+
+Pilnas vaizdo kadras, iš kurio dekoderis gali pradėti. Dažnesni raktiniai kadrai greičiau atsigauna po paketų praradimo. Nustatoma su **Srauto atsigavimo greitis**.
+
+### MAVLink {#mavlink}
+
+Pranešimų protokolas tarp skrydžio valdiklių ir antžeminių stočių.
+
+### Montavimo taškas {#mountpoint}
+
+Pavadinta pataisų srovė NTRIP serveryje, paprastai susieta su viena bazine stotimi ar VRS paslauga.
+
+### MQTT {#mqtt}
+
+Pranešimų protokolas, kuriuo dronai bendrauja su Fleet Manager. Šifruojamas TLS, naudojant 8883 prievadą.
+
+### NTRIP / NTRIP serveris {#ntrip--ntrip-caster}
+
+Protokolas ir serveris, per kuriuos GNSS pataisos perduodamos internetu.
+
+### Susiejimo kodas {#pairing-code}
+
+8 skaitmenų kodas, kurį UAVcast-Pro rodo, kai prijungiate droną prie Fleet Manager. Galioja 5 minutes ir tinka vienam kartui.
+
+### Tik skaitymui (paskirties vieta) {#read-only-destination}
+
+Antžeminės stoties paskirties vieta, kuri gauna telemetriją, bet negali nieko pakeisti orlaivyje: komandos, režimų keitimai bei parametrų ir misijų įrašymas iš jos užblokuojami. Tai taikoma nuo UAVcast-Pro 6.5.3; ankstesnėse versijose parinktis „Tik skaitymui“ neblokuoja parametrų įrašymo.
+
+### Tik skaitymui (naudotojas) {#read-only-user}
+
+UAVcast-Pro naudotojo vaidmuo, kuris gali peržiūrėti puslapius, bet negali keisti nustatymų ar valdyti drono.
+
+### RTCM3 {#rtcm3}
+
+Standartinis GNSS pataisų pranešimų formatas.
+
+### RTK, RTK Float, RTK Fixed {#rtk-rtk-float-rtk-fixed}
+
+Realaus laiko kinematinis padėties nustatymas su pataisomis. Float – apytikslis sprendimas; Fixed – centimetrinio tikslumo sprendimas.
+
+### RTP / UDP {#rtp--udp}
+
+Transportas, kurį UAVcast-Pro naudoja vaizdui ir telemetrijai: greitas, be pakartotinių siuntimų, todėl vėlinimas mažas.
+
+### SERIALx_PROTOCOL / SERIALx_BAUD {#serialx_protocol--serialx_baud}
+
+ArduPilot parametrai, nustatantys, kokiu protokolu kalba nuosekliasis prievadas (2 = MAVLink2) ir kokia sparta jis veikia.
+
+### Srauto priskyrimas {#stream-binding}
+
+Fleet Manager ryšys, kuris siunčia vieno drono vaizdą ir telemetriją vienai antžeminei stočiai jos pačios prievadais.
+
+### sysid / compid {#sysid--compid}
+
+MAVLink sistemos ID (kuris aparatas) ir komponento ID (kuri jo dalis). Skrydžio valdiklis paprastai turi sysid 1 ir compid 1.
+
+### Tailnet {#tailnet}
+
+Privatus Tailscale tinklas.
+
+### Tailscale {#tailscale}
+
+VPN, pagrįstas WireGuard. UAVcast-Pro gali prisijungti prie jūsų tailnet arba prie Fleet Manager organizacijos tinklo.
+
+### UAVnet {#uavnet}
+
+UAVmatrix talpinamas ZeroTier tinklo valdiklis adresu uavnet.uavmatrix.com. Jis atsisakomas ir keičiamas Fleet Manager VPN; esami naudotojai turėtų persikelti į Fleet Manager.
+
+### VRS (virtuali bazinė stotis) {#vrs-virtual-reference-station}
+
+Pataisų paslauga, kuri apskaičiuoja pataisas jūsų padėčiai pagal bazinių stočių tinklą. Reikia, kad būtų įjungtas GGA siuntimas į viršų.
+
+### ZeroTier {#zerotier}
+
+Lygiarangis (peer-to-peer) VPN. UAVcast-Pro gali prisijungti prie jūsų ZeroTier tinklo.

@@ -1,0 +1,80 @@
+---
+title: "Antarmuka web UAVcast-Pro tidak bisa dibuka setelah instalasi"
+sidebar_label: "Antarmuka web tidak bisa dibuka"
+description: "Tidak bisa membuka UAVcast-Pro di http://device-ip setelah instalasi? Temukan alamat yang benar, periksa layanan uavcast-web, port server, dan port 80."
+sidebar_position: 9
+---
+
+# Antarmuka web tidak bisa dibuka
+
+Instalasi selesai, tetapi `http://<device-ip>/` timeout, koneksinya ditolak, atau menampilkan halaman program lain.
+
+<SymptomTable rows={[
+  {symptom: 'Timeout, atau halaman tidak pernah dimuat', cause: 'Alamat salah, atau komputer Anda berada di jaringan lain', start: '#check-1'},
+  {symptom: 'Connection refused', cause: 'Layanan web tidak berjalan', start: '#check-2'},
+  {symptom: 'Halaman web lain, misalnya nginx atau Apache', cause: 'Program lain memakai port 80', start: '#check-3'},
+  {symptom: 'Dulu berfungsi, berhenti setelah perubahan pengaturan', cause: 'Port server diubah', start: '#check-4'},
+  {symptom: 'Halaman terbuka, tetapi setiap halaman melompat ke Aplikasi', cause: 'Belum ada lisensi aktif', start: '#check-5'},
+]} />
+
+## Cek 1: Gunakan alamat yang benar {/* #check-1 */}
+
+Antarmuka web berjalan di **port 80** secara default, sehingga alamatnya cukup `http://<device-ip>/`.
+
+<Steps>
+
+1. Temukan IP perangkat. Installer mencetaknya di akhir. Di perangkat, Anda juga bisa menjalankan `hostname -I`.
+2. Di Raspberry Pi dengan hostname bawaan, coba `http://raspberrypi.local/`.
+3. Gunakan `http://`, bukan `https://`. Antarmuka web tidak melayani HTTPS.
+4. Pastikan komputer Anda berada di jaringan yang sama dengan perangkat, atau di VPN yang sama. Melalui 4G, Anda harus memakai alamat VPN drone.
+
+</Steps>
+
+## Cek 2: Apakah layanan web berjalan? {/* #check-2 */}
+
+Di perangkat, jalankan:
+
+```bash
+sudo systemctl status uavcast-web
+```
+
+Seharusnya tertulis **active (running)**. Jika tidak, mulai layanannya dan baca penyebab berhentinya:
+
+```bash
+sudo systemctl restart uavcast-web
+journalctl -u uavcast-web --since "1 hour ago"
+```
+
+Antarmuka web juga memerlukan layanan latar belakang. Periksa dengan cara yang sama: `uavcast-factory`, `mavlink-manager`, `uavcast-camera`, dan `redis-server`. Daftar lengkapnya ada di [Layanan dan file](../reference/services-and-files.mdx).
+
+## Cek 3: Port 80 sudah dipakai {/* #check-3 */}
+
+Jika server web lain terpasang di perangkat, server itu mungkin memakai port 80. Cari tahu siapa yang mendengarkan:
+
+```bash
+sudo ss -ltnp | grep ':80 '
+```
+
+Hentikan dan nonaktifkan server lain itu (misalnya `sudo systemctl disable --now nginx`), lalu mulai ulang `uavcast-web`.
+
+## Cek 4: Port server diubah {/* #check-4 */}
+
+**Aplikasi → Pengaturan → Port server** memindahkan antarmuka web ke port lain, dan alamatnya menjadi `http://<device-ip>:<port>/`. Jika Anda lupa portnya, baca di perangkat:
+
+```bash
+grep SERVER_PORT /etc/systemd/system/uavcast-web.service
+```
+
+## Cek 5: Setiap halaman menuju Aplikasi {/* #check-5 */}
+
+Itu wajar sampai ada lisensi aktif di perangkat. Aktifkan di **Aplikasi → Manajer lisensi**. Jika gagal, lihat [Lisensi tidak bisa diaktifkan](./license-activation-failed.mdx).
+
+## Cek 6: Instalasi belum selesai {/* #check-6 */}
+
+Jika `uavcast-web` tidak ada (`Unit uavcast-web.service could not be found`), instalasi berhenti lebih awal. Lihat [Instalasi gagal](./installation-fails.mdx).
+
+## Masih belum berhasil? {#still-no-luck}
+
+Kirim output dari `systemctl status uavcast-web` dan `journalctl -u uavcast-web --since yesterday`, serta `/opt/uavcast-pro/installer.log`, ke **support@uavmatrix.com**.
+
+Terkait: [Instal UAVcast-Pro](../get-started/installation.mdx) · [Pengaturan aplikasi](../uavcast-pro/application-settings.mdx)

@@ -1,0 +1,80 @@
+---
+title: "UAVcast-Pro-Weboberfläche öffnet sich nach der Installation nicht"
+sidebar_label: "Weboberfläche öffnet sich nicht"
+description: "Lässt sich UAVcast-Pro nach der Installation nicht unter http://Geräte-IP öffnen? Finden Sie die richtige Adresse und prüfen Sie den Dienst uavcast-web, den Server-Port und Port 80."
+sidebar_position: 9
+---
+
+# Weboberfläche öffnet sich nicht
+
+Der Installer ist fertig, aber `http://<device-ip>/` läuft in eine Zeitüberschreitung, verweigert die Verbindung oder zeigt die Seite eines anderen Programms.
+
+<SymptomTable rows={[
+  {symptom: 'Zeitüberschreitung, oder die Seite lädt nie', cause: 'Falsche Adresse, oder Ihr Computer ist in einem anderen Netz', start: '#check-1'},
+  {symptom: 'Connection refused', cause: 'Der Webdienst läuft nicht', start: '#check-2'},
+  {symptom: 'Eine andere Webseite, zum Beispiel nginx oder Apache', cause: 'Ein anderer Dienst nutzt Port 80', start: '#check-3'},
+  {symptom: 'Hat früher funktioniert, nach einer Einstellungsänderung nicht mehr', cause: 'Der Server-Port wurde geändert', start: '#check-4'},
+  {symptom: 'Lädt, aber jede Seite springt zu Anwendung', cause: 'Noch keine aktive Lizenz', start: '#check-5'},
+]} />
+
+## Prüfung 1: Die richtige Adresse verwenden {/* #check-1 */}
+
+Die Weboberfläche läuft standardmäßig auf **Port 80**, die Adresse ist also einfach `http://<device-ip>/`.
+
+<Steps>
+
+1. Finden Sie die IP-Adresse des Geräts. Der Installer gibt sie am Ende aus. Auf dem Gerät können Sie auch `hostname -I` ausführen.
+2. Auf einem Raspberry Pi mit dem Standard-Hostnamen probieren Sie `http://raspberrypi.local/`.
+3. Verwenden Sie `http://`, nicht `https://`. Die Weboberfläche liefert kein HTTPS.
+4. Achten Sie darauf, dass Ihr Computer im selben Netz wie das Gerät ist oder im selben VPN. Über 4G müssen Sie die VPN-Adresse der Drohne verwenden.
+
+</Steps>
+
+## Prüfung 2: Läuft der Webdienst? {/* #check-2 */}
+
+Führen Sie auf dem Gerät aus:
+
+```bash
+sudo systemctl status uavcast-web
+```
+
+Es sollte **active (running)** melden. Falls nicht, starten Sie ihn und lesen Sie, warum er gestoppt hat:
+
+```bash
+sudo systemctl restart uavcast-web
+journalctl -u uavcast-web --since "1 hour ago"
+```
+
+Die Weboberfläche braucht auch die Hintergrunddienste. Prüfen Sie sie genauso: `uavcast-factory`, `mavlink-manager`, `uavcast-camera` und `redis-server`. Die vollständige Liste steht unter [Dienste und Dateien](../reference/services-and-files.mdx).
+
+## Prüfung 3: Port 80 schon belegt {/* #check-3 */}
+
+Ist auf dem Gerät ein anderer Webserver installiert, belegt er möglicherweise Port 80. Finden Sie heraus, wer lauscht:
+
+```bash
+sudo ss -ltnp | grep ':80 '
+```
+
+Stoppen und deaktivieren Sie den anderen Server (zum Beispiel `sudo systemctl disable --now nginx`) und starten Sie danach `uavcast-web` neu.
+
+## Prüfung 4: Der Server-Port wurde geändert {/* #check-4 */}
+
+**Anwendung → Einstellungen → Serverport** verlegt die Weboberfläche auf einen anderen Port. Die Adresse wird dann `http://<device-ip>:<port>/`. Wissen Sie den Port nicht mehr, lesen Sie ihn auf dem Gerät aus:
+
+```bash
+grep SERVER_PORT /etc/systemd/system/uavcast-web.service
+```
+
+## Prüfung 5: Jede Seite springt zu Anwendung {/* #check-5 */}
+
+Das ist zu erwarten, solange auf dem Gerät keine Lizenz aktiv ist. Aktivieren Sie sie unter **Anwendung → Lizenzverwaltung**. Schlägt das fehl, siehe [Lizenz lässt sich nicht aktivieren](./license-activation-failed.mdx).
+
+## Prüfung 6: Der Installer ist nicht fertig geworden {/* #check-6 */}
+
+Existiert `uavcast-web` nicht (`Unit uavcast-web.service could not be found`), ist die Installation früh abgebrochen. Siehe [Installation schlägt fehl](./installation-fails.mdx).
+
+## Immer noch kein Erfolg? {#still-no-luck}
+
+Schicken Sie die Ausgabe von `systemctl status uavcast-web` und `journalctl -u uavcast-web --since yesterday` sowie `/opt/uavcast-pro/installer.log` an **support@uavmatrix.com**.
+
+Siehe auch: [UAVcast-Pro installieren](../get-started/installation.mdx) · [Anwendungseinstellungen](../uavcast-pro/application-settings.mdx)

@@ -34,7 +34,7 @@
 .close {
   position: absolute;
   top: 0.5rem;
-  right: 0.75rem;
+  inset-inline-end: 0.75rem;
   width: 2.25rem;
   height: 2.25rem;
   font-size: 1.6rem;

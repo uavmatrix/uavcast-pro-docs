@@ -1,0 +1,153 @@
+---
+title: "Žádné video v QGroundControl nebo Mission Planner"
+sidebar_label: "Žádné video v pozemní stanici"
+description: "Telemetrie funguje, ale video v QGroundControl nebo Mission Planner zůstává černé? Zkontrolujte kameru, Zapnout video, IP cíle, UDP 5600 a pozemní stanici."
+sidebar_position: 2
+---
+
+# Žádné video v QGroundControl nebo Mission Planner
+
+Telemetrie přichází a dron se ukazuje na mapě, ale oblast videa zůstává černá, nebo okno videa v QGroundControl hlásí **WAITING FOR VIDEO**. Projděte kontroly v pořadí. Většinu případů vyřeší kontrola 2 nebo 3.
+
+<Screenshot id="gcs/qgroundcontrol--fly-view" url="QGroundControl" alt="QGroundControl, letový pohled připojený k vozidlu ArduPilot: panel nástrojů s Not Ready a Stabilize, pětibodová mise na mapě s No GPS Lock for Vehicle a okno videa v levém dolním rohu s WAITING FOR VIDEO" caption="Příznak v QGroundControl: telemetrie přichází (v panelu nástrojů Not Ready a Stabilize; No GPS Lock, protože tato laboratorní sestava nemá GPS), ale okno videa v levém dolním rohu hlásí WAITING FOR VIDEO." />
+
+<SymptomTable rows={[
+  {symptom: 'Video je černé v pozemní stanici i v živém náhledu UAVcast-Pro', cause: 'Kamera na dronu neběží', start: '#check-1'},
+  {symptom: 'Živý náhled funguje, pozemní stanice zůstává černá', cause: 'U této pozemní stanice je vypnuté Zapnout video, nebo je špatná IP adresa', start: '#check-2'},
+  {symptom: 'Doma přes Wi-Fi fungovalo, přes 4G černé', cause: 'Cíl používá místní IP místo IP adresy VPN', start: '#check-2'},
+  {symptom: 'Všechno vypadá správně, na Windows je pořád černé', cause: 'Firewall blokuje příchozí UDP na portu 5600', start: '#check-3'},
+  {symptom: 'QGroundControl ukazuje video, Mission Planner ne', cause: 'V Mission Planner není nastaven zdroj GStreamer', start: '#check-4'},
+]} />
+
+## Kontrola 1: Ověřte, že kamera na dronu streamuje {/* #check-1 */}
+
+Pokud dron video nevytváří, žádné nastavení pozemní stanice nepomůže.
+
+<Steps>
+
+1. Otevřete webové rozhraní UAVcast-Pro a přejděte na **Kamera → Nastavení kamery**.
+2. Zkontrolujte, že **Zapnout kameru?** je **Ano** a v **Vyberte kameru** je zvolená kamera.
+3. Zkontrolujte, že kamera běží: řádek **Video** na přehledu má ukazovat **Běží**. Pokud je zastavená, stiskněte na stránce Kamera **Start** (tlačítko ukazuje **Restartovat**, když kamera běží).
+4. Zapněte **Zapnout živý náhled?** a podívejte se na **Živý náhled**. Pokud vidíte obraz, kamera funguje a můžete přejít ke kontrole 2.
+5. Pokud **Vyberte kameru** hlásí **Žádné kamery nejsou k dispozici**, přejděte na [Kamera není rozpoznána](./camera-not-detected.mdx).
+
+</Steps>
+
+<Screenshot id="uavcast-pro/camera" alt="Stránka Nastavení kamery v UAVcast-Pro se zapnutou CAM 1 a panelem Živý náhled, který ukazuje Žádné video není k dispozici" caption="Kamera → Nastavení kamery se zapnutou CAM 1. Živý náhled ukazuje Žádné video není k dispozici, dokud není zaškrtnuto Zapnout živý náhled?." />
+
+:::note Náhled není stream pro pozemní stanici
+Náhled v prohlížeči jde přes vestavěný mediální server (WebRTC na portu 8889). Pozemní stanice dostává samostatný stream H.264 přes UDP. Funkční náhled dokazuje, že kamera funguje, ne že stream UDP dorazí k vašemu notebooku.
+:::
+
+Pokud **Logy akcí** na stránce Kamera zapíšou zprávu *Camera … does not support …x…*, vyberte v **Rozlišení** jinou hodnotu. UAVcast-Pro přejde na největší podporovanou velikost a zapíše do logu, kterou použil.
+
+## Kontrola 2: Zkontrolujte cíl v pozemní stanici {/* #check-2 */}
+
+UAVcast-Pro posílá video jen na cíle, kde je video zapnuté. Telemetrie a video mají oddělené přepínače a **u nového cíle jsou oba vypnuté**.
+
+<Steps>
+
+1. Přejděte na **Pozemní stanice** a najděte kartu pro počítač, na kterém běží vaše pozemní stanice.
+2. Ujistěte se, že **Zapnout koncový bod** a **Zapnout video** jsou obě zapnuté.
+3. Zkontrolujte **Cílová IP adresa nebo hostitel**. Musí to být IPv4 adresa počítače pozemní stanice, jak ji vidí dron. Názvy hostitelů se nepřijímají.
+4. Zkontrolujte, že **Port videa** je `5600`, nebo port, na kterém vaše pozemní stanice naslouchá.
+5. Pole se uloží, když z nich odejdete nebo stisknete Enter. Zelená fajfka potvrzuje uložení.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Port videa 5600 a přepínač Zapnout video zapnutý" caption="Pozemní stanice: cíl se zapnutým Zapnout video a Port videa 5600." />
+
+:::warning Létáte přes 4G? Použijte IP adresu VPN
+Přes mobilní spojení dron nedosáhne na místní adresu vašeho notebooku (například `192.168.1.20`). Použijte adresu, kterou má váš notebook ve VPN (síť VPN aplikace Fleet Manager, Tailscale nebo ZeroTier). Ve Windows spusťte `ipconfig` a najděte adaptér Tailscale nebo ZeroTier.
+:::
+
+Používáte aplikaci Fleet Manager? Cíle se vytvářejí automaticky, když přidáte vazbu streamu, a každý další dron na stejné pozemní stanici dostane vlastní porty. Zkontrolujte port videa uvedený u vazby, ne 5600. Viz [Vazby streamů](../fleet-manager/network/stream-bindings.mdx).
+
+## Kontrola 3: Povolte UDP 5600 ve firewallu {/* #check-3 */}
+
+Video přichází jako příchozí provoz UDP. Ve Windows je to ve výchozím stavu blokováno, i když telemetrie projde, protože pozemní stanice si výjimku vyžádala.
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+Otevřete **PowerShell jako správce** a spusťte:
+
+```powershell title="PowerShell (správce)"
+New-NetFirewallRule -DisplayName "UAV Video" -Direction Inbound -Protocol UDP -LocalPort 5600 -Action Allow
+New-NetFirewallRule -DisplayName "MAVLink Telemetry" -Direction Inbound -Protocol UDP -LocalPort 14550 -Action Allow
+```
+
+Adaptéry ZeroTier a Tailscale bývají zařazeny jako síť *Veřejná*. Pravidlo vytvořené tímto způsobem platí pro všechny profily.
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash title="UFW"
+sudo ufw allow 5600/udp comment 'UAV Video'
+sudo ufw allow 14550/udp comment 'MAVLink Telemetry'
+```
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+Firewall macOS povoluje příchozí UDP pro aplikace, které schválíte. Pokud jste při prvním spuštění QGroundControl zvolili *Deny*, povolte ji znovu v **System Settings → Network → Firewall → Options**.
+
+</TabItem>
+</Tabs>
+
+## Kontrola 4: Nastavte video v pozemní stanici {/* #check-4 */}
+
+<Tabs>
+<TabItem value="qgc" label="QGroundControl" default>
+
+<Steps>
+
+1. Klikněte na ikonu **Q** a potom na **Application Settings**.
+2. Otevřete nastavení videa (**Video**, nebo **General → Video** ve starších verzích).
+3. Nastavte **Source** na **UDP h.264 Video Stream** a zkontrolujte, že adresa UDP používá port `5600` (**UDP URL** `0.0.0.0:5600` v aktuálních verzích, **UDP Port** `5600` ve starších).
+4. Vraťte se do letového pohledu (Fly view). Okno videa by mělo do několika sekund ukázat obraz.
+
+</Steps>
+
+</TabItem>
+<TabItem value="mp" label="Mission Planner">
+
+Mission Planner ukazuje video v HUD. Pokud zůstane černé, nastavte zdroj ručně:
+
+<Steps>
+
+1. Klikněte pravým tlačítkem na HUD a zvolte **Video → Set GStreamer Source**.
+2. Vložte tuto pipeline a potvrďte:
+
+</Steps>
+
+```text title="Zdroj GStreamer v Mission Planner"
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+```
+
+</TabItem>
+</Tabs>
+
+## Kontrola 5: Otestujte stream bez pozemní stanice {/* #check-5 */}
+
+Tím vyloučíte software pozemní stanice z hry. Pokud se otevře okno s videem, dron, síť a firewall jsou v pořádku a problém je v nastavení pozemní stanice.
+
+```bash title="Windows, Linux a macOS"
+gst-launch-1.0 -v udpsrc port=5600 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! autovideosink sync=false
+```
+
+:::warning Windows: vyberte úplnou instalaci
+Při instalaci GStreameru (MSVC 64-bit runtime) zvolte **Complete**. Typická instalace vynechá dekodér H.264 a příkaz selže hláškou `no element "avdec_h264"`.
+:::
+
+Před dalším otevřením pozemní stanice test ukončete, protože na portu 5600 může naslouchat vždy jen jeden program. Postup nastavení přijímače krok za krokem: [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx), [QGroundControl](../uavcast-pro/ground-stations/qgroundcontrol.mdx) a GStreamer na [Windows](../uavcast-pro/ground-stations/gstreamer-windows.mdx), [Linuxu](../uavcast-pro/ground-stations/gstreamer-linux.mdx) nebo [macOS](../uavcast-pro/ground-stations/gstreamer-macos.mdx).
+
+:::tip Video funguje, ale přes 4G se trhá?
+Viz [Trhavé, zpožděné nebo šedé video přes 4G](./choppy-or-delayed-video.mdx).
+:::
+
+## Pořád žádné video? {#still-no-video}
+
+[Stáhněte logy](./collect-logs.mdx) s vybranou položkou **Server kamery** v seznamu logů a pošlete je na **support@uavmatrix.com** spolu s verzí UAVcast-Pro, modelem kamery a pozemní stanicí, kterou používáte.
+
+Související: [Nastavení kamery](../uavcast-pro/camera/index.mdx) · [Pozemní stanice](../uavcast-pro/ground-stations/index.mdx)

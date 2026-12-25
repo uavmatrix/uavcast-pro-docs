@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import prismTheme from './src/prism-theme';
+import ENGLISH_ONLY from './src/data/english-only.json';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
@@ -10,26 +11,55 @@ const REPO = 'https://github.com/uavmatrix/uavcast-pro-docs';
 const UAVCAST_VERSION = '6.5.2';
 
 /**
- * Locales. English lives at the root. A locale is "published" (linked from
- * the language menu, listed in hreflang and the sitemap index) only once every
- * doc under docs/ has a translation at the same relative path in
- * i18n/<path>/docusaurus-plugin-content-docs/current. Until then it shows as
- * "Soon". See README.md, "Adding a language".
+ * Locales, the same 36 languages as MavCraft. English lives at the root. A
+ * locale is "published" (linked from the language menu, listed in hreflang and
+ * the sitemap index) once its docs in
+ * i18n/<path>/docusaurus-plugin-content-docs/current are translated. Until then
+ * it shows as "Soon". `flag` is a file in static/img/flags. See README.md,
+ * "Adding a language".
  */
 const LOCALES = {
-  en: {label: 'English', htmlLang: 'en', path: 'en'},
-  es: {label: 'Español', htmlLang: 'es', path: 'es'},
-  it: {label: 'Italiano', htmlLang: 'it', path: 'it'},
-  nl: {label: 'Nederlands', htmlLang: 'nl', path: 'nl'},
-  pl: {label: 'Polski', htmlLang: 'pl', path: 'pl'},
-  pt: {label: 'Português', htmlLang: 'pt', path: 'pt'},
-  ru: {label: 'Русский', htmlLang: 'ru', path: 'ru'},
-  tr: {label: 'Türkçe', htmlLang: 'tr', path: 'tr'},
-  'zh-Hans': {label: '简体中文', htmlLang: 'zh-Hans', path: 'zh-cn'},
-  'zh-Hant': {label: '繁體中文', htmlLang: 'zh-Hant', path: 'zh-tw'},
+  en: {label: 'English', name: 'English', htmlLang: 'en', path: 'en', flag: 'gb'},
+  es: {label: 'Español', name: 'Spanish', htmlLang: 'es', path: 'es', flag: 'es'},
+  fr: {label: 'Français', name: 'French', htmlLang: 'fr', path: 'fr', flag: 'fr'},
+  de: {label: 'Deutsch', name: 'German', htmlLang: 'de', path: 'de', flag: 'de'},
+  it: {label: 'Italiano', name: 'Italian', htmlLang: 'it', path: 'it', flag: 'it'},
+  nl: {label: 'Nederlands', name: 'Dutch', htmlLang: 'nl', path: 'nl', flag: 'nl'},
+  pl: {label: 'Polski', name: 'Polish', htmlLang: 'pl', path: 'pl', flag: 'pl'},
+  pt: {label: 'Português', name: 'Portuguese', htmlLang: 'pt', path: 'pt', flag: 'br'},
+  fi: {label: 'Suomi', name: 'Finnish', htmlLang: 'fi', path: 'fi', flag: 'fi'},
+  ru: {label: 'Русский', name: 'Russian', htmlLang: 'ru', path: 'ru', flag: 'ru'},
+  uk: {label: 'Українська', name: 'Ukrainian', htmlLang: 'uk', path: 'uk', flag: 'ua'},
+  tr: {label: 'Türkçe', name: 'Turkish', htmlLang: 'tr', path: 'tr', flag: 'tr'},
+  hi: {label: 'हिन्दी', name: 'Hindi', htmlLang: 'hi', path: 'hi', flag: 'in'},
+  th: {label: 'ไทย', name: 'Thai', htmlLang: 'th', path: 'th', flag: 'th'},
+  vi: {label: 'Tiếng Việt', name: 'Vietnamese', htmlLang: 'vi', path: 'vi', flag: 'vn'},
+  id: {label: 'Bahasa Indonesia', name: 'Indonesian', htmlLang: 'id', path: 'id', flag: 'id'},
+  ms: {label: 'Bahasa Melayu', name: 'Malay', htmlLang: 'ms', path: 'ms', flag: 'my'},
+  fil: {label: 'Filipino', name: 'Filipino', htmlLang: 'fil', path: 'fil', flag: 'ph'},
+  ja: {label: '日本語', name: 'Japanese', htmlLang: 'ja', path: 'ja', flag: 'jp'},
+  ko: {label: '한국어', name: 'Korean', htmlLang: 'ko', path: 'ko', flag: 'kr'},
+  sv: {label: 'Svenska', name: 'Swedish', htmlLang: 'sv', path: 'sv', flag: 'se'},
+  da: {label: 'Dansk', name: 'Danish', htmlLang: 'da', path: 'da', flag: 'dk'},
+  nb: {label: 'Norsk bokmål', name: 'Norwegian', htmlLang: 'nb', path: 'nb', flag: 'no'},
+  cs: {label: 'Čeština', name: 'Czech', htmlLang: 'cs', path: 'cs', flag: 'cz'},
+  sk: {label: 'Slovenčina', name: 'Slovak', htmlLang: 'sk', path: 'sk', flag: 'sk'},
+  hu: {label: 'Magyar', name: 'Hungarian', htmlLang: 'hu', path: 'hu', flag: 'hu'},
+  ro: {label: 'Română', name: 'Romanian', htmlLang: 'ro', path: 'ro', flag: 'ro'},
+  bg: {label: 'Български', name: 'Bulgarian', htmlLang: 'bg', path: 'bg', flag: 'bg'},
+  hr: {label: 'Hrvatski', name: 'Croatian', htmlLang: 'hr', path: 'hr', flag: 'hr'},
+  'sr-Latn': {label: 'Srpski', name: 'Serbian', htmlLang: 'sr-Latn', path: 'sr', flag: 'rs'},
+  lt: {label: 'Lietuvių', name: 'Lithuanian', htmlLang: 'lt', path: 'lt', flag: 'lt'},
+  el: {label: 'Ελληνικά', name: 'Greek', htmlLang: 'el', path: 'el', flag: 'gr'},
+  he: {label: 'עברית', name: 'Hebrew', htmlLang: 'he', path: 'he', flag: 'il'},
+  ar: {label: 'العربية', name: 'Arabic', htmlLang: 'ar', path: 'ar', flag: 'sa'},
+  'zh-Hans': {label: '简体中文', name: 'Chinese (Simplified)', htmlLang: 'zh-Hans', path: 'zh-cn', flag: 'cn'},
+  'zh-Hant': {label: '繁體中文', name: 'Chinese (Traditional)', htmlLang: 'zh-Hant', path: 'zh-tw', flag: 'tw'},
 } as const;
 type Locale = keyof typeof LOCALES;
 const DEFAULT_LOCALE: Locale = 'en';
+/** Languages written from right to left. */
+const RTL: Locale[] = ['he', 'ar'];
 
 /** Relative paths of every .md/.mdx file under `dir` (empty if it doesn't exist). */
 function docFiles(dir: string): string[] {
@@ -39,10 +69,8 @@ function docFiles(dir: string): string[] {
     .map((f) => f.split(path.sep).join('/'));
 }
 
-// The MavCraft plugin developer guide and the pages of single plugins are
-// English-only, so they don't count toward the completeness gate that decides
-// which locales are published. All other MavCraft pages are translated.
-const ENGLISH_ONLY = ['mavcraft/plugins/developers/', 'mavcraft/plugins/rain-watch.mdx'];
+// Pages in src/data/english-only.json (the MavCraft plugin developer guide and
+// the pages of single plugins) are English-only on purpose. All others are translated.
 const SOURCE_DOCS = docFiles(path.join(__dirname, 'docs')).filter((f) => !ENGLISH_ONLY.some((p) => f.startsWith(p)));
 
 /**
@@ -60,8 +88,11 @@ function missingDocs(l: Locale): string[] {
   );
 }
 
+// A language is in the menu, hreflang and sitemaps once nine of ten pages are
+// translated. A page that is missing shows in English. CI asks for the rest
+// (npm run check:translations), so one new page doesn't switch off 35 languages.
 const publishedLocales = (Object.keys(LOCALES) as Locale[]).filter(
-  (l) => l === DEFAULT_LOCALE || missingDocs(l).length === 0,
+  (l) => l === DEFAULT_LOCALE || missingDocs(l).length <= SOURCE_DOCS.length / 10,
 );
 
 /** Reading time from the raw MDX source (≈ 220 wpm, code and JSX stripped). */
@@ -72,9 +103,10 @@ function readingMinutes(source: string): number {
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/[#>*_`|[\]()-]/g, ' ');
-  const cjk = (text.match(/[㐀-鿿]/g) ?? []).length;
+  const cjk = (text.match(/[\u3040-\u30ff㐀-鿿]/g) ?? []).length;
+  const thai = (text.match(/[\u0e00-\u0e7f]/g) ?? []).length; // written without spaces
   const words = text.split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 220 + cjk / 400));
+  return Math.max(1, Math.round(words / 220 + cjk / 400 + thai / 1000));
 }
 
 /**
@@ -84,6 +116,13 @@ function readingMinutes(source: string): number {
  * this file, once for each language it builds.
  */
 const localeStatic = `i18n/${LOCALES[process.env.DOCUSAURUS_CURRENT_LOCALE as Locale]?.path ?? DEFAULT_LOCALE}/static`;
+
+/** URL paths of the pictures this language has of its own (see src/hooks/useImage). */
+const localeImages = fs.existsSync(path.join(__dirname, localeStatic))
+  ? (fs.readdirSync(path.join(__dirname, localeStatic), {recursive: true}) as string[])
+      .filter((f) => /\.(webp|png|jpe?g|svg)$/.test(f))
+      .map((f) => `/${f.split(path.sep).join('/')}`)
+  : [];
 
 const config: Config = {
   title: 'UAVmatrix Docs',
@@ -136,7 +175,7 @@ const config: Config = {
           htmlLang: LOCALES[l].htmlLang,
           path: LOCALES[l].path,
           baseUrl: l === DEFAULT_LOCALE ? '/' : `/${LOCALES[l].path}/`,
-          direction: 'ltr',
+          direction: RTL.includes(l) ? 'rtl' : 'ltr',
         },
       ]),
     ),
@@ -145,6 +184,10 @@ const config: Config = {
   customFields: {
     uavcastVersion: UAVCAST_VERSION,
     publishedLocales,
+    /** English name of each language, so the language menu can be searched by it. */
+    localeNames: Object.fromEntries((Object.keys(LOCALES) as Locale[]).map((l) => [l, LOCALES[l].name])),
+    localeFlags: Object.fromEntries((Object.keys(LOCALES) as Locale[]).map((l) => [l, LOCALES[l].flag])),
+    localeImages,
     repo: REPO,
     discordUrl: 'https://discord.gg/xwqMTXh',
     supportEmail: 'support@uavmatrix.com',
@@ -203,7 +246,8 @@ const config: Config = {
     './plugins/screenshots/index.ts',
     ['./plugins/search-index/index.ts', {publishedLocales}],
     './plugins/redirects/index.ts',
-    './plugins/markdown-export/index.ts',
+    ['./plugins/markdown-export/index.ts', {publishedLocales}],
+    ['./plugins/shared-images/index.ts', {localeImages}],
   ],
 
   themeConfig: {
@@ -227,7 +271,9 @@ const config: Config = {
       title: 'UAVmatrix',
       hideOnScroll: false,
       // Items are rendered by src/theme/Navbar/Content from src/data/navigation.ts.
-      items: [],
+      // The top bar is our own (src/theme/Navbar). With no item at all Docusaurus
+      // turns the phone drawer off on pages without a sidebar, such as the start page.
+      items: [{type: 'html', position: 'left', value: '<span hidden></span>'}],
     },
     tableOfContents: {
       minHeadingLevel: 2,

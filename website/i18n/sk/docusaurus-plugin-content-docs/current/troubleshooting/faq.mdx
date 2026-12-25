@@ -1,0 +1,106 @@
+---
+title: "Časté otázky k UAVcast-Pro a Fleet Manager"
+sidebar_label: "Časté otázky"
+description: "Krátke odpovede o hardvéri UAVcast-Pro, LTE moduloch, pozemných staniciach, portoch, práci bez internetu, licencovaní, aktualizáciách, nahrávaní a párovaní s Fleet Manager."
+sidebar_position: 17
+---
+
+# Často kladené otázky
+
+## Hardvér a nastavenie {#hardware-and-setup}
+
+### Potrebujem LTE modem? {#do-i-need-an-lte-modem}
+
+Nie. UAVcast-Pro funguje cez ľubovoľné IP pripojenie: 4G/LTE, Wi-Fi alebo Ethernet. Modem vám umožní lietať mimo dosahu Wi-Fi. Mnohí prevádzkovatelia testujú na Wi-Fi a pred letom prepnú na modem v **Siete → Priorita siete → Priorita modemu (vonkajší režim)**.
+
+### Ktoré počítače zvládnu UAVcast-Pro? {#which-computers-can-run-uavcast-pro}
+
+Akákoľvek 64-bitová doska alebo PC s Linuxom na arm64 alebo amd64 so systémom Raspberry Pi OS, Debian alebo Ubuntu: Raspberry Pi Zero 2 W, 3, 4 a 5, NVIDIA Jetson, Orange Pi a x86 mini PC. Na video je pohodlnou voľbou Raspberry Pi 4 alebo 5. Pozrite si [Podporovaný hardvér](../reference/supported-hardware.mdx).
+
+### Ktoré riadiace jednotky letu sú podporované? {#which-flight-controllers-are-supported}
+
+Každá riadiaca jednotka letu, ktorá komunikuje cez MAVLink po USB alebo cez port TELEM: ArduPilot (Copter, Plane, Rover, VTOL a ďalšie typy vozidiel) a PX4, na doskách z rodín Pixhawk a Cube, Matek a podobných. Telemetria, video a smerovanie do pozemných staníc fungujú s každou z nich. Tlačidlá letových režimov na Letovej mape a vo Fleet Manager používajú názvy režimov ArduPilot. Pri PX4 meňte režimy z pozemnej stanice.
+
+### Môžem sa pripojiť cez USB port riadiacej jednotky letu? {#can-i-connect-over-the-flight-controllers-usb-port}
+
+Áno, a je to najjednoduchšia možnosť: zapojte ju a nechajte **Port** na **Automaticky**. Použite krátky kábel, ktorý prenáša dáta. Ak sa nenájde, pozrite si [Žiadny MAVLink heartbeat](./no-mavlink-heartbeat.mdx).
+
+## Pozemné stanice a sieť {#ground-stations-and-network}
+
+### Ktoré pozemné stanice fungujú? {#which-ground-stations-work}
+
+Akýkoľvek softvér, ktorý prijíma MAVLink cez UDP, vrátane QGroundControl, Mission Planner a MAVProxy. Video je H.264 cez RTP/UDP, ktoré QGroundControl a Mission Planner prehrajú priamo. Fungujú aj GStreamer a VLC: pozrite si [Pozemné stanice a video](../uavcast-pro/ground-stations/index.mdx).
+
+### Môže sledovať viac pozemných staníc naraz? {#can-several-ground-stations-watch-at-the-same-time}
+
+Môže. Pridajte jeden cieľ pre každý počítač v časti **Pozemné stanice**, každý so svojimi prepínačmi pre video a telemetriu. Stanice, ktoré majú len sledovať, nastavte na **Iba na čítanie**. Pozrite si [Streamovanie do viacerých pozemných staníc](../guides/multiple-ground-stations.mdx).
+
+### Ktoré porty používa UAVcast-Pro? {#which-ports-does-uavcast-pro-use}
+
+Predvolene sa telemetria posiela na UDP **14550** a video na UDP **5600** na každú pozemnú stanicu. Druhá kamera používa port videa + 1 a zvuk port videa + 2. Webové rozhranie beží na porte **80**. Úplný zoznam nájdete v [Porty a protokoly](../reference/ports-and-protocols.mdx).
+
+### Potrebujem presmerovanie portov na routeri? {#do-i-need-port-forwarding-on-my-router}
+
+Nie. Cez 4G dajte dron a pozemnú stanicu do tej istej VPN: VPN služby Fleet Manager (je súčasťou vašej licencie), alebo vlastnú sieť Tailscale či ZeroTier. Dron posiela telemetriu a video na VPN adresu pozemnej stanice. Pozrite si [Lietanie mimo dohľadu cez 4G](../guides/bvlos-4g.mdx).
+
+### Môžem sa stále pripojiť cez TCP 5760? {#can-i-still-connect-over-tcp-5760}
+
+Nie. Od verzie v6.5.0 je TCP 5760 zatvorený, takže dáta dostanú len pozemné stanice, ktoré pridáte. Pridajte svoj počítač ako cieľ a použite UDP.
+
+### Funguje to bez internetu? {#does-it-work-without-internet}
+
+Áno. Spojenie s riadiacou jednotkou letu, telemetria a video sa spustia po zapnutí bez čakania na internet, takže funguje lokálna Wi-Fi sieť alebo rádiové spojenie. Aktivácia licencie potrebuje internet raz. Potom zlyhanie kontroly licencie kvôli stratenému spojeniu zariadenie nevypne.
+
+## Licencia a účet {#license-and-account}
+
+<BuyLicense />
+
+### Moja licencia sa neaktivuje. Čo mám robiť? {#my-license-wont-activate-what-now}
+
+Pozrite si [Licenciu sa nedarí aktivovať](./license-activation-failed.mdx). Najčastejšie príčiny sú preklepnutý kľúč, žiadny voľný slot pre zariadenie alebo žiadny internet na zariadení.
+
+### Čo sa stane, keď licencia vyprší? {#what-happens-when-my-license-expires}
+
+UAVcast-Pro sa zamkne: webové rozhranie otvorí iba **Aplikácia** a telemetria, video a ostatné služby sa zastavia, kým licenciu nepredĺžite. Predĺžte ju v obchode pred dátumom vypršania a potom overte kľúč na drone. Pozrite si [Keď licencia vyprší](../get-started/license-activation.mdx#when-a-license-expires).
+
+### Je Fleet Manager súčasťou mojej licencie? {#is-fleet-manager-included-with-my-license}
+
+Áno. Fleet Manager vrátane jeho VPN je súčasťou vašej licencie UAVcast-Pro bez doplatku.
+
+### Vymenil som SD kartu. Potrebujem novú licenciu? {#i-replaced-the-sd-card-do-i-need-a-new-license}
+
+Nie, ale zariadenie sa počíta ako nové a zaberie slot. Starý záznam zrušte v **Aplikácia → Správa licencií → Aktivované zariadenia**.
+
+### Je Fleet Manager samostatný produkt? {#is-fleet-manager-a-separate-product}
+
+Fleet Manager je webové rozhranie UAVmatrix na správu viacerých dronov na adrese [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com). Je súčasťou vašej licencie UAVcast-Pro. Prihlásite sa svojím účtom uavmatrix.com a každý dron, ktorý spárujete, potrebuje aktívnu licenciu UAVcast-Pro, ktorej vlastníkom je člen vašej organizácie. Pozrite si [Fleet Manager](../fleet-manager/index.mdx).
+
+### Ako spárujem dron s Fleet Manager? {#how-do-i-pair-a-drone-with-fleet-manager}
+
+V UAVcast-Pro otvorte **Správa flotily** a kliknite na **Pripojiť k Fleet Manager**. Do 5 minút zadajte 8-miestny kód vo Fleet Manager v časti **Flotila → Spárovať zariadenie**. Pozrite si [Spárovanie prvého UAV](../fleet-manager/pair-uav.mdx) a ak to nepôjde, [Párovací kód je neplatný alebo vypršal](./pairing-code-invalid.mdx).
+
+## Aktualizácie a dáta {#updates-and-data}
+
+### Ako aktualizujem UAVcast-Pro? {#how-do-i-update-uavcast-pro}
+
+Prejdite na **Aplikácia → Aktualizovať aplikáciu**, vyberte verziu v **Vyberte verziu na aktualizáciu** a kliknite na **Aktualizovať teraz**. Ak karta zobrazuje **Čaká sa na reštart**, kliknite na **Reštartovať teraz**. Inštalátor môžete spustiť aj znova.
+
+### Môžem importovať nastavenia z v4 alebo v5? {#can-i-import-settings-from-v4-or-v5}
+
+Nie. Verzia v6 používa novú databázu, takže ju po čistej inštalácii nastavte znova. V rámci verzie v6 použite **Aplikácia → Databáza → Zálohovať databázu** a **Obnoviť databázu** na presun nastavení medzi inštaláciami.
+
+### Dokáže UAVcast-Pro nahrávať video? {#can-uavcast-pro-record-video}
+
+Áno, od verzie v6.5.1. Nahráva kameru 1 a 2 z letovej mapy alebo automaticky, kým je dron armovaný, spolu s telemetrickým záznamom. Pozrite si [Nahrávanie letov a ich rozbor](../guides/recording-flight-review.mdx).
+
+### Kde UAVcast-Pro ukladá svoje súbory? {#where-does-uavcast-pro-keep-its-files}
+
+V `/opt/uavcast-pro`: databáza `uavcast.db`, `logs/`, `recordings/` a `missions/`. Pozrite si [Služby a súbory](../reference/services-and-files.mdx).
+
+### Zabudol som heslo správcu. {#i-forgot-the-admin-password}
+
+Webové rozhranie nemá obnovu hesla. Iný správca môže vymazať váš používateľský účet v **Používatelia** a vytvoriť ho znova. Ak ste boli jediný správca, obnova nie je samoobslužná: kontaktujte **support@uavmatrix.com** s údajmi uvedenými v [Zabudnuté heslo správcu](../uavcast-pro/users.mdx#forgot-the-admin-password).
+
+### Kde získam pomoc? {#where-do-i-get-help}
+
+Zozbierajte záznamy, ako je popísané v [Zber záznamov pre podporu](./collect-logs.mdx), a napíšte e-mail na **support@uavmatrix.com**, alebo sa opýtajte v [UAVmatrix Discord](https://discord.gg/xwqMTXh).

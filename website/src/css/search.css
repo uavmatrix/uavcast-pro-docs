@@ -30,7 +30,8 @@
   align-items: center;
   gap: 12px;
   height: 56px;
-  padding: 0 12px 0 18px;
+  padding-block: 0;
+  padding-inline: 18px 12px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   flex: none;
@@ -119,7 +120,7 @@
   gap: 12px;
   align-items: flex-start;
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 10px 12px;
   border-radius: 9px;
   color: var(--ink-2);
@@ -160,7 +161,7 @@
   line-height: 1.45;
 }
 .uvm-hit__ent {
-  margin-left: auto;
+  margin-inline-start: auto;
   align-self: center;
   color: var(--faint);
   visibility: hidden;
@@ -212,7 +213,7 @@
   border-radius: 8px;
   border: 0;
   background: none;
-  text-align: left;
+  text-align: start;
   font-size: 13.5px;
   color: var(--ink-2);
   cursor: pointer;
@@ -242,7 +243,7 @@
   gap: 4px;
 }
 .uvm-palette__r {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 11px;
 }
 @media (max-width: 720px) {

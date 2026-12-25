@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Įsigyti UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Žr. planus ir kainas"
+  },
+  "buy.boxAria": {
+    "message": "Įsigyti UAVcast-Pro licenciją"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager įeina į UAVcast-Pro licenciją. Kiekvienam susiejamam dronui jos reikia."
+  },
+  "buy.activateText": {
+    "message": "Dronui aktyvinti reikia UAVcast-Pro licencijos. Įsigykite ją UAVmatrix parduotuvėje."
+  },
+  "doc.aiPrompt": {
+    "message": "Perskaitykite {url} ir padėkite man su tuo. Naudoju {product}."
+  },
+  "doc.readingTime": {
+    "message": "{n} min. skaitymo"
+  },
+  "doc.copyPageTitle": {
+    "message": "Kopijuoti šį puslapį kaip Markdown, užrašams ar AI asistentui"
+  },
+  "doc.copied": {
+    "message": "Nukopijuota"
+  },
+  "doc.copyFailed": {
+    "message": "Kopijuoti nepavyko"
+  },
+  "doc.copyPage": {
+    "message": "Kopijuoti puslapį"
+  },
+  "doc.pageActions": {
+    "message": "Daugiau puslapio veiksmų: kopijuoti, atidaryti AI asistente, peržiūrėti kaip Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Kopijuoti puslapį kaip Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Užrašams ar bet kuriam AI asistentui"
+  },
+  "doc.openChatGPT": {
+    "message": "Atidaryti ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Paklauskite ChatGPT apie šį puslapį"
+  },
+  "doc.openClaude": {
+    "message": "Atidaryti Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "Paklauskite Claude apie šį puslapį"
+  },
+  "doc.viewMarkdown": {
+    "message": "Peržiūrėti kaip Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Gryno teksto šio puslapio versija"
+  },
+  "doc.edit": {
+    "message": "Redaguoti"
+  },
+  "feedback.question": {
+    "message": "Ar šis puslapis buvo naudingas?"
+  },
+  "feedback.yes": {
+    "message": "Taip"
+  },
+  "feedback.no": {
+    "message": "Ne"
+  },
+  "feedback.thanks": {
+    "message": "Ačiū, kad pranešėte."
+  },
+  "feedback.what": {
+    "message": "Kas trūko arba buvo neteisinga? Skaitome kiekvieną pranešimą."
+  },
+  "feedback.placeholder": {
+    "message": "Pavyzdžiui: mano versijoje nustatymas vadinasi kitaip"
+  },
+  "feedback.send": {
+    "message": "Siųsti atsiliepimą"
+  },
+  "feedback.or": {
+    "message": "arba"
+  },
+  "feedback.issue": {
+    "message": "atidarykite GitHub problemą"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "parašykite palaikymui el. paštu"
+  },
+  "install.copied": {
+    "message": "Nukopijuota"
+  },
+  "install.copyAria": {
+    "message": "Kopijuoti diegimo komandą"
+  },
+  "install.copy": {
+    "message": "Kopijuoti"
+  },
+  "install.oneCommand": {
+    "message": "Įdiekite viena komanda"
+  },
+  "install.docNote": {
+    "message": "Paleiskite ją borto kompiuteryje (64 bitų Raspberry Pi OS, Debian arba Ubuntu, su internetu). Žemiau paaiškinama, ką ji daro ir kaip paruošti įrenginį."
+  },
+  "install.heroLabel": {
+    "message": "Įdiegti UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Kiti būdai ir reikalavimai"
+  },
+  "q.mp": {
+    "message": "Vaizdas Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Vaizdas QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer Windows sistemoje"
+  },
+  "q.pairing": {
+    "message": "Susiejimo kodas"
+  },
+  "q.apn": {
+    "message": "APN nustatymai"
+  },
+  "q.heartbeat": {
+    "message": "Nėra MAVLink heartbeat signalo"
+  },
+  "goal.first.tag": {
+    "message": "Pradėkite čia"
+  },
+  "goal.first.title": {
+    "message": "Sąranką darau pirmajam dronui"
+  },
+  "goal.first.body": {
+    "message": "Įdiekite UAVcast-Pro borto kompiuteryje, prijunkite skrydžio valdiklį ir gaukite tiesioginį vaizdą antžeminėje stotyje."
+  },
+  "goal.first.quick": {
+    "message": "Greita pradžia"
+  },
+  "goal.first.mp": {
+    "message": "Vaizdas Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Vaizdas QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Pridėkite antžeminę stotį"
+  },
+  "goal.first.license": {
+    "message": "Aktyvinkite licenciją"
+  },
+  "goal.first.hw": {
+    "message": "Aparatinės įrangos reikalavimai"
+  },
+  "goal.fleet.tag": {
+    "message": "Savininkams ir administratoriams"
+  },
+  "goal.fleet.title": {
+    "message": "Valdau parką"
+  },
+  "goal.fleet.body": {
+    "message": "Sujunkite dronus, antžemines stotis ir licencijas vienoje organizacijoje, sekite kiekvieną skrydį tiesioginiame žemėlapyje ir suteikite komandai tinkamas teises."
+  },
+  "goal.fleet.org": {
+    "message": "Sukurkite organizaciją"
+  },
+  "goal.fleet.pair": {
+    "message": "Susiekite droną kodu"
+  },
+  "goal.fleet.team": {
+    "message": "Savininko, administratoriaus ir stebėtojo vaidmenys"
+  },
+  "goal.fleet.overview": {
+    "message": "Fleet Manager apžvalga"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Integruoju per API"
+  },
+  "goal.api.body": {
+    "message": "Įkelkite savo jutiklių reikšmes į MAVLink srautą, priimkite vaizdą savo programinėje įrangoje ir nukreipkite telemetriją į daugiau įrankių."
+  },
+  "goal.api.injectors": {
+    "message": "Telemetrijos injektoriai (HTTP, UDP, nuoseklusis)"
+  },
+  "goal.api.video": {
+    "message": "Priimkite vaizdą su GStreamer Windows sistemoje"
+  },
+  "goal.api.ports": {
+    "message": "Prievadai ir protokolai"
+  },
+  "goal.api.streams": {
+    "message": "Duomenų srautų valdymo skydeliai"
+  },
+  "goal.broken.tag": {
+    "message": "Pradėkite nuo simptomo"
+  },
+  "goal.broken.title": {
+    "message": "Kažkas neveikia"
+  },
+  "goal.broken.body": {
+    "message": "Kiekvienas sprendimas išvardija patikras eilės tvarka, kuri išsprendžia daugumą atvejų, su tiksliu nustatymu, į kurį reikia pažvelgti."
+  },
+  "goal.broken.video": {
+    "message": "Antžeminėje stotyje nėra vaizdo"
+  },
+  "goal.broken.hb": {
+    "message": "Nėra MAVLink heartbeat signalo"
+  },
+  "goal.broken.logs": {
+    "message": "Surinkite žurnalus palaikymui"
+  },
+  "goal.broken.all": {
+    "message": "Visas trikčių šalinimas"
+  },
+  "feat.video": {
+    "message": "Vaizdo srautas"
+  },
+  "feat.video.desc": {
+    "message": "H.264 per UDP, dvi kameros, įrašymas"
+  },
+  "feat.gcs": {
+    "message": "Telemetrija ir GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl ir kiti"
+  },
+  "feat.modem": {
+    "message": "Mobiliojo ryšio modemai"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink ir USB modemai, automatinis APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Pasiekite droną be prievadų peradresavimo"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Centimetrinis tikslumas per mobiliojo ryšio ryšį"
+  },
+  "feat.inj": {
+    "message": "Injektoriai"
+  },
+  "feat.inj.desc": {
+    "message": "Jūsų jutikliai kaip vietinės MAVLink reikšmės"
+  },
+  "pl.u.install": {
+    "message": "Diegimas"
+  },
+  "pl.u.camera": {
+    "message": "Vaizdo srautas"
+  },
+  "pl.u.modem": {
+    "message": "Mobiliojo ryšio modemai"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Sukurkite organizaciją"
+  },
+  "pl.f.pair": {
+    "message": "Susiekite pirmąjį droną"
+  },
+  "pl.f.map": {
+    "message": "Tiesioginis žemėlapis ir telemetrija"
+  },
+  "pl.f.team": {
+    "message": "Nariai ir vaidmenys"
+  },
+  "start.quick.meta": {
+    "message": "Vadovas · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Greita pradžia"
+  },
+  "start.quick.desc": {
+    "message": "Nuo tuščios SD kortelės iki tiesioginio vaizdo ir telemetrijos antžeminėje stotyje."
+  },
+  "start.quick.step0": {
+    "message": "Įrašykite 64 bitų OS"
+  },
+  "start.quick.step1": {
+    "message": "Paleiskite diegimo programą"
+  },
+  "start.quick.step2": {
+    "message": "Prijunkite skrydžio valdiklį"
+  },
+  "start.quick.step3": {
+    "message": "Pridėkite antžeminę stotį"
+  },
+  "start.hw.meta": {
+    "message": "Nuoroda"
+  },
+  "start.hw.title": {
+    "message": "Aparatinės įrangos reikalavimai"
+  },
+  "start.hw.desc": {
+    "message": "Borto kompiuteriai, skrydžio valdikliai, kameros ir modemai. Patikrinkite tai prieš pirkdami dalis."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi plokštės"
+  },
+  "start.hw.b1": {
+    "message": "Bet koks arm64 arba amd64 Linux kompiuteris"
+  },
+  "start.hw.b2": {
+    "message": "Bet koks MAVLink skrydžio valdiklis (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB ir HiLink LTE modemai"
+  },
+  "start.license.meta": {
+    "message": "Licencijavimas"
+  },
+  "start.license.title": {
+    "message": "Aktyvinkite licenciją"
+  },
+  "start.license.desc": {
+    "message": "Aktyvinkite raktą įrenginyje, perkelkite jį į naują aparatinę įrangą ir sužinokite, kaip veikia įrenginių vietos."
+  },
+  "start.license.step0": {
+    "message": "Įsigykite raktą UAVmatrix parduotuvėje"
+  },
+  "start.license.step1": {
+    "message": "Atidarykite Programa › Licencijų tvarkytuvė"
+  },
+  "start.license.step2": {
+    "message": "Įveskite raktą prisijungę prie interneto"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetrija ir vaizdas"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetrija per UDP 14550 ir GStreamer vaizdo šaltinis HUD ekranui."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetrija ir vaizdas"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetrija ir H.264 vaizdas per UDP 5600, kompiuteryje ir Android."
+  },
+  "pop.gstwin": {
+    "message": "Priimkite vaizdą su GStreamer Windows sistemoje"
+  },
+  "pop.gstwin.desc": {
+    "message": "Įdiekite tinkamą GStreamer versiją ir paleiskite srautą iš drono."
+  },
+  "pop.4g": {
+    "message": "Skraidykite už regos ribų per 4G"
+  },
+  "pop.4g.desc": {
+    "message": "Modemas, Fleet Manager VPN, telemetrija ir vaizdas į QGroundControl arba Mission Planner."
+  },
+  "pop.pair": {
+    "message": "Susiekite droną su Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "Įveskite 8 skaitmenų kodą, kurį UAVcast-Pro rodo, į Fleet Manager."
+  },
+  "pop.modem": {
+    "message": "Nustatykite mobiliojo ryšio modemą"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink arba USB modemas, APN ir automatinis prisijungimas."
+  },
+  "pop.gcs": {
+    "message": "Prijunkite Mission Planner arba QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetrija per UDP 14550 ir vaizdas per UDP 5600 kiekvienai antžeminei stotiai."
+  },
+  "pop.rtk": {
+    "message": "RTK per 4G su NTRIP serveriu"
+  },
+  "pop.rtk.desc": {
+    "message": "RTCM3 pataisos iš serverio į skrydžio valdiklį, kad veiktų RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "Srautų priskyrimai ir prievadų paskirstymas"
+  },
+  "pop.bind.desc": {
+    "message": "Kaip keli dronai naudoja vieną antžeminę stotį."
+  },
+  "pop.rec": {
+    "message": "Įrašykite skrydžius ir peržiūrėkite juos"
+  },
+  "pop.rec.desc": {
+    "message": "Vaizdas ir telemetrija drone, atkuriami vienoje laiko juostoje."
+  },
+  "pop.ts": {
+    "message": "Nuotolinė prieiga su Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Pasiekite droną savo tailnet tinkle per LTE, be prievadų peradresavimo."
+  },
+  "pop.multi": {
+    "message": "Srautas į kelias antžemines stotis"
+  },
+  "pop.multi.desc": {
+    "message": "Pilotas, naudingojo krovinio operatorius ir stebėtojai viename drone."
+  },
+  "pop.onboard": {
+    "message": "Įtraukite parką su Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Licencijos, pavadinimai, susiejimas, VPN ir srautų priskyrimai daugybei dronų."
+  },
+  "ts.video": {
+    "message": "Nėra vaizdo QGroundControl arba Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Iš skrydžio valdiklio nėra MAVLink heartbeat signalo"
+  },
+  "ts.telemetry": {
+    "message": "Antžeminėje stotyje nėra telemetrijos"
+  },
+  "ts.license": {
+    "message": "Licencijos raktas neaktyvuojasi"
+  },
+  "ts.modem": {
+    "message": "Modemas prisijungia, bet interneto nėra"
+  },
+  "ts.web": {
+    "message": "Žiniatinklio sąsaja neatsidaro"
+  },
+  "ts.offline": {
+    "message": "Dronas Fleet Manager rodomas kaip neprisijungęs"
+  },
+  "ts.power": {
+    "message": "Įtampos trūkumas ir droselio ribojimas"
+  },
+  "recent.2026-11-24": {
+    "message": "Licencijas, nupirktas kitu el. pašto adresu, galima susieti su jūsų paskyra."
+  },
+  "recent.2026-11-21": {
+    "message": "Kameros pataisymai: nebėra „Insufficient permissions“, o vaizdas veikia toliau, kai tiesioginė peržiūra išjungta."
+  },
+  "recent.2026-11-16": {
+    "message": "Kameros įrašymas, atminties valdymas ir skrydžio peržiūros grotuvas."
+  },
+  "recent.2026-11-09": {
+    "message": "Kameros garsas per Opus ir greitesnis NTRIP/RTK atsigavimas po nutrūkusio ryšio."
+  },
+  "area.getStarted": {
+    "message": "Pradžia"
+  },
+  "area.getStarted.blurb": {
+    "message": "Įdiekite, aktyvinkite ir pirmą kartą skraidykite"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Programinė įranga drono borto kompiuteriui"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Dronai, antžeminės stotys ir žmonės vienoje vietoje"
+  },
+  "area.guides": {
+    "message": "Vadovai"
+  },
+  "area.guides.blurb": {
+    "message": "Veiksmais grįsti vadovai"
+  },
+  "area.troubleshooting": {
+    "message": "Trikčių šalinimas"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Pradėkite nuo simptomo"
+  },
+  "area.reference": {
+    "message": "Nuoroda"
+  },
+  "area.reference.blurb": {
+    "message": "Prievadai, nustatymai, palaikoma aparatinė įranga"
+  },
+  "nav.getStarted": {
+    "message": "Pradžia"
+  },
+  "nav.guides": {
+    "message": "Vadovai"
+  },
+  "nav.troubleshooting": {
+    "message": "Trikčių šalinimas"
+  },
+  "nav.reference": {
+    "message": "Nuoroda"
+  },
+  "nav.changelog": {
+    "message": "Pakeitimų žurnalas"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Programinė įranga drono borto kompiuteriui"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Dronai, licencijos ir žmonės vienoje vietoje"
+  },
+  "product.all": {
+    "message": "Visa dokumentacija"
+  },
+  "product.all.sub": {
+    "message": "Pradžios puslapis, vadovai ir nuorodos"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Nemokama antžeminė stotis Windows, macOS ir Linux"
+  },
+  "product.fleetApp": {
+    "message": "Atidaryti Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Prisijunkite prie savo organizacijos"
+  },
+  "buy.license": {
+    "message": "Įsigyti licenciją"
+  },
+  "home.mavcraft.download": {
+    "message": "Atsisiųsti Windows, macOS ir Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "Palyginti su Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "Šaltinio kodas GitHub"
+  },
+  "home.chip": {
+    "message": "UAVmatrix dokumentacija · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Sukurkite, skraidykite ir valdykite."
+  },
+  "home.titleLine2": {
+    "message": "Greitai raskite atsakymą."
+  },
+  "home.subApps": {
+    "message": "Vadovai ir nuorodos kiekvienai UAVmatrix programai: nuo pirmo paleidimo iki parko, siunčiančio tiesioginį vaizdą ir telemetriją per 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Ieškokite vadovų, nustatymų ir klaidų pranešimų"
+  },
+  "home.popular": {
+    "message": "Populiaru:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Ant drono"
+  },
+  "home.uavcast.short": {
+    "message": "4G/5G ryšys, dvi tiesioginės kameros ir MAVLink telemetrija iš Raspberry Pi arba Jetson drone."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "UAVcast-Pro skrydžio žemėlapis su dviem tiesioginėmis kameromis"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Jūsų kompiuteryje"
+  },
+  "home.mavcraft.free": {
+    "message": "Nemokama · atvirasis kodas"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alfa"
+  },
+  "home.mavcraft.short": {
+    "message": "Šiuolaikinė antžeminė stotis ArduPilot ir PX4 dronams. Jungiasi tiesiai prie UAVcast-Pro, nereikia kurti VPN."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS, prijungta prie UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "Naršyklėje"
+  },
+  "home.fleet.short": {
+    "message": "Dronai, antžeminės stotys ir žmonės vienoje organizacijoje, kiekvienas skrydis tiesioginiame žemėlapyje."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Fleet Manager tiesioginis žemėlapis"
+  },
+  "home.goals.kicker": {
+    "message": "Pradėkite nuo tikslo"
+  },
+  "home.goals.title": {
+    "message": "Pasirinkite kelią, atitinkantį tai, ką darote"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Naršykite pagal funkciją"
+  },
+  "home.start.kicker": {
+    "message": "Pradėkite čia"
+  },
+  "home.start.title": {
+    "message": "Pirmą kartą su UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "Populiarūs straipsniai"
+  },
+  "home.popular.filter": {
+    "message": "Filtruoti straipsnius"
+  },
+  "home.popular.all": {
+    "message": "Visi"
+  },
+  "home.popular.allGuides": {
+    "message": "Visi vadovai"
+  },
+  "home.trouble.title": {
+    "message": "Kažkas neveikia?"
+  },
+  "home.trouble.all": {
+    "message": "Visi sprendimai"
+  },
+  "home.trouble.foot": {
+    "message": "Kreipiatės į palaikymą? Pridėkite žurnalų archyvą iš {path} UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "Programa › Žurnalai"
+  },
+  "home.trouble.how": {
+    "message": "Kaip"
+  },
+  "home.copy": {
+    "message": "Kopijuoti {value}"
+  },
+  "home.support.kicker": {
+    "message": "Susisiekite su palaikymu"
+  },
+  "home.support.title": {
+    "message": "Vis dar strigote? Kalbėkite su tuos kuriančiais žmonėmis."
+  },
+  "home.support.body": {
+    "message": "Palaikymą teikia UAVcast-Pro kūrėjai. Pridėkite UAVcast-Pro versiją ir žurnalų archyvą, ir dažniausiai atsakome vienu atsakymu."
+  },
+  "home.support.email": {
+    "message": "El. paštas"
+  },
+  "home.support.emailBody": {
+    "message": "Licencijos, diegimo ir skrydžio problemos. Pridėkite žurnalų failus."
+  },
+  "home.support.discord": {
+    "message": "Discord bendruomenė"
+  },
+  "home.support.discordBody": {
+    "message": "Klauskite kitų pilotų, dalykitės sąrankomis ir pirmieji gaukite naujienas apie laidas."
+  },
+  "home.support.join": {
+    "message": "Prisijunkite prie serverio"
+  },
+  "home.support.fm": {
+    "message": "Fleet Manager programoje"
+  },
+  "home.support.fmBody": {
+    "message": "Savininkai ir administratoriai gauna pagalbą iš FleetBot ir palaikymo užklausų programoje."
+  },
+  "home.support.fmLink": {
+    "message": "Fleet Manager palaikymas"
+  },
+  "home.recent.kicker": {
+    "message": "Naujausi pakeitimai"
+  },
+  "home.recent.all": {
+    "message": "Visas pakeitimų žurnalas"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix dokumentacija: UAVcast-Pro, MavCraft GCS ir Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Įdiekite UAVcast-Pro, siųskite drono vaizdą ir MAVLink telemetriją per 4G/LTE į Mission Planner arba QGroundControl ir valdykite parką su UAVmatrix Fleet Manager."
+  },
+  "searchPage.title": {
+    "message": "Ieškoti dokumentacijoje"
+  },
+  "search.placeholder": {
+    "message": "Ieškokite vadovų, nustatymų ir klaidų pranešimų"
+  },
+  "search.dialog": {
+    "message": "Ieškoti dokumentacijoje"
+  },
+  "search.all": {
+    "message": "Visi"
+  },
+  "search.noIndex": {
+    "message": "Paieškos indeksą sukuria produkcinė versija. Paleiskite npm run build, tada npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} rezultatai pagal „{q}“"
+  },
+  "searchPage.metaTitle": {
+    "message": "Paieška"
+  },
+  "searchPage.metaDescription": {
+    "message": "Ieškokite UAVmatrix dokumentacijoje."
+  },
+  "home.schematic": {
+    "message": "Kaip sklinda duomenys: UAVcast-Pro borto kompiuteryje siunčia būseną į Fleet Manager per MQTT su TLS prievade 8883, o vaizdas ir MAVLink telemetrija į antžeminę stotį per UDP prievadus 5600 ir 14550, tiesiogiai arba per WireGuard VPN."
+  },
+  "home.schematic.aircraft": {
+    "message": "APARATAS"
+  },
+  "home.schematic.companion": {
+    "message": "Borto kompiuteris"
+  },
+  "home.schematic.modem": {
+    "message": "LTE modemas · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "DEBESIS"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Būsena, padėtis, licencijos"
+  },
+  "home.schematic.ground": {
+    "message": "ŽEMĖ"
+  },
+  "home.schematic.gcs": {
+    "message": "Antžeminė stotis"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Tiesiogiai arba per WireGuard VPN"
+  },
+  "home.schematic.link": {
+    "message": "RYŠYS · MOBILUSIS / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Temp."
+  },
+  "home.mini.uplink": {
+    "message": "Siunčiamasis ryšys · paskutinės 60 s"
+  },
+  "home.mini.armed": {
+    "message": "ARMUOTA"
+  },
+  "home.mini.online": {
+    "message": "PRISIJUNGĘS"
+  },
+  "home.mini.ago": {
+    "message": "prieš 4 val."
+  },
+  "search.other": {
+    "message": "Kita"
+  },
+  "search.close": {
+    "message": "Uždaryti paiešką"
+  },
+  "search.scope": {
+    "message": "Riboti rezultatus iki"
+  },
+  "search.recent": {
+    "message": "Naujausi"
+  },
+  "search.try": {
+    "message": "Pabandykite"
+  },
+  "search.none": {
+    "message": "Nėra rezultatų pagal „{q}“."
+  },
+  "search.noneHint": {
+    "message": "Pabandykite nustatymo pavadinimą arba tikslų klaidos pranešimą arba paklauskite Discord."
+  },
+  "search.loading": {
+    "message": "Įkeliamas paieškos indeksas…"
+  },
+  "search.navigate": {
+    "message": "naršyti"
+  },
+  "search.open": {
+    "message": "atidaryti"
+  },
+  "search.toClose": {
+    "message": "uždaryti"
+  },
+  "search.offline": {
+    "message": "neprisijungus veikiantis indeksas"
+  },
+  "shot.close": {
+    "message": "Uždaryti"
+  },
+  "shot.placeholder": {
+    "message": "Ekrano nuotraukos vieta: {id}"
+  },
+  "shot.soon": {
+    "message": "Ekrano nuotrauka netrukus"
+  },
+  "shot.enlarge": {
+    "message": "Padidinti ekrano nuotrauką: {alt}"
+  },
+  "symptom.check": {
+    "message": "Patikra {n}"
+  },
+  "symptom.step": {
+    "message": "{n} žingsnis"
+  },
+  "symptom.go": {
+    "message": "Eiti"
+  },
+  "symptom.see": {
+    "message": "Ką matote"
+  },
+  "symptom.cause": {
+    "message": "Tikėtina priežastis"
+  },
+  "symptom.start": {
+    "message": "Pradėkite nuo"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Mission Planner iliustracija: viršutiniame dešiniajame kampe ryšio tipas nustatytas į UDP ir mygtukas Prisijungti, tada langas, kuriame prašoma klausymo prievado, įvestas 14550."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Mission Planner iliustracija: HUD dešiniojo spragtelėjimo meniu, kuriame paryškintas Vaizdas ir jo submeniu Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "QGroundControl programos nustatymų iliustracija: vaizdo puslapis, kuriame Šaltinis nustatytas į UDP h.264 Video Stream, UDP adresas 0.0.0.0:5600 ir Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "YouTube Studio iliustracija: 1 mygtukas Sukurti viršutiniame dešiniajame kampe su Go live meniu, 2 Stream kairiajame meniu, 3 Stream key laukas su mygtuku Kopijuoti šalia."
+  },
+  "sketch.tag": {
+    "message": "Iliustracija"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft GitHub"
+  },
+  "footer.store": {
+    "message": "UAVmatrix parduotuvė"
+  },
+  "footer.install": {
+    "message": "Įdiegti UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Greita pradžia"
+  },
+  "footer.guides": {
+    "message": "Vadovai"
+  },
+  "footer.troubleshooting": {
+    "message": "Trikčių šalinimas"
+  },
+  "footer.reference": {
+    "message": "Nuoroda"
+  },
+  "footer.changelog": {
+    "message": "Pakeitimų žurnalas"
+  },
+  "footer.contact": {
+    "message": "Susisiekti su palaikymu"
+  },
+  "nav.brandDocs": {
+    "message": "Dokumentacija"
+  },
+  "footer.taglineApps": {
+    "message": "Drono ryšys profesionaliems operatoriams: UAVcast-Pro drone, MavCraft GCS jūsų kompiuteryje ir Fleet Manager naršyklėje."
+  },
+  "footer.products": {
+    "message": "Produktai"
+  },
+  "footer.resources": {
+    "message": "Ištekliai"
+  },
+  "footer.community": {
+    "message": "Bendruomenė"
+  },
+  "footer.language": {
+    "message": "Kalba"
+  },
+  "nav.languageSoon": {
+    "message": "Netrukus"
+  },
+  "footer.privacy": {
+    "message": "Privatumas"
+  },
+  "footer.terms": {
+    "message": "Sąlygos"
+  },
+  "footer.source": {
+    "message": "Dokumentacijos šaltinis GitHub"
+  },
+  "search.button": {
+    "message": "Ieškoti dokumentacijoje…"
+  },
+  "toc.feedback": {
+    "message": "Pateikti atsiliepimą"
+  },
+  "theme.common.editThisPage": {
+    "message": "Redaguoti šį puslapį"
+  },
+  "toc.top": {
+    "message": "Grįžti į viršų"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Šiame puslapyje"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Nukopijuota"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Kopijuoti kodą į iškarpinę"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Kopijuoti"
+  },
+  "codeblock.code": {
+    "message": "Kodas"
+  },
+  "doc.lastUpdated": {
+    "message": "Paskutinį kartą atnaujinta {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Pranešti apie problemą"
+  },
+  "nav.homeAria": {
+    "message": "UAVmatrix dokumentacijos pradžia"
+  },
+  "product.menuLabel": {
+    "message": "Produktai"
+  },
+  "nav.language": {
+    "message": "Kalba"
+  },
+  "nav.theme": {
+    "message": "Perjungti tamsųjį ir šviesųjį režimą"
+  },
+  "nav.openMenu": {
+    "message": "Atidaryti navigaciją"
+  },
+  "nav.primary": {
+    "message": "Pagrindinė"
+  },
+  "nav.installTitle": {
+    "message": "Įdiegti UAVcast-Pro: vienos eilutės diegimo komanda"
+  },
+  "nav.install": {
+    "message": "Įdiegti"
+  },
+  "nav.buyTitle": {
+    "message": "Įsigyti UAVcast-Pro UAVmatrix parduotuvėje"
+  },
+  "nav.buyNow": {
+    "message": "Pirkti dabar"
+  },
+  "nav.signIn": {
+    "message": "Prisijungti"
+  },
+  "notFound.kicker": {
+    "message": "Puslapis nerastas"
+  },
+  "theme.NotFound.title": {
+    "message": "Puslapis nerastas"
+  },
+  "theme.NotFound.p1": {
+    "message": "Nepavyko rasti to, ko ieškojote."
+  },
+  "breadcrumbs.docs": {
+    "message": "Dokumentacija"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Dokumentacijos šoninė juosta"
+  },
+  "sidebar.filter": {
+    "message": "Filtruoti puslapius"
+  },
+  "sidebar.noMatch": {
+    "message": "Nėra puslapių su tokiais pavadinimais. Pabandykite paiešką (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Uždaryti navigacijos juostą"
+  },
+  "drawer.areas": {
+    "message": "Dokumentacija"
+  },
+  "drawer.install": {
+    "message": "Įdiegti UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Diegimo vadovas"
+  },
+  "drawer.buy": {
+    "message": "Licencija"
+  },
+  "drawer.mavcraft": {
+    "message": "Gaukite MavCraft GCS nemokamai"
+  },
+  "nav.openFleet": {
+    "message": "Atidaryti Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Atgal į pagrindinį meniu"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Šis puslapis sugedo."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Slinkti į viršų"
+  },
+  "theme.blog.archive.title": {
+    "message": "Archyvas"
+  },
+  "theme.blog.archive.description": {
+    "message": "Archyvas"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Tinklaraščio sąrašo puslapių navigacija"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Naujesni įrašai"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Senesni įrašai"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Tinklaraščio įrašo puslapių navigacija"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Naujesnis įrašas"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Senesnis įrašas"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Žiūrėti visas žymas"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "sistemos režimas"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "šviesus režimas"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "tamsus režimas"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Perjungti tamsųjį ir šviesųjį režimą (dabar {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Kelio žymės"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Dokumentacijos puslapiai"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Ankstesnis"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Kitas"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Vienas dokumentas su žyma|{count} dokumentai su žyma"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} su \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Versija: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Tai neišleista {siteTitle} {versionLabel} versijos dokumentacija."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Tai {siteTitle} {versionLabel} dokumentacija, kuri nebepalaikoma."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Naujausios dokumentacijos ieškokite: {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "naujausia versija"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Tiesioginė nuoroda į {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " – {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Paskutinį kartą atnaujinta{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Versijos"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Žymos:"
+  },
+  "theme.admonition.caution": {
+    "message": "dėmesio"
+  },
+  "theme.admonition.danger": {
+    "message": "pavojus"
+  },
+  "theme.admonition.info": {
+    "message": "informacija"
+  },
+  "theme.admonition.note": {
+    "message": "pastaba"
+  },
+  "theme.admonition.tip": {
+    "message": "patarimas"
+  },
+  "theme.admonition.warning": {
+    "message": "įspėjimas"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Uždaryti"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Naujausių tinklaraščio įrašų navigacija"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Išskleisti šoninės juostos kategoriją „{label}“"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Suskleisti šoninės juostos kategoriją „{label}“"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(atsidaro naujame skirtuke)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Pagrindinė"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Kalbos"
+  },
+  "theme.NotFound.p2": {
+    "message": "Susisiekite su svetainės, kuri nuorodą vedė į originalų adresą, savininku ir pasakykite, kad nuoroda neveikia."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Skaityti daugiau"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Skaityti daugiau apie {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Vienos min. skaitymas|{readingTime} min. skaitymo"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Perjungti eilutės laužymą"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Pradžios puslapis"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Suskleisti šoninę juostą"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Suskleisti šoninę juostą"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Perjungti navigacijos juostą"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Išskleisti sąrašą"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Suskleisti sąrašą"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Išskleisti šoninę juostą"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Išskleisti šoninę juostą"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Vienas įrašas|{count} įrašai"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} su žyma \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Autoriai"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Žiūrėti visus autorius"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Šis autorius dar nėra parašęs įrašų."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Nesąraše esantis puslapis"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Šis puslapis nesąraše. Paieškos sistemos jo neindeksuos, o pasiekti jį gali tik turintys tiesioginę nuorodą."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Juodraštis"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Šis puslapis yra juodraštis. Jis matomas tik kūrimo aplinkoje ir neįtraukiamas į produkcinę versiją."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 elementas|{count} elementų"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Bandyti dar kartą"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Pereiti prie pagrindinio turinio"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Žymos"
+  },
+  "nav.languageLabel": {
+    "message": "Kalba · ta pati kaip UAVcast-Pro programoje"
+  },
+  "nav.languageFoot": {
+    "message": "Vertimai kuriami. Produkto sąsaja jau pasiekiama visomis šiomis kalbomis."
+  },
+  "nav.languageSearch": {
+    "message": "Ieškoti kalbų"
+  },
+  "nav.languageNone": {
+    "message": "Kalbos nerasta"
+  }
+}

@@ -1,0 +1,94 @@
+---
+title: "Podešavanja MavCraft GCS-a: svaki panel i odeljak objašnjeni"
+description: "Šta radi svaki panel podešavanja MavCraft GCS-a, sa vodičem sa slikama za svaki odeljak: vozilo, izlazi, provera pre leta, bezbednost, poruke i upozorenja, video, Idi uživo, mapa i podešavanja aplikacije."
+sidebar_label: "Paneli podešavanja"
+---
+
+# Paneli podešavanja
+
+Podešavanja se otvaraju u panelima. Paneli vozila nalaze se na **desnoj ivici** prikaza Let, sa po jednim tabom za svaki panel. Paneli aplikacije su na **levoj traci**. Svako podešavanje je na najviše tri klika.
+
+![Panel Vozilo otvoren na desnoj strani prikaza Let](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Idi uživo" description="Strimujte na YouTube, Twitch, Facebook ili SRT prijemnik, korak po korak." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Pronađite strim, HUD preko videa, dekodiranje i snimci." />
+  <Card href="/mavcraft/settings/hud-output/" title="Izlaz HUD-a" description="Pošaljite video sa HUD-om na OBS, VLC ili drugi program." />
+  <Card href="/mavcraft/settings/vehicle/" title="Vozilo, izlazi i provera pre leta" description="Armovanje, promena režima, pomeranje servo izlaza i releja i kontrolna lista." />
+  <Card href="/mavcraft/settings/safety/" title="Bezbednost" description="Šta vozilo radi pri niskom nivou baterije ili izgubljenoj vezi, i geoograda." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Poruke i upozorenja" description="Iskačuće poruke, glas, nivoi upozorenja i sopstvena pravila upozorenja." />
+  <Card href="/mavcraft/settings/map/" title="Mapa" description="Dobavljači mape, 3D prikaz, mape van mreže i API ključevi." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Slojevi mape" description="Vazdušni prostor, vremenske prilike, ADS-B saobraćaj, oznake i linije pravca." />
+  <Card href="/mavcraft/settings/app/" title="Aplikacija, zapisi i pomoć" description="Tema, jezik, jedinice, ažuriranja, zapisi letova i dijagnostika." />
+</CardGrid>
+
+## Rad sa panelom {#using-a-drawer}
+
+- **Otvorite** panel klikom na njegov tab. Kliknite tab ponovo ili pritisnite **Esc** da ga zatvorite. Pritisak van panela koji nije zakačen takođe ga zatvara.
+- **Zakačite** panel ikonicom **Pin**, pa ostaje otvoren dok koristite mapu.
+- **Promenite širinu** panela prevlačenjem njegove unutrašnje ivice. Dvostruki klik na ivicu vraća podrazumevanu širinu.
+- **Skupi sve** ili **Proširi sve** sažimaju ili otvaraju sve odeljke dvema ikonama na vrhu panela podešavanja.
+- **Pročitaj više** u otvorenom odeljku otvara vodič za taj odeljak u vašem pregledaču.
+- Upozorenje u panelu navedeno je na vrhu, sa dugmetom koje vodi do panela koji ga popravlja.
+
+:::tip
+Pritisnite **Ctrl+K** (**⌘K** na Macu) i upišite šta tražite. Podešavanja se pronalaze po imenu, a pravi panel i odeljak se otvaraju sami.
+:::
+
+## Vozilo {#vehicle}
+
+Tab **Vozilo** služi za vozilo ispred vas: armovanje, poletanje, povratak, sletanje i promenu režima leta, proveru stanja i otvaranje stranica za podešavanje. Pogledajte [Vozilo](./vehicle.mdx).
+
+## Izlazi {#outputs}
+
+Tab **Izlazi** ručno pomera servo izlaze i prebacuje releje, za hvatač, svetlo ili okidač kamere. Pogledajte [Izlazi](./vehicle.mdx#outputs).
+
+## Provera pre leta {#preflight}
+
+Tab **Provera pre leta** prikazuje kontrolnu listu pre leta, sa proverama koje MavCraft radi za vas i proverama koje sami štiklirate. Pogledajte [Provera pre leta](./vehicle.mdx#preflight).
+
+## Bezbednost {#safety}
+
+Tab **Bezbednost** podešava failsafe-ove: šta vozilo radi kad je baterija niska, kad se izgubi radio ili stanica na zemlji, ili kad dođe do geoograde. Pogledajte [Bezbednost](./safety.mdx).
+
+## Poruke i upozorenja {#messages-and-alerts}
+
+Tab **Poruke i upozorenja** određuje kako saznajete za probleme: iskačuće poruke, glas, nivoe upozorenja i vaša pravila. Pogledajte [Poruke i upozorenja](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Tab **Video** određuje odakle dolazi video, kako se prikazuje, snima i šalje dalje.
+
+- [Video](./video.mdx): izvor, HUD preko videa, dekodiranje i snimci.
+- [Idi uživo](./go-live.mdx): strimovanje na YouTube, Twitch, Facebook ili SRT prijemnik.
+- [Izlaz HUD-a](./hud-output.mdx): slanje videa sa HUD-om drugim programima.
+
+## Mapa {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Panel Mapa sa zatvorenim odeljcima" reverse>
+
+Tab **Mapa** kontroliše mapu i ono što je na njoj iscrtano.
+
+- [Mapa](./map.mdx): dobavljač, 3D prikaz, sintetička vizija, mape van mreže, API ključevi i keš pločica.
+- [Slojevi mape](./map-overlays.mdx): vazdušni prostor, vremenske prilike, vazdušni saobraćaj, linije pravca, oznake, podrazumevana podešavanja za planiranje i okvir sa informacijama o kursoru.
+
+</Showcase>
+
+## Status {#status}
+
+Tab **Status** navodi svaku vrednost koju vozilo šalje uživo. Označite vrednost zvezdicom da je dodate u gadžet **Brze vrednosti**, ili je dodajte iz samog gadžeta. Pogledajte [Gadžeti](../gadgets.mdx#quick-values).
+
+## Deli {#share}
+
+Tab **Deli** pravi privatnu veb vezu, šifrovanu od kraja do kraja, za ovu mapu i vozila koja izaberete. Svako sa vezom može da gleda u pregledaču, a niko ko gleda ne može ništa da upravlja. Birate naslov, vozila, šta se deli, kvalitet videa, koliko dugo veza važi i koliko ljudi može da gleda.
+
+Pogledajte [Deljenje veze i privatnost](../share.mdx) za to kako sve radi i šta se čuva, a šta ne.
+
+## Paneli aplikacije {#app-drawers}
+
+Leva traka sadrži panele za celu aplikaciju.
+
+- **Veze:** otvaraju se iz čipa za vezu u gornjoj traci. Pogledajte [Veze](../connections.mdx).
+- **Zapisi:** zapisi letova na ovom računaru, sa reprodukcijom. Pogledajte [Zapisi](./app.mdx#logs).
+- **Aplikacija:** tema, jezik, jedinice, dodaci, ažuriranja i [AI asistent](../ai-assistant.mdx). Pogledajte [Aplikacija](./app.mdx).
+- **Pomoć:** dijagnostika za podršku, veze i prečice. Pogledajte [Pomoć](./app.mdx#help).

@@ -1,0 +1,84 @@
+---
+title: "Dronų parko įtraukimas naudojant Fleet Manager"
+sidebar_label: "Parko įtraukimas"
+description: "Suplanuokite licencijas, tada pavadinkite, susiekite ir prijunkite 20+ UAVcast-Pro dronų prie UAVmatrix Fleet Manager: komandos vaidmenys, organizacijos VPN ir srautų priskyrimai."
+sidebar_position: 9
+---
+
+# Dronų parko įtraukimas naudojant Fleet Manager
+
+Šis vadovas padės vienu metu įtraukti, pavyzdžiui, 20 dronų parką į [UAVmatrix Fleet Manager](../fleet-manager/index.mdx): licencijas, pavadinimus, susiejimą, organizacijos VPN ir antžeminių stočių susiejimą su dronais. Laikoma, kad kiekvienas dronas jau veikia su UAVcast-Pro, prijungtu skrydžio valdikliu ir turi interneto ryšį.
+
+## 1. Licencijų planavimas {#1-plan-the-licenses}
+
+Du taisyklės lemia, ar dronas gali būti susietas:
+
+- Kiekvienam dronui įrenginyje reikia **aktyvios UAVcast-Pro licencijos**. Viena licencija gali apimti kelis dronus: jos skaičius **Leidžiami įrenginiai** nurodo vietų skaičių. Dvidešimčiai dronų iš viso reikia 20 vietų, paskirstytų per vieną ar daugiau licencijų.
+- **Licencija turi priklausyti organizacijos nariui**, į kurią susiejate. Fleet Manager palygina parduotuvės paskyros, kuria nusipirkta licencija, el. pašto adresą su narių el. pašto adresais. Jei licencijos nupirktos kita paskyra, pakvieskite tą paskyrą į organizaciją arba paprašykite palaikymo pridėti pirkimo el. paštą prie jūsų naudotojo.
+
+Patikrinkite tai prieš susiejimo dieną: dronas, kurio licencija priklauso pašaliniam asmeniui, bus atmestas su pranešimu **Licencija nepriklauso nė vienam šios organizacijos nariui**.
+
+## 2. Organizacijos ir komandos sąranka {#2-set-up-the-organization-and-team}
+
+<Steps>
+
+1. Prisijunkite prie [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) naudodami savo uavmatrix.com paskyrą ir sukurkite organizaciją. Žr. [Organizacijos sąranka](../fleet-manager/set-up-organization.mdx).
+2. Skiltyje **Komanda** pakvieskite savo žmones. Savininkai ir administratoriai gali susieti, valdyti ir šalinti dronus; stebėtojai gali tik stebėti. Žr. [Vaidmenys ir leidimai](../fleet-manager/team/roles-and-permissions.mdx).
+3. Jei dronų daug, susiejimo darbą paskirstykite tarp dviejų ar trijų administratorių. Kiekvienas naudotojas gali atlikti 5 susiejimus per minutę; ši riba apsaugo nuo kodo spėliojimo, bet taip pat sulėtina vieną žmogų, kuris iš eilės susieja 20 dronų.
+
+</Steps>
+
+## 3. Pavadinkite dronus prieš susiejimą {#3-name-every-drone-before-pairing}
+
+Dronas, kuris UAVcast-Pro turi pavadinimą, programoje Fleet Manager tampa tuo pačiu pavadinimu. Sutarkite vieną schemą, pavyzdžiui, `SURVEY-01` … `SURVEY-20`, ir atitinkamai pažymėkite rėmus.
+
+Ant kiekvieno drono atidarykite UAVcast-Pro → **Parko valdymas** ir užpildykite lauką **Įrenginio pavadinimas**. Be pavadinimo dronas rodomas su savo pagrindinio kompiuterio vardu. Vėliau galite jį pervadinti programoje Fleet Manager.
+
+## 4. Kiekvieno drono susiejimas {#4-pair-each-drone}
+
+Kartokite kiekvienam dronui. Su dviem naršyklės langais greta (drono UAVcast-Pro ir Fleet Manager) kiekvienas susiejimas trunka apie minutę.
+
+<Steps>
+
+1. Programoje UAVcast-Pro atidarykite **Parko valdymas** ir spauskite **Prisijungti prie Fleet Manager**. Pasirodys 8 skaitmenų **Susiejimo kodas**. Jo galiojimas baigiasi po 5 minučių.
+2. Programoje Fleet Manager eikite į **Parkas → Susieti įrenginį**.
+3. Žingsnyje **Pasirinkite organizaciją** pasirinkite organizaciją, tada žingsnyje **Įveskite susiejimo kodą** įveskite kodą.
+4. **Patvirtinkite įrenginį**: patikrinkite pavadinimą, pagrindinio kompiuterio vardą, architektūrą ir UAVcast versiją, kad susietumėte tą droną, kurį manote susiejantys.
+5. **VPN ryšys**: pažymėkite **Įjungti VPN šiam dronui**, jei antžeminės stotys turi pasiekti droną per organizacijos VPN. Jei dronas jau naudoja Tailscale, **Pakeisti esamą VPN į Fleet Manager tinklą** perkelia jį į organizacijos tinklą.
+6. **Baigti susiejimą**. UAVcast-Pro lauke **Parko ryšys** pasikeičia į **Prisijungta**.
+
+</Steps>
+
+<Screenshot id="fleet-manager/pair-device--confirm" alt="Fleet Manager susiejimo vedlys žingsnyje Patvirtinkite įrenginį: rodomi dronų pavadinimas, pagrindinio kompiuterio vardas, architektūra ir UAVcast versija" caption="Parkas → Susieti įrenginį, žingsnis Patvirtinkite įrenginį." />
+
+Klaidos ir ką jos reiškia: [Susiejimo kodas netinkamas arba nebegalioja](../troubleshooting/pairing-code-invalid.mdx). Visas vedlys aprašytas [Pirmojo drono susiejimas](../fleet-manager/pair-uav.mdx).
+
+## 5. Parko patikra {#5-check-the-fleet}
+
+Atidarykite **Parkas**. Visi dronai turėtų būti pažymėti kaip prisijungę. Puslapyje **Parko žemėlapis** kiekvienas dronas rodomas savo GPS padėtyje, kai jo skrydžio valdiklis nustato padėtį. Dronas, rodomas kaip **Neprisijungta**, 20 sekundžių nepranešė apie save: žr. [Dronas neprisijungęs programoje Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx).
+
+## 6. Antžeminių stočių prijungimas {#6-connect-the-ground-stations}
+
+<Steps>
+
+1. Eikite į **Tinklas** ir spauskite **Įjungti VPN tinklą**, jei organizacijos VPN dar neįjungtas.
+2. Spauskite **Prijungti įrenginį**, pasirinkite **Antžeminė valdymo stotis (GCS)** ir nukopijuokite komandą **GCS prisijungimo komanda**. Paleiskite ją terminale **ant antžeminės stoties nešiojamojo kompiuterio**, kuriame įdiegtas Tailscale. Neįklijuokite jos į UAVcast-Pro.
+3. Nešiojamasis kompiuteris atsiranda skiltyje **Antžeminės stotys**, kai jis prisijungia.
+4. Skiltyje **Srautų priskyrimai** spauskite **Pridėti srauto priskyrimą** ir susiekite kiekvieną droną su antžemine stotimi, kuri turi jį gauti. Dronas turi būti prisijungęs, nes Fleet Manager siunčia jam paskirties vietą.
+5. Kiekvienas priskyrimas gauna savo prievadų bloką toje antžeminėje stotyje: pirmas dronas naudoja numatytuosius – 5600 (vaizdas) ir 14550 (telemetrija), o kiekvienas kitas gauna kitą laisvą bloką. Antžeminės stoties programas nustatykite su kiekviename priskyrime rodomais prievadais.
+
+</Steps>
+
+<Screenshot id="fleet-manager/network--stream-bindings" alt="Fleet Manager puslapis Tinklas su srautų priskyrimais, kurie susieja kelis dronus su viena antžemine stotimi ir automatiškai priskirtais prievadais" caption="Tinklas → Srautų priskyrimai: kiekviename priskyrime rodoma antžeminė stotis ir jos vaizdo bei telemetrijos prievadai." />
+
+Išsamiau: [Antžeminės stoties prijungimas](../fleet-manager/connect-gcs.mdx) ir [Srautų priskyrimai](../fleet-manager/network/stream-bindings.mdx).
+
+:::note Dvigubas srautas ir garsas
+Kiekvienas priskyrimas gauna savo prievadų bloką antžeminėje stotyje, su vietos antrai dronų kamerai ir garsui po jo vaizdo prievado, todėl kelis dronus gali aptarnauti viena antžeminė stotis.
+:::
+
+## 7. Kasdienis darbas {#7-day-to-day}
+
+- **Reikia susieti iš naujo**: kai Fleet Manager rodo šį ženklelį, vieną kartą susiekite droną iš naujo per UAVcast-Pro. Jis išlaiko savo pavadinimą ir istoriją. Žr. [Drono pašalinimas arba perdavimas](../fleet-manager/fleet/remove-or-transfer.mdx).
+- **Pakeitus drono SD kortelę ar plokštę**, vieta savaime neatlaisvinama: bet kuriame drone, naudojančiame tą pačią licenciją, išregistruokite seną įrenginį skiltyje **Programa → Licencijų tvarkytuvė → Aktyvinti įrenginiai**, tada susiekite naują.
+- **Darbas su dronu nuotoliniu būdu**: Fleet Manager drono informacijos puslapyje yra terminalas, žurnalai ir tokie veiksmai kaip paleidimas iš naujo. Žr. [Drono informacija](../fleet-manager/fleet/uav-details.mdx).

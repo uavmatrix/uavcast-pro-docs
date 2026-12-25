@@ -1,0 +1,91 @@
+---
+title: "Walang MAVLink heartbeat mula sa flight controller"
+sidebar_label: Walang MAVLink heartbeat
+description: "Nagpapakita ang UAVcast-Pro ng Walang heartbeat o Naghihintay ng device? Suriin ang USB cable, TELEM wiring, SERIAL protocol at baud rate, saka gamitin ang Auto-detect."
+sidebar_position: 4
+---
+
+# Walang MAVLink heartbeat mula sa flight controller
+
+Ipinapakita ng **Flight controller → Koneksyon** page ang **Walang heartbeat**, **Naghihintay ng device**, **Tinutukoy ang baud rate**, o **Naghahanap**, at hindi kailanman nagiging berde ang row na **Flight controller** sa dashboard. Hindi pa naririnig ng UAVcast-Pro ang flight controller.
+
+Ang page ay may live na **Pagsusuri ng koneksyon** na sinusubok ang bawat hakbang kada segundo at ipinapaliwanag ang unang problemang nahanap nito. Basahin muna iyon: kadalasan ay mas mabilis ito kaysa sa page na ito.
+
+<Screenshot id="uavcast-pro/flight-controller--connection-check" alt="Card na Pagsusuri ng koneksyon na may apat na row: nakasaksak ang flight controller, nababasang data ng flight controller, sumasagot ang flight controller, at nagpapadala sa ground station" caption="Ang Pagsusuri ng koneksyon sa gumaganang link: pumasa ang lahat ng apat na hakbang. Kapag pumalya ang link, minamarkahan at ipinapaliwanag ang unang hakbang na pumalya." />
+
+<SymptomTable rows={[
+  {symptom: 'Naghihintay ng device, o Nakasaksak ang flight controller: Hindi natukoy', cause: 'Walang data cable, o hindi pinapagana ang board', start: '#check-1'},
+  {symptom: 'May signal sa wire, pero walang nababasang data', cause: 'Maling baud rate, nagpalit ang TX/RX, o hindi naka-MAVLink ang port', start: '#check-2'},
+  {symptom: 'Nagpapakita ang nababasang data ng mataas na % damaged', cause: 'Maluwag o mahabang wire, kulang na ground, o electrical noise', start: '#check-3'},
+  {symptom: 'Ipinapakitang ginagamit na ng ibang program ang port', cause: 'May ibang program na humahawak sa serial port', start: '#check-4'},
+  {symptom: 'Naka-off o Huminto ang status', cause: 'Naka-off ang link', start: '#check-5'},
+]} />
+
+## Suriin 1: Nakikita ba ang flight controller? {/* #check-1 */}
+
+**Sa USB:**
+
+<Steps>
+
+1. Tiyaking pinapagana ang flight controller at nakakonekta ang USB cable nito sa companion computer.
+2. Subukan ang ibang cable. Maraming USB cable ang pang-charge lang at walang dalang data. Kung umiilaw ang board pero **Nakasaksak ang flight controller** ay nagsasabing **Hindi natukoy**, kadalasang ang cable ang sanhi.
+3. Sa ilalim ng **Uri ng link**, piliin ang **USB** at iwanang **Automatic** ang **Port**. Hahanapin ng Automatic ang flight controller at susundan ito kung magbago ang device number.
+
+</Steps>
+
+**Sa TELEM port (UART / Serial):**
+
+<Steps>
+
+1. Sa ilalim ng **Uri ng link**, piliin ang **UART / Serial**.
+2. Tingnan ang wiring: flight controller **TX → RX** sa companion computer, **RX → TX**, at **GND → GND**. Karaniwang sanhi ang nawawalang ground wire.
+3. Huwag kailanman paganahin ang Raspberry Pi mula sa TELEM port. Bigyan ito ng hiwalay na power.
+
+</Steps>
+
+:::note Serial port ng Raspberry Pi
+Ini-enable ng installer ang UART ng Pi at tinatanggal ang serial console sa `cmdline.txt`. Sa Pi 3, 4, o Zero 2 W, dinidisable din nito ang Bluetooth para libre ang buong UART. Kung ni-install mo ulit ang OS pagkatapos ng UAVcast-Pro, patakbuhin ulit ang installer.
+:::
+
+## Suriin 2: Itugma ang mga setting ng port sa flight controller {/* #check-2 */}
+
+Sa TELEM port, dapat magsalita ang flight controller ng MAVLink sa bilis na pinakikinggan ng UAVcast-Pro. Hindi gumagamit ng baud rate ang mga koneksyon sa USB.
+
+<Steps>
+
+1. Ikonekta ang flight controller sa Mission Planner o QGroundControl sa pamamagitan ng USB.
+2. Buksan ang kumpletong listahan ng parameter at hanapin ang serial port na kinabitan mo: `SERIAL1` para sa TELEM1, `SERIAL2` para sa TELEM2.
+3. Itakda ang `SERIALx_PROTOCOL` sa `2` (MAVLink2). I-write ang mga parameter at i-reboot ang flight controller.
+4. Tandaan ang `SERIALx_BAUD`. Sa UAVcast-Pro, iwanang **Automatic** ang **Baud rate**, o piliin ang parehong value.
+
+</Steps>
+
+Sa **Automatic**, sinusubukan ng UAVcast-Pro ang 57600, 115200, 921600, 1500000, 460800, 230400, at 500000 baud, at tinatandaan ang rate na gumana. Ipinapakita ng status ang *Trying … baud (n of 7)* habang naghahanap ito.
+
+:::tip Hayaang hanapin ng UAVcast-Pro para sa iyo
+Pindutin ang **Auto-detect**. Pansamantalang ihihinto nito ang link, makikinig sa bawat port at baud rate, at saka sine-save ang nahanap nito. Maaaring abutin ito ng hanggang isang minuto. Kung nagsasabi ito ng **Walang nahanap na flight controller**, buksan ang **Ipakita ang mga sinubukan** para makita ang bawat port at bilis na sinubukan nito.
+:::
+
+## Suriin 3: Sirang data {/* #check-3 */}
+
+Kapag nagpapakita ang **Nababasang data ng flight controller** ng porsyento na *damaged*, dumarating ang mga byte pero sira. Karaniwan itong dahil sa maluwag o mahabang wire, kulang na ground wire, o ingay mula sa motor at power cable.
+
+- Ipasok muli nang maayos ang mga connector at paikliin ang cable.
+- Ilayo ang mga signal wire sa ESC at battery lead.
+- Subukan ang mas mababang `SERIALx_BAUD`, halimbawa 57600 o 115200.
+
+## Suriin 4: Ginagamit na ang port {/* #check-4 */}
+
+Minamarkahan ng listahan ng **Port** ang mga port na hawak na ng ibang program (*ginagamit ng …*). Ihinto ang program na iyon, halimbawa MAVProxy o pangalawang router na sinimulan mo mismo, o pumili ng ibang port.
+
+## Suriin 5: Naka-on ba ang link? {/* #check-5 */}
+
+Sa itaas ng page, dapat naka-on ang **Naka-enable ang link**. Kung nagsasabi ang status ng **Huminto ang link**, pindutin ang **Kumonekta**. Agad na nagkakabisa ang mga setting, nang walang restart.
+
+## Hindi pa rin may heartbeat? {#still-no-heartbeat}
+
+[I-download ang mga log](./collect-logs.mdx) na may napiling **Mavlink Manager**. Nasa kasamang `diagnostics.txt` ang mga serial device, kung sino ang humahawak sa mga ito, at ang mga USB at power event mula sa kernel, na kailangan ng support para sa mga problema sa link.
+
+Kapag ipinapakita na ng flight controller ang **Konektado** pero naghihintay pa rin ang ground station mo, pumunta sa [Walang telemetry sa ground station](./no-telemetry-in-gcs.mdx).
+
+Kaugnay: [Koneksyon ng flight controller](../uavcast-pro/flight-controller/index.mdx) · [Mga kinakailangan sa hardware](../get-started/hardware-requirements.mdx)

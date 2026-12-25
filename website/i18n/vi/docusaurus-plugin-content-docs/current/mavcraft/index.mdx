@@ -1,0 +1,38 @@
+---
+title: "Hướng dẫn sử dụng MavCraft GCS: bay, kết nối và tùy chỉnh"
+description: "MavCraft GCS là trạm điều khiển mặt đất miễn phí cho drone ArduPilot và PX4. Tìm hiểu chức năng, ý nghĩa của bản alpha và nơi bắt đầu."
+sidebar_position: 1
+sidebar_label: "Tổng quan"
+---
+
+# MavCraft GCS
+
+MavCraft GCS là trạm điều khiển mặt đất cho drone ArduPilot và PX4. Phần mềm chạy trên Windows, macOS và Linux, và kết nối với phương tiện qua USB, radio telemetry, UDP hoặc TCP. Nó cũng kết nối với drone đang chạy UAVcast-Pro qua 4G hoặc 5G, không cần thiết lập VPN.
+
+:::caution Phần mềm alpha
+MavCraft GCS đang ở bản alpha. Có thể gặp lỗi, vì vậy hãy thử nghiệm cẩn thận, và đừng chỉ dựa vào phần mềm này khi bay phương tiện thật. Báo mọi sự cố tới [support@uavmatrix.com](mailto:support@uavmatrix.com).
+:::
+
+![Chế độ xem Bay của MavCraft GCS khi đã kết nối một copter](/img/mavcraft/fly-main.webp)
+
+## Bạn có thể làm gì {#what-you-can-do}
+
+- **Bay.** Theo dõi phương tiện trên bản đồ, với HUD kiểu buồng lái, video và telemetry. Arm, đổi chế độ bay, cất cánh, quay về hoặc hạ cánh, và bay tới một điểm.
+- **Kết nối.** Tìm phương tiện qua kết nối cục bộ, hoặc kết nối tới drone UAVcast qua 4G hoặc 5G. Bay nhiều phương tiện cùng lúc.
+- **Tùy chỉnh.** Tự tạo tiện ích, bảng điều khiển và bố cục HUD, rồi chọn những gì hiển thị trên bản đồ.
+- **Dùng thử trước.** Chế độ demo khởi động bốn drone mô phỏng chỉ với một lần nhấn. Không có gì trong chế độ demo tác động tới phần cứng thật.
+
+## Đọc tiếp {#read-next}
+
+<CardGrid>
+  <Card href="/mavcraft/fly/" title="Chế độ xem Bay" description="HUD, menu chuột phải, lớp phủ bản đồ và trình chỉnh bố cục HUD." />
+  <Card href="/mavcraft/settings/" title="Các ngăn cài đặt" description="Chức năng của từng tab ở mép phải và trong thanh bên trái." />
+  <Card href="/mavcraft/settings/go-live/" title="Phát trực tiếp" description="Phát video kèm HUD lên YouTube, Twitch hoặc Facebook." />
+  <Card href="/mavcraft/connections/" title="Kết nối" description="Kết nối cục bộ, UAVcast 4G/5G, thêm phương tiện, đội đã lưu và chế độ demo." />
+  <Card href="/mavcraft/gadgets/" title="Tiện ích" description="Đồng hồ, số, đồ thị, Giá trị nhanh, giao diện và bảng điều khiển." />
+  <Card href="/mavcraft/simulator/" title="Trình mô phỏng" description="Bay phương tiện ArduPilot hoặc PX4 mô phỏng trên máy tính của bạn." />
+</CardGrid>
+
+## Phím tắt {#keyboard}
+
+Nhấn **Ctrl+K** (hoặc **Cmd+K** trên macOS) để mở bảng lệnh. Từ đó bạn có thể mở bất kỳ chế độ xem, ngăn hay thao tác nào theo tên.

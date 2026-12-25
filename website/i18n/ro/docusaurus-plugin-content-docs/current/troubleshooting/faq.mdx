@@ -1,0 +1,106 @@
+---
+title: "Întrebări frecvente despre UAVcast-Pro și Fleet Manager"
+sidebar_label: "Întrebări frecvente"
+description: "Răspunsuri scurte despre hardware-ul UAVcast-Pro, modemurile LTE, stațiile la sol, porturi, utilizarea offline, licențiere, actualizări, înregistrare și asocierea cu Fleet Manager."
+sidebar_position: 17
+---
+
+# Întrebări frecvente
+
+## Hardware și configurare {#hardware-and-setup}
+
+### Am nevoie de un modem LTE? {#do-i-need-an-lte-modem}
+
+Nu. UAVcast-Pro funcționează prin orice conexiune IP: 4G/LTE, Wi-Fi sau Ethernet. Modemul vă permite să zburați dincolo de raza Wi-Fi. Mulți operatori fac testele pe Wi-Fi și trec pe modem înainte de zbor, din **Rețele → Prioritate rețea → Prioritate modem (mod exterior)**.
+
+### Ce calculatoare pot rula UAVcast-Pro? {#which-computers-can-run-uavcast-pro}
+
+Orice placă sau PC Linux pe 64 de biți, arm64 sau amd64, cu Raspberry Pi OS, Debian sau Ubuntu: Raspberry Pi Zero 2 W, 3, 4 și 5, NVIDIA Jetson, Orange Pi și minicalculatoare x86. Un Raspberry Pi 4 sau 5 este alegerea confortabilă pentru video. Vezi [Hardware suportat](../reference/supported-hardware.mdx).
+
+### Ce controlere de zbor sunt suportate? {#which-flight-controllers-are-supported}
+
+Orice controler de zbor care vorbește MAVLink prin USB sau printr-un port TELEM: ArduPilot (Copter, Plane, Rover, VTOL și celelalte tipuri de vehicule) și PX4, pe plăcile din familiile Pixhawk și Cube, Matek și altele asemănătoare. Telemetria, video-ul și rutarea către stațiile la sol funcționează cu oricare dintre ele. Butoanele de mod de zbor din Harta de zbor și din Fleet Manager folosesc numele modurilor ArduPilot; cu PX4, schimbați modurile din stația la sol.
+
+### Pot să mă conectez prin portul USB al controlerului de zbor? {#can-i-connect-over-the-flight-controllers-usb-port}
+
+Da, și este cea mai simplă variantă: conectați-l și lăsați **Port** pe **Automat**. Folosiți un cablu scurt care transmite date. Vezi [Heartbeat MAVLink lipsă](./no-mavlink-heartbeat.mdx) dacă nu este găsit.
+
+## Stații la sol și rețea {#ground-stations-and-network}
+
+### Ce stații la sol funcționează? {#which-ground-stations-work}
+
+Orice software care primește MAVLink prin UDP, inclusiv QGroundControl, Mission Planner și MAVProxy. Video-ul este H.264 prin RTP/UDP, pe care QGroundControl și Mission Planner îl redau direct. GStreamer și VLC funcționează și ele: vezi [Stații la sol și video](../uavcast-pro/ground-stations/index.mdx).
+
+### Pot mai multe stații la sol să urmărească în același timp? {#can-several-ground-stations-watch-at-the-same-time}
+
+Da. Adăugați câte o destinație pentru fiecare calculator, sub **Stații la sol**, fiecare cu propriile comutatoare pentru video și telemetrie. Folosiți **Doar citire** pentru stațiile care trebuie doar să urmărească. Vezi [Transmiterea către mai multe stații la sol](../guides/multiple-ground-stations.mdx).
+
+### Ce porturi folosește UAVcast-Pro? {#which-ports-does-uavcast-pro-use}
+
+Implicit, telemetria merge pe UDP **14550**, iar video-ul pe UDP **5600** de la fiecare stație la sol. A doua cameră folosește portul video + 1, iar audio portul video + 2. Interfața web este pe portul **80**. Lista completă este în [Porturi și protocoale](../reference/ports-and-protocols.mdx).
+
+### Am nevoie de redirecționare de porturi pe router? {#do-i-need-port-forwarding-on-my-router}
+
+Nu. Prin 4G, puneți drona și stația la sol în același VPN: VPN-ul Fleet Manager (inclus în licență), sau propria rețea Tailscale ori ZeroTier. Drona trimite telemetria și video-ul la adresa VPN a stației la sol. Vezi [Zborul dincolo de vederea vizuală prin 4G](../guides/bvlos-4g.mdx).
+
+### Pot să mă conectez în continuare prin TCP 5760? {#can-i-still-connect-over-tcp-5760}
+
+Nu. Din versiunea v6.5.0, TCP 5760 este închis, astfel că primesc date doar stațiile la sol pe care le adăugați. Adăugați calculatorul ca destinație și folosiți UDP.
+
+### Funcționează fără internet? {#does-it-work-without-internet}
+
+Da. Legătura cu controlerul de zbor, telemetria și video-ul pornesc la alimentare fără să aștepte internetul, deci funcționează o rețea Wi-Fi locală sau o legătură radio. Activarea licenței necesită internet o singură dată. După aceea, o verificare eșuată a licenței din cauza unei conexiuni pierdute nu dezactivează dispozitivul.
+
+## Licență și cont {#license-and-account}
+
+<BuyLicense />
+
+### Licența nu se activează. Ce fac acum? {#my-license-wont-activate-what-now}
+
+Vezi [Licența nu se activează](./license-activation-failed.mdx). Cauzele obișnuite sunt o cheie scrisă greșit, lipsa unui loc liber pentru dispozitiv sau lipsa internetului pe dispozitiv.
+
+### Ce se întâmplă când expiră licența? {#what-happens-when-my-license-expires}
+
+UAVcast-Pro este blocat: interfața web deschide doar **Aplicație**, iar telemetria, video-ul și celelalte servicii se opresc până la reînnoire. Reînnoiți în magazin înainte de data expirării, apoi validați cheia pe dronă. Vezi [Când expiră o licență](../get-started/license-activation.mdx#when-a-license-expires).
+
+### Este Fleet Manager inclus în licența mea? {#is-fleet-manager-included-with-my-license}
+
+Da. Fleet Manager, împreună cu VPN-ul său, este inclus în licența UAVcast-Pro fără costuri suplimentare.
+
+### Am înlocuit cardul SD. Am nevoie de o licență nouă? {#i-replaced-the-sd-card-do-i-need-a-new-license}
+
+Nu, dar dispozitivul este considerat nou și ocupă un loc. Anulați înregistrarea vechii intrări din **Aplicație → Manager de licențe → Dispozitive activate**.
+
+### Fleet Manager este un produs separat? {#is-fleet-manager-a-separate-product}
+
+Fleet Manager este panoul web UAVmatrix pentru gestionarea mai multor drone, la [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com). Este inclus în licența UAVcast-Pro. Vă conectați cu contul dumneavoastră uavmatrix.com, iar fiecare dronă asociată are nevoie de o licență UAVcast-Pro activă, deținută de un membru al organizației dumneavoastră. Vezi [Fleet Manager](../fleet-manager/index.mdx).
+
+### Cum asociez o dronă cu Fleet Manager? {#how-do-i-pair-a-drone-with-fleet-manager}
+
+În UAVcast-Pro, deschideți **Gestionarea flotei** și apăsați **Conectare la Fleet Manager**. Introduceți codul din 8 cifre în Fleet Manager, la **Flotă → Asociază dispozitiv**, în maximum 5 minute. Vezi [Asocierea primului UAV](../fleet-manager/pair-uav.mdx) și, dacă eșuează, [Codul de asociere nu este valid sau a expirat](./pairing-code-invalid.mdx).
+
+## Actualizări și date {#updates-and-data}
+
+### Cum actualizez UAVcast-Pro? {#how-do-i-update-uavcast-pro}
+
+Mergeți la **Aplicație → Actualizează aplicația**, alegeți o versiune la **Selectează versiunea de actualizat** și apăsați **Actualizează acum**. Dacă cardul afișează **Repornire în așteptare**, apăsați **Repornește acum**. Puteți rula și din nou instalatorul.
+
+### Pot importa setările din v4 sau v5? {#can-i-import-settings-from-v4-or-v5}
+
+Nu. v6 folosește o bază de date nouă, deci configurați din nou după o instalare nouă. În interiorul v6, folosiți **Aplicație → Bază de date → Fă backup bazei de date** și **Restaurează baza de date** pentru a muta setările între instalări.
+
+### Poate UAVcast-Pro să înregistreze video? {#can-uavcast-pro-record-video}
+
+Da, din versiunea v6.5.1. Înregistrează camerele 1 și 2 din harta de zbor, sau automat cât timp drona este armată, împreună cu un jurnal de telemetrie. Vezi [Înregistrarea zborurilor și analiza lor](../guides/recording-flight-review.mdx).
+
+### Unde își păstrează UAVcast-Pro fișierele? {#where-does-uavcast-pro-keep-its-files}
+
+În `/opt/uavcast-pro`: baza de date `uavcast.db`, `logs/`, `recordings/` și `missions/`. Vezi [Servicii și fișiere](../reference/services-and-files.mdx).
+
+### Mi-am uitat parola de administrator. {#i-forgot-the-admin-password}
+
+Interfața web nu are resetare a parolei. Alt administrator poate să vă șteargă utilizatorul din **Utilizatori** și să îl creeze din nou. Dacă ați fost singurul administrator, recuperarea nu este self-service: scrieți la **support@uavmatrix.com** cu detaliile listate la [Ați uitat parola de administrator](../uavcast-pro/users.mdx#forgot-the-admin-password).
+
+### Unde pot obține ajutor? {#where-do-i-get-help}
+
+Colectați jurnalele cum se descrie în [Colectarea jurnalelor pentru suport](./collect-logs.mdx) și scrieți la **support@uavmatrix.com**, sau întrebați pe [serverul Discord UAVmatrix](https://discord.gg/xwqMTXh).

@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Mua UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Xem gói và giá"
+  },
+  "buy.boxAria": {
+    "message": "Mua giấy phép UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager được cấp kèm giấy phép UAVcast-Pro. Mỗi drone bạn ghép nối cần một giấy phép."
+  },
+  "buy.activateText": {
+    "message": "Bạn cần giấy phép UAVcast-Pro để kích hoạt drone. Hãy mua giấy phép tại cửa hàng UAVmatrix."
+  },
+  "doc.aiPrompt": {
+    "message": "Đọc {url} và giúp tôi với nội dung này. Tôi đang dùng {product}."
+  },
+  "doc.readingTime": {
+    "message": "Đọc {n} phút"
+  },
+  "doc.copyPageTitle": {
+    "message": "Sao chép trang này dưới dạng Markdown, để ghi chú hoặc dùng với trợ lý AI"
+  },
+  "doc.copied": {
+    "message": "Đã sao chép"
+  },
+  "doc.copyFailed": {
+    "message": "Sao chép thất bại"
+  },
+  "doc.copyPage": {
+    "message": "Sao chép trang"
+  },
+  "doc.pageActions": {
+    "message": "Thêm thao tác cho trang: sao chép, mở trong trợ lý AI, xem dạng Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Sao chép trang dạng Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Để ghi chú hoặc dùng với bất kỳ trợ lý AI nào"
+  },
+  "doc.openChatGPT": {
+    "message": "Mở trong ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Hỏi ChatGPT về trang này"
+  },
+  "doc.openClaude": {
+    "message": "Mở trong Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "Hỏi Claude về trang này"
+  },
+  "doc.viewMarkdown": {
+    "message": "Xem dạng Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Bản văn bản thuần của trang này"
+  },
+  "doc.edit": {
+    "message": "Chỉnh sửa"
+  },
+  "feedback.question": {
+    "message": "Trang này có hữu ích không?"
+  },
+  "feedback.yes": {
+    "message": "Có"
+  },
+  "feedback.no": {
+    "message": "Không"
+  },
+  "feedback.thanks": {
+    "message": "Cảm ơn bạn đã cho chúng tôi biết."
+  },
+  "feedback.what": {
+    "message": "Thiếu hoặc sai nội dung gì? Chúng tôi đọc mọi báo cáo."
+  },
+  "feedback.placeholder": {
+    "message": "Ví dụ: cài đặt này có tên khác trong phiên bản của tôi"
+  },
+  "feedback.send": {
+    "message": "Gửi phản hồi"
+  },
+  "feedback.or": {
+    "message": "hoặc"
+  },
+  "feedback.issue": {
+    "message": "mở một issue trên GitHub"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "gửi e-mail hỗ trợ"
+  },
+  "install.copied": {
+    "message": "Đã sao chép"
+  },
+  "install.copyAria": {
+    "message": "Sao chép lệnh cài đặt"
+  },
+  "install.copy": {
+    "message": "Sao chép"
+  },
+  "install.oneCommand": {
+    "message": "Cài đặt bằng một lệnh"
+  },
+  "install.docNote": {
+    "message": "Chạy lệnh trên máy tính đồng hành (Raspberry Pi OS 64-bit, Debian hoặc Ubuntu, có internet). Các bước bên dưới giải thích lệnh làm gì và cách chuẩn bị thiết bị."
+  },
+  "install.heroLabel": {
+    "message": "Cài đặt UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Cách cài khác và yêu cầu"
+  },
+  "q.mp": {
+    "message": "Video trong Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Video trong QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer trên Windows"
+  },
+  "q.pairing": {
+    "message": "Mã ghép nối"
+  },
+  "q.apn": {
+    "message": "Cài đặt APN"
+  },
+  "q.heartbeat": {
+    "message": "Không có heartbeat MAVLink"
+  },
+  "goal.first.tag": {
+    "message": "Bắt đầu tại đây"
+  },
+  "goal.first.title": {
+    "message": "Tôi đang thiết lập drone đầu tiên"
+  },
+  "goal.first.body": {
+    "message": "Cài UAVcast-Pro trên máy tính đồng hành, kết nối bộ điều khiển bay và nhận video trực tiếp trong trạm mặt đất."
+  },
+  "goal.first.quick": {
+    "message": "Bắt đầu nhanh"
+  },
+  "goal.first.mp": {
+    "message": "Video trong Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Video trong QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Thêm trạm mặt đất của bạn"
+  },
+  "goal.first.license": {
+    "message": "Kích hoạt giấy phép"
+  },
+  "goal.first.hw": {
+    "message": "Yêu cầu phần cứng"
+  },
+  "goal.fleet.tag": {
+    "message": "Chủ sở hữu và quản trị viên"
+  },
+  "goal.fleet.title": {
+    "message": "Tôi quản lý một đội bay"
+  },
+  "goal.fleet.body": {
+    "message": "Đưa drone, trạm mặt đất và giấy phép vào một tổ chức, theo dõi mọi chuyến bay trên bản đồ trực tiếp và cấp quyền đúng cho nhóm của bạn."
+  },
+  "goal.fleet.org": {
+    "message": "Tạo tổ chức"
+  },
+  "goal.fleet.pair": {
+    "message": "Ghép nối drone bằng mã"
+  },
+  "goal.fleet.team": {
+    "message": "Vai trò Owner, Admin và Viewer"
+  },
+  "goal.fleet.overview": {
+    "message": "Tổng quan Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Tôi tích hợp qua API"
+  },
+  "goal.api.body": {
+    "message": "Đưa giá trị cảm biến của bạn vào luồng MAVLink, nhận video trong phần mềm của riêng bạn và chuyển telemetry tới nhiều công cụ hơn."
+  },
+  "goal.api.injectors": {
+    "message": "Telemetry injector (HTTP, UDP, serial)"
+  },
+  "goal.api.video": {
+    "message": "Nhận video bằng GStreamer trên Windows"
+  },
+  "goal.api.ports": {
+    "message": "Cổng và giao thức"
+  },
+  "goal.api.streams": {
+    "message": "Bảng điều khiển Luồng dữ liệu"
+  },
+  "goal.broken.tag": {
+    "message": "Bắt đầu từ triệu chứng"
+  },
+  "goal.broken.title": {
+    "message": "Có gì đó không hoạt động"
+  },
+  "goal.broken.body": {
+    "message": "Mỗi cách khắc phục liệt kê các kiểm tra theo thứ tự giải quyết được phần lớn trường hợp, kèm đúng cài đặt cần xem."
+  },
+  "goal.broken.video": {
+    "message": "Không có video trong trạm mặt đất"
+  },
+  "goal.broken.hb": {
+    "message": "Không có heartbeat MAVLink"
+  },
+  "goal.broken.logs": {
+    "message": "Thu thập nhật ký để hỗ trợ"
+  },
+  "goal.broken.all": {
+    "message": "Tất cả mục khắc phục sự cố"
+  },
+  "feat.video": {
+    "message": "Truyền video"
+  },
+  "feat.video.desc": {
+    "message": "H.264 qua UDP, hai camera, ghi hình"
+  },
+  "feat.gcs": {
+    "message": "Telemetry & GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl và nhiều hơn nữa"
+  },
+  "feat.modem": {
+    "message": "Modem di động"
+  },
+  "feat.modem.desc": {
+    "message": "Modem HiLink và modem USB dạng que, APN tự động"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Truy cập drone mà không cần chuyển tiếp cổng"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Định vị centimet qua kết nối di động"
+  },
+  "feat.inj": {
+    "message": "Injector"
+  },
+  "feat.inj.desc": {
+    "message": "Cảm biến của bạn dưới dạng giá trị MAVLink gốc"
+  },
+  "pl.u.install": {
+    "message": "Cài đặt"
+  },
+  "pl.u.camera": {
+    "message": "Truyền video"
+  },
+  "pl.u.modem": {
+    "message": "Modem di động"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Thiết lập tổ chức"
+  },
+  "pl.f.pair": {
+    "message": "Ghép nối UAV đầu tiên"
+  },
+  "pl.f.map": {
+    "message": "Bản đồ trực tiếp & telemetry"
+  },
+  "pl.f.team": {
+    "message": "Thành viên & vai trò"
+  },
+  "start.quick.meta": {
+    "message": "Hướng dẫn · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Bắt đầu nhanh"
+  },
+  "start.quick.desc": {
+    "message": "Từ một thẻ SD trống đến video và telemetry trực tiếp trong trạm mặt đất."
+  },
+  "start.quick.step0": {
+    "message": "Ghi hệ điều hành 64-bit"
+  },
+  "start.quick.step1": {
+    "message": "Chạy trình cài đặt"
+  },
+  "start.quick.step2": {
+    "message": "Kết nối bộ điều khiển bay"
+  },
+  "start.quick.step3": {
+    "message": "Thêm trạm mặt đất"
+  },
+  "start.hw.meta": {
+    "message": "Tham khảo"
+  },
+  "start.hw.title": {
+    "message": "Yêu cầu phần cứng"
+  },
+  "start.hw.desc": {
+    "message": "Máy tính đồng hành, bộ điều khiển bay, camera và modem. Hãy kiểm tra trước khi mua linh kiện."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Mọi máy tính Linux arm64 hoặc amd64"
+  },
+  "start.hw.b2": {
+    "message": "Mọi bộ điều khiển bay MAVLink (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "Modem LTE USB và HiLink"
+  },
+  "start.license.meta": {
+    "message": "Giấy phép"
+  },
+  "start.license.title": {
+    "message": "Kích hoạt giấy phép"
+  },
+  "start.license.desc": {
+    "message": "Kích hoạt khóa trên một thiết bị, chuyển sang phần cứng mới và xem suất thiết bị hoạt động thế nào."
+  },
+  "start.license.step0": {
+    "message": "Mua khóa tại cửa hàng UAVmatrix"
+  },
+  "start.license.step1": {
+    "message": "Mở Ứng dụng › Quản lý giấy phép"
+  },
+  "start.license.step2": {
+    "message": "Nhập khóa khi đang có internet"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetry và video"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetry qua UDP 14550 và nguồn video GStreamer cho HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetry và video"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetry và video H.264 qua UDP 5600, trên máy tính và Android."
+  },
+  "pop.gstwin": {
+    "message": "Nhận video bằng GStreamer trên Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "Cài đúng bản GStreamer và phát luồng từ drone."
+  },
+  "pop.4g": {
+    "message": "Bay ngoài tầm nhìn qua 4G"
+  },
+  "pop.4g.desc": {
+    "message": "Modem, VPN Fleet Manager, telemetry và video tới QGroundControl hoặc Mission Planner."
+  },
+  "pop.pair": {
+    "message": "Ghép nối drone với Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "Nhập mã 8 chữ số mà UAVcast-Pro hiển thị vào Fleet Manager."
+  },
+  "pop.modem": {
+    "message": "Thiết lập modem di động"
+  },
+  "pop.modem.desc": {
+    "message": "Modem HiLink hoặc modem USB dạng que, APN và kết nối tự động."
+  },
+  "pop.gcs": {
+    "message": "Kết nối Mission Planner hoặc QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetry qua UDP 14550 và video qua UDP 5600 tới từng trạm mặt đất."
+  },
+  "pop.rtk": {
+    "message": "RTK qua 4G với máy chủ NTRIP"
+  },
+  "pop.rtk.desc": {
+    "message": "Hiệu chỉnh RTCM3 từ máy chủ tới bộ điều khiển bay để đạt RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "Liên kết luồng và gán cổng"
+  },
+  "pop.bind.desc": {
+    "message": "Cách nhiều drone dùng chung một trạm mặt đất."
+  },
+  "pop.rec": {
+    "message": "Ghi lại chuyến bay và xem lại"
+  },
+  "pop.rec.desc": {
+    "message": "Video và telemetry trên drone, được phát lại trên một dòng thời gian."
+  },
+  "pop.ts": {
+    "message": "Truy cập từ xa bằng Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Truy cập drone trong tailnet của bạn qua LTE, không cần chuyển tiếp cổng."
+  },
+  "pop.multi": {
+    "message": "Phát tới nhiều trạm mặt đất"
+  },
+  "pop.multi.desc": {
+    "message": "Phi công, người điều khiển tải trọng và người quan sát trên cùng một drone."
+  },
+  "pop.onboard": {
+    "message": "Đưa đội bay lên Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Giấy phép, đặt tên, ghép nối, VPN và liên kết luồng cho nhiều drone."
+  },
+  "ts.video": {
+    "message": "Không có video trong QGroundControl hoặc Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Không có heartbeat MAVLink từ bộ điều khiển bay"
+  },
+  "ts.telemetry": {
+    "message": "Không có telemetry trong trạm mặt đất"
+  },
+  "ts.license": {
+    "message": "Khóa giấy phép không kích hoạt được"
+  },
+  "ts.modem": {
+    "message": "Modem đã kết nối nhưng không có internet"
+  },
+  "ts.web": {
+    "message": "Không mở được giao diện web"
+  },
+  "ts.offline": {
+    "message": "Drone hiện Ngoại tuyến trong Fleet Manager"
+  },
+  "ts.power": {
+    "message": "Thiếu áp và giới hạn xung nhịp"
+  },
+  "recent.2026-11-24": {
+    "message": "Giấy phép mua bằng địa chỉ e-mail khác có thể được liên kết với tài khoản của bạn."
+  },
+  "recent.2026-11-21": {
+    "message": "Sửa lỗi camera: không còn “Insufficient permissions”, và video vẫn chạy khi xem trước trực tiếp tắt."
+  },
+  "recent.2026-11-16": {
+    "message": "Ghi hình camera, quản lý bộ nhớ và trình phát xem lại chuyến bay."
+  },
+  "recent.2026-11-09": {
+    "message": "Âm thanh camera qua Opus và phục hồi NTRIP/RTK nhanh hơn sau khi mất kết nối."
+  },
+  "area.getStarted": {
+    "message": "Bắt đầu"
+  },
+  "area.getStarted.blurb": {
+    "message": "Cài đặt, kích hoạt và bay lần đầu"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Phần mềm cho máy tính đồng hành của drone"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Drone, trạm mặt đất và người dùng trong một nơi"
+  },
+  "area.guides": {
+    "message": "Hướng dẫn"
+  },
+  "area.guides.blurb": {
+    "message": "Hướng dẫn theo tác vụ"
+  },
+  "area.troubleshooting": {
+    "message": "Khắc phục sự cố"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Bắt đầu từ triệu chứng"
+  },
+  "area.reference": {
+    "message": "Tham khảo"
+  },
+  "area.reference.blurb": {
+    "message": "Cổng, cài đặt, phần cứng được hỗ trợ"
+  },
+  "nav.getStarted": {
+    "message": "Bắt đầu"
+  },
+  "nav.guides": {
+    "message": "Hướng dẫn"
+  },
+  "nav.troubleshooting": {
+    "message": "Khắc phục sự cố"
+  },
+  "nav.reference": {
+    "message": "Tham khảo"
+  },
+  "nav.changelog": {
+    "message": "Nhật ký thay đổi"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Phần mềm cho máy tính đồng hành của drone"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Drone, giấy phép và người dùng trong một nơi"
+  },
+  "product.all": {
+    "message": "Toàn bộ tài liệu"
+  },
+  "product.all.sub": {
+    "message": "Trang bắt đầu, hướng dẫn và tham khảo"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Trạm mặt đất miễn phí cho Windows, macOS và Linux"
+  },
+  "product.fleetApp": {
+    "message": "Mở Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Đăng nhập vào tổ chức của bạn"
+  },
+  "buy.license": {
+    "message": "Mua giấy phép"
+  },
+  "home.mavcraft.download": {
+    "message": "Tải về cho Windows, macOS và Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "So sánh với Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "Mã nguồn trên GitHub"
+  },
+  "home.chip": {
+    "message": "Tài liệu UAVmatrix · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Thiết lập, bay và quản lý."
+  },
+  "home.titleLine2": {
+    "message": "Tìm câu trả lời nhanh chóng."
+  },
+  "home.subApps": {
+    "message": "Hướng dẫn và tài liệu tham khảo cho mọi ứng dụng UAVmatrix, từ lần khởi động đầu tiên đến một đội bay truyền video và telemetry trực tiếp qua 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Tìm hướng dẫn, cài đặt và thông báo lỗi"
+  },
+  "home.popular": {
+    "message": "Phổ biến:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Trên drone"
+  },
+  "home.uavcast.short": {
+    "message": "Kết nối 4G/5G, hai camera trực tiếp và telemetry MAVLink từ Raspberry Pi hoặc Jetson trên drone."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "Bản đồ bay UAVcast-Pro với hai camera trực tiếp"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Trên máy tính của bạn"
+  },
+  "home.mavcraft.free": {
+    "message": "Miễn phí · mã nguồn mở"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alpha"
+  },
+  "home.mavcraft.short": {
+    "message": "Trạm mặt đất hiện đại cho drone ArduPilot và PX4. Kết nối thẳng tới UAVcast-Pro, không cần thiết lập VPN."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS đã kết nối với UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "Trên trình duyệt"
+  },
+  "home.fleet.short": {
+    "message": "Drone, trạm mặt đất và người dùng trong một tổ chức, với mọi chuyến bay trên bản đồ trực tiếp."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Bản đồ trực tiếp Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "Bắt đầu với mục tiêu của bạn"
+  },
+  "home.goals.title": {
+    "message": "Chọn đường dẫn phù hợp với việc bạn đang làm"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Xem theo tính năng"
+  },
+  "home.start.kicker": {
+    "message": "Bắt đầu tại đây"
+  },
+  "home.start.title": {
+    "message": "Mới với UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "Bài viết phổ biến"
+  },
+  "home.popular.filter": {
+    "message": "Lọc bài viết"
+  },
+  "home.popular.all": {
+    "message": "Tất cả"
+  },
+  "home.popular.allGuides": {
+    "message": "Tất cả hướng dẫn"
+  },
+  "home.trouble.title": {
+    "message": "Có gì đó không hoạt động?"
+  },
+  "home.trouble.all": {
+    "message": "Tất cả cách khắc phục"
+  },
+  "home.trouble.foot": {
+    "message": "Liên hệ hỗ trợ? Đính kèm tệp nhật ký từ {path} trong UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "Ứng dụng › Ghi nhật ký"
+  },
+  "home.trouble.how": {
+    "message": "Cách làm"
+  },
+  "home.copy": {
+    "message": "Sao chép {value}"
+  },
+  "home.support.kicker": {
+    "message": "Liên hệ hỗ trợ"
+  },
+  "home.support.title": {
+    "message": "Vẫn chưa được? Hãy trao đổi với những người phát triển sản phẩm."
+  },
+  "home.support.body": {
+    "message": "Hỗ trợ do đội phát triển UAVcast-Pro đảm nhận. Hãy kèm phiên bản UAVcast-Pro và tệp nhật ký, chúng tôi thường có thể trả lời trong một lần."
+  },
+  "home.support.email": {
+    "message": "E-mail"
+  },
+  "home.support.emailBody": {
+    "message": "Vấn đề về giấy phép, cài đặt và chuyến bay. Hãy đính kèm tệp nhật ký."
+  },
+  "home.support.discord": {
+    "message": "Cộng đồng Discord"
+  },
+  "home.support.discordBody": {
+    "message": "Hỏi các phi công khác, chia sẻ cấu hình và nhận tin phát hành trước tiên."
+  },
+  "home.support.join": {
+    "message": "Tham gia máy chủ"
+  },
+  "home.support.fm": {
+    "message": "Trong Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "Owner và admin được hỗ trợ bởi FleetBot và phiếu hỗ trợ ngay trong ứng dụng."
+  },
+  "home.support.fmLink": {
+    "message": "Hỗ trợ Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Thay đổi gần đây"
+  },
+  "home.recent.all": {
+    "message": "Toàn bộ nhật ký thay đổi"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix Docs: tài liệu UAVcast-Pro, MavCraft GCS và Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Cài UAVcast-Pro, truyền video drone và telemetry MAVLink qua 4G/LTE tới Mission Planner hoặc QGroundControl, và quản lý đội bay với UAVmatrix Fleet Manager."
+  },
+  "searchPage.title": {
+    "message": "Tìm trong tài liệu"
+  },
+  "search.placeholder": {
+    "message": "Tìm hướng dẫn, cài đặt và thông báo lỗi"
+  },
+  "search.dialog": {
+    "message": "Tìm trong tài liệu"
+  },
+  "search.all": {
+    "message": "Tất cả"
+  },
+  "search.noIndex": {
+    "message": "Chỉ mục tìm kiếm được tạo khi build sản phẩm. Chạy npm run build, rồi npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} kết quả cho “{q}”"
+  },
+  "searchPage.metaTitle": {
+    "message": "Tìm kiếm"
+  },
+  "searchPage.metaDescription": {
+    "message": "Tìm trong tài liệu UAVmatrix."
+  },
+  "home.schematic": {
+    "message": "Dữ liệu chạy thế nào: UAVcast-Pro trên máy tính đồng hành gửi trạng thái tới Fleet Manager qua MQTT với TLS ở cổng 8883, còn video và telemetry MAVLink tới trạm mặt đất qua UDP cổng 5600 và 14550, trực tiếp hoặc qua VPN WireGuard."
+  },
+  "home.schematic.aircraft": {
+    "message": "PHƯƠNG TIỆN"
+  },
+  "home.schematic.companion": {
+    "message": "Máy tính đồng hành"
+  },
+  "home.schematic.modem": {
+    "message": "Modem LTE · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "ĐÁM MÂY"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Trạng thái, vị trí, giấy phép"
+  },
+  "home.schematic.ground": {
+    "message": "MẶT ĐẤT"
+  },
+  "home.schematic.gcs": {
+    "message": "Trạm mặt đất"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Trực tiếp, hoặc qua VPN WireGuard"
+  },
+  "home.schematic.link": {
+    "message": "KẾT NỐI · DI ĐỘNG / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Nhiệt độ"
+  },
+  "home.mini.uplink": {
+    "message": "Đường lên · 60 s gần nhất"
+  },
+  "home.mini.armed": {
+    "message": "ĐÃ ARM"
+  },
+  "home.mini.online": {
+    "message": "TRỰC TUYẾN"
+  },
+  "home.mini.ago": {
+    "message": "4 giờ trước"
+  },
+  "search.other": {
+    "message": "Khác"
+  },
+  "search.close": {
+    "message": "Đóng tìm kiếm"
+  },
+  "search.scope": {
+    "message": "Giới hạn kết quả trong"
+  },
+  "search.recent": {
+    "message": "Gần đây"
+  },
+  "search.try": {
+    "message": "Thử"
+  },
+  "search.none": {
+    "message": "Không có kết quả cho “{q}”."
+  },
+  "search.noneHint": {
+    "message": "Thử tên cài đặt hoặc đúng thông báo lỗi, hoặc hỏi trên Discord."
+  },
+  "search.loading": {
+    "message": "Đang tải chỉ mục tìm kiếm…"
+  },
+  "search.navigate": {
+    "message": "để di chuyển"
+  },
+  "search.open": {
+    "message": "để mở"
+  },
+  "search.toClose": {
+    "message": "để đóng"
+  },
+  "search.offline": {
+    "message": "chỉ mục ngoại tuyến"
+  },
+  "shot.close": {
+    "message": "Đóng"
+  },
+  "shot.placeholder": {
+    "message": "Chỗ cho ảnh chụp màn hình: {id}"
+  },
+  "shot.soon": {
+    "message": "Ảnh chụp màn hình sắp có"
+  },
+  "shot.enlarge": {
+    "message": "Phóng to ảnh chụp màn hình: {alt}"
+  },
+  "symptom.check": {
+    "message": "Kiểm tra {n}"
+  },
+  "symptom.step": {
+    "message": "Bước {n}"
+  },
+  "symptom.go": {
+    "message": "Đi tới"
+  },
+  "symptom.see": {
+    "message": "Bạn thấy gì"
+  },
+  "symptom.cause": {
+    "message": "Nguyên nhân có thể"
+  },
+  "symptom.start": {
+    "message": "Bắt đầu tại"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Minh họa Mission Planner: ở góc trên bên phải, loại kết nối đặt là UDP và nút Kết nối, sau đó là hộp thoại hỏi cổng lắng nghe đã nhập 14550."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Minh họa Mission Planner: menu chuột phải trên HUD với Video được chọn và mục con Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Minh họa Cài đặt ứng dụng QGroundControl: trang Video với Nguồn đặt là UDP h.264 Video Stream, địa chỉ UDP 0.0.0.0:5600 và Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Minh họa YouTube Studio: 1 nút Tạo ở góc trên bên phải với Go live trong menu, 2 Stream trong menu bên trái, 3 trường Stream key với nút Sao chép bên cạnh."
+  },
+  "sketch.tag": {
+    "message": "Minh họa"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft trên GitHub"
+  },
+  "footer.store": {
+    "message": "Cửa hàng UAVmatrix"
+  },
+  "footer.install": {
+    "message": "Cài đặt UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Bắt đầu nhanh"
+  },
+  "footer.guides": {
+    "message": "Hướng dẫn"
+  },
+  "footer.troubleshooting": {
+    "message": "Khắc phục sự cố"
+  },
+  "footer.reference": {
+    "message": "Tham khảo"
+  },
+  "footer.changelog": {
+    "message": "Nhật ký thay đổi"
+  },
+  "footer.contact": {
+    "message": "Liên hệ hỗ trợ"
+  },
+  "nav.brandDocs": {
+    "message": "Tài liệu"
+  },
+  "footer.taglineApps": {
+    "message": "Kết nối drone cho đơn vị vận hành chuyên nghiệp: UAVcast-Pro trên drone, MavCraft GCS trên máy tính của bạn và Fleet Manager trên trình duyệt."
+  },
+  "footer.products": {
+    "message": "Sản phẩm"
+  },
+  "footer.resources": {
+    "message": "Tài nguyên"
+  },
+  "footer.community": {
+    "message": "Cộng đồng"
+  },
+  "footer.language": {
+    "message": "Ngôn ngữ"
+  },
+  "nav.languageSoon": {
+    "message": "Sắp có"
+  },
+  "footer.privacy": {
+    "message": "Quyền riêng tư"
+  },
+  "footer.terms": {
+    "message": "Điều khoản"
+  },
+  "footer.source": {
+    "message": "Mã nguồn tài liệu trên GitHub"
+  },
+  "search.button": {
+    "message": "Tìm trong tài liệu…"
+  },
+  "toc.feedback": {
+    "message": "Gửi phản hồi"
+  },
+  "theme.common.editThisPage": {
+    "message": "Sửa trang này"
+  },
+  "toc.top": {
+    "message": "Lên đầu trang"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Trên trang này"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Đã sao chép"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Sao chép mã vào bộ nhớ tạm"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Sao chép"
+  },
+  "codeblock.code": {
+    "message": "Mã"
+  },
+  "doc.lastUpdated": {
+    "message": "Cập nhật lần cuối {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Báo lỗi"
+  },
+  "nav.homeAria": {
+    "message": "Trang chủ UAVmatrix Docs"
+  },
+  "product.menuLabel": {
+    "message": "Sản phẩm"
+  },
+  "nav.language": {
+    "message": "Ngôn ngữ"
+  },
+  "nav.theme": {
+    "message": "Chuyển giữa chế độ tối và sáng"
+  },
+  "nav.openMenu": {
+    "message": "Mở điều hướng"
+  },
+  "nav.primary": {
+    "message": "Chính"
+  },
+  "nav.installTitle": {
+    "message": "Cài UAVcast-Pro: lệnh cài đặt một dòng"
+  },
+  "nav.install": {
+    "message": "Cài đặt"
+  },
+  "nav.buyTitle": {
+    "message": "Mua UAVcast-Pro tại cửa hàng UAVmatrix"
+  },
+  "nav.buyNow": {
+    "message": "Mua ngay"
+  },
+  "nav.signIn": {
+    "message": "Đăng nhập"
+  },
+  "notFound.kicker": {
+    "message": "Không tìm thấy trang"
+  },
+  "theme.NotFound.title": {
+    "message": "Không tìm thấy trang"
+  },
+  "theme.NotFound.p1": {
+    "message": "Chúng tôi không thể tìm thấy nội dung bạn đang tìm kiếm."
+  },
+  "breadcrumbs.docs": {
+    "message": "Tài liệu"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Thanh điều hướng tài liệu"
+  },
+  "sidebar.filter": {
+    "message": "Lọc trang"
+  },
+  "sidebar.noMatch": {
+    "message": "Không có tiêu đề trang nào khớp. Hãy thử tìm kiếm (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Đóng thanh điều hướng"
+  },
+  "drawer.areas": {
+    "message": "Tài liệu"
+  },
+  "drawer.install": {
+    "message": "Cài đặt UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Hướng dẫn cài đặt"
+  },
+  "drawer.buy": {
+    "message": "Giấy phép"
+  },
+  "drawer.mavcraft": {
+    "message": "Tải MavCraft GCS miễn phí"
+  },
+  "nav.openFleet": {
+    "message": "Mở Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Trở lại menu chính"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Trang này đã gặp lỗi."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Trở lại đầu trang"
+  },
+  "theme.blog.archive.title": {
+    "message": "Lưu trữ"
+  },
+  "theme.blog.archive.description": {
+    "message": "Lưu trữ"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Thanh điều hướng của trang danh sách bài viết"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Bài mới hơn"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Bài cũ hơn"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Thanh điều hướng của trang bài viết"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Bài mới hơn"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Bài cũ hơn"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Xem tất cả thẻ"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "chế độ hệ thống"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "chế độ sáng"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "chế độ tối"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Chuyển đổi chế độ sáng và tối (hiện tại là {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Liên kết điều hướng"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Trang tài liệu"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Trước"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Kế tiếp"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count} tài liệu đã gắn thẻ"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} được gắn thẻ \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Phiên bản: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Đây là tài liệu chưa được phát hành chính thức của {siteTitle} phiên bản {versionLabel}."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Đây là tài liệu của {siteTitle} {versionLabel}, hiện không còn được bảo trì."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Để xem các cập nhật mới nhất, vui lòng xem phiên bản {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "phiên bản mới nhất"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Đường dẫn trực tiếp đến {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " vào {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " bởi {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Cập nhật lần cuối{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Phiên bản"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Thẻ:"
+  },
+  "theme.admonition.caution": {
+    "message": "cẩn thận"
+  },
+  "theme.admonition.danger": {
+    "message": "cảnh báo"
+  },
+  "theme.admonition.info": {
+    "message": "thông tin"
+  },
+  "theme.admonition.note": {
+    "message": "ghi chú"
+  },
+  "theme.admonition.tip": {
+    "message": "mẹo"
+  },
+  "theme.admonition.warning": {
+    "message": "cảnh báo"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Đóng"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Điều hướng các bài viết gần đây trên blog"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Xem thêm danh mục '{label}'"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Thu gọn danh mục '{label}'"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(mở trong tab mới)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Thanh điều hướng"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Ngôn ngữ"
+  },
+  "theme.NotFound.p2": {
+    "message": "Vui lòng liên hệ với trang web đã đưa bạn đến đây và thông báo rằng đường dẫn này bị lỗi."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Đọc tiếp"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Đọc thêm về {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "{readingTime} phút để đọc"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Chuyển đổi văn bản xuống dòng"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Trang chủ"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Thu gọn thanh bên"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Thu gọn thanh bên"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Đóng - mở thanh điều hướng"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Mở rộng danh sách thả xuống"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Thu gọn danh sách thả xuống"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Mở rộng thanh bên"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Mở rộng thanh bên"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count} bài viết"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} được gắn thẻ \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Tác giả"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Xem tất cả tác giả"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Tác giả này chưa viết bài nào."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Trang không công khai"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Trang này không công khai. Công cụ tìm kiếm sẽ không đánh chỉ mục trang này và chỉ những ai có liên kết mới có thể truy cập trang."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Trang nháp"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Trang này là bản nháp. Nó chỉ hiển thị trong môi trường phát triển và bị loại khỏi bản sản xuất."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} mục"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Thử lại"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Chuyển tới nội dung chính"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Thẻ"
+  },
+  "nav.languageLabel": {
+    "message": "Ngôn ngữ · giống ứng dụng UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "Đang bổ sung bản dịch. Giao diện sản phẩm đã có sẵn bằng tất cả các ngôn ngữ này."
+  },
+  "nav.languageSearch": {
+    "message": "Tìm ngôn ngữ"
+  },
+  "nav.languageNone": {
+    "message": "Không tìm thấy ngôn ngữ"
+  }
+}

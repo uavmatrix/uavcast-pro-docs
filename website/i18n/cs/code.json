@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Koupit UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Zobrazit tarify a ceny"
+  },
+  "buy.boxAria": {
+    "message": "Koupit licenci UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Aplikace Fleet Manager je součástí licence UAVcast-Pro. Každý spárovaný dron potřebuje jednu licenci."
+  },
+  "buy.activateText": {
+    "message": "Pro aktivaci dronu potřebujete licenci UAVcast-Pro. Koupíte ji v obchodě UAVmatrix."
+  },
+  "doc.aiPrompt": {
+    "message": "Přečtěte si {url} a pomozte mi s tím. Používám {product}."
+  },
+  "doc.readingTime": {
+    "message": "Čtení: {n} min"
+  },
+  "doc.copyPageTitle": {
+    "message": "Zkopírovat tuto stránku jako Markdown, pro poznámky nebo AI asistenta"
+  },
+  "doc.copied": {
+    "message": "Zkopírováno"
+  },
+  "doc.copyFailed": {
+    "message": "Kopírování se nezdařilo"
+  },
+  "doc.copyPage": {
+    "message": "Kopírovat stránku"
+  },
+  "doc.pageActions": {
+    "message": "Další akce se stránkou: kopírovat, otevřít v AI asistentovi, zobrazit jako Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Kopírovat stránku jako Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Pro poznámky nebo libovolného AI asistenta"
+  },
+  "doc.openChatGPT": {
+    "message": "Otevřít v ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Zeptat se ChatGPT na tuto stránku"
+  },
+  "doc.openClaude": {
+    "message": "Otevřít v Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "Zeptat se Claude na tuto stránku"
+  },
+  "doc.viewMarkdown": {
+    "message": "Zobrazit jako Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Verze stránky v prostém textu"
+  },
+  "doc.edit": {
+    "message": "Upravit"
+  },
+  "feedback.question": {
+    "message": "Byla tato stránka užitečná?"
+  },
+  "feedback.yes": {
+    "message": "Ano"
+  },
+  "feedback.no": {
+    "message": "Ne"
+  },
+  "feedback.thanks": {
+    "message": "Děkujeme, že jste nám dali vědět."
+  },
+  "feedback.what": {
+    "message": "Co chybělo nebo bylo špatně? Každé hlášení čteme."
+  },
+  "feedback.placeholder": {
+    "message": "Například: nastavení se v mé verzi jmenuje jinak"
+  },
+  "feedback.send": {
+    "message": "Odeslat zpětnou vazbu"
+  },
+  "feedback.or": {
+    "message": "nebo"
+  },
+  "feedback.issue": {
+    "message": "otevřít problém na GitHubu"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "e-mail podpoře"
+  },
+  "install.copied": {
+    "message": "Zkopírováno"
+  },
+  "install.copyAria": {
+    "message": "Zkopírovat instalační příkaz"
+  },
+  "install.copy": {
+    "message": "Kopírovat"
+  },
+  "install.oneCommand": {
+    "message": "Instalace jedním příkazem"
+  },
+  "install.docNote": {
+    "message": "Spusťte ho na palubním počítači (64bitový Raspberry Pi OS, Debian nebo Ubuntu, s internetem). Kroky níže vysvětlují, co dělá, a jak zařízení připravit."
+  },
+  "install.heroLabel": {
+    "message": "Instalace UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Další způsoby a požadavky"
+  },
+  "q.mp": {
+    "message": "Video v Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Video v QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer na Windows"
+  },
+  "q.pairing": {
+    "message": "Párovací kód"
+  },
+  "q.apn": {
+    "message": "Nastavení APN"
+  },
+  "q.heartbeat": {
+    "message": "Žádný heartbeat MAVLink"
+  },
+  "goal.first.tag": {
+    "message": "Začněte tady"
+  },
+  "goal.first.title": {
+    "message": "Zprovozňuji svůj první dron"
+  },
+  "goal.first.body": {
+    "message": "Nainstalujte UAVcast-Pro na palubní počítač, připojte řídicí jednotku a získejte živé video v pozemní stanici."
+  },
+  "goal.first.quick": {
+    "message": "Rychlý start"
+  },
+  "goal.first.mp": {
+    "message": "Video v Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Video v QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Přidejte pozemní stanici"
+  },
+  "goal.first.license": {
+    "message": "Aktivujte licenci"
+  },
+  "goal.first.hw": {
+    "message": "Hardwarové požadavky"
+  },
+  "goal.fleet.tag": {
+    "message": "Vlastníci a správci"
+  },
+  "goal.fleet.title": {
+    "message": "Spravuji flotilu"
+  },
+  "goal.fleet.body": {
+    "message": "Přidejte drony, pozemní stanice a licence do jedné organizace, sledujte každý let na živé mapě a dejte svému týmu správná oprávnění."
+  },
+  "goal.fleet.org": {
+    "message": "Vytvořte organizaci"
+  },
+  "goal.fleet.pair": {
+    "message": "Spárujte dron kódem"
+  },
+  "goal.fleet.team": {
+    "message": "Role vlastník, správce a pozorovatel"
+  },
+  "goal.fleet.overview": {
+    "message": "Přehled aplikace Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Propojuji to přes API"
+  },
+  "goal.api.body": {
+    "message": "Posílejte vlastní hodnoty senzorů do streamu MAVLink, přijímejte video ve vlastním softwaru a směrujte telemetrii do dalších nástrojů."
+  },
+  "goal.api.injectors": {
+    "message": "Telemetrické injektory (HTTP, UDP, sériově)"
+  },
+  "goal.api.video": {
+    "message": "Příjem videa pomocí GStreameru na Windows"
+  },
+  "goal.api.ports": {
+    "message": "Porty a protokoly"
+  },
+  "goal.api.streams": {
+    "message": "Přehledy datových toků"
+  },
+  "goal.broken.tag": {
+    "message": "Začněte od příznaku"
+  },
+  "goal.broken.title": {
+    "message": "Něco nefunguje"
+  },
+  "goal.broken.body": {
+    "message": "Každý postup uvádí kontroly v pořadí, které vyřeší nejvíc případů, s přesným nastavením, na které se podívat."
+  },
+  "goal.broken.video": {
+    "message": "Žádné video v pozemní stanici"
+  },
+  "goal.broken.hb": {
+    "message": "Žádný heartbeat MAVLink"
+  },
+  "goal.broken.logs": {
+    "message": "Sběr logů pro podporu"
+  },
+  "goal.broken.all": {
+    "message": "Všechna řešení problémů"
+  },
+  "feat.video": {
+    "message": "Streamování videa"
+  },
+  "feat.video.desc": {
+    "message": "H.264 přes UDP, dvě kamery, nahrávání"
+  },
+  "feat.gcs": {
+    "message": "Telemetrie a GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl a další"
+  },
+  "feat.modem": {
+    "message": "Mobilní modemy"
+  },
+  "feat.modem.desc": {
+    "message": "Modemy HiLink a USB, automatické APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Dosah k dronu bez přesměrování portů"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Centimetrové polohování přes mobilní spojení"
+  },
+  "feat.inj": {
+    "message": "Injektory"
+  },
+  "feat.inj.desc": {
+    "message": "Vaše senzory jako nativní hodnoty MAVLink"
+  },
+  "pl.u.install": {
+    "message": "Instalace"
+  },
+  "pl.u.camera": {
+    "message": "Streamování videa"
+  },
+  "pl.u.modem": {
+    "message": "Mobilní modemy"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Nastavení organizace"
+  },
+  "pl.f.pair": {
+    "message": "Spárování prvního UAV"
+  },
+  "pl.f.map": {
+    "message": "Živá mapa a telemetrie"
+  },
+  "pl.f.team": {
+    "message": "Členové a role"
+  },
+  "start.quick.meta": {
+    "message": "Návod · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Rychlý start"
+  },
+  "start.quick.desc": {
+    "message": "Od prázdné SD karty po živé video a telemetrii v pozemní stanici."
+  },
+  "start.quick.step0": {
+    "message": "Nahrajte 64bitový systém"
+  },
+  "start.quick.step1": {
+    "message": "Spusťte instalátor"
+  },
+  "start.quick.step2": {
+    "message": "Připojte řídicí jednotku"
+  },
+  "start.quick.step3": {
+    "message": "Přidejte pozemní stanici"
+  },
+  "start.hw.meta": {
+    "message": "Reference"
+  },
+  "start.hw.title": {
+    "message": "Hardwarové požadavky"
+  },
+  "start.hw.desc": {
+    "message": "Palubní počítače, řídicí jednotky, kamery a modemy. Zkontrolujte to, než koupíte díly."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Jakýkoli počítač s Linuxem arm64 nebo amd64"
+  },
+  "start.hw.b2": {
+    "message": "Jakákoli řídicí jednotka s MAVLinkem (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "LTE modemy USB a HiLink"
+  },
+  "start.license.meta": {
+    "message": "Licencování"
+  },
+  "start.license.title": {
+    "message": "Aktivace licence"
+  },
+  "start.license.desc": {
+    "message": "Aktivujte klíč na zařízení, přeneste ho na nový hardware a zjistěte, jak fungují místa pro zařízení."
+  },
+  "start.license.step0": {
+    "message": "Koupit klíč v obchodě UAVmatrix"
+  },
+  "start.license.step1": {
+    "message": "Otevřete Aplikace › Správa licencí"
+  },
+  "start.license.step2": {
+    "message": "Zadejte klíč při připojení k internetu"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetrie a video"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetrie na UDP 14550 a zdroj videa GStreameru pro HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetrie a video"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetrie a video H.264 na UDP 5600, na počítači i Androidu."
+  },
+  "pop.gstwin": {
+    "message": "Příjem videa pomocí GStreameru na Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "Nainstalujte správnou verzi GStreameru a přehrajte stream z dronu."
+  },
+  "pop.4g": {
+    "message": "Lety mimo vizuální dohled přes 4G"
+  },
+  "pop.4g.desc": {
+    "message": "Modem, VPN aplikace Fleet Manager, telemetrie a video do QGroundControl nebo Mission Planner."
+  },
+  "pop.pair": {
+    "message": "Spárování dronu s aplikací Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "Zadejte do aplikace Fleet Manager 8místný kód, který zobrazuje UAVcast-Pro."
+  },
+  "pop.modem": {
+    "message": "Nastavení mobilního modemu"
+  },
+  "pop.modem.desc": {
+    "message": "Modem HiLink nebo USB modem, APN a automatické připojení."
+  },
+  "pop.gcs": {
+    "message": "Připojení Mission Planner nebo QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetrie na UDP 14550 a video na UDP 5600 do každé pozemní stanice."
+  },
+  "pop.rtk": {
+    "message": "RTK přes 4G s NTRIP casterem"
+  },
+  "pop.rtk.desc": {
+    "message": "Korekce RTCM3 z casteru do řídicí jednotky pro RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "Přiřazení streamů a přidělování portů"
+  },
+  "pop.bind.desc": {
+    "message": "Jak více dronů sdílí jednu pozemní stanici."
+  },
+  "pop.rec": {
+    "message": "Nahrávání letů a jejich vyhodnocení"
+  },
+  "pop.rec.desc": {
+    "message": "Video a telemetrie na dronu, přehrávané na jedné časové ose."
+  },
+  "pop.ts": {
+    "message": "Vzdálený přístup přes Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Dosah k dronu ve vašem tailnetu přes LTE, bez přesměrování portů."
+  },
+  "pop.multi": {
+    "message": "Streamování do více pozemních stanic"
+  },
+  "pop.multi.desc": {
+    "message": "Pilot, operátor nákladu a pozorovatelé na jednom dronu."
+  },
+  "pop.onboard": {
+    "message": "Zprovoznění flotily v aplikaci Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Licence, pojmenování, párování, VPN a přiřazení streamů pro více dronů."
+  },
+  "ts.video": {
+    "message": "Žádné video v QGroundControl nebo Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Žádný heartbeat MAVLink z řídicí jednotky"
+  },
+  "ts.telemetry": {
+    "message": "Žádná telemetrie v pozemní stanici"
+  },
+  "ts.license": {
+    "message": "Licenční klíč se neaktivuje"
+  },
+  "ts.modem": {
+    "message": "Modem se připojí, ale nemá internet"
+  },
+  "ts.web": {
+    "message": "Webové rozhraní se neotevře"
+  },
+  "ts.offline": {
+    "message": "Dron se v aplikaci Fleet Manager zobrazuje jako Offline"
+  },
+  "ts.power": {
+    "message": "Podpětí a omezování výkonu"
+  },
+  "recent.2026-11-24": {
+    "message": "Licence koupené pod jinou e-mailovou adresou lze propojit s vaším účtem."
+  },
+  "recent.2026-11-21": {
+    "message": "Opravy kamery: už žádné „Nedostatečná oprávnění“ a video běží dál, i když je živý náhled vypnutý."
+  },
+  "recent.2026-11-16": {
+    "message": "Nahrávání kamery, správa úložiště a přehrávač vyhodnocení letu."
+  },
+  "recent.2026-11-09": {
+    "message": "Zvuk kamery přes Opus a rychlejší obnova NTRIP/RTK po přerušeném spojení."
+  },
+  "area.getStarted": {
+    "message": "Začínáme"
+  },
+  "area.getStarted.blurb": {
+    "message": "Instalace, aktivace a první let"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Software pro palubní počítač dronu"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Drony, pozemní stanice a lidé na jednom místě"
+  },
+  "area.guides": {
+    "message": "Návody"
+  },
+  "area.guides.blurb": {
+    "message": "Návody podle úkolů"
+  },
+  "area.troubleshooting": {
+    "message": "Řešení problémů"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Začněte od příznaku"
+  },
+  "area.reference": {
+    "message": "Reference"
+  },
+  "area.reference.blurb": {
+    "message": "Porty, nastavení, podporovaný hardware"
+  },
+  "nav.getStarted": {
+    "message": "Začínáme"
+  },
+  "nav.guides": {
+    "message": "Návody"
+  },
+  "nav.troubleshooting": {
+    "message": "Řešení problémů"
+  },
+  "nav.reference": {
+    "message": "Reference"
+  },
+  "nav.changelog": {
+    "message": "Seznam změn"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Software pro palubní počítač dronu"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Drony, licence a lidé na jednom místě"
+  },
+  "product.all": {
+    "message": "Veškerá dokumentace"
+  },
+  "product.all.sub": {
+    "message": "Úvodní stránka, návody a reference"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Bezplatná pozemní stanice pro Windows, macOS a Linux"
+  },
+  "product.fleetApp": {
+    "message": "Otevřít Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Přihlaste se do své organizace"
+  },
+  "buy.license": {
+    "message": "Koupit licenci"
+  },
+  "home.mavcraft.download": {
+    "message": "Stáhnout pro Windows, macOS a Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "Porovnání s Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "Zdrojový kód na GitHubu"
+  },
+  "home.chip": {
+    "message": "Dokumentace UAVmatrix · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Nastavte, létejte a spravujte."
+  },
+  "home.titleLine2": {
+    "message": "Najděte odpověď rychle."
+  },
+  "home.subApps": {
+    "message": "Návody a reference ke každé aplikaci UAVmatrix, od prvního spuštění po flotilu, která streamuje živé video a telemetrii přes 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Hledejte návody, nastavení a chybová hlášení"
+  },
+  "home.popular": {
+    "message": "Oblíbené:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Na dronu"
+  },
+  "home.uavcast.short": {
+    "message": "Spojení 4G/5G, dvě živé kamery a telemetrie MAVLink z Raspberry Pi nebo Jetsonu na dronu."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "Letová mapa UAVcast-Pro se dvěma živými kamerami"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Na vašem počítači"
+  },
+  "home.mavcraft.free": {
+    "message": "Zdarma · open source"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alfa"
+  },
+  "home.mavcraft.short": {
+    "message": "Moderní pozemní stanice pro drony ArduPilot a PX4. Připojuje se přímo k UAVcast-Pro bez nastavování VPN."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS připojený k UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "V prohlížeči"
+  },
+  "home.fleet.short": {
+    "message": "Drony, pozemní stanice a lidé v jedné organizaci, každý let na živé mapě."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Živá mapa aplikace Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "Začněte svým cílem"
+  },
+  "home.goals.title": {
+    "message": "Vyberte cestu, která odpovídá tomu, co děláte"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Procházet podle funkce"
+  },
+  "home.start.kicker": {
+    "message": "Začněte tady"
+  },
+  "home.start.title": {
+    "message": "Jste na UAVcast-Pro noví?"
+  },
+  "home.popular.kicker": {
+    "message": "Oblíbené články"
+  },
+  "home.popular.filter": {
+    "message": "Filtrovat články"
+  },
+  "home.popular.all": {
+    "message": "Vše"
+  },
+  "home.popular.allGuides": {
+    "message": "Všechny návody"
+  },
+  "home.trouble.title": {
+    "message": "Něco nefunguje?"
+  },
+  "home.trouble.all": {
+    "message": "Všechna řešení"
+  },
+  "home.trouble.foot": {
+    "message": "Kontaktujete podporu? Přiložte archiv logů z {path} v UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "Aplikace › Logování"
+  },
+  "home.trouble.how": {
+    "message": "Jak"
+  },
+  "home.copy": {
+    "message": "Kopírovat {value}"
+  },
+  "home.support.kicker": {
+    "message": "Kontaktujte podporu"
+  },
+  "home.support.title": {
+    "message": "Pořád to nejde? Mluvte s lidmi, kteří to vyvíjejí."
+  },
+  "home.support.body": {
+    "message": "Podporu zajišťují vývojáři UAVcast-Pro. Uveďte verzi UAVcast-Pro a přiložte archiv logů, obvykle na vás dokážeme odpovědět jednou zprávou."
+  },
+  "home.support.email": {
+    "message": "E-mail"
+  },
+  "home.support.emailBody": {
+    "message": "Problémy s licencí, instalací a lety. Přiložte své soubory logů."
+  },
+  "home.support.discord": {
+    "message": "Komunita na Discordu"
+  },
+  "home.support.discordBody": {
+    "message": "Zeptejte se ostatních pilotů, sdílejte nastavení a dostávejte novinky o vydáních jako první."
+  },
+  "home.support.join": {
+    "message": "Připojit se na server"
+  },
+  "home.support.fm": {
+    "message": "V aplikaci Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "Vlastníci a správci dostanou pomoc od FleetBota a podpůrné požadavky přímo v aplikaci."
+  },
+  "home.support.fmLink": {
+    "message": "Podpora aplikace Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Poslední změny"
+  },
+  "home.recent.all": {
+    "message": "Celý seznam změn"
+  },
+  "home.metaTitleApps": {
+    "message": "Dokumentace UAVmatrix: UAVcast-Pro, MavCraft GCS a Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Nainstalujte UAVcast-Pro, streamujte video dronu a telemetrii MAVLink přes 4G/LTE do Mission Planner nebo QGroundControl a spravujte flotilu v aplikaci UAVmatrix Fleet Manager."
+  },
+  "searchPage.title": {
+    "message": "Hledat v dokumentaci"
+  },
+  "search.placeholder": {
+    "message": "Hledejte návody, nastavení a chybová hlášení"
+  },
+  "search.dialog": {
+    "message": "Hledat v dokumentaci"
+  },
+  "search.all": {
+    "message": "Vše"
+  },
+  "search.noIndex": {
+    "message": "Vyhledávací index vytváří produkční sestavení. Spusťte npm run build a potom npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} výsledků pro „{q}“"
+  },
+  "searchPage.metaTitle": {
+    "message": "Hledání"
+  },
+  "searchPage.metaDescription": {
+    "message": "Hledejte v dokumentaci UAVmatrix."
+  },
+  "home.schematic": {
+    "message": "Jak data tečou: UAVcast-Pro na palubním počítači posílá stav do aplikace Fleet Manager přes MQTT se šifrováním TLS na portu 8883 a video a telemetrii MAVLink do pozemní stanice na portech UDP 5600 a 14550, přímo nebo přes VPN WireGuard."
+  },
+  "home.schematic.aircraft": {
+    "message": "DRON"
+  },
+  "home.schematic.companion": {
+    "message": "Palubní počítač"
+  },
+  "home.schematic.modem": {
+    "message": "LTE modem · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "CLOUD"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Stav, poloha, licence"
+  },
+  "home.schematic.ground": {
+    "message": "ZEMĚ"
+  },
+  "home.schematic.gcs": {
+    "message": "Pozemní stanice"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Přímo, nebo přes VPN WireGuard"
+  },
+  "home.schematic.link": {
+    "message": "SPOJENÍ · MOBILNÍ / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Teplota"
+  },
+  "home.mini.uplink": {
+    "message": "Uplink · posledních 60 s"
+  },
+  "home.mini.armed": {
+    "message": "ARMOVÁNO"
+  },
+  "home.mini.online": {
+    "message": "ONLINE"
+  },
+  "home.mini.ago": {
+    "message": "před 4 h"
+  },
+  "search.other": {
+    "message": "Ostatní"
+  },
+  "search.close": {
+    "message": "Zavřít hledání"
+  },
+  "search.scope": {
+    "message": "Omezit výsledky na"
+  },
+  "search.recent": {
+    "message": "Nedávné"
+  },
+  "search.try": {
+    "message": "Zkuste"
+  },
+  "search.none": {
+    "message": "Pro „{q}“ nic nenalezeno."
+  },
+  "search.noneHint": {
+    "message": "Zkuste název nastavení nebo přesné chybové hlášení, nebo se zeptejte na Discordu."
+  },
+  "search.loading": {
+    "message": "Načítání vyhledávacího indexu…"
+  },
+  "search.navigate": {
+    "message": "pro pohyb"
+  },
+  "search.open": {
+    "message": "pro otevření"
+  },
+  "search.toClose": {
+    "message": "pro zavření"
+  },
+  "search.offline": {
+    "message": "offline index"
+  },
+  "shot.close": {
+    "message": "Zavřít"
+  },
+  "shot.placeholder": {
+    "message": "Místo pro snímek obrazovky: {id}"
+  },
+  "shot.soon": {
+    "message": "Snímek obrazovky brzy"
+  },
+  "shot.enlarge": {
+    "message": "Zvětšit snímek obrazovky: {alt}"
+  },
+  "symptom.check": {
+    "message": "Kontrola {n}"
+  },
+  "symptom.step": {
+    "message": "Krok {n}"
+  },
+  "symptom.go": {
+    "message": "Přejít"
+  },
+  "symptom.see": {
+    "message": "Co vidíte"
+  },
+  "symptom.cause": {
+    "message": "Pravděpodobná příčina"
+  },
+  "symptom.start": {
+    "message": "Začněte u"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Ilustrace Mission Planner: vpravo nahoře typ spojení nastavený na UDP a tlačítko Připojit, pak dialog s dotazem na naslouchací port, kde je zadané 14550."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Ilustrace Mission Planner: kontextová nabídka na HUD se zvýrazněným Video a položkou podnabídky Nastavit zdroj GStreameru."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Ilustrace Nastavení aplikace QGroundControl: stránka Video se zdrojem nastaveným na UDP h.264 Video Stream, adresou UDP 0.0.0.0:5600 a režimem nízkého zpoždění."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Ilustrace YouTube Studio: 1 tlačítko Vytvořit vpravo nahoře s položkou Zahájit živé vysílání v nabídce, 2 Stream v nabídce vlevo, 3 pole Klíč streamu s tlačítkem Kopírovat vedle něj."
+  },
+  "sketch.tag": {
+    "message": "Ilustrace"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft na GitHubu"
+  },
+  "footer.store": {
+    "message": "Obchod UAVmatrix"
+  },
+  "footer.install": {
+    "message": "Instalace UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Rychlý start"
+  },
+  "footer.guides": {
+    "message": "Návody"
+  },
+  "footer.troubleshooting": {
+    "message": "Řešení problémů"
+  },
+  "footer.reference": {
+    "message": "Reference"
+  },
+  "footer.changelog": {
+    "message": "Seznam změn"
+  },
+  "footer.contact": {
+    "message": "Kontakt na podporu"
+  },
+  "nav.brandDocs": {
+    "message": "Dokumentace"
+  },
+  "footer.taglineApps": {
+    "message": "Propojení dronů pro profesionální operátory: UAVcast-Pro na dronu, MavCraft GCS na vašem počítači a Fleet Manager v prohlížeči."
+  },
+  "footer.products": {
+    "message": "Produkty"
+  },
+  "footer.resources": {
+    "message": "Zdroje"
+  },
+  "footer.community": {
+    "message": "Komunita"
+  },
+  "footer.language": {
+    "message": "Jazyk"
+  },
+  "nav.languageSoon": {
+    "message": "Brzy"
+  },
+  "footer.privacy": {
+    "message": "Ochrana soukromí"
+  },
+  "footer.terms": {
+    "message": "Podmínky"
+  },
+  "footer.source": {
+    "message": "Zdroj dokumentace na GitHubu"
+  },
+  "search.button": {
+    "message": "Hledat v dokumentaci…"
+  },
+  "toc.feedback": {
+    "message": "Dát zpětnou vazbu"
+  },
+  "theme.common.editThisPage": {
+    "message": "Upravit tuto stránku"
+  },
+  "toc.top": {
+    "message": "Zpět nahoru"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Na této stránce"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Zkopírováno"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Zkopírovat kód do schránky"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Zkopírovat"
+  },
+  "codeblock.code": {
+    "message": "Kód"
+  },
+  "doc.lastUpdated": {
+    "message": "Naposledy upraveno {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Nahlásit problém"
+  },
+  "nav.homeAria": {
+    "message": "Úvodní stránka dokumentace UAVmatrix"
+  },
+  "product.menuLabel": {
+    "message": "Produkty"
+  },
+  "nav.language": {
+    "message": "Jazyk"
+  },
+  "nav.theme": {
+    "message": "Přepnout tmavý a světlý režim"
+  },
+  "nav.openMenu": {
+    "message": "Otevřít navigaci"
+  },
+  "nav.primary": {
+    "message": "Hlavní"
+  },
+  "nav.installTitle": {
+    "message": "Instalace UAVcast-Pro: instalační příkaz na jeden řádek"
+  },
+  "nav.install": {
+    "message": "Instalace"
+  },
+  "nav.buyTitle": {
+    "message": "Koupit UAVcast-Pro v obchodě UAVmatrix"
+  },
+  "nav.buyNow": {
+    "message": "Koupit"
+  },
+  "nav.signIn": {
+    "message": "Přihlásit se"
+  },
+  "notFound.kicker": {
+    "message": "Stránka nenalezena"
+  },
+  "theme.NotFound.title": {
+    "message": "Stránka nenalezena"
+  },
+  "theme.NotFound.p1": {
+    "message": "Nepodařilo se nám najít co jste hledal(a)."
+  },
+  "breadcrumbs.docs": {
+    "message": "Dokumentace"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Postranní panel dokumentace"
+  },
+  "sidebar.filter": {
+    "message": "Filtrovat stránky"
+  },
+  "sidebar.noMatch": {
+    "message": "Žádný název stránky neodpovídá. Zkuste hledání (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Zavřít navigační panel"
+  },
+  "drawer.areas": {
+    "message": "Dokumentace"
+  },
+  "drawer.install": {
+    "message": "Instalace UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Návod k instalaci"
+  },
+  "drawer.buy": {
+    "message": "Licence"
+  },
+  "drawer.mavcraft": {
+    "message": "Získat MavCraft GCS zdarma"
+  },
+  "nav.openFleet": {
+    "message": "Otevřít Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Zpět na hlavní menu"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Stránka selhala."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Posunout nahoru"
+  },
+  "theme.blog.archive.title": {
+    "message": "Archiv"
+  },
+  "theme.blog.archive.description": {
+    "message": "Archiv"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Stránkování článků na blogu"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Novější záznamy"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Starší záznamy"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Stránkování článků na blogu"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Novější článek"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Starší článek"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Zobrazit všechny tagy"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "režim podle systému"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "světlý režim"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "tmavý režim"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Přepnout tmavý a světlý režim (právě {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Drobečková navigace"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Stránka dokumentace"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Předchozí"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Další"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Jeden dokument se štítkem|{count} dokumentů se štítkem"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} s štítkem „{tagName}“"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Verze: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Tohle je nevydaná dokumentace pro {siteTitle} {versionLabel} verzi."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Tato dokumentace je pro {siteTitle} {versionLabel}, která už není aktivně udržována."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Aktuální dokumentace viz {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "Nejnovější verze"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Přímý odkaz na {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " od {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Naposledy aktualizováno{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Verze"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Tagy:"
+  },
+  "theme.admonition.caution": {
+    "message": "pozor"
+  },
+  "theme.admonition.danger": {
+    "message": "nebezpečí"
+  },
+  "theme.admonition.info": {
+    "message": "info"
+  },
+  "theme.admonition.note": {
+    "message": "poznámka"
+  },
+  "theme.admonition.tip": {
+    "message": "tip"
+  },
+  "theme.admonition.warning": {
+    "message": "varování"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Zavřít"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Navigace s aktuálními články na blogu"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Rozbalit kategorii postranního panelu „{label}“"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Sbalit kategorii postranního panelu „{label}“"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(otevře se v nové záložce)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Hlavní"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Jazyky"
+  },
+  "theme.NotFound.p2": {
+    "message": "Kontaktujte prosím vlastníka webu, který vás odkázal na původní URL a upozorněte ho, že jejich odkaz nefunguje."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Celý článek"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Číst dál: {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Jedna minuta čtení|{readingTime} minuty čtení|{readingTime} minut čtení|{readingTime} minut čtení"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Přepnout zalamování řádků"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Úvodní stránka"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Zavřít postranní lištu"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Zavřít postranní lištu"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Přepnout navigační panel"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Rozbalit nabídku"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Sbalit nabídku"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Otevřít postranní lištu"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Otevřít postranní lištu"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Jeden článek|{count} články|{count} článků|{count} článků"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} s tagem \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Autoři"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Tento autor zatím nenapsal žádné příspěvky."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Nevypsaná stránka"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Tato stránka není vypsaná. Vyhledávače ji neindexují a přístup mají jen uživatelé s přímým odkazem."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Koncept stránky"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Tato stránka je koncept. Bude viditelná jen ve vývojovém režimu a do produkčního sestavení se nedostane."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 položka|{count} položek"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Zkusit znovu"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Přeskočit na hlavní obsah"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Tagy"
+  },
+  "nav.languageSearch": {
+    "message": "Hledat jazyky"
+  },
+  "nav.languageNone": {
+    "message": "Nenalezen žádný jazyk"
+  },
+  "nav.languageLabel": {
+    "message": "Jazyk · stejný jako v aplikaci UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "Překlady se připravují. Uživatelské rozhraní produktů je už dostupné ve všech těchto jazycích."
+  }
+}

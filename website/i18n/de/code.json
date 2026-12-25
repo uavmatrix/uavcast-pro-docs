@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "UAVcast-Pro kaufen"
+  },
+  "buy.plans": {
+    "message": "Tarife und Preise ansehen"
+  },
+  "buy.boxAria": {
+    "message": "Eine UAVcast-Pro-Lizenz kaufen"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager ist in einer UAVcast-Pro-Lizenz enthalten. Jede Drohne, die Sie koppeln, braucht eine."
+  },
+  "buy.activateText": {
+    "message": "Zum Aktivieren der Drohne brauchen Sie eine UAVcast-Pro-Lizenz. Kaufen Sie eine im UAVmatrix-Store."
+  },
+  "doc.aiPrompt": {
+    "message": "Lesen Sie {url} und helfen Sie mir dabei. Ich verwende {product}."
+  },
+  "doc.readingTime": {
+    "message": "{n} Min. Lesezeit"
+  },
+  "doc.copyPageTitle": {
+    "message": "Diese Seite als Markdown kopieren, für Notizen oder einen KI-Assistenten"
+  },
+  "doc.copied": {
+    "message": "Kopiert"
+  },
+  "doc.copyFailed": {
+    "message": "Kopieren fehlgeschlagen"
+  },
+  "doc.copyPage": {
+    "message": "Seite kopieren"
+  },
+  "doc.pageActions": {
+    "message": "Weitere Seitenaktionen: kopieren, in einem KI-Assistenten öffnen, als Markdown anzeigen"
+  },
+  "doc.copyMarkdown": {
+    "message": "Seite als Markdown kopieren"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Für Notizen oder einen beliebigen KI-Assistenten"
+  },
+  "doc.openChatGPT": {
+    "message": "In ChatGPT öffnen"
+  },
+  "doc.openChatGPTSub": {
+    "message": "ChatGPT zu dieser Seite fragen"
+  },
+  "doc.openClaude": {
+    "message": "In Claude öffnen"
+  },
+  "doc.openClaudeSub": {
+    "message": "Claude zu dieser Seite fragen"
+  },
+  "doc.viewMarkdown": {
+    "message": "Als Markdown anzeigen"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Reintextversion dieser Seite"
+  },
+  "doc.edit": {
+    "message": "Bearbeiten"
+  },
+  "feedback.question": {
+    "message": "War diese Seite hilfreich?"
+  },
+  "feedback.yes": {
+    "message": "Ja"
+  },
+  "feedback.no": {
+    "message": "Nein"
+  },
+  "feedback.thanks": {
+    "message": "Danke für Ihre Rückmeldung."
+  },
+  "feedback.what": {
+    "message": "Was fehlte oder war falsch? Wir lesen jede Meldung."
+  },
+  "feedback.placeholder": {
+    "message": "Zum Beispiel: Die Einstellung heißt in meiner Version anders"
+  },
+  "feedback.send": {
+    "message": "Rückmeldung senden"
+  },
+  "feedback.or": {
+    "message": "oder"
+  },
+  "feedback.issue": {
+    "message": "ein GitHub-Issue öffnen"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "Support per E-Mail"
+  },
+  "install.copied": {
+    "message": "Kopiert"
+  },
+  "install.copyAria": {
+    "message": "Installationsbefehl kopieren"
+  },
+  "install.copy": {
+    "message": "Kopieren"
+  },
+  "install.oneCommand": {
+    "message": "Mit einem Befehl installieren"
+  },
+  "install.docNote": {
+    "message": "Führen Sie ihn auf dem Begleitcomputer aus (64-Bit-Raspberry-Pi-OS, Debian oder Ubuntu, mit Internetzugang). Die Schritte unten erklären, was er tut und wie Sie das Gerät vorbereiten."
+  },
+  "install.heroLabel": {
+    "message": "UAVcast-Pro installieren"
+  },
+  "install.moreLink": {
+    "message": "Andere Methoden und Voraussetzungen"
+  },
+  "q.mp": {
+    "message": "Video in Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Video in QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer unter Windows"
+  },
+  "q.pairing": {
+    "message": "Kopplungscode"
+  },
+  "q.apn": {
+    "message": "APN-Einstellungen"
+  },
+  "q.heartbeat": {
+    "message": "Kein MAVLink-Heartbeat"
+  },
+  "goal.first.tag": {
+    "message": "Hier beginnen"
+  },
+  "goal.first.title": {
+    "message": "Ich richte meine erste Drohne ein"
+  },
+  "goal.first.body": {
+    "message": "Installieren Sie UAVcast-Pro auf dem Begleitcomputer, verbinden Sie den Flugcontroller und empfangen Sie Live-Video in Ihrer Bodenstation."
+  },
+  "goal.first.quick": {
+    "message": "Kurzanleitung"
+  },
+  "goal.first.mp": {
+    "message": "Video in Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Video in QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Bodenstation hinzufügen"
+  },
+  "goal.first.license": {
+    "message": "Lizenz aktivieren"
+  },
+  "goal.first.hw": {
+    "message": "Hardware-Anforderungen"
+  },
+  "goal.fleet.tag": {
+    "message": "Eigentümer und Admins"
+  },
+  "goal.fleet.title": {
+    "message": "Ich verwalte eine Flotte"
+  },
+  "goal.fleet.body": {
+    "message": "Bringen Sie Drohnen, Bodenstationen und Lizenzen in einer Organisation zusammen, verfolgen Sie jeden Flug auf einer Live-Karte und geben Sie Ihrem Team die richtigen Zugriffsrechte."
+  },
+  "goal.fleet.org": {
+    "message": "Organisation anlegen"
+  },
+  "goal.fleet.pair": {
+    "message": "Drohne mit einem Code koppeln"
+  },
+  "goal.fleet.team": {
+    "message": "Rollen Eigentümer, Admin und Betrachter"
+  },
+  "goal.fleet.overview": {
+    "message": "Überblick über Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Ich integriere per API"
+  },
+  "goal.api.body": {
+    "message": "Speisen Sie eigene Sensorwerte in den MAVLink-Stream ein, empfangen Sie das Video in Ihrer eigenen Software und leiten Sie die Telemetrie an weitere Werkzeuge."
+  },
+  "goal.api.injectors": {
+    "message": "Telemetrie-Injektoren (HTTP, UDP, seriell)"
+  },
+  "goal.api.video": {
+    "message": "Video mit GStreamer unter Windows empfangen"
+  },
+  "goal.api.ports": {
+    "message": "Ports und Protokolle"
+  },
+  "goal.api.streams": {
+    "message": "Dashboards der Datenströme"
+  },
+  "goal.broken.tag": {
+    "message": "Vom Symptom ausgehen"
+  },
+  "goal.broken.title": {
+    "message": "Etwas funktioniert nicht"
+  },
+  "goal.broken.body": {
+    "message": "Jede Fehlerbehebung nennt Prüfungen in der Reihenfolge, die die meisten Fälle löst, mit der genauen Einstellung, die Sie ansehen sollten."
+  },
+  "goal.broken.video": {
+    "message": "Kein Video in der Bodenstation"
+  },
+  "goal.broken.hb": {
+    "message": "Kein MAVLink-Heartbeat"
+  },
+  "goal.broken.logs": {
+    "message": "Logs für den Support sammeln"
+  },
+  "goal.broken.all": {
+    "message": "Alle Fehlerbehebungen"
+  },
+  "feat.video": {
+    "message": "Video-Streaming"
+  },
+  "feat.video.desc": {
+    "message": "H.264 über UDP, zwei Kameras, Aufnahme"
+  },
+  "feat.gcs": {
+    "message": "Telemetrie & GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl und mehr"
+  },
+  "feat.modem": {
+    "message": "Mobilfunkmodems"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink- und Stick-Modems, automatischer APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Die Drohne ohne Portweiterleitung erreichen"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Zentimetergenaue Positionierung über die Mobilfunkverbindung"
+  },
+  "feat.inj": {
+    "message": "Injektoren"
+  },
+  "feat.inj.desc": {
+    "message": "Ihre Sensoren als native MAVLink-Werte"
+  },
+  "pl.u.install": {
+    "message": "Installation"
+  },
+  "pl.u.camera": {
+    "message": "Video-Streaming"
+  },
+  "pl.u.modem": {
+    "message": "Mobilfunkmodems"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Organisation einrichten"
+  },
+  "pl.f.pair": {
+    "message": "Erste UAV koppeln"
+  },
+  "pl.f.map": {
+    "message": "Live-Karte & Telemetrie"
+  },
+  "pl.f.team": {
+    "message": "Mitglieder & Rollen"
+  },
+  "start.quick.meta": {
+    "message": "Anleitung · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Kurzanleitung"
+  },
+  "start.quick.desc": {
+    "message": "Von der leeren SD-Karte bis zu Live-Video und Telemetrie in Ihrer Bodenstation."
+  },
+  "start.quick.step0": {
+    "message": "64-Bit-System aufspielen"
+  },
+  "start.quick.step1": {
+    "message": "Installer starten"
+  },
+  "start.quick.step2": {
+    "message": "Flugcontroller anschließen"
+  },
+  "start.quick.step3": {
+    "message": "Bodenstation hinzufügen"
+  },
+  "start.hw.meta": {
+    "message": "Referenz"
+  },
+  "start.hw.title": {
+    "message": "Hardware-Anforderungen"
+  },
+  "start.hw.desc": {
+    "message": "Begleitcomputer, Flugcontroller, Kameras und Modems. Prüfen Sie das, bevor Sie Teile kaufen."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Jeder Linux-Rechner mit arm64 oder amd64"
+  },
+  "start.hw.b2": {
+    "message": "Jeder MAVLink-Flugcontroller (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB- und HiLink-LTE-Modems"
+  },
+  "start.license.meta": {
+    "message": "Lizenzierung"
+  },
+  "start.license.title": {
+    "message": "Lizenz aktivieren"
+  },
+  "start.license.desc": {
+    "message": "Aktivieren Sie einen Schlüssel auf einem Gerät, übertragen Sie ihn auf neue Hardware und sehen Sie, wie Geräteplätze funktionieren."
+  },
+  "start.license.step0": {
+    "message": "Schlüssel im UAVmatrix-Store kaufen"
+  },
+  "start.license.step1": {
+    "message": "Anwendung › Lizenzverwaltung öffnen"
+  },
+  "start.license.step2": {
+    "message": "Schlüssel online eingeben"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: Telemetrie und Video"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetrie auf UDP 14550 und die GStreamer-Videoquelle für das HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: Telemetrie und Video"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetrie und H.264-Video auf UDP 5600, auf dem Desktop und Android."
+  },
+  "pop.gstwin": {
+    "message": "Video mit GStreamer unter Windows empfangen"
+  },
+  "pop.gstwin.desc": {
+    "message": "Installieren Sie die passende GStreamer-Version und spielen Sie den Stream der Drohne ab."
+  },
+  "pop.4g": {
+    "message": "Außerhalb der Sichtweite über 4G fliegen"
+  },
+  "pop.4g.desc": {
+    "message": "Modem, VPN von Fleet Manager, Telemetrie und Video zu QGroundControl oder Mission Planner."
+  },
+  "pop.pair": {
+    "message": "Drohne mit Fleet Manager koppeln"
+  },
+  "pop.pair.desc": {
+    "message": "Geben Sie den 8-stelligen Code, den UAVcast-Pro anzeigt, in Fleet Manager ein."
+  },
+  "pop.modem": {
+    "message": "Mobilfunkmodem einrichten"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink- oder Stick-Modem, APN und automatische Verbindung."
+  },
+  "pop.gcs": {
+    "message": "Mission Planner oder QGroundControl verbinden"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetrie auf UDP 14550 und Video auf UDP 5600 an jede Bodenstation."
+  },
+  "pop.rtk": {
+    "message": "RTK über 4G mit einem NTRIP-Caster"
+  },
+  "pop.rtk.desc": {
+    "message": "RTCM3-Korrekturen von einem Caster zum Flugcontroller für RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "Stream-Bindungen und Portzuweisung"
+  },
+  "pop.bind.desc": {
+    "message": "Wie sich mehrere Drohnen eine Bodenstation teilen."
+  },
+  "pop.rec": {
+    "message": "Flüge aufnehmen und auswerten"
+  },
+  "pop.rec.desc": {
+    "message": "Video und Telemetrie auf der Drohne, auf einer gemeinsamen Zeitleiste abgespielt."
+  },
+  "pop.ts": {
+    "message": "Fernzugriff mit Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Erreichen Sie die Drohne über LTE in Ihrem Tailnet, ohne Portweiterleitung."
+  },
+  "pop.multi": {
+    "message": "Stream an mehrere Bodenstationen"
+  },
+  "pop.multi.desc": {
+    "message": "Pilot, Nutzlast-Bediener und Beobachter auf einer Drohne."
+  },
+  "pop.onboard": {
+    "message": "Flotte mit Fleet Manager einrichten"
+  },
+  "pop.onboard.desc": {
+    "message": "Lizenzen, Benennung, Kopplung, VPN und Stream-Bindungen für viele Drohnen."
+  },
+  "ts.video": {
+    "message": "Kein Video in QGroundControl oder Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Kein MAVLink-Heartbeat vom Flugcontroller"
+  },
+  "ts.telemetry": {
+    "message": "Keine Telemetrie in der Bodenstation"
+  },
+  "ts.license": {
+    "message": "Lizenzschlüssel lässt sich nicht aktivieren"
+  },
+  "ts.modem": {
+    "message": "Modem verbindet sich, hat aber kein Internet"
+  },
+  "ts.web": {
+    "message": "Weboberfläche lässt sich nicht öffnen"
+  },
+  "ts.offline": {
+    "message": "Drohne zeigt in Fleet Manager Offline"
+  },
+  "ts.power": {
+    "message": "Unterspannung und Drosselung"
+  },
+  "recent.2026-11-24": {
+    "message": "Lizenzen, die mit einer anderen E-Mail-Adresse gekauft wurden, lassen sich mit Ihrem Konto verknüpfen."
+  },
+  "recent.2026-11-21": {
+    "message": "Kamera-Korrekturen: keine „Unzureichende Berechtigungen“ mehr, und das Video läuft weiter, wenn die Live-Vorschau aus ist."
+  },
+  "recent.2026-11-16": {
+    "message": "Kameraaufnahme, Speicherverwaltung und der Player der Flugauswertung."
+  },
+  "recent.2026-11-09": {
+    "message": "Kameraton über Opus und schnellere Wiederherstellung von NTRIP/RTK nach einem Verbindungsabbruch."
+  },
+  "area.getStarted": {
+    "message": "Erste Schritte"
+  },
+  "area.getStarted.blurb": {
+    "message": "Installieren, aktivieren und zum ersten Mal fliegen"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Software für den Begleitcomputer der Drohne"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Drohnen, Bodenstationen und Personen an einem Ort"
+  },
+  "area.guides": {
+    "message": "Anleitungen"
+  },
+  "area.guides.blurb": {
+    "message": "Aufgabenorientierte Anleitungen"
+  },
+  "area.troubleshooting": {
+    "message": "Fehlerbehebung"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Vom Symptom ausgehen"
+  },
+  "area.reference": {
+    "message": "Referenz"
+  },
+  "area.reference.blurb": {
+    "message": "Ports, Einstellungen, unterstützte Hardware"
+  },
+  "nav.getStarted": {
+    "message": "Erste Schritte"
+  },
+  "nav.guides": {
+    "message": "Anleitungen"
+  },
+  "nav.troubleshooting": {
+    "message": "Fehlerbehebung"
+  },
+  "nav.reference": {
+    "message": "Referenz"
+  },
+  "nav.changelog": {
+    "message": "Changelog"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Software für den Begleitcomputer der Drohne"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Drohnen, Lizenzen und Personen an einem Ort"
+  },
+  "product.all": {
+    "message": "Gesamte Dokumentation"
+  },
+  "product.all.sub": {
+    "message": "Startseite, Anleitungen und Referenz"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Kostenlose Bodenstation für Windows, macOS und Linux"
+  },
+  "product.fleetApp": {
+    "message": "Fleet Manager öffnen"
+  },
+  "product.fleetApp.sub": {
+    "message": "Bei Ihrer Organisation anmelden"
+  },
+  "buy.license": {
+    "message": "Lizenz kaufen"
+  },
+  "home.mavcraft.download": {
+    "message": "Für Windows, macOS und Linux herunterladen"
+  },
+  "home.mavcraft.compare": {
+    "message": "Mit Mission Planner vergleichen"
+  },
+  "home.mavcraft.source": {
+    "message": "Quellcode auf GitHub"
+  },
+  "home.chip": {
+    "message": "UAVmatrix-Doku · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Einrichten, fliegen und verwalten."
+  },
+  "home.titleLine2": {
+    "message": "Die Antwort schnell finden."
+  },
+  "home.subApps": {
+    "message": "Anleitungen und Referenz für jede UAVmatrix-App, vom ersten Start bis zu einer Flotte, die Live-Video und Telemetrie über 4G/5G streamt."
+  },
+  "home.searchPlaceholder": {
+    "message": "Anleitungen, Einstellungen und Fehlermeldungen durchsuchen"
+  },
+  "home.popular": {
+    "message": "Beliebt:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Auf der Drohne"
+  },
+  "home.uavcast.short": {
+    "message": "4G/5G-Verbindung, zwei Live-Kameras und MAVLink-Telemetrie von einem Raspberry Pi oder Jetson auf der Drohne."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "UAVcast-Pro-Flugkarte mit zwei Live-Kameras"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Auf Ihrem Computer"
+  },
+  "home.mavcraft.free": {
+    "message": "Kostenlos · Open Source"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alpha"
+  },
+  "home.mavcraft.short": {
+    "message": "Eine moderne Bodenstation für ArduPilot- und PX4-Drohnen. Verbindet sich direkt mit UAVcast-Pro, ohne VPN-Einrichtung."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS, verbunden mit UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "Im Browser"
+  },
+  "home.fleet.short": {
+    "message": "Drohnen, Bodenstationen und Personen in einer Organisation, mit jedem Flug auf einer Live-Karte."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Live-Karte von Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "Beginnen Sie mit Ihrem Ziel"
+  },
+  "home.goals.title": {
+    "message": "Wählen Sie den Weg, der zu Ihrem Vorhaben passt"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Nach Funktion durchsuchen"
+  },
+  "home.start.kicker": {
+    "message": "Hier beginnen"
+  },
+  "home.start.title": {
+    "message": "Neu bei UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "Beliebte Artikel"
+  },
+  "home.popular.filter": {
+    "message": "Artikel filtern"
+  },
+  "home.popular.all": {
+    "message": "Alle"
+  },
+  "home.popular.allGuides": {
+    "message": "Alle Anleitungen"
+  },
+  "home.trouble.title": {
+    "message": "Etwas funktioniert nicht?"
+  },
+  "home.trouble.all": {
+    "message": "Alle Fehlerbehebungen"
+  },
+  "home.trouble.foot": {
+    "message": "Support kontaktieren? Hängen Sie das Log-Archiv aus {path} in UAVcast-Pro an."
+  },
+  "home.trouble.path": {
+    "message": "Anwendung › Protokollierung"
+  },
+  "home.trouble.how": {
+    "message": "So geht’s"
+  },
+  "home.copy": {
+    "message": "{value} kopieren"
+  },
+  "home.support.kicker": {
+    "message": "Support kontaktieren"
+  },
+  "home.support.title": {
+    "message": "Immer noch nicht weiter? Sprechen Sie mit den Menschen, die es bauen."
+  },
+  "home.support.body": {
+    "message": "Den Support übernehmen die UAVcast-Pro-Entwickler. Geben Sie Ihre UAVcast-Pro-Version und das Log-Archiv an, dann können wir meist in einer Antwort helfen."
+  },
+  "home.support.email": {
+    "message": "E-Mail"
+  },
+  "home.support.emailBody": {
+    "message": "Lizenz-, Installations- und Flugprobleme. Hängen Sie Ihre Logdateien an."
+  },
+  "home.support.discord": {
+    "message": "Discord-Community"
+  },
+  "home.support.discordBody": {
+    "message": "Fragen Sie andere Piloten, teilen Sie Setups und erfahren Sie zuerst Neuigkeiten zu Versionen."
+  },
+  "home.support.join": {
+    "message": "Dem Server beitreten"
+  },
+  "home.support.fm": {
+    "message": "In Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "Eigentümer und Admins erhalten Hilfe von FleetBot und Support-Tickets direkt in der App."
+  },
+  "home.support.fmLink": {
+    "message": "Support für Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Neueste Änderungen"
+  },
+  "home.recent.all": {
+    "message": "Gesamter Changelog"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix-Doku: Dokumentation zu UAVcast-Pro, MavCraft GCS und Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Installieren Sie UAVcast-Pro, streamen Sie Drohnenvideo und MAVLink-Telemetrie über 4G/LTE zu Mission Planner oder QGroundControl und verwalten Sie Ihre Flotte mit UAVmatrix Fleet Manager."
+  },
+  "searchPage.title": {
+    "message": "Dokumentation durchsuchen"
+  },
+  "search.placeholder": {
+    "message": "Anleitungen, Einstellungen und Fehlermeldungen durchsuchen"
+  },
+  "search.dialog": {
+    "message": "Dokumentation durchsuchen"
+  },
+  "search.all": {
+    "message": "Alle"
+  },
+  "search.noIndex": {
+    "message": "Der Suchindex entsteht beim Produktionsbuild. Führen Sie npm run build und dann npm run serve aus."
+  },
+  "searchPage.count": {
+    "message": "{n} Ergebnisse für „{q}“"
+  },
+  "searchPage.metaTitle": {
+    "message": "Suche"
+  },
+  "searchPage.metaDescription": {
+    "message": "Die UAVmatrix-Dokumentation durchsuchen."
+  },
+  "home.schematic": {
+    "message": "So fließen die Daten: UAVcast-Pro auf dem Begleitcomputer sendet den Status per MQTT mit TLS auf Port 8883 an Fleet Manager, und Video sowie MAVLink-Telemetrie gehen auf den UDP-Ports 5600 und 14550 direkt oder über ein WireGuard-VPN an die Bodenstation."
+  },
+  "home.schematic.aircraft": {
+    "message": "FLUGGERÄT"
+  },
+  "home.schematic.companion": {
+    "message": "Begleitcomputer"
+  },
+  "home.schematic.modem": {
+    "message": "LTE-Modem · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "CLOUD"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Status, Position, Lizenzen"
+  },
+  "home.schematic.ground": {
+    "message": "BODEN"
+  },
+  "home.schematic.gcs": {
+    "message": "Bodenstation"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Direkt oder über ein WireGuard-VPN"
+  },
+  "home.schematic.link": {
+    "message": "VERBINDUNG · MOBILFUNK / WLAN / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Temp"
+  },
+  "home.mini.uplink": {
+    "message": "Uplink · letzte 60 s"
+  },
+  "home.mini.armed": {
+    "message": "SCHARF"
+  },
+  "home.mini.online": {
+    "message": "ONLINE"
+  },
+  "home.mini.ago": {
+    "message": "vor 4 Std."
+  },
+  "search.other": {
+    "message": "Sonstige"
+  },
+  "search.close": {
+    "message": "Suche schließen"
+  },
+  "search.scope": {
+    "message": "Ergebnisse begrenzen auf"
+  },
+  "search.recent": {
+    "message": "Zuletzt"
+  },
+  "search.try": {
+    "message": "Versuchen Sie"
+  },
+  "search.none": {
+    "message": "Keine Ergebnisse für „{q}“."
+  },
+  "search.noneHint": {
+    "message": "Versuchen Sie den Namen einer Einstellung oder die genaue Fehlermeldung, oder fragen Sie auf Discord."
+  },
+  "search.loading": {
+    "message": "Suchindex wird geladen…"
+  },
+  "search.navigate": {
+    "message": "zum Navigieren"
+  },
+  "search.open": {
+    "message": "zum Öffnen"
+  },
+  "search.toClose": {
+    "message": "zum Schließen"
+  },
+  "search.offline": {
+    "message": "Offline-Index"
+  },
+  "shot.close": {
+    "message": "Schließen"
+  },
+  "shot.placeholder": {
+    "message": "Platzhalter für Screenshot: {id}"
+  },
+  "shot.soon": {
+    "message": "Screenshot folgt in Kürze"
+  },
+  "shot.enlarge": {
+    "message": "Screenshot vergrößern: {alt}"
+  },
+  "symptom.check": {
+    "message": "Prüfung {n}"
+  },
+  "symptom.step": {
+    "message": "Schritt {n}"
+  },
+  "symptom.go": {
+    "message": "Los"
+  },
+  "symptom.see": {
+    "message": "Was Sie sehen"
+  },
+  "symptom.cause": {
+    "message": "Wahrscheinliche Ursache"
+  },
+  "symptom.start": {
+    "message": "Beginnen bei"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Abbildung von Mission Planner: oben rechts der Verbindungstyp auf UDP und die Schaltfläche Connect, dann ein Dialog, der nach dem Lauschport fragt, mit eingetragenem Wert 14550."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Abbildung von Mission Planner: Kontextmenü auf dem HUD mit markiertem Eintrag Video und dessen Untermenüpunkt Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Abbildung der QGroundControl-Anwendungseinstellungen: die Seite Video mit Source auf UDP h.264 Video Stream, der UDP-Adresse 0.0.0.0:5600 und Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Abbildung von YouTube Studio: 1 die Schaltfläche Create oben rechts mit Go live in ihrem Menü, 2 Stream im Menü links, 3 das Feld Stream key mit einer Schaltfläche Copy daneben."
+  },
+  "sketch.tag": {
+    "message": "Abbildung"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft auf GitHub"
+  },
+  "footer.store": {
+    "message": "UAVmatrix-Store"
+  },
+  "footer.install": {
+    "message": "UAVcast-Pro installieren"
+  },
+  "footer.quickStart": {
+    "message": "Kurzanleitung"
+  },
+  "footer.guides": {
+    "message": "Anleitungen"
+  },
+  "footer.troubleshooting": {
+    "message": "Fehlerbehebung"
+  },
+  "footer.reference": {
+    "message": "Referenz"
+  },
+  "footer.changelog": {
+    "message": "Changelog"
+  },
+  "footer.contact": {
+    "message": "Support kontaktieren"
+  },
+  "nav.brandDocs": {
+    "message": "Doku"
+  },
+  "footer.taglineApps": {
+    "message": "Drohnen-Konnektivität für professionelle Betreiber: UAVcast-Pro auf der Drohne, MavCraft GCS auf Ihrem Computer und Fleet Manager im Browser."
+  },
+  "footer.products": {
+    "message": "Produkte"
+  },
+  "footer.resources": {
+    "message": "Ressourcen"
+  },
+  "footer.community": {
+    "message": "Community"
+  },
+  "footer.language": {
+    "message": "Sprache"
+  },
+  "nav.languageSoon": {
+    "message": "Bald"
+  },
+  "footer.privacy": {
+    "message": "Datenschutz"
+  },
+  "footer.terms": {
+    "message": "Nutzungsbedingungen"
+  },
+  "footer.source": {
+    "message": "Quellcode der Doku auf GitHub"
+  },
+  "search.button": {
+    "message": "Dokumentation durchsuchen…"
+  },
+  "toc.feedback": {
+    "message": "Rückmeldung geben"
+  },
+  "theme.common.editThisPage": {
+    "message": "Diese Seite bearbeiten"
+  },
+  "toc.top": {
+    "message": "Nach oben"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Auf dieser Seite"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Kopiert"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "In die Zwischenablage kopieren"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Kopieren"
+  },
+  "codeblock.code": {
+    "message": "Code"
+  },
+  "doc.lastUpdated": {
+    "message": "Zuletzt aktualisiert {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Problem melden"
+  },
+  "nav.homeAria": {
+    "message": "Startseite der UAVmatrix-Doku"
+  },
+  "product.menuLabel": {
+    "message": "Produkte"
+  },
+  "nav.language": {
+    "message": "Sprache"
+  },
+  "nav.theme": {
+    "message": "Zwischen dunklem und hellem Modus wechseln"
+  },
+  "nav.openMenu": {
+    "message": "Navigation öffnen"
+  },
+  "nav.primary": {
+    "message": "Primär"
+  },
+  "nav.installTitle": {
+    "message": "UAVcast-Pro installieren: der Installationsbefehl in einer Zeile"
+  },
+  "nav.install": {
+    "message": "Installieren"
+  },
+  "nav.buyTitle": {
+    "message": "UAVcast-Pro im UAVmatrix-Store kaufen"
+  },
+  "nav.buyNow": {
+    "message": "Jetzt kaufen"
+  },
+  "nav.signIn": {
+    "message": "Anmelden"
+  },
+  "notFound.kicker": {
+    "message": "Seite nicht gefunden"
+  },
+  "theme.NotFound.title": {
+    "message": "Seite nicht gefunden"
+  },
+  "theme.NotFound.p1": {
+    "message": "Wir konnten nicht finden, wonach Sie gesucht haben."
+  },
+  "breadcrumbs.docs": {
+    "message": "Doku"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Seitenleiste der Doku"
+  },
+  "sidebar.filter": {
+    "message": "Seiten filtern"
+  },
+  "sidebar.noMatch": {
+    "message": "Kein Seitentitel passt. Versuchen Sie die Suche (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Navigationsleiste schließen"
+  },
+  "drawer.areas": {
+    "message": "Dokumentation"
+  },
+  "drawer.install": {
+    "message": "UAVcast-Pro installieren"
+  },
+  "drawer.installGuide": {
+    "message": "Installationsanleitung"
+  },
+  "drawer.buy": {
+    "message": "Lizenz"
+  },
+  "drawer.mavcraft": {
+    "message": "MavCraft GCS kostenlos holen"
+  },
+  "nav.openFleet": {
+    "message": "Fleet Manager öffnen"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Zurück zum Hauptmenü"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Die Seite ist abgestürzt."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Zurück nach oben scrollen"
+  },
+  "theme.blog.archive.title": {
+    "message": "Archiv"
+  },
+  "theme.blog.archive.description": {
+    "message": "Archiv"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Navigation der Blog-Listenseite"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Neuere Einträge"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Ältere Einträge"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Blog Post Seiten Navigation"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Neuer Post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Älterer Post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Alle Tags anzeigen"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "Systemmodus"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "heller Modus"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "dunkler Modus"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Umschalten zwischen dunkler und heller Ansicht (momentan {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Brotkrumennavigation"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Dokumentation Seiten"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Zurück"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Weiter"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Ein doc getaggt|{count} docs getaggt"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} mit \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Version: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Das ist die unveröffentlichte Dokumentation für {siteTitle} {versionLabel}."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Das ist die Dokumentation für {siteTitle} {versionLabel} und wird nicht weiter gewartet."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Für die aktuellste Dokumentation bitte auf {latestVersionLink} ({versionLabel}) gehen."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "letzte Version"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Direkter Link zur {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " am {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " von {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Letztes Update{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Versionen"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Schlagwörter:"
+  },
+  "theme.admonition.caution": {
+    "message": "vorsicht"
+  },
+  "theme.admonition.danger": {
+    "message": "gefahr"
+  },
+  "theme.admonition.info": {
+    "message": "Info"
+  },
+  "theme.admonition.note": {
+    "message": "hinweis"
+  },
+  "theme.admonition.tip": {
+    "message": "tipp"
+  },
+  "theme.admonition.warning": {
+    "message": "warnung"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Schließen"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Navigation der letzten Beiträge im Blog"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Seitenleisten-Kategorie „{label}“ aufklappen"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Seitenleisten-Kategorie „{label}“ zuklappen"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(öffnet in neuem Tab)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Haupt"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Sprachen"
+  },
+  "theme.NotFound.p2": {
+    "message": "Bitte kontaktieren Sie den Besitzer der Seite, die Sie mit der ursprünglichen URL verlinkt hat, und teilen Sie ihm mit, dass der Link nicht mehr funktioniert."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Mehr lesen"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Mehr lesen über {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Eine Minute Lesezeit|{readingTime} Minuten Lesezeit"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Zeilenumbruch umschalten"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Startseite"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Seitenleiste einklappen"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Seitenleiste einklappen"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Navigationsleiste umschalten"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Auswahlmenü aufklappen"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Auswahlmenü zuklappen"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Seitenleiste ausklappen"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Seitenleiste ausklappen"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Ein Post|{count} Posts"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} getaggt mit \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Autoren"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Von dieser Person gibt es noch keine Beiträge."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Nicht gelistete Seite"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Diese Seite ist nicht gelistet. Suchmaschinen indexieren sie nicht, und nur wer einen direkten Link hat, kann sie öffnen."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Entwurfsseite"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Diese Seite ist ein Entwurf. Sie ist nur in der Entwicklung sichtbar und wird vom Produktionsbuild ausgeschlossen."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 Eintrag|{count} Einträge"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Nochmal versuchen"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Zum Hauptinhalt springen"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Schlagwörter"
+  },
+  "nav.languageSearch": {
+    "message": "Sprache suchen"
+  },
+  "nav.languageNone": {
+    "message": "Keine Sprache gefunden"
+  },
+  "nav.languageLabel": {
+    "message": "Sprache · wie in der UAVcast-Pro-App"
+  },
+  "nav.languageFoot": {
+    "message": "Übersetzungen sind in Arbeit. Die Produktoberfläche ist bereits in all diesen Sprachen verfügbar."
+  }
+}

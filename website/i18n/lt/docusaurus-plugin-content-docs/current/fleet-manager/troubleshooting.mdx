@@ -1,0 +1,83 @@
+---
+title: "Fleet Manager trikčių šalinimas: susiejimas, ryšys ir srautai"
+sidebar_label: "Trikčių šalinimas"
+description: "Kaip ištaisyti dažniausias Fleet Manager problemas: susiejimo klaidas, dronus, įstrigusius būsenoje SUSIEJAMA ar neprisijungusius, pakartotinio susiejimo reikalavimą, trūkstamus srautus ir nepavykusias komandas."
+sidebar_position: 17
+---
+
+# Fleet Manager trikčių šalinimas
+
+Pradėkite nuo to, ką matote. Kiekviena eilutė veda į sprendimą: arba žemiau, arba bendruose [trikčių šalinimo](../troubleshooting/index.mdx) puslapiuose.
+
+| Ką matote | Tikėtina priežastis | Eikite į |
+|---|---|---|
+| **Netinkamas susiejimo kodas**, **Šio susiejimo kodo galiojimas baigėsi**, **Šis susiejimo kodas jau panaudotas** | Klaida įvedant, kodas senesnis nei 5 minutės arba jau panaudotas | [Susiejimo kodas netinkamas arba nebegalioja](../troubleshooting/pairing-code-invalid.mdx) |
+| **Licencija nepriklauso nė vienam šios organizacijos nariui** | Licencija nupirkta su el. paštu, kuris nėra narys | [Licencijos, įsigytos su kitu el. paštu](./licenses.mdx#licenses-bought-with-another-email) |
+| **Šis dronas jau susietas su organizacija** | Dronas vis dar priklauso kitai organizacijai | [Pašalinkite arba perkelkite droną](./fleet/remove-or-transfer.mdx#move-a-drone-to-another-organization) |
+| UAVcast-Pro rodo **Nerasta galiojanti licencija** arba **Netinkama arba neaktyvi licencija** | Licencija neaktyvinta drone, pasibaigusi arba grąžinta | [Licencija neaktyvinama](../troubleshooting/license-activation-failed.mdx) |
+| Nėra mygtuko **Susieti įrenginį** | Esate stebėtojas | [Vaidmenys ir leidimai](./team/roles-and-permissions.mdx) |
+| Dronas įstrigo būsenoje **SUSIEJAMA** | Dronas dar neprisijungė prie brokerio | [Įstrigo būsenoje SUSIEJAMA](#stuck-on-pairing) |
+| Dronas **NEPRISIJUNGĘS** | Nėra interneto, 8883 prievadas užblokuotas arba UAVcast-Pro neveikia | [Dronas neprisijungęs prie Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
+| **Reikia susieti iš naujo** | Senas ryšio sertifikatas | [Susiekite droną iš naujo](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
+| **NĖRA MAVLINK** žemėlapyje | UAVcast-Pro negauna duomenų iš skrydžio valdiklio | [Nėra MAVLink heartbeat signalo](../troubleshooting/no-mavlink-heartbeat.mdx) |
+| Priskyrimas nepavyksta: **Nepavyko išsiųsti konfigūracijos į droną – galbūt jis neprisijungęs** | Dronas neprisijungęs arba nepatvirtino per 15 s | [Priskyrimas neišsaugomas](#binding-wont-save) |
+| Priskyrimas yra, bet antžeminėje stotyje nėra telemetrijos ar vaizdo | Ugniasienė, neteisingas prievadas arba srautas išjungtas | [Nėra srauto antžeminėje stotyje](#no-stream-at-the-ground-station) |
+| Antžeminė stotis prisijungė prie VPN, bet nepasiekia drono | Įrenginio tipas, dronas nėra VPN tinkle arba UDP blokuojamas | [VPN prisijungęs, bet dronas nepasiekiamas](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Komandos neveikia, rodoma **Reikia atnaujinti UAVcast** | Dronas neprisijungęs, stebėtojo vaidmuo arba sena UAVcast-Pro | [Komandos nepavyksta](#commands-fail) |
+| **Baigėsi užklausos laikas. UAVcast gali būti nepasiekiama.** atidarant UAVcast-Pro nuotoliniu būdu | Lėtas ryšys per tarpinį serverį | [Tarpinis serveris lėtas arba neužbaigtas](#proxy-is-slow-or-incomplete) |
+| Kvietimo el. laiškas neatėjo | Šlamšto aplankas arba neteisingas adresas | [Kvietimas neatėjo](#invitation-not-received) |
+
+## Įstrigo būsenoje SUSIEJAMA {#stuck-on-pairing}
+
+**SUSIEJAMA** reiškia, kad Fleet Manager priėmė kodą ir laukia pirmojo drono heartbeat signalo per MQTT.
+
+<Steps>
+
+1. Pažiūrėkite UAVcast-Pro puslapį **Parko valdymas**. Jei ten dar rodoma **Laukiama, kol Manager patvirtins susiejimą...**, dronas dar nepaėmė savo sertifikato. Patikrinkite, ar jis turi interneto ryšį.
+2. Patikrinkite išeinantį TCP 8883 ryšį iš drono:
+
+   ```bash title="Ant drono"
+   nc -vz fleet-manager.uavmatrix.com 8883
+   ```
+
+3. Jei įvedėte **senesnį** kodą iš to paties drono (pavyzdžiui, pasirinkę **Prisijungti prie Fleet Manager** du kartus), UAVcast-Pro jo nebelaukia. Jei rodomas, pasirinkite **Atjungti nuo parko**, gaukite naują kodą ir susiekite dar kartą su ta pačia organizacija. Dronas išlaiko savo įrašą.
+
+</Steps>
+
+Dronas turi 15 minučių po kodo galiojimo pabaigos, kad gautų savo sertifikatą. Po to susiekite iš naujo.
+
+## Priskyrimas neišsaugomas {#binding-wont-save}
+
+Fleet Manager išsaugo priskyrimą tik tada, kai dronas jį patvirtina. Patikrinkite, ar dronas rodo **PRISIJUNGĘS**, ir bandykite dar kartą. Jei dronas prisijungęs, bet priskyrimai vis tiek nepavyksta, dronas gali būti ne VPN tinkle: skiltyje **Tinklas → Prijungti įrenginiai** patikrinkite, ar jis yra su tipu **UAV**, arba naudokite **Siųsti į droną**.
+
+## Nėra srauto antžeminėje stotyje {#no-stream-at-the-ground-station}
+
+<Steps>
+
+1. Skiltyje **Tinklas → Srautų priskyrimai** patikrinkite, ar įjungti **Vaizdas** ir **Telemetrija**, ir užsirašykite **Prievadai**.
+2. Patikrinkite, ar antžeminės stoties programa klauso tiksliai tų prievadų. Tik pirmas dronas nešiojamajame kompiuteryje naudoja 5600 / 14550. Kiekvienas kitas dronas turi savo prievadus.
+3. Leiskite įeinantį UDP tiems prievadams nešiojamojo kompiuterio ugniasienėje. Windows sistemoje leiskite QGroundControl ar Mission Planner tinkluose **Private** ir **Public**.
+4. Nešiojamajame kompiuteryje paleiskite `tailscale status` ir patikrinkite, ar dronas įtrauktas į sąrašą.
+
+</Steps>
+
+Daugiau informacijos: [Nėra telemetrijos antžeminėje stotyje](../troubleshooting/no-telemetry-in-gcs.mdx) ir [Nėra vaizdo antžeminėje stotyje](../troubleshooting/no-video-in-gcs.mdx).
+
+## Komandos nepavyksta {#commands-fail}
+
+- Dronas turi būti **PRISIJUNGĘS**.
+- Komandas gali siųsti tik savininkai ir administratoriai. Stebėtojai nemato komandų mygtukų, o serveris atmeta jų komandas.
+- Armavimui, disarmavimui ir prieškrydinei kalibracijai reikia UAVcast-Pro 6.3.0_rc13 ar naujesnės versijos. [Atnaujinkite UAVcast-Pro](../get-started/updating.mdx).
+- Skrydžio valdiklis gali atmesti komandą, pavyzdžiui, armuoti su nepraėjusiais prieš armavimo patikrinimais. Perskaitykite jo pranešimą žemėlapio iššokančiame langelyje arba skirtuke **Žurnalai**.
+
+## Tarpinis serveris lėtas arba neužbaigtas {#proxy-is-slow-or-incomplete}
+
+**Atidaryti per tarpinį serverį** perduoda kiekvieną puslapio užklausą per drono ryšį, su 30 sekundžių laiko riba kiekvienai užklausai, ir neperduoda tiesioginių (WebSocket) funkcijų. Silpname mobiliajame ryšyje palaukite, kol puslapis visiškai užsikraus, arba prisijunkite prie VPN ir naudokite **Atidaryti per VPN**. Žr. [Atidarykite UAVcast-Pro nuotoliniu būdu](./fleet/remote-uavcast.mdx).
+
+## Kvietimas neatėjo {#invitation-not-received}
+
+Paprašykite asmens patikrinti šlamšto aplanką. Skirtuke **Komanda** patikrinkite el. laišką skiltyje **Laukiantys kvietimai**. Jei adresas neteisingas, pasirinkite **Atšaukti** ir pakvieskite iš naujo. Kvietimai galioja 7 dienas.
+
+## Vis dar nepavyksta {#still-stuck}
+
+Atidarykite užklausą palaikymo mygtuku su ekrano nuotrauka arba rašykite support@uavmatrix.com. Nurodykite drono pavadinimą ir įrenginio ID (jo drono puslapyje). UAVcast-Pro žurnalų paketą (ZIP) el. paštu išsiųskite support@uavmatrix.com su užklausos numeriu, nes užklausoms priimami tik paveikslėliai. Žr. [Palaikymas ir FleetBot](./support.mdx) ir [Surinkite žurnalus](../troubleshooting/collect-logs.mdx).

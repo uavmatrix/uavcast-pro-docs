@@ -1,0 +1,56 @@
+---
+title: "Mikä on UAVcast-Pro? 4G/LTE-dronetelemetria ja video"
+description: "UAVcast-Pro muuttaa Raspberry Pi:n tai Linux-aputietokoneen 4G/LTE-yhteydeksi MAVLink-telemetrialle ja H.264-videolle. Katso, miten se toimii Fleet Managerin kanssa."
+sidebar_position: 1
+sidebar_label: "Yleiskatsaus"
+---
+
+# Mikä on UAVcast-Pro?
+
+UAVcast-Pro on ohjelmisto dronen aputietokoneelle, yleensä Raspberry Pi:lle. Se lukee MAVLink-tietoa mistä tahansa MAVLink-lentokontrollerista (ArduPilot tai PX4), striimaa H.264-videota yhdestä tai kahdesta kamerasta ja lähettää molemmat maa-asemallesi Wi-Fi-, Ethernet- tai 4G/LTE-modeemin kautta. Asetat ja valvot sitä dronella olevasta verkkokäyttöliittymästä.
+
+UAVmatrix Fleet Manager on siihen kuuluva pilvikojelauta. Kun paritat UAVcast-Pro:lla varustetun dronen Fleet Managerin kanssa, näet koko laivaston yhdellä kartalla, avaat etäterminaalin, suunnittelet tehtäviä ja ohjaat videon ja telemetrian maa-asemille ilman porttiohjausta. Fleet Manager kuuluu jokaiseen UAVcast-Pro-lisenssiin.
+
+## Miten osat kytkeytyvät yhteen {#how-the-pieces-connect}
+
+```text
+ Lentokontrolleri ──USB/UART──►  Aputietokone, jossa UAVcast-Pro toimii
+ (ArduPilot, PX4)                  │  MAVLink-reititin, kameran palvelin, modeemi,
+ Kamera(t) ──CSI/USB────────────►  │  VPN, NTRIP-asiakas, tallennin, verkkokäyttöliittymä
+                                   │
+                                   ├── UDP 14550 (telemetria) ─┐
+                                   ├── UDP 5600  (video)      ─┼─► Mission Planner / QGroundControl
+                                   │                          │   LAN-verkon, VPN:n tai 4G:n yli
+                                   └── MQTT/TLS 8883 ─────────┴─► Fleet Manager (valinnainen)
+```
+
+- **Dronella**: UAVcast-Pro hallitsee lentokontrollerin sarjaporttia ja välittää MAVLinkin jokaiselle lisäämällesi maa-asemalle. Kameran palvelin koodaa H.264:n ja lähettää sen RTP-muodossa UDP:llä samoille maa-asemille. Mikään ei kuuntele saapuvia telemetriayhteyksiä, ellet lisää sellaista.
+- **Dronen ja maan välillä**: paikallisverkossa maa-aseman oma IP-osoite riittää. 4G-yhteydellä dronella ei ole julkista osoitetta, joten laitat molemmat päät VPN:ään. [Fleet Manager VPN](../uavcast-pro/connectivity/vpn.mdx), joka kuuluu jokaiseen lisenssiin, hoitaa tämän puolestasi. UAVcast-Pro voi myös liittyä omaan Tailscale- tai ZeroTier-verkkoosi.
+- **Pilvessä**: paritettuna drone pitää yllä ulospäin suuntautuvaa, varmennettua MQTT-yhteyttä Fleet Manageriin. Katso [Parita drone Fleet Manageriin](../uavcast-pro/fleet-pairing.mdx).
+
+## Mitä kaikkea voit tehdä {#what-you-can-do-with-it}
+
+| Alue | Mitä se tekee | Sivu |
+|---|---|---|
+| Telemetria | Tunnistaa lentokontrollerin portin ja siirtonopeuden automaattisesti, reitittää MAVLinkin mihin tahansa määrään maa-asemia ja valinnaisesti vain luku -kohteisiin | [Lentokontrolleri](../uavcast-pro/flight-controller/index.mdx), [Maa-asemat](../uavcast-pro/ground-stations/index.mdx) |
+| Video | Raspberry Pi:n CSI- ja USB-kamerat, kaksi kameraa RC-vaihdolla tai kaksoisvirralla, ääni, mukautetut GStreamer-putket | [Kamera ja video](../uavcast-pro/camera/index.mdx) |
+| Tallennus | Tallentaa jokaisen lennon videon ja telemetrian dronelle, ja mukana on lennon tarkastelun toistin | [Tallenteet](../uavcast-pro/camera/recordings.mdx) |
+| Lentokartta | Live-kartta, ohjaamon HUD, armaus ja disarmaus, RTL ja Loiter, tehtävien suunnittelu, MAVLink-tarkastelu, lokien analyysi | [Lentokartta](../uavcast-pro/flight-map/index.mdx) |
+| Yhteydet | 4G/LTE-modeemit automaattisella APN:llä, Fleet Managerin VPN tai oma Tailscale- tai ZeroTier-verkko, dynaaminen DNS, Wi-Fi- ja modeemin prioriteetti | [Yhteydet](/uavcast-pro/connectivity/) |
+| RTK | NTRIP-asiakas, joka lähettää RTCM3-korjaukset lentokontrollerille | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
+| Omat tiedot | Yhdistää anturit ja skriptit MAVLinkiin ja piirtää niistä kaaviot | [Injektorit](../uavcast-pro/flight-controller/injectors.mdx), [Datavirrat](../uavcast-pro/data-streams.mdx) |
+
+## Mitä tarvitset {#what-you-need}
+
+- 64-bittinen Linux-aputietokone (arm64 tai amd64). Yleisin valinta on Raspberry Pi 3, 4, 5 tai Zero 2 W. Myös x86-mini-PC:t toimivat, ja NVIDIA Jetson, Orange Pi ja muut arm64-kortit UAVcast-Pro 6.5.3:sta alkaen. Katso [Laitevaatimukset](./hardware-requirements.mdx).
+- MAVLink-lentokontrolleri: ArduPilot tai PX4. Lentotilapainikkeet noudattavat ArduPilotin tilanimiä.
+- UAVcast-Pro-lisenssi [UAVmatrix-kaupasta](https://uavmatrix.com/products/). Katso [Lisensointi ja aktivointi](./license-activation.mdx).
+- Lennoille Wi-Fi-kantaman ulkopuolelle: 4G/LTE-modeemi ja datapaketillinen SIM-kortti.
+
+## Seuraavaksi {#next-steps}
+
+<CardGrid>
+  <Card href="/get-started/quick-start/" title="Pikaopas" description="Uudesta Raspberry Pi:stä telemetriaan ja videoon Mission Plannerissa tai QGroundControlissa." />
+  <Card href="/get-started/installation/" title="Asenna UAVcast-Pro" description="Yksi komento Raspberry Pi OS:ään, Debianiin tai Ubuntuun (arm64 ja amd64)." />
+  <Card href="/get-started/license-activation/" title="Aktivoi lisenssi" description="Aktivoi laitteella, tarkista laitepaikat ja siirrä lisenssi uuteen laitteistoon." />
+</CardGrid>

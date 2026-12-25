@@ -1,0 +1,65 @@
+---
+title: "UAVcast-Pro auf die neueste Version aktualisieren"
+description: "UAVcast-Pro über die Weboberfläche oder die Kommandozeile aktualisieren, eine ältere Version installieren und was mit Einstellungen, Server-Port und Aufnahmen passiert."
+sidebar_position: 6
+sidebar_label: "Aktualisieren"
+---
+
+# UAVcast-Pro auf die neueste Version aktualisieren
+
+Sie aktualisieren UAVcast-Pro in der Weboberfläche unter **Anwendung → Anwendung aktualisieren** oder indem Sie das Installationsprogramm per SSH erneut ausführen. Beide Wege behalten Ihre Einstellungen, Benutzer, Lizenz und Aufnahmen. Die Drohne braucht Internetzugang, und Sie müssen nach dem Update neu starten.
+
+:::warning Nie vor einem Flug aktualisieren
+Ein Update beendet alle Dienste von UAVcast-Pro, einschließlich Telemetrie und Video, und erfordert einen Neustart. Aktualisieren Sie am Boden, bei unscharf geschalteten Motoren.
+:::
+
+## Über die Weboberfläche aktualisieren {#update-from-the-web-interface}
+
+<Steps>
+
+1. Gehen Sie zu **Anwendung**. Die Karte **Anwendung aktualisieren** zeigt **Aktuelle Version** und **Neueste Version**. Ein grünes Banner *Neue Version … verfügbar* erscheint, wenn es eine neuere Version gibt.
+2. Lassen Sie **Version für das Update auswählen** auf der neuesten Version oder wählen Sie eine andere.
+3. Wählen Sie **Auf … aktualisieren** (oder **Jetzt aktualisieren**). **Fortschritt** zeigt die Schritte für Download und Installation. Das dauert einige Minuten, auf einem Pi Zero 2 W oder Pi 3 länger.
+4. Erscheint das Banner **Neustart ausstehend**, wählen Sie **Jetzt neu starten**. Die Drohne startet neu.
+5. Öffnen Sie die Weboberfläche erneut und prüfen Sie **Aktuelle Version**.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/application--update-available" alt="Karte Anwendung aktualisieren mit aktueller und neuester Version, einem Banner für eine neue Version und der Schaltfläche Aktualisieren" caption="Anwendung → Anwendung aktualisieren, wenn eine neuere Version verfügbar ist." />
+
+## Über die Kommandozeile aktualisieren {#update-from-the-command-line}
+
+Führen Sie das Installationsprogramm erneut aus. Es ersetzt die Programmdateien und behält die Datenbank:
+
+```bash title="Auf der Drohne"
+curl -fsSL https://install.uavmatrix.com | sudo bash
+sudo reboot
+```
+
+Um eine bestimmte Version zu installieren, listen Sie zuerst die Versionen auf (ohne Root-Rechte). Installieren Sie dann eine davon mit `-b`:
+
+```bash title="Auf der Drohne"
+# Verfügbare Versionen für dieses Gerät auflisten
+curl -fsSL https://install.uavmatrix.com | bash -s -- -l
+
+# Eine bestimmte Version installieren
+curl -fsSL https://install.uavmatrix.com | sudo bash -s -- -b 6.5.1
+```
+
+## Zu einer älteren Version zurückkehren {#go-back-to-an-older-version}
+
+Wählen Sie die ältere Version unter **Version für das Update auswählen** und aktualisieren Sie wie gewohnt. Alternativ nutzen Sie `-b` in der Kommandozeile. Einstellungen aus einer neueren Version gibt es in der älteren möglicherweise nicht.
+
+## Was ein Update behält und ersetzt {#what-an-update-keeps-and-replaces}
+
+| Bleibt erhalten | Wird ersetzt |
+|---|---|
+| Einstellungsdatenbank (`/opt/uavcast-pro/uavcast.db`): Bodenstationen, Kamera, Modem, VPN, Benutzer, Lizenz | Programmdateien in `/opt/uavcast-pro` (`build`, `dist`, `factory`, `install`) |
+| Aufnahmen und Telemetrieprotokolle | systemd-Dienstdateien |
+| Mitgliedschaft bei ZeroTier und Tailscale | Systempakete, von denen UAVcast-Pro abhängt (aktualisiert durch apt) |
+
+Ab UAVcast-Pro 6.5.3 bleibt ein auf der Seite Anwendung gesetzter eigener **Serverport** beim Update erhalten. Ältere Versionen setzen ihn auf 80 zurück. Öffnen Sie nach einem Update von einer dieser Versionen die Weboberfläche auf Port 80 und speichern Sie Ihren Port erneut.
+
+## Änderungen nachlesen {#see-what-changed}
+
+Jede Version ist mit ihren Änderungen im [Änderungsprotokoll](../reference/changelog.mdx) aufgeführt. Lesen Sie es, bevor Sie eine Drohne aktualisieren, die im Einsatz fliegt.

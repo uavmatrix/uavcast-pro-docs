@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Kupi UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Pogledajte pakete i cene"
+  },
+  "buy.boxAria": {
+    "message": "Kupi licencu za UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager je uključen u licencu za UAVcast-Pro. Svaki dron koji uparite zahteva svoju licencu."
+  },
+  "buy.activateText": {
+    "message": "Za aktivaciju drona potrebna vam je licenca za UAVcast-Pro. Kupite je u UAVmatrix prodavnici."
+  },
+  "doc.aiPrompt": {
+    "message": "Pročitajte {url} i pomozite mi s tim. Koristim {product}."
+  },
+  "doc.readingTime": {
+    "message": "{n} min čitanja"
+  },
+  "doc.copyPageTitle": {
+    "message": "Kopirajte ovu stranicu u Markdown formatu, za beleške ili AI asistenta"
+  },
+  "doc.copied": {
+    "message": "Kopirano"
+  },
+  "doc.copyFailed": {
+    "message": "Kopiranje nije uspelo"
+  },
+  "doc.copyPage": {
+    "message": "Kopiraj stranicu"
+  },
+  "doc.pageActions": {
+    "message": "Još radnji za stranicu: kopiranje, otvaranje u AI asistentu, prikaz kao Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Kopiraj stranicu kao Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Za beleške ili bilo kog AI asistenta"
+  },
+  "doc.openChatGPT": {
+    "message": "Otvori u ChatGPT-u"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Pitajte ChatGPT o ovoj stranici"
+  },
+  "doc.openClaude": {
+    "message": "Otvori u Claude-u"
+  },
+  "doc.openClaudeSub": {
+    "message": "Pitajte Claude o ovoj stranici"
+  },
+  "doc.viewMarkdown": {
+    "message": "Prikaži kao Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Verzija ove stranice u običnom tekstu"
+  },
+  "doc.edit": {
+    "message": "Izmeni"
+  },
+  "feedback.question": {
+    "message": "Da li vam je ova stranica bila korisna?"
+  },
+  "feedback.yes": {
+    "message": "Da"
+  },
+  "feedback.no": {
+    "message": "Ne"
+  },
+  "feedback.thanks": {
+    "message": "Hvala što ste nam javili."
+  },
+  "feedback.what": {
+    "message": "Šta nedostaje ili nije tačno? Čitamo svaku prijavu."
+  },
+  "feedback.placeholder": {
+    "message": "Na primer: podešavanje se u mojoj verziji zove drugačije"
+  },
+  "feedback.send": {
+    "message": "Pošalji povratnu informaciju"
+  },
+  "feedback.or": {
+    "message": "ili"
+  },
+  "feedback.issue": {
+    "message": "otvorite prijavu na GitHub-u"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "pošaljite e-poruku podršci"
+  },
+  "install.copied": {
+    "message": "Kopirano"
+  },
+  "install.copyAria": {
+    "message": "Kopiraj komandu za instalaciju"
+  },
+  "install.copy": {
+    "message": "Kopiraj"
+  },
+  "install.oneCommand": {
+    "message": "Instalacija jednom komandom"
+  },
+  "install.docNote": {
+    "message": "Pokrenite je na prateći računar (64-bitni Raspberry Pi OS, Debian ili Ubuntu, sa internet vezom). Koraci ispod objašnjavaju šta radi i kako da pripremite uređaj."
+  },
+  "install.heroLabel": {
+    "message": "Instalirajte UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Drugi načini i zahtevi"
+  },
+  "q.mp": {
+    "message": "Video u Mission Planner-u"
+  },
+  "q.qgc": {
+    "message": "Video u QGroundControl-u"
+  },
+  "q.gstWin": {
+    "message": "GStreamer na Windows-u"
+  },
+  "q.pairing": {
+    "message": "Kod za uparivanje"
+  },
+  "q.apn": {
+    "message": "APN podešavanja"
+  },
+  "q.heartbeat": {
+    "message": "Nema MAVLink heartbeat-a"
+  },
+  "goal.first.tag": {
+    "message": "Počnite ovde"
+  },
+  "goal.first.title": {
+    "message": "Podešavam prvi dron"
+  },
+  "goal.first.body": {
+    "message": "Instalirajte UAVcast-Pro na prateći računar, povežite kontroler leta i dobijte video uživo u zemaljskoj stanici."
+  },
+  "goal.first.quick": {
+    "message": "Brzi početak"
+  },
+  "goal.first.mp": {
+    "message": "Video u Mission Planner-u"
+  },
+  "goal.first.qgc": {
+    "message": "Video u QGroundControl-u"
+  },
+  "goal.first.gcs": {
+    "message": "Dodajte zemaljsku stanicu"
+  },
+  "goal.first.license": {
+    "message": "Aktivirajte licencu"
+  },
+  "goal.first.hw": {
+    "message": "Zahtevi za hardver"
+  },
+  "goal.fleet.tag": {
+    "message": "Vlasnici i administratori"
+  },
+  "goal.fleet.title": {
+    "message": "Upravljam flotom"
+  },
+  "goal.fleet.body": {
+    "message": "Povežite drone, zemaljske stanice i licence u jednu organizaciju, pratite svaki let na mapi uživo i dajte timu pravi pristup."
+  },
+  "goal.fleet.org": {
+    "message": "Napravite organizaciju"
+  },
+  "goal.fleet.pair": {
+    "message": "Uparite dron kodom"
+  },
+  "goal.fleet.team": {
+    "message": "Uloge Vlasnik, Administrator i Posmatrač"
+  },
+  "goal.fleet.overview": {
+    "message": "Pregled Fleet Manager-a"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Povezujem se preko API-ja"
+  },
+  "goal.api.body": {
+    "message": "Šaljite sopstvene vrednosti senzora u MAVLink tok, primajte video u sopstvenom softveru i prosleđujte telemetriju drugim alatima."
+  },
+  "goal.api.injectors": {
+    "message": "Injektori telemetrije (HTTP, UDP, serijski)"
+  },
+  "goal.api.video": {
+    "message": "Primite video preko GStreamer-a na Windows-u"
+  },
+  "goal.api.ports": {
+    "message": "Portovi i protokoli"
+  },
+  "goal.api.streams": {
+    "message": "Kontrolne table tokova podataka"
+  },
+  "goal.broken.tag": {
+    "message": "Počnite od simptoma"
+  },
+  "goal.broken.title": {
+    "message": "Nešto ne radi"
+  },
+  "goal.broken.body": {
+    "message": "Svako rešenje navodi provere redom kojim se rešava većina slučajeva, uz tačno podešavanje koje treba pogledati."
+  },
+  "goal.broken.video": {
+    "message": "Nema videa u zemaljskoj stanici"
+  },
+  "goal.broken.hb": {
+    "message": "Nema MAVLink heartbeat-a"
+  },
+  "goal.broken.logs": {
+    "message": "Prikupite zapise za podršku"
+  },
+  "goal.broken.all": {
+    "message": "Sva rešavanja problema"
+  },
+  "feat.video": {
+    "message": "Video prenos"
+  },
+  "feat.video.desc": {
+    "message": "H.264 preko UDP-a, dve kamere, snimanje"
+  },
+  "feat.gcs": {
+    "message": "Telemetrija i GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl i ostali"
+  },
+  "feat.modem": {
+    "message": "Mobilni modemi"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink i stick modemi, automatski APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Dođite do drona bez prosleđivanja portova"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Pozicioniranje na centimetar preko mobilne veze"
+  },
+  "feat.inj": {
+    "message": "Injektori"
+  },
+  "feat.inj.desc": {
+    "message": "Vaši senzori kao izvorne MAVLink vrednosti"
+  },
+  "pl.u.install": {
+    "message": "Instalacija"
+  },
+  "pl.u.camera": {
+    "message": "Video prenos"
+  },
+  "pl.u.modem": {
+    "message": "Mobilni modemi"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Podesite organizaciju"
+  },
+  "pl.f.pair": {
+    "message": "Uparite prvi UAV"
+  },
+  "pl.f.map": {
+    "message": "Mapa uživo i telemetrija"
+  },
+  "pl.f.team": {
+    "message": "Članovi i uloge"
+  },
+  "start.quick.meta": {
+    "message": "Vodič · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Brzi početak"
+  },
+  "start.quick.desc": {
+    "message": "Od prazne SD kartice do videa i telemetrije uživo u zemaljskoj stanici."
+  },
+  "start.quick.step0": {
+    "message": "Upišite 64-bitni OS"
+  },
+  "start.quick.step1": {
+    "message": "Pokrenite instalater"
+  },
+  "start.quick.step2": {
+    "message": "Povežite kontroler leta"
+  },
+  "start.quick.step3": {
+    "message": "Dodajte zemaljsku stanicu"
+  },
+  "start.hw.meta": {
+    "message": "Referenca"
+  },
+  "start.hw.title": {
+    "message": "Zahtevi za hardver"
+  },
+  "start.hw.desc": {
+    "message": "Prateći računari, kontroleri leta, kamere i modemi. Proverite ovo pre kupovine delova."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Bilo koji Linux računar arm64 ili amd64"
+  },
+  "start.hw.b2": {
+    "message": "Bilo koji MAVLink kontroler leta (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB i HiLink LTE modemi"
+  },
+  "start.license.meta": {
+    "message": "Licenciranje"
+  },
+  "start.license.title": {
+    "message": "Aktivirajte licencu"
+  },
+  "start.license.desc": {
+    "message": "Aktivirajte ključ na uređaju, prebacite ga na novi hardver i saznajte kako rade mesta za uređaje."
+  },
+  "start.license.step0": {
+    "message": "Kupite ključ u UAVmatrix prodavnici"
+  },
+  "start.license.step1": {
+    "message": "Otvorite Aplikacija › Upravljanje licencama"
+  },
+  "start.license.step2": {
+    "message": "Unesite ključ dok ste na mreži"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetrija i video"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetrija na UDP 14550 i GStreamer izvor videa za HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetrija i video"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetrija i H.264 video na UDP 5600, na računaru i Androidu."
+  },
+  "pop.gstwin": {
+    "message": "Primite video preko GStreamer-a na Windows-u"
+  },
+  "pop.gstwin.desc": {
+    "message": "Instalirajte odgovarajuću verziju GStreamer-a i pustite tok sa drona."
+  },
+  "pop.4g": {
+    "message": "Letite van vidokruga preko 4G-a"
+  },
+  "pop.4g.desc": {
+    "message": "Modem, Fleet Manager VPN, telemetrija i video do QGroundControl-a ili Mission Planner-a."
+  },
+  "pop.pair": {
+    "message": "Uparite dron sa Fleet Manager-om"
+  },
+  "pop.pair.desc": {
+    "message": "Unesite 8-cifreni kod koji UAVcast-Pro prikazuje, u Fleet Manager."
+  },
+  "pop.modem": {
+    "message": "Podesite mobilni modem"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink ili stick modem, APN i automatsko povezivanje."
+  },
+  "pop.gcs": {
+    "message": "Povežite Mission Planner ili QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetrija na UDP 14550 i video na UDP 5600 do svake zemaljske stanice."
+  },
+  "pop.rtk": {
+    "message": "RTK preko 4G-a sa NTRIP kasterom"
+  },
+  "pop.rtk.desc": {
+    "message": "RTCM3 korekcije od kastera do kontrolera leta za RTK fiksirano."
+  },
+  "pop.bind": {
+    "message": "Dodele strimova i dodela portova"
+  },
+  "pop.bind.desc": {
+    "message": "Kako više dronova deli jednu zemaljsku stanicu."
+  },
+  "pop.rec": {
+    "message": "Snimajte letove i pregledajte ih"
+  },
+  "pop.rec.desc": {
+    "message": "Video i telemetrija sa drona, reprodukovani na jednoj vremenskoj liniji."
+  },
+  "pop.ts": {
+    "message": "Daljinski pristup preko Tailscale-a"
+  },
+  "pop.ts.desc": {
+    "message": "Dođite do drona na svojoj tailnet mreži preko LTE-a, bez prosleđivanja portova."
+  },
+  "pop.multi": {
+    "message": "Prenos na više zemaljskih stanica"
+  },
+  "pop.multi.desc": {
+    "message": "Pilot, operater tereta i posmatrači na jednom dronu."
+  },
+  "pop.onboard": {
+    "message": "Uvođenje flote u Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Licence, imenovanje, uparivanje, VPN i dodele strimova za više dronova."
+  },
+  "ts.video": {
+    "message": "Nema videa u QGroundControl-u ili Mission Planner-u"
+  },
+  "ts.hb": {
+    "message": "Nema MAVLink heartbeat-a sa kontrolera leta"
+  },
+  "ts.telemetry": {
+    "message": "Nema telemetrije u zemaljskoj stanici"
+  },
+  "ts.license": {
+    "message": "Licencni ključ se ne aktivira"
+  },
+  "ts.modem": {
+    "message": "Modem se povezuje, ali nema interneta"
+  },
+  "ts.web": {
+    "message": "Veb-interfejs se ne otvara"
+  },
+  "ts.offline": {
+    "message": "Dron je Van mreže u Fleet Manager-u"
+  },
+  "ts.power": {
+    "message": "Nizak napon i ograničenje snage"
+  },
+  "recent.2026-11-24": {
+    "message": "Licence kupljene sa drugom adresom e-pošte mogu se povezati sa vašim nalogom."
+  },
+  "recent.2026-11-21": {
+    "message": "Ispravke za kameru: više nema „Insufficient permissions“, a video nastavlja da radi kad je pregled uživo isključen."
+  },
+  "recent.2026-11-16": {
+    "message": "Snimanje kamere, upravljanje skladištem i plejer za pregled leta."
+  },
+  "recent.2026-11-09": {
+    "message": "Zvuk kamere preko Opus-a i brži oporavak NTRIP/RTK veze nakon prekida."
+  },
+  "area.getStarted": {
+    "message": "Počnite"
+  },
+  "area.getStarted.blurb": {
+    "message": "Instalirajte, aktivirajte i poletite prvi put"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Softver za prateći računar drona"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Dronovi, zemaljske stanice i ljudi na jednom mestu"
+  },
+  "area.guides": {
+    "message": "Vodiči"
+  },
+  "area.guides.blurb": {
+    "message": "Vodiči za pojedine zadatke"
+  },
+  "area.troubleshooting": {
+    "message": "Rešavanje problema"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Počnite od simptoma"
+  },
+  "area.reference": {
+    "message": "Referenca"
+  },
+  "area.reference.blurb": {
+    "message": "Portovi, podešavanja, podržani hardver"
+  },
+  "nav.getStarted": {
+    "message": "Počnite"
+  },
+  "nav.guides": {
+    "message": "Vodiči"
+  },
+  "nav.troubleshooting": {
+    "message": "Rešavanje problema"
+  },
+  "nav.reference": {
+    "message": "Referenca"
+  },
+  "nav.changelog": {
+    "message": "Istorija izmena"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Softver za prateći računar drona"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Dronovi, licence i ljudi na jednom mestu"
+  },
+  "product.all": {
+    "message": "Sva dokumentacija"
+  },
+  "product.all.sub": {
+    "message": "Početna stranica, vodiči i referenca"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Besplatna zemaljska stanica za Windows, macOS i Linux"
+  },
+  "product.fleetApp": {
+    "message": "Otvorite Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Prijavite se u svoju organizaciju"
+  },
+  "buy.license": {
+    "message": "Kupite licencu"
+  },
+  "home.mavcraft.download": {
+    "message": "Preuzmite za Windows, macOS i Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "Uporedite sa Mission Planner-om"
+  },
+  "home.mavcraft.source": {
+    "message": "Izvorni kod na GitHub-u"
+  },
+  "home.chip": {
+    "message": "UAVmatrix dokumentacija · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Podesite, letite i upravljajte."
+  },
+  "home.titleLine2": {
+    "message": "Brzo pronađite odgovor."
+  },
+  "home.subApps": {
+    "message": "Vodiči i referenca za svaku UAVmatrix aplikaciju, od prvog pokretanja do flote koja prenosi video i telemetriju uživo preko 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Pretražite vodiče, podešavanja i poruke o greškama"
+  },
+  "home.popular": {
+    "message": "Popularno:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Na dronu"
+  },
+  "home.uavcast.short": {
+    "message": "4G/5G veza, dve kamere uživo i MAVLink telemetrija sa Raspberry Pi-ja ili Jetson-a na dronu."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "Mapa leta UAVcast-Pro sa dve kamere uživo"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Na vašem računaru"
+  },
+  "home.mavcraft.free": {
+    "message": "Besplatno · otvoreni kod"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alfa"
+  },
+  "home.mavcraft.short": {
+    "message": "Savremena zemaljska stanica za ArduPilot i PX4 dronove. Povezuje se direktno na UAVcast-Pro, bez podešavanja VPN-a."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS povezan sa UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "U pregledaču"
+  },
+  "home.fleet.short": {
+    "message": "Dronovi, zemaljske stanice i ljudi u jednoj organizaciji, sa svakim letom na mapi uživo."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Mapa uživo u Fleet Manager-u"
+  },
+  "home.goals.kicker": {
+    "message": "Počnite sa svojim ciljem"
+  },
+  "home.goals.title": {
+    "message": "Izaberite put koji odgovara onome što radite"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Pregledajte po funkcijama"
+  },
+  "home.start.kicker": {
+    "message": "Počnite ovde"
+  },
+  "home.start.title": {
+    "message": "Prvi put sa UAVcast-Pro?"
+  },
+  "home.popular.kicker": {
+    "message": "Popularni članci"
+  },
+  "home.popular.filter": {
+    "message": "Filtriraj članke"
+  },
+  "home.popular.all": {
+    "message": "Sve"
+  },
+  "home.popular.allGuides": {
+    "message": "Svi vodiči"
+  },
+  "home.trouble.title": {
+    "message": "Nešto ne radi?"
+  },
+  "home.trouble.all": {
+    "message": "Sva rešenja"
+  },
+  "home.trouble.foot": {
+    "message": "Javljate se podršci? Priložite arhivu zapisa iz {path} u UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "Aplikacija › Beleženje"
+  },
+  "home.trouble.how": {
+    "message": "Kako"
+  },
+  "home.copy": {
+    "message": "Kopiraj {value}"
+  },
+  "home.support.kicker": {
+    "message": "Kontaktirajte podršku"
+  },
+  "home.support.title": {
+    "message": "I dalje ne ide? Razgovarajte sa ljudima koji ga prave."
+  },
+  "home.support.body": {
+    "message": "Podršku pružaju programeri UAVcast-Pro. Navedite verziju UAVcast-Pro i arhivu zapisa, pa vam obično možemo odgovoriti u jednoj poruci."
+  },
+  "home.support.email": {
+    "message": "E-pošta"
+  },
+  "home.support.emailBody": {
+    "message": "Licenca, instalacija i problemi u letu. Priložite svoje zapise."
+  },
+  "home.support.discord": {
+    "message": "Discord zajednica"
+  },
+  "home.support.discordBody": {
+    "message": "Pitajte druge pilote, delite podešavanja i prvi saznajte vesti o izdanjima."
+  },
+  "home.support.join": {
+    "message": "Pridružite se serveru"
+  },
+  "home.support.fm": {
+    "message": "U Fleet Manager-u"
+  },
+  "home.support.fmBody": {
+    "message": "Vlasnici i administratori dobijaju pomoć od FleetBot-a i tiketa podrške unutar aplikacije."
+  },
+  "home.support.fmLink": {
+    "message": "Podrška za Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Nedavne izmene"
+  },
+  "home.recent.all": {
+    "message": "Potpuna istorija izmena"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix dokumentacija: UAVcast-Pro, MavCraft GCS i Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Instalirajte UAVcast-Pro, prenosite video drona i MAVLink telemetriju preko 4G/LTE-a do Mission Planner-a ili QGroundControl-a i upravljajte flotom pomoću UAVmatrix Fleet Manager-a."
+  },
+  "searchPage.title": {
+    "message": "Pretraga dokumentacije"
+  },
+  "search.placeholder": {
+    "message": "Pretražite vodiče, podešavanja i poruke o greškama"
+  },
+  "search.dialog": {
+    "message": "Pretraga dokumentacije"
+  },
+  "search.all": {
+    "message": "Sve"
+  },
+  "search.noIndex": {
+    "message": "Indeks pretrage pravi produkciona verzija. Pokrenite npm run build, pa npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} rezultata za „{q}“"
+  },
+  "searchPage.metaTitle": {
+    "message": "Pretraga"
+  },
+  "searchPage.metaDescription": {
+    "message": "Pretražite UAVmatrix dokumentaciju."
+  },
+  "home.schematic": {
+    "message": "Tok podataka: UAVcast-Pro na prateći računar šalje status Fleet Manager-u preko MQTT-a sa TLS-om na portu 8883, a video i MAVLink telemetriju zemaljskoj stanici na UDP portovima 5600 i 14550, direktno ili preko WireGuard VPN-a."
+  },
+  "home.schematic.aircraft": {
+    "message": "LETELICA"
+  },
+  "home.schematic.companion": {
+    "message": "Prateći računar"
+  },
+  "home.schematic.modem": {
+    "message": "LTE modem · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "OBLAK"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Status, pozicija, licence"
+  },
+  "home.schematic.ground": {
+    "message": "ZEMLJA"
+  },
+  "home.schematic.gcs": {
+    "message": "Zemaljska stanica"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Direktno ili preko WireGuard VPN-a"
+  },
+  "home.schematic.link": {
+    "message": "VEZA · MOBILNA MREŽA / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Temp."
+  },
+  "home.mini.uplink": {
+    "message": "Uplink · poslednjih 60 s"
+  },
+  "home.mini.armed": {
+    "message": "ARMOVANO"
+  },
+  "home.mini.online": {
+    "message": "NA MREŽI"
+  },
+  "home.mini.ago": {
+    "message": "pre 4 h"
+  },
+  "search.other": {
+    "message": "Ostalo"
+  },
+  "search.close": {
+    "message": "Zatvori pretragu"
+  },
+  "search.scope": {
+    "message": "Ograniči rezultate na"
+  },
+  "search.recent": {
+    "message": "Nedavno"
+  },
+  "search.try": {
+    "message": "Probajte"
+  },
+  "search.none": {
+    "message": "Nema rezultata za „{q}“."
+  },
+  "search.noneHint": {
+    "message": "Probajte naziv podešavanja ili tačnu poruku o grešci, ili pitajte na Discord-u."
+  },
+  "search.loading": {
+    "message": "Učitavanje indeksa pretrage…"
+  },
+  "search.navigate": {
+    "message": "za kretanje"
+  },
+  "search.open": {
+    "message": "za otvaranje"
+  },
+  "search.toClose": {
+    "message": "za zatvaranje"
+  },
+  "search.offline": {
+    "message": "indeks van mreže"
+  },
+  "shot.close": {
+    "message": "Zatvori"
+  },
+  "shot.placeholder": {
+    "message": "Mesto za snimak ekrana: {id}"
+  },
+  "shot.soon": {
+    "message": "Snimak ekrana uskoro"
+  },
+  "shot.enlarge": {
+    "message": "Uvećaj snimak ekrana: {alt}"
+  },
+  "symptom.check": {
+    "message": "Provera {n}"
+  },
+  "symptom.step": {
+    "message": "Korak {n}"
+  },
+  "symptom.go": {
+    "message": "Idi"
+  },
+  "symptom.see": {
+    "message": "Šta vidite"
+  },
+  "symptom.cause": {
+    "message": "Verovatan uzrok"
+  },
+  "symptom.start": {
+    "message": "Počnite na"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Ilustracija Mission Planner-a: u gornjem desnom uglu tip veze podešen na UDP i dugme Connect, zatim dijalog koji traži port za slušanje sa unetim 14550."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Ilustracija Mission Planner-a: meni desnim klikom na HUD sa istaknutom stavkom Video i podstavkom Set GStreamer Source."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Ilustracija podešavanja aplikacije QGroundControl: stranica Video sa izvorom UDP h.264 Video Stream, UDP adresom 0.0.0.0:5600 i režimom niskog kašnjenja (Low Latency Mode)."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Ilustracija YouTube Studio: 1 dugme Create u gornjem desnom uglu sa stavkom Go live u meniju, 2 Stream u meniju levo, 3 polje Stream key sa dugmetom Copy pored njega."
+  },
+  "sketch.tag": {
+    "message": "Ilustracija"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft na GitHub-u"
+  },
+  "footer.store": {
+    "message": "UAVmatrix prodavnica"
+  },
+  "footer.install": {
+    "message": "Instalirajte UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Brzi početak"
+  },
+  "footer.guides": {
+    "message": "Vodiči"
+  },
+  "footer.troubleshooting": {
+    "message": "Rešavanje problema"
+  },
+  "footer.reference": {
+    "message": "Referenca"
+  },
+  "footer.changelog": {
+    "message": "Istorija izmena"
+  },
+  "footer.contact": {
+    "message": "Kontaktirajte podršku"
+  },
+  "nav.brandDocs": {
+    "message": "Dokumentacija"
+  },
+  "footer.taglineApps": {
+    "message": "Povezivanje dronova za profesionalne operatere: UAVcast-Pro na dronu, MavCraft GCS na vašem računaru i Fleet Manager u pregledaču."
+  },
+  "footer.products": {
+    "message": "Proizvodi"
+  },
+  "footer.resources": {
+    "message": "Resursi"
+  },
+  "footer.community": {
+    "message": "Zajednica"
+  },
+  "footer.language": {
+    "message": "Jezik"
+  },
+  "nav.languageSoon": {
+    "message": "Uskoro"
+  },
+  "footer.privacy": {
+    "message": "Privatnost"
+  },
+  "footer.terms": {
+    "message": "Uslovi"
+  },
+  "footer.source": {
+    "message": "Izvorni kod dokumentacije na GitHub-u"
+  },
+  "search.button": {
+    "message": "Pretražite dokumentaciju…"
+  },
+  "toc.feedback": {
+    "message": "Pošaljite povratnu informaciju"
+  },
+  "theme.common.editThisPage": {
+    "message": "Uredi ovu stranicu"
+  },
+  "toc.top": {
+    "message": "Na vrh"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Na ovoj stranici"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Kopirano"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Kopiraj kod u memoriju"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Kopiraj"
+  },
+  "codeblock.code": {
+    "message": "Kod"
+  },
+  "doc.lastUpdated": {
+    "message": "Poslednja izmena: {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Prijavite problem"
+  },
+  "nav.homeAria": {
+    "message": "Početna stranica UAVmatrix dokumentacije"
+  },
+  "product.menuLabel": {
+    "message": "Proizvodi"
+  },
+  "nav.language": {
+    "message": "Jezik"
+  },
+  "nav.theme": {
+    "message": "Prebacite između tamnog i svetlog režima"
+  },
+  "nav.openMenu": {
+    "message": "Otvorite navigaciju"
+  },
+  "nav.primary": {
+    "message": "Glavna"
+  },
+  "nav.installTitle": {
+    "message": "Instalirajte UAVcast-Pro: komanda za instalaciju u jednom redu"
+  },
+  "nav.install": {
+    "message": "Instaliraj"
+  },
+  "nav.buyTitle": {
+    "message": "Kupite UAVcast-Pro u UAVmatrix prodavnici"
+  },
+  "nav.buyNow": {
+    "message": "Kupi sada"
+  },
+  "nav.signIn": {
+    "message": "Prijavi se"
+  },
+  "notFound.kicker": {
+    "message": "Stranica nije pronađena"
+  },
+  "theme.NotFound.title": {
+    "message": "Stranica nije pronađena"
+  },
+  "theme.NotFound.p1": {
+    "message": "Traženi rezultat ne postoji."
+  },
+  "breadcrumbs.docs": {
+    "message": "Dokumentacija"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Bočna traka dokumentacije"
+  },
+  "sidebar.filter": {
+    "message": "Filtriraj stranice"
+  },
+  "sidebar.noMatch": {
+    "message": "Nema naslova stranica koji odgovaraju. Probajte pretragu (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Zatvorite navigaciju"
+  },
+  "drawer.areas": {
+    "message": "Dokumentacija"
+  },
+  "drawer.install": {
+    "message": "Instalirajte UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Vodič za instalaciju"
+  },
+  "drawer.buy": {
+    "message": "Licenca"
+  },
+  "drawer.mavcraft": {
+    "message": "Preuzmite MavCraft GCS besplatno"
+  },
+  "nav.openFleet": {
+    "message": "Otvorite Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Nazad na glavni meni"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Ova stranica je prestala da radi."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Idi gore"
+  },
+  "theme.blog.archive.title": {
+    "message": "Arhiva"
+  },
+  "theme.blog.archive.description": {
+    "message": "Arhiva"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Navigacija za stranice bloga"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Novi postovi"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Stari postovi"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Navigacija za stranice bloga"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Novi post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Stari post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Pogledaj sve oznake"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "sistemski režim"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "svetli režim"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "tamni režim"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Prebacite između tamnog i svetlog režima (trenutno {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Putanja stranice"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "stranice dokumenata"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Nazad"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Dalje"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Jedan dokument označen|{count} označenih dokumenata"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} označeni sa \"{tagName}\""
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Verzija: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Ovo je neobjavljena dokumentacija za verziju {siteTitle} {versionLabel}."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Ovo je dokumentacija za {siteTitle} {versionLabel}, koja se više ne održava"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Za najnoviju verziju dokumentacije pogledajte {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "Najnovija verzija"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Veza do {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " na {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " od {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Poslednja izmena {atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Verzije"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Oznake:"
+  },
+  "theme.admonition.caution": {
+    "message": "oprez"
+  },
+  "theme.admonition.danger": {
+    "message": "opasnost"
+  },
+  "theme.admonition.info": {
+    "message": "info"
+  },
+  "theme.admonition.note": {
+    "message": "napomena"
+  },
+  "theme.admonition.tip": {
+    "message": "savet"
+  },
+  "theme.admonition.warning": {
+    "message": "upozorenje"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Zatvori"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Nedavni postovi na blogu"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Proširi kategoriju bočne trake „{label}“"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Sakrij kategoriju bočne trake „{label}“"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(otvara se u novom prozoru)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Glavna"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Jezici"
+  },
+  "theme.NotFound.p2": {
+    "message": "Molimo vas da kontaktirate vlasnika sajta koji vas je uputio ovde i obavestite ga da je njihova veza netačna."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Pročitajte više"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Pročitajte više o: {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Jednominutno čitanje|{readingTime} minuta čitanja"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Uključi ili isključi prelom reda"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Početna stranica"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Sakrij bočnu listu"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Sakrij bočnu listu"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Prikaži ili sakrij navigaciju"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Proširite padajući meni"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Sakrijte padajući meni"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Proširi bočnu listu"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Proširi bočnu listu"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Jedan post|{count} postova"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} označeni sa \"{tagName}\""
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Autori"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Ovaj autor još nije objavio nijedan tekst."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Stranica nije na listi"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Ova stranica nije na listi. Pretraživači je neće indeksirati, a može joj pristupiti samo korisnik koji ima direktnu vezu."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Nacrt stranice"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Ova stranica je nacrt. Vidljiva je samo u razvojnom režimu i izostavlja se iz produkcione verzije."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 stavka|{count} stavki"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Pokušajte ponovo"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Pređi na glavni sadržaj"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Oznake"
+  },
+  "nav.languageLabel": {
+    "message": "Jezik · isti kao u aplikaciji UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "Prevodi su na putu. Korisnički interfejs proizvoda već je dostupan na svim ovim jezicima."
+  },
+  "nav.languageSearch": {
+    "message": "Pretraži jezike"
+  },
+  "nav.languageNone": {
+    "message": "Jezik nije pronađen"
+  }
+}

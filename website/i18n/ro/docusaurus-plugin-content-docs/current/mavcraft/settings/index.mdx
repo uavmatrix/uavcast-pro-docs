@@ -1,0 +1,94 @@
+---
+title: "Setările MavCraft GCS: fiecare panou și secțiune explicată"
+description: "Ce face fiecare panou de setări MavCraft GCS, cu un ghid cu imagini pentru fiecare secțiune: vehicul, ieșiri, pre-zbor, siguranță, mesaje și alerte, video, transmisie live, hartă și setările aplicației."
+sidebar_label: "Panourile de setări"
+---
+
+# Panourile de setări
+
+Setările se deschid în panouri. Panourile vehiculului stau în **marginea din dreapta** a vederii Zbor, cu o filă pentru fiecare panou. Panourile aplicației stau în **bara din stânga**. Fiecare setare este la cel mult trei clicuri distanță.
+
+![Panoul Vehicul deschis în dreapta vederii Zbor](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Transmisie live" description="Transmiteți pe YouTube, Twitch, Facebook sau un receptor SRT, pas cu pas." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Găsiți un flux, HUD-ul peste video, decodarea și înregistrările." />
+  <Card href="/mavcraft/settings/hud-output/" title="Ieșire HUD" description="Trimiteți video-ul cu HUD către OBS, VLC sau altă stație la sol." />
+  <Card href="/mavcraft/settings/vehicle/" title="Vehicul, Ieșiri și Pre-zbor" description="Armare, schimbare de mod, mutarea servo-urilor și releelor, și lista de verificare." />
+  <Card href="/mavcraft/settings/safety/" title="Siguranță" description="Ce face vehiculul la baterie scăzută sau la pierderea legăturii, și geofence-ul." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Mesaje și alerte" description="Pop-up-uri, voce, niveluri de avertizare și propriile reguli de avertizare." />
+  <Card href="/mavcraft/settings/map/" title="Hartă" description="Furnizori de hărți, vedere 3D, hărți offline și chei API." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Suprapuneri pe hartă" description="Spațiu aerian, meteo, trafic aerian, etichete și linii de direcție." />
+  <Card href="/mavcraft/settings/app/" title="Aplicație, jurnale și ajutor" description="Temă, limbă, unități, actualizări, jurnale de zbor și diagnostic." />
+</CardGrid>
+
+## Folosirea unui panou {#using-a-drawer}
+
+- **Deschideți** un panou făcând clic pe filă. Faceți clic din nou pe filă, sau apăsați **ESC**, ca să-l închideți. Un clic în afara unui panou neblocat îl închide și el.
+- **Blocați** un panou cu iconița cu ac, ca să rămână deschis cât timp folosiți harta.
+- **Redimensionați** un panou trăgând de marginea lui interioară. Faceți dublu clic pe margine ca să resetați lățimea.
+- **Restrânge tot** sau **Extinde tot** secțiunile cu cele două iconițe din partea de sus a unui panou de setări.
+- **Citește mai mult** dintr-o secțiune deschisă deschide ghidul acelei secțiuni în browser.
+- Un avertisment dintr-un panou este listat în partea de sus a lui, cu un buton către panoul care îl rezolvă.
+
+:::tip
+Apăsați **Ctrl+K** (**⌘K** pe Mac) și scrieți ce căutați. Căutarea găsește setările după nume și deschide panoul și secțiunea potrivite.
+:::
+
+## Vehicul {#vehicle}
+
+Fila **Vehicul** este pentru vehiculul din fața dumneavoastră: armare, decolare, revenire, aterizare și schimbare de mod de zbor, verificarea stării lui și deschiderea paginilor de configurare. Vezi [Vehicul](./vehicle.mdx).
+
+## Ieșiri {#outputs}
+
+Fila **Ieșiri** mută servo-uri și comută relee manual, pentru un cleste, o lumină sau un declanșator de cameră. Vezi [Ieșiri](./vehicle.mdx#outputs).
+
+## Pre-zbor {#preflight}
+
+Fila **Pre-zbor** arată lista de verificare înainte de zbor, cu verificări pe care MavCraft le face pentru dumneavoastră și verificări pe care le bifați singur. Vezi [Pre-zbor](./vehicle.mdx#preflight).
+
+## Siguranță {#safety}
+
+Fila **Siguranță** setează failsafe-urile: ce face vehiculul când bateria este scăzută, când se pierde radioul sau stația la sol, sau când ajunge la geofence. Vezi [Siguranță](./safety.mdx).
+
+## Mesaje și alerte {#messages-and-alerts}
+
+Fila **Mesaje și alerte** stabilește cum aflați despre probleme: pop-up-uri, voce, niveluri de avertizare și propriile reguli. Vezi [Mesaje și alerte](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Fila **Video** stabilește de unde vine video-ul și cum se afișează, se înregistrează și se trimite mai departe.
+
+- [Video](./video.mdx): sursa, HUD-ul peste video, decodarea și înregistrările.
+- [Transmisie live](./go-live.mdx): transmiteți pe YouTube, Twitch, Facebook sau un receptor SRT.
+- [Ieșire HUD](./hud-output.mdx): trimiteți video-ul cu HUD către alte programe.
+
+## Hartă {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Panoul Hartă cu secțiunile sale închise" reverse>
+
+Fila **Hartă** controlează harta și ce se desenează pe ea.
+
+- [Hartă](./map.mdx): furnizorul, vederea 3D, vederea sintetică, hărțile offline, cheile API și cache-ul de dale.
+- [Suprapuneri pe hartă](./map-overlays.mdx): spațiu aerian, meteo, banda de telemetrie, liniile de direcție, etichete, trafic aerian, valorile implicite de planificare și caseta de informații a cursorului.
+
+</Showcase>
+
+## Stare {#status}
+
+Fila **Stare** listează fiecare valoare în timp real pe care o trimite vehiculul. Marcați o valoare cu o steluță ca s-o adăugați la un gadget **Valori rapide**, sau adăugați-o din chiar gadgetul. Vezi [Gadgeturi](../gadgets.mdx#quick-values).
+
+## Partajare {#share}
+
+Fila **Partajare** creează un link web privat, criptat cap-coadă, către această hartă și vehiculele pe care le alegeți. Oricine are linkul poate urmări într-un browser, iar cei care urmăresc nu pot controla nimic. Alegeți titlul, vehiculele, ce se partajează, calitatea video, cât timp rămâne activ linkul și câți oameni pot urmări.
+
+Vezi [Linkul de partajare și confidențialitatea](../share.mdx) ca să aflați cum funcționează și ce se stochează sau nu.
+
+## Panourile aplicației {#app-drawers}
+
+Bara din stânga conține panourile de la nivelul întregii aplicații.
+
+- **Conexiuni:** se deschide din insigna de legătură din bara de sus. Vezi [Conexiuni](../connections.mdx).
+- **Jurnale:** jurnalele de zbor de pe acest calculator, cu redare. Vezi [Jurnale](./app.mdx#logs).
+- **Aplicație:** temă, limbă, unități, pluginuri, actualizări și [asistentul AI](../ai-assistant.mdx). Vezi [Aplicație](./app.mdx).
+- **Ajutor:** diagnostic pentru asistență, linkuri și scurtături. Vezi [Ajutor](./app.mdx#help).

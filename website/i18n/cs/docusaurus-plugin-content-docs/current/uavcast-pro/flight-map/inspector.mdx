@@ -1,0 +1,34 @@
+---
+title: "Sledování živých zpráv MAVLink ve webovém rozhraní UAVcast-Pro"
+description: "Použijte MAVLink Inspector v UAVcast-Pro a sledujte každou zprávu z řídicí jednotky s její frekvencí, ID systému a ID komponenty, a laděte telemetrii a injektory."
+sidebar_position: 4
+sidebar_label: "Inspektor"
+---
+
+# MAVLink Inspector
+
+Inspektor vypisuje každou zprávu MAVLink, kterou UAVcast-Pro přijme, seskupenou podle vozidla, s její frekvencí a poslední hodnotou polí. Použijte ho ke kontrole, zda řídicí jednotka posílá to, co čekáte, k nalezení přesných názvů polí zprávy, nebo k ověření, že [injektor](../flight-controller/injectors.mdx) vytváří zprávy `NAMED_VALUE_FLOAT`. Otevřete **Letová mapa → Inspektor**.
+
+<Screenshot id="uavcast-pro/flight-map--inspector" alt="MAVLink Inspector se stavem spojení a seznamem zpráv pro systém 1 s názvy zpráv, frekvencemi v Hz a počty" caption="Letová mapa → Inspektor se zprávami z řídicí jednotky (systém 1) a rozbalenou zprávou ATTITUDE." />
+
+## Co uvidíte {#what-you-see}
+
+Nahoře **Stav spojení MAVLink** s položkami **Připojení**, **Vozidlo**, **Satelity GPS**, **Zpráv celkem** a **System ID**.
+
+Níže **Inspektor zpráv**: jedna skupina na vozidlo (*Vozidlo (System ID: 1)*) a v ní jeden řádek na zprávu, s těmito údaji:
+
+- název zprávy,
+- **COMP**: ID komponenty, která ji poslala (1 = autopilot, 194 = výchozí pro injektory),
+- frekvence v **Hz** a počet přijatých zpráv.
+
+Zprávu otevřete a uvidíte její pole a aktuální hodnoty.
+
+## Typické kontroly {#typical-checks}
+
+| Otázka | Co hledat |
+|---|---|
+| Posílá GPS data? | `GPS_RAW_INT` na 2 až 10 Hz a `GPS_RTK`, pokud používáte [RTK](../flight-controller/ntrip-rtk.mdx). |
+| Proč je telemetrie v pozemní stanici pomalá? | Nízké frekvence u `ATTITUDE`, `VFR_HUD` nebo `GLOBAL_POSITION_INT`. Zvyšte frekvence streamů `SRx_` na MAVLink portu řídicí jednotky. |
+| Funguje můj injektor? | `NAMED_VALUE_FLOAT` pod COMP 194 (nebo pod compid, který jste nastavili). |
+
+Pokud seznam ukazuje *Čeká se na zprávy...*, spojení s řídicí jednotkou není připojeno. Viz [Řídicí jednotka](../flight-controller/index.mdx).

@@ -1,0 +1,98 @@
+---
+title: "Modem s 4G je pripojený, ale na Raspberry Pi nie je internet"
+sidebar_label: "Modem bez internetu"
+description: "LTE modem ukazuje signál a operátora, ale dron nemá internet? Skontrolujte typ modemu, APN, PIN a dáta na SIM, prioritu siete a predvolenú trasu."
+sidebar_position: 8
+---
+
+# Modem s 4G je pripojený, ale bez internetu
+
+Stránka **Modem** zobrazuje signál, operátora a možno aj IP adresu, no dron sa nedostane na internet: VPN sa nepripojí, licenciu nie je možné overiť a video a telemetria sa cez LTE k pozemnej stanici nedostanú.
+
+<SymptomTable rows={[
+  {symptom: 'Modem nie je pripojený', cause: 'Linux modem nevidí alebo mu chýba napájanie', start: '#check-1'},
+  {symptom: 'Chyba, ktorá spomína modem HiLink, alebo žiadne tlačidlo Pripojiť pri USB kľúči', cause: 'Zlý Typ modemu', start: '#check-2'},
+  {symptom: 'Registrovaný v sieti, ale bez adresy IPv4', cause: 'Zlý APN, PIN alebo na SIM nie sú dáta', start: '#check-3'},
+  {symptom: 'Modem má IP adresu, ale internet ide cez Wi-Fi', cause: 'Priorita siete uprednostňuje Wi-Fi', start: '#check-4'},
+  {symptom: 'Doma funguje, v teréne nie (alebo naopak)', cause: 'Roaming, pokrytie alebo domáca sieť v podsieti modemu', start: '#check-5'},
+]} />
+
+<Screenshot id="uavcast-pro/modem" alt="Stránka Modem v UAVcast-Pro s vybratým Tradičný (PPP) a panelom Modem nie je pripojený" caption="Stránka Modem s vybratým Tradičný (PPP) a bez zapojeného modemu. Keď je modem pripojený, karta vpravo zobrazuje kvalitu signálu, stav, operátora a informácie o IPv4." />
+
+## Kontrola 1: Je modem zistený? {/* #check-1 */}
+
+Ak stránka hlási **Modem nie je pripojený**:
+
+<Steps>
+
+1. Skontrolujte, že kontrolka napájania modemu svieti a modem pevne sedí v USB porte.
+2. Modem môže odoberať viac prúdu, než dodá USB port Raspberry Pi. Sledujte riadok **Napájanie** na Dashboard. Ak hlási **Napätie je príliš nízke – použite silnejší zdroj napájania**, najprv opravte napájanie: [Podpätie a škrtenie](./undervoltage-and-throttling.mdx).
+3. Na Pi spustite `lsusb`, aby ste videli modem, a `mmcli -L`, aby ste zistili, či ho ModemManager našiel. HiLink modem sa v `mmcli` nezobrazí; v `ip addr` sa objaví ako sieťové rozhranie.
+
+</Steps>
+
+Modem sa na stránke objaví sám, akonáhle je zistený.
+
+## Kontrola 2: Vyberte správny typ modemu {/* #check-2 */}
+
+Existujú dva druhy USB modemov a **Typ modemu** musí zodpovedať vášmu.
+
+| | **HiLink** | **Tradičný (PPP)** |
+|---|---|---|
+| Ako ho vidí Linux | Sieťový adaptér (modem je malý router) | Modem spravovaný ModemManagerom |
+| Kto sa pripája | Samotný modem, automaticky | UAVcast-Pro, tlačidlami **Pripojiť** a **Odpojiť** |
+| Príklad Huawei | E3372**h** | E3372**s** |
+
+Ak pri modeme HiLink vyberiete **Tradičný (PPP)**, záznam hlási *HiLink modem detected … Please change your modem type to 'HiLink' in settings.* Zmeňte **Typ modemu** a chyba zmizne.
+
+## Kontrola 3: APN, PIN a SIM {/* #check-3 */}
+
+Pre modem **Tradičný (PPP)**:
+
+<Steps>
+
+1. Najprv nechajte **Názov prístupového bodu (APN, voliteľné)** prázdny. UAVcast-Pro potom vyskúša predvolený APN vašej siete a známe APN pre SIM a zapamätá si ten, ktorý funguje (v zázname sa objaví *Found a working … it will be used from now on*).
+2. Ak to nefunguje, zadajte APN, ktoré vám dal operátor pre mobilné dáta. Niektorí operátori potrebujú aj **Používateľské meno (voliteľné)** a **Heslo (voliteľné)**.
+3. Ak má SIM PIN, zadajte ho do **PIN kód (voliteľné)**, alebo PIN vypnite vložením SIM do telefónu. **Vyžaduje odomknutie** v časti **Informácie o modeme** ukazuje, či je SIM zamknutá.
+4. Vložte SIM do telefónu a overte, že mobilné dáta fungujú a tarif má ešte dáta.
+
+</Steps>
+
+Pri modeme **HiLink** sa APN nastavuje na vlastnej webovej stránke modemu, zvyčajne na `http://192.168.8.1`. Otvorte ju z Pi alebo zapojte modem do notebooku.
+
+:::note UAVcast-Pro to skúša ďalej
+Modem Tradičný (PPP) sa pripojí pri štarte a po strate signálu sa znova pripojí sám. Ak sa modem pripojí bez adresy, UAVcast-Pro ho prepne do režimu raw-IP a skúsi to znova. Pred zmenou nastavení počkajte minútu po štarte.
+:::
+
+## Kontrola 4: Nastavte modem ako predvolenú trasu {/* #check-4 */}
+
+Ak je Pi aj na Wi-Fi alebo Ethernete, premávka ide cez rozhranie s prioritou, nie nevyhnutne cez modem.
+
+<Steps>
+
+1. Prejdite na **Siete**.
+2. V časti **Priorita siete** pred letom vyberte **Priorita modemu (vonkajší režim)**. **Priorita WiFi (vnútorný režim)** šetrí mobilné dáta doma, ale všetko posiela cez Wi-Fi.
+3. V časti **Sieťové rozhrania** skontrolujte, že rozhranie modemu je označené ako **Predvolené** a že **Predvolená brána** ukazuje *via* rozhranie modemu.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/networks" alt="Stránka Siete s Priorita siete nastavenou na Auto a tabuľkou rozhraní, kde je wlan0 predvolené" caption="Stránka Siete s aktívnym Auto (predvolené systémom) a Wi-Fi (wlan0) ako predvolenou trasou. Ak chcete smerovať cez modem, vyberte tu Priorita modemu (vonkajší režim)." />
+
+Otestujte z Pi len cez modem:
+
+```bash
+ping -c 3 -I wwan0 1.1.1.1   # tradičný modem (názov rozhrania sa môže líšiť)
+ip route                     # prvý riadok „default via“ je trasa, ktorá sa používa
+```
+
+## Kontrola 5: Problémy iba v teréne {/* #check-5 */}
+
+- **Roaming**: SIM používaná v zahraničí môže potrebovať roaming, ktorý povolí operátor. Skontrolujte to v telefóne s rovnakou SIM.
+- **Pokrytie**: pozrite sa na **Kvalita signálu** a **Technológia**. Niektoré IoT SIM fungujú len na určitých pásmach alebo technológiách.
+- **Konflikt podsietí**: modemy HiLink prideľujú adresy `192.168.8.x`. Ak vaša domáca alebo kancelárska sieť tiež používa `192.168.8.0/24`, smerovanie sa rozbije. Zmeňte LAN alebo podsieť modemu.
+
+## Stále bez internetu? {#still-no-internet}
+
+[Stiahnite záznamy](./collect-logs.mdx) s vybratou položkou **Správca modemu**, pridajte výstup príkazov `mmcli -m 0` a `ip route` a pošlite ich na **support@uavmatrix.com** s modelom modemu a operátorom.
+
+Súvisiace: [Mobilný modem](../uavcast-pro/connectivity/cellular-modem.mdx) · [Siete](../uavcast-pro/connectivity/networks.mdx)

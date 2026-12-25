@@ -1,0 +1,41 @@
+---
+title: "Depanarea UAVcast-Pro și Fleet Manager"
+description: "Rezolvați lipsa video-ului, lipsa heartbeat-ului MAVLink, problemele de modem și VPN, erorile de licență și asocierea cu Fleet Manager. Porniți de la simptomul pe care îl vedeți și urmați verificările."
+sidebar_position: 1
+---
+
+# Depanare
+
+Porniți de la simptom. Fiecare pagină de mai jos enumeră cauzele probabile în ordinea în care apar în teren, cu verificări numerotate care folosesc denumirile exacte din interfețele UAVcast-Pro și Fleet Manager.
+
+:::tip Verificați mai întâi panoul de control
+Deschideți **Panou de control** în UAVcast-Pro. Cardul de stare rezumă drona pe un rând (**Toate sistemele sunt normale**, sau numărul de probleme și avertismente) și are câte un rând pentru **Controler de zbor**, **Stație de sol**, **Celular**, **VPN**, **Corecții RTK**, **Video** și **Sursă de alimentare**. Primul rând roșu este de obicei locul de unde începeți.
+:::
+
+<Screenshot id="uavcast-pro/dashboard" alt="Panoul de control UAVcast-Pro cu cardul de stare care arată 2 probleme: GPS (fără fix) și VPN (neconectat)" caption="Panou de control → card de stare. Rândurile cu probleme devin roșii și sunt numărate în insigna de probleme, aici GPS (fără fix) și VPN (neconectat)." />
+
+## Potriviți simptomul {#match-your-symptom}
+
+| Ce vedeți | Cauza probabilă | Mergeți la |
+|---|---|---|
+| Telemetria funcționează, dar zona video din QGroundControl sau Mission Planner este neagră | **Activează video-ul** este oprit pentru această stație la sol, IP greșit sau un firewall | [Niciun video în stația la sol](./no-video-in-gcs.mdx) |
+| Video-ul îngheață, are pete gri sau întârzie câteva secunde | Rata de biți prea mare pentru legătură sau cadre cheie prea rare | [Video sacadat sau întârziat](./choppy-or-delayed-video.mdx) |
+| Pagina controlerului de zbor afișează **Fără heartbeat**, **Se așteaptă dispozitivul** sau **Se detectează rata de baud** | Cablu, cablaj, port sau rată baud | [Heartbeat MAVLink lipsă](./no-mavlink-heartbeat.mdx) |
+| UAVcast-Pro arată controlerul de zbor ca **Conectat**, iar GCS așteaptă o conexiune | Telemetria nu este trimisă către GCS sau GCS nu ascultă | [Nicio telemetrie în stația la sol](./no-telemetry-in-gcs.mdx) |
+| **Nicio cameră disponibilă** în **Selectează camera** | Stiva camerei CSI lipsește, cablul panglică sau camera USB nu este văzută | [Camera nu este detectată](./camera-not-detected.mdx) |
+| **Cheie de licență nevalidă**, **Numărul maxim de activări a fost atins** sau **Activarea licenței a eșuat** | Cheie greșită, niciun loc liber pentru dispozitiv sau lipsa internetului | [Licența nu se activează](./license-activation-failed.mdx) |
+| Modemul arată semnal și operator, dar nimic nu se încarcă | APN, prioritatea rețelei sau datele de pe cartela SIM | [Modem conectat, dar fără internet](./modem-no-internet.mdx) |
+| Browserul nu ajunge la `http://<device-ip>/` după instalare | Adresă greșită, serviciu care nu rulează sau port schimbat | [Interfața web nu se deschide](./web-interface-wont-open.mdx) |
+| Instalatorul se oprește cu o eroare | Sistem de operare pe 32 de biți, lipsa internetului sau spațiu redus pe disc | [Instalarea eșuează](./installation-fails.mdx) |
+| ZeroTier sau Tailscale arată conectat, dar nu puteți face ping sau deschide drona | Membru neautorizat, rețea greșită sau stația la sol nu este pe VPN | [VPN conectat, dar nu se poate ajunge la dronă](./vpn-cant-reach-drone.mdx) |
+| Starea NTRIP nu este **Trimite corecții**, sau fixul nu ajunge la **RTK fixat** | Setările casterului, GGA sau un receptor care nu poate face RTK | [Corecțiile RTK nu sosesc](./rtk-corrections-not-arriving.mdx) |
+| **Tensiune prea mică – folosește o sursă mai puternică** sau **Încetinită (căldură sau alimentare)** | Sursă de alimentare sau cablu slab, supraîncălzire | [Subtensiune și limitarea procesorului](./undervoltage-and-throttling.mdx) |
+| Drona este **Offline** în Fleet Manager | Drona nu are internet, portul MQTT este blocat sau este necesară reasocierea | [Drona apare Offline în Fleet Manager](./drone-offline-fleet-manager.mdx) |
+| **Cod de asociere nevalid**, **Acest cod de asociere a expirat** sau **Licența nu aparține niciunui membru al acestei organizații** | Codul introdus greșit sau prea vechi, sau licență deținută de cineva din afara organizației | [Codul de asociere nu este valid sau a expirat](./pairing-code-invalid.mdx) |
+
+## Încă blocat? {#still-stuck}
+
+1. [Colectați fișierele de jurnal](./collect-logs.mdx). Descărcarea include un instantaneu `diagnostics.txt` cu setările și hardware-ul dumneavoastră, astfel că suportul nu trebuie să le ceară.
+2. Trimiteți-le la **support@uavmatrix.com**, împreună cu versiunea UAVcast-Pro, hardware-ul folosit și ce ați încercat deja. Puteți întreba și pe [serverul Discord UAVmatrix](https://discord.gg/xwqMTXh).
+
+Răspunsuri scurte la întrebările frecvente găsiți în [Întrebări frecvente](./faq.mdx).

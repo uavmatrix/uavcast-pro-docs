@@ -1,0 +1,148 @@
+---
+title: "Thuật ngữ telemetry và 4G cho drone"
+sidebar_label: "Thuật ngữ"
+description: "Giải thích dễ hiểu các thuật ngữ trong tài liệu UAVcast-Pro và Fleet Manager: MAVLink, GCS, heartbeat, APN, HiLink, NTRIP, RTCM, VRS, ZeroTier, Tailscale."
+sidebar_position: 6
+---
+
+# Thuật ngữ
+
+### AGL / AMSL {#agl--amsl}
+
+Độ cao so với mặt đất (ở đây: so với điểm cất cánh) và so với mực nước biển trung bình. UAVcast-Pro dùng các thuật ngữ này từ v6.5.0, thay cho REL và MSL.
+
+### APN (tên điểm truy cập) {#apn-access-point-name}
+
+Tên của cổng kết nối của nhà mạng mà modem di động kết nối qua đó. UAVcast-Pro tự nhận diện khi **Tên điểm truy cập APN (tùy chọn)** để trống.
+
+### ArduPilot {#ardupilot}
+
+Firmware autopilot mã nguồn mở cho multicopter, máy bay, VTOL, rover và tàu thuyền. UAVcast-Pro hoạt động với ArduPilot và với mọi bộ điều khiển bay MAVLink khác, như PX4. Các nút chế độ bay của phần mềm dùng tên chế độ của ArduPilot.
+
+### Khóa xác thực {#auth-key}
+
+Khóa Tailscale giúp đăng nhập thiết bị vào tailnet mà không cần trình duyệt. Fleet Manager dùng khóa xác thực để đưa trạm mặt đất vào VPN của tổ chức.
+
+### Tốc độ bit {#bitrate}
+
+Số bit mà bộ mã hóa video tạo ra mỗi giây. Mức này phải nằm trong băng thông đường lên của kết nối, và vẫn còn chừa dư một khoảng.
+
+### Camera CSI {#csi-camera}
+
+Camera gắn vào đầu cáp dẹt của Raspberry Pi, ví dụ Camera Module 3.
+
+### Đích {#destination}
+
+Trong UAVcast-Pro, một mục trạm mặt đất trong **Trạm mặt đất**: một địa chỉ IP cùng cổng telemetry và cổng video.
+
+### Luồng kép {#dual-stream}
+
+Phát đồng thời hai camera tới trạm mặt đất, trên hai cổng video.
+
+### Fleet Manager {#fleet-manager}
+
+Bảng điều khiển web của UAVmatrix để theo dõi và điều khiển nhiều drone UAVcast-Pro trong một tổ chức.
+
+### GCS (trạm điều khiển mặt đất) {#gcs-ground-control-station}
+
+Phần mềm, và máy tính chạy nó, mà bạn dùng để theo dõi và điều khiển drone: QGroundControl, Mission Planner, MAVProxy.
+
+### Failsafe GCS {#gcs-failsafe}
+
+Cài đặt của bộ điều khiển bay khiến drone tự xử lý (quay về, hạ cánh, loiter) khi không còn nhận tín hiệu từ trạm mặt đất.
+
+### GGA {#gga}
+
+Một câu NMEA chứa vị trí của bạn. VRS và các máy chủ NTRIP chọn điểm gắn gần nhất cần nó để tính hiệu chỉnh cho vị trí của bạn.
+
+### H.264 {#h264}
+
+Định dạng nén video mà UAVcast-Pro gửi đi. Mọi trạm mặt đất thông dụng đều giải mã được.
+
+### Heartbeat {#heartbeat}
+
+Thông điệp MAVLink mà bộ điều khiển bay gửi khoảng mỗi giây để báo “tôi đang ở đây”. *Không có heartbeat* nghĩa là kết nối không truyền MAVLink đọc được.
+
+### Modem HiLink {#hilink-modem}
+
+Modem USB có sẵn bộ định tuyến, tự kết nối và hiện với Linux như một card mạng.
+
+### Injector {#injector}
+
+Bộ lắng nghe của UAVcast-Pro (HTTP, UDP hoặc serial) biến các giá trị cảm biến của bạn thành thông điệp MAVLink `NAMED_VALUE_FLOAT`.
+
+### Khung hình khóa {#keyframe}
+
+Một khung hình video đầy đủ để bộ giải mã có thể bắt đầu giải từ đó. Khung hình khóa dày hơn giúp phục hồi nhanh hơn khi mất gói tin. Đặt bằng **Tốc độ phục hồi luồng**.
+
+### MAVLink {#mavlink}
+
+Giao thức truyền thông điệp giữa bộ điều khiển bay và trạm mặt đất.
+
+### Điểm gắn (mountpoint) {#mountpoint}
+
+Luồng hiệu chỉnh có tên trên máy chủ NTRIP, thường gắn với một trạm gốc hoặc một dịch vụ VRS.
+
+### MQTT {#mqtt}
+
+Giao thức nhắn tin mà drone dùng để trao đổi với Fleet Manager, được mã hóa bằng TLS trên cổng 8883.
+
+### NTRIP / máy chủ NTRIP {#ntrip--ntrip-caster}
+
+Giao thức, và máy chủ, để phát hiệu chỉnh GNSS qua internet.
+
+### Mã ghép nối {#pairing-code}
+
+Mã 8 chữ số mà UAVcast-Pro hiển thị khi bạn kết nối drone với Fleet Manager. Mã có hiệu lực 5 phút và chỉ dùng được một lần.
+
+### Chỉ đọc (đích) {#read-only-destination}
+
+Đích trạm mặt đất chỉ nhận telemetry và không thể thay đổi gì trên phương tiện: lệnh, đổi chế độ, ghi tham số và nhiệm vụ từ đích này đều bị chặn. Áp dụng từ UAVcast-Pro 6.5.3; ở các phiên bản cũ hơn, Chỉ đọc không chặn việc ghi tham số.
+
+### Chỉ đọc (người dùng) {#read-only-user}
+
+Vai trò người dùng của UAVcast-Pro chỉ được xem các trang, không được đổi cài đặt hoặc điều khiển drone.
+
+### RTCM3 {#rtcm3}
+
+Định dạng thông điệp tiêu chuẩn cho hiệu chỉnh GNSS.
+
+### RTK, RTK Float và RTK Fixed {#rtk-rtk-float-rtk-fixed}
+
+Định vị động thời gian thực với hiệu chỉnh. Float là nghiệm gần đúng; Fixed là nghiệm chính xác đến mức centimét.
+
+### RTP / UDP {#rtp--udp}
+
+Giao thức truyền tải UAVcast-Pro dùng cho video và telemetry: nhanh, không gửi lại gói, nhờ đó độ trễ thấp.
+
+### SERIALx_PROTOCOL / SERIALx_BAUD {#serialx_protocol--serialx_baud}
+
+Tham số ArduPilot quy định cổng serial dùng giao thức nào (2 = MAVLink2) và chạy với tốc độ bao nhiêu.
+
+### Liên kết luồng {#stream-binding}
+
+Trong Fleet Manager, một liên kết gửi video và telemetry của một drone tới một trạm mặt đất trên các cổng riêng của nó.
+
+### sysid / compid {#sysid--compid}
+
+ID hệ thống MAVLink (phương tiện nào) và ID thành phần (bộ phận nào của phương tiện). Bộ điều khiển bay thường có sysid 1, compid 1.
+
+### Tailnet {#tailnet}
+
+Mạng Tailscale riêng.
+
+### Tailscale {#tailscale}
+
+VPN dựa trên WireGuard. UAVcast-Pro có thể tham gia tailnet của bạn, hoặc mạng của tổ chức Fleet Manager.
+
+### UAVnet {#uavnet}
+
+Bộ điều khiển mạng ZeroTier do UAVmatrix lưu trữ tại uavnet.uavmatrix.com. Dịch vụ này đang được ngừng, thay bằng VPN của Fleet Manager; người dùng hiện tại nên chuyển sang Fleet Manager.
+
+### VRS (trạm tham chiếu ảo) {#vrs-virtual-reference-station}
+
+Dịch vụ hiệu chỉnh tính toán hiệu chỉnh cho vị trí của bạn từ một mạng trạm gốc. Cần gửi GGA lên.
+
+### ZeroTier {#zerotier}
+
+VPN ngang hàng (peer-to-peer). UAVcast-Pro có thể tham gia mạng ZeroTier riêng của bạn.

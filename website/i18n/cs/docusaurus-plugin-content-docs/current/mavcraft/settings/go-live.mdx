@@ -1,0 +1,145 @@
+---
+title: "Živé vysílání videa z dronu na YouTube, Twitch nebo Facebook pomocí MavCraft GCS"
+description: "Kde najdete klíč streamu na YouTube, kam ho vložit v MavCraft GCS a jak spustit živé vysílání s HUD přes video. Také Twitch, Facebook, libovolný server RTMP a SRT."
+sidebar_position: 1
+sidebar_label: "Živé vysílání"
+---
+
+# Živé vysílání
+
+**Živé vysílání** posílá video z dronu s vykresleným HUD přímo z MavCraftu na YouTube, Twitch, Facebook, na váš vlastní server nebo na přijímač vysílání. OBS ani jiný program nepotřebujete.
+
+Na pravém okraji otevřete kartu **Video** a v ní sekci **Živé vysílání**.
+
+## Vysílání na YouTube {#youtube}
+
+Od YouTube potřebujete jednu věc: svůj **klíč streamu**. Říká YouTube, ke kterému kanálu video patří.
+
+### 1. Zkopírujte klíč streamu {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Kde je klíč streamu v YouTube Studiu." />
+
+1. V MavCraftu klikněte v sekci Živé vysílání na **Otevřít YouTube Studio** a přihlaste se ke svému kanálu.
+2. Vpravo nahoře klikněte na **Vytvořit** a potom na **Zahájit živé vysílání**.
+3. V nabídce vlevo klikněte na **Stream**. Poprvé klikněte na **Vytvořit stream** a zadejte název.
+4. Vedle **Klíč streamu** klikněte na **Kopírovat**.
+
+URL streamu na této stránce nepotřebujete. MavCraft už zná adresu YouTube a posílá video šifrovaně.
+
+:::note Poprvé na tomto kanálu?
+YouTube může zapnutí živého vysílání trvat **až 24 hodin** a kanál musí být ověřený. Udělejte to den předem, než to budete potřebovat. Viz [Začínáme s živým vysíláním](https://support.google.com/youtube/answer/2474026) v nápovědě YouTube.
+:::
+
+### 2. Vložte ho do MavCraftu a spusťte vysílání {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Sekce Živé vysílání s pěti očíslovanými značkami: Vysílat na nastaveno na YouTube, pole Klíč streamu vyplněné tečkami, Odeslat nastaveno na Video + HUD, datový tok a oranžové tlačítko Zahájit živé vysílání">
+
+1. Nastavte **Vysílat na** na **YouTube**.
+2. Vložte klíč do pole **Klíč streamu** a stiskněte **Enter**. Uloží se do klíčenky tohoto počítače, takže to stačí udělat jen jednou.
+3. Vyberte, co se má **Odeslat**. Nejobvyklejší je **Video + HUD**.
+4. Velikost a datový tok nechte pro první pokus tak, jak jsou. Viz [Kvalita obrazu](#quality).
+5. Klikněte na **Zahájit živé vysílání**.
+
+</Showcase>
+
+### 3. Ověřte, že vysíláte {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Spodek sekce Živé vysílání během vysílání: tlačítko Zastavit vysílání a řádek s červenou tečkou, Živě, 1280×720, 30 fps, 4,1 Mbit/s, GPU enkodér, zvuk zapnutý" reverse>
+
+Řádek pod tlačítkem ukazuje **Živě**, když YouTube video přijal. Trvá to několik sekund.
+
+Červený čip **LIVE** s časem vysílání zůstává v horní liště na každé stránce, takže nikdy nezapomenete, že vysílání běží. Kliknutím na něj se vrátíte k těmto nastavením.
+
+![Čip LIVE s časem vysílání v horní liště](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio ukáže obraz o několik sekund později. Pokud je u vašeho streamu vypnuté **automatické spuštění**, stiskněte také v YouTube Studiu **Zahájit živé vysílání**.
+
+Až skončíte, klikněte v MavCraftu na **Zastavit vysílání**.
+
+:::tip Nejdřív zkuste v soukromí
+Před zkouškou nastavte stream v YouTube Studiu na **Soukromé** nebo **Nevypsané**. Diváci vidí všechno, co ukazuje HUD.
+:::
+
+:::warning Klíč streamu držte v tajnosti
+Kdokoli, kdo má váš klíč, může vysílat na váš kanál. MavCraft uložený klíč nikdy nezobrazuje a nikdy se nezapisuje do nastavení ani do logů. Pokud se klíč prozradil, například na snímku obrazovky, klikněte vedle něj v YouTube Studiu na **Obnovit** a nový klíč vložte do MavCraftu.
+:::
+
+## Twitch, Facebook a další servery RTMP {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Sekce Živé vysílání s Vysílat na nastaveno na RTMP, adresou serveru začínající na rtmps://live.example.com/app a klíčem streamu zobrazeným jako tečky">
+
+1. Nastavte **Vysílat na** na **RTMP**.
+2. Napište adresu **Server** z tabulky níže.
+3. Vložte **Klíč streamu** a stiskněte **Enter**.
+4. Klikněte na **Zahájit živé vysílání**.
+
+Pokud jste dostali jednu dlouhou adresu, na jejímž konci je klíč, vložte ji celou do pole **Server**. MavCraft klíč přesune do jeho vlastního pole.
+
+</Showcase>
+
+| Služba | Server | Kde najdete klíč |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | **URL serveru** zobrazená vedle klíče | Live Producer › Streaming software |
+| Vimeo, Wowza a další | Adresa RTMP nebo RTMPS v nastavení události | Stejná stránka |
+| Váš vlastní server MediaMTX nebo nginx-rtmp | `rtmp://192.168.1.10/live` | Libovolný název, například `drone` |
+
+Když služba nabízí adresu začínající na `rtmps://`, zvolte ji. Video je pak na cestě šifrované.
+
+## SRT, pro řídicí středisko nebo vysílatele {#srt}
+
+SRT posílá ztracená videodata znovu, proto si s horší sítí poradí lépe než RTMP. Použijte ho, když to přijímač vyžaduje.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Sekce Živé vysílání s Vysílat na nastaveno na SRT: server 203.0.113.5:9000, ID streamu a přístupová fráze zobrazené tečkami a latence 200 ms" reverse>
+
+1. Nastavte **Vysílat na** na **SRT**.
+2. Do pole **Server** napište adresu a port přijímače, například `203.0.113.5:9000`.
+3. Vyplňte **Stream ID** a **Přístupovou frázi**, pokud jste je dostali. Přístupová fráze má 10 až 79 znaků a šifruje stream.
+4. Nastavte **Latence**. Použijte zhruba čtyřnásobek doby odezvy (round-trip) k přijímači, u špatné sítě víc. Dobrý začátek je 200 ms.
+5. Klikněte na **Zahájit živé vysílání**.
+
+</Showcase>
+
+Do pole **Server** můžete vložit i celou adresu SRT. MavCraft z ní doplní ostatní pole:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Pro zkoušku s [MediaMTX](https://mediamtx.org) ve vaší vlastní síti použijte server `192.168.1.10:8890` a ID streamu `publish:drone`. Pak v prohlížeči otevřete `http://192.168.1.10:8888/drone` a sledujte.
+
+## Kvalita obrazu {#quality}
+
+| Vaše připojení k internetu | Velikost | Snímková frekvence | Datový tok |
+| --- | --- | --- | --- |
+| Slabé 4G, asi 3 Mbit/s nahoru | 480p | 25 | 1500 kbit/s |
+| Běžné 4G nebo 5G, 6 Mbit/s nahoru nebo víc | 720p | 30 | 4000 kbit/s (výchozí) |
+| Rychlé, 12 Mbit/s nahoru nebo víc | 1080p | 30 | 8000 kbit/s |
+
+Jsou to dobré výchozí hodnoty. Rychlost odesílání by měla být zhruba jeden a půl násobek datového toku, protože připojení nikdy není stálé. YouTube má vlastní seznam [doporučených datových toků](https://support.google.com/youtube/answer/2853702).
+
+- **Odeslat:** **Video + HUD** vykreslí přístroje na video. **Pouze HUD** odešle přístroje bez obrazu z kamery. **Pouze video** předá stream kamery tak, jak je, což spotřebuje téměř žádný výkon procesoru.
+- **HUD:** **Plné** nebo **Minimální** přístroje ve streamu. Váš vlastní displej tím nezmění.
+- **Zvuk:** odešle zvuk hlavního videa, i když máte vlastní reproduktory vypnuté. Během živého vysílání ho můžete přepínat.
+
+Ostatní nastavení jsou během vysílání uzamčená. Chcete-li je změnit, zastavte stream.
+
+## Když to nefunguje {#troubleshooting}
+
+| Zpráva | Co dělat |
+| --- | --- |
+| **Čekání na video** | Hlavní video ještě nehraje. Spusťte ho v [Video › Zdroj](./video.mdx#source). |
+| **Server odmítl stream. Zkontrolujte klíč streamu** | Zkopírujte klíč znovu. Ujistěte se, že je to klíč pro tento kanál a že nebyl obnoven. |
+| **Server stále ukončuje spojení** | Klíč je špatný, nebo na kanálu ještě není zapnuté živé vysílání. |
+| **Název serveru nebyl nalezen** nebo **Server nelze kontaktovat** | Zkontrolujte adresu serveru a připojení tohoto počítače k internetu. Některé firemní sítě blokují port 1935 (RTMP). Zkuste adresu `rtmps://`. |
+| **Internetové připojení nestíhá** | Snižte nejdřív **Datový tok**, pak **Velikost**. |
+| **Tento počítač nestíhá vykreslovat stream dost rychle** | Snižte **Velikost** nebo **Snímkovou frekvenci**, nebo použijte **Pouze video**. |
+| **Přijímač neodpovídá** (SRT) | Zkontrolujte adresu a to, že přijímač běží a naslouchá na tomto UDP portu. |
+| **Špatná přístupová fráze, nebo ji používá jen jedna strana** (SRT) | Zadejte na obou stranách stejnou přístupovou frázi, nebo ji nechte prázdnou na obou. |
+| **Znovu se připojuje** | Spojení se ztratilo. MavCraft se o obnovení pokouší sám dál. |
+
+Když vysíláte [ukázku](../connections.mdx#demo), HUD má razítko **DEMO**, aby ho nikdo nebral za skutečný let.
+
+Chcete-li místo toho poslat obraz do programu ve vaší síti, viz [Výstup HUD](./hud-output.mdx).

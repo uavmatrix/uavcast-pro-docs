@@ -1,0 +1,83 @@
+---
+title: "Fleet Manager-feilsøking: paring, frakoblet, strømmer"
+sidebar_label: "Feilsøking"
+description: "Løs vanlige problemer i Fleet Manager: feil ved paring, droner som står fast på PARING eller er frakoblet, må pares på nytt, manglende strømmer og kommandoer som feiler."
+sidebar_position: 17
+---
+
+# Feilsøking i Fleet Manager
+
+Start med det du ser. Hver rad lenker til løsningen, enten nedenfor eller på de felles [feilsøkingssidene](../troubleshooting/index.mdx).
+
+| Det du ser | Sannsynlig årsak | Gå til |
+|---|---|---|
+| **Ugyldig paringskode**, **Denne paringskoden er utløpt**, **Denne paringskoden er allerede brukt** | Skrivefeil, kode eldre enn 5 minutter, eller koden er allerede brukt | [Paringskode ugyldig eller utløpt](../troubleshooting/pairing-code-invalid.mdx) |
+| **Lisensen eies ikke av noen medlemmer i denne organisasjonen** | Lisensen er kjøpt med en e-post som ikke er medlem | [Lisenser kjøpt med en annen e-post](./licenses.mdx#licenses-bought-with-another-email) |
+| **Denne UAV-en er allerede paret til en organisasjon** | Dronen tilhører fortsatt en annen organisasjon | [Flytt en drone](./fleet/remove-or-transfer.mdx#move-a-drone-to-another-organization) |
+| UAVcast-Pro viser **Fant ingen gyldig lisens** eller **Ugyldig eller inaktiv lisens** | Lisensen er ikke aktivert på dronen, eller den er utløpt eller refundert | [Lisensen aktiveres ikke](../troubleshooting/license-activation-failed.mdx) |
+| Ingen knapp for **Par enhet** | Du er Observatør | [Roller og tillatelser](./team/roles-and-permissions.mdx) |
+| Drone står fast på **PARING** | Dronen har ikke koblet seg til megleren ennå | [Står fast på PARING](#stuck-on-pairing) |
+| Drone **FRAKOBLET** | Ingen internett, port 8883 blokkert, eller UAVcast-Pro kjører ikke | [Drone frakoblet i Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
+| **Må pares på nytt** | Dronen har et gammelt tilkoblingssertifikat | [Par en drone på nytt](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
+| **INGEN MAVLINK** på kartet | UAVcast-Pro har ingen data fra flykontrolleren | [Ingen MAVLink-heartbeat](../troubleshooting/no-mavlink-heartbeat.mdx) |
+| Binding mislykkes: **Kunne ikke sende konfigurasjonen til dronen – den kan være frakoblet** | Dronen er frakoblet, eller den bekreftet ikke innen 15 sekunder | [Binding lagres ikke](#binding-wont-save) |
+| Binding finnes, men ingen telemetri eller video i bakkestasjonen | Brannmur, feil port, eller strømmen er slått av | [Ingen strøm i bakkestasjonen](#no-stream-at-the-ground-station) |
+| Bakkestasjonen er med i VPN-et, men kan ikke nå dronen | Enhetstype, dronen er ikke på VPN-et, eller UDP er blokkert | [VPN tilkoblet, men kan ikke nå dronen](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Kommandoer virker ikke, **UAVcast må oppgraderes** | Dronen er frakoblet, du er Observatør, eller UAVcast-Pro er gammel | [Kommandoer feiler](#commands-fail) |
+| **Forespørselen tidsavbrutt. UAVcast er kanskje ikke tilgjengelig.** ved åpning av UAVcast-Pro eksternt | Treg forbindelse gjennom proxyen | [Proxyen er treg eller ufullstendig](#proxy-is-slow-or-incomplete) |
+| Invitasjons-e-posten kom aldri frem | Spamfilter, eller feil adresse | [Invitasjonen kom ikke frem](#invitation-not-received) |
+
+## Står fast på PARING {#stuck-on-pairing}
+
+**PARING** betyr at Fleet Manager har godtatt koden og venter på dronens første heartbeat over MQTT.
+
+<Steps>
+
+1. Se på siden **Flåtestyring** i UAVcast-Pro. Hvis den fortsatt sier **Venter på at Manager bekrefter paringen...**, har dronen ikke hentet sertifikatet sitt. Sjekk at den har internett.
+2. Sjekk utgående TCP 8883 fra dronen:
+
+   ```bash title="På dronen"
+   nc -vz fleet-manager.uavmatrix.com 8883
+   ```
+
+3. Hvis du skrev inn en **eldre** kode fra samme drone (for eksempel etter at du valgte **Koble til Fleet Manager** to ganger), venter ikke UAVcast-Pro på den. Velg **Koble fra Fleet** hvis det vises, hent en ny kode, og par på nytt inn i samme organisasjon. Dronen beholder posten sin.
+
+</Steps>
+
+Dronen har 15 minutter etter at koden utløp til å hente sertifikatet sitt. Etter det må du pare på nytt.
+
+## Binding lagres ikke {#binding-wont-save}
+
+Fleet Manager lagrer bare en binding etter at dronen har bekreftet den. Sjekk at dronen viser **TILKOBLET**, og prøv igjen. Hvis dronen er tilkoblet, men bindingene fortsatt mislykkes, er dronen kanskje ikke på VPN-et. Sjekk under **Nettverk → Tilkoblede enheter** at den finnes med typen **UAV**, eller bruk **Send til drone**.
+
+## Ingen strøm i bakkestasjonen {#no-stream-at-the-ground-station}
+
+<Steps>
+
+1. Under **Nettverk → Strømbindinger** sjekker du at **Video** og **Telemetri** er slått på, og noterer deg **Porter**.
+2. Sjekk at bakkestasjonsprogramvaren lytter på nøyaktig disse portene. Bare den første dronen på en laptop bruker 5600 / 14550. Hver ny drone har egne porter.
+3. Tillat innkommende UDP på disse portene i brannmuren på laptopen. På Windows tillater du QGroundControl eller Mission Planner på både **Private** og **Public** nettverk.
+4. Kjør `tailscale status` på laptopen, og sjekk at dronen står i listen.
+
+</Steps>
+
+Mer om dette: [Ingen telemetri i bakkestasjonen](../troubleshooting/no-telemetry-in-gcs.mdx) og [Ingen video i bakkestasjonen](../troubleshooting/no-video-in-gcs.mdx).
+
+## Kommandoer feiler {#commands-fail}
+
+- Dronen må være **TILKOBLET**.
+- Bare Eiere og Administratorer kan sende kommandoer. Observatører får ikke kommandoknappene, og serveren avviser kommandoer fra dem.
+- Armering, avarmering og kalibrering før flyging krever UAVcast-Pro 6.3.0_rc13 eller nyere. [Oppdater UAVcast-Pro](../get-started/updating.mdx).
+- Flykontrolleren kan nekte en kommando, for eksempel å armere når kontrollene før flyging mislykkes. Les meldingen i kartpopupen, eller under fanen **Logger**.
+
+## Proxyen er treg eller ufullstendig {#proxy-is-slow-or-incomplete}
+
+**Åpne via proxy** sender hver sideforespørsel over dronens forbindelse, med 30 sekunder per forespørsel, og støtter ikke direkte funksjoner (WebSocket). På en svak mobilforbindelse venter du til siden er ferdig lastet, eller du blir med i VPN-et og bruker **Åpne via VPN**. Se [Åpne UAVcast-Pro eksternt](./fleet/remote-uavcast.mdx).
+
+## Invitasjonen kom ikke frem {#invitation-not-received}
+
+Be personen sjekke søppelpost. Under **Team** sjekker du e-posten under **Ventende invitasjoner**. Hvis den er feil, velger du **Trekk tilbake** og inviterer på nytt. Invitasjoner utløper etter 7 dager.
+
+## Fortsatt fast {#still-stuck}
+
+Åpne en sak fra supportknappen med et skjermbilde, eller send e-post til support@uavmatrix.com. Oppgi dronens navn og enhets-ID (på siden for dronen). Send UAVcast-Pro-loggpakken (en ZIP-fil) til support@uavmatrix.com med saksnummeret ditt, siden saker bare tar imot et bilde. Se [Support](./support.mdx) og [Samle inn logger](../troubleshooting/collect-logs.mdx).

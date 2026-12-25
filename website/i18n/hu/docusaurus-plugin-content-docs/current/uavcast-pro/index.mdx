@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro dokumentáció: a webfelület minden oldala"
+description: "Referencia az UAVcast-Pro webfelületéhez: műszerfal, repülésvezérlő, repülési térkép, földi állomások, kamera, modem, VPN, Fleet Manager párosítás, felhasználók és beállítások."
+sidebar_position: 1
+sidebar_label: "Áttekintés"
+---
+
+# UAVcast-Pro
+
+Ez a rész az UAVcast-Pro webfelületének minden oldalát bemutatja, az alkalmazás oldalsávjának sorrendjében. Minden oldal megmondja, mire való a képernyő, hogyan kell beállítani, és felsorolja az összes beállítást az alapértékével. Először használja az UAVcast-Pro szoftvert? Kezdje a [Gyorsindítás](../get-started/quick-start.mdx) oldallal.
+
+## Működés {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Műszerfal" description="A repülésvezérlő, a GPS, a kapcsolatok, a videó és a tápellátás állapota egy pillantásra." />
+  <Card href="/uavcast-pro/data-streams/" title="Adatfolyamok" description="Saját élő műszerfalak bármely MAVLink- vagy szenzorértékhez." />
+  <Card href="/uavcast-pro/flight-controller/" title="Repülésvezérlő" description="USB- vagy UART-kapcsolat automatikus port- és baud-ráta-felismeréssel, NTRIP/RTK-val és injektorokkal." />
+  <Card href="/uavcast-pro/flight-map/" title="Repülési térkép" description="Élő térkép, pilótafülke-HUD, élesítés és lefegyverzés, módok, missziók, rádió, vizsgáló és naplóelemzés." />
+  <Card href="/uavcast-pro/ground-stations/" title="Földi állomások és videó" description="Célok, valamint lépésről lépésre a Mission Planner, a QGroundControl, a GStreamer, az Android és a VLC beállítása." />
+</CardGrid>
+
+## Kapcsolat {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Modem" description="HiLink és hagyományos 4G/LTE modemek automatikus APN-nel." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Virtuális magánhálózat" description="A Fleet Manager VPN-je, vagy a saját Tailscale- vagy ZeroTier-hálózata." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dinamikus DNS" description="Egy gépnév mindig a drón nyilvános IP-címére mutasson." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Hálózatok" description="Hálózati felületek, valamint a Wi-Fi és a modem elsőbbsége." />
+</CardGrid>
+
+## Média {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Kamerabeállítások" description="CSI- és USB-kamerák, felbontás, bitráta, alacsony késleltetésű H.264 UDP-n." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Két kamera" description="RC-csatornás kameraváltás vagy kettős adatfolyam." />
+  <Card href="/uavcast-pro/camera/audio/" title="Hang" description="Mikrofonhang az előnézetben és a földi állomásoknak." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Felvételek" description="Fedélzeti videó- és telemetriarögzítés repülés-visszanézéssel." />
+</CardGrid>
+
+## Kezelés {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Flottakezelés" description="Drón párosítása a UAVmatrix Fleet Managerrel." />
+  <Card href="/uavcast-pro/users/" title="Felhasználók" description="Rendszergazdai bejelentkezés és csak olvasható felhasználók." />
+  <Card href="/uavcast-pro/application-settings/" title="Alkalmazás" description="Port, nyelv, naplók a támogatáshoz, adatbázis mentése és visszaállítása." />
+</CardGrid>
+
+## Portok áttekintése {#ports-at-a-glance}
+
+| Port | Irány | Használat |
+|---|---|---|
+| TCP 80 | Böngésző → drón | Webfelület (módosítható) és HTTP-injektorok |
+| UDP 14550 | Drón → földi állomás | MAVLink-telemetria (célonként, módosítható) |
+| UDP 5600 | Drón → földi állomás | Videó, 1. kamera (célonként, módosítható) |
+| UDP 5601 | Drón → földi állomás | Videó, 2. kamera kettős adatfolyamnál (alapértelmezés szerint Videóport + 1) |
+| UDP 5602 | Drón → földi állomás | Hang (Videóport + 2) |
+| TCP 8889, UDP 8189 | Böngésző → drón | Élő előnézet (WebRTC-jelzés és média) |
+| TCP 8883 | Drón → Fleet Manager | Fleet Manager-kapcsolat (MQTT TLS felett) |
+| TCP 2101 | Drón → NTRIP-szerver | RTK-korrekciók (a szerver portja) |
+| UDP 14600 | Szenzor → drón | UDP-injektor (alapértelmezett, módosítható) |

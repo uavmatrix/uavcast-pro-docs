@@ -1,0 +1,45 @@
+---
+title: "Senarai armada - urus beberapa dron di satu tempat"
+description: "Halaman Armada menyenaraikan setiap UAV dalam organisasi anda dengan status langsung, bateri dan lapor diri terakhir, dan di sinilah anda memasangkan dron serta membuka kawalan."
+sidebar_position: 1
+---
+
+# Armada
+
+**Armada** (bar sisi **Pengurusan armada → Armada**) menyenaraikan setiap UAV dalam organisasi yang dipilih. Ia dikemas kini secara langsung, jadi anda boleh membiarkannya terbuka pada skrin dinding di sebelah [peta](../map/index.mdx).
+
+<Screenshot id="fleet-manager/fleet" alt="Halaman Armada dengan grid kad UAV yang menunjukkan status dalam talian dan luar talian, bateri serta kali terakhir dilihat" caption="Halaman Armada dengan UAV (46): kad DALAM TALIAN dengan aras bateri, dan kad LUAR TALIAN yang malap dengan masa Kali terakhir dilihat." />
+
+## Kad UAV {#uav-cards}
+
+Pengepala memaparkan **UAV (n)**. Setiap kad memaparkan:
+
+- **Nama** dan lencana status: **DALAM TALIAN**, **LUAR TALIAN** atau **PEMASANGAN**.
+- **Bateri** dalam peratus. Ia bertukar kuning di bawah 50 % dan merah di bawah 20 %.
+- **Kali terakhir dilihat**, sebagai masa relatif. Kad luar talian dimalapkan.
+- **Perlu dipasangkan semula**, apabila dron perlu dipasangkan sekali lagi (lihat [Pasangkan semula dron](./remove-or-transfer.mdx#re-pair-a-drone)).
+
+Dron dianggap luar talian selepas **20 saat** tanpa mesej daripada UAVcast-Pro, yang menghantar heartbeat setiap 5 saat.
+
+Dua butang pada setiap kad:
+
+- **Operasi** membuka [panel kawalan](./remote-control.mdx): mod penerbangan, ARM dan nyahdiarmkan, misi.
+- **Butiran** membuka [halaman UAV](./uav-details.mdx): telemetri langsung, terminal, log, tindakan sistem, namakan semula dan buang.
+
+## Butang pada halaman {#buttons-on-the-page}
+
+- **Pasangkan peranti** memulakan [wizard pemasangan](../pair-uav.mdx). Pemilik dan Admin sahaja.
+- **Segar semula** memuat semula senarai.
+- **Perlukan lebih banyak peranti?** → **Lihat pelan** membuka kedai UAVmatrix, tempat anda membeli lebih banyak lesen UAVcast-Pro. Lihat [Lesen](../licenses.mdx).
+
+## Banner pasangkan semula {#re-pair-banner}
+
+Apabila satu atau lebih dron menggunakan sijil sambungan yang lebih lama, banner di bahagian atas memaparkan **n UAV(s) mesti dipasangkan semula**. Pasangkan semula setiap dron yang disenaraikan sekali sahaja; ia mengekalkan namanya dan sejarahnya. Lihat [Pasangkan semula dron](./remove-or-transfer.mdx#re-pair-a-drone).
+
+<Screenshot id="fleet-manager/fleet--repair-required" alt="Halaman Armada dengan banner pasangkan semula dan lencana Perlu dipasangkan semula pada dua kad" caption="Halaman Armada dengan banner 2 UAV mesti dipasangkan semula dan lencana Perlu dipasangkan semula pada dua kad yang terlibat." />
+
+## Petua untuk armada besar {#tips-for-large-fleets}
+
+- **Namakan dron untuk peta.** Nama dipaparkan pada label peta dan dalam senarai pengikatan. Nombor ekor atau peranan ("Inspection-07") lebih baik daripada nama hos lalai. Namakan semula dari halaman UAV.
+- **Beri setiap dron warnanya sendiri.** Fleet Manager memberi warna secara automatik daripada palet 24 warna. Tetapkan warna tetap dalam panel kawalan (**Tukar warna peta**) untuk dron yang pasukan anda perlu kenali sekali pandang.
+- **Gunakan organisasi untuk asingkan pelanggan.** Dron hanya tergolong dalam tepat satu organisasi. Jika anda beroperasi untuk beberapa pelanggan yang masing-masing hanya boleh melihat dron mereka, beri setiap seorang organisasi sendiri.

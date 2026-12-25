@@ -1,0 +1,98 @@
+---
+title: "4G-modem tilsluttet, men intet internet på Raspberry Pi"
+sidebar_label: Modem har intet internet
+description: "LTE-modemet viser signal og en operatør, men dronen har intet internet? Tjek modemtype, APN, SIM-PIN og data, netværksprioritet og standardruten."
+sidebar_position: 8
+---
+
+# 4G-modem tilsluttet, men intet internet
+
+Siden **Modem** viser signal, en operatør og måske en IP-adresse, men dronen kan ikke nå internettet. VPN'et forbinder ikke, licensen kan ikke tjekkes, og video og telemetri når aldrig jordstationen over LTE.
+
+<SymptomTable rows={[
+  {symptom: 'Intet modem tilsluttet', cause: 'Linux ser ikke modemmet, eller det mangler strøm', start: '#check-1'},
+  {symptom: 'Fejl, der nævner et HiLink-modem, eller ingen knap Forbind for et USB-stik', cause: 'Forkert modemtype', start: '#check-2'},
+  {symptom: 'Registreret på netværket, men ingen IPv4-adresse', cause: 'Forkert APN, forkert PIN, eller ingen data på SIM-kortet', start: '#check-3'},
+  {symptom: 'Modemmet har en IP-adresse, men internettrafikken går stadig via Wi-Fi', cause: 'Netværksprioriteten foretrækker Wi-Fi', start: '#check-4'},
+  {symptom: 'Virker derhjemme, men ikke i felten (eller omvendt)', cause: 'Roaming, dækning, eller et hjemmenetværk på modemets subnet', start: '#check-5'},
+]} />
+
+<Screenshot id="uavcast-pro/modem" alt="Siden Modem i UAVcast-Pro med Traditionel (PPP) valgt og panelet Intet modem tilsluttet" caption="Siden Modem med Traditionel (PPP) valgt og intet modem i stikket. Med et modem tilsluttet viser kortet til højre signalkvalitet, status, operatør og IPv4-oplysninger." />
+
+## Tjek 1: Er modemmet fundet? {/* #check-1 */}
+
+Hvis siden siger **Intet modem tilsluttet**:
+
+<Steps>
+
+1. Tjek, at modemmets strømlampe lyser, og at det sidder fast i en USB-port.
+2. Et modem kan trække mere strøm, end en USB-port på en Raspberry Pi kan levere. Hold øje med rækken **Strømforsyning** på dashboardet. Viser den **Spændingen er for lav – brug en kraftigere strømforsyning**, så ret strømmen først: [Undervoltage og CPU-throttling](./undervoltage-and-throttling.mdx).
+3. Kør `lsusb` på Pi'en for at se modemmet, og `mmcli -L` for at se, om ModemManager har fundet det. Et HiLink-modem vises ikke i `mmcli`; det dukker i stedet op som en netværksgrænseflade i `ip addr`.
+
+</Steps>
+
+Modemmet dukker op på siden af sig selv, så snart det er fundet.
+
+## Tjek 2: Vælg den rigtige modemtype {/* #check-2 */}
+
+Der findes to slags USB-modemer, og **Modemtype** skal passe til dit.
+
+| | **HiLink** | **Traditionel (PPP)** |
+|---|---|---|
+| Sådan ser Linux det | En netværksadapter (modemmet er en lille router) | Et modem, der styres af ModemManager |
+| Hvem opretter forbindelsen | Modemmet selv, automatisk | UAVcast-Pro, med knapperne **Forbind** og **Afbryd** |
+| Huawei-eksempel | E3372**h** | E3372**s** |
+
+Vælger du **Traditionel (PPP)** til et HiLink-modem, siger loggen *HiLink modem detected … Please change your modem type to 'HiLink' in settings.* Skift **Modemtype**, og fejlen forsvinder.
+
+## Tjek 3: APN, PIN og SIM-kortet {/* #check-3 */}
+
+Til et modem af typen **Traditionel (PPP)**:
+
+<Steps>
+
+1. Lad **Access Point Name (valgfrit)** være tomt først. UAVcast-Pro prøver så din operatørs standard-APN og kendte APN'er til SIM-kortet, og husker den, der virker (*Found a working … it will be used from now on* i loggen).
+2. Virker det ikke, skal du indtaste den APN, din operatør oplyser til mobildata. Nogle operatører kræver også **Brugernavn (valgfrit)** og **Adgangskode (valgfrit)**.
+3. Har SIM-kortet en PIN, så indtast den i **PIN-kode (valgfrit)**, eller deaktiver PIN-koden ved at sætte SIM-kortet i en telefon. **Oplåsning påkrævet** under **Modemoplysninger** viser, om SIM-kortet er låst.
+4. Sæt SIM-kortet i en telefon, og tjek, at mobildata virker, og at abonnementet har data tilbage.
+
+</Steps>
+
+Til et HiLink-modem sættes APN'en på modemmets egen webside, normalt på `http://192.168.8.1`. Åbn den fra Pi'en, eller sæt modemmet i en bærbar computer.
+
+:::note UAVcast-Pro bliver ved med at prøve
+Et traditionelt modem forbinder ved opstart og genforbinder selv efter signaltab. Forbinder et modem uden at få en adresse, skifter UAVcast-Pro det til raw-IP-tilstand og prøver igen. Giv det et minut efter opstart, før du ændrer indstillinger.
+:::
+
+## Tjek 4: Gør modemmet til standardruten {/* #check-4 */}
+
+Er Pi'en også på Wi-Fi eller Ethernet, går trafikken ud på det interface, der har prioritet, ikke nødvendigvis modemmet.
+
+<Steps>
+
+1. Gå til **Netværk**.
+2. Under **Netværksprioritet** vælger du **Modemprioritet (udendørstilstand)** før flyvningen. **WiFi-prioritet (indendørstilstand)** sparer mobildata derhjemme, men sender alt over Wi-Fi.
+3. Under **Netværksinterfaces** kontrollerer du, at modeminterfacet er markeret **Standard**, og at **Standard-gateway** viser *via* modeminterfacet.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/networks" alt="Siden Netværk med Netværksprioritet sat til Auto og interfacetabellen, der viser wlan0 som standard" caption="Siden Netværk med Auto (systemstandard) aktiv og Wi-Fi (wlan0) som standardrute. Vælg Modemprioritet (udendørstilstand) her for at sende trafikken over modemmet." />
+
+Test fra Pi'en over modemet alene:
+
+```bash
+ping -c 3 -I wwan0 1.1.1.1   # traditionelt modem (interfacenavnet kan være anderledes)
+ip route                     # den første linje med "default via" er ruten i brug
+```
+
+## Tjek 5: Problemer kun i felten {/* #check-5 */}
+
+- **Roaming**: Et SIM-kort, der bruges i udlandet, kan kræve, at operatøren aktiverer roaming. Tjek det i en telefon med samme SIM-kort.
+- **Dækning**: Kig på **Signalkvalitet** og **Teknologi**. Nogle IoT-SIM-kort virker kun på bestemte bånd eller teknologier.
+- **Subnet-konflikt**: HiLink-modemmer uddeler `192.168.8.x`. Bruger dit hjemme- eller kontornetværk også `192.168.8.0/24`, går routingen i stykker. Skift LAN'et eller modemmets subnet.
+
+## Stadig intet internet? {#still-no-internet}
+
+[Hent logfilerne](./collect-logs.mdx) med **Modemmanager** valgt, læg outputtet af `mmcli -m 0` og `ip route` ved, og send det til **support@uavmatrix.com** sammen med modemmets model og operatøren.
+
+Relateret: [Mobilmodem](../uavcast-pro/connectivity/cellular-modem.mdx) · [Netværk](../uavcast-pro/connectivity/networks.mdx)

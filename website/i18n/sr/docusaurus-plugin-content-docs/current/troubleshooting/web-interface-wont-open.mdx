@@ -1,0 +1,80 @@
+---
+title: "Veb-interfejs programa UAVcast-Pro se ne otvara posle instalacije"
+sidebar_label: "Veb-interfejs se ne otvara"
+description: "Ne možete da otvorite UAVcast-Pro na adresi uređaja posle instalacije? Pronađite pravu adresu, proverite servis uavcast-web, port servera i port 80."
+sidebar_position: 9
+---
+
+# Veb-interfejs se ne otvara
+
+Instalater je završio, ali `http://<device-ip>/` istekne, odbija vezu ili prikazuje stranicu drugog programa.
+
+<SymptomTable rows={[
+  {symptom: 'Istek vremena, ili se stranica nikad ne učita', cause: 'Pogrešna adresa, ili je računar na drugoj mreži', start: '#check-1'},
+  {symptom: 'Veza je odbijena', cause: 'Veb servis nije pokrenut', start: '#check-2'},
+  {symptom: 'Druga veb stranica, na primer nginx ili Apache', cause: 'Nešto drugo koristi port 80', start: '#check-3'},
+  {symptom: 'Radilo je ranije, a stalo posle promene podešavanja', cause: 'Promenjen je port servera', start: '#check-4'},
+  {symptom: 'Učitava se, ali svaka stranica skače na Aplikacija', cause: 'Još nema aktivne licence', start: '#check-5'},
+]} />
+
+## Provera 1: Koristite pravu adresu {/* #check-1 */}
+
+Veb-interfejs podrazumevano radi na **portu 80**, pa je adresa samo `http://<device-ip>/`.
+
+<Steps>
+
+1. Pronađite IP adresu uređaja. Instalater je ispisuje na kraju. Na uređaju možete i da pokrenete `hostname -I`.
+2. Na Raspberry Pi-ju sa podrazumevanim imenom hosta probajte `http://raspberrypi.local/`.
+3. Koristite `http://`, a ne `https://`. Veb-interfejs ne radi preko HTTPS-a.
+4. Proverite da je vaš računar na istoj mreži kao uređaj, ili na istom VPN-u. Preko 4G-a morate da koristite VPN adresu drona.
+
+</Steps>
+
+## Provera 2: Da li veb servis radi? {/* #check-2 */}
+
+Na uređaju pokrenite:
+
+```bash
+sudo systemctl status uavcast-web
+```
+
+Treba da piše **active (running)**. Ako ne piše, pokrenite ga i pročitajte zašto je stao:
+
+```bash
+sudo systemctl restart uavcast-web
+journalctl -u uavcast-web --since "1 hour ago"
+```
+
+Veb-interfejsu trebaju i pozadinski servisi. Proverite ih na isti način: `uavcast-factory`, `mavlink-manager`, `uavcast-camera` i `redis-server`. Potpuna lista je u [Servisi i fajlovi](../reference/services-and-files.mdx).
+
+## Provera 3: Port 80 je već zauzet {/* #check-3 */}
+
+Ako je na uređaju instalisan drugi veb server, on možda drži port 80. Saznajte ko sluša:
+
+```bash
+sudo ss -ltnp | grep ':80 '
+```
+
+Zaustavite i isključite drugi server (na primer `sudo systemctl disable --now nginx`), pa ponovo pokrenite `uavcast-web`.
+
+## Provera 4: Promenjen je port servera {/* #check-4 */}
+
+**Aplikacija → Podešavanja → Port servera** premešta veb-interfejs na drugi port, a adresa postaje `http://<device-ip>:<port>/`. Ako ne pamtite port, pročitajte ga na uređaju:
+
+```bash
+grep SERVER_PORT /etc/systemd/system/uavcast-web.service
+```
+
+## Provera 5: Svaka stranica vodi na Aplikacija {/* #check-5 */}
+
+To je očekivano dok na uređaju nije aktivna licenca. Aktivirajte je pod **Aplikacija → Upravljanje licencama**. Ako to ne uspe, pogledajte [Licenca se ne aktivira](./license-activation-failed.mdx).
+
+## Provera 6: Instalacija nije završena {/* #check-6 */}
+
+Ako `uavcast-web` ne postoji (`Unit uavcast-web.service could not be found`), instalacija je stala rano. Pogledajte [Instalacija ne uspeva](./installation-fails.mdx).
+
+## Još uvek ne radi? {#still-no-luck}
+
+Pošaljite ispis komandi `systemctl status uavcast-web` i `journalctl -u uavcast-web --since yesterday`, kao i `/opt/uavcast-pro/installer.log`, na **support@uavmatrix.com**.
+
+Srodno: [Instalacija UAVcast-Pro](../get-started/installation.mdx) · [Podešavanja aplikacije](../uavcast-pro/application-settings.mdx)

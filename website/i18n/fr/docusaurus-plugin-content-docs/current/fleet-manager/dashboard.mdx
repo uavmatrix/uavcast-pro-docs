@@ -1,0 +1,47 @@
+---
+title: "Tableau de bord de Fleet Manager et journal d’activité"
+sidebar_label: "Tableau de bord"
+description: "Consultez le tableau de bord de Fleet Manager : drones totaux et en ligne, taille de l’équipe, état des drones, liste de démarrage et activité récente."
+sidebar_position: 6
+---
+
+# Tableau de bord
+
+Le **Tableau de bord** est la première page affichée après votre connexion. Il répond à trois questions : combien de drones sont en service en ce moment, lesquels, et ce que votre équipe a modifié récemment.
+
+<Screenshot id="fleet-manager/dashboard" alt="Tableau de bord de Fleet Manager avec quatre cartes de statistiques, la liste État des drones et l’Activité récente" caption="Tableau de bord : les quatre cartes de statistiques, État des drones avec la batterie et le GPS de chaque drone, et Activité récente de l’équipe." />
+
+## Cartes de statistiques {#stats-cards}
+
+| Carte | Affiche |
+|---|---|
+| **Total des drones** | Drones appairés à l’organisation ouverte (*Dans cette organisation*). |
+| **En ligne** | Drones de cette organisation connectés en ce moment, dont on a reçu des nouvelles dans les 20 dernières secondes (*Actuellement connectés*). |
+| **Organisations** | Organisations dont vous êtes membre. |
+| **Membres de l’équipe** | Membres de l’organisation ouverte. |
+
+Changez d’organisation dans la barre latérale pour voir les chiffres d’une autre organisation.
+
+## État des drones {#uav-status}
+
+Liste de vos drones vus le plus récemment, avec leur état, leur batterie et leur dernière prise de contact. Sélectionnez un drone pour ouvrir sa [page du drone](./fleet/uav-details.mdx), ou **Tout afficher** pour aller dans la [Flotte](./fleet/index.mdx).
+
+## Mise en route {#getting-started}
+
+Les nouvelles organisations voient une liste en deux étapes, jusqu’à ce que les deux soient terminées :
+
+1. **Créer ou rejoindre une organisation** (**Accéder à Équipe**)
+2. **Appairer un drone (UAVcast)** (**Appairer un appareil**), terminée lorsque l’organisation compte au moins un drone
+
+Suivez [Ajouter votre premier drone](./pair-uav.mdx) pour la deuxième étape.
+
+## Activité récente {#recent-activity}
+
+Les 10 derniers événements de votre organisation, avec leur auteur. Fleet Manager enregistre notamment :
+
+- drones appairés, réappairés et retirés
+- affectations de flux créées et supprimées, stations sol attribuées
+- membres invités et retirés, changements de rôle, transferts de propriété
+- VPN activé ou désactivé
+
+Le journal d’activité est conservé lorsqu’un drone ou un membre est retiré, de sorte que vous pouvez toujours voir qui a fait quoi.

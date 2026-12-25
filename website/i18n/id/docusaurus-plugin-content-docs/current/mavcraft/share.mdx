@@ -1,0 +1,99 @@
+---
+title: "Tautan berbagi MavCraft GCS: cara kerja, enkripsi, dan privasi (GDPR)"
+description: "Cara kerja tautan berbagi MavCraft GCS: enkripsi end-to-end di komputer Anda, relay UAVmatrix di view.uavmatrix.com yang tidak bisa membaca data Anda, penonton hanya lihat, masa berlaku tautan, dan apa yang tersimpan atau tidak (GDPR)."
+sidebar_position: 10
+sidebar_label: "Tautan berbagi dan privasi"
+---
+
+# Tautan berbagi dan privasi
+
+Panel samping **Bagikan** membuat tautan web pribadi ke peta Anda dan ke kendaraan yang Anda pilih. Siapa pun yang Anda kirimi tautan bisa menonton langsung di browser, di ponsel, atau di komputer, tanpa memasang apa pun. Penonton tidak bisa mengontrol apa pun.
+
+Halaman ini menjelaskan cara kerja tautan, siapa yang menjalankan server yang dilewatinya, dan apa saja yang tepatnya tersimpan atau tidak.
+
+## Membuat tautan {#make-a-link}
+
+Buka tab **Bagikan** di tepi kanan tampilan Terbang, lalu pilih:
+
+- **Judul:** ditampilkan di bagian atas halaman.
+- **Kendaraan:** semua kendaraan, termasuk yang terhubung nanti, atau hanya yang Anda pilih.
+- **Yang dibagikan:** posisi dan jejak, ketinggian dan kecepatan, status, misi dan pagar, video, serta posisi home. Home dimatikan secara default. Apa pun yang Anda biarkan mati tidak pernah dikirim.
+- **Kualitas video:** Otomatis, Rendah, Sedang, atau Tinggi.
+- **Tautan berakhir setelah:** 1, 4, 8, atau 24 jam. Anda bisa menambah satu jam saat berbagi, sampai 24 jam secara total.
+- **Penonton sekaligus:** 25 secara default, paling banyak 100.
+- **Tetap berbagi setelah MavCraft dimulai ulang:** tautan disimpan di keychain komputer Anda dan kembali saat MavCraft dimulai lagi. Tanpa ini, tautan berakhir sekitar 10 menit setelah MavCraft ditutup. Dengan ini, sekitar 1 jam.
+
+Tekan **Mulai berbagi**, lalu salin tautannya atau tampilkan kode QR-nya. **Hentikan berbagi** mengakhiri tautan seketika untuk semua orang.
+
+## Cara kerjanya {#how-it-works}
+
+![MavCraft mengenkripsi tampilan di komputer Anda dan mengirim data terkunci ke relay UAVmatrix di view.uavmatrix.com. Relay meneruskannya ke browser yang membuka tautan. Kuncinya hanya berpindah di dalam tautan yang Anda kirim sendiri](/img/mavcraft/share-how-it-works.svg)
+
+1. **MavCraft membuat rahasia** di komputer Anda: 22 karakter acak. Dari situ MavCraft menurunkan dua hal: **id channel**, yang memberi tahu relay tautan mana ini, dan **kunci AES-256-GCM**, yang mengunci data.
+2. **MavCraft mengenkripsi semuanya di komputer Anda**, yaitu kendaraan, misi, pagar, dan video, sebelum apa pun meninggalkannya.
+3. **Data terkunci dikirim ke relay UAVmatrix** di `view.uavmatrix.com`, yang meneruskannya ke semua orang yang menonton tautan itu. Relay hanya memegang id channel. Relay tidak pernah memegang kuncinya, jadi tidak bisa membaca posisi, nama, video, atau apa pun yang Anda bagikan.
+4. **Anda sendiri mengirim tautannya**, lewat chat, email, atau kode QR. Bentuknya seperti `https://view.uavmatrix.com/#…`. Kuncinya ada di bagian setelah `#`. Browser tidak pernah mengirim bagian itu ke server, jadi kunci tidak pernah sampai ke relay, Cloudflare, atau pihak lain di antaranya.
+5. **Browser membuka data** dengan kunci dari tautan, lalu menampilkan peta, kendaraan, dan video.
+
+### Hanya lihat {#view-only}
+
+Browser penonton hanya bisa mengirim satu hal kembali: ping untuk menjaga koneksi. Tidak ada cara mengirim perintah, mengubah pengaturan, atau menjangkau kendaraan lewat tautan berbagi. MavCraft sendiri hanya tahu berapa banyak orang yang menonton dan kapan tautan berakhir.
+
+### Tautan berakhir {#links-end}
+
+Tautan berakhir saat Anda menekan **Hentikan berbagi**, saat waktunya habis (paling lama 24 jam), atau saat MavCraft sudah tidak berjalan selama 10 menit (1 jam dengan **Tetap berbagi setelah MavCraft dimulai ulang**). Setelah itu halaman menyatakan bahwa tautannya sudah berakhir. Tautan yang sudah berakhir tidak bisa dibuka lagi atau dihidupkan kembali oleh siapa pun, jadi buat tautan baru jika Anda ingin berbagi lagi.
+
+### Siapa yang menjalankan relay {#who-runs-the-relay}
+
+Relay dijalankan oleh **UAVmatrix**, yang dioperasikan oleh **Kodea Solutions Egeland ENK** (Norwegia, org. nr. 911 782 162). Relay berjalan di server yang disewa dari **Hetzner Online GmbH**, dengan **Cloudflare** di depannya untuk perlindungan terhadap serangan. Cloudflare dan Hetzner hanya melihat data berbagi yang terenkripsi, sama seperti relay.
+
+Relay adalah bagian dari layanan UAVmatrix. MavCraft sendiri gratis dan open source, dan kode enkripsinya ada di [repositori MavCraft](https://github.com/uavmatrix/mavcraft) publik (`crates/mavcraft-share`).
+
+## Privasi dan GDPR {#privacy-and-gdpr}
+
+Kami membuat tautan berbagi agar kami **tidak bisa melihat apa yang Anda bagikan**. Kami tidak menyimpan data pribadi tentang orang yang berbagi maupun penontonnya. Untuk menjalankan layanan dan melindunginya dari penyalahgunaan, relay memang memproses sedikit data teknis, dan semuanya tercantum lengkap di sini.
+
+### Yang tidak bisa dilihat relay {#what-the-relay-cant-see}
+
+- Posisi, jejak, ketinggian, nama, misi, pagar, posisi home, atau video kendaraan. Semuanya dienkripsi dengan kunci yang tidak pernah kami miliki.
+- Kunci tautan atau tautan lengkapnya.
+- Judul berbagi.
+
+### Yang disimpan relay selama tautan terbuka {#what-the-relay-keeps-while-a-link-is-open}
+
+- **Id channel** dari setiap tautan yang terbuka, hash dari token rahasia yang dipakai MavCraft untuk mengelolanya, kapan tautan dibuat, kapan berakhir, dan batas penontonnya. Ini disimpan di disk server (`shares.json`) hanya agar tautan yang terbuka tetap berfungsi jika relay dimulai ulang. Tidak berisi kunci dan tidak ada apa pun tentang Anda. Data ini dihapus saat tautan berakhir.
+- **Id tautan yang sudah berakhir** selama sampai 25 jam setelah berakhir, agar tidak ada yang bisa membuat tautan baru dengan id yang sama. Setelah itu dihapus.
+- **Bingkai terenkripsi terbaru** dari setiap jenis (kendaraan, misi, jejak), hanya di memori, agar siapa pun yang membuka tautan langsung melihat peta. Bingkai ini tetap terenkripsi, dan hilang saat tautan berakhir.
+- **Alamat IP, hanya di memori,** untuk membatasi berapa banyak tautan yang bisa dibuat dari satu alamat per jam, dan berapa banyak tampilan yang bisa dibuka dari satu alamat sekaligus. Alamat ini tidak pernah ditulis ke disk atau log, dan dilupakan saat tampilan ditutup atau setelah satu jam.
+
+### Hitungan penggunaan anonim {#anonymous-usage-counts}
+
+Relay menyimpan **hitungan per hari**, tanpa apa pun yang mengidentifikasi seseorang, tautan, atau alamat IP. Hitungan ini membantu kami melihat apakah fitur ini dipakai dan berjalan dengan baik:
+
+- Tautan yang dibuat, tautan yang ditonton, berapa kali tautan dibuka, jumlah penonton terbanyak sekaligus, dan berapa lama tautan bertahan.
+- Cara tautan berakhir (dihentikan, kedaluwarsa, atau MavCraft sudah tidak berjalan).
+- Versi MavCraft dan sistem operasi pengirim (misalnya `0.2.30`, `windows`).
+- **Negara** pengirim dan setiap penonton, sebagai dua huruf (misalnya `NO`). Ini berasal dari header negara Cloudflare. Alamat IP-nya sendiri tidak disimpan.
+- **Jenis perangkat** penonton (ponsel, tablet, atau desktop) dan **browser** (Chrome, Edge, Safari, Firefox, atau lainnya), dibaca dari User-Agent browser. User-Agent itu sendiri tidak disimpan.
+- Apakah video dibagikan dan ditonton, serta berapa banyak data terenkripsi yang diteruskan.
+
+Hitungan ini disimpan selama **400 hari**, lalu dihapus. Karena hanya berupa total per hari, hitungan ini tidak bisa dilacak kembali ke Anda atau ke sebuah tautan.
+
+### Yang tidak disimpan {#what-isnt-kept}
+
+- **Tidak ada log akses.** Pencatatan akses server web dimatikan untuk `view.uavmatrix.com`.
+- **Tidak ada cookie dan tidak ada skrip pelacakan** di halaman penonton. Halaman hanya mengingat pilihan peta terang atau gelap Anda di browser sendiri (local storage).
+- **Tidak ada akun.** Anda tidak perlu masuk untuk berbagi atau menonton.
+
+### Layanan lain yang terlibat {#other-services-involved}
+
+- **Cloudflare** menangani koneksi ke `view.uavmatrix.com` dan melihat alamat IP pengunjung, seperti situs mana pun yang berada di balik Cloudflare. Ia hanya melihat data berbagi yang terenkripsi. Lihat [kebijakan privasi Cloudflare](https://www.cloudflare.com/privacypolicy/).
+- **Ubin peta** di halaman penonton dimuat dari [OpenFreeMap](https://openfreemap.org/), langsung oleh browser penonton. Seperti layanan peta mana pun, layanan ini melihat alamat IP penonton dan area peta yang ditampilkan.
+
+### Hak Anda {#your-rights}
+
+Dasar hukum untuk data teknis di atas adalah kepentingan sah kami dalam menjalankan layanan yang berfungsi dan aman (GDPR pasal 6(1)(f)). Karena kami tidak menyimpan data pribadi tentang pengirim maupun penonton, biasanya tidak ada yang bisa kami cari, koreksi, atau hapus tentang Anda. Jika ada pertanyaan, hubungi kami di [uavmatrix@uavmatrix.com](mailto:uavmatrix@uavmatrix.com) atau baca [kebijakan privasi UAVmatrix](https://uavmatrix.com/privacy-policy).
+
+### Jaga tautan Anda tetap pribadi {#keep-your-link-private}
+
+Siapa pun yang memegang tautan bisa menontonnya sampai tautan berakhir, jadi bagikan hanya kepada orang yang Anda percaya. Jika tautan sampai ke orang yang salah, tekan **Hentikan berbagi** dan buat yang baru.

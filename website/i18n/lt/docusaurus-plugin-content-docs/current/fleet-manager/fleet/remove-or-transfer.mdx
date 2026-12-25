@@ -1,0 +1,89 @@
+---
+title: "Drono susiejimas iš naujo, pašalinimas ar perkėlimas programoje Fleet Manager"
+sidebar_label: "Susiejimas iš naujo, pašalinimas, perkėlimas"
+description: "Susiekite droną iš naujo, kai to pareikalauja Fleet Manager, pašalinkite jį iš organizacijos, perkelkite į kitą organizaciją arba pakeiskite borto kompiuterį."
+sidebar_position: 5
+---
+
+# Drono susiejimas iš naujo, pašalinimas ar perkėlimas
+
+Dronas vienu metu priklauso vienai organizacijai. Šiame puslapyje aprašyti trys veiksmai su esamu dronu: susieti jį iš naujo, pašalinti ir perkelti kitur.
+
+## Drono susiejimas iš naujo {#re-pair-a-drone}
+
+Susiejant iš naujo atnaujinamas drono ryšio sertifikatas. Dronas Fleet Manager išlaiko savo įrašą: pavadinimas, telemetrijos istorija, įrašyti skrydžiai ir srautų priskyrimai lieka tokie, kokie buvo.
+
+Tai reikalinga, kai:
+
+- Fleet Manager prie drono rodo **Reikia susieti iš naujo**, arba jo puslapyje rodoma juosta **Šį droną reikia susieti iš naujo**. Fleet Manager perėjo prie naujesnio, griežtesnio sertifikato, o šis dronas dar turi senąjį.
+- Kas nors UAVcast-Pro pasirinko **Atjungti nuo parko**.
+
+<Screenshot id="fleet-manager/drone-detail--repair-required" alt="Drono puslapis su juosta Šį droną reikia susieti iš naujo" caption="Drono puslapis su juosta „Šį droną reikia susieti iš naujo“, kurioje paaiškinami veiksmai Atjungti nuo parko ir Prisijungti prie Fleet Manager." />
+
+<Steps>
+
+1. Drono UAVcast-Pro sąsajoje atidarykite **Parko valdymas** ir pasirinkite **Atjungti nuo parko**. Patvirtinkite **Atjungti nuo parko?**. Jei puslapyje jau rodoma **Prisijungti prie Fleet Manager**, šį veiksmą praleiskite.
+2. Pasirinkite **Prisijungti prie Fleet Manager**, kad gautumėte naują 8 skaitmenų kodą.
+3. Fleet Manager eikite į **Parkas → Susieti įrenginį**, pasirinkite **tą pačią organizaciją** ir įveskite kodą. Vedlio žingsniais eikite taip, kaip aprašyta skyriuje [Pirmo drono pridėjimas](../pair-uav.mdx).
+
+</Steps>
+
+Nepradėkite nuo drono pašalinimo Fleet Manager. Pašalinus ištrinama jo istorija, o susiejant iš naujo ji išlieka.
+
+## Drono pašalinimas {#remove-a-drone}
+
+Naudokite, kai dronas nurašomas, parduodamas arba perkeliamas į kitą organizaciją. Tik savininkams ir administratoriams.
+
+<Steps>
+
+1. Atidarykite drono [puslapį](./uav-details.mdx) ir pasirinkite **Pašalinti**.
+2. Patvirtinkite **Ištrinti droną**.
+
+</Steps>
+
+Jei dronas prisijungęs, Fleet Manager pirmiausia nurodo UAVcast-Pro atsieti ir iki 5 sekundžių laukia atsakymo. Tada UAVcast-Pro vėl rodo **Prisijungti prie Fleet Manager** ir palieka organizacijos VPN.
+
+Jei dronas neprisijungęs arba neatsako, rodomas klausimas su **UAVcast neatsako**, ar tęsti. **Vis tiek ištrinti** pašalina jį tik iš Fleet Manager. Tada, kai vėl galėsite pasiekti droną, patys UAVcast-Pro pasirinkite **Atjungti nuo parko**. Iki tol dronas dar mano, kad yra susietas.
+
+<Screenshot id="fleet-manager/drone-detail--delete" alt="Patvirtinimo langas Ištrinti droną, perspėjantis, kad visa telemetrija ir komandų istorija bus pašalinta" caption="Langas Ištrinti droną pasenusiam orlaiviui, perspėjantis, kad visa telemetrijos ir komandų istorija bus negrįžtamai pašalinta." />
+
+### Ką pašalinimas ištrina {#what-removing-deletes}
+
+| Ištrinama | Išsaugoma |
+|---|---|
+| Drono įrašas ir jo pavadinimas | Įrašai skiltyje **Naujausia veikla** |
+| Visa saugoma telemetrija ir skrydžių istorija, įskaitant įrašytus skrydžius | Įrašytos misijos (jos priklauso organizacijai) |
+| Komandų istorija ir srautų priskyrimai | UAVcast-Pro licencija, kuri lieka aktyvinta drone |
+| Drono VPN įrenginys | |
+
+:::warning Šio veiksmo atšaukti negalima
+Prieš pašalindami droną, skrydžių istorijos eksportuoti negalite. Jei jums reikia duomenų, prieš tai peržiūrėkite ar įrašykite reikiamus duomenis iš [Skrydžių istorijos](../map/flight-history.mdx).
+:::
+
+## Drono perkėlimas į kitą organizaciją {#move-a-drone-to-another-organization}
+
+Fleet Manager neturi atskiro mygtuko vienam dronui perkelti, nes istorija lieka organizacijoje, kuri ją įrašė. Norėdami perkelti droną:
+
+<Steps>
+
+1. Dabartinėje organizacijoje [pašalinkite droną](#remove-a-drone). Jo istorija šioje organizacijoje ištrinama.
+2. Įsitikinkite, kad drono UAVcast-Pro licencija priklauso naujosios organizacijos nariui. Žr. [Licencijos](../licenses.mdx).
+3. Naujojoje organizacijoje [susiekite droną](../pair-uav.mdx).
+
+</Steps>
+
+Jei bandote susieti droną, kuris dar priklauso kitai organizacijai, Fleet Manager sustabdo procesą su pranešimu **Šis dronas jau susietas su organizacija**. Jį atlaisvinti gali tik tos organizacijos savininkas arba administratorius.
+
+Jei reikia perduoti **visą parką** su istorija (pavyzdžiui, parduodant įmonę), organizaciją palikite ir vietoj to [perduokite nuosavybę](../team/index.mdx#transfer-ownership) naujajam savininkui.
+
+## Borto kompiuterio pakeitimas {#replace-the-companion-computer}
+
+Fleet Manager droną atpažįsta pagal įrenginio ID, kurį UAVcast-Pro apskaičiuoja iš borto kompiuterio procesoriaus serijinio numerio ir paleidimo disko (SD kortelės arba SSD). Naujas borto kompiuteris arba nauja SD kortelė ar SSD tame pačiame kompiuteryje pasirodo kaip **naujas** dronas. Jei UAVcast-Pro iš naujo įdiegiama toje pačioje plokštėje ir diske, įrenginio ID išlieka tas pats.
+
+<Steps>
+
+1. Pašalinkite seną droną Fleet Manager (arba palikite jį, kol nebereikia jo istorijos).
+2. Įdiekite UAVcast-Pro naujame kompiuteryje ir aktyvinkite licenciją. Žr. [Licencijos aktyvinimas](../../get-started/license-activation.mdx).
+3. Susiekite jį kaip naują droną ir iš naujo sukurkite jo srautų priskyrimus.
+
+</Steps>

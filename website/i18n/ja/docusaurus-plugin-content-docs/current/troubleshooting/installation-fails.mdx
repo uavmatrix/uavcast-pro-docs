@@ -1,0 +1,68 @@
+---
+title: "UAVcast-Pro のインストールに失敗する"
+description: "No installation candidate found や failed dependencies などの UAVcast-Pro のインストーラーエラーを解決します。64 ビットの OS、インターネット、ディスク、インストーラーのログを確認してください。"
+sidebar_position: 10
+---
+
+# インストールに失敗する
+
+`curl -fsSL https://install.uavmatrix.com | sudo bash` を実行したところ、エラーで止まった、動かなくなった、または終わったものの Web 画面が動かない場合です。
+
+<SymptomTable rows={[
+  {symptom: 'No installation candidate for … found!', cause: '32 ビットの OS、または非対応のアーキテクチャ', start: '#check-1'},
+  {symptom: 'Failed to update package lists、または Failed to install dependencies', cause: 'インターネットに接続できない、または apt の設定が壊れている', start: '#check-2'},
+  {symptom: 'Pi Zero 2 W で長時間止まる', cause: 'メモリ不足と遅いストレージ', start: '#check-3'},
+  {symptom: 'Service failed to start', cause: 'インストール後にコンポーネントを起動できなかった', start: '#check-4'},
+]} />
+
+## 確認 1：64 ビットのオペレーティングシステム {/* #check-1 */}
+
+UAVcast-Pro v6 には 64 ビットの OS が必要です。arm64 または amd64（x86 の PC）です。arm64 では、Raspberry Pi 以外のボード（Jetson などの ARM ボード）には UAVcast-Pro 6.5.3 以降が必要です。古いインストーラーは *Device is not a Raspberry Pi* と表示して止まります。
+
+```bash
+dpkg --print-architecture   # arm64 または amd64 と表示される必要があります
+uname -m                    # aarch64 または x86_64
+```
+
+`armhf`、`armv7l`、`i686` と表示される場合は、32 ビットの OS を使っています。Raspberry Pi Imager で **Raspberry Pi OS (64-bit)** を書き込み、インストールし直してください。対応しているシステムは Raspberry Pi OS、Debian、Ubuntu です。[対応ハードウェア](../reference/supported-hardware.mdx) をご覧ください。
+
+## 確認 2：インターネットと apt {/* #check-2 */}
+
+インストーラーは、UAVcast-Pro とシステムのパッケージをダウンロードし、ZeroTier と Tailscale をインストールします。
+
+<Steps>
+
+1. インターネットに接続できるか確認します：`curl -I https://install.uavmatrix.com`。
+2. `sudo apt update` を手動で実行し、表示されたエラーを直します。たとえば、期限切れのキーを持つサードパーティのリポジトリがある場合があります。
+3. インストーラーをもう一度実行します。何度実行しても問題ありません。
+
+</Steps>
+
+## 確認 3：低電力のボード {/* #check-3 */}
+
+Raspberry Pi Zero 2 W では、インストールに Pi 4 や 5 よりずっと時間がかかります。インストーラーには所要時間の目安が表示されます。完了するまで待ってください。高速な SD カードと安定した電源を使ってください。インストール中に電圧低下でリセットされると、インストールが途中で止まったままになります。
+
+## 確認 4：インストーラーのログを読む {/* #check-4 */}
+
+インストーラーは、すべてを `/opt/uavcast-pro/installer.log` に書き出します。
+
+```bash
+sudo tail -n 100 /opt/uavcast-pro/installer.log
+```
+
+最後のエラー行を確認してください。インストーラーが `/opt/uavcast-pro` を作成する前に失敗した場合は、ログが `/tmp/uavcast-installer.log` にあります。
+
+## 特定のバージョンをインストールする {#install-a-specific-version}
+
+お使いのアーキテクチャで利用できるバージョンを一覧表示する、またはそのうちの 1 つをインストールするには、次のコマンドを使います。
+
+```bash
+curl -fsSL https://install.uavmatrix.com | bash -s -- -l          # バージョンの一覧を表示
+curl -fsSL https://install.uavmatrix.com | sudo bash -s -- -b 6.5.2  # 6.5.2 をインストール
+```
+
+## それでも失敗する場合 {#still-failing}
+
+`/opt/uavcast-pro/installer.log`、`cat /etc/os-release` と `dpkg --print-architecture` の出力、ボードの機種を **support@uavmatrix.com** に送ってください。
+
+関連：[UAVcast-Pro をインストールする](../get-started/installation.mdx)

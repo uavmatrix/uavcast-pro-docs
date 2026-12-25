@@ -1,0 +1,153 @@
+---
+title: "Nema videa u programu QGroundControl ili Mission Planner"
+sidebar_label: "Nema videa u zemaljskoj stanici"
+description: "Telemetrija radi, ali video ostaje crn u QGroundControl ili Mission Planneru? Provjerite kameru, Omogući video, IP odredišta, UDP 5600 i zemaljsku stanicu."
+sidebar_position: 2
+---
+
+# Nema videa u programu QGroundControl ili Mission Planner
+
+Telemetrija stiže i dron se prikazuje na karti, ali područje videa ostaje crno ili prozor za video u programu QGroundControl kaže **WAITING FOR VIDEO**. Provjere obavljajte redom. Većina slučajeva riješi se provjerom 2 ili 3.
+
+<Screenshot id="gcs/qgroundcontrol--fly-view" url="QGroundControl" alt="QGroundControl Fly view povezan s ArduPilot letjelicom: traka s alatima s Not Ready i Stabilize, misija s pet putnih točaka na karti s No GPS Lock for Vehicle, te prozor videa u donjem lijevom kutu s WAITING FOR VIDEO" caption="Simptom u programu QGroundControl: telemetrija stiže (Not Ready, Stabilize na traci s alatima; No GPS Lock jer ova radna postava nema GPS), ali prozor videa u donjem lijevom kutu kaže WAITING FOR VIDEO." />
+
+<SymptomTable rows={[
+  {symptom: 'Video je crn u zemaljskoj stanici i u pregledu UAVcast-Pro uživo', cause: 'Kamera ne šalje tok na dronu', start: '#check-1'},
+  {symptom: 'Pregled uživo radi, zemaljska stanica ostaje crna', cause: 'Omogući video je isključeno za ovu zemaljsku stanicu ili je IP kriv', start: '#check-2'},
+  {symptom: 'Radilo na Wi-Fi-ju kod kuće, crno preko 4G-a', cause: 'Odredište koristi lokalnu IP adresu umjesto VPN adrese', start: '#check-2'},
+  {symptom: 'Sve izgleda ispravno, a na Windowsu je i dalje crno', cause: 'Vatrozid blokira dolazni UDP na portu 5600', start: '#check-3'},
+  {symptom: 'QGroundControl prikazuje video, Mission Planner ne', cause: 'Mission Planner nema postavljen GStreamer izvor', start: '#check-4'},
+]} />
+
+## Provjera 1: Potvrdite da kamera šalje tok na dronu {/* #check-1 */}
+
+Ako dron ne proizvodi video, nijedna postavka u zemaljskoj stanici neće pomoći.
+
+<Steps>
+
+1. Otvorite web sučelje UAVcast-Pro i idite na **Kamera → Postavke kamere**.
+2. Provjerite je li **Omogući kameru?** postavljeno na **Da** i je li kamera odabrana u **Odaberi kameru**.
+3. Provjerite radi li kamera: redak **Video** na nadzornoj ploči treba pisati **Radi**. Ako je zaustavljena, pritisnite **Pokreni** na stranici Kamera (gumb glasi **Ponovno pokreni** dok kamera radi).
+4. Uključite **Omogući pregled uživo?** i pogledajte **Pregled uživo**. Ako vidite sliku, kamera radi i možete prijeći na provjeru 2.
+5. Ako **Odaberi kameru** kaže **Nema dostupnih kamera**, idite na [Kamera nije otkrivena](./camera-not-detected.mdx).
+
+</Steps>
+
+<Screenshot id="uavcast-pro/camera" alt="Stranica Postavke kamere u UAVcast-Pro s uključenom kamerom CAM 1 i panelom Pregled uživo koji prikazuje No Video Available" caption="Kamera → Postavke kamere s uključenom kamerom CAM 1. Pregled uživo prikazuje No Video Available dok ne uključite Omogući pregled uživo?" />
+
+:::note Pregled nije tok do zemaljske stanice
+Pregled u pregledniku ide kroz ugrađeni medijski poslužitelj (WebRTC na portu 8889). Zemaljska stanica dobiva zaseban H.264 tok preko UDP-a. Radni pregled dokazuje da kamera radi, a ne da UDP tok dolazi do vašeg prijenosnog računala.
+:::
+
+Ako **Zapisi radnji** na stranici Kamera kažu da kamera *does not support* neku razlučivost, odaberite drugu vrijednost u **Razlučivost**. UAVcast-Pro se vraća na najveću podržanu veličinu i u zapisu bilježi koju je koristio.
+
+## Provjera 2: Provjerite odredište zemaljske stanice {/* #check-2 */}
+
+UAVcast-Pro šalje video samo na odredišta na kojima je video uključen. Telemetrija i video imaju zasebne prekidače, a **oboje je isključeno na novom odredištu**.
+
+<Steps>
+
+1. Idite na **Zemaljske stanice** i pronađite karticu za računalo na kojem radi vaša zemaljska stanica.
+2. Provjerite jesu li **Omogući krajnju točku** i **Omogući video** uključeni.
+3. Provjerite **Odredišni IP ili host**. Mora biti IPv4 adresa računala zemaljske stanice gledano s drona. Nazivi hostova se ne prihvaćaju.
+4. Provjerite je li **Video port** `5600` ili port na kojem vaša zemaljska stanica sluša.
+5. Polja se spremaju kad napustite polje ili pritisnete Enter. Zelena kvačica potvrđuje spremanje.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Video port 5600 i prekidač Omogući video uključen" caption="Zemaljske stanice: odredište s uključenim Omogući video i Video portom 5600." />
+
+:::warning Letite preko 4G-a? Koristite VPN IP
+Preko mobilne veze dron ne može doći do lokalne adrese vašeg prijenosnog računala (poput `192.168.1.20`). Koristite adresu koju prijenosno računalo ima na VPN-u (VPN Fleet Managera, Tailscale ili ZeroTier). Na Windowsu pokrenite `ipconfig` i potražite Tailscale ili ZeroTier adapter.
+:::
+
+Koristite Fleet Manager? Odredišta se stvaraju automatski kad dodate povezivanje toka, a svaki dodatni dron na istoj zemaljskoj stanici dobiva vlastite portove. Provjerite video port prikazan na povezivanju, a ne 5600. Pogledajte [Povezivanja tokova](../fleet-manager/network/stream-bindings.mdx).
+
+## Provjera 3: Dopustite UDP 5600 kroz vatrozid {/* #check-3 */}
+
+Video dolazi kao dolazni UDP promet. Na Windowsu je to blokirano prema zadanim postavkama, čak i kad telemetrija prolazi, jer je zemaljska stanica zatražila iznimku.
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+Otvorite **PowerShell kao administrator** i pokrenite:
+
+```powershell title="PowerShell (administrator)"
+New-NetFirewallRule -DisplayName "UAV Video" -Direction Inbound -Protocol UDP -LocalPort 5600 -Action Allow
+New-NetFirewallRule -DisplayName "MAVLink Telemetry" -Direction Inbound -Protocol UDP -LocalPort 14550 -Action Allow
+```
+
+Adapteri ZeroTier i Tailscale često su svrstani kao *javna* mreža. Pravilo stvoreno na ovaj način vrijedi za sve profile.
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash title="UFW"
+sudo ufw allow 5600/udp comment 'UAV Video'
+sudo ufw allow 14550/udp comment 'MAVLink Telemetry'
+```
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+Vatrozid macOS-a dopušta dolazni UDP za aplikacije koje odobrite. Ako ste kliknuli *Deny* kad je QGroundControl prvi put pokrenut, ponovno ga dopustite u **System Settings → Network → Firewall → Options**.
+
+</TabItem>
+</Tabs>
+
+## Provjera 4: Postavite video u zemaljskoj stanici {/* #check-4 */}
+
+<Tabs>
+<TabItem value="qgc" label="QGroundControl" default>
+
+<Steps>
+
+1. Kliknite ikonu **Q**, zatim **Application Settings**.
+2. Otvorite postavke videa (**Video**, ili **General → Video** u starijim verzijama).
+3. Postavite **Source** na **UDP h.264 Video Stream** i provjerite da UDP adresa koristi port `5600` (**UDP URL** `0.0.0.0:5600` u novijim verzijama, **UDP Port** `5600` u starijima).
+4. Vratite se na Fly view. Pločica s videom trebala bi u roku od nekoliko sekundi prikazati sliku.
+
+</Steps>
+
+</TabItem>
+<TabItem value="mp" label="Mission Planner">
+
+Mission Planner prikazuje video u HUD-u. Ako ostane crn, postavite izvor ručno:
+
+<Steps>
+
+1. Desnom tipkom miša kliknite HUD i odaberite **Video → Set GStreamer Source**.
+2. Zalijepite ovaj cjevovod i potvrdite:
+
+</Steps>
+
+```text title="GStreamer izvor u programu Mission Planner"
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+```
+
+</TabItem>
+</Tabs>
+
+## Provjera 5: Testirajte tok bez zemaljske stanice {/* #check-5 */}
+
+Ovo isključuje softver zemaljske stanice iz procesa. Ako se otvori prozor s videom, dron, mreža i vatrozid su u redu, a problem je u postavkama zemaljske stanice.
+
+```bash title="Windows, Linux i macOS"
+gst-launch-1.0 -v udpsrc port=5600 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! autovideosink sync=false
+```
+
+:::warning Windows: odaberite instalaciju Complete
+Kad instalirate GStreamer (MSVC 64-bit runtime), odaberite **Complete**. Opcija Typical izostavlja H.264 dekoder i naredba javi `no element "avdec_h264"`.
+:::
+
+Prije nego ponovno otvorite zemaljsku stanicu zatvorite test: na portu 5600 u isto vrijeme može slušati samo jedan program. Korak po korak postavljanje prijemnika: [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx), [QGroundControl](../uavcast-pro/ground-stations/qgroundcontrol.mdx), te GStreamer na [Windowsu](../uavcast-pro/ground-stations/gstreamer-windows.mdx), [Linuxu](../uavcast-pro/ground-stations/gstreamer-linux.mdx) ili [macOS-u](../uavcast-pro/ground-stations/gstreamer-macos.mdx).
+
+:::tip Video sada, ali isprekidan preko 4G-a?
+Pogledajte [Isprekidan ili kasni video](./choppy-or-delayed-video.mdx).
+:::
+
+## Još uvijek nema videa? {#still-no-video}
+
+[Preuzmite zapise](./collect-logs.mdx) s odabranim **Poslužitelj kamere** na popisu zapisa i pošaljite ih na **support@uavmatrix.com** zajedno s verzijom UAVcast-Pro, modelom kamere i zemaljskom stanicom koju koristite.
+
+Povezano: [Postavke kamere](../uavcast-pro/camera/index.mdx) · [Zemaljske stanice](../uavcast-pro/ground-stations/index.mdx)

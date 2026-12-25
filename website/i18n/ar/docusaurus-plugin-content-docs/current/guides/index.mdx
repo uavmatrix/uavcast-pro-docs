@@ -1,0 +1,34 @@
+---
+title: "أدلة UAVcast-Pro وFleet Manager"
+description: "أدلة خطوة بخطوة لـ UAVcast-Pro: الطيران عبر 4G، والوصول عن بُعد عبر VPN، ومحطات التحكم الأرضية المتعددة، وRTK عبر NTRIP، والكاميرتان، وتجهيز الأسطول."
+sidebar_position: 1
+---
+
+# الأدلة
+
+شروحات متكاملة تجمع عدة ميزات لإنجاز عمل حقيقي. يذكر كل دليل ما تحتاجه في البداية، وينتهي بفحص يؤكد أن كل شيء يعمل.
+
+## الاتصال بالشبكة {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="الطيران خارج مدى الرؤية عبر 4G" description="المودم وVPN من Fleet Manager، والقياس عن بُعد والفيديو إلى QGroundControl أو Mission Planner." />
+  <Card href="/guides/remote-access-tailscale/" title="الوصول عن بُعد عبر Tailscale" description="الوصول إلى الدرون على شبكتك الخاصة عبر LTE، دون إعادة توجيه المنافذ." />
+  <Card href="/guides/multiple-ground-stations/" title="البث إلى عدة محطات تحكم أرضية" description="طيار ومشغّل حمولة ومراقبون للقراءة فقط على درون واحد." />
+</CardGrid>
+
+## الموقع والفيديو {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="RTK عبر 4G مع خادم بث NTRIP" description="تصحيحات RTCM3 من خادم البث إلى وحدة التحكم في الطيران لتحقيق RTK Fixed." />
+  <Card href="/guides/dual-camera-rc-switching/" title="كاميرتان: التبديل عبر RC أو البث المزدوج" description="بدّل بين الكاميرات من جهاز الإرسال، أو ابثّ الاثنتين معًا." />
+  <Card href="/uavcast-pro/ground-stations/" title="استقبال الفيديو في محطة التحكم الأرضية" description="Mission Planner وQGroundControl وGStreamer على Windows وLinux وmacOS وAndroid وVLC وRTSP." />
+  <Card href="/guides/recording-flight-review/" title="تسجيل الرحلات ومراجعتها" description="الفيديو والقياس عن بُعد على الدرون، يُعاد تشغيلهما على خط زمني واحد." />
+</CardGrid>
+
+## الأساطيل {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="تجهيز أسطول باستخدام Fleet Manager" description="التراخيص والتسمية والإقران وشبكة VPN الخاصة بالمؤسسة وارتباطات البث لعشرين درونًا فأكثر." />
+</CardGrid>
+
+هل هناك شيء لا يعمل؟ ابدأ من [استكشاف الأخطاء وإصلاحها](../troubleshooting/index.mdx).

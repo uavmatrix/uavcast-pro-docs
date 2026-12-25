@@ -1,0 +1,130 @@
+---
+title: "Térkép-beállítások a MavCraft GCS-ben: szolgáltatók, 3D, offline térképek és API-kulcsok"
+description: "Térképszolgáltató választása a MavCraft GCS-ben, 3D-domborzat és szintetikus látás bekapcsolása, térképek letöltése offline repüléshez, valamint Mapbox, Esri, MapTiler vagy Google kulcsok hozzáadása."
+sidebar_position: 7
+sidebar_label: "Térkép"
+---
+
+# Térkép
+
+A **Térkép** fül a jobb szélen azt állítja be, melyik térképet látja. Ami rá van rajzolva, azért lásd: [Térképrétegek](./map-overlays.mdx). Minden beállítás minden térképre vonatkozik: a Repülés, a Tervezés, a 3D és a saját ablakukban lévő térképekre.
+
+## Térképszolgáltató {#map}
+
+<Showcase image="/img/mavcraft/settings/map-base.webp" alt="A Térkép szakasz: szolgáltató OpenStreetMap, típus Utca, sötét térkép kikapcsolva, magasság Terrain Tiles, és terep a járműhöz bekapcsolva">
+
+- **Szolgáltató**: az OpenStreetMap azonnal működik. Néhány másikhoz kulcs kell. Lásd: [API-kulcsok](#api-keys).
+- **Típus**: utca, műhold, hibrid vagy domborzat, a szolgáltatótól függően.
+- **Sötét térkép**: éjszaka kíméli a szemet.
+- **Magasság**: honnan származnak a talajmagasságok. Ezeket használja a kurzor alatti magassághoz, a Tervezés domborzatprofiljához és a 3D-nézethez.
+- **Terep a járműnek**: a talajmagasságokat elküldi a járműnek, amikor kéri, így a terepkövetés domborzatfájlok nélkül is működik a jármű SD-kártyáján.
+
+</Showcase>
+
+| Szolgáltató | Lefedettség | Kulcs szükséges | Letöltés offline használatra |
+| --- | --- | --- | --- |
+| OpenStreetMap, OpenTopoMap | Világ | Nem | Nem |
+| Kartverket | Norvégia | Nem | Igen |
+| USGS National Map | Egyesült Államok | Nem | Igen |
+| Esri, Mapbox, MapTiler | Világ | Igen | Nem, de a megtekintett csempék gyorsítótárban maradnak |
+| VWorld | Dél-Korea | Igen | Nem |
+| Egyéni csempekiszolgáló | Ön választja | A kiszolgálótól függ | Ha a kiszolgáló engedi |
+
+## 3D-nézet {#3d-view}
+
+<Showcase image="/img/mavcraft/settings/map-3d.webp" alt="A 3D-nézet szakasz: domborzat az AWS Terrain Tiles-ból, túlzás, épületek: nincs, OSM-épületek vagy Google Photorealistic 3D, és mezők egy Cesium ion tokenhez és egy Google Maps Platform kulcshoz" reverse>
+
+A 2D és a 3D közötti váltás a felső sávban lévő gombbal történik. A 3D-nézet ingyenes. A térképe a talajra kerül.
+
+- **Terep**: az AWS Terrain Tiles nem igényel kulcsot, és offline is működik a letöltött területeken.
+- **Túlzás**: magasabbra rajzolja a dombokat, így könnyebb olvasni a terepet. A számok valósak maradnak.
+- **Épületek és 3D felület**: az egyszerű épületekhez ingyenes Cesium ion token kell. A Google Photorealistic 3D-hez saját Google Maps Platform-kulcs kell, és a Google az igénybevétele után számláz.
+- **Havi Google-munkamenet-keretem**: a MavCraft figyelmeztet, ha a keret 80 százalékát már felhasználta.
+
+A kulcsok ennek a számítógépnek a kulcstartójában maradnak.
+
+</Showcase>
+
+Cesium ion tokenhez hozzon létre fiókot az [ion.cesium.com](https://ion.cesium.com) oldalon, nyissa meg az **Access Tokens** részt, és másolja ki az alapértelmezett tokent.
+
+## Szintetikus látás {#synthetic-vision}
+
+<Showcase image="/img/mavcraft/settings/map-synth.webp" alt="A Szintetikus látás szakasz: Terep a HUD mögött bekapcsolva, Terepnézet megjelenítése, látószög Illesztés a HUD-hoz, kamera dőlése Rögzített, missziós útvonal és más járművek bekapcsolva">
+
+A jármű nézőpontjából látható előttünk lévő terepet mutatja.
+
+- **Terep a HUD mögött**: akkor használja, ha nincs videó a HUD alatt.
+- **Terepnézet megjelenítése**: úgy nyitja meg a terepet, mintha kamera lenne.
+- **Látószög** és **Kamera dőlése**: állítsa be őket a valódi kameráéhoz hasonlóan, hogy a két kép egyezzen.
+- **Missziós útvonal** és **Más járművek és forgalom**: ezeket a terepképen rajzolja meg.
+
+</Showcase>
+
+A szintetikus látás segítség, nem érzékelő. Nem mutatja a fákat, a darukat vagy a villanyvezetékeket.
+
+## Offline térképek {#offline-maps}
+
+<Showcase image="/img/mavcraft/settings/map-offline.webp" alt="Az Offline térképek szakasz: böngészési gyorsítótár, Nem gyorsítótárazott területek árnyékolása Offline, és a gombok Terület hozzáadása, Importálás és Exportálás" reverse>
+
+Töltsön le egy területet a bázison, majd repüljön internet nélkül.
+
+1. Válasszon olyan szolgáltatót, amely engedi a letöltést, például a Kartverketet, az USGS-t vagy a saját csempekiszolgálóját.
+2. Kattintson a **Terület hozzáadása** gombra, és rajzolja meg a területet a térképen.
+3. Állítsa be a **Nagyítási szintek** értékeit. A nagyobb szám több részletet és nagyobb letöltést ad. Kattintson a **Letöltés** gombra.
+
+A **Nem gyorsítótárazott területek árnyékolása** mintázatot rajzol azokra a térképrészekre, amelyek internet nélkül üresek maradnak. Az **Importálás** egy MBTiles-fájlt vagy egy másik számítógépről származó csempecsomagot nyit meg. Az **Exportálás** egyet ment.
+
+</Showcase>
+
+## API-kulcsok {#api-keys}
+
+<Showcase image="/img/mavcraft/settings/map-tokens.webp" alt="Az API-kulcsok szakasz üres mezőkkel a Mapbox, Esri, MapTiler és VWorld számára">
+
+Illessze be a kívánt szolgáltató kulcsát, majd válassza ki a **Szolgáltató** alatt. A kulcsok ezen a számítógépen maradnak.
+
+- **Mapbox**: [account.mapbox.com](https://account.mapbox.com) › **Tokens**. A `pk.` kezdetű nyilvános tokent használja.
+- **Esri**: API-kulcs az [ArcGIS Location Platformtól](https://location.arcgis.com).
+- **MapTiler**: [cloud.maptiler.com](https://cloud.maptiler.com) › **API keys**.
+- **VWorld**: [vworld.kr](https://www.vworld.kr).
+
+</Showcase>
+
+## Mapbox-stílus {#mapbox-style}
+
+<Showcase image="/img/mavcraft/settings/map-mapbox.webp" alt="A Mapbox-stílus szakasz a mezőkkel: Fiók és Stílus" reverse>
+
+Használhat olyan térképet, amelyet a Mapbox Studióban készített. A Studióban nyissa meg a stílus **Share** menüjét, és nézze meg a stílus URL-jét. Ebben mindkét érték benne van:
+
+```text
+mapbox://styles/<account>/<style>
+```
+
+Ezután válassza a Mapboxot szolgáltatónak, és az **Egyéni** típust.
+
+</Showcase>
+
+## Egyéni csempekiszolgáló {#custom-tile-server}
+
+<Showcase image="/img/mavcraft/settings/map-custom.webp" alt="Az Egyéni csempekiszolgáló szakasz egy URL-mezővel, egy forrásmegjelölés mezővel és egy Egyéni csempék használata gombbal">
+
+Írja be a saját csempekiszolgálójának címét, és kattintson az **Egyéni csempék használata** gombra.
+
+- A `{z}`, `{x}` és `{y}` a nagyítási szint, az oszlop és a sor.
+- A `{-y}` azokhoz a kiszolgálókhoz való, amelyek a sorokat alulról számolják (TMS).
+- A `{s}` az a, b és c aldoménnel rendelkező kiszolgálókhoz való.
+
+</Showcase>
+
+```text title="Példák"
+https://tiles.example.com/{z}/{x}/{y}.png
+http://192.168.1.10:8080/styles/basic/{z}/{x}/{y}.png
+https://{s}.tiles.example.com/{z}/{x}/{-y}.png
+```
+
+## Csempegyorsítótár {#tile-cache}
+
+<Showcase image="/img/mavcraft/settings/map-cache.webp" alt="A Csempegyorsítótár szakasz: Legnagyobb lemez-gyorsítótár 1024 MB és Legnagyobb memória-gyorsítótár 128 MB" reverse>
+
+Mennyi helyet foglalhatnak a térképcsempék a böngészés közben. A letöltött offline területek nem számítanak bele, és ez a korlát sosem törli őket.
+
+</Showcase>

@@ -1,0 +1,60 @@
+---
+title: "เอกสาร UAVcast-Pro: ทุกหน้าของเว็บอินเทอร์เฟซ"
+description: "คู่มืออ้างอิงของเว็บอินเทอร์เฟซ UAVcast-Pro: แดชบอร์ด ตัวควบคุมการบิน แผนที่การบิน สถานีภาคพื้น กล้อง โมเด็ม VPN การจับคู่ Fleet Manager ผู้ใช้ และการตั้งค่า"
+sidebar_position: 1
+sidebar_label: "ภาพรวม"
+---
+
+# UAVcast-Pro
+
+ส่วนนี้อธิบายทุกหน้าของเว็บอินเทอร์เฟซ UAVcast-Pro เรียงตามลำดับในแถบด้านข้างของแอป แต่ละหน้าบอกว่าหน้าจอนั้นใช้ทำอะไร ตั้งค่าอย่างไร และแสดงทุกการตั้งค่าพร้อมค่าเริ่มต้น เพิ่งเริ่มใช้ UAVcast-Pro ใช่ไหม เริ่มที่[เริ่มต้นอย่างรวดเร็ว](../get-started/quick-start.mdx)
+
+## การปฏิบัติงาน {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="แดชบอร์ด" description="สุขภาพของตัวควบคุมการบิน GPS ลิงก์ วิดีโอ และพลังงาน ในภาพเดียว" />
+  <Card href="/uavcast-pro/data-streams/" title="สตรีมข้อมูล" description="แดชบอร์ดสดแบบกำหนดเองสำหรับค่า MAVLink หรือค่าเซนเซอร์ใดก็ได้" />
+  <Card href="/uavcast-pro/flight-controller/" title="ตัวควบคุมการบิน" description="การเชื่อมต่อ USB หรือ UART พร้อมตรวจหาพอร์ตและอัตราบอดอัตโนมัติ NTRIP/RTK และอินเจกเตอร์" />
+  <Card href="/uavcast-pro/flight-map/" title="แผนที่การบิน" description="แผนที่สด HUD ในห้องนักบิน อาร์ม/ปลดอาร์ม โหมด ภารกิจ วิทยุ ตัวตรวจสอบ และการวิเคราะห์บันทึก" />
+  <Card href="/uavcast-pro/ground-stations/" title="สถานีภาคพื้นและวิดีโอ" description="ปลายทาง พร้อมขั้นตอนการตั้งค่า Mission Planner, QGroundControl, GStreamer, Android และ VLC ทีละขั้น" />
+</CardGrid>
+
+## การเชื่อมต่อ {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="โมเด็ม" description="โมเด็ม 4G/LTE แบบ HiLink และแบบทั่วไป พร้อม APN อัตโนมัติ" />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="เครือข่ายส่วนตัวเสมือน (VPN)" description="VPN ของ Fleet Manager หรือเครือข่าย Tailscale หรือ ZeroTier ของคุณเอง" />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Dynamic DNS" description="ทำให้ชื่อโฮสต์ชี้ไปยัง IP สาธารณะของโดรนอยู่เสมอ" />
+  <Card href="/uavcast-pro/connectivity/networks/" title="เครือข่าย" description="อินเทอร์เฟซ และลำดับความสำคัญระหว่าง Wi-Fi กับโมเด็ม" />
+</CardGrid>
+
+## สื่อ {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="การตั้งค่ากล้อง" description="กล้อง CSI และ USB ความละเอียด บิตเรต และวิดีโอ H.264 ความหน่วงต่ำผ่าน UDP" />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="กล้องสองตัว" description="การสลับด้วยช่อง RC หรือสตรีมคู่" />
+  <Card href="/uavcast-pro/camera/audio/" title="เสียง" description="เสียงจากไมโครโฟนในภาพตัวอย่างและส่งไปยังสถานีภาคพื้น" />
+  <Card href="/uavcast-pro/camera/recordings/" title="การบันทึก" description="บันทึกวิดีโอและเทเลเมทรีบนโดรน พร้อมการทบทวนการบิน" />
+</CardGrid>
+
+## การจัดการ {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="การจัดการฝูงบิน" description="จับคู่โดรนกับ UAVmatrix Fleet Manager" />
+  <Card href="/uavcast-pro/users/" title="ผู้ใช้" description="การเข้าสู่ระบบของผู้ดูแลระบบและผู้ใช้แบบอ่านอย่างเดียว" />
+  <Card href="/uavcast-pro/application-settings/" title="แอปพลิเคชัน" description="พอร์ต ภาษา บันทึกสำหรับฝ่ายซัพพอร์ต การสำรองและกู้คืนฐานข้อมูล" />
+</CardGrid>
+
+## พอร์ตโดยสรุป {#ports-at-a-glance}
+
+| พอร์ต | ทิศทาง | ใช้สำหรับ |
+|---|---|---|
+| TCP 80 | เบราว์เซอร์ → โดรน | เว็บอินเทอร์เฟซ (ปรับได้) และอินเจกเตอร์ HTTP |
+| UDP 14550 | โดรน → สถานีภาคพื้น | เทเลเมทรี MAVLink (ต่อปลายทาง ปรับได้) |
+| UDP 5600 | โดรน → สถานีภาคพื้น | วิดีโอ กล้อง 1 (ต่อปลายทาง ปรับได้) |
+| UDP 5601 | โดรน → สถานีภาคพื้น | วิดีโอ กล้อง 2 เมื่อใช้สตรีมคู่ (ค่าเริ่มต้นคือ พอร์ตวิดีโอ + 1) |
+| UDP 5602 | โดรน → สถานีภาคพื้น | เสียง (พอร์ตวิดีโอ + 2) |
+| TCP 8889, UDP 8189 | เบราว์เซอร์ → โดรน | ภาพตัวอย่างสด (การส่งสัญญาณและสื่อของ WebRTC) |
+| TCP 8883 | โดรน → Fleet Manager | การเชื่อมต่อ Fleet Manager (MQTT บน TLS) |
+| TCP 2101 | โดรน → เซิร์ฟเวอร์ NTRIP (caster) | การแก้ไข RTK (พอร์ตของเซิร์ฟเวอร์) |
+| UDP 14600 | เซนเซอร์ → โดรน | อินเจกเตอร์ UDP (ค่าเริ่มต้น ปรับได้) |

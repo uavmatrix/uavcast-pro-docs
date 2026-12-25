@@ -1,0 +1,138 @@
+---
+title: "Paneli Vozilo, Izlazi i Provera pre leta u MavCraft GCS-u"
+description: "Armujte, poletite, promenite režim leta i proverite stanje vozila u MavCraft GCS-u. Pomerajte servo izlaze i releje, pokrećite RC pomoćne funkcije i podesite kontrolnu listu pre leta."
+sidebar_position: 4
+sidebar_label: "Vozilo, izlazi, provera pre leta"
+---
+
+# Vozilo, izlazi i provera pre leta
+
+Ova tri taba na desnoj ivici odnose se na vozilo ispred vas.
+
+## Radnje {#actions}
+
+<Showcase image="/img/mavcraft/settings/vehicle-actions.webp" alt="Odeljak Radnje u panelu Vozilo: Prevucite za armovanje, Armuj i poleti 10 m, Armuj i pokreni misiju, RTL, Sleti, Visina poletanja 10 m i Brzina nad tlom sa dugmetom Postavi">
+
+- **Prevucite za armovanje:** prevucite dugme do kraja. Prevucite ponovo da disarmujete.
+- **Armuj i poleti:** armuje i penje se na **Visina poletanja** koju postavite ispod dugmadi.
+- **Armuj i pokreni misiju:** leti misiju koja je na vozilu.
+- **RTL** vraća dron na početni položaj. **Sleti** sleće tamo gde se vozilo nalazi.
+- **Brzina nad tlom:** menja brzinu u letu.
+
+</Showcase>
+
+:::danger
+Motori mogu da se pokrenu čim se vozilo armuje. Držite ljude podalje od propelera, a propelere skinite kad testirate na radnom stolu.
+:::
+
+## Režimi leta {#flight-modes}
+
+<Showcase image="/img/mavcraft/settings/vehicle-modes.webp" alt="Odeljak Režimi leta sa dugmetom za svaki režim, kao što su Stabilize, Guided, Loiter i RTL" reverse>
+
+Kliknite režim da biste prešli na njega. Spisak prikazuje režime koje ovo vozilo ima. Dok je vozilo armovano, MavCraft pita pre nego što pređe u režim koji zahteva pilotove ručice.
+
+</Showcase>
+
+## Ispravnost {#health}
+
+<Showcase image="/img/mavcraft/settings/vehicle-health.webp" alt="Odeljak Ispravnost: RC OK, EKF varijansa 0.10, vibracije, opterećenje CPU-a i kvalitet veze, sa dobrim vrednostima zelenom bojom">
+
+- **EKF varijansa:** koliko je autopilot siguran u svoj položaj. Zeleno je dobro. ArduPilot upozorava na 0,8.
+- **Vibracije:** na tri ose, u m/s². Držite ispod 30.
+- **Opterećenje CPU-a** kontrolera leta.
+- **Veza:** poruke u sekundi i koliko ih se izgubilo.
+
+</Showcase>
+
+## Podešavanje i kalibracija {#setup-and-calibration}
+
+<Showcase image="/img/mavcraft/settings/vehicle-setup.webp" alt="Odeljak Podešavanje i kalibracija sa dugmadima za svaku stranicu podešavanja i Ponovo pokreni vozilo" reverse>
+
+Svako dugme otvara stranicu u **Podešavanje**, na primer za okvir, kompas, radio i test motora. **Ponovo pokreni vozilo** restartuje kontroler leta. Radi samo dok je vozilo disarmovano.
+
+</Showcase>
+
+## Izlazi {#outputs}
+
+Kartica **Izlazi** ručno pomera servo izlaze i prebacuje releje, za hvatač, svetlo ili okidač kamere.
+
+:::warning
+Izlazi koji pokreću motore ili upravljačke površine mogu da pomere vozilo. MavCraft ih sakriva dok ne kliknete **+4 izlaza za motore**, i pita pre nego što išta pošalje na njih ili dok je vozilo armovano. Skinite propelere pre testa.
+:::
+
+### Servo izlazi {#servo-outputs}
+
+<Showcase image="/img/mavcraft/settings/outputs-servos.webp" alt="Odeljak Servo izlazi: jedan red za svaki izlaz sa dugmadima Nisko, Sredina, Visoko i Naizmenično. Izlaz 9 se zove Hvatač, a izlaz 10 Svetla">
+
+- **Nisko**, **Sredina** i **Visoko** šalju tu PWM vrednost. **Naizmenično** prelazi na Nisko ili Visoko, na onu koja je dalje.
+- Kliknite olovku da **imenujete izlaz** i postavite njegove vrednosti Nisko i Visoko. Počinju od 1100 i 1900 µs, i čuvaju se za ovo vozilo.
+- ArduPilot dozvoljava da pomerate samo izlaze koji nisu dodeljeni, RC prosleđivanje, hvatač ili prskalicu. Ostali su označeni sa **u upotrebi**.
+
+</Showcase>
+
+### Releji {#relays}
+
+<Showcase image="/img/mavcraft/settings/outputs-relays.webp" alt="Odeljak Releji sa jednim relejem pod imenom Reflektor i dugmadima Isključeno, Uključeno i Naizmenično" reverse>
+
+Jedan red za svaki relej podešen na vozilu. Kliknite olovku da im date imena.
+
+Nema releja na listi? Postavite funkciju i pin releja u Parametrima, na primer:
+
+```text
+RELAY1_FUNCTION  1
+RELAY1_PIN       54
+```
+
+</Showcase>
+
+### Pomoćne funkcije {#aux-functions}
+
+<Showcase image="/img/mavcraft/settings/outputs-aux.webp" alt="Odeljak Pomoćne funkcije sa redovima za Camera Trigger, Gripper, Fence Enable i Relay2 On/Off, svaki sa Nisko, Sredina i Visoko">
+
+Pokreće jednu od ArduPilot-ovih RC pomoćnih funkcija bez prekidača na predajniku. Izaberite funkciju sa spiska, pa kliknite **Nisko**, **Sredina** ili **Visoko** kao da ste pomerili prekidač. Kliknite **+** da dodate red. Redovi se čuvaju za ovo vozilo.
+
+</Showcase>
+
+### PX4 izlazi {#px4-outputs}
+
+<Showcase image="/img/mavcraft/settings/px4-actuators.webp" alt="Odeljak Offboard aktuatori na PX4 vozilu: Aktuator 1 na MAIN 5 i Aktuator 2 na MAIN 6, sa Nisko, Sredina i Visoko" reverse>
+
+Na PX4 možete da pomerate izlaze podešene na **Offboard Actuator Set 1** do **6**. Prvo tu funkciju postavite pod **Podešavanje › Aktuatori**. **Izlazi uživo** prikazuje vrednost na svakom izlazu u ovom trenutku.
+
+</Showcase>
+
+## Provera pre leta {#preflight}
+
+Kartica **Provera pre leta** prikazuje vašu kontrolnu listu, sa posebnim spiskom za koptere, avione, VTOL-ove i rovere. MavCraft bira spisak koji odgovara povezanom vozilu. Brojač na vrhu pokazuje koliko je stavki prošlo.
+
+### Provere autopilota {#autopilot-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-autopilot.webp" alt="Odeljak Provere autopilota: Ne može da se armuje, sa Compass not calibrated crvenom bojom i linkom Popravi">
+
+Šta sam autopilot kaže o armovanju. Ako ne može da se armuje, svaki razlog je naveden ovde, a **Popravi** otvara stranicu na kojoj ga rešavate.
+
+</Showcase>
+
+### Automatske provere {#automatic-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-automatic.webp" alt="Odeljak Automatske: GPS fiks, sateliti, baterija, EKF i druge provere sa zelenom, žutom ili crvenom tačkom, trenutna vrednost i granica" reverse>
+
+MavCraft ih čita sa vozila. Zeleno znači da su prošle, crveno da nisu, a žuto znači da još nema podataka. Siv broj desno je granica. Kliknite olovku na vrhu panela da promenite granice ili dodate i uklonite provere.
+
+</Showcase>
+
+### Ručne provere {#manual-checks}
+
+<Showcase image="/img/mavcraft/settings/preflight-manual.webp" alt="Odeljak Ručne: lista polja za štikliranje, kao što su Propeleri pričvršćeni i neoštećeni i Baterija pričvršćena">
+
+Stvari koje samo vi možete da vidite. Štiklirajte ih dok obilazite vozilo. Štikliranja se brišu posle svakog leta. Olovkom upišite sopstvene stavke.
+
+</Showcase>
+
+### Opcije {#preflight-options}
+
+<Showcase image="/img/mavcraft/settings/preflight-options.webp" alt="Odeljak Opcije sa uključenim Upozori pri armovanju" reverse>
+
+**Upozori pri armovanju** pita pre nego što klizite za armovanje sa otvorenim stavkama. Nikad ne blokira armovanje.
+
+</Showcase>

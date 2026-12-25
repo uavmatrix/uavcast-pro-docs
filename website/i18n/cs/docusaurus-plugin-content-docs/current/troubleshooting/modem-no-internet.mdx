@@ -1,0 +1,98 @@
+---
+title: "Modem 4G je připojen, ale bez internetu na Raspberry Pi"
+sidebar_label: "Modem nemá internet"
+description: "Modem LTE ukazuje signál a operátora, ale dron nemá internet? Zkontrolujte typ modemu, APN, PIN a data SIM, prioritu sítí a výchozí trasu."
+sidebar_position: 8
+---
+
+# Modem 4G je připojen, ale bez internetu
+
+Stránka **Modem** ukazuje signál, operátora a možná i IP adresu, ale dron nedosáhne na internet: VPN se nepřipojí, licenci nelze ověřit a video s telemetrií se přes LTE do pozemní stanice nedostane.
+
+<SymptomTable rows={[
+  {symptom: 'Modem není připojen', cause: 'Linux modem nevidí, nebo mu chybí napájení', start: '#check-1'},
+  {symptom: 'Chyba, která zmiňuje modem HiLink, nebo chybí tlačítko Připojit u USB klíče', cause: 'Špatný Typ modemu', start: '#check-2'},
+  {symptom: 'Registrovaný v síti, ale bez adresy IPv4', cause: 'Špatné APN, PIN, nebo na SIM nejsou data', start: '#check-3'},
+  {symptom: 'Modem má IP adresu, ale internet jde přes Wi-Fi', cause: 'Priorita sítí upřednostňuje Wi-Fi', start: '#check-4'},
+  {symptom: 'Doma funguje, v terénu ne (nebo naopak)', cause: 'Roaming, pokrytí, nebo domácí síť na podsíti modemu', start: '#check-5'},
+]} />
+
+<Screenshot id="uavcast-pro/modem" alt="Stránka Modem v UAVcast-Pro s vybraným Klasický (PPP) a panelem Modem není připojen" caption="Stránka Modem s vybraným Klasický (PPP) a bez zapojeného modemu. Když je modem připojen, pravá karta ukazuje kvalitu signálu, stav, operátora a informace o IPv4." />
+
+## Kontrola 1: Je modem rozpoznán? {/* #check-1 */}
+
+Pokud stránka hlásí **Modem není připojen**:
+
+<Steps>
+
+1. Zkontrolujte, zda svítí napájecí kontrolka modemu a zda pevně sedí v USB portu.
+2. Modem může odebírat víc proudu, než dodá USB port Raspberry Pi. Sledujte řádek **Napájení** na přehledu. Pokud hlásí **Napětí je příliš nízké – použijte silnější napájecí zdroj**, nejdřív opravte napájení: [Podpětí a omezení výkonu](./undervoltage-and-throttling.mdx).
+3. Na Pi spusťte `lsusb`, abyste uviděli modem, a `mmcli -L`, abyste zjistili, zda ho ModemManager našel. Modem HiLink se v `mmcli` neobjeví. Místo toho se v `ip addr` objeví jako síťové rozhraní.
+
+</Steps>
+
+Jakmile je modem rozpoznán, objeví se na stránce sám.
+
+## Kontrola 2: Vyberte správný typ modemu {/* #check-2 */}
+
+Existují dva druhy USB modemů a **Typ modemu** musí odpovídat tomu vašemu.
+
+| | **HiLink** | **Klasický (PPP)** |
+|---|---|---|
+| Jak ho vidí Linux | Síťový adaptér (modem je malý router) | Modem spravovaný ModemManagerem |
+| Kdo se připojuje | Samotný modem, automaticky | UAVcast-Pro, tlačítky **Připojit** a **Odpojit** |
+| Příklad Huawei | E3372**h** | E3372**s** |
+
+Pokud u modemu HiLink zvolíte **Klasický (PPP)**, log hlásí *HiLink modem detected … Please change your modem type to 'HiLink' in settings.* Změňte **Typ modemu** a chyba zmizí.
+
+## Kontrola 3: APN, PIN a SIM {/* #check-3 */}
+
+U modemu **Klasický (PPP)**:
+
+<Steps>
+
+1. Nejdřív nechte **Přístupový bod (APN, nepovinné)** prázdný. UAVcast-Pro pak zkusí výchozí APN vaší sítě a známá APN pro SIM a zapamatuje si to, které funguje (v logu *Found a working … it will be used from now on*).
+2. Pokud to nevyjde, zadejte APN, které pro mobilní data uvádí váš operátor. Někteří operátoři potřebují také **Uživatelské jméno (nepovinné)** a **Heslo (nepovinné)**.
+3. Pokud má SIM PIN, zadejte ho do pole **PIN kód (nepovinné)**, nebo PIN vypněte tak, že SIM vložíte do telefonu. **Vyžadováno odemknutí** v **Informace o modemu** ukazuje, zda je SIM zamčená.
+4. Vložte SIM do telefonu a ověřte, že mobilní data fungují a tarif má ještě data.
+
+</Steps>
+
+U modemu **HiLink** se APN nastavuje na vlastní webové stránce modemu, obvykle na `http://192.168.8.1`. Otevřete ji z Pi, nebo modem zapojte do notebooku.
+
+:::note UAVcast-Pro se snaží dál
+Klasický modem se připojí při startu a po ztrátě signálu se znovu připojí sám. Pokud se modem připojí, ale nezíská adresu, UAVcast-Pro ho přepne do režimu raw IP a zkusí to znovu. Před změnou nastavení dejte po startu minutu.
+:::
+
+## Kontrola 4: Nastavte modem jako výchozí trasu {/* #check-4 */}
+
+Pokud je Pi připojené také přes Wi-Fi nebo Ethernet, provoz jde rozhraním s nejvyšší prioritou, ne nutně přes modem.
+
+<Steps>
+
+1. Přejděte na **Sítě**.
+2. V **Priorita sítí** vyberte před letem **Priorita modemu (venkovní režim)**. **Priorita WiFi (vnitřní režim)** šetří mobilní data doma, ale vše posílá přes Wi-Fi.
+3. V **Síťová rozhraní** zkontrolujte, že rozhraní modemu je označeno jako **Výchozí** a že **Výchozí brána** ukazuje *via* rozhraní modemu.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/networks" alt="Stránka Sítě s Priorita sítí nastavenou na Auto a tabulkou rozhraní, kde je wlan0 jako výchozí" caption="Stránka Sítě s aktivním Auto (výchozí nastavení systému) a Wi-Fi (wlan0) jako výchozí trasou. Pro směrování přes modem zde vyberte Priorita modemu (venkovní režim)." />
+
+Otestujte z Pi jen přes modem:
+
+```bash
+ping -c 3 -I wwan0 1.1.1.1   # Klasický modem (název rozhraní se může lišit)
+ip route                     # první řádek "default via" ukazuje používanou trasu
+```
+
+## Kontrola 5: Problémy jen v terénu {/* #check-5 */}
+
+- **Roaming**: SIM používaná v zahraničí může vyžadovat, aby operátor roaming zapnul. Ověřte to v telefonu se stejnou SIM.
+- **Pokrytí**: sledujte **Kvalita signálu** a **Technologie**. Některé SIM pro IoT fungují jen na určitých pásmech nebo technologiích.
+- **Kolize podsítí**: modemy HiLink přidělují adresy `192.168.8.x`. Pokud domácí nebo kancelářská síť používá také `192.168.8.0/24`, směrování se rozbije. Změňte podsíť LAN nebo modemu.
+
+## Pořád bez internetu? {#still-no-internet}
+
+[Stáhněte logy](./collect-logs.mdx) s vybranou položkou **Správce modemu**, přidejte výstup příkazů `mmcli -m 0` a `ip route` a pošlete je na **support@uavmatrix.com** spolu s modelem modemu a operátorem.
+
+Související: [Mobilní modem](../uavcast-pro/connectivity/cellular-modem.mdx) · [Sítě](../uavcast-pro/connectivity/networks.mdx)

@@ -1,0 +1,34 @@
+---
+title: "Návody pro UAVcast-Pro a Fleet Manager"
+description: "Krok za krokem návody pro UAVcast-Pro: lety přes 4G, vzdálený přístup přes VPN, více pozemních stanic, RTK přes NTRIP, dvě kamery a zprovoznění flotily."
+sidebar_position: 1
+---
+
+# Návody
+
+Postupy od začátku do konce, které spojují více funkcí, aby se dokončila skutečná práce. Každý návod na začátku uvádí, co budete potřebovat, a na konci je kontrola, že vše funguje.
+
+## Připojení {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="Lety mimo vizuální dohled přes 4G" description="Modem, VPN aplikace Fleet Manager, telemetrie a video do QGroundControl nebo Mission Planner." />
+  <Card href="/guides/remote-access-tailscale/" title="Vzdálený přístup přes Tailscale" description="Připojení k dronu ve vašem tailnetu přes LTE bez přesměrování portů." />
+  <Card href="/guides/multiple-ground-stations/" title="Streamování do více pozemních stanic" description="Pilot, operátor nákladu a pozorovatelé jen pro čtení na jednom dronu." />
+</CardGrid>
+
+## Poloha a video {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="RTK přes 4G s NTRIP casterem" description="Korekce RTCM3 z casteru do řídicí jednotky pro RTK Fixed." />
+  <Card href="/guides/dual-camera-rc-switching/" title="Dvě kamery: přepínání kanálem RC nebo dvojitý stream" description="Přepínejte kamery z vysílačky, nebo streamujte obě najednou." />
+  <Card href="/uavcast-pro/ground-stations/" title="Příjem videa v pozemní stanici" description="Mission Planner, QGroundControl, GStreamer na Windows, Linuxu a macOS, Android, VLC a RTSP." />
+  <Card href="/guides/recording-flight-review/" title="Nahrávání letů a jejich vyhodnocení" description="Video a telemetrie na dronu, přehrávané na jedné časové ose." />
+</CardGrid>
+
+## Flotily {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="Zprovoznění flotily v aplikaci Fleet Manager" description="Licence, pojmenování, párování, VPN organizace a přiřazení streamů pro 20 a více dronů." />
+</CardGrid>
+
+Něco nefunguje? Začněte u [Řešení problémů](../troubleshooting/index.mdx).

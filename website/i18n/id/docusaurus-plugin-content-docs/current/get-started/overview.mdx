@@ -1,0 +1,56 @@
+---
+title: "Apa itu UAVcast-Pro? Telemetri dan video drone 4G/LTE"
+description: "UAVcast-Pro mengubah Raspberry Pi atau komputer Linux di drone menjadi link data 4G/LTE untuk telemetri MAVLink dan video H.264. Lihat cara kerjanya bersama Fleet Manager."
+sidebar_position: 1
+sidebar_label: "Ikhtisar"
+---
+
+# Apa itu UAVcast-Pro?
+
+UAVcast-Pro adalah perangkat lunak untuk komputer pendamping di drone Anda, biasanya Raspberry Pi. Perangkat lunak ini membaca MAVLink dari flight controller MAVLink apa pun (ArduPilot atau PX4), mengalirkan video H.264 dari satu atau dua kamera, dan mengirim keduanya ke stasiun kontrol darat (GCS) Anda lewat Wi-Fi, Ethernet, atau modem 4G/LTE. Anda mengatur dan memantau perangkat ini dari antarmuka web yang berjalan di drone.
+
+UAVmatrix Fleet Manager adalah dasbor berbasis cloud yang melengkapinya. Pasangkan drone yang menjalankan UAVcast-Pro dengan Fleet Manager, dan Anda bisa melihat seluruh armada dalam satu peta, membuka terminal jarak jauh, merencanakan misi, serta meneruskan video dan telemetri ke stasiun darat tanpa port forwarding. Fleet Manager disertakan dalam setiap lisensi UAVcast-Pro.
+
+## Cara komponennya terhubung {#how-the-pieces-connect}
+
+```text
+ Flight controller ──USB/UART──►  Komputer pendamping running UAVcast-Pro
+ (ArduPilot, PX4)                  │  MAVLink router, camera server, modem,
+ Camera(s) ──CSI/USB────────────►  │  VPN, NTRIP client, recorder, web UI
+                                   │
+                                   ├── UDP 14550 (telemetry) ─┐
+                                   ├── UDP 5600  (video)    ──┼─► Mission Planner / QGroundControl
+                                   │                          │   over LAN, VPN or 4G
+                                   └── MQTT/TLS 8883 ─────────┴─► Fleet Manager (optional)
+```
+
+- **Di drone**: UAVcast-Pro mengendalikan port serial flight controller dan meneruskan MAVLink ke setiap stasiun darat yang Anda tambahkan. Server kamera meng-encode H.264 dan mengirim RTP lewat UDP ke stasiun darat yang sama. Tidak ada yang mendengarkan koneksi telemetri masuk kecuali Anda menambahkannya.
+- **Antara drone dan darat**: di jaringan lokal, IP stasiun darat saja sudah cukup. Lewat 4G drone tidak punya alamat publik, jadi kedua ujungnya harus berada di VPN. [VPN Fleet Manager](../uavcast-pro/connectivity/vpn.mdx), yang disertakan dalam setiap lisensi, melakukan ini untuk Anda. UAVcast-Pro juga bisa bergabung ke jaringan Tailscale atau ZeroTier milik Anda sendiri.
+- **Di cloud**: setelah dipasangkan, drone menjaga koneksi MQTT keluar yang diautentikasi dengan sertifikat ke Fleet Manager. Lihat [Pasangkan drone dengan Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
+
+## Yang bisa Anda lakukan {#what-you-can-do-with-it}
+
+| Area | Fungsi | Halaman |
+|---|---|---|
+| Telemetri | Mendeteksi otomatis port dan baud rate flight controller, meneruskan MAVLink ke stasiun darat dalam jumlah berapa pun, serta tujuan hanya-baca yang opsional | [Flight controller](../uavcast-pro/flight-controller/index.mdx), [Stasiun darat](../uavcast-pro/ground-stations/index.mdx) |
+| Video | Kamera CSI Raspberry Pi dan kamera USB, dua kamera dengan pergantian RC atau dual stream, audio, pipeline GStreamer kustom | [Kamera dan video](../uavcast-pro/camera/index.mdx) |
+| Perekaman | Merekam video dan telemetri setiap penerbangan di drone, dengan pemutar tinjauan penerbangan | [Rekaman](../uavcast-pro/camera/recordings.mdx) |
+| Peta penerbangan | Peta langsung, HUD kokpit, arm/disarm, RTL dan loiter, perencana misi, inspektur MAVLink, analisis log | [Peta penerbangan](../uavcast-pro/flight-map/index.mdx) |
+| Konektivitas | Modem 4G/LTE dengan APN otomatis, VPN Fleet Manager atau jaringan Tailscale atau ZeroTier milik Anda, DNS dinamis, prioritas Wi-Fi atau modem | [Konektivitas](/uavcast-pro/connectivity/) |
+| RTK | Klien NTRIP yang mengirim koreksi RTCM3 ke flight controller | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
+| Data kustom | Menghubungkan sensor dan skrip ke MAVLink, lalu membuat grafiknya | [Injektor](../uavcast-pro/flight-controller/injectors.mdx), [Aliran data](../uavcast-pro/data-streams.mdx) |
+
+## Yang Anda perlukan {#what-you-need}
+
+- Komputer pendamping Linux 64-bit (arm64 atau amd64). Raspberry Pi 3, 4, 5, dan Zero 2 W adalah pilihan yang umum. Mini PC x86 juga bisa dipakai, begitu pula NVIDIA Jetson, Orange Pi, dan board arm64 lain mulai UAVcast-Pro 6.5.3. Lihat [Persyaratan hardware](./hardware-requirements.mdx).
+- Flight controller MAVLink: ArduPilot atau PX4. Tombol mode terbang mengikuti nama mode ArduPilot.
+- Lisensi UAVcast-Pro dari [toko UAVmatrix](https://uavmatrix.com/products/). Lihat [Lisensi dan aktivasi](./license-activation.mdx).
+- Untuk penerbangan di luar jangkauan Wi-Fi: modem 4G/LTE dan kartu SIM data.
+
+## Langkah berikutnya {#next-steps}
+
+<CardGrid>
+  <Card href="/get-started/quick-start/" title="Panduan cepat" description="Dari Raspberry Pi baru sampai telemetri dan video di Mission Planner atau QGroundControl." />
+  <Card href="/get-started/installation/" title="Instal UAVcast-Pro" description="Satu perintah di Raspberry Pi OS, Debian, atau Ubuntu (arm64 dan amd64)." />
+  <Card href="/get-started/license-activation/" title="Aktifkan lisensi" description="Aktifkan di perangkat, periksa slot perangkat, dan pindahkan lisensi ke hardware baru." />
+</CardGrid>

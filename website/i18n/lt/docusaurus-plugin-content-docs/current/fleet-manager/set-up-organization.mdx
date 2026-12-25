@@ -1,0 +1,72 @@
+---
+title: "Nustatykite Fleet Manager organizaciją"
+sidebar_label: "Nustatykite organizaciją"
+description: "Prisijunkite prie Fleet Manager su UAVmatrix paskyra, sukurkite organizaciją, kurioje bus jūsų dronai ir komanda, ir perjunkite, pervadinkite ar ištrinkite ją."
+sidebar_position: 2
+---
+
+# Nustatykite organizaciją
+
+Viskas Fleet Manager priklauso organizacijai: dronams, misijoms, VPN tinklui, srautų priskyrimams ir komandos nariams. Sukurkite ją prieš susiedami pirmąjį droną.
+
+## Prisijungimas {#sign-in}
+
+Fleet Manager neturi atskiro slaptažodžio. Jis prisijungia per jūsų UAVmatrix paskyrą, tą pačią, kurią naudojate licencijoms pirkti ir tvarkyti adresu [uavmatrix.com](https://uavmatrix.com).
+
+<Steps>
+
+1. Eikite į [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) ir pasirinkite **Prisijungti** (arba **Pradėti**).
+2. Prisijunkite UAVmatrix puslapyje, į kurį būsite nukreipti. Jei paskyros dar neturite, susikurkite ją ten.
+3. Grįšite į Fleet Manager **Suvestinė** puslapį.
+
+</Steps>
+
+:::tip Prisijunkite su el. paštu, kuris valdo jūsų licencijas
+Fleet Manager priima droną tik tada, kai jo UAVcast-Pro licencija priklauso organizacijos nariui, atitinkant el. paštą. Prisijungę su paskyra, kuria nusipirkote licencijas, vėliau išvengsite papildomos palaikymo užklausos. Žr. [Licencijos ir vietos](./licenses.mdx).
+:::
+
+Profilio duomenys (vardas, el. paštas, slaptažodis) tvarkomi jūsų UAVmatrix paskyroje, o ne Fleet Manager. **Nustatymai → Profilis** nuveda ten.
+
+## Sukurkite organizaciją {#create-the-organization}
+
+<Steps>
+
+1. Atidarykite organizacijos perjungiklį šoninės juostos viršuje ir pasirinkite **Sukurti organizaciją**. Jei organizacijos dar neturite, tokie puslapiai kaip **Parkas** ir **Tinklas** rodo **Organizacijos dar nėra** su mygtuku **Sukurti organizaciją**.
+2. Įveskite **Organizacijos pavadinimas** (nuo 2 iki 50 simbolių), pavyzdžiui, jūsų įmonės pavadinimą arba „Survey Operations North“. Jei norite, pridėkite **Aprašymas (neprivaloma)**.
+3. Pasirinkite **Sukurti**.
+
+</Steps>
+
+<Screenshot id="fleet-manager/onboarding--create-organization" alt="Dialogas Sukurti organizaciją su laukais Organizacijos pavadinimas ir Aprašymas" caption="Dialogas Sukurti organizaciją, užpildytas įmonės pavadinimu, pavyzdžiui, Nordic Aerial Survey AS." />
+
+Jūs tampate organizacijos **Savininku**. Fleet Manager fone sukuria organizacijai ir privatų VPN tinklą. Jis išjungtas, kol [neįjungsite VPN](./network/index.mdx).
+
+:::note Viena organizacija vienam savininkui
+Kiekvienas naudotojas gali sukurti (turėti) vieną organizaciją. Bandydami sukurti antrą, gausite pranešimą **Jau turite organizaciją**. Vis dėlto galite būti administratoriumi ar stebėtoju bet kurioje kitoje organizacijoje, pavyzdžiui, kliento ar partnerio.
+:::
+
+## Perjunkite organizacijas {#switch-between-organizations}
+
+Jei priklausote kelioms organizacijoms, perjungiklis šoninės juostos viršuje išvardija jas skiltyje **Organizacijos**. Pasirinkta organizacija nusprendžia, ką rodo **Parkas**, **Parko žemėlapis**, **Misijos**, **Tinklas** ir suvestinė. Fleet Manager prisimena jūsų pasirinkimą šioje naršyklėje.
+
+<Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Šoninės juostos organizacijų perjungiklis atviras, rodantis dvi organizacijas" caption="Organizacijų perjungiklis atviras, rodo Nordwind Aerial Services ir Nordwind R&D Sandbox." />
+
+## Pervadinkite ar ištrinkite organizaciją {#rename-or-delete-the-organization}
+
+Eikite į **Nustatymai → Organizacijos**. Skirtuke rodomos organizacijos, kuriose esate savininkas ar administratorius.
+
+- **Pervadinti ar keisti aprašymą:** savininkas arba administratorius. Pakeiskite **Pavadinimas** ar **Aprašymas** ir pasirinkite **Įrašyti pakeitimus**.
+- **Ištrinti:** tik savininkas. Pasirinkite **Ištrinti organizaciją** ir patvirtinkite. Tai pašalina visus dronus, jų telemetrijos istoriją, misijas, srautų priskyrimus ir narystes, ir to atšaukti negalima.
+
+<Screenshot id="fleet-manager/settings--organizations" alt="Nustatymų skirtukas Organizacijos su pavadinimo, aprašymo ir mygtuku Ištrinti organizaciją" caption="Nustatymai → Organizacijos savininkui, su mygtukais Įrašyti pakeitimus ir Ištrinti organizaciją." />
+
+:::warning Prieš ištrindami organizaciją, pašalinkite dronus
+Ištrynus organizaciją, dronams apie tai nepranešama. Jie toliau bandys prisijungti, kol kiekviename UAVcast-Pro nepasirinksite **Atjungti nuo parko**. Pirmiausia pašalinkite dronus iš jų drono puslapių (žr. [Pašalinkite arba perkelkite droną](./fleet/remove-or-transfer.mdx)), kad Fleet Manager juos už jus atsietų.
+:::
+
+Jei norite organizaciją perduoti kam nors kitam, vietoj to [perduokite nuosavybę](./team/index.mdx#transfer-ownership).
+
+## Kiti žingsniai {#next-steps}
+
+- [Pridėkite pirmąjį droną](./pair-uav.mdx)
+- [Pakvieskite komandą](./team/index.mdx)

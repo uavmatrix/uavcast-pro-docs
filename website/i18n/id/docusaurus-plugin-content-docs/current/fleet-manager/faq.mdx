@@ -1,0 +1,88 @@
+---
+title: "FAQ Fleet Manager - pertanyaan umum manajemen armada drone"
+sidebar_label: "FAQ"
+description: "Jawaban untuk pertanyaan umum tentang Fleet Manager: batas drone, lisensi, VPN, stasiun darat, ArduPilot dan PX4, penyimpanan data, dan memindahkan drone."
+sidebar_position: 18
+---
+
+# FAQ Fleet Manager
+
+### Apa yang saya perlukan untuk memakai Fleet Manager? {#what-do-i-need-to-use-fleet-manager}
+
+Akun UAVmatrix, dan drone yang menjalankan UAVcast-Pro dengan lisensi yang sudah diaktifkan. Lisensi setiap drone harus dimiliki oleh anggota organisasi Anda. Lihat [Lisensi dan slot](./licenses.mdx).
+
+### Apakah Fleet Manager berbayar tambahan? {#does-fleet-manager-cost-extra}
+
+Tidak. Fleet Manager sudah termasuk dalam lisensi UAVcast-Pro Anda. Tidak ada langganan terpisah, dan anggota tim gratis.
+
+### Berapa banyak drone yang bisa saya kelola? {#how-many-drones-can-i-manage}
+
+Fleet Manager sendiri tidak membatasi jumlah. Setiap drone memerlukan aktivasi lisensi UAVcast-Pro sendiri, jadi jumlah drone mengikuti lisensi dan slot perangkat yang Anda miliki.
+
+### Apakah anggota tim memerlukan lisensi? {#do-team-members-need-a-license}
+
+Tidak. Undang sebanyak Admin dan Pengamat yang Anda perlukan. Lihat [Undang tim Anda](./team/index.mdx).
+
+### Peran apa saja yang ada? {#which-roles-are-there}
+
+**Pemilik**, **Admin**, dan **Pengamat**. Tidak ada peran "Member". Lihat [Peran dan izin](./team/roles-and-permissions.mdx).
+
+### Dari mana kode pemasangan berasal? {#where-does-the-pairing-code-come-from}
+
+Dari drone. Di UAVcast-Pro, buka **Manajemen armada → Hubungkan ke Fleet Manager**. Kode 8 digit muncul dan berlaku 5 menit. Anda memasukkannya ke Fleet Manager di bawah **Armada → Pasangkan perangkat**. Lihat [Tambahkan drone pertama Anda](./pair-uav.mdx).
+
+### Apakah Fleet Manager bisa dipakai lewat 4G/LTE? {#does-fleet-manager-work-over-4glte}
+
+Bisa. Drone terhubung keluar ke Fleet Manager lewat TCP 8883, jadi tetap berfungsi di balik NAT operator tanpa IP publik. Operator tidak boleh memblokir port 8883.
+
+### Apakah saya perlu VPN? {#do-i-need-the-vpn}
+
+Hanya untuk mengirim video dan telemetri dari drone ke stasiun darat lewat Fleet Manager. Peta, telemetri, perintah, misi, terminal, dan akses jarak jauh ke UAVcast-Pro tetap berfungsi tanpa VPN. Lihat [Jaringan dan VPN](./network/index.mdx).
+
+### Bisakah satu stasiun darat menerima beberapa drone? {#can-one-ground-station-receive-several-drones}
+
+Bisa. Setiap [binding stream](./network/stream-bindings.mdx) mendapat blok port sendiri di stasiun darat itu, dengan ruang untuk kamera kedua dan audio. Drone pertama memakai 5600 / 14550.
+
+### Bisakah saya tetap memakai jaringan ZeroTier atau Tailscale sendiri? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Bisa, jika Anda tidak memerlukan binding stream Fleet Manager. Anda dapat menolak VPN saat memasangkan. Jika Anda menerimanya, drone yang sudah berada di jaringan Tailscale akan dipindahkan ke jaringan organisasi Anda. Drone di ZeroTier tetap berada di jaringan ZeroTier-nya dan ikut bergabung ke jaringan organisasi di sampingnya. ZeroTier hanya ditinggalkan saat Anda melepas pasangan drone.
+
+### Apakah berfungsi dengan ArduPilot dan PX4? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager bekerja dengan flight controller MAVLink apa pun yang didukung UAVcast-Pro, ArduPilot atau PX4: peta langsung, telemetri, status, terminal, dan binding stream sama saja. Kontrol mode terbang memakai mode ArduPilot untuk Copter, Plane, Rover, dan Sub, dan daftar perintah misi mengikuti penamaan ArduPilot. Jadi di PX4, ubah mode dan rencanakan misi dari stasiun darat Anda.
+
+### Bisakah saya menerbangkan drone dari Fleet Manager saja? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+Fleet Manager dapat mengubah mode, arm, serta memulai, menjeda, dan menghentikan misi. Fleet Manager tidak dirancang untuk kendali manual dengan stik. Selalu pastikan pilot dengan stasiun darat atau transmiter RC tetap memegang kendali, dan ikuti peraturan setempat.
+
+### Berapa lama riwayat penerbangan disimpan? {#how-long-is-flight-history-kept}
+
+Hingga 1 tahun secara bawaan. Pemilik dan Admin dapat memperpendeknya menjadi 7, 14, 30, 60, atau 90 hari, atau 6 bulan. Lihat [Riwayat penerbangan](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Bisakah saya mengekspor log penerbangan? {#can-i-export-flight-logs}
+
+Belum saat ini. Fleet Manager memutar ulang penerbangan di peta, tetapi tidak mengekspor file dan tidak menyimpan `.tlog`, DataFlash, atau video.
+
+### Apakah Fleet Manager mengirim peringatan lewat email? {#does-fleet-manager-send-alerts-by-email}
+
+Belum. Status ditampilkan langsung di peta, daftar armada, dan halaman UAV. Lihat [Indikator status dan notifikasi](./alerts-and-status.mdx).
+
+### Apa yang terjadi saat drone kehilangan koneksi? {#what-happens-when-a-drone-loses-its-connection}
+
+Setelah 20 detik tanpa data, drone ditampilkan sebagai **LURING**, dan drone terhubung lagi dengan sendirinya saat link-nya kembali. Failsafe bawaan flight controller yang menentukan apa yang dilakukan pesawat. Fleet Manager tidak memberi perintah apa pun saat koneksi putus.
+
+### Bagaimana cara memindahkan drone ke organisasi lain? {#how-do-i-move-a-drone-to-another-organization}
+
+Hapus drone dari organisasi saat ini (ini juga menghapus riwayatnya di sana), lalu pasangkan ke organisasi baru. Lihat [Hapus atau alihkan drone](./fleet/remove-or-transfer.mdx).
+
+### Saya membeli lisensi dengan email lain. Apa yang harus dilakukan? {#i-bought-licenses-with-a-different-email-what-now}
+
+Undang email tersebut ke organisasi, atau minta dukungan menambahkannya sebagai email lisensi tambahan di akun Anda. Lihat [Lisensi yang dibeli dengan email lain](./licenses.mdx#licenses-bought-with-another-email).
+
+### Apakah ada aplikasi seluler? {#is-there-a-mobile-app}
+
+Ada [Tampilan ringkas](./lite-view.mdx) yang ramah untuk ponsel di browser.
+
+### Apakah data saya aman? {#is-my-data-safe}
+
+Setiap drone memiliki sertifikat klien TLS sendiri, setiap organisasi memiliki VPN terenkripsi sendiri, dan peran ditegakkan di server. Lihat [Keamanan dan privasi](./security.mdx).

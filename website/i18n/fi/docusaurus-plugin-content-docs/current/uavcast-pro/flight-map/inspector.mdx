@@ -1,0 +1,34 @@
+---
+title: "Tarkastele live-MAVLink-viestejä UAVcast-Pro-verkkokäyttöliittymässä"
+description: "Käytä UAVcast-Pro MAVLink-tarkastelijaa nähdäksesi jokaisen lentokontrollerin viestin nopeuksineen sekä järjestelmä- ja komponentti-ID:ineen, ja vianjäljitä telemetriaa ja injektoreita."
+sidebar_position: 4
+sidebar_label: "Tarkastelija"
+---
+
+# MAVLink-tarkastelija
+
+Tarkastelija listaa jokaisen MAVLink-viestin, jonka UAVcast-Pro vastaanottaa. Viestit ryhmitellään ilma-aluksen mukaan, ja mukana ovat nopeus sekä viimeisimmät kenttäarvot. Sitä käytetään siihen, että lentokontrolleri lähettää sen, mitä odotat, siihen, että löydät viestin tarkat kenttänimet, tai siihen, että [injektori](../flight-controller/injectors.mdx) tuottaa `NAMED_VALUE_FLOAT`-viestejä. Avaa **Lentokartta → Tarkastelija**.
+
+<Screenshot id="uavcast-pro/flight-map--inspector" alt="MAVLink-tarkastelija, jossa yhteyden tila ja viestilista järjestelmälle 1, näkyvät viestien nimet, nopeudet Hz-yksikössä ja lukumäärät" caption="Lentokartta → Tarkastelija, jossa näkyvät lentokontrollerin viestit (järjestelmä 1) ja ATTITUDE auki." />
+
+## Mitä näet {#what-you-see}
+
+**MAVLink-yhteyden tila** ylhäällä: **Yhteys**, **Ilma-alus**, **GPS-satelliitit**, **Viestejä yhteensä** ja **SYSTEMID**.
+
+**Viestitarkastelija** alla: yksi ryhmä per ilma-alus (*Ilma-alus (SYSTEMID: 1)*), ja siinä yksi rivi per viesti, jolla on:
+
+- viestin nimi,
+- **COMP**: komponentti-ID, joka lähetti sen (1 = autopilotti, 194 = injektorien oletus),
+- nopeus **Hz**:nä ja vastaanotettujen viestien määrä.
+
+Avaa viesti nähdäksesi sen kentät ja nykyiset arvot.
+
+## Tyypillisiä tarkistuksia {#typical-checks}
+
+| Kysymys | Katso |
+|---|---|
+| Lähettääkö GPS dataa? | `GPS_RAW_INT` 2–10 Hz:n nopeudella ja `GPS_RTK`, jos käytät [RTK:ta](../flight-controller/ntrip-rtk.mdx). |
+| Miksi telemetria on hidas maa-asemalla? | Alhaiset nopeudet arvoilla `ATTITUDE`, `VFR_HUD` tai `GLOBAL_POSITION_INT`. Nosta `SRx_`-virtojen nopeuksia lentokontrollerin MAVLink-portilla. |
+| Toimiiko injektorini? | `NAMED_VALUE_FLOAT` komponentilla COMP 194 (tai asettamallasi compid:llä). |
+
+Jos listassa lukee *Odotetaan viestejä...*, lentokontrollerin yhteys ei ole muodostettu. Katso [Lentokontrolleri](../flight-controller/index.mdx).

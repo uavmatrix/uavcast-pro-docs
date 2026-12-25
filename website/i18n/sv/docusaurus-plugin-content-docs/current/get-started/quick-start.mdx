@@ -1,0 +1,138 @@
+---
+title: "Snabbstart för UAVcast-Pro: telemetri och video på 10 minuter"
+description: "Anslut en MAVLink-flygkontroll till UAVcast-Pro och få telemetri och direktvideo i Mission Planner eller QGroundControl, först på ditt lokala nätverk och sedan över 4G/LTE."
+sidebar_position: 2
+sidebar_label: "Snabbstart"
+---
+
+# Snabbstart
+
+Den här guiden tar en drönare med installerat UAVcast-Pro till direkt telemetri och video i Mission Planner eller QGroundControl. Du gör det först på ditt lokala nätverk, där det finns färre saker som kan gå fel, och växlar sedan till 4G/LTE. Den lokala delen tar cirka 10 minuter.
+
+## Innan du börjar {#before-you-begin}
+
+- UAVcast-Pro är installerat och enheten har startats om. Se [Installation](./installation.mdx).
+- Din licensnyckel. Se [Licens och aktivering](./license-activation.mdx).
+- Flygkontrollen ansluten till följedatorn via USB eller en TELEM-port, och påslagen.
+- En kamera ansluten (valfritt).
+- En bärbar dator med Mission Planner eller QGroundControl på **samma nätverk** som drönaren. Anteckna den bärbara datorns IP-adress (`ipconfig` på Windows, `ip a` på Linux, **Systeminställningar → Nätverk** på macOS).
+
+## 1. Aktivera licensen {#1-activate-the-license}
+
+<BuyLicense />
+
+<Steps>
+
+1. Öppna `http://<drone-ip>` i en webbläsare. Du hamnar på **Applikation**.
+2. Klistra in nyckeln i **Ange licensnyckel** och välj **Validera**.
+
+</Steps>
+
+Sidofältet låses upp. Gå nu till **Användare**, välj **Lägg till användare** och skapa ett adminkonto, så att webbgränssnittet inte är öppet för alla på nätverket.
+
+## 2. Anslut flygkontrollen {#2-connect-the-flight-controller}
+
+<Steps>
+
+1. Gå till **Flygkontroller → Anslutning**.
+2. Under **Länktyp** väljer du **USB** eller **UART / seriell** efter hur du har kopplat.
+3. Låt **Port** och **Baudrate** stå på **Automatisk**.
+4. Om statuspanelen visar **Länk stoppad** väljer du **Anslut**.
+5. Vänta tills statusen ändras till **Ansluten**. **MAVLink-information** fylls i med farkostens typ, flygläge, GPS och batteri, och det översta fältet visar **FC ansluten**.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/flight-controller" alt="Sidan Anslutning under Flygkontroller som visar Ansluten via USB, anslutningskontrollen med fyra godkända steg och MAVLink-inspektören" caption="Flygkontroller → Anslutning med en fungerande USB-länk." />
+
+Fastnar du på **Väntar på enhet**, **Identifierar baudhastighet** eller **Ingen heartbeat**? Välj **Identifiera automatiskt** och läs panelen **Anslutningskontroll**: den pekar ut det första som är fel. Mer finns i [Flygkontroll](../uavcast-pro/flight-controller/index.mdx).
+
+## 3. Skicka telemetri och video till din bärbara dator {#3-send-telemetry-and-video-to-your-laptop}
+
+<Steps>
+
+1. Gå till **Markstationer**. Det finns redan ett tomt kort för ett mål.
+2. Ange ett **Namn**, till exempel `Laptop`.
+3. I **Mål-IP eller värd** anger du den bärbara datorns IPv4-adress, till exempel `192.168.1.20`, och trycker på Enter. En grön bock betyder att den är sparad.
+4. Låt **Telemetriport** vara `14550` och **Videoport** vara `5600`.
+5. Slå på **Aktivera telemetri**.
+6. Slå på **Aktivera video** om du har en kamera.
+
+</Steps>
+
+Fälten sparas när du lämnar dem. Det finns ingen knapp för att spara.
+
+## 4. Starta kameran {#4-start-the-camera}
+
+Hoppa över detta om du inte har någon kamera.
+
+<Steps>
+
+1. Gå till **Kamera → Kamerainställningar**.
+2. Ställ in **Aktivera kamera?** på **Ja**.
+3. Klicka på platsen **KAM 1** och välj din kamera, till exempel *Raspberry Pi Camera - imx708 (CSI)* eller din USB-webbkamera.
+4. Under **Kamerainställningar** väljer du en **Upplösning**. Börja med `1280x720` eller närmaste storlek som kameran erbjuder.
+5. Låt **Markera FPS** stå på **Auto** och **Bitrate** på `0` (auto).
+6. Under **Ströminställningar** bockar du i **Aktivera live-förhandsvisning?** och väljer **Start**. **Live-förhandsvisning** visar bilden.
+
+</Steps>
+
+## 5. Öppna din markstation {#5-open-your-ground-station}
+
+<Tabs groupId="gcs">
+<TabItem value="qgc" label="QGroundControl" default>
+
+QGroundControl lyssnar på UDP 14550 som standard, så drönaren dyker upp av sig själv inom några sekunder.
+
+För video: klicka på ikonen **Q** → **Application Settings** → **Video** (i äldre versioner, avsnittet **Video** under **General**). Ställ in **Source** på **UDP h.264 Video Stream** och behåll standardporten `5600`. Videon visas i vyn Fly.
+
+</TabItem>
+<TabItem value="mp" label="Mission Planner">
+
+Uppe till höger väljer du **UDP**, väljer **Connect** och godkänner porten `14550`.
+
+<Screenshot id="gcs/mission-planner--connected" url="Mission Planner" alt="Mission Planner Flight Data-vy ansluten över UDP: anslutningsrutan uppe till höger visar UDP, länken UDP14550-1-QUADRO och knappen DISCONNECT; HUD:t visar DISARMED, Unhealthy AHRS och GPS: No Fix" caption="Mission Planner ansluten över UDP 14550: anslutningsrutan (uppe till höger) visar länken och DISCONNECT. Bänkuppställning utan GPS, därför Unhealthy AHRS och GPS: No Fix på HUD:t." />
+
+För video: högerklicka på HUD:t → **Video** → **Set GStreamer Source** och klistra in:
+
+```text
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+```
+
+</TabItem>
+</Tabs>
+
+Fullständiga genomgångar med skärmbilder och åtgärder: [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx), [QGroundControl](../uavcast-pro/ground-stations/qgroundcontrol.mdx), [Android](../uavcast-pro/ground-stations/android.mdx) samt GStreamer på [Windows](../uavcast-pro/ground-stations/gstreamer-windows.mdx), [Linux](../uavcast-pro/ground-stations/gstreamer-linux.mdx) eller [macOS](../uavcast-pro/ground-stations/gstreamer-macos.mdx).
+
+:::warning Windows brandvägg
+Windows blockerar inkommande UDP om inte appen har begärt ett undantag. Om telemetri eller video inte kommer fram, tillåt Mission Planner eller QGroundControl genom brandväggen för **privata och offentliga** nätverk, eller öppna UDP 14550 och 5600.
+:::
+
+Nu har du telemetri och video på ditt lokala nätverk. Raden **Markstation** på instrumentpanelen visar *Skickar · … packets/s*.
+
+## 6. Flyga över 4G/LTE {#6-fly-over-4glte}
+
+Över ett mobilnät har drönaren ingen adress som din bärbara dator kan nå, så båda ansluter till samma VPN. Fleet Manager-VPN:et ingår i din licens.
+
+<Steps>
+
+1. Anslut modemet. Under **Modem** ställer du in **Modemtyp** på **HiLink** eller **Traditionellt (PPP)**. Lämna **Access Point Name** tomt: UAVcast-Pro hittar APN:en. Se [Mobilmodem](../uavcast-pro/connectivity/cellular-modem.mdx).
+2. Logga in på [Fleet Manager](https://fleet-manager.uavmatrix.com), öppna **Nätverk** och välj **Aktivera VPN-nätverk** om det inte redan är aktiverat.
+3. Parkoppla drönaren: i UAVcast-Pro går du till **Hantering → Flotthantering → Anslut till Fleet Manager**, och anger sedan koden i Fleet Manager under **Flotta → Parkoppla enhet**. Låt **Aktivera VPN för den här drönaren** vara ibockad.
+4. Lägg den bärbara datorn på VPN:et: installera Tailscale och kör **Anslutningskommando för GCS** från sidan **Nätverk** i Fleet Manager, markera sedan den bärbara datorn som **Markstation (GCS)**.
+5. Under **Nätverk → Strömbindningar** lägger du till en bindning från drönaren till den bärbara datorn. Fleet Manager skickar målet till drönaren, och kolumnen **Portar** visar vilka portar du ska lyssna på.
+6. Under **Nätverk** väljer du **Modemprioritet (utomhusläge)** så att trafiken går över modemet när Wi-Fi tappas.
+
+</Steps>
+
+Fullständig genomgång: [Flyg bortom synhåll över 4G](../guides/bvlos-4g.mdx). Kör du redan ditt eget Tailscale- eller ZeroTier-nätverk? Anslut drönaren och den bärbara datorn till det i stället och använd den bärbara datorns VPN-IP som mål. Se [VPN](../uavcast-pro/connectivity/vpn.mdx).
+
+:::danger Ställ in en GCS-failsafe innan du flyger över LTE
+Mobila länkar kan brytas. Se till att flygkontrollen har en GCS-failsafe konfigurerad (`FS_GCS_ENABLE` på ArduPilot, `NAV_DLL_ACT` på PX4). Det översta fältet visar **GCS-failsafe aktiverad** eller **GCS-failsafe inaktiverad**.
+:::
+
+## Nästa steg {#next-steps}
+
+- [Två kameror, RC-växling och dubbel ström](../uavcast-pro/camera/multi-camera.mdx)
+- [Spela in varje flygning på drönaren](../uavcast-pro/camera/recordings.mdx)
+- [RTK-korrigeringar över 4G med NTRIP](../uavcast-pro/flight-controller/ntrip-rtk.mdx)
+- [Parkoppla drönaren med Fleet Manager](../uavcast-pro/fleet-pairing.mdx)

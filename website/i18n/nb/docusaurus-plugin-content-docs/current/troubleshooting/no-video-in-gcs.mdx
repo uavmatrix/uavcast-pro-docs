@@ -1,0 +1,153 @@
+---
+title: "Ingen video i QGroundControl eller Mission Planner"
+sidebar_label: "Ingen video i bakkestasjonen"
+description: "Telemetrien virker, men videoen er svart i QGroundControl eller Mission Planner? Sjekk kameraet, Aktiver video, IP-adressen til målet, UDP 5600 og brannmuren."
+sidebar_position: 2
+---
+
+# Ingen video i QGroundControl eller Mission Planner
+
+Telemetrien kommer frem, og dronen vises på kartet, men videoområdet er svart, eller videovinduet i QGroundControl sier **WAITING FOR VIDEO**. Gå gjennom sjekkene i rekkefølge. De fleste tilfeller løses med sjekk 2 eller 3.
+
+<Screenshot id="gcs/qgroundcontrol--fly-view" url="QGroundControl" alt="QGroundControl Fly view koblet til et ArduPilot-fartøy: verktøylinjen med Not Ready og Stabilize, et oppdrag med fem waypoints på kartet med No GPS Lock for Vehicle, og videovinduet nederst til venstre som viser WAITING FOR VIDEO" caption="Symptomet i QGroundControl: telemetrien kommer frem (Not Ready og Stabilize i verktøylinjen; No GPS Lock fordi dette benkoppsettet ikke har GPS), men videovinduet nederst til venstre sier WAITING FOR VIDEO." />
+
+<SymptomTable rows={[
+  {symptom: 'Videoen er svart i bakkestasjonen og i den direkte forhåndsvisningen i UAVcast-Pro', cause: 'Kameraet kjører ikke på dronen', start: '#check-1'},
+  {symptom: 'Direkte forhåndsvisning fungerer, bakkestasjonen er fortsatt svart', cause: 'Aktiver video er av for denne bakkestasjonen, eller IP-adressen er feil', start: '#check-2'},
+  {symptom: 'Fungerte på Wi-Fi hjemme, svart over 4G', cause: 'Målet bruker en lokal IP-adresse i stedet for VPN-adressen', start: '#check-2'},
+  {symptom: 'Alt ser riktig ut, fortsatt svart på Windows', cause: 'Brannmuren blokkerer innkommende UDP på port 5600', start: '#check-3'},
+  {symptom: 'QGroundControl viser video, Mission Planner gjør ikke det', cause: 'Mission Planner har ingen GStreamer-kilde satt', start: '#check-4'},
+]} />
+
+## Sjekk 1: Bekreft at kameraet sender på dronen {/* #check-1 */}
+
+Hvis dronen ikke lager video, hjelper ingen innstilling i bakkestasjonen.
+
+<Steps>
+
+1. Åpne nettgrensesnittet til UAVcast-Pro og gå til **Kamera → Kamerainnstillinger**.
+2. Sjekk at **Aktiver kamera?** er **Ja**, og at et kamera er valgt i **Velg kamera**.
+3. Sjekk at kameraet kjører: raden **Video** på dashbordet skal si **Kjører**. Hvis det er stoppet, trykk på **Start** på kamerasiden (knappen heter **Start på nytt** mens kameraet kjører).
+4. Slå på **Aktiver direkte forhåndsvisning?** og se på **Direkte forhåndsvisning**. Hvis du ser et bilde, fungerer kameraet, og du kan gå til sjekk 2.
+5. Hvis **Velg kamera** sier **Ingen kameraer tilgjengelig**, gå til [Kamera ikke funnet](./camera-not-detected.mdx).
+
+</Steps>
+
+<Screenshot id="uavcast-pro/camera" alt="Kamerainnstillinger i UAVcast-Pro med CAM 1 aktivert og panelet for direkte forhåndsvisning som viser Ingen video tilgjengelig" caption="Kamera → Kamerainnstillinger med CAM 1 aktivert. Direkte forhåndsvisning viser Ingen video tilgjengelig til Aktiver direkte forhåndsvisning? er krysset av." />
+
+:::note Forhåndsvisningen er ikke strømmen til bakkestasjonen
+Forhåndsvisningen i nettleseren går gjennom den innebygde mediaserveren (WebRTC på port 8889). Bakkestasjonen får en egen H.264-strøm over UDP. En fungerende forhåndsvisning beviser at kameraet virker, ikke at UDP-strømmen når den bærbare datamaskinen din.
+:::
+
+Hvis **Handlingslogger** på kamerasiden sier at et kamera *does not support* en oppløsning, velg en annen verdi under **Oppløsning**. UAVcast-Pro går tilbake til største støttede størrelse, og logger hvilken den brukte.
+
+## Sjekk 2: Sjekk målet i bakkestasjonen {/* #check-2 */}
+
+UAVcast-Pro sender bare video til mål der video er slått på. Telemetri og video har egne brytere, og **begge er av på et nytt mål**.
+
+<Steps>
+
+1. Gå til **Bakkestasjoner** og finn kortet for datamaskinen som kjører bakkestasjonen.
+2. Sjekk at **Aktiver endepunkt** og **Aktiver video** begge er på.
+3. Sjekk **Mål-IP eller vert**. Det må være IPv4-adressen til datamaskinen med bakkestasjonen, sett fra dronen. Vertsnavn godtas ikke.
+4. Sjekk at **Videoport** er `5600`, eller porten bakkestasjonen din lytter på.
+5. Felt lagres når du forlater dem eller trykker Enter. En grønn hake bekrefter lagringen.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Videoport 5600 og bryteren Aktiver video slått på" caption="Bakkestasjoner: et mål med Aktiver video på og Videoport 5600." />
+
+:::warning Flyr du over 4G? Bruk VPN-IP-en
+Over en mobilforbindelse kan dronen ikke nå den lokale adressen på datamaskinen din (som `192.168.1.20`). Bruk adressen datamaskinen har på VPN-en (VPN i Fleet Manager, Tailscale eller ZeroTier). På Windows kjører du `ipconfig` og ser etter Tailscale- eller ZeroTier-adapteren.
+:::
+
+Bruker du Fleet Manager? Mål opprettes for deg når du legger til en strømbinding, og hver ekstra drone på samme bakkestasjon får sine egne porter. Sjekk videoporten som vises på bindingen, ikke 5600. Se [Strømbindinger](../fleet-manager/network/stream-bindings.mdx).
+
+## Sjekk 3: Åpne UDP 5600 i brannmuren {/* #check-3 */}
+
+Video kommer inn som innkommende UDP-trafikk. På Windows er dette blokkert som standard, også når telemetrien slipper gjennom, fordi bakkestasjonen ba om et unntak.
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+Åpne **PowerShell som administrator** og kjør:
+
+```powershell title="PowerShell (administrator)"
+New-NetFirewallRule -DisplayName "UAV Video" -Direction Inbound -Protocol UDP -LocalPort 5600 -Action Allow
+New-NetFirewallRule -DisplayName "MAVLink Telemetry" -Direction Inbound -Protocol UDP -LocalPort 14550 -Action Allow
+```
+
+ZeroTier- og Tailscale-adapterne blir ofte klassifisert som et *offentlig* nettverk. En regel laget slik gjelder for alle profiler.
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash title="UFW"
+sudo ufw allow 5600/udp comment 'UAV Video'
+sudo ufw allow 14550/udp comment 'MAVLink Telemetry'
+```
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+Brannmuren på macOS slipper inn innkommende UDP for apper du godkjenner. Hvis du klikket på *Avslå* da QGroundControl startet første gang, tillat det igjen under **Systeminnstillinger → Nettverk → Brannmur → Alternativer**.
+
+</TabItem>
+</Tabs>
+
+## Sjekk 4: Sett opp video i bakkestasjonen {/* #check-4 */}
+
+<Tabs>
+<TabItem value="qgc" label="QGroundControl" default>
+
+<Steps>
+
+1. Klikk på **Q**-ikonet, og deretter **Application Settings**.
+2. Åpne videoinnstillingene (**Video**, eller **General → Video** i eldre versjoner).
+3. Sett **Source** til **UDP h.264 Video Stream**, og sjekk at UDP-adressen bruker port `5600` (**UDP URL** `0.0.0.0:5600` i nyere versjoner, **UDP Port** `5600` i eldre).
+4. Gå tilbake til Fly view. Videoflisen skal vise et bilde i løpet av noen få sekunder.
+
+</Steps>
+
+</TabItem>
+<TabItem value="mp" label="Mission Planner">
+
+Mission Planner viser video i HUD-en. Hvis den er svart, sett kilden manuelt:
+
+<Steps>
+
+1. Høyreklikk på HUD-en og velg **Video → Set GStreamer Source**.
+2. Lim inn denne pipelinen og bekreft:
+
+</Steps>
+
+```text title="GStreamer-kilde i Mission Planner"
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+```
+
+</TabItem>
+</Tabs>
+
+## Sjekk 5: Test strømmen uten bakkestasjon {/* #check-5 */}
+
+Dette tar bakkestasjonsprogrammet ut av bildet. Hvis et vindu med video åpnes, er dronen, nettverket og brannmuren i orden, og problemet ligger i innstillingene i bakkestasjonen.
+
+```bash title="Windows, Linux og macOS"
+gst-launch-1.0 -v udpsrc port=5600 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! autovideosink sync=false
+```
+
+:::warning Windows: velg Complete-installasjonen
+Når du installerer GStreamer (MSVC 64-bit-runtime), velg **Complete**. Typical-installasjonen utelater H.264-dekoderen, og kommandoen feiler med `no element "avdec_h264"`.
+:::
+
+Lukk testen før du åpner bakkestasjonen igjen: bare ett program kan lytte på port 5600 om gangen. Trinnvis oppsett av mottakeren: [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx), [QGroundControl](../uavcast-pro/ground-stations/qgroundcontrol.mdx), og GStreamer på [Windows](../uavcast-pro/ground-stations/gstreamer-windows.mdx), [Linux](../uavcast-pro/ground-stations/gstreamer-linux.mdx) eller [macOS](../uavcast-pro/ground-stations/gstreamer-macos.mdx).
+
+:::tip Video nå, men hakkete over 4G?
+Se [Hakkete eller forsinket video](./choppy-or-delayed-video.mdx).
+:::
+
+## Fortsatt ingen video? {#still-no-video}
+
+[Last ned loggene](./collect-logs.mdx) med **Kameraserver** valgt i loggelisten, og send dem til **support@uavmatrix.com** sammen med versjonen av UAVcast-Pro, kameramodellen og bakkestasjonen du bruker.
+
+Se også: [Kamerainnstillinger](../uavcast-pro/camera/index.mdx) · [Bakkestasjoner](../uavcast-pro/ground-stations/index.mdx)

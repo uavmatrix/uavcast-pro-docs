@@ -1,0 +1,80 @@
+---
+title: "UAVcast-Pro žiniatinklio sąsaja neatsidaro"
+sidebar_label: "Žiniatinklio sąsaja neatsidaro"
+description: "Neatsidaro UAVcast-Pro adresu http://device-ip po diegimo? Raskite teisingą adresą, patikrinkite uavcast-web paslaugą, serverio prievadą ir 80 prievadą."
+sidebar_position: 9
+---
+
+# Žiniatinklio sąsaja neatsidaro
+
+Diegimo programa baigėsi, bet `http://<device-ip>/` užtrunka per ilgai, atmeta ryšį arba rodo kitos programos puslapį.
+
+<SymptomTable rows={[
+  {symptom: 'Laiko viršijimas arba puslapis niekada neįsikrauna', cause: 'Neteisingas adresas arba jūsų kompiuteris kitame tinkle', start: '#check-1'},
+  {symptom: 'Connection refused', cause: 'Žiniatinklio paslauga neveikia', start: '#check-2'},
+  {symptom: 'Kita žiniatinklio svetainė, pavyzdžiui, nginx ar Apache', cause: 'Kažkas kitas naudoja 80 prievadą', start: '#check-3'},
+  {symptom: 'Veikė anksčiau, nustojo po nustatymų pakeitimo', cause: 'Pakeistas serverio prievadas', start: '#check-4'},
+  {symptom: 'Įsikrauna, bet kiekvienas puslapis peršoka į Programa', cause: 'Dar nėra aktyvios licencijos', start: '#check-5'},
+]} />
+
+## 1 patikra: naudokite teisingą adresą {/* #check-1 */}
+
+Žiniatinklio sąsaja pagal numatytuosius nustatymus veikia **80 prievade**, todėl adresas tiesiog `http://<device-ip>/`.
+
+<Steps>
+
+1. Raskite įrenginio IP. Diegimo programa jį parodo pabaigoje. Įrenginyje taip pat galite paleisti `hostname -I`.
+2. Raspberry Pi su numatytuoju kompiuterio vardu išbandykite `http://raspberrypi.local/`.
+3. Naudokite `http://`, o ne `https://`. Žiniatinklio sąsaja HTTPS nenaudoja.
+4. Įsitikinkite, kad jūsų kompiuteris yra tame pačiame tinkle kaip ir įrenginys arba tame pačiame VPN. Per 4G turite naudoti drono VPN adresą.
+
+</Steps>
+
+## 2 patikra: ar žiniatinklio paslauga veikia? {/* #check-2 */}
+
+Įrenginyje paleiskite:
+
+```bash
+sudo systemctl status uavcast-web
+```
+
+Turėtų būti rodoma **active (running)**. Jei ne, paleiskite ją iš naujo ir perskaitykite, kodėl ji sustojo:
+
+```bash
+sudo systemctl restart uavcast-web
+journalctl -u uavcast-web --since "1 hour ago"
+```
+
+Žiniatinklio sąsajai reikia ir fono paslaugų. Patikrinkite jas tuo pačiu būdu: `uavcast-factory`, `mavlink-manager`, `uavcast-camera` ir `redis-server`. Visas sąrašas pateiktas [Paslaugos ir failai](../reference/services-and-files.mdx).
+
+## 3 patikra: 80 prievadas jau užimtas {/* #check-3 */}
+
+Jei įrenginyje įdiegtas kitas žiniatinklio serveris, jis gali užimti 80 prievadą. Sužinokite, kas klauso:
+
+```bash
+sudo ss -ltnp | grep ':80 '
+```
+
+Sustabdykite ir išjunkite kitą serverį (pavyzdžiui, `sudo systemctl disable --now nginx`), tada paleiskite `uavcast-web` iš naujo.
+
+## 4 patikra: pakeistas serverio prievadas {/* #check-4 */}
+
+**Programa → Nustatymai → Serverio prievadas** perkelia žiniatinklio sąsają į kitą prievadą, o adresas tampa `http://<device-ip>:<port>/`. Jei neprisimenate prievado, perskaitykite jį įrenginyje:
+
+```bash
+grep SERVER_PORT /etc/systemd/system/uavcast-web.service
+```
+
+## 5 patikra: visi puslapiai veda į Programa {/* #check-5 */}
+
+Taip ir turi būti, kol įrenginyje nėra aktyvios licencijos. Aktyvuokite ją skiltyje **Programa → Licencijų tvarkytuvė**. Jei tai nepavyksta, žr. [Licencija neaktyvuojasi](./license-activation-failed.mdx).
+
+## 6 patikra: diegimas nebaigtas {/* #check-6 */}
+
+Jei `uavcast-web` neegzistuoja (`Unit uavcast-web.service could not be found`), diegimas sustojo anksti. Žr. [Diegimas nepavyksta](./installation-fails.mdx).
+
+## Problema išlieka {#still-no-luck}
+
+Siųskite el. paštu **support@uavmatrix.com** šias išvestis: `systemctl status uavcast-web` ir `journalctl -u uavcast-web --since yesterday`, taip pat failą `/opt/uavcast-pro/installer.log`.
+
+Susiję: [Įdiegti UAVcast-Pro](../get-started/installation.mdx) · [Programos nustatymai](../uavcast-pro/application-settings.mdx)

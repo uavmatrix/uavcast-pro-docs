@@ -1,0 +1,65 @@
+---
+title: "Kod za uparivanje s Fleet Managerom nije valjan ili je istekao"
+sidebar_label: "Kod za uparivanje nije valjan ili je istekao"
+description: "Riješite Neispravan kod za uparivanje, Ovaj je kod za uparivanje istekao i Nijedan član ove organizacije nije vlasnik licence pri uparivanju UAV-a s Fleet Managerom."
+sidebar_position: 15
+---
+
+# Kod za uparivanje nije valjan ili je istekao
+
+Unijeli ste kod iz UAVcast-Pro u čarobnjak **Upari uređaj** u Fleet Manageru, i on je odbijen.
+
+Uparivanje ide u ovom smjeru: **UAVcast-Pro prikazuje kod, a vi ga upisujete u Fleet Manager**. Kod ima 8 znamenki i vrijedi 5 minuta.
+
+<Screenshot id="fleet-manager/pair-device--code-expired" alt="Čarobnjak Pair UAV u Fleet Manageru s porukom o grešci This pairing code has expired" caption="Fleet Manager odbija kod: greška se prikazuje kao obavijest na koraku Kod za uparivanje, ovdje This pairing code has expired." />
+
+| Greška u Fleet Manageru | Uzrok | Rješenje |
+|---|---|---|
+| **Kod za uparivanje mora imati 8 znamenki** / **Unesite ispravan 8-znamenkasti kod** | Premalo znamenki ili slova | [Provjera 1](#check-1) |
+| **Neispravan kod za uparivanje** | Tipkarska greška ili kod koji nikad nije postojao | [Provjera 1](#check-1) |
+| **Ovaj je kod za uparivanje istekao** | Prošlo je više od 5 minuta | [Provjera 2](#check-2) |
+| **Ovaj je kod za uparivanje već iskorišten** | Kod je iskorišten jednom | [Provjera 2](#check-2) |
+| **Nijedan član ove organizacije nije vlasnik licence** | Licenca drona pripada računu izvan organizacije | [Provjera 3](#check-3) |
+| **Neispravan ključ licence** / **Licenca je istekla** / **Za licencu je vraćen novac** | Licenca drona nije valjana u trgovini | [Provjera 4](#check-4) |
+| **Ovaj je dron već uparen s organizacijom** | Uparen s drugom organizacijom | [Provjera 5](#check-5) |
+| **Previše pokušaja. Pričekajte minutu i pokušajte ponovno.** | Ograničenje učestalosti nakon ponovljenih pokušaja | Pričekajte minutu |
+
+## Provjera 1: Upišite trenutačni kod {/* #check-1 */}
+
+<Steps>
+
+1. U UAVcast-Pro idite na **Upravljanje flotom** i pritisnite gumb **Povežite se s Fleet Managerom**.
+2. Prepišite 8 znamenki prikazanih pod **Kod za uparivanje**.
+3. U Fleet Manageru idite na **Flota → Upari uređaj**, odaberite organizaciju i unesite kod pod **Unesite kod za uparivanje**.
+
+</Steps>
+
+## Provjera 2: Zatražite novi kod {/* #check-2 */}
+
+Kod vrijedi 5 minuta i radi samo jednom. Kad **Istječe za** dođe do nule, u UAVcast-Pro ponovno pritisnite **Povežite se s Fleet Managerom** za novi kod. Ako UAVcast-Pro uopće ne može dobiti kod, prikazuje *Unable to connect to Fleet Manager. Please check your internet connection.*: prvo popravite internet drona.
+
+## Provjera 3: Licencu posjeduje netko izvan organizacije {/* #check-3 */}
+
+Fleet Manager prihvaća samo dron čiju je UAVcast-Pro licencu kupio član organizacije u koju uparujete. Podudaranje se radi prema e-mail adresi računa u trgovini koji posjeduje licencu.
+
+Ispravite to na jedan od ovih načina:
+
+- Pozovite račun koji je kupio licencu u organizaciju (**Tim**), pa ponovno uparite.
+- Uparite u organizaciju u kojoj je vlasnik licence član.
+- Ako je licenca kupljena drugom vašom e-mail adresom, zamolite **support@uavmatrix.com** da tu adresu doda kao licencijsku e-mail adresu na vašem korisniku u Fleet Manageru.
+
+Pogledajte [Licence u Fleet Manageru](../fleet-manager/licenses.mdx).
+
+## Provjera 4: Licenca nije valjana {/* #check-4 */}
+
+Na dronu otvorite **Aplikacija → Upravljanje licencama** i provjerite **Status licence**. Istekla ili vraćena licenca mora se obnoviti na [uavmatrix.com](https://uavmatrix.com). Ako UAVcast-Pro sam nema aktivnu licencu, ne može zatražiti kod (*No valid license found. Please activate your license first.*): pogledajte [Licenca se ne aktivira](./license-activation-failed.mdx).
+
+## Provjera 5: Već uparen drugdje {/* #check-5 */}
+
+UAV pripada jednoj organizaciji. Da ga premjestite, prvo ga uklonite iz stare organizacije. Ponovno uparivanje u istu organizaciju dopušteno je i zadržava povijest UAV-a. Pogledajte [Uklanjanje ili prijenos UAV-a](../fleet-manager/fleet/remove-or-transfer.mdx).
+
+## Još uvijek odbijeno? {#still-refused}
+
+Pošaljite točan tekst greške, naziv hosta UAV-a i naziv organizacije na **support@uavmatrix.com**.
+
+Povezano: [Uparivanje Fleet Managera u UAVcast-Pro](../uavcast-pro/fleet-pairing.mdx) · [Upari prvi UAV](../fleet-manager/pair-uav.mdx)

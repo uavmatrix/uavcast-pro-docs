@@ -5,7 +5,8 @@ The documentation site for UAVcast-Pro and UAVmatrix Fleet Manager, built with D
 ```bash
 npm ci
 npm start                 # dev server on http://localhost:3000 (search needs a production build)
-npm run build             # production build, English only -> build/
+npm run build             # production build, all 36 languages (a few minutes) -> build/
+npm run build:en          # the same, English only
 npm run serve             # serve build/ on http://0.0.0.0:4100
 npm run check:redirects   # verify every redirect target exists in build/
 npm run typecheck
@@ -50,25 +51,32 @@ These work too: `<Tabs>`/`<TabItem>`, admonitions (`:::note|tip|info|warning|dan
 
 A `<Screenshot>` whose image is missing renders a placeholder frame, so pages build before the screenshots exist. Images need to be WebP. The social image is the only exception and stays PNG.
 
-## Adding a language
+## Languages
 
-All ten locales are configured in `docusaurus.config.ts` (`LOCALES`). A locale goes live, meaning it appears in the language menu, in hreflang and in the sitemap index, once every file under `docs/` has a translation at the same path in `i18n/<path>/docusaurus-plugin-content-docs/current/`. A file that is missing, or still identical to the English source, does not count. Until then the locale shows as "Soon" in the language menu:
+The docs are in the same 36 languages as MavCraft, configured in `docusaurus.config.ts` (`LOCALES`). Every page under `docs/` has a translation at the same path in `i18n/<path>/docusaurus-plugin-content-docs/current/`. `npm run check:translations` lists pages that are missing or still identical to the English source, and fails the pull request check. A missing page shows in English. A language is in the menu, in hreflang and in the sitemap index once nine of ten pages are translated, and shows as "Soon" before that.
+
+After adding text to the site itself (navbar, home page, search), run `npm run write-translations -- --locale <code>` for each language and translate the new "message" values in `i18n/<path>/code.json`.
+
+To add a language:
 
 ```bash
-# 1. UI strings (navbar, footer, home page, search) for e.g. Spanish
-npm run write-translations -- --locale es        # creates i18n/es/code.json etc.; translate the "message" values
-# 2. Docs: copy and translate, same file names and paths
-mkdir -p i18n/es/docusaurus-plugin-content-docs/current
-cp -r docs/* i18n/es/docusaurus-plugin-content-docs/current/
-# 3. Build it together with English
-npx docusaurus build --locale en --locale es     # then add "--locale es" to the build script in package.json
+# 1. Add it to LOCALES in docusaurus.config.ts, with its flag in static/img/flags/
+# 2. UI strings: creates i18n/<path>/code.json etc.; translate the "message" values
+npm run write-translations -- --locale xx
+# 3. Docs: translate every page, same file names and paths. Keep the {#heading-ids}.
+# 4. Build it together with English
+npx docusaurus build --locale en --locale xx
 ```
+
+Arabic and Hebrew run from right to left. Docusaurus turns `left`/`right` in the CSS around for them, and the site CSS uses logical properties (`margin-inline-start`). The few exceptions, such as arrows and code, are at the end of `src/css/layout.css`.
 
 Chinese uses the folders `i18n/zh-cn` and `i18n/zh-tw` (locales `zh-Hans`/`zh-Hant`, URLs `/zh-cn/`, `/zh-tw/`). Slugs stay in English in every language. Each locale gets its own offline search index (`/<locale>/search-docs.json`) and its own sitemap.
 
-The MavCraft plugin developer guide is in English only (`ENGLISH_ONLY` in `docusaurus.config.ts`). Links between those pages and translated pages must start at the docs root, such as `/mavcraft/plugins/index.mdx`, because `./` and `../` only look inside one language folder.
+The MavCraft plugin developer guide is in English only (`src/data/english-only.json`). Links between those pages and translated pages must start at the docs root, such as `/mavcraft/plugins/index.mdx`, because `./` and `../` only look inside one language folder.
 
 Pictures of MavCraft settings exist in every language: `i18n/<path>/static/img/mavcraft/settings/` holds the same file names as `static/img/mavcraft/settings/`. A language without its own picture shows the English one.
+
+Pictures are in the build once, at the site root, because GitHub Pages stops at 1 GB. In components, get the URL of a picture with `useImage()` (`src/hooks/useImage.ts`): it picks the language's own picture if there is one, else the shared one. `plugins/shared-images` removes the copies Docusaurus makes for each language. An image folder that is used in another way must not be on its list.
 
 ## Search
 

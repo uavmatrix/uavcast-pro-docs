@@ -1,0 +1,22 @@
+---
+title: "RC kanalų ir RSSI tikrinimas UAVcast-Pro žiniatinklio sąsajoje"
+description: "Peržiūrėkite gyvas RC kanalų PWM reikšmes ir RSSI iš skrydžio valdiklio UAVcast-Pro Radijo skirtuke, kad patikrintumėte siųstuvo jungiklius ir RC kamerų perjungimą."
+sidebar_position: 3
+sidebar_label: "Radijas"
+---
+
+# Radijo skirtukas
+
+Radijo skirtukas rodo RC įvestį, kurią skrydžio valdiklis gauna iš jūsų siųstuvo: kiekvieno kanalo PWM reikšmę ir RSSI (signalo stiprumą). Juo patikrinkite jungiklių priskyrimą, pavyzdžiui, kanalą, kurį naudojate [RC kamerų perjungimui](../camera/multi-camera.mdx), be antžeminės stoties prijungimo. Atidarykite **Skrydžio žemėlapis → Radijas**.
+
+<Screenshot id="uavcast-pro/flight-map--radio" alt="Radijo skirtukas su RSSI ženkliuku, keturiais pagrindiniais kanalais ir papildomais kanalais, visi rodo 0" caption="Skrydžio žemėlapis → Radijas ant stendinio įrenginio be RC imtuvo, todėl visi kanalai rodo 0." />
+
+## Ką matote {#what-you-see}
+
+- **RSSI**: skrydžio valdiklio perduodamas imtuvo signalo stiprumas, įvertintas kaip **Nėra signalo**, **Silpnas**, **Vidutinis**, **Geras** arba **Puikus**. Reikia, kad RSSI būtų nustatytas skrydžio valdiklyje (ArduPilot atveju `RSSI_TYPE`).
+- **Pagrindiniai valdikliai**: **1 kanalas – posvyris**, **2 kanalas – polinkis**, **3 kanalas – droselis** ir **4 kanalas – posūkis**, pagal Mission Planner išdėstymą.
+- **Papildomi kanalai**: likę kanalai.
+
+PWM reikšmės paprastai svyruoja nuo 1000 (min.) iki 2000 (maks.). Kanalas, kuris niekada nejuda, reiškia, kad jis nepriskirtas siųstuve arba imtuvas jo nesiunčia.
+
+Reikšmės gaunamos iš skrydžio valdiklio pranešimo `RC_CHANNELS`, todėl jos atnaujinamos tik tada, kai skrydžio valdiklio ryšys yra **Prisijungta**.

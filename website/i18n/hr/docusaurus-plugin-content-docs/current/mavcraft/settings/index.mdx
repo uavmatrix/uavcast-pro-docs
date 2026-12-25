@@ -1,0 +1,94 @@
+---
+title: "Postavke MavCraft GCS-a: svaka bočna ploča i odjeljak objašnjeni"
+description: "Što radi svaka bočna ploča postavki MavCraft GCS-a, sa slikovnim vodičem za svaki odjeljak: vozilo, izlazi, provjera prije leta, sigurnost, poruke i upozorenja, video, Idi uživo, karta i postavke aplikacije."
+sidebar_label: "Bočne ploče postavki"
+---
+
+# Bočne ploče postavki
+
+Postavke se otvaraju u bočnim pločama. Bočne ploče za vozilo nalaze se na **desnom rubu** prikaza Let, s jednom karticom po ploči. Bočne ploče aplikacije nalaze se na **lijevoj traci**. Svaka postavka je najviše tri klika udaljena.
+
+![Bočna ploča Vozilo otvorena s desne strane prikaza Let](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Idi uživo" description="Prijenos na YouTube, Twitch, Facebook ili SRT prijemnik, korak po korak." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Pronađite tok, HUD preko videa, dekodiranje i snimke." />
+  <Card href="/mavcraft/settings/hud-output/" title="HUD izlaz" description="Pošaljite video s HUD-om u OBS, VLC ili drugu zemaljsku stanicu." />
+  <Card href="/mavcraft/settings/vehicle/" title="Vozilo, Izlazi i Provjera prije leta" description="Armiranje, promjena načina leta, pomicanje servo motora i releja te popis provjere." />
+  <Card href="/mavcraft/settings/safety/" title="Sigurnost" description="Što vozilo radi pri maloj bateriji ili izgubljenoj vezi, te geoograda." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Poruke i upozorenja" description="Iskakajuće poruke, glas, razine upozorenja i vlastita pravila upozorenja." />
+  <Card href="/mavcraft/settings/map/" title="Karta" description="Pružatelji karte, 3D prikaz, karte za rad bez interneta i API ključevi." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Slojevi karte" description="Zračni prostor, vrijeme, promet zrakoplova, oznake i linije smjera." />
+  <Card href="/mavcraft/settings/app/" title="Aplikacija, zapisi i pomoć" description="Tema, jezik, mjerne jedinice, ažuriranja, zapisi letova i dijagnostika." />
+</CardGrid>
+
+## Korištenje bočne ploče {#using-a-drawer}
+
+- **Otvorite** bočnu ploču klikom na njezinu karticu. Ponovno kliknite karticu ili pritisnite **ESC** da je zatvorite. Pritisak izvan nepričvršćene bočne ploče također je zatvara.
+- **Prikvačite** bočnu ploču ikonom pribadače, da ostane otvorena dok koristite kartu.
+- **Promijenite veličinu** bočne ploče povlačenjem unutarnjeg ruba. Dvaput kliknite rub da vratite zadanu širinu.
+- **Sažmi sve** ili **Proširi sve** odjeljke pomoću dviju ikona na vrhu bočne ploče postavki.
+- **Pročitaj više** u otvorenom odjeljku otvara vodič za taj odjeljak u vašem pregledniku.
+- Upozorenje u bočnoj ploči navedeno je na njezinom vrhu, s gumbom koji vodi do bočne ploče gdje se ispravlja.
+
+:::tip
+Pritisnite **Ctrl+K** (**⌘K** na Macu) i upišite što tražite. Pronalazi postavke po imenu i otvara pravu bočnu ploču i odjeljak.
+:::
+
+## Vozilo {#vehicle}
+
+Kartica **Vozilo** služi za vozilo pred vama: armiranje, polijetanje, povratak, slijetanje i promjenu načina leta, provjeru stanja i otvaranje stranica konfiguracije. Vidi [Vozilo](./vehicle.mdx).
+
+## Izlazi {#outputs}
+
+Kartica **Izlazi** ručno pomiče servo motore i uključuje releje, na primjer za hvatalo, svjetlo ili okidač kamere. Vidi [Izlazi](./vehicle.mdx#outputs).
+
+## Provjera prije leta {#preflight}
+
+Kartica **Provjera prije leta** prikazuje popis prije leta, s provjerama koje MavCraft radi umjesto vas i provjerama koje sami označavate. Vidi [Provjera prije leta](./vehicle.mdx#preflight).
+
+## Sigurnost {#safety}
+
+Kartica **Sigurnost** postavlja failsafe-ove: što vozilo radi kad je baterija slaba, kad se izgubi radio ili zemaljska stanica ili kad dođe do geoograde. Vidi [Sigurnost](./safety.mdx).
+
+## Poruke i upozorenja {#messages-and-alerts}
+
+Kartica **Poruke i upozorenja** određuje kako saznajete za probleme: iskakajuće poruke, glas, razine upozorenja i vlastita pravila. Vidi [Poruke i upozorenja](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Kartica **Video** određuje odakle dolazi video te kako se prikazuje, snima i prosljeđuje.
+
+- [Video](./video.mdx): izvor, HUD preko videa, dekodiranje i snimke.
+- [Idi uživo](./go-live.mdx): prijenos na YouTube, Twitch, Facebook ili SRT prijemnik.
+- [HUD izlaz](./hud-output.mdx): slanje videa s HUD-om drugim programima.
+
+## Karta {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Bočna ploča Karta sa zatvorenim odjeljcima" reverse>
+
+Kartica **Karta** upravlja kartom i onim što se na njoj crta.
+
+- [Karta](./map.mdx): pružatelj, 3D prikaz, sintetski vid, karte za rad bez interneta, API ključevi i predmemorija pločica.
+- [Slojevi karte](./map-overlays.mdx): zračni prostor, vrijeme, traka telemetrije, linije smjera, oznake, promet zrakoplova, zadane vrijednosti za planiranje i okvir s podacima o kursoru.
+
+</Showcase>
+
+## Status {#status}
+
+Kartica **Status** navodi svaku vrijednost koju vozilo uživo šalje. Označite vrijednost zvjezdicom da je dodate gadgetu **Brze vrijednosti** ili je dodajte iz samog gadgeta. Vidi [Gadgeti](../gadgets.mdx#quick-values).
+
+## Dijeli {#share}
+
+Kartica **Dijeli** stvara privatnu web poveznicu, šifriranu od kraja do kraja, za ovu kartu i vozila koja odaberete. Tko god ima poveznicu može gledati u pregledniku, a nitko tko gleda ne može ništa upravljati. Birate naslov, vozila, što se dijeli, kvalitetu videa, koliko dugo poveznica vrijedi i koliko ljudi može gledati.
+
+Vidi [Poveznica za dijeljenje i privatnost](../share.mdx) za to kako to radi i što se pohranjuje, a što ne.
+
+## Aplikacijske bočne ploče {#app-drawers}
+
+Lijeva traka sadrži bočne ploče za cijelu aplikaciju.
+
+- **Veze:** otvaraju se iz čipa veze u gornjoj traci. Vidi [Veze](../connections.mdx).
+- **Zapisi:** zapisi letova na ovom računalu, s reprodukcijom. Vidi [Zapisi](./app.mdx#logs).
+- **Aplikacija:** tema, jezik, mjerne jedinice, dodaci, ažuriranja i [AI asistent](../ai-assistant.mdx). Vidi [Aplikacija](./app.mdx).
+- **Pomoć:** dijagnostika za podršku, poveznice i prečaci. Vidi [Pomoć](./app.mdx#help).

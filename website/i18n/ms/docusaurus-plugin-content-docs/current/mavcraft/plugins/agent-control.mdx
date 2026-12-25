@@ -1,0 +1,194 @@
+---
+title: "Kawalan ejen MavCraft GCS: biar ejen AI menerbangkan simulator melalui MCP, setiap arahan disemak"
+description: "Cara kawalan ejen MavCraft GCS berfungsi: plugin Agent MCP, pelayan MCP tempatan untuk Claude Code, Claude Desktop dan ejen AI lain, konfigurasi Claude Desktop, pilihan HTTP dan token bearer, tindakan bertaip dan bukan MAVLink mentah, get arahan, rancangan dengan kontrak, kelulusan, dan sebab hanya simulator boleh dikawal dalam alpha ini."
+sidebar_position: 2
+sidebar_label: "Kawalan ejen (MCP)"
+---
+
+# Kawalan ejen (MCP)
+
+Kawalan ejen membolehkan ejen AI di komputer anda, seperti **Claude Code** atau **Claude Desktop**, melihat kenderaan anda dan menerbangkannya melalui MavCraft GCS. Ia menggunakan **Model Context Protocol (MCP)**, jadi mana-mana klien MCP boleh menggunakannya.
+
+Kawalan ejen disediakan oleh plugin **Agent MCP** (`com.uavmatrix.agent-mcp`), plugin rasmi dalam bahagian **Oleh UAVmatrix** di halaman [Plugin](./index.mdx). Ia plugin akses penuh: program kecil yang berjalan di sebelah MavCraft, memberi MCP pada komputer ini dan hanya berhubung dengan MavCraft melalui API hos plugin. Setiap arahan terbang yang dihantarnya melalui get arahan dan penyelia yang sama seperti plugin terbang yang lain. Membuangnya, atau mematikannya, akan menghentikan pelayannya dan setiap tugas yang dimulakannya. Ia membawa lencana merah **Menerbangkan drone**; lihat [Menerbangkan drone](./index.mdx#flies-the-drone).
+
+Dalam alpha ini ia hanya boleh mengarahkan **simulator** (simulator terbina dalam, ArduPilot SITL, PX4 SITL dengan SIH atau Gazebo). PX4 dikira sebagai simulator hanya semasa simulasinya dihidupkan, bukan kerana papan itu mempunyai simulator terbina dalam. Kenderaan sebenar ditolak walau apa pun yang anda benarkan.
+
+:::info Dahulu ia terbina dalam
+Versi MavCraft yang lebih awal mempunyai Agent MCP terbina dalam aplikasi, dengan tetapannya di **App** › **Kawalan ejen (MCP)**. Kini ia ialah plugin dari pendaftaran plugin. Kali pertama versi baharu dimulakan, MavCraft memberitahu sekali di mana ia dipindahkan. Had anda dikekalkan, sebagai **App** › **Plugin** › **Had untuk plugin yang menerbangkan**. Port, tahap lalai dan tahap setiap kenderaan tidak dibawa: tetapkan port di halaman plugin dan benarkan setiap drone semula di bawah **Akses terbang**. Klien yang disediakan dengan `mavcraft --mcp-stdio` atau token lama mesti disediakan semula dengan butang salin di halaman plugin.
+:::
+
+:::tip Ejen tidak pernah menghantar MAVLink
+Ejen hanya boleh meminta tindakan bertaip: berlepas, pergi ke satu titik, tukar ketinggian, orbit, tahan, pulang ke titik asal, mendarat, mulakan, jeda atau sambung semula misi, tukar kelajuan, nyahdiarmkan. Ia tidak boleh menghantar mesej MAVLink, memilih mod penerbangan atau menulis parameter, dan API hos juga tiada cara untuk itu. MavCraft menentukan maksud setiap tindakan pada setiap kenderaan, menyemaknya dahulu, dan memantaunya semasa ia berjalan.
+:::
+
+Ini berbeza daripada [pembantu AI](../ai-assistant.mdx), yang tidak pernah mengarahkan kenderaan sama sekali.
+
+## Sepintas lalu {#at-a-glance}
+
+| | |
+| --- | --- |
+| **ID plugin** | `com.uavmatrix.agent-mcp` |
+| **Bahagian** | **Oleh UAVmatrix**. Dibina daripada sumber dan ditandatangani oleh pendaftaran plugin. |
+| **Menerbangkan drone** | Ya. Ia ada `flight.command`, jadi ia membawa lencana merah. |
+| **Kebenaran** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Kenderaan** | Copter, pesawat, VTOL, rover dan bot, seperti yang disenaraikan dalam manifesnya. Hanya simulator dalam alpha ini. |
+| **Pasang** | **Plugin** › **Oleh UAVmatrix** › **Agent MCP** › **Pasang**, kemudian benarkan setiap drone di bawah **Akses terbang** |
+| **Sumber** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) dalam pendaftaran plugin |
+
+Manifesnya bermula seperti ini:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` bermaksud programnya berjalan dengan hak akaun pengguna anda, sebab itu ia sumber terbuka dan dibina oleh pendaftaran, bukan dimuat naik. Lihat [Plugin akses penuh](/mavcraft/plugins/developers/full-access.mdx).
+
+## Cara ia berfungsi bersama {#how-it-fits-together}
+
+![Gambar rajah kawalan ejen: ejen AI bersambung ke pelayan plugin Agent MCP di komputer ini, yang menghantar permintaan melalui get arahan, penyelia dan teras MavCraft kepada drone simulasi. Telemetri kembali ke penyelia, dan peristiwa kembali kepada ejen.](/img/mavcraft/agent/architecture.svg)
+
+*Ejen hanya sampai ke MavCraft melalui pelayan MCP plugin di komputer ini, dan plugin hanya sampai ke MavCraft melalui API hos. Arahan turun melalui get, penyelia dan teras ke simulator. Telemetri kembali ke penyelia 20 kali sesaat. Peristiwa dan hasil kembali kepada ejen, yang membacanya dengan `job_status`.*
+
+## Hidupkan {#turn-it-on}
+
+1. Buka **Plugin** dari rel kiri, pilih **Agent MCP** di bawah **Oleh UAVmatrix** dan klik **Pasang**. Setujui kebenarannya dan tandakan kotak **Menerbangkan drone**.
+2. Di halaman plugin, di bawah **Akses terbang**, pilih untuk setiap drone apa yang dibenarkan dilakukan oleh plugin: **Tidak (lihat sahaja)**, **Tanya setiap tugas** (setiap tugas menunggu sehingga anda tekan **Lulus**) atau **Tanpa bertanya**, dan **Berapa lama**: **Sesi ini** atau **Sentiasa**. Drone sebenar dipaparkan sebagai ditolak dalam versi ini. Menghentikan, pulang ke titik asal dan mendarat tidak pernah menunggu kelulusan.
+3. Halaman itu memaparkan **Pelayan MCP pada http://127.0.0.1:8749/mcp**. Pelayan hanya boleh dicapai dari komputer ini. Untuk menggunakan port lain, tukar **Port** dalam tetapan plugin di halaman yang sama.
+4. Tetapkan had anda dalam **App** › **Plugin** › **Had untuk plugin yang menerbangkan**: ketinggian tertinggi di atas titik asal, jarak terjauh dari titik asal, kelajuan terpantas, bateri terendah, kecondongan terbesar dan tugas terpanjang. Ia terpakai kepada setiap plugin yang menerbangkan. Rancangan hanya boleh menjadikannya lebih ketat, bukan lebih longgar.
+
+## Sambung Claude Code atau Claude Desktop (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Klien yang memulakan proses menggunakan jambatan stdio plugin. Jambatan itu menghantar setiap permintaan ke pelayan plugin yang sedang berjalan, jadi **mulakan MavCraft dahulu**, dengan plugin dihidupkan.
+
+- **Claude Code**: di halaman plugin, klik **Arahan Claude Code** dan tampal dalam terminal. Ia menjalankan `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"`.
+- **Claude Desktop** dan klien stdio lain: klik **Konfigurasi klien (stdio)** dan tambahkannya ke konfigurasi klien (untuk Claude Desktop, `claude_desktop_config.json`). Bentuknya begini, dengan laluan sebenar diisi:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Program itu menyalin dirinya ke folder datanya, jadi laluan ini kekal sama apabila plugin dikemas kini. Folder data plugin ialah `plugins/data/com.uavmatrix.agent-mcp` dalam folder data aplikasi MavCraft (di Windows, di bawah `%APPDATA%\com.uavmatrix.oxide\`). Mulakan semula klien selepas anda menukar konfigurasinya.
+
+## Sambung klien HTTP {#connect-an-http-client}
+
+Klien yang bersambung ke URL menggunakan pilihan HTTP. Pelayan mendengar pada `http://127.0.0.1:8749/mcp` (atau port yang anda tetapkan) dan setiap permintaan mesti membawa token bearer.
+
+1. Buka halaman plugin Agent MCP dengan plugin dihidupkan.
+2. Klik **Konfigurasi klien (HTTP)**. Ia menyalin blok JSON dengan URL dan token. Token tidak pernah dipaparkan di halaman, jadi salin terus ke dalam klien anda.
+3. Tampalkan ke dalam tetapan MCP klien. Bentuknya begini, dengan token anda menggantikan pemegang tempat:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Token dibuat kali pertama plugin dimulakan dan disimpan bersama port dalam `server.json` di folder data plugin, hanya boleh dibaca oleh pengguna anda. Untuk mendapatkan token baharu, matikan plugin, padam `server.json` dan hidupkannya semula. Pelayan kemudian hanya menerima token baharu, jadi kemas kini setiap klien.
+
+Rahsiakan token. Sesiapa yang memilikinya, dan boleh sampai ke `127.0.0.1` dari komputer ini, boleh meminta tindakan yang anda benarkan di bawah Akses terbang.
+
+Apabila sudah bersambung, minta ejen sesuatu seperti: “Naikkan simulator ke 20 m, terbang 50 m ke timur, berpusing mengelilingi menara pada jejari 30 m selama seminit dan bawa pulang.”
+
+## Model keselamatan {#security-model}
+
+Enam lapisan berdiri antara ejen dan kenderaan. Setiap satu menyemak sendiri, dan kegagalan di mana-mana lapisan akan menghentikan tindakan.
+
+![Enam lapisan bersarang, dari luar ke dalam: ejen AI yang tidak dipercayai, akses tempatan sahaja, get arahan (yang menyemak tahap setiap kenderaan), penyelia, keselamatan dan tandatangan arahan MavCraft, dan di tengah-tengah, autopilot dengan pagarnya sendiri, failsafe dan semakan pra-ARM.](/img/mavcraft/agent/security-layers.svg)
+
+*Lapisan luar kurang dipercayai. Ejen dianggap tidak dipercayai, jadi lapisan di dalamnya tidak bergantung pada apa yang dikatakannya. Dalam versi ini hanya simulator dikawal: drone sebenar ditolak.*
+
+- **Tempatan sahaja.** Pelayan mendengar pada `127.0.0.1`. Ia tidak boleh dicapai dari komputer lain atau dari rangkaian anda.
+- **Token bearer.** Setiap permintaan mesti membawa `Authorization: Bearer <token>`. Permintaan tanpa token yang betul mendapat `401`. Token dibandingkan tanpa mendedahkan berapa banyak yang sepadan.
+- **Semakan hos.** Pengepala `Host` mesti menamakan alamat loopback dan port pelayan ini (`127.0.0.1`, `localhost` atau `[::1]`, dengan port). Yang lain mendapat `403`. Ini menyekat serangan DNS rebinding dari halaman web.
+- **Semakan asal.** Permintaan tanpa pengepala `Origin`, seperti daripada klien desktop, dibenarkan. Permintaan dari pelayar mesti datang dari asal loopback. Laman lain mendapat `403`.
+- **Laluan MCP sahaja.** Pelayan hanya menjawab pada `/mcp`, tiada di tempat lain.
+- **Fail token.** `server.json` terletak di folder data plugin itu sendiri, hanya boleh dibaca oleh pengguna anda pada sistem seperti Unix. Di Windows ia terletak di folder data aplikasi pengguna anda.
+- **Pengawalan.** Pelayan hanya berjalan semasa plugin Agent MCP dihidupkan. Mematikannya, membuangnya, menekan **Semua plugin dimatikan** atau menutup MavCraft menghentikan pelayan dan setiap tugas yang berjalan; kenderaan akan menahan kedudukan.
+- **Akses terbang setiap drone.** Setiap drone mempunyai kebenaran sendiri di bawah **Akses terbang** pada halaman plugin: **Tidak (lihat sahaja)**, **Tanya setiap tugas** atau **Tanpa bertanya**, untuk sesi ini atau sentiasa. Tanpa kebenaran, plugin dapat melihat drone tetapi tidak boleh mengarahkannya. Get membaca kebenaran itu sebelum ia menerima sebarang arahan untuk drone tersebut, dan **Tarik balik** menghentikan tugas yang berjalan (drone menahan kedudukan).
+- **Simulator sahaja.** Kenderaan sebenar ditolak dalam versi ini, walau apa pun tahapnya. Kenderaan yang belum disahkan sebagai simulator juga ditolak.
+- **Tiada MAVLink mentah.** Pelayan hanya menawarkan tindakan bertaip. Lihat get arahan di bawah.
+- **Log audit.** Setiap rancangan yang dijalankan, termasuk yang ditolak dan tindakan tunggal, setiap arahan yang dihantar, setiap kelulusan, pembatalan dan peristiwa kontrak, serta penamatan setiap tugas, ditulis ke `plugin-flight-audit.jsonl` dalam folder log MavCraft, dengan ID plugin. Pertanyaan baca sahaja dan semakan rancangan yang tidak menjalankan apa-apa, seperti menyenaraikan kenderaan, membaca status tugas atau mengesahkan rancangan, tidak dilog.
+
+**Dirancang, belum dibina:** kembaran digital, atlas keupayaan, tahap *cadangan* di antara lihat sahaja dan Tanya setiap tugas bagi setiap drone, heartbeat kehadiran pengendali, dan mengarahkan papan INAV. Tiada satu pun daripada ini ada dalam versi ini, jadi tiada satu pun termasuk dalam lapisan di atas.
+
+Kemudian minta ejen, contohnya: “Naikkan simulator ke 20 m, terbang 50 m ke timur, berpusing mengelilingi menara pada jejari 30 m selama seminit dan bawa pulang.”
+
+## Cara arahan disemak {#how-a-command-is-checked}
+
+Setiap tindakan melalui get yang sama, mengikut susunan ini, sebelum apa-apa dihantar:
+
+1. **Kenderaan yang mana**: nama atau ID sepadan tepat dengan satu kenderaan yang boleh dilihat ejen.
+2. **Kebenaran anda**: plugin dihidupkan, Akses terbang untuk kenderaan itu membenarkan arahan, ia simulator, MavCraft tidak dalam mod paparan sahaja atau sedang memainkan semula log, dan tiada tugas lain memegang kenderaan itu.
+3. **Apa yang boleh dibuat kenderaan**: jadual arahannya sendiri, daripada perisian tegarnya, rangkanya dan jenis VTOL. Rover tidak boleh berlepas; pesawat tidak boleh terapung melainkan ia QuadPlane.
+4. **Resipi yang terbukti**: tindakan itu telah terbukti dalam simulasi pada perisian tegar, rangka dan versi ini (di bawah). Versi lain hanya mendapat tahan, pulang, mendarat dan nyahdiarmkan.
+5. **Keadaan kenderaan**: pautan yang baharu, fix 3D dan kedudukan titik asal untuk apa-apa yang bergerak, sama ada terbang atau di atas tanah mengikut keperluan tindakan, dan bateri yang mencukupi. Copter atau pesawat hanya diarmkan oleh berlepas; rover diarmkan semasa ia menuju ke sesuatu tempat melalui pergi ke.
+6. **Had anda**: ketinggian, jarak dari titik asal, kelajuan dan saiz orbit mesti berada dalam had anda dan had rancangan.
+
+Penolakan dihantar semula kepada ejen beserta sebabnya, supaya ia boleh membetulkan rancangan.
+
+![Gambar rajah enam semakan mengikut susunan: kenderaan yang mana, kebenaran anda, apa yang boleh dibuat kenderaan, resipi yang terbukti, keadaan kenderaan, dan had anda. Setiap semakan yang gagal menolak permintaan dengan kod.](/img/mavcraft/agent/gate.svg)
+
+*Permintaan berhenti pada semakan pertama yang gagal, dan sebabnya dihantar semula kepada ejen. Permintaan yang lulus kesemua enam menjadi satu arahan untuk satu kenderaan, yang kemudian dipantau oleh penyelia.*
+
+## Rancangan, kontrak dan penyelia {#plans-contracts-and-the-supervisor}
+
+Ejen menghantar **rancangan**: kenderaan, langkah-langkah, dan untuk setiap langkah apa yang mesti berlaku dan bila (**jangkaan**, contohnya “pada 20 m dalam masa 40 s”) dan apa yang tidak boleh berlaku sama sekali (**tidak sekali**, contohnya “condong melebihi 35°”). MavCraft menambah jangkaan yang munasabah apabila ejen tidak menyertakannya, dan had anda sentiasa terpakai.
+
+Semasa tugas berjalan, MavCraft menyemak setiap kontrak 20 kali sesaat, dari saat kenderaan menerima arahan. Had anda dipantau dari saat arahan dihantar. Apabila kontrak dilanggar, ia bertindak sendiri, menuruni **tangga pembatalan**: tahan, kemudian pulang ke titik asal jika masalah masih ada, kemudian mendarat. Bateri rendah bermula dengan pulang ke titik asal. Selepas pulang ke titik asal kerana masalah kecondongan atau kadar naik, kenderaan mendarat jika ia masih di luar kontrak; untuk apa-apa masalah lain, tugas menyerahkan pulang ke titik asal kepada RTL autopilot sendiri dan melepaskannya. Arahan yang tidak pernah dijawab kenderaan dilayan dengan cara yang sama, kerana ia mungkin sudah sampai ke kenderaan. Anda melihat setiap langkah dalam kad tugas.
+
+Misi yang dimulakan dipantau sehingga tamat (misi diterbangkan hingga ke hujungnya, atau kenderaan telah mendarat dan dinyahdiarmkan), dengan had anda dikuatkuasakan sepanjang masa. Pulang ke titik asal copter dipantau sehingga ia mendarat, dan rover sehingga ia berada di titik asalnya; pulang pesawat berakhir dengan berlegar di atas titik asal, jadi rancangan tidak boleh menyahdiarmkan pesawat selepas itu. Menukar had dalam tetapan berkuat kuasa serta-merta kepada tugas yang berjalan, dan menarik balik Akses terbang drone menghentikan tugasnya.
+
+**Anda sentiasa menang.** Jika anda (atau failsafe kenderaan itu sendiri) menukar apa yang sedang dilakukan kenderaan, tugas melepaskannya dan tidak menghantar apa-apa lagi, juga di tengah-tengah tangga pembatalan dan antara dua langkah. Jika pautan terputus, failsafe kenderaan itu sendiri yang mengambil alih.
+
+![Gambar rajah keadaan penyelia untuk satu kenderaan: ARM, Menghantar arahan, Memantau dan Selesai, dengan pengambilalihan juruterbang yang melepaskan kenderaan daripada tugas, tangga pembatalan tahan, pulang ke titik asal dan mendarat, serta hasil Ditahan, Diatasi dan Hilang.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Laluan satu kenderaan melalui tugas. Mod di luar mod tugas itu sendiri, seperti STABILIZE, MANUAL atau POSCTL, dilayan sebagai juruterbang mengambil alih: tugas melepaskan kenderaan, dan juruterbang sentiasa menang.*
+
+## Tugas dalam bar atas {#jobs-in-the-top-bar}
+
+Semasa plugin mempunyai tugas, cip seperti **Agent MCP menerbangkan DF3** dipaparkan dalam bar atas. Tugas yang menunggu anda membuka kadnya sendiri: baca langkah-langkahnya dan tekan **Lulus** atau **Tolak**. Tugas yang tidak diluluskan dalam 2 minit akan tamat tempoh. Tugas yang berjalan mempunyai **Henti** (kenderaan menahan kedudukan); **Henti semua** menghentikan setiap tugas. Mematikan plugin juga menghentikan setiap tugas.
+
+Setiap rancangan, kelulusan, arahan dan henti ditulis ke `plugin-flight-audit.jsonl` dalam folder log MavCraft.
+
+## Resipi yang terbukti {#proven-recipes}
+
+| Kenderaan | Versi | Tindakan |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | semua dua belas |
+| ArduPlane | 4.6, 4.7 | berlepas, pergi ke, tukar ketinggian, tukar kelajuan, tahan, pulang ke titik asal |
+| ArduPlane QuadPlane | 4.6, 4.7 | berlepas, pergi ke, tahan, pulang ke titik asal, mendarat, nyahdiarmkan |
+| ArduRover | 4.6, 4.7 | pergi ke, tukar kelajuan, tahan, pulang ke titik asal, nyahdiarmkan |
+| PX4 multikopter | 1.16, 1.18 | berlepas, pergi ke, tukar ketinggian, orbit, tahan, pulang ke titik asal, mendarat, nyahdiarmkan |
+
+Setiap baris diterbangkan dari awal hingga akhir terhadap simulator dalam suit ujian MavCraft sebelum ia disenaraikan. Helikopter tradisional tidak termasuk dalam baris ArduCopter. Tahan, pulang ke titik asal, mendarat dan nyahdiarmkan berfungsi pada mana-mana kenderaan yang mempunyainya.
+
+## Perkara yang perlu diketahui {#good-to-know}
+
+- Pergi ke dan orbit menggunakan satu kenderaan bagi setiap rancangan. Satu tugas bagi setiap kenderaan pada satu-satu masa.
+- Had dan semakan ketinggian hanya terpakai pada copter dan pesawat. Pesawat boleh condong sehingga sekurang-kurangnya 75° sebelum semakan kecondongan menghentikannya.
+- Nama kenderaan dan mesej sampai kepada ejen sebagai data. MavCraft memberitahu ejen supaya tidak mengikut arahan di dalamnya.
+- Had menggunakan meter, m/s dan peratus.
+- Papan INAV dan Betaflight dibaca melalui MSP, bukan diarahkan: ia bukan simulator, jadi get menolak setiap permintaan ejen ke atasnya.

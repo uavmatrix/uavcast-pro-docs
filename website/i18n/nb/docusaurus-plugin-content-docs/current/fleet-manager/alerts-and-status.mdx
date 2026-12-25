@@ -1,0 +1,47 @@
+---
+title: "Statusindikatorer for drone og varsler i Fleet Manager"
+sidebar_label: "Status og varsler"
+description: "Hva indikatorene for frakoblet, manglende MAVLink, GPS, failsafe og batteri i Fleet Manager betyr, med systemmeldinger, statusside og varsler."
+sidebar_position: 11
+---
+
+# Statusindikatorer og varsler
+
+Fleet Manager viser problemer der du allerede ser: på kartet, i flåtelisten og på hver drones side. Denne siden lister alle indikatorene og forklarer hva du bør gjøre med dem.
+
+## Indikatorer for drone {#drone-indicators}
+
+| Indikator | Hvor | Betydning | Det første du bør sjekke |
+|---|---|---|---|
+| **FRAKOBLET**, grå markør med klokkemerke | Flåte, kart, side for dronen | Ingen data mottatt fra UAVcast-Pro på 20 sekunder | Internettforbindelsen til dronen og port 8883. Se [Drone frakoblet i Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx). |
+| **INGEN MAVLINK**, oransje ring med **!** | Kart | UAVcast-Pro er tilkoblet, men har ikke fått data fra flykontrolleren på 10 sekunder | Strøm og kabel til flykontrolleren. Se [Ingen MAVLink-heartbeat](../troubleshooting/no-mavlink-heartbeat.mdx). |
+| Rød stiplet ring, **INGEN GPS** | Kart | Ingen satellitter, eller ingen posisjon | Utsikt mot himmelen for antennen, og GPS-kabelen. |
+| Gul stiplet ring, **SVAK GPS** | Kart | Færre enn 6 satellitter, eller bare 2D-posisjon | Vent på flere satellitter før flyging. |
+| Batteri i gult / rødt | Flåtekort | Under 50 % / under 20 % | Planlegg landingen. |
+| **ARMERT** | Side for dronen, kontrollpanel, kartpopup | Motorene er armert | Behandle flyet som skarpt. |
+| **FAILSAFE** | Side for dronen, kontrollpanel | Flykontrolleren er i failsafe | Meldingene fra flykontrolleren, som vises i kartpopupen og under **Logger**. |
+| **GCS-failsafe** / **GCS-failsafe er ikke aktivert.** | Side for dronen, kontrollpanel | Failsafe i bakkestasjonen er utløst, eller er ikke satt opp | Sett `FS_GCS_ENABLE` før BVLOS-flyging. |
+| **Må pares på nytt** | Flåte, side for dronen | Dronen bruker et gammelt tilkoblingssertifikat | [Par dronen på nytt](./fleet/remove-or-transfer.mdx#re-pair-a-drone). |
+| **Signal**, svakt | Kartpopup | Rundreisetid til dronen over 600 ms, eller tre tapte pinger | Mobildekning, eller en overbelastet forbindelse. |
+
+Indikatorene oppdateres fortløpende mens siden er åpen. Fleet Manager sjekker om droner er frakoblet hvert 5. sekund.
+
+<Screenshot id="fleet-manager/map--indicators" alt="Nærbilde av kartet med markører for frakoblet, ingen MAVLink og svak GPS" caption="Nærbilde av fire markører: en drone uten problemer, én FRAKOBLET med klokkemerke, én INGEN MAVLINK med oransje ring og én SVAK GPS med gul stiplet ring." />
+
+## Aktivitetslogg {#activity-log}
+
+Endringer teamet gjør (paring, fjerning av droner, strømbindinger, invitasjoner, rolleendringer og VPN) logges under **Siste aktivitet** på [Dashbord](./dashboard.mdx), med hvem som gjorde dem.
+
+## Systemmeldinger {#system-announcements}
+
+Når UAVmatrix har planlagt vedlikehold eller en hendelse, vises et banner øverst på alle sider: blått for informasjon, gult for advarsel og rødt for kritisk. Lukker du banneret, er det skjult til du åpner Fleet Manager i en ny nettleserøkt.
+
+## Statusside {#status-page}
+
+**System → Status** (siden **Systemstatus**) viser om Fleet Manager fungerer som normalt: **Alle systemer fungerer**, eller **Vi har noen problemer** med **Pågående hendelser**. **Tidligere hendelser** viser de siste løste, med deres **Oppløsning**. Sjekk denne først når mange droner blir frakoblet samtidig.
+
+<Screenshot id="fleet-manager/status" alt="Systemstatus-siden med Alle systemer fungerer og en liste over tidligere hendelser" caption="Systemstatus som viser Alle systemer fungerer, og to tidligere hendelser merket Løst." />
+
+## E-post- og webhook-varsler {#email-and-webhook-alerts}
+
+Fleet Manager sender ikke e-post-, SMS- eller webhook-varsler om hendelser med droner ennå (for eksempel lavt batteri eller at en drone blir frakoblet). Hold kartet eller flåtelisten åpen i kontrollrommet, og stol på flykontrollerens egne failsafe-funksjoner ved lavt batteri og tap av forbindelse.

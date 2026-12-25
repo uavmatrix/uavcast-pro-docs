@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "UAVcast-Pro megvásárlása"
+  },
+  "buy.plans": {
+    "message": "Csomagok és árak"
+  },
+  "buy.boxAria": {
+    "message": "UAVcast-Pro licenc vásárlása"
+  },
+  "buy.fleetText": {
+    "message": "A Fleet Manager az UAVcast-Pro licenccel jár. Minden párosított drónhoz egy licenc kell."
+  },
+  "buy.activateText": {
+    "message": "A drón aktiválásához UAVcast-Pro licenc kell. Vásároljon egyet az UAVmatrix áruházban."
+  },
+  "doc.aiPrompt": {
+    "message": "Olvassa el ezt: {url}, és segítsen vele. A {product} terméket használom."
+  },
+  "doc.readingTime": {
+    "message": "{n} perces olvasás"
+  },
+  "doc.copyPageTitle": {
+    "message": "Oldal másolása Markdown formátumban jegyzetekhez vagy AI-asszisztenshez"
+  },
+  "doc.copied": {
+    "message": "Másolva"
+  },
+  "doc.copyFailed": {
+    "message": "A másolás nem sikerült"
+  },
+  "doc.copyPage": {
+    "message": "Oldal másolása"
+  },
+  "doc.pageActions": {
+    "message": "További műveletek: másolás, megnyitás AI-asszisztensben, megtekintés Markdownként"
+  },
+  "doc.copyMarkdown": {
+    "message": "Oldal másolása Markdownként"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Jegyzetekhez vagy bármely AI-asszisztenshez"
+  },
+  "doc.openChatGPT": {
+    "message": "Megnyitás a ChatGPT-ben"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Kérdezze a ChatGPT-t erről az oldalról"
+  },
+  "doc.openClaude": {
+    "message": "Megnyitás a Claude-ban"
+  },
+  "doc.openClaudeSub": {
+    "message": "Kérdezze a Claude-ot erről az oldalról"
+  },
+  "doc.viewMarkdown": {
+    "message": "Megtekintés Markdownként"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Az oldal egyszerű szöveges változata"
+  },
+  "doc.edit": {
+    "message": "Szerkesztés"
+  },
+  "feedback.question": {
+    "message": "Hasznos volt ez az oldal?"
+  },
+  "feedback.yes": {
+    "message": "Igen"
+  },
+  "feedback.no": {
+    "message": "Nem"
+  },
+  "feedback.thanks": {
+    "message": "Köszönjük a visszajelzést."
+  },
+  "feedback.what": {
+    "message": "Mi hiányzott vagy volt hibás? Minden jelentést elolvasunk."
+  },
+  "feedback.placeholder": {
+    "message": "Például: a beállítás a verziómban más nevet visel"
+  },
+  "feedback.send": {
+    "message": "Visszajelzés küldése"
+  },
+  "feedback.or": {
+    "message": "vagy"
+  },
+  "feedback.issue": {
+    "message": "nyisson GitHub-hibajegyet"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "írjon az ügyfélszolgálatnak"
+  },
+  "install.copied": {
+    "message": "Másolva"
+  },
+  "install.copyAria": {
+    "message": "A telepítőparancs másolása"
+  },
+  "install.copy": {
+    "message": "Másolás"
+  },
+  "install.oneCommand": {
+    "message": "Telepítés egyetlen paranccsal"
+  },
+  "install.docNote": {
+    "message": "Futtassa a társszámítógépen (64 bites Raspberry Pi OS, Debian vagy Ubuntu, internet-kapcsolattal). Az alábbi lépések leírják, mit csinál, és hogyan készítse elő az eszközt."
+  },
+  "install.heroLabel": {
+    "message": "UAVcast-Pro telepítése"
+  },
+  "install.moreLink": {
+    "message": "Más módszerek és követelmények"
+  },
+  "q.mp": {
+    "message": "Videó a Mission Plannerben"
+  },
+  "q.qgc": {
+    "message": "Videó a QGroundControlban"
+  },
+  "q.gstWin": {
+    "message": "GStreamer Windowson"
+  },
+  "q.pairing": {
+    "message": "Párosítási kód"
+  },
+  "q.apn": {
+    "message": "APN-beállítások"
+  },
+  "q.heartbeat": {
+    "message": "Nincs MAVLink heartbeat"
+  },
+  "goal.first.tag": {
+    "message": "Kezdje itt"
+  },
+  "goal.first.title": {
+    "message": "Az első drónomat állítom be"
+  },
+  "goal.first.body": {
+    "message": "Telepítse az UAVcast-Pro szoftvert a társszámítógépre, csatlakoztassa a repülésvezérlőt, és kapjon élő videót a földi állomásán."
+  },
+  "goal.first.quick": {
+    "message": "Gyorsindítás"
+  },
+  "goal.first.mp": {
+    "message": "Videó a Mission Plannerben"
+  },
+  "goal.first.qgc": {
+    "message": "Videó a QGroundControlban"
+  },
+  "goal.first.gcs": {
+    "message": "Földi állomás hozzáadása"
+  },
+  "goal.first.license": {
+    "message": "Licenc aktiválása"
+  },
+  "goal.first.hw": {
+    "message": "Hardverkövetelmények"
+  },
+  "goal.fleet.tag": {
+    "message": "Tulajdonosok és adminok"
+  },
+  "goal.fleet.title": {
+    "message": "Flottát kezelek"
+  },
+  "goal.fleet.body": {
+    "message": "Vigye egy szervezetbe a drónokat, a földi állomásokat és a licenceket, kövesse nyomon minden repülést élő térképen, és adja meg a csapatának a megfelelő hozzáférést."
+  },
+  "goal.fleet.org": {
+    "message": "Szervezet létrehozása"
+  },
+  "goal.fleet.pair": {
+    "message": "Drón párosítása kóddal"
+  },
+  "goal.fleet.team": {
+    "message": "Tulajdonos, admin és megtekintő szerepkör"
+  },
+  "goal.fleet.overview": {
+    "message": "A Fleet Manager áttekintése"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "API-n keresztül integrálok"
+  },
+  "goal.api.body": {
+    "message": "Saját szenzorértékeit juttassa a MAVLink-adatfolyamba, fogadja a videót saját szoftverében, és irányítsa a telemetriát több eszközhöz."
+  },
+  "goal.api.injectors": {
+    "message": "Telemetria-injektorok (HTTP, UDP, soros)"
+  },
+  "goal.api.video": {
+    "message": "Videó fogadása GStreamerrel Windowson"
+  },
+  "goal.api.ports": {
+    "message": "Portok és protokollok"
+  },
+  "goal.api.streams": {
+    "message": "Adatfolyam-műszerfalak"
+  },
+  "goal.broken.tag": {
+    "message": "Induljon a tünetből"
+  },
+  "goal.broken.title": {
+    "message": "Valami nem működik"
+  },
+  "goal.broken.body": {
+    "message": "Minden javítás a legtöbb esetet megoldó sorrendben sorolja fel az ellenőrzéseket, a megnézendő pontos beállítással."
+  },
+  "goal.broken.video": {
+    "message": "Nincs videó a földi állomáson"
+  },
+  "goal.broken.hb": {
+    "message": "Nincs MAVLink heartbeat"
+  },
+  "goal.broken.logs": {
+    "message": "Naplók gyűjtése a támogatáshoz"
+  },
+  "goal.broken.all": {
+    "message": "Minden hibaelhárítás"
+  },
+  "feat.video": {
+    "message": "Videó-adatfolyam"
+  },
+  "feat.video.desc": {
+    "message": "H.264 UDP-n, két kamera, felvétel"
+  },
+  "feat.gcs": {
+    "message": "Telemetria és GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl és más"
+  },
+  "feat.modem": {
+    "message": "Mobilmodemek"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink és pendrive-modemek, automatikus APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Elérés a drónhoz porttovábbítás nélkül"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Centiméteres pontosságú pozíció a mobil kapcsolaton át"
+  },
+  "feat.inj": {
+    "message": "Injektorok"
+  },
+  "feat.inj.desc": {
+    "message": "Szenzorai natív MAVLink-értékként"
+  },
+  "pl.u.install": {
+    "message": "Telepítés"
+  },
+  "pl.u.camera": {
+    "message": "Videó-adatfolyam"
+  },
+  "pl.u.modem": {
+    "message": "Mobilmodemek"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Szervezet beállítása"
+  },
+  "pl.f.pair": {
+    "message": "Az első UAV párosítása"
+  },
+  "pl.f.map": {
+    "message": "Élő térkép és telemetria"
+  },
+  "pl.f.team": {
+    "message": "Tagok és szerepkörök"
+  },
+  "start.quick.meta": {
+    "message": "Oktatóanyag · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Gyorsindítás"
+  },
+  "start.quick.desc": {
+    "message": "Üres SD-kártyától az élő videóig és telemetriáig a földi állomáson."
+  },
+  "start.quick.step0": {
+    "message": "64 bites operációs rendszer felírása"
+  },
+  "start.quick.step1": {
+    "message": "Telepítő futtatása"
+  },
+  "start.quick.step2": {
+    "message": "Repülésvezérlő csatlakoztatása"
+  },
+  "start.quick.step3": {
+    "message": "Földi állomás hozzáadása"
+  },
+  "start.hw.meta": {
+    "message": "Referencia"
+  },
+  "start.hw.title": {
+    "message": "Hardverkövetelmények"
+  },
+  "start.hw.desc": {
+    "message": "Társszámítógépek, repülésvezérlők, kamerák és modemek. Ezt nézze meg, mielőtt alkatrészt vesz."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Bármely arm64 vagy amd64 Linux-számítógép"
+  },
+  "start.hw.b2": {
+    "message": "Bármely MAVLink-repülésvezérlő (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB és HiLink LTE-modemek"
+  },
+  "start.license.meta": {
+    "message": "Licencelés"
+  },
+  "start.license.title": {
+    "message": "Licenc aktiválása"
+  },
+  "start.license.desc": {
+    "message": "Kulcs aktiválása eszközön, áthelyezése új hardverre, és az eszközhelyek működésének megismerése."
+  },
+  "start.license.step0": {
+    "message": "Kulcs vásárlása az UAVmatrix áruházban"
+  },
+  "start.license.step1": {
+    "message": "Nyissa meg az Alkalmazás › Licenckezelő menüt"
+  },
+  "start.license.step2": {
+    "message": "Adja meg a kulcsot internetkapcsolattal"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: telemetria és videó"
+  },
+  "pop.mp.desc": {
+    "message": "Telemetria az UDP 14550-en és a GStreamer videóforrás a HUD-hoz."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: telemetria és videó"
+  },
+  "pop.qgc.desc": {
+    "message": "Telemetria és H.264 videó az UDP 5600-on, asztali gépen és Androidon."
+  },
+  "pop.gstwin": {
+    "message": "Videó fogadása GStreamerrel Windowson"
+  },
+  "pop.gstwin.desc": {
+    "message": "Telepítse a megfelelő GStreamer-verziót, és játssza le a drón adatfolyamát."
+  },
+  "pop.4g": {
+    "message": "Repülés látótávolságon túl 4G-n"
+  },
+  "pop.4g.desc": {
+    "message": "Modem, Fleet Manager VPN, telemetria és videó QGroundControlba vagy Mission Plannerbe."
+  },
+  "pop.pair": {
+    "message": "Drón párosítása a Fleet Managerrel"
+  },
+  "pop.pair.desc": {
+    "message": "Írja be a Fleet Managerbe az UAVcast-Pro által mutatott 8 jegyű kódot."
+  },
+  "pop.modem": {
+    "message": "Mobilmodem beállítása"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink vagy pendrive-modem, APN és automatikus csatlakozás."
+  },
+  "pop.gcs": {
+    "message": "Mission Planner vagy QGroundControl csatlakoztatása"
+  },
+  "pop.gcs.desc": {
+    "message": "Telemetria az UDP 14550-en, videó az UDP 5600-on minden földi állomásra."
+  },
+  "pop.rtk": {
+    "message": "RTK 4G-n NTRIP-szerverrel"
+  },
+  "pop.rtk.desc": {
+    "message": "RTCM3-korrekciók a szerverről a repülésvezérlőhöz az RTK Fixedhez."
+  },
+  "pop.bind": {
+    "message": "Adatfolyam-hozzárendelések és portkiosztás"
+  },
+  "pop.bind.desc": {
+    "message": "Hogyan osztozik több drón egy földi állomáson."
+  },
+  "pop.rec": {
+    "message": "Repülések rögzítése és visszanézése"
+  },
+  "pop.rec.desc": {
+    "message": "Videó és telemetria a drónon, egy idővonalon visszajátszva."
+  },
+  "pop.ts": {
+    "message": "Távoli elérés a Tailscale-lel"
+  },
+  "pop.ts.desc": {
+    "message": "Elérés a drónhoz a tailneten LTE-n, porttovábbítás nélkül."
+  },
+  "pop.multi": {
+    "message": "Továbbítás több földi állomásra"
+  },
+  "pop.multi.desc": {
+    "message": "Pilóta, hasznos teher kezelője és megfigyelők egy drónon."
+  },
+  "pop.onboard": {
+    "message": "Flotta bevezetése a Fleet Managerrel"
+  },
+  "pop.onboard.desc": {
+    "message": "Licencek, elnevezés, párosítás, VPN és adatfolyam-hozzárendelések sok drónhoz."
+  },
+  "ts.video": {
+    "message": "Nincs videó QGroundControlban vagy Mission Plannerben"
+  },
+  "ts.hb": {
+    "message": "Nincs MAVLink heartbeat a repülésvezérlőtől"
+  },
+  "ts.telemetry": {
+    "message": "Nincs telemetria a földi állomáson"
+  },
+  "ts.license": {
+    "message": "A licenckulcs nem aktiválódik"
+  },
+  "ts.modem": {
+    "message": "A modem csatlakozik, de nincs internet"
+  },
+  "ts.web": {
+    "message": "A webes felület nem nyílik meg"
+  },
+  "ts.offline": {
+    "message": "A drón Offline a Fleet Managerben"
+  },
+  "ts.power": {
+    "message": "Alulfeszültség és fojtás"
+  },
+  "recent.2026-11-24": {
+    "message": "Más e-mail-címmel vásárolt licencek hozzárendelhetők a fiókjához."
+  },
+  "recent.2026-11-21": {
+    "message": "Kamera-javítások: már nincs „Nincs elegendő jogosultság” üzenet, és a videó tovább fut, ha az élő előnézet ki van kapcsolva."
+  },
+  "recent.2026-11-16": {
+    "message": "Kamerafelvétel, tárhelykezelés és a repüléselemző lejátszó."
+  },
+  "recent.2026-11-09": {
+    "message": "Kamerahang Opuson keresztül és gyorsabb NTRIP/RTK-helyreállás megszakadt kapcsolat után."
+  },
+  "area.getStarted": {
+    "message": "Kezdés"
+  },
+  "area.getStarted.blurb": {
+    "message": "Telepítés, aktiválás és az első repülés"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Szoftver a drón társszámítógépére"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Drónok, földi állomások és emberek egy helyen"
+  },
+  "area.guides": {
+    "message": "Útmutatók"
+  },
+  "area.guides.blurb": {
+    "message": "Feladatalapú útmutatók"
+  },
+  "area.troubleshooting": {
+    "message": "Hibaelhárítás"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Induljon a tünetből"
+  },
+  "area.reference": {
+    "message": "Referencia"
+  },
+  "area.reference.blurb": {
+    "message": "Portok, beállítások, támogatott hardver"
+  },
+  "nav.getStarted": {
+    "message": "Kezdés"
+  },
+  "nav.guides": {
+    "message": "Útmutatók"
+  },
+  "nav.troubleshooting": {
+    "message": "Hibaelhárítás"
+  },
+  "nav.reference": {
+    "message": "Referencia"
+  },
+  "nav.changelog": {
+    "message": "Változásnapló"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Szoftver a drón társszámítógépére"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Drónok, licencek és emberek egy helyen"
+  },
+  "product.all": {
+    "message": "Teljes dokumentáció"
+  },
+  "product.all.sub": {
+    "message": "Kezdőlap, útmutatók és referencia"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Ingyenes földi állomás Windowsra, macOS-re és Linuxra"
+  },
+  "product.fleetApp": {
+    "message": "Fleet Manager megnyitása"
+  },
+  "product.fleetApp.sub": {
+    "message": "Jelentkezzen be a szervezetébe"
+  },
+  "buy.license": {
+    "message": "Licenc vásárlása"
+  },
+  "home.mavcraft.download": {
+    "message": "Letöltés Windowsra, macOS-re és Linuxra"
+  },
+  "home.mavcraft.compare": {
+    "message": "Összehasonlítás a Mission Plannerrel"
+  },
+  "home.mavcraft.source": {
+    "message": "Forráskód a GitHubon"
+  },
+  "home.chip": {
+    "message": "UAVmatrix dokumentáció · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Állítsa be, repülje és kezelje."
+  },
+  "home.titleLine2": {
+    "message": "Gyorsan megtalálja a választ."
+  },
+  "home.subApps": {
+    "message": "Útmutatók és referencia minden UAVmatrix-alkalmazáshoz, az első indítástól a 4G/5G-n élő videót és telemetriát küldő flottáig."
+  },
+  "home.searchPlaceholder": {
+    "message": "Útmutatók, beállítások és hibaüzenetek keresése"
+  },
+  "home.popular": {
+    "message": "Népszerű:"
+  },
+  "home.uavcast.kicker": {
+    "message": "A dronon"
+  },
+  "home.uavcast.short": {
+    "message": "4G/5G-kapcsolat, két élő kamera és MAVLink-telemetria a drónon lévő Raspberry Pi-ról vagy Jetsonról."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "UAVcast-Pro repülési térkép két élő kamerával"
+  },
+  "home.mavcraft.kicker": {
+    "message": "A számítógépen"
+  },
+  "home.mavcraft.free": {
+    "message": "Ingyenes · nyílt forráskódú"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alfa"
+  },
+  "home.mavcraft.short": {
+    "message": "Modern földi állomás ArduPilot- és PX4-drónokhoz. Közvetlenül csatlakozik az UAVcast-Pro szoftverhez, VPN beállítása nélkül."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS csatlakozva az UAVcast-Pro szoftverhez"
+  },
+  "home.fleet.kicker": {
+    "message": "A böngészőben"
+  },
+  "home.fleet.short": {
+    "message": "Drónok, földi állomások és emberek egy szervezetben, minden repülés élő térképen."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Fleet Manager élő térkép"
+  },
+  "home.goals.kicker": {
+    "message": "Kezdje a céljával"
+  },
+  "home.goals.title": {
+    "message": "Válassza ki a teendőjéhez illő utat"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Böngészés funkció szerint"
+  },
+  "home.start.kicker": {
+    "message": "Kezdje itt"
+  },
+  "home.start.title": {
+    "message": "Új az UAVcast-Pro szoftverben?"
+  },
+  "home.popular.kicker": {
+    "message": "Népszerű cikkek"
+  },
+  "home.popular.filter": {
+    "message": "Cikkek szűrése"
+  },
+  "home.popular.all": {
+    "message": "Összes"
+  },
+  "home.popular.allGuides": {
+    "message": "Összes útmutató"
+  },
+  "home.trouble.title": {
+    "message": "Valami nem működik?"
+  },
+  "home.trouble.all": {
+    "message": "Összes javítás"
+  },
+  "home.trouble.foot": {
+    "message": "Ha az ügyfélszolgálatot keresi, csatolja a naplóarchívumot, amely az UAVcast-Pro szoftverben a {path} alatt található."
+  },
+  "home.trouble.path": {
+    "message": "Alkalmazás › Naplózás"
+  },
+  "home.trouble.how": {
+    "message": "Hogyan"
+  },
+  "home.copy": {
+    "message": "{value} másolása"
+  },
+  "home.support.kicker": {
+    "message": "Kapcsolatfelvétel az ügyfélszolgálattal"
+  },
+  "home.support.title": {
+    "message": "Még mindig elakadt? Beszéljen azokkal, akik építik."
+  },
+  "home.support.body": {
+    "message": "Az ügyintézést az UAVcast-Pro fejlesztői végzik. Adja meg az UAVcast-Pro verzióját és a naplóarchívumot, és általában egy válaszban tudunk felelni."
+  },
+  "home.support.email": {
+    "message": "E-mail"
+  },
+  "home.support.emailBody": {
+    "message": "Licenc-, telepítési és repülési problémák. Csatolja a naplófájlokat."
+  },
+  "home.support.discord": {
+    "message": "Discord-közösség"
+  },
+  "home.support.discordBody": {
+    "message": "Kérdezze meg más pilótákat, ossza meg a beállításait, és elsőként értesüljön a kiadásokról."
+  },
+  "home.support.join": {
+    "message": "Csatlakozás a szerverhez"
+  },
+  "home.support.fm": {
+    "message": "A Fleet Managerben"
+  },
+  "home.support.fmBody": {
+    "message": "A tulajdonosok és adminok az alkalmazáson belül a FleetBot és a támogatási jegyek segítségét kapják."
+  },
+  "home.support.fmLink": {
+    "message": "Fleet Manager támogatás"
+  },
+  "home.recent.kicker": {
+    "message": "Legutóbbi változások"
+  },
+  "home.recent.all": {
+    "message": "Teljes változásnapló"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix dokumentáció: UAVcast-Pro, MavCraft GCS és Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Telepítse az UAVcast-Pro szoftvert, továbbítsa a drón videóját és MAVLink-telemetriáját 4G/LTE-n Mission Plannerbe vagy QGroundControlba, és kezelje flottáját az UAVmatrix Fleet Managerrel."
+  },
+  "searchPage.title": {
+    "message": "Dokumentáció keresése"
+  },
+  "search.placeholder": {
+    "message": "Útmutatók, beállítások és hibaüzenetek keresése"
+  },
+  "search.dialog": {
+    "message": "Dokumentáció keresése"
+  },
+  "search.all": {
+    "message": "Összes"
+  },
+  "search.noIndex": {
+    "message": "A keresőindexet az éles build hozza létre. Futtassa az npm run build, majd az npm run serve parancsot."
+  },
+  "searchPage.count": {
+    "message": "{n} találat erre: „{q}”"
+  },
+  "searchPage.metaTitle": {
+    "message": "Keresés"
+  },
+  "searchPage.metaDescription": {
+    "message": "Keresés az UAVmatrix dokumentációban."
+  },
+  "home.schematic": {
+    "message": "Az adatok útja: az UAVcast-Pro a társszámítógépen állapotot küld a Fleet Managernek MQTT-n, TLS-sel, a 8883-as porton, a videó és a MAVLink-telemetria pedig a földi állomásnak az UDP 5600 és 14550 portokon, közvetlenül vagy WireGuard VPN-en keresztül."
+  },
+  "home.schematic.aircraft": {
+    "message": "LÉGI JÁRMŰ"
+  },
+  "home.schematic.companion": {
+    "message": "Társszámítógép"
+  },
+  "home.schematic.modem": {
+    "message": "LTE-modem · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "FELHŐ"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Állapot, pozíció, licencek"
+  },
+  "home.schematic.ground": {
+    "message": "FÖLD"
+  },
+  "home.schematic.gcs": {
+    "message": "Földi állomás"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Közvetlenül vagy WireGuard VPN-en át"
+  },
+  "home.schematic.link": {
+    "message": "KAPCSOLAT · MOBIL / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Hőm."
+  },
+  "home.mini.uplink": {
+    "message": "Felmenő kapcsolat · utolsó 60 mp"
+  },
+  "home.mini.armed": {
+    "message": "ÉLESÍTVE"
+  },
+  "home.mini.online": {
+    "message": "ONLINE"
+  },
+  "home.mini.ago": {
+    "message": "4 órája"
+  },
+  "search.other": {
+    "message": "Egyéb"
+  },
+  "search.close": {
+    "message": "Keresés bezárása"
+  },
+  "search.scope": {
+    "message": "Találatok korlátozása ide:"
+  },
+  "search.recent": {
+    "message": "Legutóbbi"
+  },
+  "search.try": {
+    "message": "Próbálja"
+  },
+  "search.none": {
+    "message": "Nincs találat erre: „{q}”."
+  },
+  "search.noneHint": {
+    "message": "Próbálja a beállítás nevét vagy a pontos hibaüzenetet, vagy kérdezzen a Discordon."
+  },
+  "search.loading": {
+    "message": "Keresőindex betöltése…"
+  },
+  "search.navigate": {
+    "message": "a mozgáshoz"
+  },
+  "search.open": {
+    "message": "a megnyitáshoz"
+  },
+  "search.toClose": {
+    "message": "a bezáráshoz"
+  },
+  "search.offline": {
+    "message": "offline index"
+  },
+  "shot.close": {
+    "message": "Bezárás"
+  },
+  "shot.placeholder": {
+    "message": "Képernyőkép helye: {id}"
+  },
+  "shot.soon": {
+    "message": "Képernyőkép hamarosan"
+  },
+  "shot.enlarge": {
+    "message": "Képernyőkép nagyítása: {alt}"
+  },
+  "symptom.check": {
+    "message": "{n}. ellenőrzés"
+  },
+  "symptom.step": {
+    "message": "{n}. lépés"
+  },
+  "symptom.go": {
+    "message": "Ugrás"
+  },
+  "symptom.see": {
+    "message": "Amit lát"
+  },
+  "symptom.cause": {
+    "message": "Valószínű ok"
+  },
+  "symptom.start": {
+    "message": "Kezdje itt"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Ábra a Mission Plannerről: a jobb felső sarokban a kapcsolat típusa UDP, mellette a Connect gomb, majd egy párbeszédpanel, amely a figyelési portot kéri, 14550 beírva."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Ábra a Mission Plannerről: jobb klikkes menü a HUD-on, a Video kijelölve, almenüjében a Set GStreamer Source elemmel."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Ábra a QGroundControl alkalmazásbeállításairól: a Video oldal, a Source értéke UDP h.264 Video Stream, az UDP-cím 0.0.0.0:5600, és Low Latency Mode."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Ábra a YouTube Studióról: 1 a Create gomb a jobb felső sarokban, a menüjében Go live, 2 a Stream a bal oldali menüben, 3 a Stream key mező mellett egy Copy gomb."
+  },
+  "sketch.tag": {
+    "message": "Ábra"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft a GitHubon"
+  },
+  "footer.store": {
+    "message": "UAVmatrix áruház"
+  },
+  "footer.install": {
+    "message": "UAVcast-Pro telepítése"
+  },
+  "footer.quickStart": {
+    "message": "Gyorsindítás"
+  },
+  "footer.guides": {
+    "message": "Útmutatók"
+  },
+  "footer.troubleshooting": {
+    "message": "Hibaelhárítás"
+  },
+  "footer.reference": {
+    "message": "Referencia"
+  },
+  "footer.changelog": {
+    "message": "Változásnapló"
+  },
+  "footer.contact": {
+    "message": "Kapcsolatfelvétel az ügyfélszolgálattal"
+  },
+  "nav.brandDocs": {
+    "message": "Dokumentáció"
+  },
+  "footer.taglineApps": {
+    "message": "Drónkapcsolat hivatásos üzemeltetőknek: UAVcast-Pro a dronon, MavCraft GCS a számítógépen, Fleet Manager a böngészőben."
+  },
+  "footer.products": {
+    "message": "Termékek"
+  },
+  "footer.resources": {
+    "message": "Források"
+  },
+  "footer.community": {
+    "message": "Közösség"
+  },
+  "footer.language": {
+    "message": "Nyelv"
+  },
+  "nav.languageSoon": {
+    "message": "Hamarosan"
+  },
+  "footer.privacy": {
+    "message": "Adatvédelem"
+  },
+  "footer.terms": {
+    "message": "Feltételek"
+  },
+  "footer.source": {
+    "message": "A dokumentáció forrása a GitHubon"
+  },
+  "search.button": {
+    "message": "Dokumentáció keresése…"
+  },
+  "toc.feedback": {
+    "message": "Visszajelzés"
+  },
+  "theme.common.editThisPage": {
+    "message": "Szerkesztés GitHub-on"
+  },
+  "toc.top": {
+    "message": "Vissza az oldal tetejére"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Ezen az oldalon"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Másolva"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Másolás a vágólapra"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Másolás"
+  },
+  "codeblock.code": {
+    "message": "Kód"
+  },
+  "doc.lastUpdated": {
+    "message": "Utoljára frissítve: {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Probléma bejelentése"
+  },
+  "nav.homeAria": {
+    "message": "UAVmatrix dokumentáció kezdőlapja"
+  },
+  "product.menuLabel": {
+    "message": "Termékek"
+  },
+  "nav.language": {
+    "message": "Nyelv"
+  },
+  "nav.theme": {
+    "message": "Váltás sötét és világos mód között"
+  },
+  "nav.openMenu": {
+    "message": "Navigáció megnyitása"
+  },
+  "nav.primary": {
+    "message": "Elsődleges"
+  },
+  "nav.installTitle": {
+    "message": "UAVcast-Pro telepítése: az egysoros telepítőparancs"
+  },
+  "nav.install": {
+    "message": "Telepítés"
+  },
+  "nav.buyTitle": {
+    "message": "UAVcast-Pro vásárlása az UAVmatrix áruházban"
+  },
+  "nav.buyNow": {
+    "message": "Vásárlás"
+  },
+  "nav.signIn": {
+    "message": "Bejelentkezés"
+  },
+  "notFound.kicker": {
+    "message": "Az oldal nem található"
+  },
+  "theme.NotFound.title": {
+    "message": "Az oldal nem található"
+  },
+  "theme.NotFound.p1": {
+    "message": "Sajnos nem találtuk azt az oldalt, amit kerestél."
+  },
+  "breadcrumbs.docs": {
+    "message": "Dokumentáció"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Dokumentációs oldalsáv"
+  },
+  "sidebar.filter": {
+    "message": "Oldalak szűrése"
+  },
+  "sidebar.noMatch": {
+    "message": "Nincs egyező oldalcím. Próbálja a keresést (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Navigációs sáv bezárása"
+  },
+  "drawer.areas": {
+    "message": "Dokumentáció"
+  },
+  "drawer.install": {
+    "message": "UAVcast-Pro telepítése"
+  },
+  "drawer.installGuide": {
+    "message": "Telepítési útmutató"
+  },
+  "drawer.buy": {
+    "message": "Licenc"
+  },
+  "drawer.mavcraft": {
+    "message": "MavCraft GCS letöltése ingyen"
+  },
+  "nav.openFleet": {
+    "message": "Fleet Manager megnyitása"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Vissza a főmenühöz"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Hiba történt a oldalon."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Vissza a tetejére"
+  },
+  "theme.blog.archive.title": {
+    "message": "Archívum"
+  },
+  "theme.blog.archive.description": {
+    "message": "Archívum"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Bloglista oldalának navigációja"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Újabb bejegyzések"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Régebbi bejegyzések"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Blogbejegyzés oldalának navigációja"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Újabb bejegyzés"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Régebbi bejegyzés"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Összes címke megtekintése"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "rendszer szerinti mód"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "Világos mód"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "Sötét mód"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Váltás a sötét és világos mód között (jelenleg {mode} van beállítva)"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Navigációs sáv a jelenlegi oldalhoz"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Dokumentációs oldal"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Előző oldal"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Következő oldal"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Egy oldal|{count} oldal"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} címkével:  \"{tagName}\" "
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Verzió: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Ez a dokumentáció a jövőbeli {siteTitle} {versionLabel} verzióhoz."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Ez a {siteTitle} dokumentáció a {versionLabel} verzióhoz, amely már nem támogatott."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Az aktuális dokumentáció itt található: {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "legutolsó verzió"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Közvetlen hivatkozás erre: {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date} napján"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " {user} által"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Utolsó frissítés{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Verziók"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Címkék:"
+  },
+  "theme.admonition.caution": {
+    "message": "figyelem"
+  },
+  "theme.admonition.danger": {
+    "message": "veszély"
+  },
+  "theme.admonition.info": {
+    "message": "információ"
+  },
+  "theme.admonition.note": {
+    "message": "megjegyzés"
+  },
+  "theme.admonition.tip": {
+    "message": "tanács"
+  },
+  "theme.admonition.warning": {
+    "message": "vigyázat"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Bezárás"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Navigáció a blog legutóbbi bejegyzései között"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "A(z) '{label}' nevű oldalsáv kategória kinyitása"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "A(z) '{label}' nevű oldalsáv kategória becsukása"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(új lapon nyílik meg)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Fő"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Nyelvek"
+  },
+  "theme.NotFound.p2": {
+    "message": "Kérjük, lépj kapcsolatba az oldal tulajdonosával, ahonnan erre a hivatkozásra léptél, hogy jelezd, hogy a hivatkozás nem működik."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Olvass tovább"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "További információ erről: {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Egy perc olvasás|{readingTime} perc olvasás"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Szótörés ki- vagy bekapcsolása"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Kezdőlap"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Oldalsáv összecsukása"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Oldalsáv összecsukása"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Navigációs sáv ki- és bekapcsolása"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Legördülő lista kibontása"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Legördülő lista összecsukása"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Oldalsáv kibontása"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Oldalsáv kibontása"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Egy bejegyzés|{count} bejegyzés"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} a(z) \"{tagName}\" címkével"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Szerzők"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Ez a szerző még nem írt bejegyzést."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Nem nyilvános oldal"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Ez az oldal nem nyilvános. A keresőmotorok nem indexelik, és csak a közvetlen hivatkozással rendelkező felhasználók érhetik el."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Vázlatoldal"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Ez az oldal vázlat. Csak fejlesztői módban látszik, és kimarad az éles buildből."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 elem|{count} elemek"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Próbáld újra"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Ugrás a fő tartalomhoz"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Címkék"
+  },
+  "nav.languageLabel": {
+    "message": "Nyelv · megegyezik az UAVcast-Pro szoftverrel"
+  },
+  "nav.languageFoot": {
+    "message": "A fordítások úton vannak. A termék felülete már mind ezen a nyelven elérhető."
+  },
+  "nav.languageSearch": {
+    "message": "Nyelvek keresése"
+  },
+  "nav.languageNone": {
+    "message": "Nincs találat a nyelvre"
+  }
+}

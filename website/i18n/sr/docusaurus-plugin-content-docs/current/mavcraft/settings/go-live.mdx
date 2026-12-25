@@ -1,0 +1,145 @@
+---
+title: "Prenos videa drona uživo na YouTube, Twitch ili Facebook uz MavCraft GCS"
+description: "Gde se nalazi ključ prenosa za YouTube, gde ga nalepiti u MavCraft GCS i kako krenuti uživo sa HUD-om preko videa. Takođe Twitch, Facebook, bilo koji RTMP server i SRT."
+sidebar_position: 1
+sidebar_label: "Idi uživo"
+---
+
+# Idi uživo
+
+**Idi uživo** šalje video drona, sa HUD-om iscrtanim preko njega, direktno iz MavCraft-a na YouTube, Twitch, Facebook, vaš server ili prijemnik za emitovanje. Ne treba vam OBS ni drugi program.
+
+Otvorite karticu **Video** na desnoj ivici i otvorite odeljak **Idi uživo**.
+
+## Strim na YouTube {#youtube}
+
+Za YouTube treba vam jedna stvar: **ključ prenosa**. On kaže YouTube-u kom kanalu video pripada.
+
+### 1. Kopirajte ključ prenosa {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Gde se nalazi ključ prenosa u YouTube Studiju." />
+
+1. U MavCraft-u kliknite **Otvori YouTube Studio** u odeljku Idi uživo i prijavite se na svoj kanal.
+2. Kliknite **Create** u gornjem desnom uglu, pa **Go live**.
+3. Kliknite **Stream** u meniju levo. Prvi put kliknite **Create stream** i unesite naslov.
+4. Pored **Stream key**, kliknite **Copy**.
+
+Ne treba vam URL prenosa sa te stranice. MavCraft već zna adresu YouTube-a i šalje video šifrovan.
+
+:::note Prvi put na ovom kanalu?
+YouTube može da treba **do 24 sata** da uključi strimovanje uživo, a kanal mora biti potvrđen. Uradite ovo dan ranije, pre nego što vam zatreba. Pogledajte [Počnite sa strimovanjem uživo](https://support.google.com/youtube/answer/2474026) u YouTube pomoći.
+:::
+
+### 2. Nalepite u MavCraft i krenite uživo {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Odeljak Idi uživo sa pet numerisanih oznaka: Prenos na postavljen na YouTube, polje Ključ prenosa popunjeno tačkicama, Pošalji postavljen na Video + HUD, protok i narandžasto dugme Idi uživo">
+
+1. Postavite **Prenos na** na **YouTube**.
+2. Nalepite ključ u **Ključ prenosa** i pritisnite **Enter**. Čuva se u skladištu ključeva ovog računara, pa to radite samo jednom.
+3. Izaberite šta da šaljete pod **Pošalji**. **Video + HUD** je uobičajen izbor.
+4. Za prvi pokušaj ostavite veličinu i protok kakvi jesu. Pogledajte [Kvalitet slike](#quality).
+5. Kliknite **Idi uživo**.
+
+</Showcase>
+
+### 3. Proverite da ste uživo {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Dno odeljka Idi uživo dok se strimuje: dugme Zaustavi prenos i red sa crvenom tačkom, Uživo, 1280×720, 30 fps, 4.1 Mbit/s, GPU enkoder, zvuk uključen" reverse>
+
+Red ispod dugmeta pokazuje **Uživo** kad YouTube prihvati video. To traje nekoliko sekundi.
+
+Crveni čip **UŽIVO** sa vremenom emitovanja ostaje u gornjoj traci na svakoj stranici, pa nikad ne zaboravite da je uključen. Kliknite na njega da se vratite na ova podešavanja.
+
+![Čip UŽIVO sa vremenom emitovanja u gornjoj traci](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio prikazuje sliku nekoliko sekundi kasnije. Ako je **auto-start** isključen za vaš prenos, pritisnite i **Go live** u YouTube Studiju.
+
+Kad završite, kliknite **Zaustavi prenos** u MavCraft-u.
+
+:::tip Prvo probajte privatno
+Pre probe postavite prenos na **Private** ili **Unlisted** u YouTube Studiju. Gledaoci vide sve što HUD prikazuje.
+:::
+
+:::warning Čuvajte ključ prenosa u tajnosti
+Svako ko ima vaš ključ može da strimuje na vaš kanal. MavCraft nikad ne prikazuje sačuvani ključ, i nikad se ne upisuje u datoteke podešavanja ni u zapise. Ako je ključ procurio, na primer na snimku ekrana, kliknite **Reset** pored njega u YouTube Studiju i nalepite novi u MavCraft.
+:::
+
+## Twitch, Facebook i drugi RTMP serveri {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Odeljak Idi uživo sa Prenos na postavljenim na RTMP, adresom servera koja počinje sa rtmps://live.example.com/app i ključem prenosa prikazanim tačkicama">
+
+1. Postavite **Prenos na** na **RTMP**.
+2. Upišite adresu **Server** iz tabele ispod.
+3. Nalepite **Ključ prenosa** i pritisnite **Enter**.
+4. Kliknite **Idi uživo**.
+
+Ako ste dobili jednu dugu adresu sa ključem na kraju, nalepite sve u **Server**. MavCraft prebacuje ključ u njegovo polje.
+
+</Showcase>
+
+| Servis | Server | Gde se nalazi ključ |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | **Server URL** prikazan pored ključa | Live Producer › Streaming software |
+| Vimeo, Wowza i drugi | RTMP ili RTMPS adresa u podešavanjima događaja | Ista stranica |
+| Vaš MediaMTX ili nginx-rtmp server | `rtmp://192.168.1.10/live` | Bilo koje ime, na primer `drone` |
+
+Izaberite adresu koja počinje sa `rtmps://` kad je servis nudi. Video se tada šifruje na putu.
+
+## SRT, za komandni centar ili emitera {#srt}
+
+SRT ponovo šalje izgubljeni video, pa se bolje snalazi na lošoj mreži od RTMP-a. Koristite ga kad ga prijemnik traži.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Odeljak Idi uživo sa Prenos na postavljenim na SRT: server 203.0.113.5:9000, ID prenosa i lozinka prikazani tačkicama i kašnjenje 200 ms" reverse>
+
+1. Postavite **Prenos na** na **SRT**.
+2. U **Server** upišite adresu i port prijemnika, na primer `203.0.113.5:9000`.
+3. Popunite **ID prenosa** i **Lozinka** ako ste ih dobili. Lozinka ima 10 do 79 znakova i šifruje prenos.
+4. Postavite **Kašnjenje**. Koristite oko četiri puta vreme povratnog puta do prijemnika, a više na lošoj mreži. 200 ms je dobar početak.
+5. Kliknite **Idi uživo**.
+
+</Showcase>
+
+Možete nalepiti i celu SRT adresu u **Server**. MavCraft iz nje popunjava ostala polja:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Da biste probali sa [MediaMTX](https://mediamtx.org) na sopstvenoj mreži, koristite server `192.168.1.10:8890` i ID prenosa `publish:drone`. Zatim otvorite `http://192.168.1.10:8888/drone` u pregledaču da gledate.
+
+## Kvalitet slike {#quality}
+
+| Internet veza | Veličina | Brzina kadrova | Protok |
+| --- | --- | --- | --- |
+| Slab 4G, oko 3 Mbit/s uplink | 480p | 25 | 1500 kbit/s |
+| Normalan 4G ili 5G, 6 Mbit/s uplink ili više | 720p | 30 | 4000 kbit/s (podrazumevano) |
+| Brza, 12 Mbit/s uplink ili više | 1080p | 30 | 8000 kbit/s |
+
+Ovo su dobre polazne tačke. Brzina slanja treba da bude oko jedan i po put veća od protoka, jer veza nikad nije stabilna. YouTube ima svoju listu [preporučenih protoka](https://support.google.com/youtube/answer/2853702).
+
+- **Pošalji:** **Video + HUD** iscrtava instrumente na video. **Samo HUD** šalje instrumente bez slike kamere. **Samo video** prosleđuje sopstveni tok kamere takav kakav jeste, što troši gotovo nimalo procesora.
+- **HUD:** **Potpuno** ili **Minimalno** instrumenti u strimu. Ovo ne menja vaš ekran.
+- **Zvuk:** šalje zvuk glavnog videa, čak i kad su vaši zvučnici isključeni. Možete ga menjati dok ste uživo.
+
+Ostala podešavanja su zaključana dok ste uživo. Zaustavite strim da biste ih menjali.
+
+## Ako ne radi {#troubleshooting}
+
+| Poruka | Šta da radite |
+| --- | --- |
+| **Čeka se video** | Glavni video još ne radi. Pokrenite ga pod [Video › Izvor](./video.mdx#source). |
+| **Server je odbio prenos. Proverite ključ prenosa** | Ponovo kopirajte ključ. Proverite da je to ključ za ovaj kanal i da nije resetovan. |
+| **Server stalno zatvara vezu** | Ključ je pogrešan, ili strimovanje uživo još nije uključeno za kanal. |
+| **Ime servera nije pronađeno** ili **Ne mogu da dosegnem server** | Proverite adresu servera i internet vezu ovog računara. Neke firmine mreže blokiraju port 1935 (RTMP). Probajte adresu `rtmps://`. |
+| **Internet veza ne može da isprati** | Smanjite **Protok**, pa **Veličinu**. |
+| **Ovaj računar ne može da iscrta prenos dovoljno brzo** | Smanjite **Veličinu** ili **Brzinu kadrova**, ili koristite **Samo video**. |
+| **Prijemnik ne odgovara** (SRT) | Proverite adresu i da li prijemnik radi i sluša na tom UDP portu. |
+| **Pogrešna lozinka, ili samo jedna strana koristi lozinku** (SRT) | Upišite istu lozinku na obe strane, ili je ostavite praznu na obe. |
+| **Ponovo se povezuje** | Veza je prekinuta. MavCraft sam nastavlja da pokušava. |
+
+Kad strimujete [demo](../connections.mdx#demo), HUD ima oznaku **DEMO**, pa je niko ne uzme za pravi let.
+
+Da biste poslali sliku programu na sopstvenoj mreži, pogledajte [Izlaz HUD-a](./hud-output.mdx).

@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "UAVcast-Pro खरीदें"
+  },
+  "buy.plans": {
+    "message": "प्लान और कीमतें देखें"
+  },
+  "buy.boxAria": {
+    "message": "UAVcast-Pro का लाइसेंस खरीदें"
+  },
+  "buy.fleetText": {
+    "message": "Fleet Manager, UAVcast-Pro लाइसेंस के साथ शामिल है। जोड़े गए हर ड्रोन को एक लाइसेंस चाहिए।"
+  },
+  "buy.activateText": {
+    "message": "ड्रोन को ऐक्टिवेट करने के लिए UAVcast-Pro लाइसेंस चाहिए। UAVmatrix स्टोर से एक खरीदें।"
+  },
+  "doc.aiPrompt": {
+    "message": "{url} पढ़कर इसमें मेरी मदद करें। इस्तेमाल हो रहा प्रोडक्ट: {product}।"
+  },
+  "doc.readingTime": {
+    "message": "{n} मिनट में पढ़ें"
+  },
+  "doc.copyPageTitle": {
+    "message": "यह पेज Markdown में कॉपी करें, नोट्स या AI सहायक के लिए"
+  },
+  "doc.copied": {
+    "message": "कॉपी हुआ"
+  },
+  "doc.copyFailed": {
+    "message": "कॉपी नहीं हो सका"
+  },
+  "doc.copyPage": {
+    "message": "पेज कॉपी करें"
+  },
+  "doc.pageActions": {
+    "message": "पेज के और विकल्प: कॉपी करें, AI सहायक में खोलें, Markdown में देखें"
+  },
+  "doc.copyMarkdown": {
+    "message": "पेज Markdown में कॉपी करें"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "नोट्स या किसी भी AI सहायक के लिए"
+  },
+  "doc.openChatGPT": {
+    "message": "ChatGPT में खोलें"
+  },
+  "doc.openChatGPTSub": {
+    "message": "इस पेज के बारे में ChatGPT से पूछें"
+  },
+  "doc.openClaude": {
+    "message": "Claude में खोलें"
+  },
+  "doc.openClaudeSub": {
+    "message": "इस पेज के बारे में Claude से पूछें"
+  },
+  "doc.viewMarkdown": {
+    "message": "Markdown के रूप में देखें"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "इस पेज का सादा टेक्स्ट संस्करण"
+  },
+  "doc.edit": {
+    "message": "संपादित करें"
+  },
+  "feedback.question": {
+    "message": "क्या यह पेज मददगार था?"
+  },
+  "feedback.yes": {
+    "message": "हाँ"
+  },
+  "feedback.no": {
+    "message": "नहीं"
+  },
+  "feedback.thanks": {
+    "message": "बताने के लिए धन्यवाद।"
+  },
+  "feedback.what": {
+    "message": "क्या छूट गया था या गलत था? हम हर रिपोर्ट पढ़ते हैं।"
+  },
+  "feedback.placeholder": {
+    "message": "उदाहरण: मेरे वर्शन में सेटिंग का नाम अलग है"
+  },
+  "feedback.send": {
+    "message": "फ़ीडबैक भेजें"
+  },
+  "feedback.or": {
+    "message": "या"
+  },
+  "feedback.issue": {
+    "message": "GitHub इश्यू खोलें"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "सहायता को ईमेल करें"
+  },
+  "install.copied": {
+    "message": "कॉपी हुआ"
+  },
+  "install.copyAria": {
+    "message": "इंस्टॉल कमांड कॉपी करें"
+  },
+  "install.copy": {
+    "message": "कॉपी करें"
+  },
+  "install.oneCommand": {
+    "message": "एक कमांड में इंस्टॉल करें"
+  },
+  "install.docNote": {
+    "message": "इसे कम्पेनियन कंप्यूटर पर चलाएँ (64-bit Raspberry Pi OS, Debian या Ubuntu, इंटरनेट के साथ)। नीचे के चरण बताते हैं कि यह क्या करता है और डिवाइस कैसे तैयार करें।"
+  },
+  "install.heroLabel": {
+    "message": "UAVcast-Pro इंस्टॉल करें"
+  },
+  "install.moreLink": {
+    "message": "दूसरे तरीके और ज़रूरतें"
+  },
+  "q.mp": {
+    "message": "Mission Planner वीडियो"
+  },
+  "q.qgc": {
+    "message": "QGroundControl वीडियो"
+  },
+  "q.gstWin": {
+    "message": "Windows पर GStreamer"
+  },
+  "q.pairing": {
+    "message": "पेयरिंग कोड"
+  },
+  "q.apn": {
+    "message": "APN सेटिंग्स"
+  },
+  "q.heartbeat": {
+    "message": "कोई MAVLink हार्टबीट नहीं"
+  },
+  "goal.first.tag": {
+    "message": "यहाँ से शुरू करें"
+  },
+  "goal.first.title": {
+    "message": "अपना पहला ड्रोन सेट करना है"
+  },
+  "goal.first.body": {
+    "message": "कम्पेनियन कंप्यूटर पर UAVcast-Pro इंस्टॉल करें, फ़्लाइट कंट्रोलर जोड़ें और ग्राउंड स्टेशन में लाइव वीडियो पाएँ।"
+  },
+  "goal.first.quick": {
+    "message": "क्विक स्टार्ट"
+  },
+  "goal.first.mp": {
+    "message": "Mission Planner में वीडियो"
+  },
+  "goal.first.qgc": {
+    "message": "QGroundControl में वीडियो"
+  },
+  "goal.first.gcs": {
+    "message": "अपना ग्राउंड स्टेशन जोड़ें"
+  },
+  "goal.first.license": {
+    "message": "अपना लाइसेंस ऐक्टिवेट करें"
+  },
+  "goal.first.hw": {
+    "message": "हार्डवेयर की ज़रूरतें"
+  },
+  "goal.fleet.tag": {
+    "message": "मालिक और एडमिन"
+  },
+  "goal.fleet.title": {
+    "message": "फ़्लीट का प्रबंधन करना है"
+  },
+  "goal.fleet.body": {
+    "message": "ड्रोन, ग्राउंड स्टेशन और लाइसेंस एक संगठन में लाएँ, हर उड़ान को लाइव मैप पर देखें और अपनी टीम को सही पहुँच दें।"
+  },
+  "goal.fleet.org": {
+    "message": "संगठन बनाएँ"
+  },
+  "goal.fleet.pair": {
+    "message": "कोड से ड्रोन पेयर करें"
+  },
+  "goal.fleet.team": {
+    "message": "Owner, Admin और Viewer भूमिकाएँ"
+  },
+  "goal.fleet.overview": {
+    "message": "Fleet Manager का अवलोकन"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "API से जोड़ना है"
+  },
+  "goal.api.body": {
+    "message": "अपने सेंसर मान MAVLink स्ट्रीम में डालें, वीडियो अपने सॉफ़्टवेयर में पाएँ, और टेलीमेट्री को और टूल्स तक भेजें।"
+  },
+  "goal.api.injectors": {
+    "message": "टेलीमेट्री इंजेक्टर (HTTP, UDP, सीरियल)"
+  },
+  "goal.api.video": {
+    "message": "Windows पर GStreamer से वीडियो पाएँ"
+  },
+  "goal.api.ports": {
+    "message": "पोर्ट और प्रोटोकॉल"
+  },
+  "goal.api.streams": {
+    "message": "डेटा स्ट्रीम डैशबोर्ड"
+  },
+  "goal.broken.tag": {
+    "message": "लक्षण से शुरू करें"
+  },
+  "goal.broken.title": {
+    "message": "कुछ काम नहीं कर रहा"
+  },
+  "goal.broken.body": {
+    "message": "हर समाधान में जाँच उसी क्रम में दी गई है जो ज़्यादातर मामलों को सुलझाता है, साथ में वह सटीक सेटिंग जिसे देखना है।"
+  },
+  "goal.broken.video": {
+    "message": "ग्राउंड स्टेशन में वीडियो नहीं"
+  },
+  "goal.broken.hb": {
+    "message": "कोई MAVLink हार्टबीट नहीं"
+  },
+  "goal.broken.logs": {
+    "message": "सहायता के लिए लॉग इकट्ठा करें"
+  },
+  "goal.broken.all": {
+    "message": "सारी समस्या निवारण"
+  },
+  "feat.video": {
+    "message": "वीडियो स्ट्रीमिंग"
+  },
+  "feat.video.desc": {
+    "message": "UDP पर H.264, दो कैमरे, रिकॉर्डिंग"
+  },
+  "feat.gcs": {
+    "message": "टेलीमेट्री और GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl और भी"
+  },
+  "feat.modem": {
+    "message": "सेल्युलर मॉडेम"
+  },
+  "feat.modem.desc": {
+    "message": "HiLink और स्टिक मॉडेम, अपने आप APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "पोर्ट फ़ॉरवर्डिंग के बिना ड्रोन तक पहुँचें"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "मोबाइल लिंक पर सेंटीमीटर स्तर की पोज़िशनिंग"
+  },
+  "feat.inj": {
+    "message": "इंजेक्टर"
+  },
+  "feat.inj.desc": {
+    "message": "आपके सेंसर, MAVLink के मूल मानों के रूप में"
+  },
+  "pl.u.install": {
+    "message": "इंस्टॉलेशन"
+  },
+  "pl.u.camera": {
+    "message": "वीडियो स्ट्रीमिंग"
+  },
+  "pl.u.modem": {
+    "message": "सेल्युलर मॉडेम"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "अपना संगठन सेट करें"
+  },
+  "pl.f.pair": {
+    "message": "अपना पहला UAV पेयर करें"
+  },
+  "pl.f.map": {
+    "message": "लाइव मैप और टेलीमेट्री"
+  },
+  "pl.f.team": {
+    "message": "सदस्य और भूमिकाएँ"
+  },
+  "start.quick.meta": {
+    "message": "ट्यूटोरियल · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "क्विक स्टार्ट"
+  },
+  "start.quick.desc": {
+    "message": "खाली SD कार्ड से लेकर ग्राउंड स्टेशन में लाइव वीडियो और टेलीमेट्री तक।"
+  },
+  "start.quick.step0": {
+    "message": "64-bit OS फ़्लैश करें"
+  },
+  "start.quick.step1": {
+    "message": "इंस्टॉलर चलाएँ"
+  },
+  "start.quick.step2": {
+    "message": "फ़्लाइट कंट्रोलर जोड़ें"
+  },
+  "start.quick.step3": {
+    "message": "अपना ग्राउंड स्टेशन जोड़ें"
+  },
+  "start.hw.meta": {
+    "message": "रेफ़रेंस"
+  },
+  "start.hw.title": {
+    "message": "हार्डवेयर की ज़रूरतें"
+  },
+  "start.hw.desc": {
+    "message": "कम्पेनियन कंप्यूटर, फ़्लाइट कंट्रोलर, कैमरे और मॉडेम। पुर्ज़े खरीदने से पहले यह जाँच लें।"
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "कोई भी arm64 या amd64 Linux कंप्यूटर"
+  },
+  "start.hw.b2": {
+    "message": "कोई भी MAVLink फ़्लाइट कंट्रोलर (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "USB और HiLink LTE मॉडेम"
+  },
+  "start.license.meta": {
+    "message": "लाइसेंसिंग"
+  },
+  "start.license.title": {
+    "message": "अपना लाइसेंस ऐक्टिवेट करें"
+  },
+  "start.license.desc": {
+    "message": "डिवाइस पर कुंजी ऐक्टिवेट करें, उसे नए हार्डवेयर पर ले जाएँ, और जानें कि डिवाइस स्लॉट कैसे काम करते हैं।"
+  },
+  "start.license.step0": {
+    "message": "UAVmatrix स्टोर में कुंजी खरीदें"
+  },
+  "start.license.step1": {
+    "message": "ऐप्लिकेशन → लाइसेंस प्रबंधन खोलें"
+  },
+  "start.license.step2": {
+    "message": "इंटरनेट पर रहते हुए कुंजी दर्ज करें"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: टेलीमेट्री और वीडियो"
+  },
+  "pop.mp.desc": {
+    "message": "UDP 14550 पर टेलीमेट्री और HUD के लिए GStreamer वीडियो सोर्स।"
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: टेलीमेट्री और वीडियो"
+  },
+  "pop.qgc.desc": {
+    "message": "UDP 5600 पर टेलीमेट्री और H.264 वीडियो, डेस्कटॉप और Android पर।"
+  },
+  "pop.gstwin": {
+    "message": "Windows पर GStreamer से वीडियो पाएँ"
+  },
+  "pop.gstwin.desc": {
+    "message": "सही GStreamer बिल्ड इंस्टॉल करें और ड्रोन से स्ट्रीम चलाएँ।"
+  },
+  "pop.4g": {
+    "message": "4G पर विज़ुअल रेंज से आगे उड़ान"
+  },
+  "pop.4g.desc": {
+    "message": "मॉडेम, Fleet Manager VPN, QGroundControl या Mission Planner तक टेलीमेट्री और वीडियो।"
+  },
+  "pop.pair": {
+    "message": "Fleet Manager से ड्रोन पेयर करें"
+  },
+  "pop.pair.desc": {
+    "message": "UAVcast-Pro में दिखा 8 अंकों का कोड Fleet Manager में डालें।"
+  },
+  "pop.modem": {
+    "message": "सेल्युलर मॉडेम सेट करें"
+  },
+  "pop.modem.desc": {
+    "message": "HiLink या स्टिक मॉडेम, APN और अपने आप कनेक्शन।"
+  },
+  "pop.gcs": {
+    "message": "Mission Planner या QGroundControl जोड़ें"
+  },
+  "pop.gcs.desc": {
+    "message": "हर ग्राउंड स्टेशन तक UDP 14550 पर टेलीमेट्री और UDP 5600 पर वीडियो।"
+  },
+  "pop.rtk": {
+    "message": "NTRIP कैस्टर से 4G पर RTK"
+  },
+  "pop.rtk.desc": {
+    "message": "RTK Fixed के लिए कैस्टर से फ़्लाइट कंट्रोलर तक RTCM3 सुधार।"
+  },
+  "pop.bind": {
+    "message": "स्ट्रीम बाइंडिंग और पोर्ट असाइनमेंट"
+  },
+  "pop.bind.desc": {
+    "message": "कई ड्रोन एक ही ग्राउंड स्टेशन कैसे साझा करते हैं।"
+  },
+  "pop.rec": {
+    "message": "उड़ानें रिकॉर्ड करें और देखें"
+  },
+  "pop.rec.desc": {
+    "message": "ड्रोन पर वीडियो और टेलीमेट्री, एक ही टाइमलाइन पर दोबारा चलाए गए।"
+  },
+  "pop.ts": {
+    "message": "Tailscale से रिमोट एक्सेस"
+  },
+  "pop.ts.desc": {
+    "message": "LTE पर अपने tailnet में ड्रोन तक पहुँचें, पोर्ट फ़ॉरवर्डिंग के बिना।"
+  },
+  "pop.multi": {
+    "message": "कई ग्राउंड स्टेशनों पर स्ट्रीम करें"
+  },
+  "pop.multi.desc": {
+    "message": "एक ही ड्रोन पर पायलट, पेलोड ऑपरेटर और दर्शक।"
+  },
+  "pop.onboard": {
+    "message": "Fleet Manager से फ़्लीट जोड़ें"
+  },
+  "pop.onboard.desc": {
+    "message": "कई ड्रोन के लिए लाइसेंस, नाम, पेयरिंग, VPN और स्ट्रीम बाइंडिंग।"
+  },
+  "ts.video": {
+    "message": "QGroundControl या Mission Planner में वीडियो नहीं"
+  },
+  "ts.hb": {
+    "message": "फ़्लाइट कंट्रोलर से कोई MAVLink हार्टबीट नहीं"
+  },
+  "ts.telemetry": {
+    "message": "ग्राउंड स्टेशन में टेलीमेट्री नहीं"
+  },
+  "ts.license": {
+    "message": "लाइसेंस कुंजी ऐक्टिवेट नहीं हो रही"
+  },
+  "ts.modem": {
+    "message": "मॉडेम कनेक्ट होता है, पर इंटरनेट नहीं मिलता"
+  },
+  "ts.web": {
+    "message": "वेब इंटरफ़ेस नहीं खुलता"
+  },
+  "ts.offline": {
+    "message": "Fleet Manager में ड्रोन ऑफ़लाइन दिखता है"
+  },
+  "ts.power": {
+    "message": "अंडरवोल्टेज और थ्रॉटलिंग"
+  },
+  "recent.2026-11-24": {
+    "message": "दूसरे ईमेल पते से खरीदे गए लाइसेंस आपके अकाउंट से जोड़े जा सकते हैं।"
+  },
+  "recent.2026-11-21": {
+    "message": "कैमरा सुधार: अब “Insufficient permissions” नहीं आता, और लाइव प्रीव्यू बंद होने पर भी वीडियो चलता रहता है।"
+  },
+  "recent.2026-11-16": {
+    "message": "कैमरा रिकॉर्डिंग, स्टोरेज प्रबंधन और उड़ान समीक्षा प्लेयर।"
+  },
+  "recent.2026-11-09": {
+    "message": "Opus पर कैमरा ऑडियो और टूटने के बाद NTRIP/RTK की तेज़ रिकवरी।"
+  },
+  "area.getStarted": {
+    "message": "शुरुआत"
+  },
+  "area.getStarted.blurb": {
+    "message": "इंस्टॉल करें, ऐक्टिवेट करें और पहली बार उड़ाएँ"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "ड्रोन के कम्पेनियन कंप्यूटर का सॉफ़्टवेयर"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "ड्रोन, ग्राउंड स्टेशन और लोग एक जगह"
+  },
+  "area.guides": {
+    "message": "गाइड"
+  },
+  "area.guides.blurb": {
+    "message": "काम के हिसाब से चरण-दर-चरण गाइड"
+  },
+  "area.troubleshooting": {
+    "message": "समस्या निवारण"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "लक्षण से शुरू करें"
+  },
+  "area.reference": {
+    "message": "रेफ़रेंस"
+  },
+  "area.reference.blurb": {
+    "message": "पोर्ट, सेटिंग्स, समर्थित हार्डवेयर"
+  },
+  "nav.getStarted": {
+    "message": "शुरुआत"
+  },
+  "nav.guides": {
+    "message": "गाइड"
+  },
+  "nav.troubleshooting": {
+    "message": "समस्या निवारण"
+  },
+  "nav.reference": {
+    "message": "रेफ़रेंस"
+  },
+  "nav.changelog": {
+    "message": "चेंजलॉग"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "ड्रोन के कम्पेनियन कंप्यूटर का सॉफ़्टवेयर"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "ड्रोन, लाइसेंस और लोग एक जगह"
+  },
+  "product.all": {
+    "message": "सारा दस्तावेज़"
+  },
+  "product.all.sub": {
+    "message": "स्टार्ट पेज, गाइड और रेफ़रेंस"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Windows, macOS और Linux के लिए मुफ़्त ग्राउंड स्टेशन"
+  },
+  "product.fleetApp": {
+    "message": "Fleet Manager खोलें"
+  },
+  "product.fleetApp.sub": {
+    "message": "अपने संगठन में साइन इन करें"
+  },
+  "buy.license": {
+    "message": "लाइसेंस खरीदें"
+  },
+  "home.mavcraft.download": {
+    "message": "Windows, macOS और Linux के लिए डाउनलोड करें"
+  },
+  "home.mavcraft.compare": {
+    "message": "Mission Planner से तुलना करें"
+  },
+  "home.mavcraft.source": {
+    "message": "GitHub पर सोर्स कोड"
+  },
+  "home.chip": {
+    "message": "UAVmatrix दस्तावेज़ · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "सेट करें, उड़ाएँ और संभालें।"
+  },
+  "home.titleLine2": {
+    "message": "जवाब जल्दी पाएँ।"
+  },
+  "home.subApps": {
+    "message": "हर UAVmatrix ऐप के लिए गाइड और रेफ़रेंस, पहले बूट से लेकर 4G/5G पर लाइव वीडियो और टेलीमेट्री स्ट्रीम करने वाले पूरे फ़्लीट तक।"
+  },
+  "home.searchPlaceholder": {
+    "message": "गाइड, सेटिंग्स और त्रुटि संदेश खोजें"
+  },
+  "home.popular": {
+    "message": "लोकप्रिय:"
+  },
+  "home.uavcast.kicker": {
+    "message": "ड्रोन पर"
+  },
+  "home.uavcast.short": {
+    "message": "ड्रोन के Raspberry Pi या Jetson से 4G/5G लिंक, दो लाइव कैमरे और MAVLink टेलीमेट्री।"
+  },
+  "home.uavcast.imgAlt": {
+    "message": "दो लाइव कैमरों वाला UAVcast-Pro फ़्लाइट मैप"
+  },
+  "home.mavcraft.kicker": {
+    "message": "आपके कंप्यूटर पर"
+  },
+  "home.mavcraft.free": {
+    "message": "मुफ़्त · ओपन सोर्स"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alpha"
+  },
+  "home.mavcraft.short": {
+    "message": "ArduPilot और PX4 ड्रोन के लिए आधुनिक ग्राउंड स्टेशन। सीधे UAVcast-Pro से जुड़ता है, सेट करने के लिए कोई VPN नहीं।"
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "UAVcast-Pro से जुड़ा MavCraft GCS"
+  },
+  "home.fleet.kicker": {
+    "message": "ब्राउज़र में"
+  },
+  "home.fleet.short": {
+    "message": "एक संगठन में ड्रोन, ग्राउंड स्टेशन और लोग, हर उड़ान लाइव मैप पर।"
+  },
+  "home.fleet.imgAlt": {
+    "message": "Fleet Manager लाइव मैप"
+  },
+  "home.goals.kicker": {
+    "message": "अपने लक्ष्य से शुरू करें"
+  },
+  "home.goals.title": {
+    "message": "वह रास्ता चुनें जो आप कर रहे हैं"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "फ़ीचर के हिसाब से देखें"
+  },
+  "home.start.kicker": {
+    "message": "यहाँ से शुरू करें"
+  },
+  "home.start.title": {
+    "message": "UAVcast-Pro में नए हैं?"
+  },
+  "home.popular.kicker": {
+    "message": "लोकप्रिय लेख"
+  },
+  "home.popular.filter": {
+    "message": "लेख फ़िल्टर करें"
+  },
+  "home.popular.all": {
+    "message": "सभी"
+  },
+  "home.popular.allGuides": {
+    "message": "सारी गाइड"
+  },
+  "home.trouble.title": {
+    "message": "कुछ काम नहीं कर रहा?"
+  },
+  "home.trouble.all": {
+    "message": "सारे समाधान"
+  },
+  "home.trouble.foot": {
+    "message": "सहायता से संपर्क कर रहे हैं? UAVcast-Pro में {path} से लॉग आर्काइव जोड़ें।"
+  },
+  "home.trouble.path": {
+    "message": "ऐप्लिकेशन → लॉगिंग"
+  },
+  "home.trouble.how": {
+    "message": "कैसे"
+  },
+  "home.copy": {
+    "message": "{value} कॉपी करें"
+  },
+  "home.support.kicker": {
+    "message": "सहायता से संपर्क करें"
+  },
+  "home.support.title": {
+    "message": "अब भी अटके हैं? उन लोगों से बात करें जो इसे बनाते हैं।"
+  },
+  "home.support.body": {
+    "message": "सहायता UAVcast-Pro के डेवलपर संभालते हैं। अपना UAVcast-Pro वर्शन और लॉग आर्काइव भेजें, तो आमतौर पर एक ही जवाब में बात बन जाती है।"
+  },
+  "home.support.email": {
+    "message": "ईमेल"
+  },
+  "home.support.emailBody": {
+    "message": "लाइसेंस, इंस्टॉलेशन और उड़ान की समस्याएँ। अपनी लॉग फ़ाइलें संलग्न करें।"
+  },
+  "home.support.discord": {
+    "message": "Discord समुदाय"
+  },
+  "home.support.discordBody": {
+    "message": "दूसरे पायलटों से पूछें, सेटअप साझा करें और रिलीज़ की खबर सबसे पहले पाएँ।"
+  },
+  "home.support.join": {
+    "message": "सर्वर से जुड़ें"
+  },
+  "home.support.fm": {
+    "message": "Fleet Manager में"
+  },
+  "home.support.fmBody": {
+    "message": "Owner और Admin को Fleet Manager के अंदर FleetBot और सपोर्ट टिकटों से मदद मिलती है।"
+  },
+  "home.support.fmLink": {
+    "message": "Fleet Manager सहायता"
+  },
+  "home.recent.kicker": {
+    "message": "हाल के बदलाव"
+  },
+  "home.recent.all": {
+    "message": "पूरा चेंजलॉग"
+  },
+  "home.metaTitleApps": {
+    "message": "UAVmatrix दस्तावेज़: UAVcast-Pro, MavCraft GCS और Fleet Manager का दस्तावेज़"
+  },
+  "home.metaDescription": {
+    "message": "UAVcast-Pro इंस्टॉल करें, ड्रोन का वीडियो और MAVLink टेलीमेट्री 4G/LTE पर Mission Planner या QGroundControl तक भेजें, और UAVmatrix Fleet Manager से अपना फ़्लीट संभालें।"
+  },
+  "searchPage.title": {
+    "message": "दस्तावेज़ खोजें"
+  },
+  "search.placeholder": {
+    "message": "गाइड, सेटिंग्स और त्रुटि संदेश खोजें"
+  },
+  "search.dialog": {
+    "message": "दस्तावेज़ खोजें"
+  },
+  "search.all": {
+    "message": "सभी"
+  },
+  "search.noIndex": {
+    "message": "खोज इंडेक्स प्रोडक्शन बिल्ड से बनता है। npm run build चलाएँ, फिर npm run serve।"
+  },
+  "searchPage.count": {
+    "message": "“{q}” के लिए {n} परिणाम"
+  },
+  "searchPage.metaTitle": {
+    "message": "खोज"
+  },
+  "searchPage.metaDescription": {
+    "message": "UAVmatrix दस्तावेज़ में खोजें।"
+  },
+  "home.schematic": {
+    "message": "डेटा कैसे बहता है: कम्पेनियन कंप्यूटर पर UAVcast-Pro, पोर्ट 8883 पर TLS के साथ MQTT से Fleet Manager को स्टेटस भेजता है, और वीडियो व MAVLink टेलीमेट्री UDP पोर्ट 5600 और 14550 पर ग्राउंड स्टेशन को भेजता है, सीधे या WireGuard VPN के ज़रिए।"
+  },
+  "home.schematic.aircraft": {
+    "message": "ड्रोन"
+  },
+  "home.schematic.companion": {
+    "message": "कम्पेनियन कंप्यूटर"
+  },
+  "home.schematic.modem": {
+    "message": "LTE मॉडेम · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "क्लाउड"
+  },
+  "home.schematic.cloudBody": {
+    "message": "स्टेटस, पोज़िशन, लाइसेंस"
+  },
+  "home.schematic.ground": {
+    "message": "ग्राउंड"
+  },
+  "home.schematic.gcs": {
+    "message": "ग्राउंड स्टेशन"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "सीधे, या WireGuard VPN के ज़रिए"
+  },
+  "home.schematic.link": {
+    "message": "लिंक · सेल्युलर / WiFi / ईथरनेट"
+  },
+  "home.mini.temp": {
+    "message": "तापमान"
+  },
+  "home.mini.uplink": {
+    "message": "अपलिंक · पिछले 60 s"
+  },
+  "home.mini.armed": {
+    "message": "ARM"
+  },
+  "home.mini.online": {
+    "message": "ऑनलाइन"
+  },
+  "home.mini.ago": {
+    "message": "4 h पहले"
+  },
+  "search.other": {
+    "message": "अन्य"
+  },
+  "search.close": {
+    "message": "खोज बंद करें"
+  },
+  "search.scope": {
+    "message": "परिणाम इन तक सीमित करें"
+  },
+  "search.recent": {
+    "message": "हाल के"
+  },
+  "search.try": {
+    "message": "आज़माएँ"
+  },
+  "search.none": {
+    "message": "“{q}” के लिए कोई परिणाम नहीं।"
+  },
+  "search.noneHint": {
+    "message": "किसी सेटिंग का नाम या सटीक त्रुटि संदेश आज़माएँ, या Discord पर पूछें।"
+  },
+  "search.loading": {
+    "message": "खोज इंडेक्स लोड हो रहा है…"
+  },
+  "search.navigate": {
+    "message": "नेविगेट करने के लिए"
+  },
+  "search.open": {
+    "message": "खोलने के लिए"
+  },
+  "search.toClose": {
+    "message": "बंद करने के लिए"
+  },
+  "search.offline": {
+    "message": "ऑफ़लाइन इंडेक्स"
+  },
+  "shot.close": {
+    "message": "बंद करें"
+  },
+  "shot.placeholder": {
+    "message": "स्क्रीनशॉट प्लेसहोल्डर: {id}"
+  },
+  "shot.soon": {
+    "message": "स्क्रीनशॉट जल्द आ रहा है"
+  },
+  "shot.enlarge": {
+    "message": "स्क्रीनशॉट बड़ा करें: {alt}"
+  },
+  "symptom.check": {
+    "message": "जाँच {n}"
+  },
+  "symptom.step": {
+    "message": "चरण {n}"
+  },
+  "symptom.go": {
+    "message": "जाएँ"
+  },
+  "symptom.see": {
+    "message": "आप क्या देखते हैं"
+  },
+  "symptom.cause": {
+    "message": "संभावित कारण"
+  },
+  "symptom.start": {
+    "message": "यहाँ से शुरू करें"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Mission Planner का चित्र: ऊपर दाएँ कोने में कनेक्शन प्रकार UDP पर और Connect बटन, फिर सुनने वाला पोर्ट पूछने वाला डायलॉग जिसमें 14550 डला है।"
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Mission Planner का चित्र: HUD पर राइट-क्लिक मेन्यू, जिसमें Video चुना है और उसके सबमेन्यू में Set GStreamer Source।"
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "QGroundControl Application Settings का चित्र: Video पेज, जिसमें Source UDP h.264 Video Stream पर है, UDP पता 0.0.0.0:5600 है और Low Latency Mode है।"
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "YouTube Studio का चित्र: 1 ऊपर दाएँ Create बटन, जिसके मेन्यू में Go live; 2 बाएँ मेन्यू में Stream; 3 Stream key फ़ील्ड, उसके बगल में Copy बटन।"
+  },
+  "sketch.tag": {
+    "message": "चित्र"
+  },
+  "footer.mavcraftSource": {
+    "message": "MavCraft GitHub पर"
+  },
+  "footer.store": {
+    "message": "UAVmatrix स्टोर"
+  },
+  "footer.install": {
+    "message": "UAVcast-Pro इंस्टॉल करें"
+  },
+  "footer.quickStart": {
+    "message": "क्विक स्टार्ट"
+  },
+  "footer.guides": {
+    "message": "गाइड"
+  },
+  "footer.troubleshooting": {
+    "message": "समस्या निवारण"
+  },
+  "footer.reference": {
+    "message": "रेफ़रेंस"
+  },
+  "footer.changelog": {
+    "message": "चेंजलॉग"
+  },
+  "footer.contact": {
+    "message": "सहायता से संपर्क करें"
+  },
+  "nav.brandDocs": {
+    "message": "दस्तावेज़"
+  },
+  "footer.taglineApps": {
+    "message": "ड्रोन के लिए कनेक्टिविटी: ड्रोन पर UAVcast-Pro, आपके कंप्यूटर पर MavCraft GCS और ब्राउज़र में Fleet Manager।"
+  },
+  "footer.products": {
+    "message": "प्रोडक्ट"
+  },
+  "footer.resources": {
+    "message": "संसाधन"
+  },
+  "footer.community": {
+    "message": "समुदाय"
+  },
+  "footer.language": {
+    "message": "भाषा"
+  },
+  "nav.languageSoon": {
+    "message": "जल्द"
+  },
+  "footer.privacy": {
+    "message": "गोपनीयता"
+  },
+  "footer.terms": {
+    "message": "शर्तें"
+  },
+  "footer.source": {
+    "message": "दस्तावेज़ का सोर्स GitHub पर"
+  },
+  "search.button": {
+    "message": "दस्तावेज़ खोजें…"
+  },
+  "toc.feedback": {
+    "message": "फ़ीडबैक दें"
+  },
+  "theme.common.editThisPage": {
+    "message": "इस पेज को बदलें"
+  },
+  "toc.top": {
+    "message": "ऊपर जाएँ"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "इस पेज पर"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "कॉपीड"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "क्लिपबोर्ड पर कोड कॉपी करें"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "कॉपी"
+  },
+  "codeblock.code": {
+    "message": "कोड"
+  },
+  "doc.lastUpdated": {
+    "message": "आख़िरी बदलाव {date}"
+  },
+  "doc.reportIssue": {
+    "message": "समस्या की रिपोर्ट करें"
+  },
+  "nav.homeAria": {
+    "message": "UAVmatrix दस्तावेज़ का होम"
+  },
+  "product.menuLabel": {
+    "message": "प्रोडक्ट"
+  },
+  "nav.language": {
+    "message": "भाषा"
+  },
+  "nav.theme": {
+    "message": "डार्क और लाइट मोड के बीच बदलें"
+  },
+  "nav.openMenu": {
+    "message": "नेविगेशन खोलें"
+  },
+  "nav.primary": {
+    "message": "मुख्य"
+  },
+  "nav.installTitle": {
+    "message": "UAVcast-Pro इंस्टॉल करें: एक लाइन वाला इंस्टॉल कमांड"
+  },
+  "nav.install": {
+    "message": "इंस्टॉल"
+  },
+  "nav.buyTitle": {
+    "message": "UAVmatrix स्टोर से UAVcast-Pro खरीदें"
+  },
+  "nav.buyNow": {
+    "message": "अभी खरीदें"
+  },
+  "nav.signIn": {
+    "message": "साइन इन"
+  },
+  "notFound.kicker": {
+    "message": "पेज नहीं मिला"
+  },
+  "theme.NotFound.title": {
+    "message": "पेज नहीं मिला"
+  },
+  "theme.NotFound.p1": {
+    "message": "हमें वह नहीं मिला, जिसकी आपको तलाश थी।"
+  },
+  "breadcrumbs.docs": {
+    "message": "दस्तावेज़"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "दस्तावेज़ साइडबार"
+  },
+  "sidebar.filter": {
+    "message": "पेज फ़िल्टर करें"
+  },
+  "sidebar.noMatch": {
+    "message": "कोई पेज शीर्षक मेल नहीं खाता। खोज आज़माएँ (⌘K)।"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "नेविगेशन बार बंद करें"
+  },
+  "drawer.areas": {
+    "message": "दस्तावेज़"
+  },
+  "drawer.install": {
+    "message": "UAVcast-Pro इंस्टॉल करें"
+  },
+  "drawer.installGuide": {
+    "message": "इंस्टॉलेशन गाइड"
+  },
+  "drawer.buy": {
+    "message": "लाइसेंस"
+  },
+  "drawer.mavcraft": {
+    "message": "MavCraft GCS पाएँ, मुफ़्त"
+  },
+  "nav.openFleet": {
+    "message": "Fleet Manager खोलें"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← मुख्य मेनू में वापस जाएं"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "यह पेज क्रैश हो गया।"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "ऊपर स्क्रॉल करें"
+  },
+  "theme.blog.archive.title": {
+    "message": "आर्काइव"
+  },
+  "theme.blog.archive.description": {
+    "message": "आर्काइव"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "ब्लॉग सूची पेज नेविगेशन"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "नए एंट्रीज़"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "पुराने एंट्रीज़"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "ब्लॉग पोस्ट पेज नेविगेशन"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "नए पोस्ट"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "पुराने पोस्ट"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "सारे टैग देखें"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "सिस्टम मोड"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "लाइट मोड"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "डार्क मोड"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "डार्क और लाइट मोड के बीच बदलें (अभी {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "ब्रेडक्रम्ब"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "डॉक्स पेज"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "पिछ्ला"
+  },
+  "theme.docs.paginator.next": {
+    "message": "अगला"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "एक दस्तावेज़ टैग किया गया|{count} दस्तावेज़ टैग किए गए"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} “{tagName}” के साथ"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "वर्शन: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "यह {siteTitle} {versionLabel} वर्जन के लिए प्रकाशित डॉक्यूमेंटेशन है।"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "यह {siteTitle} {versionLabel} के लिए डॉक्यूमेंटेशन है, जिसे अब सक्रिय रूप से नहीं बनाए रखा गया है।"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "अप-टू-डेट डॉक्यूमेंटेशन के लिए {latestVersionLink} ({versionLabel}) देखें।"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "सबसे नया वर्जन"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading} का सीधा लिंक"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date} पर"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " {user} द्वारा"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "आखरी अपडेट{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "वर्शन"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "टैग:"
+  },
+  "theme.admonition.caution": {
+    "message": "सावधानी"
+  },
+  "theme.admonition.danger": {
+    "message": "खतरा"
+  },
+  "theme.admonition.info": {
+    "message": "जानकारी"
+  },
+  "theme.admonition.note": {
+    "message": "नोट"
+  },
+  "theme.admonition.tip": {
+    "message": "सुझाव"
+  },
+  "theme.admonition.warning": {
+    "message": "चेतावनी"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "बंद करे"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "नया ब्लॉग पोस्ट नेविगेशन"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "साइडबार श्रेणी ‘{label}’ खोलें"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "साइडबार श्रेणी ‘{label}’ बंद करें"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(नए टैब में खुलता है)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "मुख्य"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "भाषाएँ"
+  },
+  "theme.NotFound.p2": {
+    "message": "कृपया उस साइट के मालिक से संपर्क करें जिसने आपको मूल URL से जोड़ा है और उन्हें बताएं कि उनका लिंक टूट गया है।"
+  },
+  "theme.blog.post.readMore": {
+    "message": "और पढ़ें"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "{title} के बारे में और पढ़ें"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "एक मिनट में पढ़ें|{readingTime} मिनट में पढ़ें"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "शब्द-रैप बदलें"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "होम पेज"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "साइडबार बंद करें"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "साइडबार बंद करें"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "नेविगेशन बार बदलें"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "ड्रॉपडाउन खोलें"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "ड्रॉपडाउन बंद करें"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "साइडबार खोलें"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "साइडबार खोलें"
+  },
+  "theme.blog.post.plurals": {
+    "message": "एक पोस्ट|{count} पोस्ट"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} पोस्ट \"{tagName}\" टैग के साथ"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "लेखक"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "इस लेखक ने अभी कोई पोस्ट नहीं लिखी है।"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "असूचीबद्ध पेज"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "यह पेज असूचीबद्ध है। सर्च इंजन इसे इंडेक्स नहीं करेंगे, और केवल सीधे लिंक वाले यूज़र इसे देख सकते हैं।"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "ड्राफ़्ट पेज"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "यह पेज ड्राफ़्ट है। यह केवल डेवलपमेंट में दिखेगा और प्रोडक्शन बिल्ड से बाहर रहेगा।"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 आइटम|{count} आइटम"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "फिर से कोशिश करें"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "मुख्य कंटेंट तक स्किप करें"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "टैग"
+  },
+  "nav.languageLabel": {
+    "message": "भाषा · UAVcast-Pro ऐप वाली ही"
+  },
+  "nav.languageFoot": {
+    "message": "अनुवाद जारी हैं। प्रोडक्ट का UI इन सभी भाषाओं में पहले से उपलब्ध है।"
+  },
+  "nav.languageSearch": {
+    "message": "भाषा खोजें"
+  },
+  "nav.languageNone": {
+    "message": "कोई भाषा नहीं मिली"
+  }
+}

@@ -1,0 +1,22 @@
+---
+title: "Kontrollera RC-kanaler och RSSI i UAVcast-Pro webbgränssnitt"
+description: "Se live-PWM-värden för RC-kanaler och RSSI från flygkontrollen i UAVcast-Pro-fliken Radio, för att kontrollera sändarens reglage och RC-kamerabyte."
+sidebar_position: 3
+sidebar_label: "Radio"
+---
+
+# Fliken Radio
+
+Fliken Radio visar RC-signalen som flygkontrollen tar emot från din sändare: varje kanals PWM-värde och RSSI (signalstyrka). Använd den för att kontrollera reglagetilldelningarna, till exempel kanalen du använder för [RC-kamerabyte](../camera/multi-camera.mdx), utan att ansluta en markstation. Öppna **Flygkarta → Radio**.
+
+<Screenshot id="uavcast-pro/flight-map--radio" alt="Fliken Radio med RSSI-märket, de fyra primära kanalerna och extrakanalerna, alla på 0" caption="Flygkarta → Radio på en bänkenhet utan RC-mottagare, så alla kanaler visar 0." />
+
+## Vad du ser {#what-you-see}
+
+- **RSSI**: mottagarens signalstyrka från flygkontrollen, med betygen **Ingen signal**, **svag**, **medel**, **bra** och **utmärkt**. Den kräver att RSSI är inställt på flygkontrollen (`RSSI_TYPE` på ArduPilot).
+- **Primära reglage**: **Kanal 1 – Roll**, **Kanal 2 – Pitch**, **Kanal 3 – Gas** och **Kanal 4 – Gir**, i Mission Planners layout.
+- **Extra kanaler**: de återstående kanalerna.
+
+PWM-värden ligger normalt mellan 1000 (min) och 2000 (max). En kanal som aldrig rör sig betyder att den inte är tilldelad på sändaren, eller att mottagaren inte skickar den.
+
+Värdena kommer från flygkontrollens meddelande `RC_CHANNELS`, så de uppdateras bara medan flygkontrollanslutningen är **Ansluten**.

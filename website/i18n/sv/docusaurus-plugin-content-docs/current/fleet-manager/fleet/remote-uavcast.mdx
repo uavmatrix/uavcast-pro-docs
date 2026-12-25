@@ -1,0 +1,45 @@
+---
+title: "Öppna en drönares UAVcast-Pro-webbgränssnitt på distans"
+sidebar_label: "Öppna UAVcast-Pro på distans"
+description: "Nå en drönares UAVcast-Pro-inställningar varifrån som helst via Fleet Manager, antingen via den inbyggda proxyn utan VPN eller direkt över din organisations VPN."
+sidebar_position: 4
+---
+
+# Öppna UAVcast-Pro på distans
+
+Du kan ändra en drönares UAVcast-Pro-inställningar (kamera, modem, markstationer och så vidare) utan att vara på samma nätverk som drönaren. På [drönarsidan](./uav-details.mdx) har kortet **UAVcast-programmet** två knappar:
+
+| Knapp | Så ansluter den | Använd den till |
+|---|---|---|
+| **Öppna via proxy** | Via Fleet Managers krypterade anslutning till drönaren. Fungerar för alla drönare som är online, ingen VPN behövs. | Ändringar av inställningar och grundläggande hantering. |
+| **Öppna via VPN** | Öppnar `http://<drone VPN address>` direkt. Visas bara när drönaren är på din organisations VPN, och din dator måste vara på samma VPN. | Allt, inklusive den live-uppdaterade flygkartan och telemetrin. |
+
+Proxyn är till för ägare och admins. Fleet Manager nekar betraktare med **Åtkomst nekad. Endast administratörer kan komma åt UAVcast på distans.**
+
+## Öppna via proxy {#open-via-proxy}
+
+<Steps>
+
+1. På drönarsidan väljer du **Öppna via proxy**.
+2. Läs dialogen **Fjärråtkomst till UAVcast via proxy** och välj **Fortsätt**.
+3. UAVcast-Pro öppnas i en ny flik på sidan **Applikation**. Logga in med drönarens UAVcast-Pro-användare: proxyn skickar inte vidare dina Fleet Manager-inloggningsuppgifter. (En drönare som ännu inte har några UAVcast-Pro-användare öppnas utan inloggning.)
+
+</Steps>
+
+<Screenshot id="fleet-manager/drone-detail--proxy-warning" alt="Dialogen Fjärråtkomst till UAVcast via proxy med en lista över funktioner som inte är tillgängliga" caption="Dialogen Fjärråtkomst till UAVcast via proxy, som listar att WebSocket-funktioner inte är tillgängliga: live-telemetri, MAVLink-anslutningens status och flygkartan." />
+
+Proxyn skickar vanliga sidförfrågningar, inte live-anslutningar. **WebSocket-funktioner är inte tillgängliga** betyder att följande inte fungerar via den:
+
+- live-telemetri och uppdateringar i realtid
+- MAVLink-anslutningens status
+- flygkartan
+
+Varje förfrågan har 30 sekunder på sig att slutföras. På en långsam länk kan stora sidor få tidsgränsen överskriden med **Tidsgränsen för begäran gick ut. UAVcast kanske inte går att nå.** Om drönaren är offline får du **Drönaren är offline. UAVcast-gränssnittet är inte tillgängligt.**
+
+:::warning Var försiktig med nätverksinställningar via proxyn
+Proxyn går över drönarens egen internetanslutning. Om du ändrar modem, nätverksprioritet eller VPN-inställningar och drönaren tappar internet, försvinner proxyn med den, och du behöver lokal åtkomst för att åtgärda det.
+:::
+
+## Öppna via VPN {#open-via-vpn}
+
+Anslut din dator till organisationens VPN på samma sätt som en markstation (se [Anslut en markstation](../connect-gcs.mdx)). Sedan öppnar **Öppna via VPN** drönarens gränssnitt direkt, med alla live-funktioner. Det är det bättre valet för allt utöver att ändra en inställning.

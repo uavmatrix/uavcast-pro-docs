@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro दस्तावेज़: वेब इंटरफ़ेस का हर पेज"
+description: "UAVcast-Pro वेब इंटरफ़ेस का संदर्भ: डैशबोर्ड, फ़्लाइट कंट्रोलर, फ़्लाइट मैप, ग्राउंड स्टेशन, कैमरा, मॉडेम, VPN, Fleet Manager पेयरिंग, उपयोगकर्ता और सेटिंग्स।"
+sidebar_position: 1
+sidebar_label: "अवलोकन"
+---
+
+# UAVcast-Pro
+
+इस भाग में UAVcast-Pro के वेब इंटरफ़ेस का हर पेज समझाया गया है, ऐप्लिकेशन के साइडबार के क्रम में। हर पेज बताता है कि वह स्क्रीन किसलिए है, उसे कैसे सेट करें, और हर सेटिंग अपने डिफ़ॉल्ट मान के साथ दी गई है। UAVcast-Pro में नए हैं? [क्विक स्टार्ट](../get-started/quick-start.mdx) से शुरू करें।
+
+## ऑपरेशन {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="डैशबोर्ड" description="फ़्लाइट कंट्रोलर, GPS, लिंक, वीडियो और बिजली की सेहत एक नज़र में।" />
+  <Card href="/uavcast-pro/data-streams/" title="डेटा स्ट्रीम" description="किसी भी MAVLink या सेंसर मान के लिए अपने लाइव डैशबोर्ड।" />
+  <Card href="/uavcast-pro/flight-controller/" title="फ़्लाइट कंट्रोलर" description="USB या UART लिंक, अपने-आप पोर्ट और बॉड रेट पहचान के साथ, NTRIP/RTK और इंजेक्टर।" />
+  <Card href="/uavcast-pro/flight-map/" title="फ़्लाइट मैप" description="लाइव मैप, कॉकपिट HUD, ARM/DISARM, मोड, मिशन, रेडियो, इंस्पेक्टर और लॉग विश्लेषण।" />
+  <Card href="/uavcast-pro/ground-stations/" title="ग्राउंड स्टेशन और वीडियो" description="डेस्टिनेशन, और Mission Planner, QGroundControl, GStreamer, Android व VLC के चरण-दर-चरण सेटअप।" />
+</CardGrid>
+
+## कनेक्टिविटी {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="मॉडेम" description="HiLink और पारंपरिक 4G/LTE मॉडेम, ऑटोमैटिक APN के साथ।" />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="वर्चुअल प्राइवेट नेटवर्क" description="Fleet Manager का VPN, या आपका अपना Tailscale या ZeroTier नेटवर्क।" />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="डायनामिक DNS" description="होस्टनेम को ड्रोन के पब्लिक IP से जोड़े रखें।" />
+  <Card href="/uavcast-pro/connectivity/networks/" title="नेटवर्क" description="इंटरफ़ेस और Wi-Fi बनाम मॉडेम प्राथमिकता।" />
+</CardGrid>
+
+## मीडिया {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="कैमरा सेटिंग्स" description="CSI और USB कैमरे, रिज़ॉल्यूशन, बिटरेट, UDP पर कम देरी वाला H.264।" />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="दो कैमरे" description="RC चैनल से कैमरा बदलना या ड्यूल स्ट्रीम।" />
+  <Card href="/uavcast-pro/camera/audio/" title="ऑडियो" description="प्रीव्यू में और ग्राउंड स्टेशनों तक माइक की आवाज़।" />
+  <Card href="/uavcast-pro/camera/recordings/" title="रिकॉर्डिंग" description="ड्रोन पर वीडियो और टेलीमेट्री रिकॉर्ड, उड़ान समीक्षा के साथ।" />
+</CardGrid>
+
+## प्रबंधन {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="फ़्लीट मैनेजमेंट" description="ड्रोन को UAVmatrix Fleet Manager से पेयर करें।" />
+  <Card href="/uavcast-pro/users/" title="उपयोगकर्ता" description="एडमिन लॉगिन और केवल-पढ़ने वाले उपयोगकर्ता।" />
+  <Card href="/uavcast-pro/application-settings/" title="ऐप्लिकेशन" description="पोर्ट, भाषा, सपोर्ट के लिए लॉग, डेटाबेस का बैकअप और रीस्टोर।" />
+</CardGrid>
+
+## पोर्ट एक नज़र में {#ports-at-a-glance}
+
+| पोर्ट | दिशा | इस्तेमाल |
+|---|---|---|
+| TCP 80 | ब्राउज़र → ड्रोन | वेब इंटरफ़ेस (बदला जा सकता है) और HTTP इंजेक्टर |
+| UDP 14550 | ड्रोन → ग्राउंड स्टेशन | MAVLink टेलीमेट्री (हर डेस्टिनेशन पर, बदला जा सकता है) |
+| UDP 5600 | ड्रोन → ग्राउंड स्टेशन | वीडियो, कैमरा 1 (हर डेस्टिनेशन पर, बदला जा सकता है) |
+| UDP 5601 | ड्रोन → ग्राउंड स्टेशन | वीडियो, कैमरा 2 ड्यूल स्ट्रीम के साथ (डिफ़ॉल्ट रूप से वीडियो पोर्ट + 1) |
+| UDP 5602 | ड्रोन → ग्राउंड स्टेशन | ऑडियो (वीडियो पोर्ट + 2) |
+| TCP 8889, UDP 8189 | ब्राउज़र → ड्रोन | लाइव प्रीव्यू (WebRTC सिग्नलिंग और मीडिया) |
+| TCP 8883 | ड्रोन → Fleet Manager | Fleet Manager कनेक्शन (TLS पर MQTT) |
+| TCP 2101 | ड्रोन → NTRIP caster | RTK सुधार (caster का पोर्ट) |
+| UDP 14600 | सेंसर → ड्रोन | UDP इंजेक्टर (डिफ़ॉल्ट, बदला जा सकता है) |

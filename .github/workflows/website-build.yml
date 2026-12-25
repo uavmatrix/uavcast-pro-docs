@@ -23,7 +23,7 @@ jobs:
   build:
     name: Build and check
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,15 +41,23 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
-      - name: Build (en)
+      - name: Check translations
+        run: npm run check:translations
+
+      - name: Build (all languages)
         run: npm run build
 
       - name: Check redirects
         run: npm run check:redirects
 
+      # English only: all 36 languages together are about 700 MB.
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
           name: website-build
-          path: website/build
+          path: |
+            website/build
+            !website/build/[a-z][a-z]/**
+            !website/build/fil/**
+            !website/build/zh-*/**
           retention-days: 7

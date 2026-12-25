@@ -1,0 +1,88 @@
+---
+title: "Fleet Manager – časté otázky k správe flotily dronov"
+sidebar_label: "Časté otázky"
+description: "Odpovede na časté otázky k Fleet Manager: limity dronov, licencie, VPN, pozemné stanice, ArduPilot a PX4, uchovávanie údajov a presun dronov."
+sidebar_position: 18
+---
+
+# Časté otázky k Fleet Manager
+
+### Čo potrebujem na používanie Fleet Manager? {#what-do-i-need-to-use-fleet-manager}
+
+Účet UAVmatrix a drony s UAVcast-Pro s aktivovanou licenciou. Licenciu každého dronu musí vlastniť člen vašej organizácie. Pozri [Licencie a miesta](./licenses.mdx).
+
+### Stojí Fleet Manager navyše? {#does-fleet-manager-cost-extra}
+
+Nie. Fleet Manager je súčasťou vašej licencie UAVcast-Pro. Nie je k dispozícii žiadne samostatné predplatné a členovia tímu sú zadarmo.
+
+### Koľko dronov môžem spravovať? {#how-many-drones-can-i-manage}
+
+Samotný Fleet Manager nemá žiadny limit. Každý dron potrebuje vlastnú aktiváciu licencie UAVcast-Pro, takže počet dronov závisí od licencií a slotov pre zariadenia, ktoré máte.
+
+### Potrebujú členovia tímu licenciu? {#do-team-members-need-a-license}
+
+Nie. Pozvite toľko správcov a pozorovateľov, koľko potrebujete. Pozri [Pozvanie tímu](./team/index.mdx).
+
+### Aké roly existujú? {#which-roles-are-there}
+
+**Vlastník**, **Správca** a **Pozorovateľ**. Rola „Člen“ neexistuje. Pozri [Roly a oprávnenia](./team/roles-and-permissions.mdx).
+
+### Odkiaľ sa berie párovací kód? {#where-does-the-pairing-code-come-from}
+
+Z dronu. V UAVcast-Pro otvorte **Správa flotily → Pripojiť k Fleet Manager**. Zobrazí sa 8-miestny kód, ktorý platí 5 minút. Zadáte ho vo Fleet Manageri v **Flotila → Spárovať zariadenie**. Pozri [Pridanie prvého dronu](./pair-uav.mdx).
+
+### Funguje Fleet Manager cez 4G/LTE? {#does-fleet-manager-work-over-4glte}
+
+Áno. Dron sa pripája smerom von k Fleet Manageru na TCP 8883, takže funguje aj za NAT mobilného operátora bez verejnej IP adresy. Operátor nesmie port 8883 blokovať.
+
+### Potrebujem VPN? {#do-i-need-the-vpn}
+
+Iba na posielanie videa a telemetrie z dronov do pozemných staníc cez Fleet Manager. Mapa, telemetria, príkazy, misie, terminál a vzdialený prístup k UAVcast-Pro fungujú aj bez nej. Pozri [Sieť a VPN](./network/index.mdx).
+
+### Môže jedna pozemná stanica prijímať viac dronov? {#can-one-ground-station-receive-several-drones}
+
+Áno. Každé [priradenie streamu](./network/stream-bindings.mdx) dostane vlastný blok portov na tejto pozemnej stanici, s miestom pre druhú kameru a zvuk. Prvý dron používa 5600 / 14550.
+
+### Môžem ďalej používať vlastnú sieť ZeroTier alebo Tailscale? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Áno, ak nepotrebujete priradenia streamov Fleet Manager. VPN môžete pri párovaní odmietnuť. Ak ju prijmete, dron, ktorý je už v sieti Tailscale, sa presunie do siete vašej organizácie. Dron v sieti ZeroTier si ponechá svoju sieť ZeroTier a pripojí sa k sieti organizácie popri nej. Zo siete ZeroTier sa odhlási, až keď zrušíte párovanie dronu.
+
+### Funguje to s ArduPilot a PX4? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager funguje s každou riadiacou jednotkou letu MAVLink, s ktorou UAVcast-Pro komunikuje, teda s ArduPilot alebo PX4: živá mapa, telemetria, stav, terminál a priradenia streamov sú rovnaké. Ovládanie letových režimov používa režimy ArduPilot pre Copter, Plane, Rover a Sub a zoznam príkazov misie zodpovedá názvom ArduPilot. Pri PX4 preto režimy meňte a misie plánujte v pozemnej stanici.
+
+### Môžem dron riadiť iba cez Fleet Manager? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+Fleet Manager dokáže meniť režimy, armovať a spúšťať, pozastavovať a zastavovať misie. Nie je určený na manuálne ovládanie páčkami. Riadenie má vždy mať pilot s pozemnou stanicou alebo RC vysielačkou a dodržujte miestne predpisy.
+
+### Ako dlho sa uchováva história letov? {#how-long-is-flight-history-kept}
+
+Štandardne až 1 rok. Vlastníci a správcovia ju môžu skrátiť na 7, 14, 30, 60 alebo 90 dní alebo na 6 mesiacov. Pozri [História letov](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Môžem exportovať letové záznamy? {#can-i-export-flight-logs}
+
+Zatiaľ nie. Fleet Manager prehráva lety na mape, ale nevie exportovať súbory ani ukladať `.tlog`, DataFlash ani video.
+
+### Posiela Fleet Manager upozornenia e-mailom? {#does-fleet-manager-send-alerts-by-email}
+
+Zatiaľ nie. Stav sa zobrazuje naživo na mape, v zozname flotily a na stránkach UAV. Pozri [Indikátory stavu a upozornenia](./alerts-and-status.mdx).
+
+### Čo sa stane, keď dron stratí spojenie? {#what-happens-when-a-drone-loses-its-connection}
+
+Po 20 sekundách bez údajov sa zobrazí ako **OFFLINE** a keď sa spojenie obnoví, pripojí sa sám. Správanie lietadla riadia vlastné failsafe riadiacej jednotky letu; Fleet Manager pri strate spojenia nevydá žiadny príkaz.
+
+### Ako presuniem dron do inej organizácie? {#how-do-i-move-a-drone-to-another-organization}
+
+Odstráňte ho z aktuálnej organizácie (tým sa vymaže jeho história v nej) a potom ho spárujte s novou. Pozri [Odstránenie alebo prevod dronu](./fleet/remove-or-transfer.mdx).
+
+### Licencie som kúpil s iným e-mailom. Čo teraz? {#i-bought-licenses-with-a-different-email-what-now}
+
+Pozvite tento e-mail do organizácie alebo požiadajte podporu, aby ho pridala ako ďalší e-mail licencie k vášmu účtu. Pozri [Licencie kúpené s iným e-mailom](./licenses.mdx#licenses-bought-with-another-email).
+
+### Existuje mobilná aplikácia? {#is-there-a-mobile-app}
+
+V prehliadači je k dispozícii [Zjednodušené zobrazenie](./lite-view.mdx) vhodné pre telefón.
+
+### Sú moje údaje v bezpečí? {#is-my-data-safe}
+
+Každý dron má vlastný klientsky certifikát TLS, každá organizácia má vlastnú šifrovanú VPN a roly vynucuje server. Pozri [Bezpečnosť a súkromie](./security.mdx).

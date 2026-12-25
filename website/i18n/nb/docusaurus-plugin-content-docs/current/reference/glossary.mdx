@@ -1,0 +1,148 @@
+---
+title: "Ordliste for drone-telemetri og 4G"
+sidebar_label: "Ordliste"
+description: "Enkle forklaringer på begrepene i UAVcast-Pro- og Fleet Manager-dokumentasjonen: MAVLink, GCS, heartbeat, APN, HiLink, NTRIP, RTCM, VRS, ZeroTier og Tailscale."
+sidebar_position: 6
+---
+
+# Ordliste
+
+### AGL / AMSL {#agl--amsl}
+
+Høyde over bakken (her: over startpunktet) og over havet. UAVcast-Pro bruker disse begrepene fra v6.5.0, og de erstatter REL og MSL.
+
+### APN (Access Point Name) {#apn-access-point-name}
+
+Navnet på bærerens gateway som et mobilmodem kobler seg til gjennom. UAVcast-Pro finner det automatisk når **Access Point Name (valgfritt)** er tomt.
+
+### ArduPilot {#ardupilot}
+
+Autopilotfastvare med åpen kildekode for multikoptre, fly, VTOL, roverer og båter. UAVcast-Pro fungerer med ArduPilot og med alle andre MAVLink-flykontrollere, for eksempel PX4. Knappene for flymodus bruker ArduPilots modusnavn.
+
+### Autentiseringsnøkkel {#auth-key}
+
+En Tailscale-nøkkel som logger en enhet inn i et tailnet uten nettleser. Fleet Manager bruker autentiseringsnøkler for å legge bakkestasjoner på organisasjonens VPN.
+
+### Bitrate {#bitrate}
+
+Hvor mange bits per sekund videokoderen produserer. Den må få plass i opplinken for forbindelsen din, med margin.
+
+### CSI-kamera {#csi-camera}
+
+Et kamera på båndkabelkontakten til Raspberry Pi, for eksempel Camera Module 3.
+
+### Mål {#destination}
+
+I UAVcast-Pro er et mål en bakkestasjonsoppføring under **Bakkestasjoner**: en IP-adresse med en telemetriport og en videoport.
+
+### Dobbel strøm {#dual-stream}
+
+Å strømme to kameraer til bakkestasjonen samtidig, på to videoporter.
+
+### Fleet Manager {#fleet-manager}
+
+UAVmatrix' nettbaserte dashbord for å overvåke og styre mange UAVcast-Pro-droner i én organisasjon.
+
+### GCS (bakkestasjon) {#gcs-ground-control-station}
+
+Programvaren, og datamaskinen den kjører på, som du bruker til å overvåke og styre dronen: QGroundControl, Mission Planner, MAVProxy.
+
+### GCS-failsafe {#gcs-failsafe}
+
+En innstilling i flykontrolleren som får dronen til å handle selv (returnere, lande, holde posisjon) når den slutter å høre bakkestasjonen.
+
+### GGA {#gga}
+
+En NMEA-setning med posisjonen din. VRS-casters og NTRIP-casters med nærmeste mountpoint trenger den for å beregne korreksjoner for din posisjon.
+
+### H.264 {#h264}
+
+Videokomprimeringsformatet UAVcast-Pro sender. Alle vanlige bakkestasjoner kan dekode det.
+
+### Heartbeat {#heartbeat}
+
+MAVLink-meldingen en flykontroller sender omtrent én gang i sekundet for å si «Jeg er her». *Ingen heartbeat* betyr at forbindelsen ikke bærer lesbar MAVLink.
+
+### HiLink-modem {#hilink-modem}
+
+Et USB-modem med innebygd ruter. Det kobler seg til av seg selv og vises for Linux som et nettverkskort.
+
+### Injektor {#injector}
+
+En lytter i UAVcast-Pro (HTTP, UDP eller seriell) som gjør dine egne sensorverdier om til MAVLink-meldinger av typen `NAMED_VALUE_FLOAT`.
+
+### Nøkkelbilde {#keyframe}
+
+Et komplett videobilde som dekoderen kan starte fra. Hyppigere nøkkelbilder gjenoppretter raskere etter pakketap. Settes med **Gjenopprettingshastighet for strømmen**.
+
+### MAVLink {#mavlink}
+
+Meldingsprotokollen mellom flykontrollere og bakkestasjoner.
+
+### Mountpoint {#mountpoint}
+
+Et navngitt korreksjonsstrøm på en NTRIP-caster, vanligvis knyttet til én basestasjon eller én VRS-tjeneste.
+
+### MQTT {#mqtt}
+
+Meldingsprotokollen dronene bruker for å snakke med Fleet Manager. Den er kryptert med TLS på port 8883.
+
+### NTRIP / NTRIP-caster {#ntrip--ntrip-caster}
+
+En protokoll, og serveren som bruker den, for å strømme GNSS-korreksjoner over internett.
+
+### Paringskode {#pairing-code}
+
+Den 8-sifrede koden UAVcast-Pro viser når du kobler en drone til Fleet Manager. Den er gyldig i 5 minutter og kan bare brukes én gang.
+
+### Kun lesing (mål) {#read-only-destination}
+
+Et bakkestasjonsmål som får telemetri, men ikke kan endre noe på kjøretøyet. Kommandoer, modusendringer og skriving av parametere og oppdrag fra det blir blokkert. Dette gjelder fra UAVcast-Pro 6.5.3. I eldre versjoner blokkerer ikke Kun lesing skriving av parametere.
+
+### Kun lesing (bruker) {#read-only-user}
+
+En brukerrolle i UAVcast-Pro som kan se sidene, men ikke endre innstillinger eller styre dronen.
+
+### RTCM3 {#rtcm3}
+
+Standard meldingsformat for GNSS-korreksjoner.
+
+### RTK, RTK Float, RTK Fixed {#rtk-rtk-float-rtk-fixed}
+
+Sanntids kinematisk posisjonering med korreksjoner. Float er en omtrentlig løsning. Fixed er løsningen på centimeternivå.
+
+### RTP / UDP {#rtp--udp}
+
+Transporten UAVcast-Pro bruker for video og telemetri. Den er rask og sender ikke pakker på nytt, og det holder forsinkelsen lav.
+
+### SERIALx_PROTOCOL / SERIALx_BAUD {#serialx_protocol--serialx_baud}
+
+ArduPilot-parametere som setter hva en seriellport snakker (2 = MAVLink2) og hvor raskt den gjør det.
+
+### Strømbinding {#stream-binding}
+
+I Fleet Manager en forbindelse som sender én drones video og telemetri til én bakkestasjon, på sine egne porter.
+
+### sysid / compid {#sysid--compid}
+
+MAVLink-systemets ID (hvilket kjøretøy) og komponentens ID (hvilken del av det). Flykontrolleren er vanligvis sysid 1 og compid 1.
+
+### Tailnet {#tailnet}
+
+Et privat Tailscale-nettverk.
+
+### Tailscale {#tailscale}
+
+Et WireGuard-basert VPN. UAVcast-Pro kan bli med i tailnetet ditt, eller i nettverket til Fleet Manager-organisasjonen.
+
+### UAVnet {#uavnet}
+
+UAVmatrix' hostede ZeroTier-nettverkskontroller på uavnet.uavmatrix.com. Den blir avviklet til fordel for VPN-en i Fleet Manager, og eksisterende brukere bør flytte til Fleet Manager.
+
+### VRS (virtuell referansestasjon) {#vrs-virtual-reference-station}
+
+En korreksjonstjeneste som beregner korreksjoner for din posisjon fra et nettverk av basestasjoner. Den krever GGA oppstrøms.
+
+### ZeroTier {#zerotier}
+
+Et peer-to-peer-VPN. UAVcast-Pro kan bli med i ditt eget ZeroTier-nettverk.

@@ -1,0 +1,47 @@
+---
+title: "Fleet Manager vezérlőpult és tevékenységnapló"
+sidebar_label: "Vezérlőpult"
+description: "Olvassa le egy pillantással a Fleet Manager vezérlőpultját: az összes és az online UAV-k, a csapatméret, az UAV-állapotlista, az első lépések ellenőrzőlistája és a legutóbbi tevékenységek."
+sidebar_position: 6
+---
+
+# Vezérlőpult
+
+A **Vezérlőpult** az első oldal bejelentkezés után. Három kérdésre válaszol: hány drón van most működésben, melyek ezek, és mit változtatott a csapat a közelmúltban.
+
+<Screenshot id="fleet-manager/dashboard" alt="Fleet Manager vezérlőpult négy statisztikai kártyával, az UAV-állapotlistával és a legutóbbi tevékenységekkel" caption="Vezérlőpult: a négy statisztikai kártya, az UAV-állapot az egyes drónok akkumulátorával és GPS-ével, valamint a csapat legutóbbi tevékenységei." />
+
+## Statisztikai kártyák {#stats-cards}
+
+| Kártya | Mit mutat |
+|---|---|
+| **Összes UAV** | A megnyitott szervezetbe párosított drónok (*Ebben a szervezetben*). |
+| **Online** | Az adott szervezetben most csatlakozott drónok, amelyekről az elmúlt 20 másodpercben érkezett jel (*Jelenleg csatlakozva*). |
+| **Szervezetek** | Azok a szervezetek, amelyeknek Ön is tagja. |
+| **Csapattagok** | A megnyitott szervezet tagjai. |
+
+Más szervezet számait az oldalsávban történő váltással láthatja.
+
+## UAV-állapot {#uav-status}
+
+A legutóbb látott drónok listája az állapotukkal, az akkumulátorukkal és az utolsó jelentkezésükkel. Válasszon ki egy drónt az [UAV-oldal](./fleet/uav-details.mdx) megnyitásához, vagy az **Összes megtekintése** gombbal lépjen a [Flottára](./fleet/index.mdx).
+
+## Első lépések {#getting-started}
+
+Az új szervezetek két lépésből álló ellenőrzőlistát látnak, amíg mindkét lépés el nem készül:
+
+1. **Hozzon létre szervezetet, vagy csatlakozzon egyhez** (**Tovább a Csapat oldalra**)
+2. **UAV párosítása (UAVcast)** (**Eszköz párosítása**), ez akkor teljesül, ha a szervezetnek legalább egy drónja van
+
+A második lépéshez kövesse az [Első drón hozzáadása](./pair-uav.mdx) útmutatót.
+
+## Legutóbbi tevékenységek {#recent-activity}
+
+A szervezetben történt utolsó 10 esemény, azzal együtt, hogy ki végezte őket. A Fleet Manager többek között ezeket rögzíti:
+
+- drónok párosítása, újrapárosítása és eltávolítása
+- adatfolyam-hozzárendelések létrehozása és törlése, földi állomások hozzárendelése
+- tagok meghívása és eltávolítása, szerepkör-módosítások, tulajdonosváltások
+- VPN bekapcsolása vagy kikapcsolása
+
+A tevékenységnapló akkor is megmarad, ha drónt vagy tagot távolítanak el, így továbbra is látható, ki mit csinált.

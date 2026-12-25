@@ -1,0 +1,88 @@
+---
+title: "Fleet Manager FAQ: ofte stillede spørgsmål om droneflåder"
+sidebar_label: "FAQ"
+description: "Svar på almindelige spørgsmål om Fleet Manager: droner pr. organisation, licenser, VPN, jordstationer, ArduPilot og PX4, datalagring og flytning af droner."
+sidebar_position: 18
+---
+
+# Fleet Manager FAQ
+
+### Hvad skal jeg bruge for at bruge Fleet Manager? {#what-do-i-need-to-use-fleet-manager}
+
+En UAVmatrix-konto og droner med UAVcast-Pro og en aktiveret licens. Hver drones licens skal ejes af et medlem af din organisation. Se [Licenser og pladser](./licenses.mdx).
+
+### Koster Fleet Manager ekstra? {#does-fleet-manager-cost-extra}
+
+Nej. Fleet Manager er inkluderet i din UAVcast-Pro-licens. Der er intet særskilt abonnement, og teammedlemmer er gratis.
+
+### Hvor mange droner kan jeg administrere? {#how-many-drones-can-i-manage}
+
+Fleet Manager selv sætter ingen grænse. Hver drone skal have sin egen UAVcast-Pro-licensaktivering, så antallet af droner følger de licenser og enhedspladser, du ejer.
+
+### Skal teammedlemmer have en licens? {#do-team-members-need-a-license}
+
+Nej. Inviter så mange administratorer og læsere, som du har brug for. Se [Inviter dit team](./team/index.mdx).
+
+### Hvilke roller findes der? {#which-roles-are-there}
+
+**Ejer**, **Admin** og **Læser**. Der findes ingen rolle, der hedder „Medlem“. Se [Roller og rettigheder](./team/roles-and-permissions.mdx).
+
+### Hvor kommer parringskoden fra? {#where-does-the-pairing-code-come-from}
+
+Fra dronen. I UAVcast-Pro åbner du **Flådestyring → Forbind til Fleet Manager**. Den viser en 8-cifret kode, der er gyldig i 5 minutter. Du indtaster den i Fleet Manager under **Flåde → Par enhed**. Se [Tilføj din første drone](./pair-uav.mdx).
+
+### Virker Fleet Manager over 4G/LTE? {#does-fleet-manager-work-over-4glte}
+
+Ja. Dronen forbinder sig udad til Fleet Manager på TCP 8883, så den virker bag mobiludbyderens NAT uden en offentlig IP-adresse. Mobiludbyderen må ikke blokere port 8883.
+
+### Har jeg brug for VPN’en? {#do-i-need-the-vpn}
+
+Kun for at sende video og telemetri fra droner til jordstationer gennem Fleet Manager. Kortet, telemetrien, kommandoerne, missionerne, terminalen og fjernadgang til UAVcast-Pro virker alle uden den. Se [Netværk og VPN](./network/index.mdx).
+
+### Kan én jordstation modtage flere droner? {#can-one-ground-station-receive-several-drones}
+
+Ja. Hver [stream-binding](./network/stream-bindings.mdx) får sit eget sæt porte på jordstationen, med plads til et andet kamera og lyd. Den første drone bruger 5600 / 14550.
+
+### Kan jeg blive ved med at bruge mit eget ZeroTier- eller Tailscale-netværk? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+
+Ja, hvis du ikke har brug for Fleet Managers stream-bindinger. Du kan fravælge VPN ved parringen. Hvis du accepterer, flyttes en drone, der allerede er på et Tailscale-netværk, over til din organisations netværk. En drone på ZeroTier beholder sit ZeroTier-netværk og tilslutter sig organisationens netværk sammen med det. ZeroTier forlades først, når du fjerner parringen af dronen.
+
+### Virker det med ArduPilot og PX4? {#does-it-work-with-ardupilot-and-px4}
+
+Fleet Manager virker med enhver MAVLink-flycontroller, som UAVcast-Pro kan tale med, ArduPilot eller PX4. Kortet i realtid, telemetri, status, terminalen og stream-bindinger er de samme. Flyvetilstandsstyringen bruger ArduPilots tilstande for Copter, Plane, Rover og Sub, og missionskommandolisten følger ArduPilots navngivning. På PX4 skal du derfor skifte tilstande og planlægge missioner i din jordstation.
+
+### Kan jeg flyve en drone alene fra Fleet Manager? {#can-i-fly-a-drone-from-fleet-manager-alone}
+
+Fleet Manager kan skifte tilstand, armere og starte, sætte på pause og stoppe missioner. Det er ikke lavet til manuel styring med styrepinde. Hold altid en pilot med en jordstation eller en RC-sender i kontrol, og følg de lokale regler.
+
+### Hvor længe gemmes flyvehistorikken? {#how-long-is-flight-history-kept}
+
+Op til 1 år som standard. Ejere og administratorer kan forkorte den til 7, 14, 30, 60 eller 90 dage eller 6 måneder. Se [Flyvehistorik](./map/flight-history.mdx#how-long-history-is-kept).
+
+### Kan jeg eksportere flyvelogs? {#can-i-export-flight-logs}
+
+Ikke i dag. Fleet Manager afspiller flyvninger på kortet, men den eksporterer ikke filer og gemmer ikke `.tlog`, DataFlash eller video.
+
+### Sender Fleet Manager alarmer på e-mail? {#does-fleet-manager-send-alerts-by-email}
+
+Ikke endnu. Status vises live på kortet, i flådelisten og på UAV-siderne. Se [Statusindikatorer og notifikationer](./alerts-and-status.mdx).
+
+### Hvad sker der, når en drone mister forbindelsen? {#what-happens-when-a-drone-loses-its-connection}
+
+Efter 20 sekunder uden data vises den som **OFFLINE**, og den forbinder sig selv igen, når forbindelsen er tilbage. Flycontrollerens egne failsafes bestemmer, hvad flyet gør. Fleet Manager sender ingen kommando ved tab af forbindelse.
+
+### Hvordan flytter jeg en drone til en anden organisation? {#how-do-i-move-a-drone-to-another-organization}
+
+Fjern den fra den nuværende organisation (det sletter dens historik dér), og par den derefter ind i den nye. Se [Fjern eller overfør en drone](./fleet/remove-or-transfer.mdx).
+
+### Jeg har købt licenser med en anden e-mail. Hvad nu? {#i-bought-licenses-with-a-different-email-what-now}
+
+Inviter den e-mail til organisationen, eller bed support om at tilføje den som ekstra licens-e-mail på din konto. Se [Licenser købt med en anden e-mail](./licenses.mdx#licenses-bought-with-another-email).
+
+### Findes der en mobilapp? {#is-there-a-mobile-app}
+
+Der findes en telefonvenlig [letvisning](./lite-view.mdx) i browseren.
+
+### Er mine data sikre? {#is-my-data-safe}
+
+Hver drone har sit eget TLS-klientcertifikat, hver organisation har sit eget krypterede VPN, og roller håndhæves på serveren. Se [Sikkerhed og privatliv](./security.mdx).

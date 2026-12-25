@@ -1,0 +1,45 @@
+---
+title: "Lista flotei: gestionarea mai multor drone dintr-un singur loc"
+description: "Pagina Flotă listează toate dronele din organizația dumneavoastră, cu starea în timp real, bateria și ultima activitate. De aici asociați drone și deschideți comenzile."
+sidebar_position: 1
+---
+
+# Flotă
+
+**Flotă** (în bara laterală **Gestionarea flotei → Flotă**) listează toate dronele din organizația selectată. Se actualizează în timp real, așa că o puteți lăsa deschisă pe un ecran mare, lângă [harta](../map/index.mdx).
+
+<Screenshot id="fleet-manager/fleet" alt="Pagina Flotă cu o grilă de carduri pentru drone, cu starea ONLINE și OFFLINE, bateria și ultima activitate" caption="Pagina Flotă cu 46 de drone: carduri ONLINE cu nivelul bateriei și carduri OFFLINE estompate, cu orele «Ultima activitate»." />
+
+## Carduri pentru drone {#uav-cards}
+
+Antetul afișează **Drone (n)**. Fiecare card arată:
+
+- **Nume** și o insignă de stare: **ONLINE**, **OFFLINE** sau **ASOCIERE**.
+- **Baterie** în procente. Devine galbenă sub 50 % și roșie sub 20 %.
+- **Ultima activitate**, sub formă de timp relativ. Cardurile offline sunt estompate.
+- **Reasociere necesară**, când drona trebuie asociată din nou (vezi [Reasocierea unei drone](./remove-or-transfer.mdx#re-pair-a-drone)).
+
+O dronă este considerată offline după **20 de secunde** fără niciun mesaj de la UAVcast-Pro, care trimite un heartbeat la fiecare 5 secunde.
+
+Fiecare card are două butoane:
+
+- **Operațiuni** deschide [panoul de control](./remote-control.mdx): moduri de zbor, armare și dezarmare, misiuni.
+- **Detalii** deschide [pagina dronei](./uav-details.mdx): telemetrie în timp real, terminal, jurnale, acțiuni de sistem, redenumire și eliminare.
+
+## Butoanele paginii {#buttons-on-the-page}
+
+- **Asociază dispozitiv** pornește [asistentul de asociere](../pair-uav.mdx). Doar proprietarii și administratorii.
+- **Reîncarcă** reîncarcă lista.
+- **Aveți nevoie de mai multe dispozitive?** → **Vezi planurile** deschide magazinul UAVmatrix, unde cumpărați mai multe licențe UAVcast-Pro. Vezi [Licențele](../licenses.mdx).
+
+## Bannerul de reasociere {#re-pair-banner}
+
+Când una sau mai multe drone folosesc un certificat de conexiune mai vechi, în partea de sus apare un banner cu textul **n drone trebuie reasociate**. Reasociați fiecare dronă din listă o singură dată; își păstrează numele și istoricul. Vezi [Reasocierea unei drone](./remove-or-transfer.mdx#re-pair-a-drone).
+
+<Screenshot id="fleet-manager/fleet--repair-required" alt="Pagina Flotă cu bannerul de reasociere și insignele Reasociere necesară pe două carduri" caption="Pagina Flotă cu bannerul „2 drone trebuie reasociate” și insigna Reasociere necesară pe cele două carduri afectate." />
+
+## Sfaturi pentru flote mari {#tips-for-large-fleets}
+
+- **Denumiți dronele pentru hartă.** Numele apar pe etichetele de pe hartă și în listele de atribuiri. Un număr de înmatriculare sau un rol („Inspecție-07”) este mai util decât numele de gazdă implicit. Redenumiți-le din pagina dronei.
+- **Dați fiecărei drone propria culoare.** Fleet Manager atribuie automat culori dintr-o paletă de 24 de culori. Setați o culoare fixă din panoul de control (**Schimbă culoarea pe hartă**) pentru dronele pe care echipa trebuie să le recunoască dintr-o privire.
+- **Folosiți organizații ca să separați clienții.** Fiecare dronă aparține unei singure organizații. Dacă lucrați pentru mai mulți clienți, care trebuie să vadă doar dronele proprii, creați câte o organizație pentru fiecare.

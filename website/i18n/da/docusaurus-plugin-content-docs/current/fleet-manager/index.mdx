@@ -1,0 +1,60 @@
+---
+title: "Fleet Manager: software til droneflåder"
+description: "UAVmatrix Fleet Manager samler alle UAVcast-Pro-droner på ét live kort med fjernstyring, missioner, VPN-streaming til jordstationer og teamroller."
+sidebar_position: 1
+---
+
+# Fleet Manager
+
+UAVmatrix Fleet Manager er en webapp på [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com), som du bruger til at styre mange droner fra ét sted. Enhver drone med UAVcast-Pro kan parres med din organisation. Derefter kan du se den på et live kort, åbne dens terminal, sende kommandoer, uploade missioner og sende dens video og telemetri til de jordstationer, dine piloter bruger.
+
+<Screenshot id="fleet-manager/dashboard" alt="Fleet Manager-dashboard med statistikkort, UAV-statusliste og seneste aktivitet" caption="Dashboard: statistikkort, listen UAV-status og Seneste aktivitet fra flere teammedlemmer." />
+
+## Hvad du kan gøre med den {#what-you-can-do-with-it}
+
+<CardGrid>
+  <Card href="/fleet-manager/pair-uav/" title="Tilføj din første drone" description="Par en UAVcast-Pro-drone med en 8-cifret kode på cirka to minutter." />
+  <Card href="/fleet-manager/map/" title="Følg flåden live" description="Alle droner på ét kort med statusringe, et 5-minutters spor og følgetilstand." />
+  <Card href="/fleet-manager/fleet/remote-control/" title="Styr droner på afstand" description="Flyvetilstande, armering og afarmering, missioner og kalibrering før flyvning fra browseren." />
+  <Card href="/fleet-manager/network/stream-bindings/" title="Stream til jordstationer" description="Send video og MAVLink fra mange droner til QGroundControl eller Mission Planner over VPN." />
+  <Card href="/fleet-manager/team/" title="Inviter dit team" description="Rollerne Ejer, Admin og Læser pr. organisation." />
+  <Card href="/fleet-manager/missions/" title="Planlæg missioner" description="Tegn waypoints, gem missioner for organisationen, og upload dem til en vilkårlig drone." />
+</CardGrid>
+
+## Sådan hænger det sammen {#how-it-fits-together}
+
+Fleet Manager taler aldrig direkte med flycontrolleren. Det gør UAVcast-Pro på dronens companion-computer, og den holder én krypteret forbindelse til Fleet Manager:
+
+1. **Parring.** UAVcast-Pro beder Fleet Manager om en parringskode. Du indtaster koden i Fleet Manager. Derefter giver Fleet Manager dronen sit eget klientcertifikat.
+2. **Styrekanal.** Dronen forbinder sig til Fleet Managers MQTT-broker over TLS på port **8883**, godkendt med det certifikat. Telemetri, heartbeats, kommandoer, terminalsessioner og fjernadgang til UAVcast-Pros webgrænseflade kører alle over denne forbindelse. Den virker gennem NAT og mobilnetværk, fordi dronen altid forbinder sig udad.
+3. **Datakanal (valgfri).** Video og MAVLink til en jordstation går peer-to-peer over din organisations private VPN, et WireGuard-netværk, som Fleet Manager kører. Uden VPN viser og styrer Fleet Manager stadig dronen, men den sender ikke streams videre.
+
+## Begreber {#concepts}
+
+| Begreb | Hvad det betyder i Fleet Manager |
+|---|---|
+| **Organisation** | Din virksomhed eller dit team. Droner, missioner, VPN-netværket og medlemmer hører alle til én organisation. Hver bruger kan eje én organisation og være medlem af et vilkårligt antal andre. |
+| **UAV** | En drone (eller rover, båd eller andet køretøj) med UAVcast-Pro, parret til én organisation ad gangen. Fleet Manager identificerer den med et enheds-ID, som UAVcast-Pro udleder af companion-computerens CPU-serienummer og bootdisken. Derfor beholder den sin identitet ved genstart og netværksskift. |
+| **Parring** | Kobling af en UAV til en organisation med en 8-cifret kode, som UAVcast-Pro viser. Koden er gyldig i 5 minutter. |
+| **Jordstation (GCS)** | En laptop eller pc med QGroundControl, Mission Planner eller lignende, tilsluttet din organisations VPN, så den kan modtage streams. |
+| **Stream-binding** | En regel, der siger „send denne UAV’s video og telemetri til den jordstation“. Hver binding får sine egne UDP-porte, så én jordstation kan modtage mange droner på samme tid. |
+| **Roller** | **Ejer**, **Admin** eller **Læser**, sat pr. organisation. Læsere kan se. Admins og ejeren kan parre, styre og konfigurere. Se [Roller og rettigheder](./team/roles-and-permissions.mdx). |
+| **Licenser og pladser** | Hver parret UAV kræver en aktiv UAVcast-Pro-licens, der ejes af et medlem af organisationen. Teammedlemmer bruger ikke pladser. Se [Licenser](./licenses.mdx). |
+| **Status og alarmer** | Online-, offline-, ingen MAVLink- og GPS-advarsler på kortet og i flådelisten, plus systemmeddelelser. Se [Statusindikatorer og notifikationer](./alerts-and-status.mdx). |
+
+## Hvad du skal bruge {#what-you-need}
+
+Fleet Manager er inkluderet i din UAVcast-Pro-licens: intet særskilt abonnement og ingen ekstra pladser.
+
+<BuyLicense variant="fleet" />
+
+- En UAVmatrix-konto (den samme, som du bruger på [uavmatrix.com](https://uavmatrix.com) til at købe licenser).
+- Mindst én companion-computer med UAVcast-Pro installeret og licensen aktiveret. Se [Installation](../get-started/installation.mdx) og [Aktivér din licens](../get-started/license-activation.mdx).
+- Internet på dronen med udgående HTTPS (443) og TCP **8883** åben.
+
+## Kom i gang {#start-here}
+
+1. [Opsæt din organisation](./set-up-organization.mdx)
+2. [Tilføj din første drone](./pair-uav.mdx)
+3. [Forbind en jordstation](./connect-gcs.mdx)
+4. [Inviter dit team](./team/index.mdx)

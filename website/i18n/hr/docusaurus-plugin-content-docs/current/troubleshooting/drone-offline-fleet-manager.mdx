@@ -1,0 +1,57 @@
+---
+title: "Dron je izvan mreže u Fleet Manageru"
+sidebar_label: "Dron izvan mreže"
+description: "Upareni UAV pokazuje Izvan mreže ili Potrebno ponovno uparivanje u Fleet Manageru? Provjerite internet drona, izlazni port 8883, Upravljanje flotom u UAVcast-Pro i licencu."
+sidebar_position: 14
+---
+
+# Dron je izvan mreže u Fleet Manageru
+
+UAV je uparen, ali ga Fleet Manager prikazuje kao **Izvan mreže** (sivo na karti flote), njegova telemetrija je zamrznuta ili ima oznaku **Potrebno ponovno uparivanje**.
+
+Fleet Manager označava UAV izvan mreže kad 20 sekundi ne čuje ništa od njega. Dron komunicira s Fleet Managerom preko šifrirane MQTT veze, na vlastitoj internetskoj vezi.
+
+<SymptomTable rows={[
+  {symptom: 'Izvan mreže, a UAVcast-Pro u Upravljanju flotom javlja Odspojeno', cause: 'Dron nema interneta ili je port 8883 blokiran', start: '#check-1'},
+  {symptom: 'Oznaka Potrebno ponovno uparivanje ili poruka da UAV treba ponovno upariti', cause: 'Dron ima stari certifikat', start: '#check-2'},
+  {symptom: 'Izvan mreže odmah nakon ponovne instalacije ili resetiranja UAVcast-Pro', cause: 'Uparivanje je uklonjeno na dronu', start: '#check-3'},
+  {symptom: 'Na mreži, ali nema položaja ni baterije', cause: 'Kontroler leta nije spojen na UAVcast-Pro', start: '#check-4'},
+]} />
+
+## Provjera 1: Veza drona s Fleet Managerom {/* #check-1 */}
+
+<Steps>
+
+1. Otvorite UAVcast-Pro na dronu i idite na **Upravljanje flotom**. **Veza s flotom** pokazuje **Povezano** ili **Odspojeno**, te **Zadnje povezivanje**.
+2. Ako je **Odspojeno**, provjerite ima li dron internet: redak **Mobilna mreža** na nadzornoj ploči ili `curl -I https://fleet-manager.uavmatrix.com` na uređaju. Prvo popravite vezu pomoću [Modem spojen, bez interneta](./modem-no-internet.mdx).
+3. Dron mora moći otvoriti **izlaznu TCP vezu na portu 8883** (MQTT preko TLS-a). Neke tvrtkine mreže, javni Wi-Fi i neki IoT SIM paketi dopuštaju samo web portove. Probajte drugu mrežu ili zamolite operatera da otvori 8883.
+4. Provjerite datum i vrijeme na uređaju naredbom `date`. Veza koristi certifikate, a oni ne uspijevaju na uređaju s pogrešnim satom.
+5. Provjerite je li licenca na dronu još aktivna (**Aplikacija → Upravljanje licencama**).
+
+</Steps>
+
+## Provjera 2: Potrebno ponovno uparivanje {/* #check-2 */}
+
+Fleet Manager je promijenio način na koji se dronovi povezuju, pa UAV-ovi upareni prije te promjene moraju se još jednom upariti. Ništa se ne gubi: UAV zadržava naziv i povijest, a u Fleet Manageru ga ne morate uklanjati.
+
+<Steps>
+
+1. U UAVcast-Pro na dronu otvorite **Upravljanje flotom** i pritisnite **Prekini vezu s flotom**, pa potvrdite.
+2. Pritisnite **Povežite se s Fleet Managerom**. Pojavit će se 8-znamenkasti **Kod za uparivanje** s odbrojavanjem.
+3. U Fleet Manageru idite na **Flota → Upari uređaj**, odaberite organizaciju i unesite kod.
+
+</Steps>
+
+## Provjera 3: Dron je izgubio uparivanje {/* #check-3 */}
+
+Ponovna instalacija s resetiranjem baze podataka, **Resetiraj bazu podataka** ili **Prekini vezu s flotom** uklanja uparivanje na dronu, pa dron prestaje javljati podatke. Upari ga ponovno kao u provjeri 2. Uparivanje u istu organizaciju koristi postojeći unos UAV-a.
+
+## Provjera 4: Na mreži, ali bez telemetrije {/* #check-4 */}
+
+Položaj, baterija i način leta dolaze s kontrolera leta. Ako je UAV na mreži, ali su ta polja prazna, UAVcast-Pro ne čuje kontroler leta: pogledajte [Nema MAVLink heartbeata](./no-mavlink-heartbeat.mdx).
+
+## Još uvijek izvan mreže? {#still-offline}
+
+[Preuzmite zapise](./collect-logs.mdx) s drona s odabranim **Svi zapisi** i pošaljite ih na **support@uavmatrix.com** s nazivom UAV-a i organizacijom. Više problema s Fleet Managerom obrađeno je u [Rješavanje problema u Fleet Manageru](../fleet-manager/troubleshooting.mdx).
+
+Povezano: [Uparivanje Fleet Managera u UAVcast-Pro](../uavcast-pro/fleet-pairing.mdx)

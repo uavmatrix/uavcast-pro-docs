@@ -1,0 +1,128 @@
+---
+title: "MavCraft GCS appinställningar: språk, enheter, uppdateringar, loggar och diagnostik"
+description: "Ändra MavCraft GCS-tema, språk och enheter, styr tillägg och uppdateringar, hitta och spela upp flyggloggar och skicka diagnostik till supporten."
+sidebar_position: 9
+sidebar_label: "App, loggar och hjälp"
+---
+
+# App, loggar och hjälp
+
+De här sidopanelerna finns i **vänster list**. De handlar om MavCraft i sig, inte om en enskild farkost.
+
+## Utseende {#appearance}
+
+<Showcase image="/img/mavcraft/settings/app-appearance.webp" alt="Avsnittet Utseende: tema Mörkt eller Ljust, gränssnittsstorlek från 80 till 150, språk och Startskärm på">
+
+- **Tema:** mörkt, eller ljust för starkt dagsljus.
+- **Gränssnittsstorlek:** gör allt större eller mindre. **Ctrl +**, **Ctrl −** och **Ctrl 0** gör samma sak.
+- **Språk:** MavCraft talar 36 språk. Ändringen sker direkt.
+- **Startskärm:** visas i Flyg när ingen drönare är ansluten, med dina drönare och det du arbetade med senast.
+
+</Showcase>
+
+## Enheter {#units}
+
+<Showcase image="/img/mavcraft/settings/app-units.webp" alt="Avsnittet Enheter: systemen Metriskt, Imperiskt och Flyg, och ett val för avstånd, höjd, hastighet, stigningshastighet och temperatur" reverse>
+
+Välj ett **System**, eller ställ in varje enhet själv. **Flyg** använder fot för höjd, knop och fot per minut, och meter för avstånd.
+
+Enheterna ändrar bara det du ser. Parametrar på farkosten behåller sina egna enheter.
+
+</Showcase>
+
+## Tillägg {#plugins}
+
+<Showcase image="/img/mavcraft/settings/app-plugins.webp" alt="Avsnittet Tillägg: Alla tillägg av, inställd på Av, och en knapp Öppna Tillägg">
+
+**Alla tillägg av** stoppar alla tillägg på en gång. Använd den för att se om ett tillägg orsakar ett problem. **Öppna Tillägg** visar listan över tillägg du kan installera. Se [Tillägg](../plugins/index.mdx).
+
+</Showcase>
+
+### Gränser för flygande tillägg {#plugin-limits}
+
+<Showcase image="/img/mavcraft/settings/app-limits.webp" alt="Avsnittet Gränser för flygande tillägg: högsta höjd 120 m, längsta avstånd från hem 500 m, högsta hastighet 15 m/s, lägsta batteri 25 %, största lutning 60° och längsta jobb 30 minuter" reverse>
+
+Inget tillägg som flyger en drönare kan gå utanför dessa gränser, och det gäller även AI-agenter. Du väljer också, per drönare och per tillägg, om det över huvud taget får flyga. Se [Agentstyrning](../plugins/agent-control.mdx).
+
+</Showcase>
+
+## Uppdateringar {#updates}
+
+- **Sök efter uppdateringar** letar efter en ny version när appen startar och med några timmars mellanrum. Inget hämtas eller installeras förrän du väljer det.
+- **Kanal:** **Stabil** är för alla. **Beta** får nya funktioner tidigare.
+- **Sök nu** letar direkt.
+
+En uppdatering installeras aldrig medan en farkost är armerad.
+
+## Öppna filer {#open-files}
+
+MavCraft öppnar telemetriloggar (`.tlog`), flyggloggar (`.bin`, `.ulg`) och uppdrag (`.plan`, `.waypoints`) när du dubbelklickar på dem. Så här gör du MavCraft till standardprogram:
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+Högerklicka på en logg och välj **Öppna med › Välj en annan app**. Välj MavCraft GCS och bocka i **Alltid**.
+
+</TabItem>
+<TabItem value="mac" label="macOS">
+
+Markera en logg i Finder och tryck på **⌘I**. Välj MavCraft GCS under **Öppna med** och klicka sedan på **Ändra alla**.
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+Högerklicka på en logg och välj **Öppna med**. Välj MavCraft GCS och ange det som standard. Det kräver paketet `.deb` eller `.rpm`.
+
+</TabItem>
+</Tabs>
+
+## Loggar {#logs}
+
+Sidopanelen **Loggar** spelar in varje flygning och spelar upp den igen.
+
+### Inspelning {#recording}
+
+<Showcase image="/img/mavcraft/settings/logs-recording.webp" alt="Avsnittet Inspelning: telemetrilogg Alltid, mappen, spara logg efter varje flygning på, radera gamla loggar Aldrig och spara CSV-logg av">
+
+- **Telemetrilogg:** **Alltid** spelar in allt från den stund du ansluter. **Bara när armerad** behåller bara sessioner där farkosten var armerad.
+- **Mapp:** där loggarna sparas. Mappikonen öppnar den.
+- **Spara logg efter varje flygning:** gör en fil per flygning.
+- **Radera gamla loggar:** tar bort telemetriloggar som är äldre än detta. Loggar som hämtats från farkosten behålls.
+- **Spara CSV-logg:** skriver också en fil som du kan öppna i ett kalkylblad.
+- **Lägg till bokmärke:** markerar det här ögonblicket i loggen. Tryck på **B** i flygning.
+
+</Showcase>
+
+### Operatörslogg {#operator-log}
+
+<Showcase image="/img/mavcraft/settings/logs-operator.webp" alt="Avsnittet Operatörslogg, fortfarande tomt: kommandon, lägesändringar, parameterskrivningar och bokmärken visas här" reverse>
+
+En lista över vad du gjorde: kommandon, lägesändringar, ändrade parametrar och bokmärken, med tiden och farkostens svar.
+
+</Showcase>
+
+### Loggfiler {#log-files}
+
+<Showcase image="/img/mavcraft/settings/logs-files.webp" alt="Avsnittet Loggar med knappen Öppna en logg för att spela upp">
+
+Dina loggar, nyast först. **Spela upp** spelar upp flygningen igen på kartan och HUD:en. **Exportera** sparar den som CSV, KML för Google Earth eller GPX.
+
+</Showcase>
+
+## Hjälp {#help}
+
+Sidopanelen **Hjälp** har versionsnumret, länkar och kortkommandon, och hjälper dig när något är fel.
+
+### Diagnostik {#diagnostics}
+
+<Showcase image="/img/mavcraft/settings/help-diagnostics.webp" alt="Avsnittet Diagnostik: Ladda ner diagnostik, Kopiera diagnostik, Öppna sidan med ärenden, detaljerad loggning av och applogg med en knapp Visa" reverse>
+
+Om något inte fungerar:
+
+1. Slå på **Detaljerad loggning**.
+2. Låt problemet uppstå igen.
+3. Klicka på **Ladda ner diagnostik** och skicka filen till supporten, eller bifoga den i ett ärende på GitHub.
+
+Nycklar, token och lösenord tas bort från filen. Ingenting skickas av sig självt. Bocka i **Ta med den senaste flygloggen** bara om du vill dela var du flög.
+
+</Showcase>

@@ -1,0 +1,194 @@
+---
+title: "Agentensteuerung in MavCraft GCS: KI-Agenten Simulatoren über MCP fliegen lassen, jeder Befehl wird geprüft"
+description: "So funktioniert die Agentensteuerung in MavCraft GCS: das Agent-MCP-Plugin, ein lokaler MCP-Server für Claude Code, Claude Desktop und andere KI-Agenten, die Konfiguration von Claude Desktop, die HTTP-Option mit Bearer-Token, typisierte Aktionen statt roher MAVLink-Nachrichten, die Befehlsschranke, Pläne mit Verträgen, Freigaben und warum in dieser Alpha nur Simulatoren gesteuert werden können."
+sidebar_position: 2
+sidebar_label: "Agentensteuerung (MCP)"
+---
+
+# Agentensteuerung (MCP)
+
+Mit der Agentensteuerung kann ein KI-Agent auf Ihrem Computer, zum Beispiel **Claude Code** oder **Claude Desktop**, Ihre Fahrzeuge sehen und über MavCraft GCS fliegen lassen. Sie spricht das **Model Context Protocol (MCP)**, daher kann jeder MCP-Client sie nutzen.
+
+Die Agentensteuerung wird vom Plugin **Agent MCP** (`com.uavmatrix.agent-mcp`) bereitgestellt, einer offiziellen Erweiterung im Bereich **Von UAVmatrix** auf der Seite [Erweiterungen](./index.mdx). Es ist eine Erweiterung mit Vollzugriff: ein kleines Programm, das neben MavCraft läuft, MCP auf diesem Computer bereitstellt und MavCraft nur über die Host-API erreicht. Jeder Flugbefehl, den es weitergibt, durchläuft dieselbe Befehlsschranke und denselben Supervisor wie bei jeder anderen fliegenden Erweiterung. Wenn Sie es entfernen oder ausschalten, stoppen sein Server und alle Aufträge, die es gestartet hat. Es trägt das rote Kennzeichen **Steuert die Drohne**; siehe [Steuert die Drohne](./index.mdx#flies-the-drone).
+
+In dieser Alpha kann es nur **Simulatoren** steuern (den eingebauten Simulator, ArduPilot SITL, PX4 SITL mit SIH oder Gazebo). PX4 zählt nur dann als Simulator, wenn seine Simulation eingeschaltet ist, nicht weil eine Platine den Simulator eingebaut hat. Ein echtes Fahrzeug wird abgelehnt, egal was Sie erlauben.
+
+:::info Früher war es eingebaut
+Frühere Versionen von MavCraft hatten die Agent MCP eingebaut, mit ihren Einstellungen unter **App** › **Agentensteuerung (MCP)**. Jetzt ist sie ein Plugin aus dem Verzeichnis. Beim ersten Start der neuen Version sagt MavCraft einmal, wohin sie gewandert ist. Ihre Grenzwerte bleiben erhalten, und zwar unter **App** › **Erweiterungen** › **Grenzen für fliegende Erweiterungen**. Der alte Port, die Standardstufe und die Stufen je Fahrzeug werden nicht übernommen: Stellen Sie den Port auf der Seite des Plugins ein und erlauben Sie jede Drohne erneut unter **Flugzugriff**. Clients, die mit `mavcraft --mcp-stdio` oder dem alten Token eingerichtet wurden, müssen mit den Kopierschaltflächen auf der Seite des Plugins neu eingerichtet werden.
+:::
+
+:::tip Der Agent sendet nie MAVLink
+Ein Agent kann nur typisierte Aktionen anfordern: starten, zu einem Punkt fliegen, die Höhe ändern, kreisen, halten, nach Hause zurückkehren, landen, die Mission starten, pausieren oder fortsetzen, die Geschwindigkeit ändern, unscharf schalten. Er kann keine MAVLink-Nachricht senden, keinen Flugmodus wählen und keinen Parameter schreiben, und die Host-API hat dafür ebenfalls keine Möglichkeit. MavCraft entscheidet, was jede Aktion auf jedem Fahrzeug bedeutet, prüft sie vorher und überwacht sie während der Ausführung.
+:::
+
+Das ist getrennt vom [KI-Assistenten](../ai-assistant.mdx), der ein Fahrzeug nie steuert.
+
+## Auf einen Blick {#at-a-glance}
+
+| | |
+| --- | --- |
+| **Plugin-ID** | `com.uavmatrix.agent-mcp` |
+| **Bereich** | **Von UAVmatrix**. Aus dem Quellcode gebaut und vom Erweiterungsregister signiert. |
+| **Steuert die Drohne** | Ja. Es hat `flight.command`, daher trägt es das rote Kennzeichen. |
+| **Berechtigungen** | `system.full`, `telemetry.read`, `flight.command`, `local.server` |
+| **Fahrzeuge** | Copter, Flugzeug, VTOL, Rover und Boot, wie das Manifest angibt. In dieser Alpha nur Simulatoren. |
+| **Installation** | **Erweiterungen** › **Von UAVmatrix** › **Agent MCP** › **Installieren**, dann jede Drohne unter **Flugzugriff** erlauben |
+| **Quelle** | [`plugins/com.uavmatrix.agent-mcp`](https://github.com/uavmatrix/mavcraft-plugins/tree/main/plugins/com.uavmatrix.agent-mcp) im Erweiterungsregister |
+
+Das Manifest beginnt so:
+
+```toml
+id = "com.uavmatrix.agent-mcp"
+name = "Agent MCP"
+version = "0.2.0"
+kind = "native"
+license = "GPL-3.0-or-later"
+category = "ai"
+permissions = ["system.full", "telemetry.read", "flight.command", "local.server"]
+vehicles = ["copter", "plane", "vtol", "rover", "boat"]
+firmware = ["ardupilot", "px4"]
+```
+
+`system.full` bedeutet, dass sein Programm mit den Rechten Ihres Benutzerkontos läuft. Deshalb ist es Open Source und wird vom Register gebaut statt hochgeladen. Siehe [Erweiterungen mit Vollzugriff](/mavcraft/plugins/developers/full-access.mdx).
+
+## Wie alles zusammenhängt {#how-it-fits-together}
+
+![Diagramm der Agentensteuerung: KI-Agenten verbinden sich mit dem Server des Agent-MCP-Plugins auf diesem Computer, der Anfragen über die Befehlsschranke, den Supervisor und den MavCraft-Kern an simulierte Drohnen weitergibt. Telemetrie kommt über den Supervisor zurück, und Ereignisse gehen an die Agenten zurück.](/img/mavcraft/agent/architecture.svg)
+
+*Agenten erreichen MavCraft nur über den MCP-Server des Plugins auf diesem Computer, und das Plugin erreicht MavCraft nur über die Host-API. Befehle gehen über die Schranke, den Supervisor und den Kern zu den Simulatoren. Telemetrie kommt 20 Mal pro Sekunde zum Supervisor zurück. Ereignisse und Ergebnisse gehen an den Agenten zurück, der sie mit `job_status` liest.*
+
+## Einschalten {#turn-it-on}
+
+1. Öffnen Sie **Erweiterungen** in der linken Leiste, wählen Sie **Agent MCP** unter **Von UAVmatrix** und klicken Sie auf **Installieren**. Stimmen Sie seinen Berechtigungen zu und setzen Sie das Häkchen bei **Steuert die Drohne**.
+2. Legen Sie auf der Seite des Plugins unter **Flugzugriff** für jede Drohne fest, was das Plugin darf: **Nein (nur sehen)**, **Bei jedem Auftrag fragen** (jeder Auftrag wartet, bis Sie auf **Freigeben** drücken) oder **Ohne zu fragen**, und **Wie lange**: **Diese Sitzung** oder **Immer**. Echte Drohnen werden in dieser Version als abgelehnt angezeigt. Stoppen, Rückkehr nach Hause und Landen warten nie auf eine Freigabe.
+3. Die Seite zeigt **MCP-Server auf http://127.0.0.1:8749/mcp**. Der Server ist nur von diesem Computer aus erreichbar. Um einen anderen Port zu verwenden, ändern Sie **Port** in den Einstellungen des Plugins auf derselben Seite.
+4. Legen Sie Ihre Grenzwerte unter **App** › **Erweiterungen** › **Grenzen für fliegende Erweiterungen** fest: höchste Höhe über Home, größte Entfernung von Home, höchste Geschwindigkeit, niedrigster Akkustand, größte Neigung und längster Auftrag. Sie gelten für jede fliegende Erweiterung. Ein Plan kann sie nur enger machen, nie lockerer.
+
+## Claude Code oder Claude Desktop verbinden (stdio) {#connect-claude-code-or-claude-desktop-stdio}
+
+Clients, die einen Prozess starten, nutzen die stdio-Brücke des Plugins. Die Brücke leitet jede Anfrage an den laufenden Server des Plugins weiter. Starten Sie deshalb **zuerst MavCraft**, mit eingeschaltetem Plugin.
+
+- **Claude Code**: Klicken Sie auf der Seite des Plugins auf **Claude-Code-Befehl** und fügen Sie ihn in ein Terminal ein. Er führt `claude mcp add mavcraft -- "<plugin program>" --stdio --data "<plugin data folder>"` aus.
+- **Claude Desktop** und andere stdio-Clients: Klicken Sie auf **Client-Konfiguration (stdio)** und fügen Sie sie in die Konfiguration des Clients ein (für Claude Desktop `claude_desktop_config.json`). Sie hat diese Form, mit den genauen Pfaden:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "command": "<plugin data folder>/bin/agent-mcp",
+      "args": ["--stdio", "--data", "<plugin data folder>"]
+    }
+  }
+}
+```
+
+Das Programm kopiert sich selbst in seinen Datenordner, daher bleibt dieser Pfad bei Updates des Plugins gleich. Der Datenordner des Plugins ist `plugins/data/com.uavmatrix.agent-mcp` im App-Datenordner von MavCraft (unter Windows unter `%APPDATA%\com.uavmatrix.oxide\`). Starten Sie den Client neu, nachdem Sie seine Konfiguration geändert haben.
+
+## Einen HTTP-Client verbinden {#connect-an-http-client}
+
+Clients, die sich mit einer URL verbinden, nutzen die HTTP-Option. Der Server hört auf `http://127.0.0.1:8749/mcp` (oder dem Port, den Sie eingestellt haben), und jede Anfrage muss das Bearer-Token mitschicken.
+
+1. Öffnen Sie die Seite des Agent-MCP-Plugins, während das Plugin eingeschaltet ist.
+2. Klicken Sie auf **Client-Konfiguration (HTTP)**. Es kopiert einen JSON-Block mit der URL und dem Token. Das Token wird auf der Seite nie angezeigt, kopieren Sie es also direkt in Ihren Client.
+3. Fügen Sie ihn in die MCP-Einstellungen des Clients ein. Er hat diese Form, mit Ihrem Token anstelle des Platzhalters:
+
+```json
+{
+  "mcpServers": {
+    "mavcraft": {
+      "type": "http",
+      "url": "http://127.0.0.1:8749/mcp",
+      "headers": {
+        "Authorization": "Bearer <token from Client config (HTTP)>"
+      }
+    }
+  }
+}
+```
+
+Das Token wird beim ersten Start des Plugins erzeugt und zusammen mit dem Port in `server.json` im Datenordner des Plugins gespeichert, das nur Ihr Benutzer lesen kann. Für ein neues Token schalten Sie das Plugin aus, löschen `server.json` und schalten es wieder ein. Der Server akzeptiert dann nur noch das neue Token, aktualisieren Sie also jeden Client.
+
+Halten Sie das Token geheim. Wer es hat und `127.0.0.1` von diesem Computer aus erreichen kann, darf die Aktionen anfordern, die Sie unter Flugzugriff erlaubt haben.
+
+Fragen Sie den Agenten nach dem Verbinden zum Beispiel: „Auf 20 m steigen, 50 m nach Osten fliegen, eine Minute lang mit 30 m Radius um den Turm kreisen und dann nach Hause zurückkehren.“
+
+## Sicherheitsmodell {#security-model}
+
+Sechs Schichten stehen zwischen einem Agenten und einem Fahrzeug. Jede prüft für sich, und ein Fehler in einer beliebigen Schicht stoppt die Aktion.
+
+![Sechs ineinander liegende Schichten, von außen nach innen: der nicht vertrauenswürdige KI-Agent, nur lokaler Zugriff, die Befehlsschranke (sie prüft die Stufe jedes Fahrzeugs), der Supervisor, die Befehlssicherheit und Signierung von MavCraft und im Zentrum der Autopilot mit seinem eigenen Geofence, seinen Failsafes und den Prüfungen vor dem Scharfschalten.](/img/mavcraft/agent/security-layers.svg)
+
+*Die äußeren Schichten sind am wenigsten vertrauenswürdig. Der Agent gilt als nicht vertrauenswürdig, daher hängen die inneren Schichten nicht davon ab, was er sagt. In dieser Version werden nur Simulatoren gesteuert: echte Drohnen werden abgelehnt.*
+
+- **Nur lokal.** Der Server hört auf `127.0.0.1`. Er ist von einem anderen Computer oder aus Ihrem Netzwerk nicht erreichbar.
+- **Bearer-Token.** Jede Anfrage muss `Authorization: Bearer <token>` mitschicken. Eine Anfrage ohne das richtige Token erhält `401`. Das Token wird so verglichen, dass nicht verraten wird, wie viele Zeichen übereinstimmen.
+- **Host-Prüfung.** Der `Host`-Header muss die Loopback-Adresse dieses Servers und seinen Port nennen (`127.0.0.1`, `localhost` oder `[::1]`, mit Port). Alles andere erhält `403`. Das blockiert DNS-Rebinding-Angriffe von einer Webseite.
+- **Origin-Prüfung.** Eine Anfrage ohne `Origin`-Header, etwa von einem Desktop-Client, ist erlaubt. Eine Anfrage aus einem Browser muss von einem Loopback-Ursprung kommen. Jede andere Seite erhält `403`.
+- **Nur der MCP-Pfad.** Der Server antwortet auf `/mcp` und sonst nirgends.
+- **Token-Datei.** `server.json` liegt im eigenen Datenordner des Plugins, auf Unix-artigen Systemen nur für Ihren Benutzer lesbar. Unter Windows liegt sie im Anwendungsdatenordner Ihres Benutzers.
+- **Ein- und Ausschalten.** Der Server läuft nur, solange das Agent-MCP-Plugin eingeschaltet ist. Ausschalten, Entfernen, **Alle Erweiterungen aus** oder das Schließen von MavCraft stoppt den Server und jeden laufenden Auftrag; die Fahrzeuge halten.
+- **Flugzugriff je Drohne.** Jede Drohne hat eine eigene Freigabe unter **Flugzugriff** auf der Seite des Plugins: **Nein (nur sehen)**, **Bei jedem Auftrag fragen** oder **Ohne zu fragen**, jeweils für diese Sitzung oder immer. Ohne Freigabe sieht das Plugin die Drohne, kann sie aber nicht steuern. Die Schranke liest die Freigabe, bevor sie einen Befehl für diese Drohne annimmt, und **Entziehen** stoppt deren laufenden Auftrag (die Drohne hält).
+- **Nur Simulatoren.** Ein echtes Fahrzeug wird in dieser Version abgelehnt, egal welche Stufe. Ein Fahrzeug, das noch nicht als Simulator bestätigt ist, wird ebenfalls abgelehnt.
+- **Kein roher MAVLink.** Der Server bietet nur typisierte Aktionen an. Siehe die Befehlsschranke unten.
+- **Prüfprotokoll.** Jeder ausgeführte Plan, auch abgelehnte Pläne und Einzelaktionen, jeder gesendete Befehl, jede Freigabe, jeder Abbruch und jedes Vertragsereignis sowie das Ende jedes Auftrags werden mit der ID des Plugins in `plugin-flight-audit.jsonl` im Protokollordner von MavCraft geschrieben. Reine Abfragen und Planprüfungen, die nichts ausführen, etwa das Auflisten von Fahrzeugen, das Lesen des Status eines Auftrags oder das Prüfen eines Plans, werden nicht protokolliert.
+
+**Geplant, noch nicht gebaut:** ein digitaler Zwilling, ein Fähigkeitsatlas, eine Stufe *Vorschlagen* zwischen Nur sehen und Bei jedem Auftrag fragen für jede Drohne, ein Herzschlag, der die Anwesenheit des Bedieners meldet, und das Steuern von INAV-Platinen. Keines davon gehört zu dieser Version, also auch nicht zu den Schichten oben.
+
+Bitten Sie den Agenten dann zum Beispiel: „Auf 20 m steigen, 50 m nach Osten fliegen, eine Minute lang mit 30 m Radius um den Turm kreisen und dann nach Hause zurückkehren.“
+
+## So wird ein Befehl geprüft {#how-a-command-is-checked}
+
+Jede Aktion durchläuft in dieser Reihenfolge dieselbe Befehlsschranke, bevor etwas gesendet wird:
+
+1. **Welches Fahrzeug**: Name oder ID passen genau zu einem Fahrzeug, das der Agent sehen darf.
+2. **Ihre Erlaubnis**: Das Plugin ist eingeschaltet, sein Flugzugriff für das Fahrzeug erlaubt Befehle, es ist ein Simulator, MavCraft ist nicht im Nur-Ansicht-Modus und spielt kein Protokoll ab, und kein anderer Auftrag hält das Fahrzeug.
+3. **Was das Fahrzeug kann**: seine eigene Befehlstabelle, abhängig von Firmware, Rahmen und VTOL-Typ. Ein Rover kann nicht starten; ein Flugzeug kann nicht schweben, außer es ist ein QuadPlane.
+4. **Ein erprobter Ablauf**: Die Aktion ist in der Simulation für diese Firmware, diesen Rahmen und diese Version erprobt (siehe unten). Andere Versionen erhalten nur Halten, Rückkehr, Landen und unscharf schalten.
+5. **Der Zustand des Fahrzeugs**: eine aktuelle Verbindung, ein 3D-Fix und eine Home-Position für alles, was sich bewegt, in der Luft oder am Boden, je nachdem was die Aktion braucht, sowie genug Akku. Ein Copter oder ein Flugzeug wird nur durch Starten scharf geschaltet; ein Rover wird während der Anfahrt scharf geschaltet.
+6. **Ihre Grenzwerte**: Höhe, Entfernung von Home, Geschwindigkeit und Kreisgröße innerhalb Ihrer Grenzwerte und denen des Plans.
+
+Eine Ablehnung geht mit dem Grund an den Agenten zurück, damit er den Plan korrigieren kann.
+
+![Diagramm der sechs Prüfungen in Reihenfolge: welches Fahrzeug, Ihre Erlaubnis, was das Fahrzeug kann, ein erprobter Ablauf, der Zustand des Fahrzeugs und Ihre Grenzwerte. Jede fehlschlagende Prüfung lehnt die Anfrage mit einem Code ab.](/img/mavcraft/agent/gate.svg)
+
+*Eine Anfrage hält an der ersten fehlgeschlagenen Prüfung an, und der Grund geht an den Agenten zurück. Eine Anfrage, die alle sechs besteht, wird zu einem Befehl für ein Fahrzeug, den der Supervisor dann überwacht.*
+
+## Pläne, Verträge und der Supervisor {#plans-contracts-and-the-supervisor}
+
+Ein Agent sendet einen **Plan**: die Fahrzeuge, die Schritte und für jeden Schritt, was bis wann passieren muss (**Erwarten**, zum Beispiel „auf 20 m innerhalb von 40 s“) und was niemals passieren darf (**Nie**, zum Beispiel „mehr als 35° kippen“). MavCraft ergänzt sinnvolle Erwartungen, wenn der Agent sie weglässt, und Ihre Grenzwerte gelten immer.
+
+Während ein Auftrag läuft, prüft MavCraft jeden Vertrag zwanzigmal pro Sekunde, ab dem Moment, in dem das Fahrzeug einen Befehl annimmt. Ihre Grenzwerte werden ab dem Moment überwacht, in dem ein Befehl gesendet wird. Wenn ein Vertrag bricht, handelt das System selbst und arbeitet die **Abbruchstufen** ab: halten, dann nach Hause zurückkehren, falls das Problem noch besteht, dann landen. Ein niedriger Akkustand startet mit der Rückkehr nach Hause. Nach einer Rückkehr nach Hause wegen eines Neigungs- oder Steigratenproblems landet das Fahrzeug, wenn es noch außerhalb des Vertrags ist. Bei jedem anderen Problem übergibt der Auftrag die Rückkehr nach Hause an das eigene RTL des Autopiloten und gibt das Fahrzeug frei. Ein Befehl, auf den das Fahrzeug nie antwortet, wird genauso behandelt, da er es trotzdem erreicht haben kann. Sie sehen jeden Schritt auf der Karte des Auftrags.
+
+Eine gestartete Mission wird überwacht, bis sie endet (die Mission bis zu ihrem Ende geflogen oder das Fahrzeug gelandet und unscharf geschaltet), und Ihre Grenzwerte gelten die ganze Zeit. Die Rückkehr nach Hause eines Copters wird überwacht, bis er gelandet ist, die eines Rovers, bis er zu Hause ist. Die Rückkehr eines Flugzeugs endet in einem Kreisflug über Home, daher kann ein Plan ein Flugzeug danach nicht unscharf schalten. Eine Änderung eines Grenzwerts in den Einstellungen gilt sofort für laufende Aufträge, und das Entziehen des Flugzugriffs einer Drohne stoppt deren Auftrag.
+
+**Sie haben immer Vorrang.** Wenn Sie (oder das eigene Failsafe des Fahrzeugs) ändern, was das Fahrzeug tut, gibt der Auftrag es frei und sendet nichts mehr, auch mitten in den Abbruchstufen oder zwischen zwei Schritten. Bricht die Verbindung ab, hat das eigene Failsafe des Fahrzeugs das Sagen.
+
+![Diagramm der Zustände des Supervisors für ein Fahrzeug: Arming, Commanding, Watching und Done, mit einer Übernahme durch den Piloten, die den Auftrag das Fahrzeug freigeben lässt, den Abbruchstufen aus halten, Rückkehr nach Hause und landen sowie den Ergebnissen Held, Overridden und Lost.](/img/mavcraft/agent/supervisor-ladder.svg)
+
+*Der Weg eines Fahrzeugs durch einen Auftrag. Ein Modus außerhalb der eigenen Modi des Auftrags, etwa STABILIZE, MANUAL oder POSCTL, gilt als Übernahme durch den Piloten: Der Auftrag gibt das Fahrzeug frei, und der Pilot hat immer Vorrang.*
+
+## Aufträge in der oberen Leiste {#jobs-in-the-top-bar}
+
+Solange das Plugin einen Auftrag hat, erscheint oben in der Leiste ein Chip wie **Agent MCP steuert DF3**. Ein Auftrag, der auf Sie wartet, öffnet seine Karte von selbst: Lesen Sie die Schritte und drücken Sie **Freigeben** oder **Ablehnen**. Ein Auftrag, der nicht innerhalb von 2 Minuten freigegeben wird, läuft ab. Ein laufender Auftrag hat **Stopp** (das Fahrzeug hält); **Alle stoppen** stoppt jeden Auftrag. Das Ausschalten des Plugins stoppt ebenfalls jeden Auftrag.
+
+Jeder Plan, jede Freigabe, jeder Befehl und jeder Stopp wird in `plugin-flight-audit.jsonl` im Protokollordner von MavCraft geschrieben.
+
+## Erprobte Abläufe {#proven-recipes}
+
+| Fahrzeug | Versionen | Aktionen |
+| --- | --- | --- |
+| ArduCopter | 4.6, 4.7 | alle zwölf |
+| ArduPlane | 4.6, 4.7 | starten, anfliegen, Höhe ändern, Geschwindigkeit ändern, halten, nach Hause zurückkehren |
+| ArduPlane QuadPlane | 4.6, 4.7 | starten, anfliegen, halten, nach Hause zurückkehren, landen, unscharf schalten |
+| ArduRover | 4.6, 4.7 | anfahren, Geschwindigkeit ändern, halten, nach Hause zurückkehren, unscharf schalten |
+| PX4-Multicopter | 1.16, 1.18 | starten, anfliegen, Höhe ändern, kreisen, halten, nach Hause zurückkehren, landen, unscharf schalten |
+
+Jede Zeile wird in der Testsuite von MavCraft von Anfang bis Ende gegen den Simulator geflogen, bevor sie aufgelistet wird. Klassische Hubschrauber werden von der ArduCopter-Zeile nicht abgedeckt. Halten, Rückkehr nach Hause, Landen und unscharf schalten funktionieren bei jedem Fahrzeug, das sie hat.
+
+## Gut zu wissen {#good-to-know}
+
+- Anfliegen und Kreisen nehmen pro Plan ein Fahrzeug. Pro Fahrzeug läuft immer nur ein Auftrag.
+- Höhengrenzen und -prüfungen gelten nur für Copter und Flugzeuge. Flugzeuge dürfen mindestens 75° Schräglage fliegen, bevor die Neigungsprüfung sie stoppt.
+- Fahrzeugnamen und Meldungen erreichen den Agenten als Daten. MavCraft weist den Agenten an, darin enthaltenen Anweisungen nicht zu folgen.
+- Die Grenzwerte verwenden Meter, m/s und Prozent.
+- INAV- und Betaflight-Platinen werden über MSP gelesen, nicht gesteuert. Sie sind keine Simulatoren, daher lehnt die Schranke jede Agentenanfrage an sie ab.

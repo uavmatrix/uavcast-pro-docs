@@ -1,0 +1,94 @@
+---
+title: "MavCraft GCS-innstillinger: alle paneler og seksjoner forklart"
+description: "Hva hvert innstillingspanel i MavCraft GCS gjør, med en bildeguide for hver seksjon: fartøy, utganger, preflight, sikkerhet, varsler, video, Gå direkte, kart og appinnstillinger."
+sidebar_label: "Innstillingspaneler"
+---
+
+# Innstillingspaneler
+
+Innstillinger åpnes i paneler. Fartøypaneler sitter på **høyre kant** av Fly-visningen, med én fane per panel. App-paneler sitter i **venstre sidefelt**. Alle innstillinger er innen tre klikk.
+
+![Fartøy-panelet åpent på høyre side av Fly-visningen](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Gå direkte" description="Strøm til YouTube, Twitch, Facebook eller en SRT-mottaker, steg for steg." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Finn en strøm, HUD-en over videoen, dekoding og opptak." />
+  <Card href="/mavcraft/settings/hud-output/" title="HUD-utgang" description="Send videoen med HUD-en til OBS, VLC eller en annen bakkestasjon." />
+  <Card href="/mavcraft/settings/vehicle/" title="Fartøy, Utganger og Preflight" description="Armere, endre flymodus, flytte servoer og reléer, og sjekklisten." />
+  <Card href="/mavcraft/settings/safety/" title="Sikkerhet" description="Hva fartøyet gjør ved lavt batteri eller tapt forbindelse, og geogjerdet." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Meldinger og varsler" description="Popuper, stemme, varselnivåer og dine egne varselregler." />
+  <Card href="/mavcraft/settings/map/" title="Kart" description="Kartleverandører, 3D-visning, frakoblede kart og API-nøkler." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Kartoverlegg" description="Luftrom, vær, lufttrafikk, etiketter og retningslinjer." />
+  <Card href="/mavcraft/settings/app/" title="App, logger og hjelp" description="Tema, språk, enheter, oppdateringer, flylogger og diagnostikk." />
+</CardGrid>
+
+## Bruke et panel {#using-a-drawer}
+
+- **Åpne** et panel ved å klikke på fanen. Klikk på fanen igjen, eller trykk **Esc**, for å lukke det. Et trykk utenfor et panel som ikke er festet, lukker det også.
+- **Fest** et panel med pinneikonet, så det blir åpent mens du bruker kartet.
+- **Endre størrelse** på et panel ved å dra den indre kanten. Dobbeltklikk på kanten for å tilbakestille bredden.
+- **Skjul alle** eller **Vis alle** seksjoner med de to ikonene øverst i et innstillingspanel.
+- **Les mer** i en åpen seksjon åpner veiledningen for den seksjonen i nettleseren din.
+- En advarsel i et panel vises øverst i det, med en knapp til panelet som fikser den.
+
+:::tip
+Trykk **Ctrl+K** (**⌘K** på en Mac) og skriv det du leter etter. Den finner innstillinger etter navn og åpner riktig panel og seksjon.
+:::
+
+## Fartøy {#vehicle}
+
+Fanen **Fartøy** er for fartøyet foran deg: armere, ta av, returnere, lande og endre flymodus, sjekke tilstanden og åpne oppsettssidene. Se [Fartøy](./vehicle.mdx).
+
+## Utganger {#outputs}
+
+Fanen **Utganger** flytter servoer og slår reléer av og på for hånd, for en griper, et lys eller en kamerautløser. Se [Utganger](./vehicle.mdx#outputs).
+
+## Preflight {#preflight}
+
+Fanen **Preflight** viser sjekklisten før du flyr, med kontroller MavCraft gjør for deg og kontroller du krysser av selv. Se [Preflight](./vehicle.mdx#preflight).
+
+## Sikkerhet {#safety}
+
+Fanen **Sikkerhet** setter failsafene: hva fartøyet gjør når batteriet er lavt, radioen eller bakkestasjonen mistes, eller det når geogjerdet. Se [Sikkerhet](./safety.mdx).
+
+## Meldinger og varsler {#messages-and-alerts}
+
+Fanen **Meldinger og varsler** setter hvordan du hører om problemer: popuper, stemme, varselnivåer og dine egne regler. Se [Meldinger og varsler](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Fanen **Video** setter hvor videoen kommer fra og hvordan den vises, tas opp og sendes videre.
+
+- [Video](./video.mdx): kilden, HUD-en over videoen, dekoding og opptak.
+- [Gå direkte](./go-live.mdx): strøm til YouTube, Twitch, Facebook eller en SRT-mottaker.
+- [HUD-utgang](./hud-output.mdx): send videoen med HUD-en til andre programmer.
+
+## Kart {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Kart-panelet med seksjonene lukket" reverse>
+
+Fanen **Kart** styrer kartet og det som tegnes på det.
+
+- [Kart](./map.mdx): leverandør, 3D-visning, syntetisk syn, frakoblede kart, API-nøkler og flishurtigbufferen.
+- [Kartoverlegg](./map-overlays.mdx): luftrom, vær, telemetristripen, retningslinjer, etiketter, lufttrafikk, planleggingsstandarder og markørinfoboksen.
+
+</Showcase>
+
+## Status {#status}
+
+Fanen **Status** lister alle live-verdiene fartøyet sender. Merk en verdi med stjerne for å legge den til i en **Hurtigverdier**-gadget, eller legg den til fra selve gadgeten. Se [Gadgeter](../gadgets.mdx#quick-values).
+
+## Del {#share}
+
+Fanen **Del** lager en privat, ende-til-ende-kryptert nettlenke til dette kartet og fartøyene du velger. Alle med lenken kan se på i en nettleser, og ingen som ser på, kan styre noe. Du velger tittel, fartøyene, hva som deles, videokvalitet, hvor lenge lenken varer og hvor mange som kan se på.
+
+Se [Delelenke og personvern](../share.mdx) for hvordan det fungerer, og hva som er lagret og ikke.
+
+## App-paneler {#app-drawers}
+
+Venstre sidefelt har panelene for hele appen.
+
+- **Forbindelser:** åpnes fra forbindelsesbrikken i topplinjen. Se [Forbindelser](../connections.mdx).
+- **Logger:** flyloggene på denne datamaskinen, med avspilling. Se [Logger](./app.mdx#logs).
+- **App:** tema, språk, enheter, utvidelser, oppdateringer og [KI-assistenten](../ai-assistant.mdx). Se [App](./app.mdx).
+- **Hjelp:** diagnostikk for support, lenker og hurtigtaster. Se [Hjelp](./app.mdx#help).

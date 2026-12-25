@@ -1,0 +1,138 @@
+---
+title: "UAVcast-Pron pikaopas: telemetria ja video 10 minuutissa"
+description: "Yhdistä MAVLink-lentokontrolleri UAVcast-Prolle ja saa telemetria sekä live-video Mission Plannerissa tai QGroundControlissa, ensin lähiverkossa ja sitten 4G/LTE-yhteydellä."
+sidebar_position: 2
+sidebar_label: "Pikaopas"
+---
+
+# Pikaopas
+
+Tämä opas vie dronen, jossa UAVcast-Pro on asennettu, live-telemetriaan ja -videoon Mission Plannerissa tai QGroundControlissa. Teet ensin lähiverkossa, missä voi mennä vähemmän pieleen, ja siirryt sitten 4G/LTE-yhteyteen. Lähiverkko-osuus vie noin 10 minuuttia.
+
+## Ennen aloittamista {#before-you-begin}
+
+- UAVcast-Pro asennettu ja laite käynnistetty uudelleen. Katso [Asennus](./installation.mdx).
+- Lisenssiavaimesi. Katso [Lisensointi ja aktivointi](./license-activation.mdx).
+- Lentokontrolleri liitettynä aputietokoneeseen USB:n tai TELEM-portin kautta ja virroitettuna.
+- Kamera liitettynä (valinnainen).
+- Kannettava tietokone, jossa on Mission Planner tai QGroundControl, **samassa verkossa** kuin drone. Huomioi kannettavan IP-osoite (`ipconfig` Windowsissa, `ip a` Linuxissa, **Järjestelmäasetukset → Verkko** macOS:ssä).
+
+## 1. Aktivoi lisenssi {#1-activate-the-license}
+
+<BuyLicense />
+
+<Steps>
+
+1. Avaa selaimessa `http://<drone-ip>`. Päädyt kohtaan **Sovellus**.
+2. Liitä avaimesi kenttään **Syötä lisenssiavain** ja valitse **Vahvista**.
+
+</Steps>
+
+Sivupalkki avautuu. Mene nyt kohtaan **Käyttäjät**, valitse **Lisää käyttäjä** ja luo ylläpitäjätili, ettei verkkokäyttöliittymä ole avoin kaikille verkossa oleville.
+
+## 2. Yhdistä lentokontrolleri {#2-connect-the-flight-controller}
+
+<Steps>
+
+1. Mene kohtaan **Lentokontrolleri → Yhteys**.
+2. Kohdassa **Yhteystyyppi** valitse **USB** tai **UART / sarja** kytkentäsi mukaan.
+3. Jätä **Portti** ja **Siirtonopeus** asentoon **Automaattinen**.
+4. Jos tilapaneelissa lukee **Yhteys pysäytetty**, valitse **Yhdistä**.
+5. Odota, että tila vaihtuu tilaan **Yhdistetty**. **MAVLink-tiedot** täyttyy ajoneuvon tyypillä, lentotilalla, GPS:llä ja akulla, ja yläpalkissa näkyy **FC yhdistetty**.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/flight-controller" alt="Lentokontrollerin Yhteys-sivu: USB-yhteys yhdistettynä, Yhteyden tarkistus, jossa neljä vaihetta on läpäisty, ja MAVLink-tarkastelu" caption="Lentokontrolleri → Yhteys toimivalla USB-yhteydellä." />
+
+Jumissa tilassa **Odotetaan laitetta**, **Tunnistetaan siirtonopeutta** tai **Ei sydämenlyöntiä**? Valitse **Tunnista automaattisesti** ja lue **Yhteyden tarkistus** -paneeli: se kertoo ensimmäisen virheen. Lisää: [Lentokontrolleri](../uavcast-pro/flight-controller/index.mdx).
+
+## 3. Lähetä telemetria ja video kannettavalle {#3-send-telemetry-and-video-to-your-laptop}
+
+<Steps>
+
+1. Mene kohtaan **Maa-asemat**. Siellä on jo yksi tyhjä kohdekortti.
+2. Kirjoita **Nimi**, esimerkiksi `Laptop`.
+3. Kohtaan **Kohteen IP tai isäntä** kirjoita kannettavan IPv4-osoite, esimerkiksi `192.168.1.20`, ja paina Enter. Vihreä merkki tarkoittaa, että osoite on tallennettu.
+4. Jätä **Telemetriaportti** arvoon `14550` ja **Videoportti** arvoon `5600`.
+5. Kytke päälle **Ota telemetria käyttöön**.
+6. Kytke päälle **Ota video käyttöön**, jos sinulla on kamera.
+
+</Steps>
+
+Kentät tallentuvat, kun poistut niistä. Tallennuspainiketta ei ole.
+
+## 4. Käynnistä kamera {#4-start-the-camera}
+
+Ohita tämä, jos sinulla ei ole kameraa.
+
+<Steps>
+
+1. Mene kohtaan **Kamera → Kameran asetukset**.
+2. Aseta **Otetaanko kamera käyttöön?** arvoon **Kyllä**.
+3. Napsauta paikkaa **KAMERA 1** ja valitse kamera, esimerkiksi *Raspberry Pi Camera - imx708 (CSI)* tai USB-verkkokamerasi.
+4. Kohdassa **Kameran asetukset** valitse **Resoluutio**. Aloita arvosta `1280x720` tai lähimmästä koosta, jonka kamerasi tarjoaa.
+5. Jätä **Valitse FPS** asentoon **Auto** ja **Bittinopeus** arvoon `0` (auto).
+6. Kohdassa **Virran asetukset** rastita **Otetaanko live-esikatselu käyttöön?** ja valitse **Käynnistä**. **Live-esikatselu** näyttää kuvan.
+
+</Steps>
+
+## 5. Avaa maa-asemasi {#5-open-your-ground-station}
+
+<Tabs groupId="gcs">
+<TabItem value="qgc" label="QGroundControl" default>
+
+QGroundControl kuuntelee oletuksena UDP-porttia 14550, joten drone ilmestyy itsestään muutamassa sekunnissa.
+
+Videota varten: napsauta **Q**-kuvaketta → **Sovelluksen asetukset** → **Video** (vanhemmissa versioissa **Yleiset**-osion **Video**). Aseta **Lähde** arvoon **UDP h.264 Video Stream** ja jätä oletusportti `5600`. Video näkyy Lento-näkymässä.
+
+</TabItem>
+<TabItem value="mp" label="Mission Planner">
+
+Valitse oikeasta yläkulmasta **UDP**, valitse **Connect** ja hyväksy portti `14550`.
+
+<Screenshot id="gcs/mission-planner--connected" url="Mission Planner" alt="Mission Planner, Flight Data -näkymä yhdistettynä UDP:llä: oikean yläkulman yhteysruudussa näkyy UDP, linkki UDP14550-1-QUADRO ja painike DISCONNECT. HUD näyttää DISARMED, Unhealthy AHRS ja GPS: No Fix" caption="Mission Planner yhdistettynä UDP 14550 -porttiin: yhteysruutu (oikea yläkulma) näyttää linkin ja painikkeen DISCONNECT. Penkkitestissä ei ole GPS:ää, siksi HUD:ssa näkyy Unhealthy AHRS ja GPS: No Fix." />
+
+Videota varten: napsauta HUD:a hiiren oikealla painikkeella → **Video** → **Set GStreamer Source** ja liitä:
+
+```text
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+```
+
+</TabItem>
+</Tabs>
+
+Täydelliset ohjeet kuvineen ja korjauksineen: [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx), [QGroundControl](../uavcast-pro/ground-stations/qgroundcontrol.mdx), [Android](../uavcast-pro/ground-stations/android.mdx) sekä GStreamer: [Windows](../uavcast-pro/ground-stations/gstreamer-windows.mdx), [Linux](../uavcast-pro/ground-stations/gstreamer-linux.mdx) tai [macOS](../uavcast-pro/ground-stations/gstreamer-macos.mdx).
+
+:::warning Windowsin palomuuri
+Windows estää saapuvan UDP-liikenteen, ellei sovellus pyytänyt poikkeusta. Jos telemetria tai video ei tule perille, salli Mission Planner tai QGroundControl palomuurin läpi **yksityisissä ja julkisissa** verkoissa, tai avaa UDP-portit 14550 ja 5600.
+:::
+
+Nyt sinulla on telemetria ja video lähiverkossa. Kojelaudan **Maa-asema**-rivillä lukee *Lähetetään · … pakettia/s*.
+
+## 6. Lennä 4G/LTE-yhteydellä {#6-fly-over-4glte}
+
+Matkapuhelinverkossa dronella ei ole osoitetta, johon kannettava pääsee käsiksi, joten molemmat liittyvät samaan VPN:ään. Fleet Managerin VPN kuuluu lisenssiisi.
+
+<Steps>
+
+1. Kytke modeemi. Kohdassa **Modeemi** aseta **Modeemin tyyppi** arvoon **HiLink** tai **Perinteinen (PPP)**. Jätä **Yhteyspisteen nimi (APN, valinnainen)** tyhjäksi: UAVcast-Pro löytää APN:n. Katso [Mobiilimodeemi](../uavcast-pro/connectivity/cellular-modem.mdx).
+2. Kirjaudu [Fleet Manageriin](https://fleet-manager.uavmatrix.com), avaa **Verkko** ja valitse **Ota VPN-verkko käyttöön**, jos se ei ole vielä päällä.
+3. Parita drone: UAVcast-Prossa mene kohtaan **Hallinta → Laivastonhallinta → Yhdistä Fleet Manageriin**, ja syötä sitten koodi Fleet Managerissa kohtaan **Parvi → Parita laite**. Pidä **Ota VPN käyttöön tälle dronelle** rastitettuna.
+4. Liitä kannettava VPN:ään: asenna Tailscale ja aja **GCS:n yhdistämiskomento** Fleet Managerin **Verkko**-sivulta, ja merkitse kannettava tietokone **Maa-asema (GCS)** -tyyppiseksi.
+5. Kohdassa **Verkko → Striimikytkennät** lisää kytkentä dronelta kannettavalle. Fleet Manager lähettää kohteen dronelle, ja sarake **Portit** näyttää, mitä portteja kuunnella.
+6. Kohdassa **Verkot** valitse **Modeemi ensisijainen (ulkotila)**, jotta liikenne kulkee modeemin kautta, kun Wi-Fi katkeaa.
+
+</Steps>
+
+Täydellinen ohje: [Lento näkölinjan ulkopuolelle 4G-yhteydellä](../guides/bvlos-4g.mdx). Onko sinulla jo oma Tailscale- tai ZeroTier-verkko? Liitä drone ja kannettava siihen ja käytä kannettavan VPN-osoitetta kohteena: katso [VPN](../uavcast-pro/connectivity/vpn.mdx).
+
+:::danger Aseta GCS-failsafe ennen lentämistä LTE:n yli
+Matkapuhelinyhteydet katkeavat. Varmista, että lentokontrollerille on asetettu GCS-failsafe (`FS_GCS_ENABLE` ArduPilotissa, `NAV_DLL_ACT` PX4:ssä). Yläpalkki näyttää joko **GCS-failsafe otettu käyttöön** tai **GCS-failsafe poistettu käytöstä**.
+:::
+
+## Seuraavaksi {#next-steps}
+
+- [Kaksi kameraa, RC-vaihto ja kaksoisvirta](../uavcast-pro/camera/multi-camera.mdx)
+- [Tallenna jokainen lento dronella](../uavcast-pro/camera/recordings.mdx)
+- [RTK-korjaukset 4G:n yli NTRIP:llä](../uavcast-pro/flight-controller/ntrip-rtk.mdx)
+- [Parita drone Fleet Manageriin](../uavcast-pro/fleet-pairing.mdx)

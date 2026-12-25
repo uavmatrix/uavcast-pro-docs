@@ -1,0 +1,75 @@
+---
+title: "MavCraft GCS videoinställningar: källa, HUD-överlägg, avkodning och inspelning"
+description: "Ställ in drönarvideo i MavCraft GCS: hitta en kamera eller skriv en RTSP-, UDP- eller MJPEG-adress, lägg HUD över videon, välj avkodare och spela in till disk."
+sidebar_position: 2
+sidebar_label: "Video"
+---
+
+# Video
+
+Fliken **Video** på högerkanten ställer in var videon kommer ifrån och hur den visas och spelas in. Om du vill skicka videon vidare till tittare, se [Gå live](./go-live.mdx) och [HUD-utgång](./hud-output.mdx).
+
+## Källa {#source}
+
+<Showcase image="/img/mavcraft/settings/video-source.webp" alt="Avsnittet Källa: ett adressfält med udp://0.0.0.0:5600, knapparna Visa och Stoppa, samt Status: Video av">
+
+Skriv eller klistra in adressen till din ström och klicka på **Visa**. **Status** visar vad som händer.
+
+Om du inte vet adressen, använd **Hitta videokällor** i nästa avsnitt.
+
+</Showcase>
+
+```text title="Adresser du kan använda"
+udp://0.0.0.0:5600                        H.264 eller H.265 över RTP, skickas till port 5600 på den här datorn
+udp://239.255.0.1:5600                    samma, från en multicastgrupp
+rtsp://192.168.1.20:8554/main             en RTSP-kamera eller server
+rtsp://user:password@192.168.1.20/stream  en RTSP-kamera med inloggning
+http://192.168.1.20:8080/video            MJPEG på en webbsida
+```
+
+En drönare med UAVcast-Pro över en [direktlänk](../connections.mdx#connect-to-a-uavcast-drone-4g5g) behöver ingen adress. Dess video startar av sig själv.
+
+## Källor {#sources}
+
+<Showcase image="/img/mavcraft/settings/video-sources.webp" alt="Avsnittet Källor: Inga videokällor hittade ännu, en knapp Hitta videokällor, en knapp USB-insamlingsenheter och Starta video automatiskt påslaget" reverse>
+
+- **Hitta videokällor** letar efter strömmar på nätverket och listar dem. Klicka på en för att visa den, eller lägg till den som ytterligare en ström.
+- **USB-insamlingsenheter** listar webbkameror och HDMI-insamlingsstickor på den här datorn, till exempel en mottagare för analoga eller digitala glasögon.
+- **Starta video automatiskt** visar den första strömmen den hittar: på UDP 5600 till 5602, över RTSP på farkosten, eller annonserad av farkostens kamera.
+
+</Showcase>
+
+## Visning {#display}
+
+<Showcase image="/img/mavcraft/settings/video-display.webp" alt="Avsnittet Visning: HUD-överlagring Full, Följ aktiv farkost på, Flest strömmar samtidigt 6, Huvudvy Karta, Bildformat Auto och volymen för videoljud">
+
+- **HUD-överlagring:** instrumenten över videon. Välj **Full**, **Minimal** eller **Av**.
+- **Följ aktiv farkost:** när du byter till en annan farkost byter videon till dess kamera.
+- **Flest strömmar samtidigt:** hur många videokort som kan spela samtidigt. Sänk det på en långsam dator.
+- **Huvudvy:** om kartan eller videon fyller fönstret. Dubbelklicka på den lilla för att byta plats.
+- **Bildformat:** låt det vara på **Auto** om inte bilden ser utdragen ut.
+- **Volym för videoljud:** slå på ljudet för en video med högtalarknappen på just den videon.
+
+</Showcase>
+
+## Avkodning {#decoding}
+
+<Showcase image="/img/mavcraft/settings/video-decoding.webp" alt="Avsnittet Avkodning: Videoavkodare Automatisk, och Läge för låg latens på" reverse>
+
+- **Videoavkodare:** **Automatisk** använder grafikkortet när det kan, och annars programvara. Välj en annan bara om bilden är trasig eller fryser.
+- **Läge för låg latens:** hoppar över sena bildrutor för kortaste fördröjning. Stäng av det för en jämnare bild med lite mer fördröjning, till exempel när du bara tittar eller spelar in.
+
+</Showcase>
+
+## Lokal videolagring {#storage}
+
+<Showcase image="/img/mavcraft/settings/video-storage.webp" alt="Avsnittet Lokal videolagring: Filformat för inspelning MP4, Radera sparade inspelningar automatiskt av och Högsta lagringsanvändning 20 GB">
+
+- **Filformat för inspelning:** MP4 spelas upp överallt och kan spelas upp igen tillsammans med flyggloggar. MKV behåller det som spelats in om appen eller datorn stannar mitt i. H.265-strömmar sparas alltid som MKV.
+- **Radera sparade inspelningar automatiskt:** när det här är på raderar en ny inspelning de äldsta när mappen är större än **Högsta lagringsanvändning**.
+
+Starta en inspelning från videons högerklicksmeny.
+
+</Showcase>
+
+Video är av tills du startar den. [Demon](../connections.mdx#demo) visar en simulerad kamera.

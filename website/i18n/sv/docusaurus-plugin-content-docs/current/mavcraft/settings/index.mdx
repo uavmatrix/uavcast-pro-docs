@@ -1,0 +1,94 @@
+---
+title: "MavCraft GCS-inställningar: varje sidopanel och avsnitt förklarat"
+description: "Vad varje sidopanel för MavCraft GCS-inställningar gör, med en bildguide för varje avsnitt: farkost, utgångar, förflygning, säkerhet, larm, video, Gå live, karta och appinställningar."
+sidebar_label: "Inställningspaneler"
+---
+
+# Inställningspaneler
+
+Inställningarna öppnas i sidopaneler. Farkostens sidopaneler sitter på **högerkanten** av vyn Flyg, en flik per panel. Appens sidopaneler finns i **vänster list**. Varje inställning nås med högst tre klick.
+
+![Farkostens sidopanel öppen till höger i vyn Flyg](/img/mavcraft/drawer-vehicle.webp)
+
+<CardGrid>
+  <Card href="/mavcraft/settings/go-live/" title="Gå live" description="Strömma till YouTube, Twitch, Facebook eller en SRT-mottagare, steg för steg." />
+  <Card href="/mavcraft/settings/video/" title="Video" description="Hitta en ström, HUD över videon, avkodning och inspelningar." />
+  <Card href="/mavcraft/settings/hud-output/" title="HUD-utgång" description="Skicka videon med HUD till OBS, VLC eller en annan markstation." />
+  <Card href="/mavcraft/settings/vehicle/" title="Farkost, utgångar och förflygning" description="Armera, ändra läge, flytta servon och reläer, samt checklistan." />
+  <Card href="/mavcraft/settings/safety/" title="Säkerhet" description="Vad farkosten gör vid låg batterinivå eller bruten länk, samt geofencet." />
+  <Card href="/mavcraft/settings/messages-and-alerts/" title="Meddelanden och larm" description="Popup-fönster, röst, varningsnivåer och dina egna varningsregler." />
+  <Card href="/mavcraft/settings/map/" title="Karta" description="Kartleverantörer, 3D-vy, offlinekartor och API-nycklar." />
+  <Card href="/mavcraft/settings/map-overlays/" title="Kartöverlägg" description="Luftrum, väder, flygtrafik, etiketter och riktningslinjer." />
+  <Card href="/mavcraft/settings/app/" title="App, loggar och hjälp" description="Tema, språk, enheter, uppdateringar, flyggloggar och diagnostik." />
+</CardGrid>
+
+## Så använder du en sidopanel {#using-a-drawer}
+
+- **Öppna** en sidopanel genom att klicka på dess flik. Klicka på fliken igen, eller tryck på **Esc**, för att stänga den. Ett klick utanför en icke fäst sidopanel stänger den också.
+- **Fäst** en sidopanel med fästikonen, så att den är öppen medan du använder kartan.
+- **Ändra storlek** på en sidopanel genom att dra i dess inre kant. Dubbelklicka på kanten för att återställa bredden.
+- **Fäll ihop alla** eller **Fäll ut alla** avsnitt med de två ikonerna överst i en inställningspanel.
+- **Läs mer** i ett öppet avsnitt öppnar guiden för det avsnittet i din webbläsare.
+- En varning i en sidopanel visas överst i den, med en knapp till sidopanelen som åtgärdar den.
+
+:::tip
+Tryck på **Ctrl+K** (**⌘K** på en Mac) och skriv det du letar efter. Den hittar inställningar efter namn och öppnar rätt sidopanel och avsnitt.
+:::
+
+## Farkost {#vehicle}
+
+Fliken **Farkost** är för farkosten framför dig: armera, starta, återvänd, landa och ändra flygläge, kontrollera dess hälsa och öppna inställningssidorna. Se [Farkost](./vehicle.mdx).
+
+## Utgångar {#outputs}
+
+Fliken **Utgångar** flyttar servon och kopplar reläer för hand, till exempel för en gripklo, ett ljus eller en kamerautlösare. Se [Utgångar](./vehicle.mdx#outputs).
+
+## Förflygning {#preflight}
+
+Fliken **Förflygning** visar checklistan före flygning, med kontroller som MavCraft gör åt dig och kontroller som du bockar av själv. Se [Förflygning](./vehicle.mdx#preflight).
+
+## Säkerhet {#safety}
+
+Fliken **Säkerhet** ställer in failsafes: vad farkosten gör när batteriet är lågt, när radion eller markstationen tappas bort, eller när den når geofencet. Se [Säkerhet](./safety.mdx).
+
+## Meddelanden och larm {#messages-and-alerts}
+
+Fliken **Meddelanden och larm** ställer in hur du får veta om problem: popup-fönster, röst, varningsnivåer och dina egna regler. Se [Meddelanden och larm](./messages-and-alerts.mdx).
+
+## Video {#video}
+
+Fliken **Video** ställer in var videon kommer ifrån och hur den visas, spelas in och skickas vidare.
+
+- [Video](./video.mdx): källan, HUD över videon, avkodning och inspelningar.
+- [Gå live](./go-live.mdx): strömma till YouTube, Twitch, Facebook eller en SRT-mottagare.
+- [HUD-utgång](./hud-output.mdx): skicka videon med HUD till andra program.
+
+## Karta {#map}
+
+<Showcase image="/img/mavcraft/drawer-map.webp" alt="Kartpanelen med sina avsnitt ihopfällda" reverse>
+
+Fliken **Karta** styr kartan och vad som ritas på den.
+
+- [Karta](./map.mdx): leverantör, 3D-vy, syntetisk vision, offlinekartor, API-nycklar och kartcachen.
+- [Kartöverlägg](./map-overlays.mdx): luftrum, väder, telemetrirad, riktningslinjer, etiketter, flygtrafik, planeringsstandarder och informationsrutan för markören.
+
+</Showcase>
+
+## Status {#status}
+
+Fliken **Status** listar varje värde som farkosten skickar live. Stjärnmarkera ett värde för att lägga till det i en gadget för **Snabbvärden**, eller lägg till det från gadgeten själv. Se [Gadgets](../gadgets.mdx#quick-values).
+
+## Dela {#share}
+
+Fliken **Dela** skapar en privat webblänk, krypterad från början till slut, till den här kartan och de farkoster du väljer. Den som har länken kan titta med en webbläsare, och ingen som tittar kan styra något. Du väljer titel, farkoster, vad som ska delas, videokvalitet, hur länge länken gäller och hur många som kan titta.
+
+Se [Delningslänk och integritet](../share.mdx) för hur det fungerar och vad som lagras och inte lagras.
+
+## Appsidopaneler {#app-drawers}
+
+Vänster list innehåller sidopanelerna för hela appen.
+
+- **Anslutningar:** öppnas från länkbrickan i toppraden. Se [Anslutningar](../connections.mdx).
+- **Loggar:** flyggloggarna på den här datorn, med uppspelning. Se [Loggar](./app.mdx#logs).
+- **App:** tema, språk, enheter, tillägg, uppdateringar och [AI-assistenten](../ai-assistant.mdx). Se [App](./app.mdx).
+- **Hjälp:** diagnostik för supporten, länkar och kortkommandon. Se [Hjälp](./app.mdx#help).

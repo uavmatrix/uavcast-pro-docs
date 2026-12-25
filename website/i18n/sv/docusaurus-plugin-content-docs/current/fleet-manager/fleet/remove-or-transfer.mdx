@@ -1,0 +1,89 @@
+---
+title: "Parkoppla om, ta bort eller flytta en drönare i Fleet Manager"
+sidebar_label: "Parkoppla om, ta bort eller flytta"
+description: "Parkoppla om en drönare när Fleet Manager begär det, ta bort den från din organisation, flytta den till en annan eller byt ut dess följdator."
+sidebar_position: 5
+---
+
+# Parkoppla om, ta bort eller flytta en drönare
+
+En drönare tillhör en organisation i taget. Den här sidan tar upp de tre saker du gör med en befintlig drönare: parkoppla den på nytt, ta bort den och flytta den någon annanstans.
+
+## Parkoppla om en drönare {#re-pair-a-drone}
+
+Att parkoppla om förnyar drönarens anslutningscertifikat. Drönaren behåller sin post i Fleet Manager: namn, telemetrihistorik, sparade flygningar och strömbindningar finns kvar som de är.
+
+Du behöver det när:
+
+- Fleet Manager visar **Ny parkoppling krävs** på drönaren, eller bannern **Den här drönaren måste parkopplas på nytt** på dess sida. Fleet Manager har gått över till ett nyare och strängare certifikat, och den här drönaren har fortfarande ett gammalt.
+- Någon valde **Koppla från Fleet** i UAVcast-Pro.
+
+<Screenshot id="fleet-manager/drone-detail--repair-required" alt="Drönarsidan med bannern Den här drönaren måste parkopplas på nytt" caption="Drönarsidan med bannern Den här drönaren måste parkopplas på nytt, som förklarar stegen Koppla från Fleet och Anslut till Fleet Manager." />
+
+<Steps>
+
+1. I drönarens UAVcast-Pro-gränssnitt öppnar du **Flotthantering** och väljer **Koppla från Fleet**. Bekräfta **Koppla från Fleet?** Om sidan redan visar **Anslut till Fleet Manager** hoppar du över det här steget.
+2. Välj **Anslut till Fleet Manager** för att få en ny kod med 8 siffror.
+3. I Fleet Manager går du till **Flotta → Parkoppla enhet**, väljer **samma organisation** och anger koden. Följ guiden som i [Parkoppla din första drönare](../pair-uav.mdx).
+
+</Steps>
+
+Ta inte bort drönaren i Fleet Manager först. Borttagningen raderar dess historik, men en ny parkoppling behåller den.
+
+## Ta bort en drönare {#remove-a-drone}
+
+Använd det här när en drönare tas ur bruk, säljs eller flyttas till en annan organisation. Endast ägare och admins.
+
+<Steps>
+
+1. Öppna drönarens [drönarsida](./uav-details.mdx) och välj **Ta bort**.
+2. Bekräfta **Ta bort drönare**.
+
+</Steps>
+
+Om drönaren är online säger Fleet Manager först åt UAVcast-Pro att ta bort parkopplingen och väntar i upp till 5 sekunder på ett svar. UAVcast-Pro visar sedan **Anslut till Fleet Manager** igen och lämnar organisationens VPN.
+
+Om drönaren är offline eller inte svarar frågar **UAVcast svarar inte** om du vill fortsätta. **Ta bort ändå** tar bort den enbart från Fleet Manager. Nästa gång du når drönaren väljer du sedan själv **Koppla från Fleet** i UAVcast-Pro. Tills dess tror den att den är parkopplad.
+
+<Screenshot id="fleet-manager/drone-detail--delete" alt="Bekräftelsedialogen Ta bort drönare som varnar för att telemetri och kommandohistorik tas bort" caption="Dialogen Ta bort drönare för en utrangerad drönare, som varnar för att all telemetridata och kommandohistorik tas bort permanent." />
+
+### Vad borttagningen raderar {#what-removing-deletes}
+
+| Tas bort | Behålls |
+|---|---|
+| Drönarposten och dess namn | Poster i **Senaste aktivitet** |
+| All lagrad telemetri och all flyghistorik, inklusive sparade flygningar | Sparade uppdrag (de tillhör organisationen) |
+| Kommandohistorik och strömbindningar | UAVcast-Pro-licensen, som förblir aktiverad på drönaren |
+| Drönarens VPN-enhet | |
+
+:::warning Det här går inte att ångra
+Det finns ingen export av flyghistorik innan du tar bort en drönare. Om du behöver datan, spela upp eller spela in det du behöver från [Flyghistorik](../map/flight-history.mdx) först.
+:::
+
+## Flytta en drönare till en annan organisation {#move-a-drone-to-another-organization}
+
+Fleet Manager har ingen knapp för att överföra en enskild drönare, eftersom historiken stannar i den organisation som samlade in den. Så här flyttar du en drönare:
+
+<Steps>
+
+1. I den nuvarande organisationen, [ta bort drönaren](#remove-a-drone). Historiken där raderas.
+2. Kontrollera att drönarens UAVcast-Pro-licens ägs av en medlem i den nya organisationen. Se [Licenser](../licenses.mdx).
+3. I den nya organisationen [parkoppla drönaren](../pair-uav.mdx).
+
+</Steps>
+
+Om du försöker parkoppla en drönare som fortfarande tillhör en annan organisation stoppar Fleet Manager med **Drönaren är redan parkopplad med en organisation**. Det är bara en ägare eller admin i den organisationen som kan frigöra den.
+
+Om du vill överlämna en **hel flotta** med dess historik (till exempel när ett företag säljs) behåller du organisationen och [överför ägarskapet](../team/index.mdx#transfer-ownership) till den nya ägaren i stället.
+
+## Byt ut följdatorn {#replace-the-companion-computer}
+
+Fleet Manager identifierar en drönare med ett enhets-ID som UAVcast-Pro beräknar utifrån följdatorns processorserienummer och dess startdisk (SD-kort eller SSD). En ny följdator, eller ett nytt SD-kort eller en ny SSD i samma dator, visas som en **ny** drönare. Om du installerar om UAVcast-Pro på samma kretskort och samma disk behålls samma enhets-ID.
+
+<Steps>
+
+1. Ta bort den gamla drönaren i Fleet Manager (eller behåll den tills du inte längre behöver dess historik).
+2. Installera UAVcast-Pro på den nya datorn och aktivera licensen. Se [Aktivera din licens](../../get-started/license-activation.mdx).
+3. Parkoppla den som en ny drönare och skapa om dess strömbindningar.
+
+</Steps>

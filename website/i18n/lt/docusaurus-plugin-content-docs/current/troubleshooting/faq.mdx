@@ -1,0 +1,106 @@
+---
+title: "UAVcast-Pro ir Fleet Manager DUK"
+sidebar_label: "DUK"
+description: "Trumpi atsakymai apie UAVcast-Pro įrangą, LTE modemus, antžemines stotis, prievadus, veikimą be interneto, licencijavimą, naujinimus, įrašymą ir Fleet Manager susiejimą."
+sidebar_position: 17
+---
+
+# Dažniausiai užduodami klausimai
+
+## Įranga ir diegimas {#hardware-and-setup}
+
+### Ar man reikia LTE modemo? {#do-i-need-an-lte-modem}
+
+Ne. UAVcast-Pro veikia per bet kurį IP ryšį: 4G/LTE, Wi-Fi ar Ethernet. Modemas leidžia skristi už Wi-Fi zonos ribų. Daugelis pilotų bando Wi-Fi ryšiu, o prieš skrydį persijungia į modemą: **Tinklai → Tinklo prioritetas → Modemo prioritetas (lauko režimas)**.
+
+### Kurie kompiuteriai tinka UAVcast-Pro? {#which-computers-can-run-uavcast-pro}
+
+Bet kuri 64 bitų Linux plokštė ar kompiuteris su arm64 arba amd64 architektūra, veikiantys su Raspberry Pi OS, Debian ar Ubuntu: Raspberry Pi Zero 2 W, 3, 4 ir 5, NVIDIA Jetson, Orange Pi ir x86 mini PC. Vaizdui patogiausias pasirinkimas – Raspberry Pi 4 arba 5. Žr. [Palaikoma įranga](../reference/supported-hardware.mdx).
+
+### Kurie skrydžio valdikliai palaikomi? {#which-flight-controllers-are-supported}
+
+Bet kuris skrydžio valdiklis, kalbantis MAVLink per USB ar TELEM prievadą: ArduPilot (Copter, Plane, Rover, VTOL ir kiti aparatų tipai) bei PX4 ant Pixhawk ir Cube šeimos plokščių, Matek ir panašių. Telemetrija, vaizdas ir siuntimas į antžemines stotis veikia su visais jais. Skrydžio režimų mygtukuose skrydžio žemėlapyje ir programoje Fleet Manager naudojami ArduPilot režimų pavadinimai; su PX4 režimus keiskite antžeminėje stotyje.
+
+### Ar galiu jungtis per skrydžio valdiklio USB prievadą? {#can-i-connect-over-the-flight-controllers-usb-port}
+
+Taip, tai paprasčiausias variantas: prijunkite ir palikite lauke **Prievadas** reikšmę **Automatinis**. Naudokite trumpą kabelį, kuris perduoda duomenis. Jei valdiklis neaptinkamas, žr. [Nėra MAVLink heartbeat signalo](./no-mavlink-heartbeat.mdx).
+
+## Antžeminės stotys ir tinklas {#ground-stations-and-network}
+
+### Kurios antžeminės stotys veikia? {#which-ground-stations-work}
+
+Bet kuri programa, priimanti MAVLink per UDP, pavyzdžiui, QGroundControl, Mission Planner ir MAVProxy. Vaizdas perduodamas H.264 per RTP/UDP, todėl QGroundControl ir Mission Planner jį atkuria tiesiogiai. Veikia ir GStreamer bei VLC: žr. [Antžeminės stotys ir vaizdas](../uavcast-pro/ground-stations/index.mdx).
+
+### Ar kelios antžeminės stotys gali stebėti vienu metu? {#can-several-ground-stations-watch-at-the-same-time}
+
+Taip. Kiekvienam kompiuteriui pridėkite po vieną paskirties vietą skiltyje **Antžeminės stotys**, kiekvienai su savo vaizdo ir telemetrijos jungikliais. Stotims, kurios turi tik stebėti, naudokite **Tik skaitymui**. Žr. [Srauto siuntimas į kelias antžemines stotis](../guides/multiple-ground-stations.mdx).
+
+### Kuriuos prievadus naudoja UAVcast-Pro? {#which-ports-does-uavcast-pro-use}
+
+Pagal numatytuosius nustatymus telemetrija siunčiama į UDP **14550**, o vaizdas – į UDP **5600** kiekvienai antžeminei stotiai. Antra kamera naudoja vaizdo prievadą + 1, o garsas – vaizdo prievadą + 2. Žiniatinklio sąsaja veikia prievade **80**. Visą sąrašą rasite [Prievadai ir protokolai](../reference/ports-and-protocols.mdx).
+
+### Ar reikia prievadų peradresavimo maršrutizatoriuje? {#do-i-need-port-forwarding-on-my-router}
+
+Ne. Per 4G įjunkite droną ir antžeminę stotį į tą patį VPN: Fleet Manager VPN (įtrauktas į jūsų licenciją) arba savo Tailscale ar ZeroTier tinklą. Dronas telemetriją ir vaizdą siunčia į antžeminės stoties VPN adresą. Žr. [Skrydis už vizualaus matomumo ribų per 4G](../guides/bvlos-4g.mdx).
+
+### Ar galima jungtis per TCP 5760? {#can-i-still-connect-over-tcp-5760}
+
+Ne. Nuo v6.5.0 TCP 5760 uždarytas, todėl duomenis gauna tik pridėtos ir įjungtos antžeminės stotys. Pridėkite savo kompiuterį kaip paskirties vietą ir jungkitės per UDP.
+
+### Ar veikia be interneto? {#does-it-work-without-internet}
+
+Taip. Skrydžio valdiklio ryšys, telemetrija ir vaizdas pradeda veikti įjungus maitinimą, nelaukdami interneto, todėl veikia vietinis Wi-Fi tinklas ar radijo ryšys. Licencijai aktyvuoti interneto reikia vieną kartą. Vėliau licencijos patikra, nepavykusi dėl prarasto ryšio, įrenginio neišjungia.
+
+## Licencija ir paskyra {#license-and-account}
+
+<BuyLicense />
+
+### Mano licencija neaktyvuojasi. Ką daryti? {#my-license-wont-activate-what-now}
+
+Žr. [Licencija neaktyvuojasi](./license-activation-failed.mdx). Dažniausios priežastys: neteisingai įvestas raktas, nėra laisvos įrenginio vietos arba įrenginyje nėra interneto.
+
+### Kas nutinka, kai licencijos galiojimas baigiasi? {#what-happens-when-my-license-expires}
+
+UAVcast-Pro užrakinamas: žiniatinklio sąsaja atveria tik **Programa**, o telemetrija, vaizdas ir kitos paslaugos sustoja, kol pratęsiate licenciją. Pratęskite ją parduotuvėje prieš galiojimo pabaigos datą, tada drone paspauskite **Patikrinti**, kad patvirtintumėte raktą. Žr. [Kai licencijos galiojimas baigiasi](../get-started/license-activation.mdx#when-a-license-expires).
+
+### Ar Fleet Manager įtrauktas į mano licenciją? {#is-fleet-manager-included-with-my-license}
+
+Taip. Fleet Manager, įskaitant jo VPN, įtrauktas į jūsų UAVcast-Pro licenciją be papildomo mokesčio.
+
+### Pakeičiau SD kortelę. Ar man reikia naujos licencijos? {#i-replaced-the-sd-card-do-i-need-a-new-license}
+
+Ne, bet įrenginys laikomas nauju ir užima laisvą vietą. Senąjį įrašą išregistruokite skiltyje **Programa → Licencijų tvarkytuvė → Aktyvinti įrenginiai**.
+
+### Ar Fleet Manager yra atskiras produktas? {#is-fleet-manager-a-separate-product}
+
+Fleet Manager – tai UAVmatrix žiniatinklio programa daugeliui dronų valdyti adresu [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com). Ji įtraukta į jūsų UAVcast-Pro licenciją. Prisijungiate su savo uavmatrix.com paskyra, o kiekvienam susietam dronui reikalinga aktyvi UAVcast-Pro licencija, priklausanti jūsų organizacijos nariui. Žr. [Fleet Manager](../fleet-manager/index.mdx).
+
+### Kaip susieti droną su Fleet Manager? {#how-do-i-pair-a-drone-with-fleet-manager}
+
+Programoje UAVcast-Pro atidarykite **Parko valdymas** ir paspauskite **Prisijungti prie Fleet Manager**. Fleet Manager per 5 minutes įveskite 8 skaitmenų kodą skiltyje **Parkas → Susieti įrenginį**. Žr. [Pirmojo drono susiejimas](../fleet-manager/pair-uav.mdx) ir, jei nepavyksta, [Susiejimo kodas netinkamas arba pasibaigęs](./pairing-code-invalid.mdx).
+
+## Atnaujinimai ir duomenys {#updates-and-data}
+
+### Kaip atnaujinti UAVcast-Pro? {#how-do-i-update-uavcast-pro}
+
+Eikite į **Programa → Atnaujinti programą**, pasirinkite versiją lauke **Pasirinkite versiją atnaujinimui** ir paspauskite **Atnaujinti dabar**. Jei kortelėje rodoma **Laukiama paleidimo iš naujo**, paspauskite **Paleisti iš naujo dabar**. Taip pat galite tiesiog dar kartą paleisti diegimo programą.
+
+### Ar galiu importuoti nustatymus iš v4 ar v5? {#can-i-import-settings-from-v4-or-v5}
+
+Ne. v6 naudoja naują duomenų bazę, todėl po švaraus diegimo nustatymus reikia nustatyti iš naujo. v6 viduje nustatymus tarp diegimų galima perkelti su **Programa → Duomenų bazė → Kurti duomenų bazės atsarginę kopiją** ir **Atkurti duomenų bazę**.
+
+### Ar UAVcast-Pro gali įrašyti vaizdą? {#can-uavcast-pro-record-video}
+
+Taip, nuo v6.5.1. Jis įrašo kamerą 1 ir 2 iš skrydžio žemėlapio arba automatiškai, kol dronas armuotas, kartu su telemetrijos žurnalu. Žr. [Skrydžių įrašymas ir peržiūra](../guides/recording-flight-review.mdx).
+
+### Kur UAVcast-Pro saugo savo failus? {#where-does-uavcast-pro-keep-its-files}
+
+Kataloge `/opt/uavcast-pro`: duomenų bazė `uavcast.db`, katalogai `logs/`, `recordings/` ir `missions/`. Žr. [Paslaugos ir failai](../reference/services-and-files.mdx).
+
+### Pamiršau administratoriaus slaptažodį. {#i-forgot-the-admin-password}
+
+Žiniatinklio sąsajoje slaptažodžio atstatymo nėra. Kitas administratorius gali ištrinti jūsų naudotoją skiltyje **Naudotojai** ir sukurti jį iš naujo. Jei buvote vienintelis administratorius, atkurti savarankiškai nepavyks: susisiekite el. paštu **support@uavmatrix.com** ir pateikite duomenis, nurodytus skyriuje [Administratoriaus slaptažodžio pamiršimas](../uavcast-pro/users.mdx#forgot-the-admin-password).
+
+### Kur gauti pagalbos? {#where-do-i-get-help}
+
+Surinkite žurnalus pagal [Žurnalų surinkimas palaikymui](./collect-logs.mdx) aprašymą ir rašykite el. paštu **support@uavmatrix.com** arba klauskite [UAVmatrix Discord](https://discord.gg/xwqMTXh) serveryje.

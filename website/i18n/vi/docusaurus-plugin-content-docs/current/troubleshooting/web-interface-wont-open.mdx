@@ -1,0 +1,80 @@
+---
+title: "Giao diện web UAVcast-Pro không mở được sau khi cài"
+sidebar_label: "Không mở được giao diện web"
+description: "Không mở được UAVcast-Pro tại http://device-ip sau khi cài? Tìm đúng địa chỉ, kiểm tra dịch vụ uavcast-web, cổng máy chủ và cổng 80."
+sidebar_position: 9
+---
+
+# Giao diện web không mở được
+
+Trình cài đã chạy xong, nhưng `http://<device-ip>/` bị timeout, bị từ chối kết nối, hoặc hiển thị trang của chương trình khác.
+
+<SymptomTable rows={[
+  {symptom: 'Timeout, hoặc trang không bao giờ tải', cause: 'Sai địa chỉ, hoặc máy tính của bạn ở mạng khác', start: '#check-1'},
+  {symptom: 'Connection refused', cause: 'Dịch vụ web chưa chạy', start: '#check-2'},
+  {symptom: 'Một trang web khác, ví dụ nginx hoặc Apache', cause: 'Có thứ khác đang dùng cổng 80', start: '#check-3'},
+  {symptom: 'Từng chạy được, nhưng ngừng sau khi đổi cài đặt', cause: 'Cổng máy chủ đã bị đổi', start: '#check-4'},
+  {symptom: 'Trang tải được, nhưng mọi trang đều nhảy về Ứng dụng', cause: 'Chưa có giấy phép đang hoạt động', start: '#check-5'},
+]} />
+
+## Kiểm tra 1: Dùng đúng địa chỉ {/* #check-1 */}
+
+Giao diện web chạy trên **cổng 80** mặc định, nên địa chỉ chỉ là `http://<device-ip>/`.
+
+<Steps>
+
+1. Tìm IP của thiết bị. Trình cài in ra ở cuối. Trên thiết bị, bạn cũng có thể chạy `hostname -I`.
+2. Với Raspberry Pi dùng hostname mặc định, thử `http://raspberrypi.local/`.
+3. Dùng `http://`, không dùng `https://`. Giao diện web không phục vụ HTTPS.
+4. Đảm bảo máy tính của bạn ở cùng mạng với thiết bị, hoặc cùng VPN. Qua 4G, bạn phải dùng địa chỉ VPN của drone.
+
+</Steps>
+
+## Kiểm tra 2: Dịch vụ web có đang chạy không? {/* #check-2 */}
+
+Trên thiết bị, chạy:
+
+```bash
+sudo systemctl status uavcast-web
+```
+
+Kết quả phải là **active (running)**. Nếu không, hãy khởi động dịch vụ và đọc lý do nó dừng:
+
+```bash
+sudo systemctl restart uavcast-web
+journalctl -u uavcast-web --since "1 hour ago"
+```
+
+Giao diện web cũng cần các dịch vụ nền. Kiểm tra chúng tương tự: `uavcast-factory`, `mavlink-manager`, `uavcast-camera` và `redis-server`. Danh sách đầy đủ có trong [Dịch vụ và file](../reference/services-and-files.mdx).
+
+## Kiểm tra 3: Cổng 80 đang được dùng {/* #check-3 */}
+
+Nếu một web server khác được cài trên thiết bị, nó có thể đang giữ cổng 80. Tìm xem ai đang lắng nghe:
+
+```bash
+sudo ss -ltnp | grep ':80 '
+```
+
+Dừng và tắt server đó (ví dụ `sudo systemctl disable --now nginx`), rồi khởi động lại `uavcast-web`.
+
+## Kiểm tra 4: Cổng máy chủ đã bị đổi {/* #check-4 */}
+
+**Ứng dụng → Cài đặt → Cổng máy chủ** chuyển giao diện web sang cổng khác, và địa chỉ sẽ là `http://<device-ip>:<port>/`. Nếu bạn không nhớ cổng, hãy đọc nó trên thiết bị:
+
+```bash
+grep SERVER_PORT /etc/systemd/system/uavcast-web.service
+```
+
+## Kiểm tra 5: Mọi trang đều nhảy về Ứng dụng {/* #check-5 */}
+
+Điều này là bình thường cho tới khi có giấy phép đang hoạt động trên thiết bị. Kích hoạt trong **Ứng dụng → Quản lý giấy phép**. Nếu việc đó thất bại, xem [Giấy phép không kích hoạt được](./license-activation-failed.mdx).
+
+## Kiểm tra 6: Trình cài chưa hoàn tất {/* #check-6 */}
+
+Nếu `uavcast-web` không tồn tại (`Unit uavcast-web.service could not be found`), việc cài đặt đã dừng sớm. Xem [Cài đặt bị lỗi](./installation-fails.mdx).
+
+## Vẫn không được? {#still-no-luck}
+
+Gửi kết quả của `systemctl status uavcast-web` và `journalctl -u uavcast-web --since yesterday`, cùng `/opt/uavcast-pro/installer.log`, tới **support@uavmatrix.com**.
+
+Xem thêm: [Cài đặt UAVcast-Pro](../get-started/installation.mdx) · [Cài đặt ứng dụng](../uavcast-pro/application-settings.mdx)

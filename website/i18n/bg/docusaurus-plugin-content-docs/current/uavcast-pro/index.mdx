@@ -1,0 +1,60 @@
+---
+title: "UAVcast-Pro документация: всяка страница на уеб интерфейса"
+description: "Справка за уеб интерфейса на UAVcast-Pro: табло, полетен контролер, карта на полета, наземни станции, камера, модем, VPN, сдвояване с Fleet Manager, потребители и настройки."
+sidebar_position: 1
+sidebar_label: "Общ преглед"
+---
+
+# UAVcast-Pro
+
+Тази част описва всяка страница на уеб интерфейса на UAVcast-Pro в реда на страничната лента на приложението. Всяка страница обяснява за какво е екранът, как се настройва, и изброява всяка настройка със стойността ѝ по подразбиране. Ако сте нови в UAVcast-Pro, започнете с [Бърз старт](../get-started/quick-start.mdx).
+
+## Работа {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="Табло" description="Състоянието на полетния контролер, GPS, връзките, видеото и захранването на един поглед." />
+  <Card href="/uavcast-pro/data-streams/" title="Потоци от данни" description="Персонални табла на живо за всяка MAVLink или сензорна стойност." />
+  <Card href="/uavcast-pro/flight-controller/" title="Полетен контролер" description="USB или UART връзка с автоматично откриване на порт и скорост, NTRIP/RTK и инжектори." />
+  <Card href="/uavcast-pro/flight-map/" title="Карта на полета" description="Жива карта, кабинен HUD, армиране и дезармиране, режими, мисии, радио, инспектор и анализ на журнали." />
+  <Card href="/uavcast-pro/ground-stations/" title="Наземни станции и видео" description="Дестинации и стъпка по стъпка настройка за Mission Planner, QGroundControl, GStreamer, Android и VLC." />
+</CardGrid>
+
+## Свързаност {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="Модем" description="HiLink и традиционни 4G/LTE модеми с автоматичен APN." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="Виртуална частна мрежа" description="VPN на Fleet Manager или вашата собствена мрежа в Tailscale или ZeroTier." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="Динамичен DNS" description="Насочете име на хост към публичния IP адрес на дрона." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="Мрежи" description="Интерфейси и приоритет между Wi-Fi и модем." />
+</CardGrid>
+
+## Медия {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="Настройки на камерата" description="CSI и USB камери, разделителна способност, битрейт, H.264 с ниска латентност през UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="Две камери" description="Превключване с RC канал или двоен поток." />
+  <Card href="/uavcast-pro/camera/audio/" title="Звук" description="Звук от микрофон в прегледа и към наземните станции." />
+  <Card href="/uavcast-pro/camera/recordings/" title="Записи" description="Запис на видео и телеметрия на дрона с преглед на полета." />
+</CardGrid>
+
+## Управление {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="Управление на флота" description="Сдвояване на дрона с UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="Потребители" description="Администраторски вход и потребители само за четене." />
+  <Card href="/uavcast-pro/application-settings/" title="Приложение" description="Порт, език, журнали за поддръжка, резервно копие и възстановяване на базата данни." />
+</CardGrid>
+
+## Портове накратко {#ports-at-a-glance}
+
+| Порт | Посока | За какво |
+|---|---|---|
+| TCP 80 | Браузър → дрон | Уеб интерфейс (може да се сменя) и HTTP инжектори |
+| UDP 14550 | Дрон → наземна станция | MAVLink телеметрия (за всяка дестинация, може да се сменя) |
+| UDP 5600 | Дрон → наземна станция | Видео, камера 1 (за всяка дестинация, може да се сменя) |
+| UDP 5601 | Дрон → наземна станция | Видео, камера 2 при двоен поток (по подразбиране Видео порт + 1) |
+| UDP 5602 | Дрон → наземна станция | Звук (Видео порт + 2) |
+| TCP 8889, UDP 8189 | Браузър → дрон | Преглед на живо (WebRTC сигнализация и медия) |
+| TCP 8883 | Дрон → Fleet Manager | Връзка с Fleet Manager (MQTT през TLS) |
+| TCP 2101 | Дрон → NTRIP сървър | RTK корекции (порт на сървъра) |
+| UDP 14600 | Сензор → дрон | UDP инжектор (по подразбиране, може да се сменя) |

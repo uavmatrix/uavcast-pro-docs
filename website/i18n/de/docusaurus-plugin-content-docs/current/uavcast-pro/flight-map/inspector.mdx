@@ -1,0 +1,34 @@
+---
+title: "MAVLink-Nachrichten live in der UAVcast-Pro-Weboberfläche prüfen"
+description: "Mit dem MAVLink-Inspektor von UAVcast-Pro sehen Sie jede Nachricht des Flugcontrollers mit Rate, System-ID und Komponenten-ID und können Telemetrie und Injektoren prüfen."
+sidebar_position: 4
+sidebar_label: "Inspektor"
+---
+
+# MAVLink-Inspektor
+
+Der Inspektor listet jede MAVLink-Nachricht auf, die UAVcast-Pro empfängt, gruppiert nach Fahrzeug, mit ihrer Rate und den zuletzt empfangenen Feldwerten. Damit prüfen Sie, ob der Flugcontroller sendet, was Sie erwarten, finden die genauen Feldnamen einer Nachricht oder bestätigen, dass ein [Injektor](../flight-controller/injectors.mdx) `NAMED_VALUE_FLOAT`-Nachrichten erzeugt. Öffnen Sie **Flugkarte → Inspektor**.
+
+<Screenshot id="uavcast-pro/flight-map--inspector" alt="MAVLink-Inspektor mit Verbindungsstatus und der Nachrichtenliste für System 1 mit Nachrichtennamen, Raten in Hz und Zählern" caption="Flugkarte → Inspektor mit den Nachrichten des Flugcontrollers (System 1) und aufgeklappter ATTITUDE." />
+
+## Was Sie sehen {#what-you-see}
+
+Oben der **MAVLink-Verbindungsstatus** mit **Verbindung**, **Fahrzeug**, **GPS-Satelliten**, **Nachrichten gesamt** und **System-ID**.
+
+Darunter der **Nachrichten-Inspektor**: eine Gruppe pro Fahrzeug (*Fahrzeug (System-ID: 1)*), und darin eine Zeile pro Nachricht mit:
+
+- dem Namen der Nachricht,
+- **COMP**: der Komponenten-ID, die sie gesendet hat (1 = Autopilot, 194 = der Standard für Injektoren),
+- der Rate in **Hz** und der Anzahl der empfangenen Nachrichten.
+
+Öffnen Sie eine Nachricht, um ihre Felder und aktuellen Werte zu sehen.
+
+## Typische Prüfungen {#typical-checks}
+
+| Frage | Worauf Sie achten |
+|---|---|
+| Sendet das GPS Daten? | `GPS_RAW_INT` mit 2 bis 10 Hz und `GPS_RTK`, wenn Sie [RTK](../flight-controller/ntrip-rtk.mdx) nutzen. |
+| Warum ist die Telemetrie an der Bodenstation langsam? | Niedrige Raten bei `ATTITUDE`, `VFR_HUD` oder `GLOBAL_POSITION_INT`. Erhöhen Sie die Stream-Raten `SRx_` am MAVLink-Port des Flugcontrollers. |
+| Funktioniert mein Injektor? | `NAMED_VALUE_FLOAT` unter COMP 194 (oder der Komponenten-ID, die Sie eingestellt haben). |
+
+Zeigt die Liste *Warten auf Nachrichten...*, ist die Verbindung zum Flugcontroller nicht hergestellt. Siehe [Flugcontroller](../flight-controller/index.mdx).

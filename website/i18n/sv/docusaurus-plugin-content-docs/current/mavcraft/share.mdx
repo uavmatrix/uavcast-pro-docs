@@ -1,0 +1,99 @@
+---
+title: "MavCraft GCS delningslänk: så fungerar den, kryptering och integritet (GDPR)"
+description: "Så fungerar en delningslänk i MavCraft GCS: ände-till-ände-kryptering på din dator, UAVmatrix-reläet på view.uavmatrix.com som inte kan läsa dina data, tittare som bara kan se, länkens utgång och exakt vad som lagras och inte lagras (GDPR)."
+sidebar_position: 10
+sidebar_label: "Delningslänk och integritet"
+---
+
+# Delningslänk och integritet
+
+Panelen **Dela** skapar en privat weblänk till din karta och de farkoster du väljer. Alla du skickar länken till kan titta live i en webbläsare, i en telefon eller på en dator, utan att installera något. Ingen som tittar kan styra något.
+
+Den här sidan förklarar hur länken fungerar, vem som driver servern den går genom och exakt vad som lagras och inte lagras.
+
+## Skapa en länk {#make-a-link}
+
+Öppna fliken **Dela** på höger kant i vyn Flyg och välj:
+
+- **Titel:** visas överst på sidan.
+- **Farkoster:** alla farkoster, inklusive de som ansluts senare, eller bara de du väljer.
+- **Vad som delas:** position och spår, höjd och hastighet, status, uppdrag och geofence, video och hemposition. Hem är av som standard. Allt du lämnar av skickas aldrig.
+- **Videokvalitet:** Auto, Låg, Medel eller Hög.
+- **Länken slutar efter:** 1, 4, 8 eller 24 timmar. Du kan lägga till en timme under delningen, upp till totalt 24 timmar.
+- **Personer som tittar samtidigt:** 25 som standard, högst 100.
+- **Fortsätt dela efter att MavCraft startats om:** länken sparas i datorns nyckelring och kommer tillbaka när MavCraft startar igen. Utan den slutar länken ungefär 10 minuter efter att MavCraft stängts. Med den ungefär en timme.
+
+Tryck på **Starta delning**, och kopiera sedan länken eller visa dess QR-kod. **Stoppa delning** avslutar länken direkt för alla.
+
+## Så fungerar det {#how-it-works}
+
+![MavCraft krypterar vyn på din dator och skickar låst data till UAVmatrix-reläet på view.uavmatrix.com. Reläet skickar den vidare till webbläsarna som öppnar länken. Nyckeln följer bara med länken som du skickar själv](/img/mavcraft/share-how-it-works.svg)
+
+1. **MavCraft skapar en hemlighet** på din dator: 22 slumpmässiga tecken. Av den härleder MavCraft två saker: ett **kanal-id**, som talar om för reläet vilken länk det här är, och en **AES-256-GCM-nyckel**, som låser data.
+2. **MavCraft krypterar allt på din dator**, farkosterna, uppdraget, geofencen och videon, innan något lämnar den.
+3. **Den låsta datan skickas till UAVmatrix-reläet** på `view.uavmatrix.com`, som skickar vidare den till alla som tittar på den länken. Reläet har bara kanal-id:t. Det har aldrig nyckeln, så det kan inte läsa positioner, namn, video eller något annat du delar.
+4. **Du skickar länken själv**, via chatt, e-post eller QR-kod. Den ser ut så här: `https://view.uavmatrix.com/#…`. Nyckeln finns i delen efter `#`. Webbläsare skickar aldrig den delen till en server, så nyckeln når aldrig reläet, Cloudflare eller någon annan däremellan.
+5. **Webbläsaren låser upp datan** med nyckeln från länken och visar kartan, farkosterna och videon.
+
+### Endast visning {#view-only}
+
+En tittares webbläsare kan bara skicka en sak tillbaka: en keep-alive-signal. Det finns inget sätt att skicka kommandon, ändra inställningar eller nå farkosten via en delningslänk. MavCraft själv hör bara hur många som tittar och när länken slutar.
+
+### Länkar slutar {#links-end}
+
+En länk slutar när du trycker på **Stoppa delning**, när dess tid är ute (högst 24 timmar), eller när MavCraft har varit borta i 10 minuter (1 timme med **Fortsätt dela efter att MavCraft startats om**). Därefter säger sidan att länken har slutat. En avslutad länk kan inte öppnas igen eller återställas av någon, så skapa en ny länk om du vill dela igen.
+
+### Vem driver reläet {#who-runs-the-relay}
+
+Reläet drivs av **UAVmatrix**, som drivs av **Kodea Solutions Egeland ENK** (Norge, org.nr 911 782 162). Det körs på en server som hyrs från **Hetzner Online GmbH**, med **Cloudflare** framför för skydd mot attacker. Cloudflare och Hetzner ser bara krypterad delningsdata, precis som reläet.
+
+Reläet är en del av UAVmatrix-tjänsten. MavCraft själv är gratis och öppen källkod, och krypteringskoden finns i det offentliga [MavCraft-förrådet](https://github.com/uavmatrix/mavcraft) (`crates/mavcraft-share`).
+
+## Integritet och GDPR {#privacy-and-gdpr}
+
+Vi byggde delningslänken så att vi **inte kan se vad du delar**. Vi sparar inga personuppgifter om den som delar eller de som tittar. För att driva tjänsten och skydda den mot missbruk hanterar reläet dock en liten mängd tekniska data, som listas här i sin helhet.
+
+### Vad reläet inte kan se {#what-the-relay-cant-see}
+
+- Farkostpositioner, spår, höjder, namn, uppdrag, geofence, hemposition eller video. Dessa är krypterade med en nyckel som vi aldrig har.
+- Länkens nyckel eller hela länken.
+- Delningens titel.
+
+### Vad reläet sparar medan en länk är öppen {#what-the-relay-keeps-while-a-link-is-open}
+
+- **Kanal-id:t** för varje öppen länk, en hash av den hemliga token som MavCraft använder för att hantera den, när den skapades, när den slutar och gränsen för antal tittare. Det sparas på serverns disk (`shares.json`) bara så att öppna länkar fortsätter fungera om reläet startar om. Det innehåller ingen nyckel och inget om dig. Det tas bort när länken slutar.
+- **Id:t för en avslutad länk** i upp till 25 timmar efter att den slutat, så att ingen kan öppna en ny länk med samma id. Sedan raderas det.
+- **Den senaste krypterade bildrutan** av varje slag (farkoster, uppdrag, spår), bara i minnet, så att den som öppnar länken ser kartan direkt. Den är fortfarande krypterad, och den försvinner när länken slutar.
+- **IP-adresser, bara i minnet,** för att begränsa hur många länkar en adress kan skapa per timme och hur många vyer en adress kan ha öppna. De skrivs aldrig till disk eller loggar, och glöms när vyn stängs eller efter timmen.
+
+### Anonyma användningsräknare {#anonymous-usage-counts}
+
+Reläet för **räknare per dag**, utan något som identifierar en person, en länk eller en IP-adress. De hjälper oss att se om funktionen används och fungerar väl:
+
+- Skapade länkar, sedda länkar, gånger en länk öppnats, flest personer som tittade samtidigt och hur länge länkarna varade.
+- Hur länkarna slutade (stoppade, utgångna eller när MavCraft var borta).
+- Avsändarens MavCraft-version och operativsystem (till exempel `0.2.30`, `windows`).
+- **Land** för avsändaren och för varje tittare, som två bokstäver (till exempel `NO`). Det kommer från Cloudflares landsrubrik. IP-adressen i sig lagras inte.
+- Tittarens **enhetstyp** (telefon, surfplatta eller dator) och **webbläsare** (Chrome, Edge, Safari, Firefox eller annan), lästa från webbläsarens User-Agent. User-Agent i sig lagras inte.
+- Om video delades och sågs, och hur mycket krypterad data som skickades vidare.
+
+Räknarna sparas i **400 dagar**, och raderas sedan. Eftersom de bara är summor per dag kan de inte spåras tillbaka till dig eller till en länk.
+
+### Vad som inte sparas {#what-isnt-kept}
+
+- **Inga åtkomstloggar.** Loggning av webbserverns åtkomst är avstängd för `view.uavmatrix.com`.
+- **Inga kakor och inga spårningsskript** på tittarsidan. Den kommer bara ihåg ditt val av ljus eller mörk karta i din egen webbläsare (lokal lagring).
+- **Inget konto.** Du loggar inte in för att dela eller titta.
+
+### Andra tjänster som är inblandade {#other-services-involved}
+
+- **Cloudflare** hanterar anslutningen till `view.uavmatrix.com` och ser besökarens IP-adress, som med vilken webbplats som helst bakom Cloudflare. Den ser bara krypterad delningsdata. Se [Cloudflares integritetspolicy](https://www.cloudflare.com/privacypolicy/).
+- **Kartrutor** på tittarsidan laddas från [OpenFreeMap](https://openfreemap.org/), direkt av tittarens webbläsare. Som alla kartjänster ser den tittarens IP-adress och vilket kartområde som visas.
+
+### Dina rättigheter {#your-rights}
+
+Den rättsliga grunden för den tekniska datan ovan är vårt berättigade intresse av att driva en fungerande, säker tjänst (GDPR artikel 6(1)(f)). Eftersom vi inte sparar personuppgifter om avsändare eller tittare finns det normalt inget vi kan slå upp, rätta eller radera om dig. Har du frågor kan du kontakta oss på [uavmatrix@uavmatrix.com](mailto:uavmatrix@uavmatrix.com) eller läsa [UAVmatrix integritetspolicy](https://uavmatrix.com/privacy-policy).
+
+### Håll din länk privat {#keep-your-link-private}
+
+Den som har länken kan titta tills den slutar, så dela den bara med personer du litar på. Om en länk hamnar hos fel person trycker du på **Stoppa delning** och skapar en ny.

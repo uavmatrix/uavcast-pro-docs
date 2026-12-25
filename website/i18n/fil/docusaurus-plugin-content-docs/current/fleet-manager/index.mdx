@@ -1,0 +1,60 @@
+---
+title: "Fleet Manager - software sa pamamahala ng drone fleet"
+description: "Sinusubaybayan ng UAVmatrix Fleet Manager ang bawat drone na may UAVcast-Pro sa iisang live na mapa, kasama ang remote control, mission, VPN streaming papunta sa ground station at mga role ng team."
+sidebar_position: 1
+---
+
+# Fleet Manager
+
+Ang UAVmatrix Fleet Manager ay isang web app sa [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) para mapatakbo ang maraming drone mula sa iisang lugar. Puwedeng i-pair sa organisasyon mo ang bawat drone na may UAVcast-Pro. Pagkatapos nito, makikita mo ito sa live na mapa, mabubuksan ang terminal nito, makakapagpadala ng command, makakapag-upload ng mission, at maidadaan ang video at telemetry nito sa mga ground station na ginagamit ng mga piloto mo.
+
+<Screenshot id="fleet-manager/dashboard" alt="Dashboard ng Fleet Manager na may stats card, listahan ng status ng UAV at kamakailang aktibidad" caption="Dashboard: stats card, Status ng UAV, at Kamakailang aktibidad mula sa ilang miyembro ng team." />
+
+## Ano ang magagawa mo dito {#what-you-can-do-with-it}
+
+<CardGrid>
+  <Card href="/fleet-manager/pair-uav/" title="Magdagdag ng unang drone" description="I-pair ang drone na may UAVcast-Pro gamit ang 8-digit na code sa loob ng mga dalawang minuto." />
+  <Card href="/fleet-manager/map/" title="Subaybayan nang live ang fleet" description="Bawat drone sa iisang mapa, na may status ring, 5-minutong trail at follow mode." />
+  <Card href="/fleet-manager/fleet/remote-control/" title="Kontrolin nang malayuan ang mga drone" description="Flight mode, i-arm at i-disarm, mission at preflight calibration mula sa browser." />
+  <Card href="/fleet-manager/network/stream-bindings/" title="Mag-stream sa mga ground station" description="Magpadala ng video at MAVLink mula sa maraming drone papunta sa QGroundControl o Mission Planner sa pamamagitan ng VPN." />
+  <Card href="/fleet-manager/team/" title="Mag-imbita ng miyembro ng team" description="Mga role na Owner, Admin at Viewer kada organisasyon." />
+  <Card href="/fleet-manager/missions/" title="Magplano ng mga mission" description="Gumuhit ng waypoint, i-save ang mga mission para sa organisasyon, at i-upload ang mga ito sa anumang drone." />
+</CardGrid>
+
+## Paano nagkakasama-sama ang lahat {#how-it-fits-together}
+
+Hindi kailanman direktang kinakausap ng Fleet Manager ang flight controller. Ang UAVcast-Pro sa companion computer ng drone ang gumagawa noon, at nagpapanatili ito ng isang naka-encrypt na connection papunta sa Fleet Manager:
+
+1. **Pagpa-pair.** Humihingi ang UAVcast-Pro ng pairing code sa Fleet Manager. Ita-type mo ang code sa Fleet Manager. Pagkatapos, bibigyan ng Fleet Manager ang drone ng sarili nitong client certificate.
+2. **Control channel.** Kumokonekta ang drone sa MQTT broker ng Fleet Manager sa ibabaw ng TLS, sa port **8883**, gamit ang certificate na iyon bilang patunay. Dumadaan sa koneksyong ito ang telemetry, heartbeat, command, terminal session, at remote access sa web interface ng UAVcast-Pro. Gumagana ito kahit may NAT at cellular network, dahil palabas laging kumokonekta ang drone.
+3. **Data channel (opsyonal).** Ang video at MAVLink papunta sa ground station ay dumadaan nang peer to peer sa pribadong VPN ng organisasyon mo, isang WireGuard network na pinapatakbo ng Fleet Manager. Kung walang VPN, ipinapakita at kinokontrol pa rin ng Fleet Manager ang drone, pero hindi nito dinadaanan ang mga stream.
+
+## Mga konsepto {#concepts}
+
+| Termino | Ibig sabihin sa Fleet Manager |
+|---|---|
+| **Organisasyon** | Ang kompanya o team mo. Kabilang sa organisasyon ang mga drone, mission, VPN network at mga miyembro. Puwedeng magmay-ari ng isang organisasyon ang bawat user, at maging miyembro ng kahit ilan pang organisasyon. |
+| **UAV** | Isang drone (o rover, bangka o ibang sasakyan) na may UAVcast-Pro, naka-pair sa isang organisasyon sa isang pagkakataon. Kinikilala ito ng Fleet Manager sa pamamagitan ng device ID na kinukuha ng UAVcast-Pro mula sa CPU serial ng companion computer at sa boot disk nito, kaya napapanatili nito ang pagkakakilanlan kahit mag-reboot o magpalit ng network. |
+| **Pag-pair** | Pag-uugnay ng UAV sa isang organisasyon gamit ang 8-digit na code na ipinapakita ng UAVcast-Pro. Valid ang code nang 5 minuto. |
+| **Ground Station (GCS)** | Laptop o PC na may QGroundControl, Mission Planner o katulad, na nakasali sa VPN ng organisasyon mo para makatanggap ng mga stream. |
+| **Stream binding** | Panuntunang nagsasabing “ipadala ang video at telemetry ng UAV na ito sa ground station na iyon”. Bawat binding ay may sariling UDP port, kaya sabay-sabay na makakatanggap ang isang ground station ng maraming drone. |
+| **Mga role** | **Owner**, **Admin** o **Viewer**, itinatakda kada organisasyon. Nanonood lang ang mga Viewer; ang mga Admin at ang Owner ang puwedeng mag-pair, magkontrol at mag-configure. Tingnan ang [Mga role at pahintulot](./team/roles-and-permissions.mdx). |
+| **Mga license at seat** | Kailangan ng bawat naka-pair na UAV ng aktibong UAVcast-Pro license na pagmamay-ari ng isang miyembro ng organisasyon. Hindi gumagamit ng seat ang mga miyembro ng team. Tingnan ang [Mga license at seat](./licenses.mdx). |
+| **Status at alerto** | Online, offline, walang MAVLink at mga babala sa GPS sa mapa at listahan ng fleet, kasama ang mga announcement ng system. Tingnan ang [Mga status indicator at notification](./alerts-and-status.mdx). |
+
+## Ano ang kailangan mo {#what-you-need}
+
+Kasama ang Fleet Manager sa license mo sa UAVcast-Pro: walang hiwalay na subscription, walang dagdag na seat.
+
+<BuyLicense variant="fleet" />
+
+- Isang UAVmatrix account (ang parehong ginagamit mo sa [uavmatrix.com](https://uavmatrix.com) sa pagbili ng mga license).
+- Kahit isang companion computer na may naka-install na UAVcast-Pro at naka-activate na license. Tingnan ang [Pag-install](../get-started/installation.mdx) at [I-activate ang license mo](../get-started/license-activation.mdx).
+- Internet sa drone na may outbound HTTPS (443) at bukas na TCP **8883**.
+
+## Magsimula dito {#start-here}
+
+1. [I-set up ang organisasyon mo](./set-up-organization.mdx)
+2. [Magdagdag ng unang drone](./pair-uav.mdx)
+3. [Ikonekta ang ground station](./connect-gcs.mdx)
+4. [Mag-imbita ng miyembro ng team](./team/index.mdx)

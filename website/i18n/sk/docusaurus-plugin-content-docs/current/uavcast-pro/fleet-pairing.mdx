@@ -1,0 +1,76 @@
+---
+title: "Spárujte dron UAVcast-Pro s Fleet Manager"
+description: "Pripojte dron s UAVcast-Pro k UAVmatrix Fleet Manager: získajte párovací kód na dronu, zadajte ho vo Fleet Manager, skontrolujte spojenie, premenujte alebo zrušte párovanie."
+sidebar_position: 9
+sidebar_label: "Párovanie s Fleet Management"
+---
+
+# Párovanie s Fleet Manager
+
+Párovanie pripojí dron s UAVcast-Pro k vašej organizácii v [UAVmatrix Fleet Manager](../fleet-manager/index.mdx), cloudovej nástenke vašej flotily. Po spárovaní dron udržiava šifrované spojenie s Fleet Manager overené certifikátom a po reštarte alebo zmene siete sa samo znova pripojí. Párovanie začnete na dronu a dokončíte vo Fleet Manager. Trvá to asi dve minúty.
+
+## Predtým, ako začnete {#before-you-begin}
+
+- UAVcast-Pro s **aktivovanou licenciou** na dronu. Bez nej sa párovanie odmietne (*Nenašla sa platná licencia. Najprv aktivujte licenciu.*).
+- Používateľ so správcovskými právami v UAVcast-Pro. **Správa flotily** je pre používateľov iba na čítanie skrytá.
+- Účet Fleet Manager s rolou **Vlastník** alebo **Správca** v organizácii. Licencia dronu musí patriť členovi tejto organizácie.
+- Internet na dronu s povoleným odchádzajúcim TCP **8883** (MQTT cez TLS) a HTTPS (443).
+
+## Spárovanie dronu {#pair-the-drone}
+
+<Steps>
+
+1. Vo webovom rozhraní dronu otvorte **Správa → Správa flotily**.
+2. Vyberte **Pripojiť k Fleet Manager**. Dron si od Fleet Manager vyžiada kód a zobrazí **Párovací kód** s odpočtom **Vyprší o**, potom *Čaká sa, kým Manager potvrdí párovanie...*.
+3. V inej karte sa prihláste na [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) a otvorte **Flotila → Spárovať zariadenie**.
+4. Zadajte kód z dronu a potvrďte, že údaje o zariadení (názov hostiteľa, architektúra, verzia UAVcast-Pro) zodpovedajú dronu, ktorý máte pred sebou.
+5. Dokončite kroky vo Fleet Manager (výber VPN a názov).
+6. Späť na dronu sa stránka prepne na **Pripojenie k flotile** so stavom **Pripojené**.
+
+</Steps>
+
+<Screenshot id="uavcast-pro/fleet--connect" alt="Karta Pripojiť k Fleet Manager s tlačidlom Pripojiť k Fleet Manager" caption="Správa → Správa flotily na dronu, ktorý ešte nie je spárovaný. Výberom Pripojiť k Fleet Manager túto kartu nahradí 8-miestny Párovací kód a jeho odpočet Vyprší o." />
+
+:::info Kód platí 5 minút
+Ak vyprší skôr, ako ho zadáte, vyberte znova **Pripojiť k Fleet Manager** a získajte nový kód.
+:::
+
+Časť vo Fleet Manager vrátane organizácií, VPN a toho, čo s dronom robiť, keď je vo flotile, je popísaná v [Pridanie prvého dronu do Fleet Manager](../fleet-manager/pair-uav.mdx).
+
+## Po spárovaní {#after-pairing}
+
+Karta **Pripojenie k flotile** zobrazuje:
+
+| Pole | Význam |
+|---|---|
+| **Pripojené** / **Odpojené** | Či dron práve komunikuje s Fleet Manager. |
+| **Názov zariadenia** | Názov zobrazený vo Fleet Manager. Upraviť ho môžete tu alebo vo Fleet Manager. *Spravuje Fleet Manager* znamená, že názov je nastavený tam. |
+| **Názov hostiteľa**, **ID zariadenia** | Ako Fleet Manager identifikuje tento dron. |
+| **URL Manageru** | Inštancia Fleet Manager, s ktorou je dron spárovaný. |
+| **Naposledy pripojené** | Kedy sa dron naposledy pripojil k Fleet Manager. |
+
+Fleet Manager z dronu dostáva živú telemetriu (poloha, batéria, GPS, stav letu), stav systému UAVcast-Pro a vzdialené ovládanie služieb. Cieľové pozemné stanice, ktoré Fleet Manager vytvorí cez naviazania streamu (stream bindings), sa zobrazia na [Pozemných riadiacich staniciach](./ground-stations/index.mdx) s ikonou cloudu.
+
+Ak neskôr chcete dron pripojiť k VPN vašej organizácie, použite kartu **Fleet Manager** v časti [Virtuálna privátna sieť (VPN)](./connectivity/vpn.mdx).
+
+## Zrušenie párovania {#unpair}
+
+<Steps>
+
+1. Otvorte **Správa → Správa flotily**.
+2. Vyberte **Odpojiť od flotily** a potvrďte.
+
+</Steps>
+
+Tým sa odstráni párovanie a certifikáty dronu. Ak chcete dron znova používať vo Fleet Manager, spárujte ho znova s novým kódom. Odstráňte dron z flotily aj vo Fleet Manager, aby nezostal v zozname ako offline.
+
+## Riešenie problémov {#troubleshooting}
+
+| Príznak | Čo skontrolovať |
+|---|---|
+| *Nenašla sa platná licencia. Najprv aktivujte licenciu.* | Aktivujte licenciu na **Aplikácia**. Pozrite si [Licencia a aktivácia](../get-started/license-activation.mdx). |
+| Fleet Manager hlási, že licencia nepatrí členovi organizácie | Licencia bola kúpená e-mailom, ktorý nie je členom organizácie. Pridajte tento e-mail vo Fleet Manager (pozrite [Licencie](../fleet-manager/licenses.mdx)), alebo pozvite tento účet do organizácie. |
+| Kód vypršal | Znova vyberte **Pripojiť k Fleet Manager**. |
+| Spárované, ale stav zostáva **Odpojené** | Dron sa nemôže pripojiť k Fleet Manager na TCP 8883. Niektoré siete ho blokujú. Skontrolujte internetové pripojenie dronu a firewall. |
+
+Ďalšia pomoc: [Párovací kód je neplatný](../troubleshooting/pairing-code-invalid.mdx) a [Dron je v Fleet Manager offline](../troubleshooting/drone-offline-fleet-manager.mdx).

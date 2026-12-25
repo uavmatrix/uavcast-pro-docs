@@ -1,0 +1,60 @@
+---
+title: "תיעוד UAVcast-Pro: כל דף בממשק הווב"
+description: "מדריך לממשק הווב של UAVcast-Pro: לוח בקרה, בקר טיסה, מפת טיסה, תחנות קרקע, מצלמה, מודם, VPN, זיווג ל-Fleet Manager, משתמשים והגדרות."
+sidebar_position: 1
+sidebar_label: "סקירה"
+---
+
+# UAVcast-Pro
+
+הסעיף הזה מסביר כל דף בממשק הווב של UAVcast-Pro, לפי הסדר בסרגל הצד של היישום. בכל דף כתוב מה המסך מיועד לו, איך מגדירים אותו, ומופיעה רשימה של כל הגדרה עם ברירת המחדל שלה. חדשים ב-UAVcast-Pro? התחילו מ[ההתחלה המהירה](../get-started/quick-start.mdx).
+
+## תפעול {#operations}
+
+<CardGrid>
+  <Card href="/uavcast-pro/dashboard/" title="לוח בקרה" description="מצב בקר הטיסה, ה-GPS, הקישורים, הווידאו והספק במבט אחד." />
+  <Card href="/uavcast-pro/data-streams/" title="זרמי נתונים" description="לוחות חיים מותאמים אישית לכל ערך MAVLink או חיישן." />
+  <Card href="/uavcast-pro/flight-controller/" title="בקר טיסה" description="חיבור USB או UART עם זיהוי אוטומטי של פורט ו-baud, NTRIP/RTK ומזינים." />
+  <Card href="/uavcast-pro/flight-map/" title="מפת טיסה" description="מפה חיה, תצוגת קוקפיט HUD, חימוש וביטול חימוש, מצבים, משימות, רדיו, בודק וניתוח יומנים." />
+  <Card href="/uavcast-pro/ground-stations/" title="תחנות קרקע וווידאו" description="יעדים, והגדרה צעד אחר צעד של Mission Planner, QGroundControl, GStreamer, Android ו-VLC." />
+</CardGrid>
+
+## קישוריות {#connectivity}
+
+<CardGrid>
+  <Card href="/uavcast-pro/connectivity/cellular-modem/" title="מודם" description="מודמי HiLink ומודמי 4G/LTE רגילים, עם APN אוטומטי." />
+  <Card href="/uavcast-pro/connectivity/vpn/" title="רשת פרטית וירטואלית (VPN)" description="ה-VPN של Fleet Manager, או רשת Tailscale או ZeroTier משלכם." />
+  <Card href="/uavcast-pro/connectivity/dynamic-dns/" title="DNS דינמי" description="שמירה על שם מארח שמצביע על כתובת ה-IP הציבורית של הרחפן." />
+  <Card href="/uavcast-pro/connectivity/networks/" title="רשתות" description="ממשקים ועדיפות Wi-Fi מול מודם." />
+</CardGrid>
+
+## מדיה {#media}
+
+<CardGrid>
+  <Card href="/uavcast-pro/camera/" title="הגדרות מצלמה" description="מצלמות CSI ו-USB, רזולוציה, קצב סיביות, H.264 בהשהיה נמוכה מעל UDP." />
+  <Card href="/uavcast-pro/camera/multi-camera/" title="שתי מצלמות" description="החלפה לפי ערוץ RC או זרם כפול." />
+  <Card href="/uavcast-pro/camera/audio/" title="שמע" description="שמע ממיקרופון בתצוגה ולתחנות הקרקע." />
+  <Card href="/uavcast-pro/camera/recordings/" title="הקלטות" description="הקלטת וידאו וטלמטריה ברחפן עם סקירת טיסה." />
+</CardGrid>
+
+## ניהול {#management}
+
+<CardGrid>
+  <Card href="/uavcast-pro/fleet-pairing/" title="ניהול צי" description="זיווג הרחפן עם UAVmatrix Fleet Manager." />
+  <Card href="/uavcast-pro/users/" title="משתמשים" description="כניסת מנהל ומשתמשים לקריאה בלבד." />
+  <Card href="/uavcast-pro/application-settings/" title="יישום" description="פורט, שפה, יומנים לתמיכה, גיבוי ושחזור של מסד הנתונים." />
+</CardGrid>
+
+## פורטים במבט אחד {#ports-at-a-glance}
+
+| פורט | כיוון | לשימוש ב |
+|---|---|---|
+| TCP 80 | דפדפן ← רחפן | ממשק הווב (ניתן לשינוי) ומזינים מסוג HTTP |
+| UDP 14550 | רחפן ← תחנת קרקע | טלמטריית MAVLink (לכל יעד, ניתן לשינוי) |
+| UDP 5600 | רחפן ← תחנת קרקע | וידאו, מצלמה 1 (לכל יעד, ניתן לשינוי) |
+| UDP 5601 | רחפן ← תחנת קרקע | וידאו, מצלמה 2 עם זרם כפול (פורט וידאו + 1 כברירת מחדל) |
+| UDP 5602 | רחפן ← תחנת קרקע | שמע (פורט וידאו + 2) |
+| TCP 8889, UDP 8189 | דפדפן ← רחפן | תצוגה חיה (איתות ומדיה של WebRTC) |
+| TCP 8883 | רחפן ← Fleet Manager | חיבור Fleet Manager (MQTT מעל TLS) |
+| TCP 2101 | רחפן ← שרת NTRIP | תיקוני RTK (הפורט של השרת) |
+| UDP 14600 | חיישן ← רחפן | מזין UDP (ברירת מחדל, ניתן לשינוי) |

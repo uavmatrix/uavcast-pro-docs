@@ -1,0 +1,143 @@
+---
+title: "Lietanie mimo vizuálneho dosahu cez 4G a VPN Fleet Manager"
+sidebar_label: "Lietanie mimo vizuálneho dosahu cez 4G"
+description: "Lietanie dronom cez 4G/LTE s UAVcast-Pro, mobilným modemom a VPN služby Fleet Manager, s telemetriou a živým videom v QGroundControl alebo Mission Planner."
+sidebar_position: 2
+---
+
+# Lietanie mimo vizuálneho dosahu cez 4G
+
+Tento návod vás prevedie od skúšobnej lavice až po let cez mobilnú sieť: telemetria a živé video v QGroundControl alebo Mission Planner, kdekoľvek majú obe strany mobilné pokrytie. Používa VPN, ktorú poskytuje [Fleet Manager](../fleet-manager/index.mdx) a ktorá je súčasťou vašej licencie UAVcast-Pro. Obe strany tak nepotrebujú verejnú IP adresu ani presmerovanie portov.
+
+**Čas:** asi hodinu. **Potrebujete:**
+
+- Palubný počítač (Raspberry Pi 4 alebo 5, prípadne iná [podporovaná doska](../reference/supported-hardware.mdx)) s nainštalovaným UAVcast-Pro ([inštalácia](../get-started/installation.mdx)) a [aktivovanou licenciou](../get-started/license-activation.mdx).
+- Riadiacu jednotku letu s MAVLink (ArduPilot alebo PX4), USB dátový kábel alebo zapojenie portu TELEM.
+- USB modem 4G/LTE a dátovú SIM kartu. PIN kód SIM karty najprv vypnite v telefóne, ušetríte si tým problémy.
+- Kameru, ak chcete video.
+- Notebook s QGroundControl alebo Mission Planner a [klienta Tailscale](https://tailscale.com/download).
+- [Organizáciu v službe Fleet Manager](../fleet-manager/set-up-organization.mdx), v ktorej ste vlastník alebo správca.
+
+:::warning Pravidlá pre lety mimo priamej viditeľnosti
+Lietanie mimo priamej viditeľnosti pilota (BVLOS) vo väčšine krajín vyžaduje povolenie. UAVcast-Pro vám zabezpečí spojenie; schválenie prevádzky, posúdenie rizík a failsafe zodpovedáte vy.
+:::
+
+## Ako to funguje spolu {#how-it-fits-together}
+
+```text
+Riadiaca jednotka letu ──USB/UART── UAVcast-Pro ──4G──► internet ──► notebook
+                                    │                               │
+                                    └──── Fleet Manager VPN ────────┘
+                  telemetria a video na portoch priradenia streamu
+```
+
+Dron posiela MAVLink a video H.264 na VPN adresu vášho notebooku. VPN sprístupní notebook cez 4G tak, akoby boli oba na rovnakej lokálnej sieti.
+
+:::tip Radšej používate vlastnú VPN?
+Namiesto služby Fleet Manager môžete použiť vlastnú sieť ZeroTier alebo tailnet Tailscale: pozrite si [VPN](../uavcast-pro/connectivity/vpn.mdx) a [Vzdialený prístup cez Tailscale](./remote-access-tailscale.mdx). Kroky 1, 2 a 7 až 9 nižšie zostávajú rovnaké.
+:::
+
+## 1. Pripojte riadiacu jednotku letu {#1-connect-the-flight-controller}
+
+<Steps>
+
+1. Pripojte riadiacu jednotku letu k palubnému počítaču cez USB, alebo zapojte port TELEM (TX→RX, RX→TX, GND→GND) a na tomto porte zapnite MAVLink (`SERIALx_PROTOCOL = 2` pri ArduPilot, `MAV_x_CONFIG` pri PX4).
+2. V UAVcast-Pro otvorte **Riadiaca jednotka letu → Pripojenie**. V časti **Typ spojenia** vyberte **USB** alebo **UART / Serial** a nechajte **Port** a **Prenosová rýchlosť** na **Automaticky**.
+3. Počkajte na stav **Pripojené** a na vozidlo v poli **Vozidlo**. Ak zostane stav **Žiadny heartbeat**, pozrite si [Žiadny heartbeat MAVLink](../troubleshooting/no-mavlink-heartbeat.mdx).
+
+</Steps>
+
+## 2. Nastavte modem {#2-set-up-the-modem}
+
+<Steps>
+
+1. Zapojte modem a otvorte **Modem**.
+2. Nastavte **Zapnúť mobilný modem?** na **Áno** a vyberte **Typ modemu**: **HiLink** pri modemoch, ktoré pracujú ako USB sieťový adaptér (napríklad Huawei E3372h), **Tradičný (PPP)** pri všetkých ostatných.
+3. Pri tradičnom modeme (PPP) nechajte **Názov prístupového bodu (APN, voliteľné)** prázdny. UAVcast-Pro nájde APN pre vašu SIM kartu a zapamätá si ho.
+4. V časti **Informácie o modeme** počkajte, kým sa zobrazí mobilný operátor a adresa IPv4.
+5. Prejdite na **Siete** a vyberte **Priorita modemu (vonkajší režim)**, aby prevádzka odchádzala cez modem, aj keď je nablízku Wi-Fi.
+
+</Steps>
+
+Podrobnosti: [Mobilný modem](../uavcast-pro/connectivity/cellular-modem.mdx). Ak sa modem pripojí, ale nič sa nenačíta: [Modem pripojený, bez internetu](../troubleshooting/modem-no-internet.mdx).
+
+## 3. Zapnite VPN vo Fleet Manager {#3-turn-on-the-vpn-in-fleet-manager}
+
+Vo Fleet Manager otvorte **Sieť**. Ak sa zobrazí **Zapnúť sieť VPN**, kliknite na ňu. Vytvorí sa tak súkromná sieť vašej organizácie. Pozrite si [Sieť a VPN](../fleet-manager/network/index.mdx).
+
+## 4. Spárujte dron a pripojte ho do VPN {#4-pair-the-drone-and-put-it-on-the-vpn}
+
+<Steps>
+
+1. V UAVcast-Pro prejdite na **Správa → Správa flotily** a vyberte **Pripojiť k Fleet Manager**. Poznačte si osemmiestny kód.
+2. Vo Fleet Manager prejdite na **Flotila → Spárovať zariadenie**, zadajte kód a potvrďte zariadenie.
+3. V kroku **Pripojenie VPN** nechajte označené **Zapnúť VPN pre toto UAV** a vyberte **Dokončiť párovanie**.
+4. Dron sa zobrazí v časti **Sieť → Pripojené zariadenia** s typom **UAV** a adresou `100.x.y.z`.
+
+</Steps>
+
+Celý postup: [Pridanie prvého dronu do Fleet Manager](../fleet-manager/pair-uav.mdx).
+
+## 5. Pripojte notebook do VPN {#5-put-the-laptop-on-the-vpn}
+
+<Steps>
+
+1. Nainštalujte Tailscale do notebooku. Účet Tailscale nepotrebujete: Fleet Manager prevádzkuje vlastný VPN server.
+2. Vo Fleet Manager v časti **Sieť → Zariadenia** skopírujte **Príkaz na pripojenie GCS** v časti **Pripojiť zariadenie** a spustite ho v notebooku ako správca (`sudo` na macOS a Linuxe).
+3. Notebook sa zobrazí v časti **Pripojené zariadenia**. V stĺpci **Typ** vyberte **Nastaviť**, zvoľte **Riadiaca pozemná stanica (GCS)** a vyberte **Dokončiť nastavenie**.
+4. Otestujte z notebooku príkazom `ping <drone VPN IP>`. Potom otvoríte webové rozhranie dronu na adrese `http://<drone VPN IP>/`.
+
+</Steps>
+
+Podrobnosti a snímky obrazovky: [Pripojenie pozemnej stanice](../fleet-manager/connect-gcs.mdx).
+
+## 6. Pošlite telemetriu a video do notebooku {#6-send-telemetry-and-video-to-the-laptop}
+
+<Steps>
+
+1. Vo Fleet Manager prejdite na **Sieť → Priradenia streamov** a vyberte **Pridať priradenie**.
+2. Vyberte dron a notebook a potom vyberte **Vytvoriť priradenie**. Fleet Manager pošle cieľ na dron; na jeho stránke **Pozemné stanice** sa zobrazí s ikonou cloudu.
+3. Porty videa a telemetrie si pozrite v stĺpci **Porty** priradenia. Pre prvý dron v notebooku sú to predvolené hodnoty `5600` a `14550`.
+4. V notebooku povoľte v firewalle prichádzajúce UDP na týchto portoch (príkazy nájdete v [Žiadne video, kontrola 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
+
+</Steps>
+
+## 7. Spustite kameru {#7-start-the-camera}
+
+<Steps>
+
+1. Otvorte **Kamera → Nastavenia kamery**, nastavte **Zapnúť kameru?** na **Áno** a v **Vybrať kameru** vyberte kameru.
+2. Pri LTE začnite s **Rozlíšenie** 1280×720, **Vyberte FPS** 15–20 a **Bitová rýchlosť:** okolo 1000–1500 kbps.
+3. Nastavenia sa ukladajú hneď, ako ich meníte. Ak kamera ešte nebeží, stlačte **Spustiť**.
+
+</Steps>
+
+## 8. Otvorte pozemnú stanicu {#8-open-the-ground-station}
+
+- **QGroundControl** sa pripojí na UDP 14550 sám. Pre video v nastaveniach videa nastavte **Zdroj** na **UDP h.264 Video Stream** a zadajte video port z priradenia.
+- **Mission Planner**: vyberte **UDP**, stlačte **Connect** a zadajte telemetrický port z priradenia. Video nastavíte zdrojom GStreamer podľa stránky [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
+
+## 9. Otestujte 4G pred letom {#9-test-on-4g-before-you-fly}
+
+<Steps>
+
+1. Vypnite Wi-Fi na palubnom počítači, alebo dron odneste mimo jeho dosahu, aby jedinou cestou bol modem.
+2. Skontrolujte dashboard: **Mobilné dáta** pripojené, **VPN** pripojená, **Pozemná stanica** v stave *Odosiela sa*, **Video** beží.
+3. Sledujte spojenie 10 minút na zemi, ideálne na mieste vzletu. Hľadajte zamrznutie videa a výpadky telemetrie.
+4. V **Riadiaca jednotka letu → Pripojenie** skontrolujte **Informácie o failsafe GCS**. Ak sa zobrazí **Upozornenie – failsafe je vypnutý**, zapnite GCS failsafe na riadiacej jednotke letu (ArduPilot: `FS_GCS_ENABL` pri Plane, `FS_GCS_ENABLE` pri Copter; PX4: `NAV_DLL_ACT`) a vyberte akciu, ktorú má vykonať, aby dron pri strate spojenia konal sám.
+
+</Steps>
+
+:::tip Nahrávajte každý let
+Zapnite **Nahrávať automaticky pri armovaní** v časti **Kamera → Nahrávky → Nastavenia**. Získate video a telemetrický záznam každého letu na neskoršie rozbory: [Nahrávanie letov a ich rozbor](./recording-flight-review.mdx).
+:::
+
+:::note UAVnet sa vyraďuje
+UAVnet, hostovaný ZeroTier riadiaci server spoločnosti UAVmatrix, sa ukončuje v prospech služby Fleet Manager. Ak vaše drony dnes používajú sieť UAVnet, presuňte ich do VPN služby Fleet Manager podľa postupu vyššie.
+:::
+
+## Ďalšie kroky {#next-steps}
+
+- [Posielanie do viacerých pozemných staníc](./multiple-ground-stations.mdx)
+- [Pridanie korekcií RTK z NTRIP castera](./rtk-ntrip-caster.mdx)
+- Spravujete viac dronov? [Zavedenie flotily do Fleet Manager](./fleet-onboarding.mdx)

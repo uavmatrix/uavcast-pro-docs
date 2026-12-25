@@ -1,0 +1,145 @@
+---
+title: "Stream drone-video live til YouTube, Twitch eller Facebook med MavCraft GCS"
+description: "Hvor du finder din YouTube-streamnøgle, hvor du indsætter den i MavCraft GCS, og hvordan du går live med HUD'et over videoen. Også Twitch, Facebook, enhver RTMP-server og SRT."
+sidebar_position: 1
+sidebar_label: "Gå live"
+---
+
+# Gå live
+
+**Gå live** sender dronens video, med HUD'et tegnet ovenpå, direkte fra MavCraft til YouTube, Twitch, Facebook, din egen server eller en udsendelsesmodtager. Du skal ikke bruge OBS eller et andet program.
+
+Åbn fanen **Video** på højre kant, og åbn afsnittet **Gå live**.
+
+## Stream til YouTube {#youtube}
+
+Du skal bruge én ting fra YouTube: din **streamnøgle**. Den fortæller YouTube, hvilken kanal videoen hører til.
+
+### 1. Kopiér streamnøglen {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Her står streamnøglen i YouTube Studio." />
+
+1. Klik i MavCraft på **Åbn YouTube Studio** i afsnittet Gå live, og log ind på din kanal.
+2. Klik på **Create** øverst til højre, og derefter på **Go live**.
+3. Klik på **Stream** i menuen til venstre. Første gang klikker du på **Create stream** og giver den en titel.
+4. Ved siden af **Stream key** klikker du på **Copy**.
+
+Du har ikke brug for stream-URL'en på den side. MavCraft kender allerede YouTubes adresse og sender videoen krypteret.
+
+:::note Første gang på denne kanal?
+YouTube kan bruge **op til 24 timer** på at slå livestreaming til, og kanalen skal være verificeret. Gør det dagen før, du har brug for det. Se [Kom i gang med livestreaming](https://support.google.com/youtube/answer/2474026) i YouTube-hjælpen.
+:::
+
+### 2. Indsæt den i MavCraft, og gå live {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Afsnittet Gå live med fem nummererede mærker: Stream til sat til YouTube, feltet Streamnøgle udfyldt med prikker, Send sat til Video + HUD, bitraten og den orange knap Gå live">
+
+1. Sæt **Stream til** til **YouTube**.
+2. Indsæt nøglen i **Streamnøgle**, og tryk på **Enter**. Den gemmes i denne computers nøglering, så du gør det kun én gang.
+3. Vælg hvad du vil **Send**. **Video + HUD** er den almindelige.
+4. Behold størrelsen og bitraten, som de er, til et første forsøg. Se [Billedkvalitet](#quality).
+5. Klik på **Gå live**.
+
+</Showcase>
+
+### 3. Tjek, at du er live {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Den nederste del af Gå live-afsnittet, mens der streames: knappen Stop streaming og en linje med en rød prik, Live, 1280×720, 30 fps, 4,1 Mbit/s, GPU-encoder, lyd slået til" reverse>
+
+Linjen under knappen viser **Live**, når YouTube har accepteret videoen. Det tager nogle sekunder.
+
+Et rødt **LIVE**-mærke med tiden på luften bliver i topbjælken på alle sider, så du aldrig glemmer, at den er tændt. Klik på det for at komme tilbage til disse indstillinger.
+
+![Det røde LIVE-mærke med tiden på luften i topbjælken](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio viser billedet et par sekunder senere. Er **auto-start** slået fra for din stream, skal du også trykke på **Gå live** i YouTube Studio.
+
+Klik på **Stop streaming** i MavCraft, når du er færdig.
+
+:::tip Prøv det privat først
+Sæt streamen til **Privat** eller **Ikke vist på listen** i YouTube Studio før en test. Seerne ser alt, som HUD'et viser.
+:::
+
+:::warning Hold streamnøglen hemmelig
+Enhver, der har din nøgle, kan streame til din kanal. MavCraft viser aldrig en gemt nøgle, og den skrives aldrig til indstillingsfiler eller logs. Hvis en nøgle er lækket, fx på et skærmbillede, klik på **Reset** ved siden af den i YouTube Studio, og indsæt den nye i MavCraft.
+:::
+
+## Twitch, Facebook og andre RTMP-servere {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Afsnittet Gå live med Stream til sat til RTMP, en serveradresse, der starter med rtmps://live.example.com/app, og en streamnøgle vist som prikker">
+
+1. Sæt **Stream til** til **RTMP**.
+2. Skriv **Server**-adressen fra tabellen nedenfor.
+3. Indsæt **Stream key**, og tryk på **Enter**.
+4. Klik på **Gå live**.
+
+Har du fået én lang adresse med nøglen til sidst, så indsæt den hele i **Server**. MavCraft flytter nøglen over i sit eget felt.
+
+</Showcase>
+
+| Tjeneste | Server | Hvor du finder nøglen |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | **Server URL**, som vises ved siden af nøglen | Live Producer › Streaming software |
+| Vimeo, Wowza og andre | RTMP- eller RTMPS-adressen i begivenhedens indstillinger | Samme side |
+| Din egen MediaMTX- eller nginx-rtmp-server | `rtmp://192.168.1.10/live` | Et navn du selv vælger, fx `drone` |
+
+Vælg en adresse, der starter med `rtmps://`, når tjenesten tilbyder en. Videoen er så krypteret undervejs.
+
+## SRT, til en kommandocentral eller en udsender {#srt}
+
+SRT sender tabt video om igen, så den klarer et dårligt netværk bedre end RTMP. Brug den, når modtageren beder om det.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Afsnittet Gå live med Stream til sat til SRT: server 203.0.113.5:9000, stream-ID og adgangsfrase vist som prikker, og en latens på 200 ms" reverse>
+
+1. Sæt **Stream til** til **SRT**.
+2. Skriv modtagerens vært og port i **Server**, fx `203.0.113.5:9000`.
+3. Udfyld **Stream-ID** og **Adgangsfrase**, hvis du har fået dem. En adgangsfrase har 10 til 79 tegn og krypterer streamen.
+4. Sæt **Latens**. Brug cirka fire gange rundturstiden til modtageren, og mere på et dårligt netværk. 200 ms er et godt udgangspunkt.
+5. Klik på **Gå live**.
+
+</Showcase>
+
+Du kan også indsætte en hel SRT-adresse i **Server**. MavCraft udfylder de andre felter ud fra den:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+Til at teste med [MediaMTX](https://mediamtx.org) på dit eget netværk bruger du server `192.168.1.10:8890` og stream-ID `publish:drone`. Åbn derefter `http://192.168.1.10:8888/drone` i en browser for at se med.
+
+## Billedkvalitet {#quality}
+
+| Din internetforbindelse | Størrelse | Billedhastighed | Bitrate |
+| --- | --- | --- | --- |
+| Svagt 4G, cirka 3 Mbit/s op | 480p | 25 | 1500 kbit/s |
+| Normalt 4G eller 5G, 6 Mbit/s op eller mere | 720p | 30 | 4000 kbit/s (standard) |
+| Hurtigt, 12 Mbit/s op eller mere | 1080p | 30 | 8000 kbit/s |
+
+Det er gode udgangspunkter. Din upload-hastighed bør være cirka halvanden gange bitraten, fordi en forbindelse aldrig er helt stabil. YouTube har sin egen liste over [anbefalede bitrater](https://support.google.com/youtube/answer/2853702).
+
+- **Send:** **Video + HUD** tegner instrumenterne på videoen. **Kun HUD** sender instrumenterne uden kamerabilledet. **Kun video** videresender kameraets egen stream, som den er, og bruger næsten ingen CPU.
+- **HUD:** **Fuld** eller **Minimal** instrumenter i streamen. Det ændrer ikke din egen skærm.
+- **Lyd:** sender lyden fra hovedvideoen, også når dine egne højttalere er slukket. Du kan skifte den, mens du er live.
+
+Resten af indstillingerne er låst, mens du er live. Stop streamen for at ændre dem.
+
+## Hvis det ikke virker {#troubleshooting}
+
+| Besked | Hvad du gør |
+| --- | --- |
+| **Venter på video** | Hovedvideoen spiller ikke endnu. Start den under [Video › Kilde](./video.mdx#source). |
+| **Serveren afviste streamen. Tjek streamnøglen** | Kopiér nøglen igen. Kontrollér, at det er nøglen til denne kanal, og at den ikke er nulstillet. |
+| **Serveren lukker forbindelsen igen og igen** | Nøglen er forkert, eller livestreaming er ikke slået til for kanalen endnu. |
+| **Serverens navn blev ikke fundet** eller **Serveren kan ikke nås** | Kontrollér serveradressen og denne computers internetforbindelse. Nogle firmanetværk blokerer port 1935 (RTMP). Prøv en `rtmps://`-adresse. |
+| **Internetforbindelsen kan ikke følge med** | Sænk **Bitrate**, og derefter **Størrelse**. |
+| **Denne computer kan ikke tegne streamen hurtigt nok** | Sænk **Størrelse** eller **Billedhastighed**, eller brug **Kun video**. |
+| **Modtageren svarer ikke** (SRT) | Kontrollér adressen, og at modtageren kører og lytter på den UDP-port. |
+| **Forkert adgangsfrase, eller kun den ene side bruger en** (SRT) | Skriv den samme adgangsfrase på begge sider, eller lad den være tom på begge. |
+| **Genopretter forbindelsen** | Forbindelsen er tabt. MavCraft prøver selv igen. |
+
+Når du streamer [demoen](../connections.mdx#demo), er HUD'et stemplet **DEMO**, så ingen tager det for en rigtig flyvning.
+
+For at sende billedet til et program på dit eget netværk i stedet, se [HUD-udgang](./hud-output.mdx).

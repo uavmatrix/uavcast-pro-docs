@@ -1,0 +1,34 @@
+---
+title: "Panduan UAVcast-Pro dan Fleet Manager"
+description: "Panduan langkah demi langkah untuk UAVcast-Pro: terbang lewat 4G, akses jarak jauh dengan VPN, beberapa stasiun darat, RTK lewat NTRIP, dua kamera, dan penyiapan armada."
+sidebar_position: 1
+---
+
+# Panduan
+
+Panduan lengkap yang memadukan beberapa fitur untuk menyelesaikan pekerjaan nyata. Setiap panduan mencantumkan apa yang Anda perlukan di awal dan diakhiri dengan pemeriksaan bahwa semuanya berfungsi.
+
+## Konektivitas {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="Terbang di luar jarak pandang lewat 4G" description="Modem, VPN Fleet Manager, telemetri dan video ke QGroundControl atau Mission Planner." />
+  <Card href="/guides/remote-access-tailscale/" title="Akses jarak jauh dengan Tailscale" description="Jangkau drone di tailnet Anda lewat LTE, tanpa port forwarding." />
+  <Card href="/guides/multiple-ground-stations/" title="Kirim ke beberapa stasiun darat" description="Pilot, operator muatan, dan pengamat hanya-baca untuk satu drone." />
+</CardGrid>
+
+## Posisi dan video {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="RTK lewat 4G dengan caster NTRIP" description="Koreksi RTCM3 dari caster ke flight controller untuk RTK Fixed." />
+  <Card href="/guides/dual-camera-rc-switching/" title="Dua kamera: pergantian RC atau dual stream" description="Ganti kamera dari transmitter, atau alirkan keduanya sekaligus." />
+  <Card href="/uavcast-pro/ground-stations/" title="Terima video di stasiun darat Anda" description="Mission Planner, QGroundControl, GStreamer di Windows, Linux, dan macOS, Android, VLC, dan RTSP." />
+  <Card href="/guides/recording-flight-review/" title="Rekam penerbangan dan tinjau ulang" description="Video dan telemetri di drone, diputar ulang dalam satu lini waktu." />
+</CardGrid>
+
+## Armada {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="Siapkan armada dengan Fleet Manager" description="Lisensi, penamaan, pemasangan, VPN organisasi, dan binding stream untuk 20+ drone." />
+</CardGrid>
+
+Ada yang tidak berfungsi? Mulailah dari [Pemecahan masalah](../troubleshooting/index.mdx).

@@ -1,0 +1,34 @@
+---
+title: "Inspektera live-MAVLink-meddelanden i UAVcast-Pros webbgränssnitt"
+description: "Använd UAVcast-Pro MAVLink-inspektör för att se varje meddelande från flygkontrollen med dess hastighet, system-ID och komponent-ID, och felsöka telemetri och injektorer."
+sidebar_position: 4
+sidebar_label: "Inspektör"
+---
+
+# MAVLink-inspektör
+
+Inspektören listar varje MAVLink-meddelande som UAVcast-Pro tar emot, grupperat per farkost, med dess hastighet och senaste fältvärden. Använd den för att kontrollera att flygkontrollen skickar det du förväntar dig, för att ta reda på exakta fältnamn för ett meddelande, eller för att bekräfta att en [injektor](../flight-controller/injectors.mdx) ger `NAMED_VALUE_FLOAT`-meddelanden. Öppna **Flygkarta → Inspektör**.
+
+<Screenshot id="uavcast-pro/flight-map--inspector" alt="MAVLink-inspektör med anslutningsstatus och meddelandelistan för system 1, med meddelandenamn, hastigheter i Hz och antal" caption="Flygkarta → Inspektör med meddelandena från flygkontrollen (system 1) och ATTITUDE utfällt." />
+
+## Vad du ser {#what-you-see}
+
+**MAVLink-anslutningsstatus** överst: **Anslutning**, **Farkost**, **GPS-satelliter**, **Totalt antal meddelanden** och **Systemidentifiering**.
+
+**Meddelandeinspektör** nedanför: en grupp per farkost (*Farkost (Systemidentifiering: 1)*), och i den en rad per meddelande med:
+
+- meddelandenamnet,
+- **KOMP**: komponent-ID:t som skickade det (1 = autopilot, 194 = standard för injektorer),
+- hastigheten i **Hz** och antalet mottagna meddelanden.
+
+Öppna ett meddelande för att se dess fält och aktuella värden.
+
+## Vanliga kontroller {#typical-checks}
+
+| Fråga | Titta efter |
+|---|---|
+| Skickar GPS:en data? | `GPS_RAW_INT` på 2 till 10 Hz, och `GPS_RTK` om du använder [RTK](../flight-controller/ntrip-rtk.mdx). |
+| Varför går telemetrin långsamt i markstationen? | Låga hastigheter på `ATTITUDE`, `VFR_HUD` eller `GLOBAL_POSITION_INT`. Höj hastigheterna för `SRx_`-strömmarna på flygkontrollens MAVLink-port. |
+| Fungerar min injektor? | `NAMED_VALUE_FLOAT` under KOMP 194 (eller den compid du angav). |
+
+Om listan säger *Väntar på meddelanden...* är flygkontrollanslutningen inte uppkopplad. Se [Flygkontroller](../flight-controller/index.mdx).

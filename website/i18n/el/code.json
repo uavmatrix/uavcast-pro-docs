@@ -1,0 +1,1244 @@
+{
+  "buy.cta": {
+    "message": "Αγορά UAVcast-Pro"
+  },
+  "buy.plans": {
+    "message": "Δείτε πακέτα και τιμές"
+  },
+  "buy.boxAria": {
+    "message": "Αγορά άδειας UAVcast-Pro"
+  },
+  "buy.fleetText": {
+    "message": "Το Fleet Manager περιλαμβάνεται με την άδεια UAVcast-Pro. Κάθε drone που συζεύγνετε χρειάζεται μία."
+  },
+  "buy.activateText": {
+    "message": "Χρειάζεστε άδεια UAVcast-Pro για να ενεργοποιήσετε το drone. Αγοράστε μία στο κατάστημα UAVmatrix."
+  },
+  "doc.aiPrompt": {
+    "message": "Διαβάστε το {url} και βοηθήστε με. Χρησιμοποιώ το {product}."
+  },
+  "doc.readingTime": {
+    "message": "Ανάγνωση {n} λεπτ."
+  },
+  "doc.copyPageTitle": {
+    "message": "Αντιγραφή της σελίδας ως Markdown, για σημειώσεις ή βοηθό AI"
+  },
+  "doc.copied": {
+    "message": "Αντιγράφηκε"
+  },
+  "doc.copyFailed": {
+    "message": "Η αντιγραφή απέτυχε"
+  },
+  "doc.copyPage": {
+    "message": "Αντιγραφή σελίδας"
+  },
+  "doc.pageActions": {
+    "message": "Περισσότερες ενέργειες σελίδας: αντιγραφή, άνοιγμα σε βοηθό AI, προβολή ως Markdown"
+  },
+  "doc.copyMarkdown": {
+    "message": "Αντιγραφή σελίδας ως Markdown"
+  },
+  "doc.copyMarkdownSub": {
+    "message": "Για σημειώσεις ή οποιονδήποτε βοηθό AI"
+  },
+  "doc.openChatGPT": {
+    "message": "Άνοιγμα στο ChatGPT"
+  },
+  "doc.openChatGPTSub": {
+    "message": "Ρωτήστε το ChatGPT για αυτή τη σελίδα"
+  },
+  "doc.openClaude": {
+    "message": "Άνοιγμα στο Claude"
+  },
+  "doc.openClaudeSub": {
+    "message": "Ρωτήστε το Claude για αυτή τη σελίδα"
+  },
+  "doc.viewMarkdown": {
+    "message": "Προβολή ως Markdown"
+  },
+  "doc.viewMarkdownSub": {
+    "message": "Έκδοση απλού κειμένου αυτής της σελίδας"
+  },
+  "doc.edit": {
+    "message": "Επεξεργασία"
+  },
+  "feedback.question": {
+    "message": "Σας βοήθησε αυτή η σελίδα;"
+  },
+  "feedback.yes": {
+    "message": "Ναι"
+  },
+  "feedback.no": {
+    "message": "Όχι"
+  },
+  "feedback.thanks": {
+    "message": "Ευχαριστούμε που μας το είπατε."
+  },
+  "feedback.what": {
+    "message": "Τι έλειπε ή ήταν λάθος; Διαβάζουμε κάθε αναφορά."
+  },
+  "feedback.placeholder": {
+    "message": "Για παράδειγμα: η ρύθμιση έχει άλλο όνομα στην έκδοσή μου"
+  },
+  "feedback.send": {
+    "message": "Αποστολή σχολίων"
+  },
+  "feedback.or": {
+    "message": "ή"
+  },
+  "feedback.issue": {
+    "message": "ανοίξτε ένα ζήτημα στο GitHub"
+  },
+  "feedback.or2": {
+    "message": "/"
+  },
+  "feedback.email": {
+    "message": "στείλτε e-mail στην υποστήριξη"
+  },
+  "install.copied": {
+    "message": "Αντιγράφηκε"
+  },
+  "install.copyAria": {
+    "message": "Αντιγραφή της εντολής εγκατάστασης"
+  },
+  "install.copy": {
+    "message": "Αντιγραφή"
+  },
+  "install.oneCommand": {
+    "message": "Εγκατάσταση με μία εντολή"
+  },
+  "install.docNote": {
+    "message": "Εκτελέστε την στον συνοδευτικό υπολογιστή (64-bit Raspberry Pi OS, Debian ή Ubuntu, με internet). Τα βήματα παρακάτω εξηγούν τι κάνει και πώς προετοιμάζεται η συσκευή."
+  },
+  "install.heroLabel": {
+    "message": "Εγκατάσταση UAVcast-Pro"
+  },
+  "install.moreLink": {
+    "message": "Άλλες μέθοδοι και απαιτήσεις"
+  },
+  "q.mp": {
+    "message": "Βίντεο στο Mission Planner"
+  },
+  "q.qgc": {
+    "message": "Βίντεο στο QGroundControl"
+  },
+  "q.gstWin": {
+    "message": "GStreamer στα Windows"
+  },
+  "q.pairing": {
+    "message": "Κωδικός σύζευξης"
+  },
+  "q.apn": {
+    "message": "Ρυθμίσεις APN"
+  },
+  "q.heartbeat": {
+    "message": "Χωρίς heartbeat MAVLink"
+  },
+  "goal.first.tag": {
+    "message": "Ξεκινήστε από εδώ"
+  },
+  "goal.first.title": {
+    "message": "Ρυθμίζω το πρώτο μου drone"
+  },
+  "goal.first.body": {
+    "message": "Εγκαταστήστε το UAVcast-Pro στον συνοδευτικό υπολογιστή, συνδέστε τον ελεγκτή πτήσης και πάρτε ζωντανό βίντεο στον σταθμό εδάφους σας."
+  },
+  "goal.first.quick": {
+    "message": "Γρήγορη εκκίνηση"
+  },
+  "goal.first.mp": {
+    "message": "Βίντεο στο Mission Planner"
+  },
+  "goal.first.qgc": {
+    "message": "Βίντεο στο QGroundControl"
+  },
+  "goal.first.gcs": {
+    "message": "Προσθέστε τον σταθμό εδάφους σας"
+  },
+  "goal.first.license": {
+    "message": "Ενεργοποιήστε την άδειά σας"
+  },
+  "goal.first.hw": {
+    "message": "Απαιτήσεις υλικού"
+  },
+  "goal.fleet.tag": {
+    "message": "Κάτοχοι και διαχειριστές"
+  },
+  "goal.fleet.title": {
+    "message": "Διαχειρίζομαι στόλο"
+  },
+  "goal.fleet.body": {
+    "message": "Φέρτε drone, σταθμούς εδάφους και άδειες σε έναν οργανισμό, παρακολουθήστε κάθε πτήση σε ζωντανό χάρτη και δώστε στην ομάδα σας τη σωστή πρόσβαση."
+  },
+  "goal.fleet.org": {
+    "message": "Δημιουργία οργανισμού"
+  },
+  "goal.fleet.pair": {
+    "message": "Συζεύξτε drone με κωδικό"
+  },
+  "goal.fleet.team": {
+    "message": "Ρόλοι Κάτοχος, Διαχειριστής και Θεατής"
+  },
+  "goal.fleet.overview": {
+    "message": "Επισκόπηση Fleet Manager"
+  },
+  "goal.api.tag": {
+    "message": "HTTP · UDP · MAVLink"
+  },
+  "goal.api.title": {
+    "message": "Ενσωματώνω μέσω API"
+  },
+  "goal.api.body": {
+    "message": "Στείλτε τις δικές σας τιμές αισθητήρων στη ροή MAVLink, λάβετε το βίντεο στο δικό σας λογισμικό και δρομολογήστε την τηλεμετρία σε περισσότερα εργαλεία."
+  },
+  "goal.api.injectors": {
+    "message": "Εισαγωγείς τηλεμετρίας (HTTP, UDP, σειριακή)"
+  },
+  "goal.api.video": {
+    "message": "Λήψη βίντεο με GStreamer στα Windows"
+  },
+  "goal.api.ports": {
+    "message": "Θύρες και πρωτόκολλα"
+  },
+  "goal.api.streams": {
+    "message": "Πίνακες Ροών δεδομένων"
+  },
+  "goal.broken.tag": {
+    "message": "Ξεκινήστε από το σύμπτωμα"
+  },
+  "goal.broken.title": {
+    "message": "Κάτι δεν λειτουργεί"
+  },
+  "goal.broken.body": {
+    "message": "Κάθε διόρθωση παραθέτει ελέγχους με τη σειρά που λύνει τις περισσότερες περιπτώσεις, με την ακριβή ρύθμιση που πρέπει να δείτε."
+  },
+  "goal.broken.video": {
+    "message": "Δεν υπάρχει βίντεο στον σταθμό εδάφους"
+  },
+  "goal.broken.hb": {
+    "message": "Χωρίς heartbeat MAVLink"
+  },
+  "goal.broken.logs": {
+    "message": "Συλλογή αρχείων καταγραφής για την υποστήριξη"
+  },
+  "goal.broken.all": {
+    "message": "Όλη η αντιμετώπιση προβλημάτων"
+  },
+  "feat.video": {
+    "message": "Ροή βίντεο"
+  },
+  "feat.video.desc": {
+    "message": "H.264 μέσω UDP, δύο κάμερες, εγγραφή"
+  },
+  "feat.gcs": {
+    "message": "Τηλεμετρία και GCS"
+  },
+  "feat.gcs.desc": {
+    "message": "Mission Planner, QGroundControl και άλλα"
+  },
+  "feat.modem": {
+    "message": "Μόντεμ κινητής"
+  },
+  "feat.modem.desc": {
+    "message": "Μόντεμ HiLink και stick, αυτόματο APN"
+  },
+  "feat.vpn": {
+    "message": "VPN"
+  },
+  "feat.vpn.desc": {
+    "message": "Πρόσβαση στο drone χωρίς προώθηση θυρών"
+  },
+  "feat.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "feat.rtk.desc": {
+    "message": "Θέση εκατοστού μέσω της σύνδεσης κινητής"
+  },
+  "feat.inj": {
+    "message": "Εισαγωγείς"
+  },
+  "feat.inj.desc": {
+    "message": "Οι αισθητήρες σας ως τιμές MAVLink"
+  },
+  "pl.u.install": {
+    "message": "Εγκατάσταση"
+  },
+  "pl.u.camera": {
+    "message": "Ροή βίντεο"
+  },
+  "pl.u.modem": {
+    "message": "Μόντεμ κινητής"
+  },
+  "pl.u.rtk": {
+    "message": "RTK / NTRIP"
+  },
+  "pl.f.org": {
+    "message": "Ρυθμίστε τον οργανισμό σας"
+  },
+  "pl.f.pair": {
+    "message": "Συζεύξτε το πρώτο σας UAV"
+  },
+  "pl.f.map": {
+    "message": "Ζωντανός χάρτης και τηλεμετρία"
+  },
+  "pl.f.team": {
+    "message": "Μέλη και ρόλοι"
+  },
+  "start.quick.meta": {
+    "message": "Σεμινάριο · Raspberry Pi"
+  },
+  "start.quick.title": {
+    "message": "Γρήγορη εκκίνηση"
+  },
+  "start.quick.desc": {
+    "message": "Από μια κενή κάρτα SD σε ζωντανό βίντεο και τηλεμετρία στον σταθμό εδάφους σας."
+  },
+  "start.quick.step0": {
+    "message": "Εγκαταστήστε 64-bit λειτουργικό"
+  },
+  "start.quick.step1": {
+    "message": "Εκτελέστε το πρόγραμμα εγκατάστασης"
+  },
+  "start.quick.step2": {
+    "message": "Συνδέστε τον ελεγκτή πτήσης"
+  },
+  "start.quick.step3": {
+    "message": "Προσθέστε τον σταθμό εδάφους σας"
+  },
+  "start.hw.meta": {
+    "message": "Αναφορά"
+  },
+  "start.hw.title": {
+    "message": "Απαιτήσεις υλικού"
+  },
+  "start.hw.desc": {
+    "message": "Συνοδευτικοί υπολογιστές, ελεγκτές πτήσης, κάμερες και μόντεμ. Ελέγξτε το πριν αγοράσετε εξαρτήματα."
+  },
+  "start.hw.b0": {
+    "message": "Raspberry Pi, NVIDIA Jetson, Orange Pi"
+  },
+  "start.hw.b1": {
+    "message": "Οποιοσδήποτε υπολογιστής Linux arm64 ή amd64"
+  },
+  "start.hw.b2": {
+    "message": "Οποιοσδήποτε ελεγκτής πτήσης MAVLink (ArduPilot, PX4)"
+  },
+  "start.hw.b3": {
+    "message": "Μόντεμ USB και LTE HiLink"
+  },
+  "start.license.meta": {
+    "message": "Αδειοδότηση"
+  },
+  "start.license.title": {
+    "message": "Ενεργοποιήστε την άδειά σας"
+  },
+  "start.license.desc": {
+    "message": "Ενεργοποιήστε ένα κλειδί σε συσκευή, μεταφέρετέ το σε νέο υλικό και δείτε πώς λειτουργούν οι θέσεις συσκευών."
+  },
+  "start.license.step0": {
+    "message": "Αγοράστε κλειδί στο κατάστημα UAVmatrix"
+  },
+  "start.license.step1": {
+    "message": "Ανοίξτε Εφαρμογή › Διαχείριση αδειών"
+  },
+  "start.license.step2": {
+    "message": "Εισαγάγετε το κλειδί ενώ είστε online"
+  },
+  "pop.mp": {
+    "message": "Mission Planner: τηλεμετρία και βίντεο"
+  },
+  "pop.mp.desc": {
+    "message": "Τηλεμετρία στο UDP 14550 και η πηγή βίντεο GStreamer για το HUD."
+  },
+  "pop.qgc": {
+    "message": "QGroundControl: τηλεμετρία και βίντεο"
+  },
+  "pop.qgc.desc": {
+    "message": "Τηλεμετρία και βίντεο H.264 στο UDP 5600, σε υπολογιστή και Android."
+  },
+  "pop.gstwin": {
+    "message": "Λήψη βίντεο με GStreamer στα Windows"
+  },
+  "pop.gstwin.desc": {
+    "message": "Εγκαταστήστε τη σωστή έκδοση GStreamer και παίξτε τη ροή από το drone."
+  },
+  "pop.4g": {
+    "message": "Πτήση πέρα από την οπτική επαφή μέσω 4G"
+  },
+  "pop.4g.desc": {
+    "message": "Μόντεμ, VPN του Fleet Manager, τηλεμετρία και βίντεο προς το QGroundControl ή το Mission Planner."
+  },
+  "pop.pair": {
+    "message": "Συζεύξτε ένα drone με το Fleet Manager"
+  },
+  "pop.pair.desc": {
+    "message": "Πληκτρολογήστε τον 8ψήφιο κωδικό που εμφανίζει το UAVcast-Pro στο Fleet Manager."
+  },
+  "pop.modem": {
+    "message": "Ρυθμίστε μόντεμ κινητής"
+  },
+  "pop.modem.desc": {
+    "message": "Μόντεμ HiLink ή stick, APN και αυτόματη σύνδεση."
+  },
+  "pop.gcs": {
+    "message": "Συνδέστε το Mission Planner ή το QGroundControl"
+  },
+  "pop.gcs.desc": {
+    "message": "Τηλεμετρία στο UDP 14550 και βίντεο στο UDP 5600 προς κάθε σταθμό εδάφους."
+  },
+  "pop.rtk": {
+    "message": "RTK μέσω 4G με διακομιστή NTRIP"
+  },
+  "pop.rtk.desc": {
+    "message": "Διορθώσεις RTCM3 από διακομιστή προς τον ελεγκτή πτήσης για RTK Fixed."
+  },
+  "pop.bind": {
+    "message": "Αντιστοιχίσεις ροών και ανάθεση θυρών"
+  },
+  "pop.bind.desc": {
+    "message": "Πώς μοιράζονται ένα σταθμό εδάφους πολλά drone."
+  },
+  "pop.rec": {
+    "message": "Εγγράψτε πτήσεις και ανασκοπήστε τις"
+  },
+  "pop.rec.desc": {
+    "message": "Βίντεο και τηλεμετρία στο drone, με αναπαραγωγή σε μία χρονική γραμμή."
+  },
+  "pop.ts": {
+    "message": "Απομακρυσμένη πρόσβαση με Tailscale"
+  },
+  "pop.ts.desc": {
+    "message": "Πρόσβαση στο drone στο tailnet σας μέσω LTE, χωρίς προώθηση θυρών."
+  },
+  "pop.multi": {
+    "message": "Ροή σε πολλούς σταθμούς εδάφους"
+  },
+  "pop.multi.desc": {
+    "message": "Πιλότος, χειριστής φορτίου και παρατηρητές στο ίδιο drone."
+  },
+  "pop.onboard": {
+    "message": "Προσθέστε στόλο με το Fleet Manager"
+  },
+  "pop.onboard.desc": {
+    "message": "Άδειες, ονόματα, σύζευξη, VPN και αντιστοιχίσεις ροών για πολλά drone."
+  },
+  "ts.video": {
+    "message": "Δεν υπάρχει βίντεο στο QGroundControl ή στο Mission Planner"
+  },
+  "ts.hb": {
+    "message": "Δεν υπάρχει heartbeat MAVLink από τον ελεγκτή πτήσης"
+  },
+  "ts.telemetry": {
+    "message": "Δεν υπάρχει τηλεμετρία στον σταθμό εδάφους"
+  },
+  "ts.license": {
+    "message": "Το κλειδί άδειας δεν ενεργοποιείται"
+  },
+  "ts.modem": {
+    "message": "Το μόντεμ συνδέεται αλλά δεν έχει internet"
+  },
+  "ts.web": {
+    "message": "Η διεπαφή web δεν ανοίγει"
+  },
+  "ts.offline": {
+    "message": "Το drone εμφανίζεται ως Εκτός σύνδεσης στο Fleet Manager"
+  },
+  "ts.power": {
+    "message": "Υποτάση και στραγγαλισμός"
+  },
+  "recent.2026-11-24": {
+    "message": "Οι άδειες που αγοράστηκαν με άλλη διεύθυνση e-mail μπορούν να συνδεθούν με τον λογαριασμό σας."
+  },
+  "recent.2026-11-21": {
+    "message": "Διορθώσεις κάμερας: δεν εμφανίζεται πλέον το «Insufficient permissions» και το βίντεο συνεχίζει όταν η ζωντανή προεπισκόπηση είναι κλειστή."
+  },
+  "recent.2026-11-16": {
+    "message": "Εγγραφή κάμερας, διαχείριση αποθηκευτικού χώρου και αναπαραγωγέας ανασκόπησης πτήσης."
+  },
+  "recent.2026-11-09": {
+    "message": "Ήχος κάμερας με Opus και ταχύτερη ανάκαμψη NTRIP/RTK μετά από διακοπή σύνδεσης."
+  },
+  "area.getStarted": {
+    "message": "Ξεκινήστε"
+  },
+  "area.getStarted.blurb": {
+    "message": "Εγκατάσταση, ενεργοποίηση και πρώτη πτήση"
+  },
+  "area.uavcastPro": {
+    "message": "UAVcast-Pro"
+  },
+  "area.uavcastPro.blurb": {
+    "message": "Λογισμικό για τον συνοδευτικό υπολογιστή του drone"
+  },
+  "area.fleetManager": {
+    "message": "Fleet Manager"
+  },
+  "area.fleetManager.blurb": {
+    "message": "Drone, σταθμοί εδάφους και άνθρωποι σε ένα μέρος"
+  },
+  "area.guides": {
+    "message": "Οδηγοί"
+  },
+  "area.guides.blurb": {
+    "message": "Οδηγίες ανά εργασία"
+  },
+  "area.troubleshooting": {
+    "message": "Αντιμετώπιση προβλημάτων"
+  },
+  "area.troubleshooting.blurb": {
+    "message": "Ξεκινήστε από το σύμπτωμα"
+  },
+  "area.reference": {
+    "message": "Αναφορά"
+  },
+  "area.reference.blurb": {
+    "message": "Θύρες, ρυθμίσεις, υποστηριζόμενο υλικό"
+  },
+  "nav.getStarted": {
+    "message": "Ξεκινήστε"
+  },
+  "nav.guides": {
+    "message": "Οδηγοί"
+  },
+  "nav.troubleshooting": {
+    "message": "Αντιμετώπιση προβλημάτων"
+  },
+  "nav.reference": {
+    "message": "Αναφορά"
+  },
+  "nav.changelog": {
+    "message": "Ιστορικό αλλαγών"
+  },
+  "product.uavcast": {
+    "message": "UAVcast-Pro"
+  },
+  "product.uavcast.sub": {
+    "message": "Λογισμικό για τον συνοδευτικό υπολογιστή του drone"
+  },
+  "product.fleet": {
+    "message": "Fleet Manager"
+  },
+  "product.fleet.sub": {
+    "message": "Drone, άδειες και άνθρωποι σε ένα μέρος"
+  },
+  "product.all": {
+    "message": "Όλη η τεκμηρίωση"
+  },
+  "product.all.sub": {
+    "message": "Αρχική σελίδα, οδηγοί και αναφορά"
+  },
+  "product.mavcraft": {
+    "message": "MavCraft GCS"
+  },
+  "product.mavcraft.sub": {
+    "message": "Δωρεάν σταθμός εδάφους για Windows, macOS και Linux"
+  },
+  "product.fleetApp": {
+    "message": "Άνοιγμα του Fleet Manager"
+  },
+  "product.fleetApp.sub": {
+    "message": "Συνδεθείτε στον οργανισμό σας"
+  },
+  "buy.license": {
+    "message": "Αγορά άδειας"
+  },
+  "home.mavcraft.download": {
+    "message": "Λήψη για Windows, macOS και Linux"
+  },
+  "home.mavcraft.compare": {
+    "message": "Σύγκριση με το Mission Planner"
+  },
+  "home.mavcraft.source": {
+    "message": "Πηγαίος κώδικας στο GitHub"
+  },
+  "home.chip": {
+    "message": "Τεκμηρίωση UAVmatrix · UAVcast-Pro {version} · MavCraft GCS · Fleet Manager"
+  },
+  "home.titleLine1": {
+    "message": "Ρυθμίστε, πετάξτε και διαχειριστείτε."
+  },
+  "home.titleLine2": {
+    "message": "Βρείτε γρήγορα την απάντηση."
+  },
+  "home.subApps": {
+    "message": "Οδηγοί και αναφορά για κάθε εφαρμογή της UAVmatrix, από την πρώτη εκκίνηση έως στόλο που στέλνει ζωντανό βίντεο και τηλεμετρία μέσω 4G/5G."
+  },
+  "home.searchPlaceholder": {
+    "message": "Αναζήτηση σε οδηγούς, ρυθμίσεις και μηνύματα σφαλμάτων"
+  },
+  "home.popular": {
+    "message": "Δημοφιλή:"
+  },
+  "home.uavcast.kicker": {
+    "message": "Στο drone"
+  },
+  "home.uavcast.short": {
+    "message": "Σύνδεση 4G/5G, δύο ζωντανές κάμερες και τηλεμετρία MAVLink από Raspberry Pi ή Jetson στο drone."
+  },
+  "home.uavcast.imgAlt": {
+    "message": "Χάρτης πτήσης UAVcast-Pro με δύο ζωντανές κάμερες"
+  },
+  "home.mavcraft.kicker": {
+    "message": "Στον υπολογιστή σας"
+  },
+  "home.mavcraft.free": {
+    "message": "Δωρεάν · ανοικτού κώδικα"
+  },
+  "home.mavcraft.alpha": {
+    "message": "Alpha"
+  },
+  "home.mavcraft.short": {
+    "message": "Ένας σύγχρονος σταθμός εδάφους για drone ArduPilot και PX4. Συνδέεται κατευθείαν στο UAVcast-Pro, χωρίς να χρειάζεται ρύθμιση VPN."
+  },
+  "home.mavcraft.imgAlt": {
+    "message": "MavCraft GCS συνδεδεμένο στο UAVcast-Pro"
+  },
+  "home.fleet.kicker": {
+    "message": "Στο πρόγραμμα περιήγησης"
+  },
+  "home.fleet.short": {
+    "message": "Drone, σταθμοί εδάφους και άνθρωποι σε έναν οργανισμό, με κάθε πτήση σε ζωντανό χάρτη."
+  },
+  "home.fleet.imgAlt": {
+    "message": "Ζωντανός χάρτης του Fleet Manager"
+  },
+  "home.goals.kicker": {
+    "message": "Ξεκινήστε με τον στόχο σας"
+  },
+  "home.goals.title": {
+    "message": "Επιλέξτε τη διαδρομή που ταιριάζει σε αυτό που κάνετε"
+  },
+  "home.features.kicker": {
+    "message": "UAVcast-Pro"
+  },
+  "home.features.title": {
+    "message": "Περιηγηθείτε ανά λειτουργία"
+  },
+  "home.start.kicker": {
+    "message": "Ξεκινήστε από εδώ"
+  },
+  "home.start.title": {
+    "message": "Νέος στο UAVcast-Pro;"
+  },
+  "home.popular.kicker": {
+    "message": "Δημοφιλή άρθρα"
+  },
+  "home.popular.filter": {
+    "message": "Φίλτρο άρθρων"
+  },
+  "home.popular.all": {
+    "message": "Όλα"
+  },
+  "home.popular.allGuides": {
+    "message": "Όλοι οι οδηγοί"
+  },
+  "home.trouble.title": {
+    "message": "Κάτι δεν λειτουργεί;"
+  },
+  "home.trouble.all": {
+    "message": "Όλες οι διορθώσεις"
+  },
+  "home.trouble.foot": {
+    "message": "Επικοινωνείτε με την υποστήριξη; Επισυνάψτε το αρχείο αρχείων καταγραφής από το {path} στο UAVcast-Pro."
+  },
+  "home.trouble.path": {
+    "message": "Εφαρμογή › Καταγραφή"
+  },
+  "home.trouble.how": {
+    "message": "Πώς"
+  },
+  "home.copy": {
+    "message": "Αντιγραφή {value}"
+  },
+  "home.support.kicker": {
+    "message": "Επικοινωνία με την υποστήριξη"
+  },
+  "home.support.title": {
+    "message": "Ακόμη κολλημένοι; Μιλήστε με τους ανθρώπους που το φτιάχνουν."
+  },
+  "home.support.body": {
+    "message": "Την υποστήριξη την αναλαμβάνουν οι προγραμματιστές του UAVcast-Pro. Γράψτε την έκδοση του UAVcast-Pro και το αρχείο αρχείων καταγραφής, και συνήθως απαντάμε με μία απάντηση."
+  },
+  "home.support.email": {
+    "message": "E-mail"
+  },
+  "home.support.emailBody": {
+    "message": "Ζητήματα άδειας, εγκατάστασης και πτήσης. Επισυνάψτε τα αρχεία καταγραφής σας."
+  },
+  "home.support.discord": {
+    "message": "Κοινότητα Discord"
+  },
+  "home.support.discordBody": {
+    "message": "Ρωτήστε άλλους πιλότους, μοιραστείτε ρυθμίσεις και μάθετε πρώτοι για νέες εκδόσεις."
+  },
+  "home.support.join": {
+    "message": "Μπείτε στον διακομιστή"
+  },
+  "home.support.fm": {
+    "message": "Στο Fleet Manager"
+  },
+  "home.support.fmBody": {
+    "message": "Οι κάτοχοι και οι διαχειριστές παίρνουν βοήθεια από το FleetBot και από αιτήματα υποστήριξης μέσα στην εφαρμογή."
+  },
+  "home.support.fmLink": {
+    "message": "Υποστήριξη Fleet Manager"
+  },
+  "home.recent.kicker": {
+    "message": "Πρόσφατες αλλαγές"
+  },
+  "home.recent.all": {
+    "message": "Πλήρες ιστορικό αλλαγών"
+  },
+  "home.metaTitleApps": {
+    "message": "Τεκμηρίωση UAVmatrix: τεκμηρίωση UAVcast-Pro, MavCraft GCS και Fleet Manager"
+  },
+  "home.metaDescription": {
+    "message": "Εγκαταστήστε το UAVcast-Pro, στείλτε βίντεο drone και τηλεμετρία MAVLink μέσω 4G/LTE στο Mission Planner ή στο QGroundControl, και διαχειριστείτε τον στόλο σας με το Fleet Manager της UAVmatrix."
+  },
+  "searchPage.title": {
+    "message": "Αναζήτηση στην τεκμηρίωση"
+  },
+  "search.placeholder": {
+    "message": "Αναζήτηση σε οδηγούς, ρυθμίσεις και μηνύματα σφαλμάτων"
+  },
+  "search.dialog": {
+    "message": "Αναζήτηση τεκμηρίωσης"
+  },
+  "search.all": {
+    "message": "Όλα"
+  },
+  "search.noIndex": {
+    "message": "Το ευρετήριο αναζήτησης δημιουργείται από την παραγωγική έκδοση. Εκτελέστε npm run build και μετά npm run serve."
+  },
+  "searchPage.count": {
+    "message": "{n} αποτελέσματα για «{q}»"
+  },
+  "searchPage.metaTitle": {
+    "message": "Αναζήτηση"
+  },
+  "searchPage.metaDescription": {
+    "message": "Αναζήτηση στην τεκμηρίωση της UAVmatrix."
+  },
+  "home.schematic": {
+    "message": "Ροή δεδομένων: το UAVcast-Pro στον συνοδευτικό υπολογιστή στέλνει την κατάσταση στο Fleet Manager μέσω MQTT με TLS στη θύρα 8883, και βίντεο και τηλεμετρία MAVLink στον σταθμό εδάφους στις θύρες UDP 5600 και 14550, άμεσα ή μέσω VPN WireGuard."
+  },
+  "home.schematic.aircraft": {
+    "message": "ΑΕΡΟΣΚΑΦΟΣ"
+  },
+  "home.schematic.companion": {
+    "message": "Συνοδευτικός υπολογιστής"
+  },
+  "home.schematic.modem": {
+    "message": "Μόντεμ LTE · 4G/5G"
+  },
+  "home.schematic.cloud": {
+    "message": "ΣΥΝΝΕΦΟ"
+  },
+  "home.schematic.cloudBody": {
+    "message": "Κατάσταση, θέση, άδειες"
+  },
+  "home.schematic.ground": {
+    "message": "ΕΔΑΦΟΣ"
+  },
+  "home.schematic.gcs": {
+    "message": "Σταθμός εδάφους"
+  },
+  "home.schematic.gcsVpn": {
+    "message": "Άμεσα ή μέσω VPN WireGuard"
+  },
+  "home.schematic.link": {
+    "message": "ΣΥΝΔΕΣΗ · ΚΙΝΗΤΗ / WI-FI / ETHERNET"
+  },
+  "home.mini.temp": {
+    "message": "Θερμοκρασία"
+  },
+  "home.mini.uplink": {
+    "message": "Uplink · τελευταία 60 s"
+  },
+  "home.mini.armed": {
+    "message": "ΟΠΛΙΣΜΕΝΟ"
+  },
+  "home.mini.online": {
+    "message": "ONLINE"
+  },
+  "home.mini.ago": {
+    "message": "πριν 4 ώρ"
+  },
+  "search.other": {
+    "message": "Άλλα"
+  },
+  "search.close": {
+    "message": "Κλείσιμο αναζήτησης"
+  },
+  "search.scope": {
+    "message": "Περιορισμός αποτελεσμάτων σε"
+  },
+  "search.recent": {
+    "message": "Πρόσφατα"
+  },
+  "search.try": {
+    "message": "Δοκιμάστε"
+  },
+  "search.none": {
+    "message": "Κανένα αποτέλεσμα για «{q}»."
+  },
+  "search.noneHint": {
+    "message": "Δοκιμάστε το όνομα μιας ρύθμισης ή το ακριβές μήνυμα σφάλματος, ή ρωτήστε στο Discord."
+  },
+  "search.loading": {
+    "message": "Φόρτωση ευρετηρίου αναζήτησης…"
+  },
+  "search.navigate": {
+    "message": "για πλοήγηση"
+  },
+  "search.open": {
+    "message": "για άνοιγμα"
+  },
+  "search.toClose": {
+    "message": "για κλείσιμο"
+  },
+  "search.offline": {
+    "message": "ευρετήριο εκτός σύνδεσης"
+  },
+  "shot.close": {
+    "message": "Κλείσιμο"
+  },
+  "shot.placeholder": {
+    "message": "Θέση στιγμιότυπου: {id}"
+  },
+  "shot.soon": {
+    "message": "Το στιγμιότυπο έρχεται σύντομα"
+  },
+  "shot.enlarge": {
+    "message": "Μεγέθυνση στιγμιότυπου: {alt}"
+  },
+  "symptom.check": {
+    "message": "Έλεγχος {n}"
+  },
+  "symptom.step": {
+    "message": "Βήμα {n}"
+  },
+  "symptom.go": {
+    "message": "Μετάβαση"
+  },
+  "symptom.see": {
+    "message": "Τι βλέπετε"
+  },
+  "symptom.cause": {
+    "message": "Πιθανή αιτία"
+  },
+  "symptom.start": {
+    "message": "Ξεκινήστε από"
+  },
+  "sketch.alt.mpConnect": {
+    "message": "Εικόνα του Mission Planner: στην πάνω δεξιά γωνία ο τύπος σύνδεσης ορισμένος σε UDP και το κουμπί Σύνδεση, και μετά διάλογος που ζητά τη θύρα ακρόασης με 14550 γραμμένο."
+  },
+  "sketch.alt.mpGstreamer": {
+    "message": "Εικόνα του Mission Planner: μενού δεξιού κλικ στο HUD με επιλεγμένο το Βίντεο και το υποστοιχείο του Ορισμός πηγής GStreamer."
+  },
+  "sketch.alt.qgcVideo": {
+    "message": "Εικόνα των Ρυθμίσεων εφαρμογής του QGroundControl: η σελίδα Βίντεο με Πηγή ορισμένη σε UDP h.264 Video Stream, τη διεύθυνση UDP 0.0.0.0:5600 και Λειτουργία χαμηλής καθυστέρησης."
+  },
+  "sketch.alt.youtubeKey": {
+    "message": "Εικόνα του YouTube Studio: 1 το κουμπί Δημιουργία πάνω δεξιά με το Μετάδοση live στο μενού, 2 το Ροή στο μενού αριστερά, 3 το πεδίο Κλειδί ροής με κουμπί Αντιγραφή δίπλα."
+  },
+  "sketch.tag": {
+    "message": "Εικόνα"
+  },
+  "footer.mavcraftSource": {
+    "message": "Το MavCraft στο GitHub"
+  },
+  "footer.store": {
+    "message": "Κατάστημα UAVmatrix"
+  },
+  "footer.install": {
+    "message": "Εγκατάσταση UAVcast-Pro"
+  },
+  "footer.quickStart": {
+    "message": "Γρήγορη εκκίνηση"
+  },
+  "footer.guides": {
+    "message": "Οδηγοί"
+  },
+  "footer.troubleshooting": {
+    "message": "Αντιμετώπιση προβλημάτων"
+  },
+  "footer.reference": {
+    "message": "Αναφορά"
+  },
+  "footer.changelog": {
+    "message": "Ιστορικό αλλαγών"
+  },
+  "footer.contact": {
+    "message": "Επικοινωνία με την υποστήριξη"
+  },
+  "nav.brandDocs": {
+    "message": "Τεκμηρίωση"
+  },
+  "footer.taglineApps": {
+    "message": "Συνδεσιμότητα drone για επαγγελματίες χειριστές: UAVcast-Pro στο drone, MavCraft GCS στον υπολογιστή σας και Fleet Manager στο πρόγραμμα περιήγησης."
+  },
+  "footer.products": {
+    "message": "Προϊόντα"
+  },
+  "footer.resources": {
+    "message": "Πόροι"
+  },
+  "footer.community": {
+    "message": "Κοινότητα"
+  },
+  "footer.language": {
+    "message": "Γλώσσα"
+  },
+  "nav.languageSoon": {
+    "message": "Σύντομα"
+  },
+  "footer.privacy": {
+    "message": "Απόρρητο"
+  },
+  "footer.terms": {
+    "message": "Όροι"
+  },
+  "footer.source": {
+    "message": "Πηγαίος κώδικας τεκμηρίωσης στο GitHub"
+  },
+  "search.button": {
+    "message": "Αναζήτηση τεκμηρίωσης…"
+  },
+  "toc.feedback": {
+    "message": "Δώστε σχόλια"
+  },
+  "theme.common.editThisPage": {
+    "message": "Επεξεργασία αυτής της σελίδας"
+  },
+  "toc.top": {
+    "message": "Επιστροφή στην κορυφή"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Σε αυτή τη σελίδα"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Αντιγράφηκε"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Αντιγραφή κώδικα στο πρόχειρο"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Αντιγραφή"
+  },
+  "codeblock.code": {
+    "message": "Κώδικας"
+  },
+  "doc.lastUpdated": {
+    "message": "Τελευταία ενημέρωση {date}"
+  },
+  "doc.reportIssue": {
+    "message": "Αναφορά προβλήματος"
+  },
+  "nav.homeAria": {
+    "message": "Αρχική σελίδα τεκμηρίωσης UAVmatrix"
+  },
+  "product.menuLabel": {
+    "message": "Προϊόντα"
+  },
+  "nav.language": {
+    "message": "Γλώσσα"
+  },
+  "nav.theme": {
+    "message": "Αλλαγή ανάμεσα σε σκούρα και φωτεινή λειτουργία"
+  },
+  "nav.openMenu": {
+    "message": "Άνοιγμα πλοήγησης"
+  },
+  "nav.primary": {
+    "message": "Κύρια"
+  },
+  "nav.installTitle": {
+    "message": "Εγκατάσταση UAVcast-Pro: η εντολή εγκατάστασης σε μία γραμμή"
+  },
+  "nav.install": {
+    "message": "Εγκατάσταση"
+  },
+  "nav.buyTitle": {
+    "message": "Αγορά UAVcast-Pro στο κατάστημα UAVmatrix"
+  },
+  "nav.buyNow": {
+    "message": "Αγορά τώρα"
+  },
+  "nav.signIn": {
+    "message": "Σύνδεση"
+  },
+  "notFound.kicker": {
+    "message": "Η σελίδα δεν βρέθηκε"
+  },
+  "theme.NotFound.title": {
+    "message": "Η σελίδα δεν βρέθηκε"
+  },
+  "theme.NotFound.p1": {
+    "message": "Δεν βρήκαμε αυτό που ψάχνατε."
+  },
+  "breadcrumbs.docs": {
+    "message": "Τεκμηρίωση"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Πλαϊνή γραμμή τεκμηρίωσης"
+  },
+  "sidebar.filter": {
+    "message": "Φίλτρο σελίδων"
+  },
+  "sidebar.noMatch": {
+    "message": "Κανένας τίτλος σελίδας δεν ταιριάζει. Δοκιμάστε την αναζήτηση (⌘K)."
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Κλείσιμο γραμμής πλοήγησης"
+  },
+  "drawer.areas": {
+    "message": "Τεκμηρίωση"
+  },
+  "drawer.install": {
+    "message": "Εγκατάσταση UAVcast-Pro"
+  },
+  "drawer.installGuide": {
+    "message": "Οδηγός εγκατάστασης"
+  },
+  "drawer.buy": {
+    "message": "Άδεια"
+  },
+  "drawer.mavcraft": {
+    "message": "Λήψη του MavCraft GCS, δωρεάν"
+  },
+  "nav.openFleet": {
+    "message": "Άνοιγμα Fleet Manager"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Πίσω στο κύριο μενού"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Αυτή η σελίδα κόλλησε."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Μετάβαση στην κορυφή"
+  },
+  "theme.blog.archive.title": {
+    "message": "Αρχείο"
+  },
+  "theme.blog.archive.description": {
+    "message": "Αρχείο"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Πλοήγηση σελίδων λίστας αναρτήσεων"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Νεότερες αναρτήσεις"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Παλαιότερες αναρτήσεις"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Πλοήγηση σελίδας ανάρτησης"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Νεότερη ανάρτηση"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Παλαιότερη ανάρτηση"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Προβολή όλων των ετικετών"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "λειτουργία συστήματος"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "φωτεινή λειτουργία"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "σκούρα λειτουργία"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Αλλαγή ανάμεσα σε σκούρα και φωτεινή λειτουργία (τώρα {mode})"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Σελίδες τεκμηρίωσης"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Προηγούμενη"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Επόμενη"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Ένα έγγραφο με ετικέτα|{count} έγγραφα με ετικέτα"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} με «{tagName}»"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Έκδοση: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Αυτή είναι η μη κυκλοφορημένη τεκμηρίωση της έκδοσης {versionLabel} του {siteTitle}."
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Αυτή είναι η τεκμηρίωση του {siteTitle} {versionLabel}, που δεν συντηρείται πλέον ενεργά."
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Για ενημερωμένη τεκμηρίωση, δείτε την {latestVersionLink} ({versionLabel})."
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "τελευταία έκδοση"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Άμεσος σύνδεσμος προς {heading}"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " στις {date}"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " από {user}"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Τελευταία ενημέρωση{atDate}{byUser}"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Εκδόσεις"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Ετικέτες:"
+  },
+  "theme.admonition.caution": {
+    "message": "προσοχή"
+  },
+  "theme.admonition.danger": {
+    "message": "κίνδυνος"
+  },
+  "theme.admonition.info": {
+    "message": "πληροφορία"
+  },
+  "theme.admonition.note": {
+    "message": "σημείωση"
+  },
+  "theme.admonition.tip": {
+    "message": "συμβουλή"
+  },
+  "theme.admonition.warning": {
+    "message": "προειδοποίηση"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Κλείσιμο"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Πλοήγηση πρόσφατων αναρτήσεων"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Ανάπτυξη κατηγορίας πλαϊνής γραμμής «{label}»"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Σύμπτυξη κατηγορίας πλαϊνής γραμμής «{label}»"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(ανοίγει σε νέα καρτέλα)"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Κύρια"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Γλώσσες"
+  },
+  "theme.NotFound.p2": {
+    "message": "Επικοινωνήστε με τον ιδιοκτήτη του ιστότοπου που σας έστειλε στο αρχικό URL και ενημερώστε τον ότι ο σύνδεσμός του είναι χαλασμένος."
+  },
+  "theme.blog.post.readMore": {
+    "message": "Διαβάστε περισσότερα"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Διαβάστε περισσότερα για το {title}"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Ανάγνωση 1 λεπτού|Ανάγνωση {readingTime} λεπτ."
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Εναλλαγή αναδίπλωσης λέξεων"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Αρχική σελίδα"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Σύμπτυξη πλαϊνής γραμμής"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Σύμπτυξη πλαϊνής γραμμής"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Εναλλαγή γραμμής πλοήγησης"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Ανάπτυξη του αναδιπλούμενου μενού"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Σύμπτυξη του αναδιπλούμενου μενού"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Ανάπτυξη πλαϊνής γραμμής"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Ανάπτυξη πλαϊνής γραμμής"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Μία ανάρτηση|{count} αναρτήσεις"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} με ετικέτα «{tagName}»"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Συντάκτες"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Προβολή όλων των συντακτών"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Αυτός ο συντάκτης δεν έχει γράψει ακόμη αναρτήσεις."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Σελίδα εκτός λίστας"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Αυτή η σελίδα είναι εκτός λίστας. Οι μηχανές αναζήτησης δεν θα την ευρετηριοποιήσουν, και μόνο χρήστες με άμεσο σύνδεσμο μπορούν να την δουν."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Σελίδα προσχεδίου"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Αυτή η σελίδα είναι προσχέδιο. Φαίνεται μόνο στο περιβάλλον ανάπτυξης και δεν συμπεριλαμβάνεται στην παραγωγική έκδοση."
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 στοιχείο|{count} στοιχεία"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Δοκιμάστε ξανά"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Μετάβαση στο κύριο περιεχόμενο"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Ετικέτες"
+  },
+  "nav.languageSearch": {
+    "message": "Αναζήτηση γλωσσών"
+  },
+  "nav.languageNone": {
+    "message": "Δεν βρέθηκε γλώσσα"
+  },
+  "nav.languageLabel": {
+    "message": "Γλώσσα · ίδια με την εφαρμογή UAVcast-Pro"
+  },
+  "nav.languageFoot": {
+    "message": "Οι μεταφράσεις έρχονται. Η διεπαφή του προϊόντος είναι ήδη διαθέσιμη σε όλες αυτές τις γλώσσες."
+  }
+}

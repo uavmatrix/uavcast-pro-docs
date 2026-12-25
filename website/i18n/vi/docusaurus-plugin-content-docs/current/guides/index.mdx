@@ -1,0 +1,34 @@
+---
+title: "Hướng dẫn UAVcast-Pro và Fleet Manager"
+description: "Hướng dẫn từng bước cho UAVcast-Pro: bay qua 4G, truy cập VPN từ xa, nhiều trạm mặt đất, RTK qua NTRIP, hai camera và đưa đội bay lên hệ thống."
+sidebar_position: 1
+---
+
+# Hướng dẫn
+
+Các hướng dẫn từ đầu đến cuối, kết hợp nhiều tính năng để hoàn thành một việc thực tế. Mỗi hướng dẫn nêu sẵn những thứ bạn cần và kết thúc bằng bước kiểm tra xem mọi thứ đã hoạt động chưa.
+
+## Kết nối {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="Bay ngoài tầm nhìn qua 4G" description="Modem, VPN của Fleet Manager, telemetry và video gửi tới QGroundControl hoặc Mission Planner." />
+  <Card href="/guides/remote-access-tailscale/" title="Truy cập từ xa bằng Tailscale" description="Kết nối tới drone trong tailnet của bạn qua LTE, không cần chuyển tiếp cổng." />
+  <Card href="/guides/multiple-ground-stations/" title="Phát tới nhiều trạm mặt đất" description="Phi công, người điều khiển tải trọng và những người quan sát chỉ xem trên cùng một drone." />
+</CardGrid>
+
+## Định vị và video {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="RTK qua 4G với máy chủ NTRIP" description="Hiệu chỉnh RTCM3 từ máy chủ gửi tới bộ điều khiển bay để đạt RTK Fixed." />
+  <Card href="/guides/dual-camera-rc-switching/" title="Hai camera: đổi bằng RC hoặc luồng kép" description="Đổi camera từ tay điều khiển, hoặc phát cả hai camera cùng lúc." />
+  <Card href="/uavcast-pro/ground-stations/" title="Nhận video trong trạm mặt đất" description="Mission Planner, QGroundControl, GStreamer trên Windows, Linux và macOS, Android, VLC và RTSP." />
+  <Card href="/guides/recording-flight-review/" title="Ghi lại chuyến bay và xem lại" description="Video và telemetry trên drone, được phát lại trên cùng một dòng thời gian." />
+</CardGrid>
+
+## Đội bay {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="Đưa đội bay lên Fleet Manager" description="Giấy phép, đặt tên, ghép nối, VPN của tổ chức và liên kết luồng cho hơn 20 drone." />
+</CardGrid>
+
+Có việc không hoạt động? Bắt đầu tại [Khắc phục sự cố](../troubleshooting/index.mdx).

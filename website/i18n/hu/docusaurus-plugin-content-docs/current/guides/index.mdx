@@ -1,0 +1,34 @@
+---
+title: "UAVcast-Pro és Fleet Manager útmutatók"
+description: "Lépésről lépésre útmutatók az UAVcast-Prohoz: repülés 4G-n, távoli elérés VPN-nel, több földi állomás, RTK NTRIP-en, két kamera és flotta bevezetése."
+sidebar_position: 1
+---
+
+# Útmutatók
+
+Teljes körű leírások, amelyek több funkciót kötnek össze egy valódi feladat elvégzéséhez. Minden útmutató elején felsorolja, mire lesz szüksége, és egy ellenőrzéssel zárul, hogy működik-e.
+
+## Kapcsolódás {#connectivity}
+
+<CardGrid>
+  <Card href="/guides/bvlos-4g/" title="Repülés látótávolságon túl 4G-n" description="Modem, Fleet Manager VPN, telemetria és videó QGroundControlba vagy Mission Plannerbe." />
+  <Card href="/guides/remote-access-tailscale/" title="Távoli elérés a Tailscale-lel" description="Elérés a drónhoz a tailneten keresztül LTE-n, porttovábbítás nélkül." />
+  <Card href="/guides/multiple-ground-stations/" title="Továbbítás több földi állomásra" description="Pilóta, hasznos teher kezelője és csak olvasható megfigyelők egy drónon." />
+</CardGrid>
+
+## Helymeghatározás és videó {#positioning-and-video}
+
+<CardGrid>
+  <Card href="/guides/rtk-ntrip-caster/" title="RTK 4G-n NTRIP-szerverrel" description="RTCM3-korrekciók egy szervertől a repülésvezérlőhöz az RTK Fixed állapothoz." />
+  <Card href="/guides/dual-camera-rc-switching/" title="Két kamera: RC-váltás vagy kettős adatfolyam" description="Kameraváltás az adóról, vagy mindkettő továbbítása egyszerre." />
+  <Card href="/uavcast-pro/ground-stations/" title="Videó fogadása a földi állomáson" description="Mission Planner, QGroundControl, GStreamer Windowson, Linuxon és macOS-en, Androidon, VLC és RTSP." />
+  <Card href="/guides/recording-flight-review/" title="Repülések rögzítése és visszanézése" description="Videó és telemetria a drónon, egy idővonalon visszajátszva." />
+</CardGrid>
+
+## Flották {#fleets}
+
+<CardGrid>
+  <Card href="/guides/fleet-onboarding/" title="Flotta bevezetése a Fleet Managerrel" description="Licencek, elnevezés, párosítás, a szervezeti VPN és az adatfolyam-hozzárendelések 20+ drónhoz." />
+</CardGrid>
+
+Valami nem működik? Kezdje a [Hibaelhárítás](../troubleshooting/index.mdx) oldalon.

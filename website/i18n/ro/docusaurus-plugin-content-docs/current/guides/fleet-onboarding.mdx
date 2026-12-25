@@ -1,0 +1,84 @@
+---
+title: "Configurarea unei flote de drone cu Fleet Manager"
+sidebar_label: "Configurarea unei flote"
+description: "Planificați licențele, apoi denumiți, asociați și conectați peste 20 de drone UAVcast-Pro la UAVmatrix Fleet Manager, cu roluri de echipă, VPN-ul organizației și atribuiri de fluxuri."
+sidebar_position: 9
+---
+
+# Configurarea unei flote de drone cu Fleet Manager
+
+Acest ghid vă arată cum aduceți o flotă de, să zicem, 20 de drone în [UAVmatrix Fleet Manager](../fleet-manager/index.mdx), dintr-o dată: licențe, denumire, asociere, VPN-ul organizației și legarea stațiilor la sol de drone. Presupune că fiecare dronă rulează deja UAVcast-Pro, cu controlerul de zbor conectat și cu acces la internet.
+
+## 1. Planificarea licențelor {#1-plan-the-licenses}
+
+Două reguli decid dacă o dronă poate fi asociată:
+
+- **Fiecare dronă are nevoie de o licență UAVcast-Pro activă** pe dispozitiv. O singură licență poate acoperi mai multe drone: numărul ei de **Dispozitive permise** este numărul de sloturi. Pentru 20 de drone aveți nevoie de 20 de sloturi în total, pe una sau mai multe licențe.
+- **Licența trebuie să fie deținută de un membru al organizației** în care faceți asocierea. Fleet Manager compară adresa de e-mail a contului din magazin care a cumpărat licența cu adresele de e-mail ale membrilor. Dacă achiziția a fost făcută pe alt cont, invitați acel cont în organizație sau cereți suportului să asocieze e-mailul de cumpărare cu utilizatorul dumneavoastră.
+
+Verificați acest lucru înainte de ziua asocierii: o dronă a cărei licență aparține unei persoane din afara organizației este refuzată cu mesajul **Licența nu aparține niciunui membru al acestei organizații**.
+
+## 2. Configurarea organizației și a echipei {#2-set-up-the-organization-and-team}
+
+<Steps>
+
+1. Conectați-vă la [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) cu contul dumneavoastră uavmatrix.com și creați organizația. Vezi [Configurarea unei organizații](../fleet-manager/set-up-organization.mdx).
+2. La **Echipă**, invitați oamenii. Proprietarii și administratorii pot asocia, controla și scoate drone; observatorii pot doar să le urmărească. Vezi [Roluri și permisiuni](../fleet-manager/team/roles-and-permissions.mdx).
+3. Împărțiți lucrul de asociere între doi sau trei administratori, dacă aveți multe drone. Fiecare utilizator poate face 5 asocieri pe minut. Limita oprește ghicirea prin încercări repetate și încetinește și situația în care o singură persoană asociază 20 de drone una după alta.
+
+</Steps>
+
+## 3. Denumirea fiecărei drone înainte de asociere {#3-name-every-drone-before-pairing}
+
+Numele pe care îl are o dronă în UAVcast-Pro devine numele ei în Fleet Manager. Stabiliți un model, de exemplu `SURVEY-01` … `SURVEY-20`, și etichetați cadrele fizice în același fel.
+
+Pe fiecare dronă, deschideți UAVcast-Pro → **Administrare → Gestionarea flotei** și completați **Numele dispozitivului**. Fără nume, drona apare cu numele gazdei. Îl puteți redenumi ulterior în Fleet Manager.
+
+## 4. Asocierea fiecărei drone {#4-pair-each-drone}
+
+Repetați pentru fiecare dronă. Cu două ferestre de browser una lângă alta (UAVcast-Pro al dronei și Fleet Manager), fiecare asociere durează circa un minut.
+
+<Steps>
+
+1. În UAVcast-Pro, deschideți **Administrare → Gestionarea flotei** și apăsați **Conectare la Fleet Manager**. Apare un **Cod de asociere** de 8 cifre. Expiră după 5 minute.
+2. În Fleet Manager, mergeți la **Flotă → Asociază dispozitiv**.
+3. **Selectați organizația**, apoi **Introduceți codul de asociere**.
+4. **Confirmați dispozitivul**: verificați numele, numele gazdei, arhitectura și versiunea UAVcast, ca să fiți sigur că asociați drona corectă.
+5. **Conexiune VPN**: bifați **Activează VPN pentru această dronă** dacă stațiile la sol trebuie să ajungă la dronă prin VPN-ul organizației. Dacă drona folosește deja Tailscale, **Înlocuiește VPN-ul existent cu rețeaua Fleet Manager** o mută în rețeaua organizației.
+6. **Finalizează asocierea**. În UAVcast-Pro, **Conexiune la Fleet** trece la **Conectat**.
+
+</Steps>
+
+<Screenshot id="fleet-manager/pair-device--confirm" alt="Asistentul de asociere din Fleet Manager, la pasul Confirmați dispozitivul, cu numele dronei, numele gazdei, arhitectura și versiunea UAVcast" caption="Flotă → Asociază dispozitiv, pasul Confirmați dispozitivul." />
+
+Erorile și ce înseamnă ele: [Cod de asociere invalid sau expirat](../troubleshooting/pairing-code-invalid.mdx). Asistentul complet este descris în [Asocierea primei drone](../fleet-manager/pair-uav.mdx).
+
+## 5. Verificarea flotei {#5-check-the-fleet}
+
+Deschideți **Flotă**. Fiecare dronă ar trebui să apară ca online. Pe **Harta flotei**, fiecare dronă apare la poziția ei GPS, după ce controlerul de zbor are fix. O dronă care arată **Offline** nu a transmis de 20 de secunde: vezi [Drona este offline în Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx).
+
+## 6. Conectarea stațiilor la sol {#6-connect-the-ground-stations}
+
+<Steps>
+
+1. Mergeți la **Rețea** și apăsați **Activează rețeaua VPN** dacă VPN-ul organizației nu este încă pornit.
+2. Apăsați **Conectează un dispozitiv**, alegeți **Stație de control la sol (GCS)** și copiați **Comanda de conectare GCS**. Rulați-o într-un terminal **pe laptopul stației la sol**, cu Tailscale instalat. Nu o lipiți în UAVcast-Pro.
+3. Laptopul apare la **Stații de sol** după ce se conectează.
+4. La **Atribuiri de fluxuri**, apăsați **Adaugă atribuire de flux** și legați fiecare dronă de stația la sol care trebuie să o primească. Drona trebuie să fie online, pentru că Fleet Manager îi trimite destinația.
+5. Fiecare atribuire primește propriul bloc de porturi pe stația la sol: prima dronă folosește valorile implicite, 5600 (video) și 14550 (telemetrie), iar fiecare următoare primește următorul bloc liber. Configurați software-ul stației la sol cu porturile afișate la fiecare atribuire.
+
+</Steps>
+
+<Screenshot id="fleet-manager/network--stream-bindings" alt="Pagina Rețea din Fleet Manager cu atribuiri de fluxuri care leagă mai multe drone de o singură stație la sol, cu porturi atribuite automat" caption="Rețea → Atribuiri de fluxuri: fiecare atribuire arată stația la sol și porturile ei de video și de telemetrie." />
+
+Detalii: [Conectarea unei stații la sol](../fleet-manager/connect-gcs.mdx) și [Atribuiri de fluxuri](../fleet-manager/network/stream-bindings.mdx).
+
+:::note Flux dublu și sunet
+Fiecare atribuire primește propriul bloc de porturi pe stația la sol, cu loc pentru a doua cameră a dronei și pentru sunet după portul ei video, astfel încât mai multe drone pot folosi aceeași stație la sol.
+:::
+
+## 7. Operarea de zi cu zi {#7-day-to-day}
+
+- **Reasociere necesară**: când Fleet Manager arată această insignă, asociați din nou drona o singură dată din UAVcast-Pro. Drona își păstrează numele și istoricul. Vezi [Scoaterea sau transferul unei drone](../fleet-manager/fleet/remove-or-transfer.mdx).
+- **Înlocuirea cardului SD sau a plăcii unei drone nu eliberează nimic de la sine**: anulați înregistrarea vechiului dispozitiv din **Aplicație → Manager de licențe → Dispozitive activate**, de pe orice dronă care folosește aceeași licență, apoi asociați-l pe cel nou.
+- **Lucrul de la distanță pe o dronă**: pagina de detalii a dronei din Fleet Manager are un terminal, jurnale și acțiuni precum repornirea. Vezi [Detaliile dronei](../fleet-manager/fleet/uav-details.mdx).

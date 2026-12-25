@@ -1,0 +1,47 @@
+---
+title: "Panoul de control Fleet Manager și jurnalul de activitate"
+sidebar_label: "Panou de control"
+description: "Citiți panoul de control Fleet Manager dintr-o privire: totalul și numărul de drone online, mărimea echipei, lista stării dronelor, lista de primii pași și jurnalul de activitate recentă."
+sidebar_position: 6
+---
+
+# Panou de control
+
+**Panoul de control** este prima pagină după ce vă conectați. Răspunde la trei întrebări: câte drone sunt online chiar acum, care sunt acestea și ce a schimbat recent echipa.
+
+<Screenshot id="fleet-manager/dashboard" alt="Panoul de control Fleet Manager cu patru carduri de statistici, lista Starea dronelor și Activitate recentă" caption="Panou de control: cele patru carduri de statistici, Starea dronelor cu bateria și GPS-ul fiecărei drone și Activitate recentă a echipei." />
+
+## Carduri de statistici {#stats-cards}
+
+| Card | Afișează |
+|---|---|
+| **Total drone** | Dronele asociate organizației deschise (*În această organizație*). |
+| **Online** | Dronele din această organizație conectate chiar acum, de la care s-a primit ceva în ultimele 20 de secunde (*Conectate acum*). |
+| **Organizații** | Organizațiile din care faceți parte. |
+| **Membrii echipei** | Membrii organizației deschise. |
+
+Schimbați organizația din bara laterală ca să vedeți cifrele altei organizații.
+
+## Starea dronelor {#uav-status}
+
+O listă cu dronele văzute cel mai recent, cu starea, bateria și ultima raportare. Selectați o dronă ca să deschideți [pagina dronei](./fleet/uav-details.mdx) sau **Vezi tot** pentru a merge la [Flotă](./fleet/index.mdx).
+
+## Primii pași {#getting-started}
+
+Organizațiile noi văd o listă cu doi pași, până când ambii pași sunt îndepliniți:
+
+1. **Creați o organizație sau alăturați-vă uneia** (**Mergi la Echipă**)
+2. **Asociați o dronă (UAVcast)** (**Asociază dispozitiv**), pasul este finalizat când organizația are cel puțin o dronă
+
+Pentru al doilea pas, urmați [Adăugarea primei drone](./pair-uav.mdx).
+
+## Activitate recentă {#recent-activity}
+
+Ultimele 10 evenimente din organizație, cu persoana care le-a făcut. Fleet Manager înregistrează, printre altele:
+
+- dronele asociate, reasociate și eliminate
+- atribuiri de fluxuri create și eliminate, stații de sol atribuite
+- membri invitați, eliminați și schimbări de rol, transferuri de proprietate
+- VPN activat sau dezactivat
+
+Jurnalul de activitate se păstrează când o dronă sau un membru este eliminat, astfel că puteți vedea în continuare cine ce a făcut.

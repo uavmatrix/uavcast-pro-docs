@@ -1,0 +1,145 @@
+---
+title: "Strøm drone-video direkte til YouTube, Twitch eller Facebook med MavCraft GCS"
+description: "Hvor du finner strømnøkkelen din på YouTube, hvor du limer den inn i MavCraft GCS, og hvordan du går direkte med HUD-en over videoen. Også Twitch, Facebook, en hvilken som helst RTMP-server og SRT."
+sidebar_position: 1
+sidebar_label: "Gå direkte"
+---
+
+# Gå direkte
+
+**Gå direkte** sender dronens video, med HUD-en tegnet over, rett fra MavCraft til YouTube, Twitch, Facebook, din egen server eller en kringkastingsmottaker. Du trenger ikke OBS eller et annet program.
+
+Åpne **Video**-fanen på høyre kant og åpne seksjonen **Gå direkte**.
+
+## Strøm til YouTube {#youtube}
+
+Du trenger én ting fra YouTube: **strømnøkkelen** din. Den forteller YouTube hvilken kanal videoen hører til.
+
+### 1. Kopier strømnøkkelen {#youtube-key}
+
+<UiSketch variant="youtube-stream-key" caption="Der strømnøkkelen står i YouTube Studio." />
+
+1. I MavCraft klikker du på **Åpne YouTube Studio** i seksjonen Gå direkte, og logger inn på kanalen din.
+2. Klikk på **Opprett** øverst til høyre, og deretter på **Gå direkte**.
+3. Klikk på **Strøm** i menyen til venstre. Første gang klikker du på **Opprett strøm** og gir den en tittel.
+4. Ved siden av **Strømnøkkel** klikker du på **Kopier**.
+
+Du trenger ikke strøm-URL-en på den siden. MavCraft kjenner allerede YouTubes adresse og sender videoen kryptert.
+
+:::note Første gang på denne kanalen?
+YouTube kan bruke **opptil 24 timer** på å slå på direktesending, og kanalen må være verifisert. Gjør dette dagen før du trenger det. Se [Kom i gang med direktesending](https://support.google.com/youtube/answer/2474026) i YouTube-hjelpen.
+:::
+
+### 2. Lim den inn i MavCraft og gå direkte {#youtube-start}
+
+<Showcase image="/img/mavcraft/settings/golive-youtube.webp" alt="Seksjonen Gå direkte med fem nummererte merker: Strøm til satt til YouTube, feltet Strømnøkkel fylt med prikker, Send satt til Video + HUD, bitraten, og den oransje knappen Gå direkte">
+
+1. Sett **Strøm til** til **YouTube**.
+2. Lim inn nøkkelen i **Strømnøkkel** og trykk **Enter**. Den lagres i denne datamaskinens nøkkelring, så du gjør dette bare én gang.
+3. Velg hva du vil **Send**. **Video + HUD** er den vanlige.
+4. Behold størrelsen og bitraten som de er til en første prøve. Se [Bildekvalitet](#quality).
+5. Klikk på **Gå direkte**.
+
+</Showcase>
+
+### 3. Sjekk at du er direkte {#youtube-check}
+
+<Showcase image="/img/mavcraft/settings/golive-live.webp" alt="Bunnen av Gå direkte-seksjonen mens det strømmes: en knapp Stopp strømmingen og en linje med en rød prikk, Live, 1280×720, 30 fps, 4,1 Mbit/s, GPU-koder, lyd på" reverse>
+
+Linjen under knappen viser **Live** når YouTube har godtatt videoen. Det tar noen sekunder.
+
+En rød **LIVE**-brikke med sendetiden står i topplinjen på alle sider, så du aldri glemmer at den er på. Klikk på den for å komme tilbake til innstillingene.
+
+![Brikken LIVE med sendetiden i topplinjen](/img/mavcraft/settings/golive-chip.webp)
+
+</Showcase>
+
+YouTube Studio viser bildet noen sekunder senere. Er **automatisk start** av for strømmen din, trykk også på **Gå direkte** i YouTube Studio.
+
+Klikk på **Stopp strømmingen** i MavCraft når du er ferdig.
+
+:::tip Prøv privat først
+Sett strømmen til **Privat** eller **Ikke oppført** i YouTube Studio før en test. Seerne ser alt HUD-en viser.
+:::
+
+:::warning Hold strømnøkkelen hemmelig
+Alle som har nøkkelen din, kan strømme til kanalen din. MavCraft viser aldri en lagret nøkkel, og den skrives aldri til innstillingsfiler eller logger. Har en nøkkel lekket, for eksempel i et skjermbilde, klikk på **Reset** ved siden av den i YouTube Studio, og lim inn den nye i MavCraft.
+:::
+
+## Twitch, Facebook og andre RTMP-servere {#rtmp}
+
+<Showcase image="/img/mavcraft/settings/golive-rtmp.webp" alt="Seksjonen Gå direkte med Strøm til satt til RTMP, en serveradresse som starter med rtmps://live.example.com/app, og en strømnøkkel vist som prikker">
+
+1. Sett **Strøm til** til **RTMP**.
+2. Skriv inn **Server**-adressen fra tabellen under.
+3. Lim inn **Strømnøkkel** og trykk **Enter**.
+4. Klikk på **Gå direkte**.
+
+Har du fått én lang adresse med nøkkelen på slutten, lim hele den inn i **Server**. MavCraft flytter nøkkelen over i sitt eget felt.
+
+</Showcase>
+
+| Tjeneste | Server | Hvor du finner nøkkelen |
+| --- | --- | --- |
+| Twitch | `rtmp://live.twitch.tv/app` | Creator Dashboard › Settings › Stream, **Primary Stream key** |
+| Facebook | **Server URL** som vises ved siden av nøkkelen | Live Producer › Streaming software |
+| Vimeo, Wowza og andre | RTMP- eller RTMPS-adressen i innstillingene for arrangementet | Samme side |
+| Din egen MediaMTX- eller nginx-rtmp-server | `rtmp://192.168.1.10/live` | Et hvilket som helst navn du vil ha, for eksempel `drone` |
+
+Velg en adresse som starter med `rtmps://` når tjenesten tilbyr en. Videoen blir da kryptert underveis.
+
+## SRT, for en kommandosentral eller kringkaster {#srt}
+
+SRT sender tapt video på nytt, så den tåler et dårlig nett bedre enn RTMP. Bruk den når mottakeren ber om det.
+
+<Showcase image="/img/mavcraft/settings/golive-srt.webp" alt="Seksjonen Gå direkte med Strøm til satt til SRT: server 203.0.113.5:9000, strøm-ID og passordfrase vist som prikker, og forsinkelse på 200 ms" reverse>
+
+1. Sett **Strøm til** til **SRT**.
+2. I **Server** skriver du mottakerens vert og port, for eksempel `203.0.113.5:9000`.
+3. Fyll inn **Strøm-ID** og **Passordfrase** hvis du har fått dem. En passordfrase har 10 til 79 tegn og krypterer strømmen.
+4. Sett **Forsinkelse**. Bruk omtrent fire ganger rundetiden til mottakeren, og mer på et dårlig nett. 200 ms er et godt utgangspunkt.
+5. Klikk på **Gå direkte**.
+
+</Showcase>
+
+Du kan også lime inn en hel SRT-adresse i **Server**. MavCraft fyller ut de andre feltene ut fra den:
+
+```text
+srt://203.0.113.5:9000?streamid=drone1&passphrase=your-passphrase&latency=200
+```
+
+For å teste med [MediaMTX](https://mediamtx.org) på ditt eget nettverk, bruk server `192.168.1.10:8890` og strøm-ID `publish:drone`. Åpne deretter `http://192.168.1.10:8888/drone` i en nettleser for å se på.
+
+## Bildekvalitet {#quality}
+
+| Din internettforbindelse | Størrelse | Bildefrekvens | Bitrate |
+| --- | --- | --- | --- |
+| Svakt 4G, ca. 3 Mbit/s opp | 480p | 25 | 1500 kbit/s |
+| Vanlig 4G eller 5G, 6 Mbit/s opp eller mer | 720p | 30 | 4000 kbit/s (standarden) |
+| Rask, 12 Mbit/s opp eller mer | 1080p | 30 | 8000 kbit/s |
+
+Dette er gode utgangspunkter. Opplastingshastigheten din bør være omtrent halvannen gang bitraten, fordi en forbindelse aldri er helt stabil. YouTube har sin egen liste over [anbefalte bitrater](https://support.google.com/youtube/answer/2853702).
+
+- **Send:** **Video + HUD** tegner instrumentene på videoen. **Bare HUD** sender instrumentene uten kamerabildet. **Bare video** sender kameraets egen strøm videre slik den er, og bruker nesten ingen CPU.
+- **HUD:** **Full** eller **Minimal** instrumenter i strømmen. Dette endrer ikke din egen skjerm.
+- **Lyd:** sender lyden fra hovedvideoen, selv når høyttalerne dine er av. Du kan endre den mens du er direkte.
+
+De andre innstillingene er låst mens du er direkte. Stopp strømmen for å endre dem.
+
+## Hvis det ikke virker {#troubleshooting}
+
+| Melding | Hva du gjør |
+| --- | --- |
+| **Venter på video** | Hovedvideoen spiller ikke ennå. Start den under [Video › Kilde](./video.mdx#source). |
+| **Serveren avviste strømmen. Sjekk strømnøkkelen** | Kopier nøkkelen på nytt. Sjekk at det er nøkkelen for denne kanalen, og at den ikke er tilbakestilt. |
+| **Serveren stenger forbindelsen hele tiden** | Nøkkelen er feil, eller direktesending er ikke slått på for kanalen ennå. |
+| **Fant ikke serverens navn** eller **Kan ikke nå serveren** | Sjekk serveradressen og datamaskinens internettforbindelse. Noen bedriftsnett blokkerer port 1935 (RTMP). Prøv en `rtmps://`-adresse. |
+| **Internettforbindelsen henger ikke med** | Senk **Bitrate**, deretter **Størrelse**. |
+| **Denne datamaskinen rekker ikke å tegne strømmen raskt nok** | Senk **Størrelse** eller **Bildefrekvens**, eller bruk **Bare video**. |
+| **Mottakeren svarer ikke** (SRT) | Sjekk adressen, og at mottakeren kjører og lytter på den UDP-porten. |
+| **Feil passordfrase, eller bare én side bruker en** (SRT) | Skriv samme passordfrase på begge sider, eller la den stå tom på begge. |
+| **Kobler til på nytt** | Forbindelsen ble brutt. MavCraft prøver igjen av seg selv. |
+
+Når du strømmer [demoen](../connections.mdx#demo), står det **DEMO** over HUD-en, så ingen tar det for en ekte flyging.
+
+Vil du i stedet sende bildet til et program på ditt eget nettverk, se [HUD-utgang](./hud-output.mdx).

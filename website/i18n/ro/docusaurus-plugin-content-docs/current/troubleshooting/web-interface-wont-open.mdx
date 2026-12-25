@@ -1,0 +1,80 @@
+---
+title: "Interfața web UAVcast-Pro nu se deschide după instalare"
+sidebar_label: "Interfața web nu se deschide"
+description: "Nu puteți deschide UAVcast-Pro la adresa IP a dispozitivului după instalare? Găsiți adresa corectă, verificați serviciul uavcast-web, portul serverului și portul 80."
+sidebar_position: 9
+---
+
+# Interfața web nu se deschide
+
+Instalatorul s-a terminat, dar `http://<device-ip>/` expiră, refuză conexiunea sau afișează pagina altui program.
+
+<SymptomTable rows={[
+  {symptom: 'Timeout, sau pagina nu se încarcă niciodată', cause: 'Adresă greșită sau computerul este pe altă rețea', start: '#check-1'},
+  {symptom: 'Conexiune refuzată', cause: 'Serviciul web nu rulează', start: '#check-2'},
+  {symptom: 'Altă pagină web, de exemplu nginx sau Apache', cause: 'Altceva folosește portul 80', start: '#check-3'},
+  {symptom: 'Funcționa înainte, s-a oprit după o modificare de setări', cause: 'Portul serverului a fost schimbat', start: '#check-4'},
+  {symptom: 'Se încarcă, dar fiecare pagină trece la Aplicație', cause: 'Nicio licență activă încă', start: '#check-5'},
+]} />
+
+## Verificarea 1: folosiți adresa corectă {/* #check-1 */}
+
+Interfața web rulează implicit pe **portul 80**, deci adresa este doar `http://<device-ip>/`.
+
+<Steps>
+
+1. Găsiți adresa IP a dispozitivului. Instalatorul o afișează la final. Pe dispozitiv puteți rula și `hostname -I`.
+2. Pe un Raspberry Pi cu numele de gazdă implicit, încercați `http://raspberrypi.local/`.
+3. Folosiți `http://`, nu `https://`. Interfața web nu servește HTTPS.
+4. Asigurați-vă că laptopul este în aceeași rețea cu dispozitivul sau în același VPN. Prin 4G trebuie să folosiți adresa VPN a dronei.
+
+</Steps>
+
+## Verificarea 2: serviciul web rulează? {/* #check-2 */}
+
+Pe dispozitiv, rulați:
+
+```bash
+sudo systemctl status uavcast-web
+```
+
+Ar trebui să spună **active (running)**. Dacă nu, porniți-l și citiți motivul opririi:
+
+```bash
+sudo systemctl restart uavcast-web
+journalctl -u uavcast-web --since "1 hour ago"
+```
+
+Interfața web are nevoie și de serviciile de fundal. Verificați-le în același fel: `uavcast-factory`, `mavlink-manager`, `uavcast-camera` și `redis-server`. Lista completă este în [Servicii și fișiere](../reference/services-and-files.mdx).
+
+## Verificarea 3: portul 80 este deja folosit {/* #check-3 */}
+
+Dacă pe dispozitiv este instalat alt server web, acesta poate ține portul 80. Aflați cine ascultă:
+
+```bash
+sudo ss -ltnp | grep ':80 '
+```
+
+Opriți și dezactivați celălalt server (de exemplu `sudo systemctl disable --now nginx`), apoi reporniți `uavcast-web`.
+
+## Verificarea 4: portul serverului a fost schimbat {/* #check-4 */}
+
+**Aplicație → Setări → Port server** mută interfața web pe alt port, iar adresa devine `http://<device-ip>:<port>/`. Dacă nu vă amintiți portul, citiți-l de pe dispozitiv:
+
+```bash
+grep SERVER_PORT /etc/systemd/system/uavcast-web.service
+```
+
+## Verificarea 5: toate paginile trec la Aplicație {/* #check-5 */}
+
+Asta este normal până când o licență este activă pe dispozitiv. Activați-o la **Aplicație → Manager de licențe**. Dacă eșuează, vezi [Licența nu se activează](./license-activation-failed.mdx).
+
+## Verificarea 6: instalatorul nu s-a terminat {/* #check-6 */}
+
+Dacă `uavcast-web` nu există (`Unit uavcast-web.service could not be found`), instalarea s-a oprit devreme. Vezi [Instalarea eșuează](./installation-fails.mdx).
+
+## Încă fără succes? {#still-no-luck}
+
+Trimiteți rezultatul comenzilor `systemctl status uavcast-web` și `journalctl -u uavcast-web --since yesterday`, plus `/opt/uavcast-pro/installer.log`, la **support@uavmatrix.com**.
+
+Vezi și: [Instalarea UAVcast-Pro](../get-started/installation.mdx) · [Setările aplicației](../uavcast-pro/application-settings.mdx)

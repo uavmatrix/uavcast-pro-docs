@@ -1,0 +1,45 @@
+---
+title: "Parko sąrašas: keli dronai vienoje vietoje"
+description: "Puslapyje Parkas pateikiami visi organizacijos dronai: gyva būsena, akumuliatoriaus lygis ir paskutinis ryšys. Čia susiejate dronus ir atidarote valdymą."
+sidebar_position: 1
+---
+
+# Parkas
+
+**Parkas** (šoninė juosta **Parko valdymas → Parkas**) rodo visus pasirinktos organizacijos dronus. Puslapis atnaujinamas gyvai, todėl galite palikti jį atvirą ekrane ant sienos šalia [žemėlapio](../map/index.mdx).
+
+<Screenshot id="fleet-manager/fleet" alt="Puslapis Parkas su dronų kortelėmis: prisijungę ir neprisijungę dronai, akumuliatoriaus lygis ir paskutinis ryšys" caption="Puslapis Parkas su dronais (46): kortelės PRISIJUNGĘS su akumuliatoriaus lygiais ir užtemintos kortelės NEPRISIJUNGĘS su laikais „Paskutinį kartą matytas“." />
+
+## Dronų kortelės {#uav-cards}
+
+Antraštėje rodoma **Dronai (n)**. Kiekvienoje kortelėje rodoma:
+
+- **Pavadinimas** ir būsenos ženklelis: **PRISIJUNGĘS**, **NEPRISIJUNGĘS** arba **SUSIEJAMA**.
+- **Akumuliatorius** procentais. Jis tampa geltonas, kai yra mažesnis nei 50%, ir raudonas, kai mažesnis nei 20%.
+- **Paskutinį kartą matytas**: santykinis laikas. Neprisijungusios kortelės užtemdomos.
+- **Reikia susieti iš naujo**, kai droną reikia susieti dar kartą (žr. [Drono susiejimas iš naujo](./remove-or-transfer.mdx#re-pair-a-drone)).
+
+Dronas laikomas neprisijungusiu, jei **20 sekundžių** nesulaukiama jokios žinutės iš UAVcast-Pro, kuri siunčia heartbeat signalą kas 5 sekundes.
+
+Kiekvienoje kortelėje yra du mygtukai:
+
+- **Operacijos** atidaro [valdymo skydelį](./remote-control.mdx): skrydžio režimus, armavimą ir disarmavimą, misijas.
+- **Išsamiau** atidaro [drono puslapį](./uav-details.mdx): gyvą telemetriją, terminalą, žurnalus, sistemos veiksmus, pervadinimą ir pašalinimą.
+
+## Mygtukai puslapyje {#buttons-on-the-page}
+
+- **Susieti įrenginį** paleidžia [susiejimo vedlį](../pair-uav.mdx). Tik savininkams ir administratoriams.
+- **Atnaujinti** perkrauna sąrašą.
+- **Reikia daugiau įrenginių?** → **Peržiūrėti planus** atidaro UAVmatrix parduotuvę, kurioje galite įsigyti daugiau UAVcast-Pro licencijų. Žr. [Licencijos](../licenses.mdx).
+
+## Susiejimo iš naujo juosta {#re-pair-banner}
+
+Kai vienas ar keli dronai naudoja senesnį ryšio sertifikatą, viršuje rodoma juosta **n dronų reikia susieti iš naujo**. Kiekvieną nurodytą droną susiekite iš naujo vieną kartą; jis išlaiko savo pavadinimą ir istoriją. Žr. [Drono susiejimas iš naujo](./remove-or-transfer.mdx#re-pair-a-drone).
+
+<Screenshot id="fleet-manager/fleet--repair-required" alt="Parko puslapis su susiejimo iš naujo juosta ir ženkleliais Reikia susieti iš naujo dviejose kortelėse" caption="Parko puslapis su juosta „2 dronų reikia susieti iš naujo“ ir ženkleliu „Reikia susieti iš naujo“ ant dviejų paveiktų kortelių." />
+
+## Patarimai dideliems parkams {#tips-for-large-fleets}
+
+- **Pavadinkite dronus pagal žemėlapį.** Pavadinimai rodomi žemėlapio žymose ir priskyrimų sąrašuose. Bortinis numeris arba vaidmuo („Inspection-07“) geresnis nei numatytasis kompiuterio vardas. Pervadinkite iš drono puslapio.
+- **Kiekvienam dronui nustatykite savo spalvą.** Fleet Manager spalvas automatiškai parenka iš 24 spalvų paletės. Valdymo skydelyje (**Keisti spalvą žemėlapyje**) nustatykite pastovią spalvą dronams, kuriuos komanda turi atpažinti iš pirmo žvilgsnio.
+- **Klientus atskirkite organizacijomis.** Dronas priklauso tik vienai organizacijai. Jei dirbate keliems klientams, kurie turi matyti tik savo dronus, kiekvienam jų sukurkite organizaciją.

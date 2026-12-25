@@ -1,0 +1,80 @@
+---
+title: "インストール後に UAVcast-Pro の Web 画面が開かない"
+sidebar_label: Web 画面が開かない
+description: "インストール後に http://device-ip で UAVcast-Pro が開けない？ 正しいアドレス、uavcast-web サービス、サーバーのポート、ポート 80 を確認します。"
+sidebar_position: 9
+---
+
+# Web 画面が開かない
+
+インストーラーは完了しましたが、`http://<device-ip>/` がタイムアウトする、接続を拒否される、または別のプログラムのページが表示されます。
+
+<SymptomTable rows={[
+  {symptom: 'タイムアウト、またはページが読み込まれない', cause: 'アドレスの間違い、またはコンピューターが別のネットワークにいる', start: '#check-1'},
+  {symptom: 'Connection refused', cause: 'Web サービスが動いていない', start: '#check-2'},
+  {symptom: '別の Web ページが表示される（nginx や Apache など）', cause: '別のソフトウェアがポート 80 を使っている', start: '#check-3'},
+  {symptom: '以前は開けたが、設定を変えた後に開けなくなった', cause: 'サーバーのポートが変更された', start: '#check-4'},
+  {symptom: '画面は開くが、どのページも Application に移動する', cause: 'まだ有効なライセンスがない', start: '#check-5'},
+]} />
+
+## 確認 1：正しいアドレスを使う {/* #check-1 */}
+
+Web 画面は初期設定でポート **80** を使うため、アドレスは `http://<device-ip>/` だけです。
+
+<Steps>
+
+1. デバイスの IP アドレスを確認します。インストーラーは最後に IP アドレスを表示します。デバイス上では `hostname -I` でも確認できます。
+2. ホスト名が初期設定の Raspberry Pi では、`http://raspberrypi.local/` を試してください。
+3. `http://` を使い、`https://` は使わないでください。Web 画面は HTTPS を提供していません。
+4. コンピューターが、デバイスと同じネットワーク、または同じ VPN に接続されているか確認してください。4G 経由では、ドローンの VPN アドレスを使う必要があります。
+
+</Steps>
+
+## 確認 2：Web サービスは動いているか {/* #check-2 */}
+
+デバイスで次のコマンドを実行します。
+
+```bash
+sudo systemctl status uavcast-web
+```
+
+**active (running)** と表示されるはずです。そうでない場合は、サービスを開始し、停止した理由を確認してください。
+
+```bash
+sudo systemctl restart uavcast-web
+journalctl -u uavcast-web --since "1 hour ago"
+```
+
+Web 画面には、バックグラウンドのサービスも必要です。同じ方法で確認してください。`uavcast-factory`、`mavlink-manager`、`uavcast-camera`、`redis-server` です。全一覧は [サービスとファイル](../reference/services-and-files.mdx) にあります。
+
+## 確認 3：ポート 80 がすでに使われている {/* #check-3 */}
+
+ほかの Web サーバーがデバイスにインストールされている場合、それがポート 80 を使っている可能性があります。待ち受けているものを確認してください。
+
+```bash
+sudo ss -ltnp | grep ':80 '
+```
+
+ほかの Web サーバーを停止して無効にし（たとえば `sudo systemctl disable --now nginx`）、その後 `uavcast-web` を再起動してください。
+
+## 確認 4：サーバーのポートが変更されている {/* #check-4 */}
+
+**Application → Settings → Server Port** で Web 画面のポートを変えると、アドレスは `http://<device-ip>:<port>/` になります。ポート番号を忘れた場合は、デバイス上で確認できます。
+
+```bash
+grep SERVER_PORT /etc/systemd/system/uavcast-web.service
+```
+
+## 確認 5：どのページも Application に移動する {/* #check-5 */}
+
+デバイスで有効なライセンスがアクティベートされるまでは、これは正常な動作です。**Application → License Manager** でアクティベートしてください。失敗する場合は、[ライセンスをアクティベートできない](./license-activation-failed.mdx) をご覧ください。
+
+## 確認 6：インストーラーが完了しなかった {/* #check-6 */}
+
+`uavcast-web` が存在しない場合（`Unit uavcast-web.service could not be found`）、インストールが途中で止まっています。[インストールに失敗する](./installation-fails.mdx) をご覧ください。
+
+## それでも解決しない場合 {#still-no-luck}
+
+`systemctl status uavcast-web` と `journalctl -u uavcast-web --since yesterday` の出力、そして `/opt/uavcast-pro/installer.log` を **support@uavmatrix.com** に送ってください。
+
+関連：[UAVcast-Pro をインストールする](../get-started/installation.mdx) · [アプリケーション設定](../uavcast-pro/application-settings.mdx)

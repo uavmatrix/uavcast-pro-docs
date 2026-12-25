@@ -1,0 +1,89 @@
+---
+title: "Posielajte video a telemetriu UAVcast-Pro do Mission Planner"
+description: "Pripojte Mission Planner k dronu UAVcast-Pro: MAVLink cez UDP 14550, živé video H.264 v HUD s presným zdrojom GStreamer, firewall Windows, druhá kamera a bežné chyby."
+sidebar_position: 2
+sidebar_label: "Mission Planner"
+---
+
+# Mission Planner
+
+Mission Planner prijíma telemetriu UAVcast-Pro na porte UDP 14550 a živé video zobrazuje v HUD cez zdroj GStreamer na porte 5600. Telemetria potrebuje jedno kliknutie. Video potrebuje jednu pipeline, ktorú vložíte raz a Mission Planner si ju zapamätá.
+
+## Pred začiatkom {#before-you-begin}
+
+- Na drone pridajte cieľ na stránke [Pozemné stanice](./index.mdx) s IP adresou tohto PC (pri 4G VPN adresu), zapnite **Zapnúť telemetriu** a pre video aj **Zapnúť video**.
+- Kamera musí streamovať v **Kamera → Nastavenia kamery**.
+- Aktuálny Mission Planner vo Windows. IP adresu tohto PC zistíte príkazom `ipconfig` v príkazovom riadku.
+
+## Pripojenie telemetrie {#connect-telemetry}
+
+<Steps>
+
+1. V pravom hornom rohu Mission Planner vyberte **UDP** v rozbaľovacom zozname pripojenia. Prenosová rýchlosť sa ignoruje.
+2. Vyberte **Connect**.
+3. Keď sa spýta na počúvací port, nechajte `14550` (alebo **Port telemetrie**, ktorý ste nastavili na drone) a vyberte **OK**.
+4. Mission Planner stiahne parametre a dron sa objaví na mape.
+
+</Steps>
+
+<Screenshot id="gcs/mission-planner--connected" url="Mission Planner" alt="Zobrazenie Flight Data v Mission Planner pripojené cez UDP: pole vpravo hore ukazuje UDP, spojenie UDP14550-1-QUADRO a tlačidlo DISCONNECT; HUD ukazuje DISARMED, Unhealthy AHRS and GPS: No Fix" caption="Pripojené. Pole vpravo hore ukazuje UDP a spojenie UDP14550-1-QUADRO a tlačidlo teraz hovorí DISCONNECT. Ide o zostavu na lavici bez GPS, takže HUD ukazuje DISARMED, Unhealthy AHRS and GPS: No Fix." />
+
+## Zobrazenie videa v HUD {#show-the-video-in-the-hud}
+
+<Steps>
+
+1. Kliknite pravým tlačidlom na HUD (umelý horizont) a vyberte **Video → Set GStreamer Source**.
+2. Vložte túto pipeline a vyberte **OK**:
+
+   ```text title="Kamera 1, port 5600"
+   udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink
+   ```
+
+3. Video nahradí pozadie HUD do niekoľkých sekúnd. Letové údaje zostanú navrchu.
+
+</Steps>
+
+<UiSketch variant="mission-planner-gstreamer" caption="Mission Planner, zjednodušene. (1) Kliknite pravým tlačidlom na HUD, (2) Video, (3) Set GStreamer Source, potom vložte pipeline." />
+
+Mission Planner pre HUD používa vlastnú kópiu GStreamer, takže na to nepotrebujete samostatnú inštaláciu z [GStreamer na Windows](./gstreamer-windows.mdx). Ak Mission Planner ponúkne stiahnutie GStreamer, povoľte ho.
+
+Koniec pipeline nechajte presne taký, aký je: Mission Planner potrebuje `video/x-raw,format=BGRA ! appsink name=outsink`, aby vykreslil obraz. Zmeňte iba port.
+
+### Nižšia latencia {#lower-latency}
+
+`rtpjitterbuffer` vyhladzuje pakety, ktoré prídu neskoro, na úkor asi 200 ms oneskorenia. Pri dobrom spojení ho môžete skrátiť:
+
+```text title="Nižšia latencia, port 5600"
+udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encoding-name=H264, payload=96" ! rtpjitterbuffer latency=0 ! rtph264depay ! avdec_h264 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink sync=false
+```
+
+Pri slabom 4G spojení ponechajte predvolený jitter buffer. Obraz sa tak rozpadá menej.
+
+## Povolenie Mission Planner cez firewall Windows {#allow-mission-planner-through-the-windows-firewall}
+
+Windows sa spýta pri prvom počúvaní Mission Planner v sieti. Povoľte ho pre siete **Private** aj **Public**. Adaptér ZeroTier alebo Tailscale bývajú často označené ako **Public**, takže ak označíte iba Private, zablokuje to VPN.
+
+Ak ste výzvu zavreli, otvorte porty v PowerShell so správcom:
+
+```powershell title="PowerShell so správcom"
+New-NetFirewallRule -DisplayName "UAVcast-Pro telemetry" -Direction Inbound -Protocol UDP -LocalPort 14550 -Action Allow
+New-NetFirewallRule -DisplayName "UAVcast-Pro video" -Direction Inbound -Protocol UDP -LocalPort 5600-5602 -Action Allow
+```
+
+## Druhá kamera (dvojitý stream) {#second-camera-dual-stream}
+
+Pri zapnutom [dvojitom streame](../camera/multi-camera.mdx) ide kamera 2 na **Port videa (kamera 2)**, predvolene `5601`. HUD v Mission Planner zobrazuje jeden zdroj. Buď prepnite zdroj HUD na port 5601, keď potrebujete kameru 2, alebo sledujte kameru 2 v samostatnom okne GStreamer. Pozri [GStreamer na Windows](./gstreamer-windows.mdx).
+
+Zvuk (Port videa + 2) Mission Planner ignoruje. Prehrajte ho cez GStreamer.
+
+## Bežné problémy {#common-problems}
+
+| Príznak | Príčina a riešenie |
+|---|---|
+| Pripojí sa cez Wi-Fi, cez 4G nič | Cieľ používa LAN IP. Použite VPN IP tohto PC. |
+| *No heartbeat packets received* | Dron neposiela na tento PC: zlá IP, vypnuté **Zapnúť telemetriu** alebo firewall blokuje UDP 14550. |
+| Telemetria funguje, HUD zostáva čierny | Pre tento cieľ je vypnuté **Zapnúť video**, kamera nebeží alebo je blokovaný UDP 5600. Otestujte to cez [GStreamer na Windows](./gstreamer-windows.mdx). |
+| Video zamrzne alebo sa rozmazáva do sivej | Strata paketov. Znížte bitovú rýchlosť na drone a nastavte **Rýchlosť obnovy streamu** na 15 až 30 snímok. |
+| Video sa zastaví, keď sa otvorí iný program | Na porte UDP môže počúvať iba jeden program. Zatvorte okno GStreamer alebo QGroundControl, ktoré tiež používa port 5600. |
+
+Ďalšie kontroly: [Žiadne video v QGroundControl alebo Mission Planner](../../troubleshooting/no-video-in-gcs.mdx) a [Žiadna telemetria na pozemnej stanici](../../troubleshooting/no-telemetry-in-gcs.mdx).
