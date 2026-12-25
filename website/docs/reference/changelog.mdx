@@ -10,6 +10,23 @@ toc_max_heading_level: 2
 
 All UAVcast-Pro v6 releases, newest first. Update from **Application → Update Application**, or run the installer again.
 
+## v6.6.6 (25 Dec 2026) {/* #v6-6-6 */}
+
+**New**
+
+- **36 languages**: UAVcast-Pro is now available in 36 languages instead of 10. The new ones are Arabic, Bulgarian, Croatian, Czech, Danish, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Japanese, Korean, Lithuanian, Malay, Norwegian, Romanian, Serbian, Slovak, Swedish, Thai, Ukrainian and Vietnamese. Texts that were still in English in the other languages, such as the Fleet Management page, are translated too. Dates and numbers follow the language you choose, and Arabic and Hebrew are laid out from right to left. Some messages sent by the drone itself, for example why the flight controller link failed, are still in English.
+- **New language menu**: the sign-in page, the user menu and the Application page now share one menu, with a flag next to each language and a search field. The language you already chose is kept.
+
+**Improved**
+
+- Long texts no longer push buttons and fields out of view on the camera, flight controller, NTRIP, Fleet Management, ground station and flight map pages. On a phone, the flight map tools that were outside the screen can now be reached.
+- The Application page offers an update only when it is newer than the version you have. A drone on a beta is no longer offered an older stable release as an update.
+
+**Fixed**
+
+- **A lost microphone only silences its own camera**: in dual stream, unplugging one camera took away the sound of both and interrupted the other camera's picture, and the sound stayed off until the next restart. Now the other camera keeps its picture and sound, and the lost microphone comes back by itself when it is plugged in again. The Camera page shows the audio error only for the camera that lost its microphone.
+- When the drone couldn't reach the update server, the Application page said "You're on the latest version". It now says **Can't check for updates**, with a **Try again** button.
+
 ## v6.6.5 (22 Dec 2026) {/* #v6-6-5 */}
 
 **New**
