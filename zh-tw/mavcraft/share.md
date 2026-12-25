@@ -1,0 +1,96 @@
+# 分享連結與隱私
+
+> MavCraft GCS 分享連結的運作方式：在您的電腦上進行端對端加密、UAVmatrix 中繼站 view.uavmatrix.com 無法讀取您的資料、僅供檢視的觀看者、連結到期，以及實際儲存與不儲存的內容（GDPR）。
+
+**分享** 抽屜會為您的地圖與您選擇的飛行器建立一個私人網頁連結。您傳送連結的對象可以直接在瀏覽器中、手機或電腦上即時觀看，無需安裝任何軟體。觀看的人無法控制任何東西。
+
+本頁說明此連結的運作方式、經手的伺服器由誰營運，以及實際儲存與不儲存的內容。
+
+## 建立連結
+
+開啟飛行視圖右側邊緣的 **分享** 分頁，然後選擇：
+
+- **標題：** 顯示在頁面頂端。
+- **載具：** 所有飛行器，包括之後才連接的飛行器；或只包括您選擇的飛行器。
+- **要分享的內容：** 位置與航跡、高度與速度、狀態、任務與圍欄、影片，以及起飛點位置。起飛點預設為關閉。您不勾選的內容永遠不會被傳送。
+- **影像品質：** 自動、低、中或高。
+- **連結有效期限：** 1、4、8 或 24 小時。您可以在分享期間增加一小時，總計最多 24 小時。
+- **同時觀看人數：** 預設為 25 人，最多 100 人。
+- **MavCraft 重新啟動後仍繼續分享：** 連結會保存在您電腦的鑰匙圈中，並在 MavCraft 重新啟動時恢復。若未開啟此項，MavCraft 關閉後約 10 分鐘連結會結束；開啟後則約為 1 小時。
+
+按下 **開始分享**，然後複製連結或顯示其 QR 碼。**停止分享** 會立即結束所有人的連結。
+
+## 運作方式
+
+![MavCraft 會在您的電腦上加密畫面，並將加密資料傳送至 UAVmatrix 中繼站 view.uavmatrix.com。中繼站再將資料轉送給開啟連結的瀏覽器。金鑰只存在於您自行傳送的連結中](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4ODAgMzgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idCBkIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBTZWdvZSBVSSwgUm9ib3RvLCBzYW5zLXNlcmlmIj4KICA8dGl0bGUgaWQ9InQiPkhvdyBhIE1hdkNyYWZ0IHNoYXJlIGxpbmsgd29ya3M8L3RpdGxlPgogIDxkZXNjIGlkPSJkIj5NYXZDcmFmdCBlbmNyeXB0cyB0aGUgdmlldyBvbiB5b3VyIGNvbXB1dGVyIGFuZCBzZW5kcyBvbmx5IGxvY2tlZCBkYXRhIHRvIHRoZSBVQVZtYXRyaXggcmVsYXkgYXQgdmlldy51YXZtYXRyaXguY29tLiBUaGUgcmVsYXkgcGFzc2VzIGl0IG9uIHRvIHRoZSBicm93c2VycyB0aGF0IG9wZW4gdGhlIGxpbmsuIFRoZSBrZXkgdHJhdmVscyBvbmx5IGluc2lkZSB0aGUgbGluayB5b3Ugc2VuZCB5b3Vyc2VsZiwgYWZ0ZXIgdGhlICMgc2lnbiwgYW5kIG5ldmVyIHJlYWNoZXMgdGhlIHJlbGF5LiBWaWV3ZXJzIGNhbiBvbmx5IHNlbmQgYSBrZWVwLWFsaXZlIHBpbmcgYmFjay48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJhIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCAwTDEwIDVMMCAxMHoiIGZpbGw9IiNmOTczMTYiLz48L21hcmtlcj4KICAgIDxtYXJrZXIgaWQ9ImciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wIDBMMTAgNUwwIDEweiIgZmlsbD0iIzY0NzQ4YiIvPjwvbWFya2VyPgogICAgPG1hcmtlciBpZD0iayIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAgMEwxMCA1TDAgMTB6IiBmaWxsPSIjMTZhMzRhIi8+PC9tYXJrZXI+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI4ODAiIGhlaWdodD0iMzgwIiByeD0iMTYiIGZpbGw9IiMwZjE3MmEiLz4KCiAgPCEtLSBNYXZDcmFmdCAtLT4KICA8cmVjdCB4PSIyNCIgeT0iOTYiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iI2Y5NzMxNiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iMTM0IiB5PSIxMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmOGZhZmMiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiPk1hdkNyYWZ0PC90ZXh0PgogIDx0ZXh0IHg9IjEzNCIgeT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjEzIj5vbiB5b3VyIGNvbXB1dGVyPC90ZXh0PgogIDx0ZXh0IHg9IjEzNCIgeT0iMTg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZTJlOGYwIiBmb250LXNpemU9IjEzIj5NYWtlcyB0aGUgc2VjcmV0PC90ZXh0PgogIDx0ZXh0IHg9IjEzNCIgeT0iMjA2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZTJlOGYwIiBmb250LXNpemU9IjEzIj5FbmNyeXB0cyBldmVyeXRoaW5nIGhlcmU8L3RleHQ+CiAgPHRleHQgeD0iMTM0IiB5PSIyMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtc2l6ZT0iMTMiPihBRVMtMjU2LUdDTSk8L3RleHQ+CgogIDwhLS0gUmVsYXkgLS0+CiAgPHJlY3QgeD0iMzMwIiB5PSI5NiIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxNTAiIHJ4PSIxMiIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI0NDAiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2Y4ZmFmYyIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCI+VUFWbWF0cml4IHJlbGF5PC90ZXh0PgogIDx0ZXh0IHg9IjQ0MCIgeT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjEzIj52aWV3LnVhdm1hdHJpeC5jb208L3RleHQ+CiAgPHRleHQgeD0iNDQwIiB5PSIxODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtc2l6ZT0iMTMiPlBhc3NlcyBvbiBsb2NrZWQgZGF0YTwvdGV4dD4KICA8dGV4dCB4PSI0NDAiIHk9IjIwNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2UyZThmMCIgZm9udC1zaXplPSIxMyI+SGFzIG5vIGtleSwgY2FuJ3QgcmVhZCBpdDwvdGV4dD4KICA8dGV4dCB4PSI0NDAiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2UyZThmMCIgZm9udC1zaXplPSIxMyI+RW5kcyB0aGUgbGluayBvbiB0aW1lPC90ZXh0PgoKICA8IS0tIFZpZXdlcnMgLS0+CiAgPHJlY3QgeD0iNjM2IiB5PSI5NiIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxNTAiIHJ4PSIxMiIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI3NDYiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2Y4ZmFmYyIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCI+UGVvcGxlIHdhdGNoaW5nPC90ZXh0PgogIDx0ZXh0IHg9Ijc0NiIgeT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjEzIj5hbnkgd2ViIGJyb3dzZXI8L3RleHQ+CiAgPHRleHQgeD0iNzQ2IiB5PSIxODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtc2l6ZT0iMTMiPlVubG9jayB3aXRoIHRoZSBrZXk8L3RleHQ+CiAgPHRleHQgeD0iNzQ2IiB5PSIyMDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtc2l6ZT0iMTMiPmZyb20gdGhlIGxpbms8L3RleHQ+CiAgPHRleHQgeD0iNzQ2IiB5PSIyMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtc2l6ZT0iMTMiPlZpZXcgb25seSwgbm8gY29udHJvbHM8L3RleHQ+CgogIDwhLS0gZGF0YSBhcnJvd3MgLS0+CiAgPGxpbmUgeDE9IjI0OCIgeTE9IjE1MCIgeDI9IjMyNCIgeTI9IjE1MCIgc3Ryb2tlPSIjZjk3MzE2IiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KICA8dGV4dCB4PSIyODYiIHk9IjE0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZkYmE3NCIgZm9udC1zaXplPSIxMiI+bG9ja2VkPC90ZXh0PgogIDxsaW5lIHgxPSI1NTQiIHkxPSIxNTAiIHgyPSI2MzAiIHkyPSIxNTAiIHN0cm9rZT0iI2Y5NzMxNiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CiAgPHRleHQgeD0iNTkyIiB5PSIxNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZGJhNzQiIGZvbnQtc2l6ZT0iMTIiPmxvY2tlZDwvdGV4dD4KICA8bGluZSB4MT0iNjMwIiB5MT0iMjAwIiB4Mj0iNTU0IiB5Mj0iMjAwIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0IiBtYXJrZXItZW5kPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTkyIiB5PSIyMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM5NGEzYjgiIGZvbnQtc2l6ZT0iMTIiPnBpbmcgb25seTwvdGV4dD4KCiAgPCEtLSBrZXkgcGF0aCAtLT4KICA8cGF0aCBkPSJNMTM0IDI1MCBWMzE2IEg3NDYgVjI1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiBtYXJrZXItZW5kPSJ1cmwoI2spIi8+CiAgPHJlY3QgeD0iMjUwIiB5PSIzMDAiIHdpZHRoPSIzODAiIGhlaWdodD0iMzIiIHJ4PSIxNiIgZmlsbD0iIzA1MmUxNiIgc3Ryb2tlPSIjMTZhMzRhIi8+CiAgPHRleHQgeD0iNDQwIiB5PSIzMjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNiYmY3ZDAiIGZvbnQtc2l6ZT0iMTMiPllvdSBzZW5kIHRoZSBsaW5rIHlvdXJzZWxmOiB2aWV3LnVhdm1hdHJpeC5jb20vIzx0c3BhbiBmb250LXdlaWdodD0iNzAwIj5rZXk8L3RzcGFuPjwvdGV4dD4KICA8dGV4dCB4PSI0NDAiIHk9IjM1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzk0YTNiOCIgZm9udC1zaXplPSIxMiI+QnJvd3NlcnMgbmV2ZXIgc2VuZCB0aGUgcGFydCBhZnRlciAjIHRvIGEgc2VydmVyLCBzbyB0aGUga2V5IG5ldmVyIHJlYWNoZXMgdGhlIHJlbGF5LjwvdGV4dD4KCiAgPHRleHQgeD0iNDQwIiB5PSI0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2Y4ZmFmYyIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCI+SG93IGEgc2hhcmUgbGluayB3b3JrczwvdGV4dD4KICA8dGV4dCB4PSI0NDAiIHk9IjcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTRhM2I4IiBmb250LXNpemU9IjEzIj5DbG91ZGZsYXJlIHNpdHMgaW4gZnJvbnQgb2YgdGhlIHJlbGF5IGFuZCwgbGlrZSB0aGUgcmVsYXksIG9ubHkgZXZlciBzZWVzIGxvY2tlZCBkYXRhLjwvdGV4dD4KPC9zdmc+Cg==)
+
+1. **MavCraft 會在您的電腦上產生一組秘密字串**：22 個隨機字元。MavCraft 會從中衍生出兩樣東西：**頻道 ID**，告訴中繼站這是哪個連結；以及 **AES-256-GCM 金鑰**，用來鎖定資料。
+2. **MavCraft 會在您的電腦上加密所有內容**：飛行器、任務、圍欄與影片，都在離開您的電腦之前先加密。
+3. **加密後的資料會傳送至 UAVmatrix 中繼站** `view.uavmatrix.com`，中繼站再將資料轉送給觀看該連結的所有人。中繼站只知道頻道 ID，從不持有金鑰，因此無法讀取位置、名稱、影片或您分享的任何其他內容。
+4. **您自行傳送連結**，可透過聊天、電子郵件或 QR 碼。連結看起來像 `https://view.uavmatrix.com/#…`。金鑰位於 `#` 之後的部分。瀏覽器從不會把該部分傳送給伺服器，因此金鑰不會到達中繼站、Cloudflare 或中間的其他任何人。
+5. **瀏覽器會用連結中的金鑰解鎖資料**，並顯示地圖、飛行器與影片。
+
+### 僅供檢視
+
+觀看者的瀏覽器只能傳回一種訊息：保持連線的心跳訊號。透過分享連結，無法傳送指令、變更設定或與飛行器通訊。MavCraft 本身只會得知目前有多少人在觀看，以及連結何時結束。
+
+### 連結結束
+
+連結會在您按下 **停止分享**、時間到期（最長 24 小時），或 MavCraft 已離線 10 分鐘（若開啟 **MavCraft 重新啟動後仍繼續分享**，則為 1 小時）時結束。之後頁面會顯示連結已結束。已結束的連結無法再次開啟，也無法由任何人恢復，因此若要再次分享，請建立新的連結。
+
+### 誰營運中繼站
+
+中繼站由 **UAVmatrix** 營運，UAVmatrix 由 **Kodea Solutions Egeland ENK**（挪威，組織編號 911 782 162）經營。它運行於向 **Hetzner Online GmbH** 租用的伺服器上，前方以 **Cloudflare** 提供防護，以抵禦攻擊。Cloudflare 與 Hetzner 與中繼站一樣，只會看到加密後的分享資料。
+
+中繼站是 UAVmatrix 服務的一部分。MavCraft 本身免費且開放原始碼，加密程式碼位於公開的 [MavCraft 儲存庫](https://github.com/uavmatrix/mavcraft)（`crates/mavcraft-share`）中。
+
+## 隱私與 GDPR
+
+我們設計分享連結的方式，使我們**無法看到您分享的內容**。我們不保存任何與分享者或觀看者相關的個人資料。為了運營服務並防範濫用，中繼站確實會處理少量技術資料，以下完整列出。
+
+### 中繼站無法看到的內容
+
+- 飛行器位置、航跡、高度、名稱、任務、圍欄、起飛點位置或影片。這些內容使用我們從不持有的金鑰加密。
+- 連結的金鑰或完整連結。
+- 分享的標題。
+
+### 連結開啟期間中繼站保存的內容
+
+- 每個開啟中連結的**頻道 ID**、MavCraft 用來管理該連結的秘密權杖之雜湊值、建立時間、結束時間，以及觀看人數上限。這些資料只會儲存在伺服器磁碟上（`shares.json`），目的是讓開啟中的連結在中繼站重新啟動後仍能繼續運作。其中不含金鑰，也不含任何與您有關的資訊。連結結束時會被刪除。
+- 已結束連結的 **ID**，會在結束後保留最多 25 小時，以防止有人用相同的 ID 建立新連結。之後會被刪除。
+- 每種類型（飛行器、任務、航跡）最新的**加密資料框**，僅保存在記憶體中，讓開啟連結的人能立即看到地圖。這些資料仍是加密的，並會在連結結束時消失。
+- **IP 位址，僅保存在記憶體中**，用來限制同一位址每小時可建立的連結數，以及同一位址可開啟的觀看數。它們從不寫入磁碟或記錄檔，並會在觀看視窗關閉或一小時後被遺忘。
+
+### 匿名使用統計
+
+中繼站會**按天統計數據**，不含任何可識別個人、連結或 IP 位址的資訊。這些統計有助於我們了解此功能是否被使用，以及運作是否良好：
+
+- 建立的連結數、被觀看的連結數、連結被開啟的次數、同時觀看人數的最高值，以及連結持續的時間。
+- 連結結束的方式（已停止、已到期，或 MavCraft 已離線）。
+- 分享者的 MavCraft 版本與作業系統（例如 `0.2.30`、`windows`）。
+- 分享者與每位觀看者所在的**國家**，以兩個字母表示（例如 `NO`）。資料來自 Cloudflare 的國家標頭。IP 位址本身不會被儲存。
+- 觀看者的**裝置類型**（手機、平板或電腦），以及**瀏覽器**（Chrome、Edge、Safari、Firefox 或其他），取自瀏覽器的 User-Agent。User-Agent 本身不會被儲存。
+- 是否分享與觀看過影片，以及轉送的加密資料量。
+
+這些統計會保存 **400 天**，之後刪除。由於它們只是每日總計，無法追溯到您或任何連結。
+
+### 不會保存的內容
+
+- **沒有存取記錄。**`view.uavmatrix.com` 已關閉網頁伺服器的存取記錄。
+- **觀看頁面上沒有 Cookie，也沒有追蹤指令碼**。它只會在您自己的瀏覽器中記住您選擇的亮色或深色地圖（本機儲存空間）。
+- **沒有帳戶**。分享或觀看都不需要登入。
+
+### 其他相關服務
+
+- **Cloudflare** 負責處理與 `view.uavmatrix.com` 之間的連線，並如同任何位於 Cloudflare 後方的網站一樣，會看到訪客的 IP 位址。它只會看到加密後的分享資料。請參閱 [Cloudflare 隱私權政策](https://www.cloudflare.com/privacypolicy/)。
+- 觀看頁面上的**地圖圖磚**由觀看者的瀏覽器直接從 [OpenFreeMap](https://openfreemap.org/) 載入。與任何地圖服務一樣，它會看到觀看者的 IP 位址，以及所顯示的地圖區域。
+
+### 您的權利
+
+上述技術資料的法律依據，是我們為營運穩定且安全的服務而具有的合法利益（GDPR 第 6 條第 1 項 (f) 款）。由於我們不保存任何與分享者或觀看者相關的個人資料，通常也就沒有任何可供我們查詢、更正或刪除的關於您的資料。若您有任何問題，請寫信至 [uavmatrix@uavmatrix.com](mailto:uavmatrix@uavmatrix.com)，或閱讀 [UAVmatrix 隱私權政策](https://uavmatrix.com/privacy-policy)。
+
+### 保持您的連結私密
+
+任何擁有連結的人都可以觀看，直到連結結束為止，因此請只與您信任的人分享。如果連結送到了錯誤的人手中，請按下 **停止分享**，然後建立新的連結。
+
+Source: https://docs.uavmatrix.com/zh-tw/mavcraft/share/
