@@ -29,7 +29,7 @@ sidebar_position: 6
 
    오래된 Raspberry Pi OS 이미지에서는 명령이 `libcamera-hello --list-cameras`입니다.
 3. 여기에 카메라가 나오지 않으면 Linux가 카메라를 인식하지 못하는 것입니다. UAVcast-Pro에서 아무것도 바꾸기 전에 다른 케이블이나 카메라를 시도하세요.
-4. 목록에 나오면 카메라 페이지에서 카메라를 재시작하고(**재시작**, 또는 **정지** 후 **시작**), **카메라 선택**을 다시 여세요. CSI 카메라는 각각 별도 항목으로 나타납니다. 예를 들어 *CSI Camera 0 - imx708 (libcamera)*처럼 표시됩니다.
+4. 목록에 나오면 카메라 페이지에서 카메라를 재시작하고(**재시작**, 또는 **정지** 후 **시작**), **카메라 선택**을 다시 여세요. CSI 카메라는 각각 별도 항목으로 나타납니다. 예를 들어 <em>CSI Camera 0 - imx708 (libcamera)</em>처럼 표시됩니다.
 
 </Steps>
 
@@ -39,7 +39,7 @@ sidebar_position: 6
 
 ## 점검 2: Ubuntu 또는 Debian의 CSI 카메라 {/* #check-2 */}
 
-UAVcast-Pro는 CSI 카메라에 `rpicam-vid`를 사용합니다. 설치 프로그램은 Raspberry Pi OS와 Debian에서 `rpicam-apps`(또는 `rpicam-apps-core`)를 설치합니다. Ubuntu에는 Raspberry Pi 카메라 스택이 패키지로 제공되지 않으며, 로그에는 *CSI camera not available: Ubuntu requires building libcamera from source. USB cameras are supported.*가 나타납니다.
+UAVcast-Pro는 CSI 카메라에 `rpicam-vid`를 사용합니다. 설치 프로그램은 Raspberry Pi OS와 Debian에서 `rpicam-apps`(또는 `rpicam-apps-core`)를 설치합니다. Ubuntu에는 Raspberry Pi 카메라 스택이 패키지로 제공되지 않으며, 로그에는 <em>CSI camera not available: Ubuntu requires building libcamera from source. USB cameras are supported.</em>가 나타납니다.
 
 CSI 카메라가 필요하다면 Raspberry Pi OS 64비트를 사용하세요. Ubuntu에서는 USB 카메라를 사용하세요.
 

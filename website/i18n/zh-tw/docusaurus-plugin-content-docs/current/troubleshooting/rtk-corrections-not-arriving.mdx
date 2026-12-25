@@ -11,7 +11,7 @@ sidebar_position: 12
 
 這條鏈路有四個環節：網際網路 → caster → UAVcast-Pro → 飛行控制器 → GPS 接收器。請找出第一個中斷的環節。
 
-<Screenshot id="uavcast-pro/flight-controller--ntrip" alt="NTRIP / RTK 頁籤，包含狀態面板、計數器、caster 回應行，以及 GPS 品質卡片" caption="飛行控制器 → NTRIP / RTK：尚未設定 caster 的裝置，狀態為**已停用**，計數器為零，**Caster 回應**為空。正常狀態為**傳輸校正資料**、caster 回應為 200，且計數器持續增加。" />
+<Screenshot id="uavcast-pro/flight-controller--ntrip" alt="NTRIP / RTK 頁籤，包含狀態面板、計數器、caster 回應行，以及 GPS 品質卡片" caption="飛行控制器 → NTRIP / RTK：尚未設定 caster 的裝置，狀態為已停用，計數器為零，Caster 回應為空。正常狀態為傳輸校正資料、caster 回應為 200，且計數器持續增加。" />
 
 <SymptomTable rows={[
   {symptom: '狀態為連線中或錯誤，沒有 caster 回應', cause: '主機或連接埠錯誤、TLS 設定不符，或沒有網際網路', start: '#check-1'},
@@ -51,7 +51,7 @@ VRS 與最近掛載點型的 caster 只有在知道您的位置後才會傳送�
 
 <Steps>
 
-1. 開啟**傳送 GGA 上行**（預設為開啟）。**傳送間隔（秒）**預設為 10。
+1. 開啟**傳送 GGA 上行**（預設為開啟）。<strong>傳送間隔（秒）</strong>預設為 10。
 2. **位置來源**：飛行時請使用**來自飛行控制器的即時位置**。在飛行控制器回報 GPS 定位之前，UAVcast-Pro 會使用**固定的手動位置**，因此台架測試時請輸入您附近的緯度與經度。
 3. 觀察**最後傳送的 GGA**是否持續更新。
 

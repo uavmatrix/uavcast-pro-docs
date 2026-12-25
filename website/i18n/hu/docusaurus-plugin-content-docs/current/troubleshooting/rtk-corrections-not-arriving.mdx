@@ -11,7 +11,7 @@ A **Repülésvezérlő → NTRIP / RTK** részben az állapot nem éri el a **Ko
 
 A lánc négy szakaszból áll: internet → NTRIP-szerver → UAVcast-Pro → repülésvezérlő → GPS-vevő. Keresse meg az első szakaszt, amelyik elromlik.
 
-<Screenshot id="uavcast-pro/flight-controller--ntrip" alt="NTRIP / RTK fül a státuszpanellel, a számlálókkal és a szerver válaszsorával, valamint a GPS-minőség kártyával" caption="Repülésvezérlő → NTRIP / RTK egy olyan egységen, ahol nincs szerver beállítva: az állapot *Disabled*, a számlálók nullán, a szerver válasza üres. Egészséges állapot: Korrekciók továbbítása, 200-as szerverválasz és növekvő számlálók." />
+<Screenshot id="uavcast-pro/flight-controller--ntrip" alt="NTRIP / RTK fül a státuszpanellel, a számlálókkal és a szerver válaszsorával, valamint a GPS-minőség kártyával" caption="Repülésvezérlő → NTRIP / RTK egy olyan egységen, ahol nincs szerver beállítva: az állapot Disabled, a számlálók nullán, a szerver válasza üres. Egészséges állapot: Korrekciók továbbítása, 200-as szerverválasz és növekvő számlálók." />
 
 <SymptomTable rows={[
   {symptom: 'Állapot: Csatlakozás folyamatban vagy Hiba, nincs válasz a szervertől', cause: 'Rossz gazdagép vagy port, TLS-eltérés, vagy nincs internet', start: '#check-1'},

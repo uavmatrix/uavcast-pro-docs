@@ -12,11 +12,11 @@ O UAVcast-Pro mostra o controlador de voo como **Connected**, mas o QGroundContr
 Se o próprio UAVcast-Pro mostrar **No heartbeat**, corrija isso primeiro: [Sem heartbeat MAVLink do controlador de voo](./no-mavlink-heartbeat.mdx).
 
 <SymptomTable rows={[
-  {symptom: 'Painel: Ground station None set up, ou Not sending', cause: 'Nenhum destino, ou **Ativar Telemetria** está desativado', start: '#check-1'},
+  {symptom: 'Painel: Ground station None set up, ou Not sending', cause: 'Nenhum destino, ou Ativar Telemetria está desativado', start: '#check-1'},
   {symptom: 'O painel diz Sending, mas a estação de controle terrestre não vê nada', cause: 'IP errado, firewall, ou a estação escuta em outra porta', start: '#check-2'},
   {symptom: 'Funcionava no Wi-Fi, nada pelo 4G', cause: 'O destino é um IP local em vez do IP da VPN', start: '#check-3'},
   {symptom: 'Conectava por TCP 5760, parou após uma atualização', cause: 'TCP 5760 foi fechada na v6.5.0', start: '#check-4'},
-  {symptom: 'A telemetria aparece, mas comandos e mudanças de modo não funcionam', cause: '**Somente leitura** está ativado para este destino', start: '#check-5'},
+  {symptom: 'A telemetria aparece, mas comandos e mudanças de modo não funcionam', cause: 'Somente leitura está ativado para este destino', start: '#check-5'},
 ]} />
 
 ## Verificação 1: a telemetria está sendo enviada? {/* #check-1 */}

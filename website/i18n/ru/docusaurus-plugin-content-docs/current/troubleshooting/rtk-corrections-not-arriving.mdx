@@ -16,7 +16,7 @@ sidebar_position: 12
 <SymptomTable rows={[
   {symptom: 'Статус «Подключение...» или «Ошибка», нет ответа кастера', cause: 'Неверный хост или порт, несоответствие TLS или нет интернета', start: '#check-1'},
   {symptom: 'Ответ кастера 401 Unauthorized', cause: 'Неверное имя пользователя, пароль или точка монтирования', start: '#check-2'},
-  {symptom: 'В журнале: *caster returned sourcetable — check mountpoint*', cause: 'Неверное название точки монтирования', start: '#check-2'},
+  {symptom: 'В журнале: caster returned sourcetable — check mountpoint', cause: 'Неверное название точки монтирования', start: '#check-2'},
   {symptom: 'Подключение есть, но данных RTCM нет, переподключение каждые несколько секунд', cause: 'Кастеру сначала нужна позиция в формате GGA', start: '#check-3'},
   {symptom: 'RTCM передаётся, фикс остаётся на 3D-фикс', cause: 'Связь с полётным контроллером разорвана или приёмник не поддерживает RTK', start: '#check-4'},
   {symptom: 'RTK Float, но никогда RTK Fixed', cause: 'Видимость неба, расстояние до базы или время', start: '#check-5'},
