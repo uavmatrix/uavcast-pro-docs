@@ -1085,6 +1085,9 @@ main[class*='docMainContainer'] > .container {
   direction: ltr;
   text-align: left;
 }
+[dir='rtl'] .uvm-cb pre > code {
+  float: left;
+}
 [dir='rtl'] :not(pre) > code {
   direction: ltr;
   unicode-bidi: isolate;
