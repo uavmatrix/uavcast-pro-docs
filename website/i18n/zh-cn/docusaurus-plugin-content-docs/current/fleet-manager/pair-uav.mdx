@@ -15,7 +15,7 @@ sidebar_position: 3
 
 - **已安装 UAVcast-Pro 并激活许可证。** 如果没有有效许可证，UAVcast-Pro 将拒绝开始配对，并显示 **未找到有效许可证，请先激活许可证。** 请参阅[激活许可证](../get-started/license-activation.mdx)。
 - **许可证由您组织的成员持有。** Fleet Manager 会将 UAVmatrix 商店中许可证持有人的电子邮件与组织成员的电子邮件进行比对。请参阅[许可证](./licenses.mdx)。
-- **组织中的 Owner 或 Admin 角色。** Viewer 看不到 **Pair Device**。请参阅[角色与权限](./team/roles-and-permissions.mdx)。
+- **组织中的 Owner 或 Admin 角色。** Viewer 看不到 **Connect a drone**。请参阅[角色与权限](./team/roles-and-permissions.mdx)。
 - **无人机可访问互联网**，可通过以太网、Wi-Fi 或蜂窝调制解调器连接，并开放出站 HTTPS（TCP 443）以及 TCP **8883**。端口 8883 承载着与 Fleet Manager 之间的加密 MQTT 连接。
 - **较新的 UAVcast-Pro 6 版本。** 配对从无人机 UAVcast-Pro 中的 **管理 → Fleet Management** 开始。在 Fleet Manager 中进行解锁、上锁和飞行前校准需要 UAVcast-Pro 6.3.0_rc13 或更高版本；对于旧版无人机，Fleet Manager 会以版本标记进行提示。
 
@@ -32,8 +32,8 @@ sidebar_position: 3
    如果在您输入之前倒计时已结束，请再次选择 **Connect to Fleet Manager**。请务必输入当前屏幕上显示的配对码：UAVcast-Pro 只等待其最新生成的配对码。
    :::
 
-2. **在 Fleet Manager 中打开 Pair Device。**
-   前往 **Fleet**，然后选择 **Pair Device**。**Pair UAV** 向导随即打开。
+2. **在 Fleet Manager 中打开 Connect a drone。**
+   前往 **Fleet**，然后选择 **Connect a drone**。**Connect a drone** 向导随即打开。
 
 3. **选择组织。**
    在 **Organization** 步骤中，选择该无人机应归属的组织，然后选择 **Continue**。列表中仅显示您担任 Owner 或 Admin 的组织。如果您只有一个组织，Fleet Manager 会自动选中该组织并跳过此步骤。
@@ -41,7 +41,7 @@ sidebar_position: 3
 4. **输入配对码。**
    在 **Pairing Code** 步骤中，输入 8 位数字，然后选择 **Continue**。Fleet Manager 会查询该配对码并进入 **Confirm Device** 步骤。
 
-   <Screenshot id="fleet-manager/pair-device--code" alt="Pair UAV 向导的 Pairing Code 步骤，已输入 8 位配对码" caption="Fleet → Pair Device 的 Pairing Code 步骤，进度条显示 Organization 已完成。" />
+   <Screenshot id="fleet-manager/pair-device--code" alt="Connect a drone 向导的 Pairing Code 步骤，已输入 8 位配对码" caption="Fleet → Connect a drone 的 Pairing Code 步骤，进度条显示 Organization 已完成。" />
 
 5. **确认设备。**
    核对 UAVcast-Pro 发送的详细信息：**Name**、**Hostname**、**OS**、**Architecture** 和 **UAVcast Version**。确保这些信息与您面前的无人机一致，然后选择 **Complete Pairing**。如果您的组织已启用 VPN，按钮将显示 **Continue**，下一步为 VPN 设置。

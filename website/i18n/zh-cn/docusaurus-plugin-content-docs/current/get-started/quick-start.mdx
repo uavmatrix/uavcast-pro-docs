@@ -117,7 +117,7 @@ udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encodin
 
 1. 插入调制解调器。在**调制解调器**页面中，将**调制解调器类型**设为 **HiLink** 或 **传统（PPP）**。将**接入点名称**（APN）留空：UAVcast-Pro 会自动查找 APN。参见[蜂窝调制解调器](../uavcast-pro/connectivity/cellular-modem.mdx)。
 2. 登录 [Fleet Manager](https://fleet-manager.uavmatrix.com)，打开 **Network**，如尚未启用，请选择 **Enable VPN Network**。
-3. 配对无人机：在 UAVcast-Pro 中进入**管理 → Fleet Management → Connect to Fleet Manager**，然后在 Fleet Manager 的 **Fleet → Pair Device** 中输入配对码。保持勾选 **Enable VPN for this UAV**。
+3. 配对无人机：在 UAVcast-Pro 中进入**管理 → Fleet Management → Connect to Fleet Manager**，然后在 Fleet Manager 的 **Fleet → Connect a drone** 中输入配对码。保持勾选 **Enable VPN for this UAV**。
 4. 将笔记本电脑接入 VPN：安装 Tailscale，并运行 Fleet Manager **Network** 页面中的 **GCS Connection Command**，然后将笔记本电脑标记为 **Ground Control Station (GCS)**。
 5. 在 **Network → Stream Bindings** 中，添加一条从无人机到笔记本电脑的流绑定。Fleet Manager 会将目标地址发送给无人机，**Ports** 列会显示需要监听的端口。
 6. 在**网络**页面中选择**调制解调器优先（户外模式）**，使 Wi-Fi 断开时流量通过调制解调器传输。
