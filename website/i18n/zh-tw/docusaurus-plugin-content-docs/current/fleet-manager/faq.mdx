@@ -37,19 +37,19 @@ Fleet Manager 本身沒有數量限制。每架無人機都需要自己的 UAVca
 
 ### 我需要 VPN 嗎？ {/* #do-i-need-the-vpn */}
 
-只有在需要透過 Fleet Manager 將無人機的視訊與遙測傳送到地面站時才需要。地圖、遙測、指令、任務、終端機，以及 UAVcast-Pro 的遠端存取，都不需要 VPN 即可運作。請參閱[網路與 VPN](./connect-gcs.mdx)。
+不需要。Fleet Manager 不再運行自己的 VPN。它會透過無人機自己的加密連線顯示、繪製地圖並控制無人機，無需任何設定。若要從 MavCraft 飛行，請透過無人機的 direct link 連線，此方式不需要 VPN。只有 QGroundControl 與 Mission Planner 需要與無人機建立網路連線，此時請使用無人機自己的 Tailscale 或 ZeroTier VPN。請參閱[連接地面站](./connect-gcs.mdx)。
 
 ### 一個地面站可以接收多架無人機嗎？ {/* #can-one-ground-station-receive-several-drones */}
 
-可以。每個[串流綁定](./connect-gcs.mdx)都會在該地面站上取得自己的一組連接埠，並有空間容納第二台攝影機與音訊。第一架無人機使用 5600 ／ 14550。
+可以。在 MavCraft 中，請以每架無人機的 Connect ID 分別連線。若要透過您自己的 VPN 使用 QGroundControl 或 Mission Planner，請在 UAVcast-Pro 中為每架無人機新增一個目的地，且各自使用獨立的連接埠。請參閱[將串流傳送至多個地面站](../guides/multiple-ground-stations.mdx)。
 
-### 我可以繼續使用自己的 ZeroTier 或 Tailscale 網路嗎？ {/* #can-i-keep-using-my-own-zerotier-or-tailscale-network */}
+### 我可以使用自己的 ZeroTier 或 Tailscale 網路嗎？ {/* #can-i-keep-using-my-own-zerotier-or-tailscale-network */}
 
-可以，前提是您不需要 Fleet Manager 的串流綁定。配對時可以拒絕 VPN。若您接受，已位於 Tailscale 網路上的無人機會移至您組織的網路。已位於 ZeroTier 上的無人機會保留其 ZeroTier 網路，並與組織的網路一同加入；只有在您取消配對該無人機時，才會離開 ZeroTier。
+可以。在 UAVcast-Pro 中設定 Tailscale 或 ZeroTier，Fleet Manager 不會干預。配對時已不再有 VPN 步驟，且 Fleet Manager 也不再運行自己的 VPN，因此您自己的網路就是讓 QGroundControl 或 Mission Planner 連到無人機的方式。
 
 ### 支援 ArduPilot 與 PX4 嗎？ {/* #does-it-work-with-ardupilot-and-px4 */}
 
-Fleet Manager 支援 UAVcast-Pro 所連接的任何 MAVLink 飛行控制器，包括 ArduPilot 或 PX4：即時地圖、遙測、狀態、終端機與串流綁定的功能都相同。飛行模式控制項使用 ArduPilot 針對 Copter、Plane、Rover 與 Sub 的模式，任務指令清單也遵循 ArduPilot 的命名，因此若使用 PX4，請由地面站切換模式並規劃任務。
+Fleet Manager 支援 UAVcast-Pro 所連接的任何 MAVLink 飛行控制器，包括 ArduPilot 或 PX4：即時地圖、遙測、狀態與終端機的功能都相同。飛行模式控制項使用 ArduPilot 針對 Copter、Plane、Rover 與 Sub 的模式，任務指令清單也遵循 ArduPilot 的命名，因此若使用 PX4，請由地面站切換模式並規劃任務。
 
 ### 我可以只靠 Fleet Manager 飛行無人機嗎？ {/* #can-i-fly-a-drone-from-fleet-manager-alone */}
 
@@ -85,4 +85,4 @@ Fleet Manager 可以切換模式、解鎖，以及開始、暫停與停止任務
 
 ### 我的資料安全嗎？ {/* #is-my-data-safe */}
 
-每架無人機都有自己的 TLS 用戶端憑證，每個組織都有自己加密的 VPN，角色權限則在伺服器端強制執行。請參閱[安全性與隱私](./security.mdx)。
+每架無人機都有自己的 TLS 用戶端憑證，並透過自己的加密連線與 Fleet Manager 通訊，角色權限則在伺服器端強制執行。請參閱[安全性與隱私](./security.mdx)。

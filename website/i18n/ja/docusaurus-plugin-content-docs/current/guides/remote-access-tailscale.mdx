@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale は WireGuard を基盤とした VPN です。チームですでに使っている場合は、4G 経由でドローンに接続する最も早い方法です。ドローンとノートパソコンが同じテールネットに参加し、それぞれの `100.x.y.z` アドレスで通信します。
 
-テールネットがない場合は、ライセンスに含まれる Fleet Manager の VPN を使えば、Tailscale のアカウントなしで同じことができます。[4G 経由の目視外飛行](./bvlos-4g.mdx)と[フリートの導入](./fleet-onboarding.mdx)を参照してください。
+テールネットを運用していない場合は、UAVcast-Pro が代わりにご自身の ZeroTier ネットワークに参加できます。[VPN で 4G 経由のドローンに接続する](../uavcast-pro/connectivity/vpn.mdx)を参照してください。
 
 **必要なもの：** ドローンにインターネット接続（Wi-Fi またはモデム）がある UAVcast-Pro、Tailscale のアカウント、ノートパソコンの Tailscale クライアント。
 
@@ -26,7 +26,7 @@ Tailscale は WireGuard を基盤とした VPN です。チームですでに使
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="仮想プライベートネットワークのページ。VPN を有効にする：はい、サービス：Tailscale、「Fleet Manager」「Web ログイン」「認証キー」のタブがあり、VPN 情報に未接続と表示されている" caption="サービスを Tailscale に設定し、ドローンをまだログインさせていない状態（未接続）。ログイン後は、VPN 情報に接続の詳細が表示されます。" />
+<Screenshot id="uavcast-pro/private-network" alt="仮想プライベートネットワークのページ。VPN を有効にする：はい、サービス：Tailscale、「Web ログイン」「認証キー」のタブがあり、VPN 情報に未接続と表示されている" caption="サービスを Tailscale に設定し、ドローンをまだログインさせていない状態（未接続）。ログイン後は、VPN 情報に接続の詳細が表示されます。" />
 
 :::tip ドローンのキーの有効期限をオフにする
 Tailscale のデバイスキーには期限があり、期限が切れたドローンは、誰かが再ログインさせるまでテールネットから外れます。**「有効期限」** 欄に期限が表示されます。Tailscale の管理コンソールで、運用するドローンのキーの期限切れを無効にしてください。
@@ -63,4 +63,3 @@ QGroundControl または Mission Planner を開きます。テレメトリは UD
 
 - ドローンに ping が通らない場合：[VPN は接続されているがドローンに届かない](../troubleshooting/vpn-cant-reach-drone.mdx)
 - ping は通るがテレメトリがない場合：[地上局にテレメトリが表示されない](../troubleshooting/no-telemetry-in-gcs.mdx)
-- ドローンをあとで Fleet Manager にペアリングし、**「既存の VPN を Fleet Manager のネットワークに置き換える」** を選ぶと、ドローンはテールネットを離れ、組織のネットワークに参加します。

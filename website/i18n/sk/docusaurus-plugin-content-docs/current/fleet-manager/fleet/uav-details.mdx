@@ -19,7 +19,7 @@ Stránka má štyri karty: **Prehľad**, **Terminál**, **Záznamy** a **Akcie**
 
 <Screenshot id="fleet-manager/drone-detail" alt="Karta Prehľad podrobností o UAV s kartou Aplikácia UAVcast a kartou MAVLink / riadiaca jednotka letu" caption="Karta Prehľad armovaného VTOL v režime AUTO: karta Aplikácia UAVcast s Teplota CPU, CPU, Pamäť a Disk a karta MAVLink / riadiaca jednotka letu s batériou, GPS, výškou a kurzom." />
 
-Karta **Aplikácia UAVcast** popisuje palubný počítač: stav pripojenia (**Pripojené**, **Čaká sa na údaje...** alebo **Pripája sa...**), **Názov hostiteľa**, **Doba behu**, **Teplota CPU**, **CPU**, a využitie **Pamäť** a **Disk**, služby UAVcast-Pro a ich stav a sieťové adresy dronu (LAN a VPN). Obsahuje aj tlačidlá na [vzdialené otvorenie UAVcast-Pro](./remote-uavcast.mdx): **Otvoriť cez proxy** a, keď je dron vo VPN, **Otvoriť cez VPN**.
+Karta **Aplikácia UAVcast** popisuje palubný počítač: stav pripojenia (**Pripojené**, **Čaká sa na údaje...** alebo **Pripája sa...**), **Názov hostiteľa**, **Doba behu**, **Teplota CPU**, **CPU**, a využitie **Pamäť** a **Disk**, služby UAVcast-Pro a ich stav a sieťové adresy dronu (LAN a VPN). Obsahuje aj tlačidlo na [vzdialené otvorenie UAVcast-Pro](./remote-uavcast.mdx): **Otvoriť cez proxy**.
 
 Karta **MAVLink / riadiaca jednotka letu** ukazuje, čo hlási riadiaca jednotka letu: **ARMOVANÉ** alebo **DISARMOVANÉ**, príznaky **FAILSAFE** a **Failsafe GCS**, **Batéria**, **GPS** (satelity a fix), **Výška** a **Kurz**.
 
@@ -27,9 +27,9 @@ Karta **MAVLink / riadiaca jednotka letu** ukazuje, čo hlási riadiaca jednotka
 Raspberry Pi, ktorý sa prehrieva, spomalí a video trpí ako prvé. Ak **Teplota CPU** počas letu stúpa, pozrite si [Podpätie a škrtenie výkonu](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Pripojené pozemné stanice {#connected-ground-stations}
+### Open in MavCraft {#connected-ground-stations}
 
-Pod kartami **Pripojené pozemné stanice** vypisuje pozemné stanice, ktoré prijímajú streamy tohto dronu, s prepínačmi **Video** a **Telemetria** a tlačidlami **Pozastaviť** a **Pokračovať**. **Pridať GCS** (vlastníci a správcovia) priradí tomuto dronu ďalšiu pozemnú stanicu. Vytvorí rovnaké priradenie streamu ako **Sieť → Priradenia streamov**, s najbližšími voľnými portmi na tej pozemnej stanici, a novú cieľovú adresu odošle dronu. Pozrite si [Priradenia streamov](../connect-gcs.mdx).
+Pod kartami zobrazuje karta **Open in MavCraft** Connect ID dronu pre jeho direct link. Skopírujte ho, ak chcete dron lietať z [MavCraft](../../mavcraft/index.mdx) bez VPN. Pre QGroundControl alebo Mission Planner pozrite [Pripojenie pozemnej stanice](../connect-gcs.mdx).
 
 ## Terminál {#terminal}
 

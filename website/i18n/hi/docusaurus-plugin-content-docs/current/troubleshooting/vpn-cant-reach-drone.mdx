@@ -1,7 +1,7 @@
 ---
 title: "VPN कनेक्ट है, पर ड्रोन तक नहीं पहुँच पा रहे"
 sidebar_label: "VPN से ड्रोन तक नहीं पहुँच"
-description: "Fleet Manager VPN, Tailscale या ZeroTier कनेक्ट दिखाता है, पर ड्रोन को ping नहीं कर पा रहे? अधिकृत होना, नेटवर्क या tailnet, इंटरनेट और GCS का IP जाँचें।"
+description: "Tailscale या ZeroTier कनेक्ट दिखाता है, पर ड्रोन को ping नहीं कर पा रहे? अधिकृत होना, नेटवर्क या tailnet, इंटरनेट और GCS का IP जाँचें।"
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ sidebar_position: 11
 
 </Steps>
 
-निजी ZeroTier नेटवर्क पर हर डिवाइस जो जुड़ता है (ड्रोन, लैपटॉप, टैबलेट), पता पाने से पहले कंट्रोलर में एक बार अधिकृत होना चाहिए। (UAVnet नेटवर्क भी निजी हैं; UAVnet बंद किया जा रहा है, इसलिए Fleet Manager VPN पर चले जाएँ।)
+निजी ZeroTier नेटवर्क पर हर डिवाइस जो जुड़ता है (ड्रोन, लैपटॉप, टैबलेट), पता पाने से पहले कंट्रोलर में एक बार अधिकृत होना चाहिए। (UAVnet नेटवर्क भी निजी हैं; UAVnet बंद किया जा रहा है, इसलिए अपने Tailscale या ZeroTier नेटवर्क पर चले जाएँ।)
 
 **Tailscale:** जब ड्रोन अंदर होता है, तो वह **IPv4 पते** (100.x.y.z) के साथ **कनेक्ट है** दिखाता है। अगर वह **कनेक्ट नहीं है** कहे, तो **वेब लॉगिन → लॉगिन URL बनाएँ** इस्तेमाल करें, या Tailscale एडमिन कंसोल की key के साथ **Auth Key** टैब।
 
@@ -40,10 +40,9 @@ sidebar_position: 11
 
 - **ZeroTier**: लैपटॉप पर वही Network ID जॉइन करें और लैपटॉप को भी अपने कंट्रोलर में अधिकृत करें। Windows पर ZeroTier ट्रे आइकन देखें; Linux पर `sudo zerotier-cli listnetworks` चलाएँ। स्थिति `OK` होनी चाहिए।
 - **Tailscale**: एक समय में Tailscale क्लाइंट एक tailnet पर होता है। लैपटॉप पर `tailscale status` चलाएँ। ड्रोन सूची में होना चाहिए। न हो, तो लैपटॉप किसी दूसरे अकाउंट या tailnet में लॉगिन है।
-- **Fleet Manager VPN**: अगर ड्रोन Fleet Manager और VPN के साथ पेयर हुआ है, तो वह आपके संगठन के नेटवर्क पर है, आपके निजी Tailscale पर नहीं। लैपटॉप को वह कमांड देकर कनेक्ट करें जो Fleet Manager **नेटवर्क** के अंतर्गत देता है (`tailscale up --login-server=… --authkey=…`), और उसे **लैपटॉप पर चलाएँ, ड्रोन पर कभी नहीं**। देखें [ग्राउंड स्टेशन कनेक्ट करें](../fleet-manager/connect-gcs.mdx)।
 
-:::warning पेयरिंग ड्रोन का VPN बदल सकती है
-जब आप Fleet Manager में ड्रोन को **मौजूदा VPN को Fleet Manager नेटवर्क से बदलें** के साथ पेयर करते हैं, तो ड्रोन अपने मौजूदा Tailscale नेटवर्क से निकलकर संगठन के नेटवर्क में जुड़ जाता है। पुराने tailnet के लैपटॉप अब उस तक नहीं पहुँच सकते।
+:::note पेयर किए गए ड्रोन को ग्राउंड स्टेशन से उड़ा रहे हैं?
+Fleet Manager अब अपना VPN नहीं चलाता। पेयर किए गए ड्रोन को MavCraft, QGroundControl या Mission Planner से उड़ाने के लिए देखें [ग्राउंड स्टेशन को Fleet Manager से जोड़ें](../fleet-manager/connect-gcs.mdx)।
 :::
 
 ## जाँच 3: Tailscale की समाप्त key {/* #check-3 */}
@@ -66,4 +65,4 @@ VPN ड्रोन के अपने इंटरनेट कनेक्श
 
 **VPN Manager** चुनकर [लॉग डाउनलोड करें](./collect-logs.mdx) और उन्हें **support@uavmatrix.com** पर भेजें, साथ में ड्रोन और लैपटॉप दोनों से `zerotier-cli listnetworks` या `tailscale status` का आउटपुट।
 
-संबंधित: [VPN सेटिंग्स](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager नेटवर्क](../fleet-manager/connect-gcs.mdx)
+संबंधित: [VPN सेटिंग्स](../uavcast-pro/connectivity/vpn.mdx) · [ग्राउंड स्टेशन को Fleet Manager से जोड़ें](../fleet-manager/connect-gcs.mdx)

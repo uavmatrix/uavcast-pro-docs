@@ -111,20 +111,19 @@ Kini anda mempunyai telemetri dan video pada rangkaian tempatan anda. Baris **St
 
 ## 6. Terbang melalui 4G/LTE {#6-fly-over-4glte}
 
-Melalui rangkaian selular, drone tidak mempunyai alamat yang dapat dicapai oleh komputer riba anda, jadi kedua-duanya menyertai VPN yang sama. VPN Fleet Manager disertakan dengan lesen anda.
+Melalui rangkaian selular, drone tidak mempunyai alamat yang dapat dicapai oleh komputer riba anda, jadi drone dan komputer riba menyertai VPN yang sama — rangkaian Tailscale atau ZeroTier anda sendiri.
 
 <Steps>
 
 1. Palamkan modem. Pada **Modem**, tetapkan **Jenis modem** kepada **HiLink** atau **Tradisional (PPP)**. Biarkan **Nama Titik Akses** kosong: UAVcast-Pro akan mencari APN. Lihat [Modem selular](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Log masuk ke [Fleet Manager](https://fleet-manager.uavmatrix.com), buka **Rangkaian** dan pilih **Dayakan rangkaian VPN** jika ia belum dihidupkan.
-3. Pasangkan drone: dalam UAVcast-Pro, pergi ke **Pengurusan → Pengurusan Fleet → Sambung ke Fleet Manager**, kemudian masukkan kod dalam Fleet Manager di bawah **Armada → Pasangkan peranti**. Kekalkan **Dayakan VPN untuk UAV ini** ditandakan.
-4. Masukkan komputer riba ke dalam VPN: pasang Tailscale dan jalankan **Arahan sambungan GCS** dari halaman **Rangkaian** Fleet Manager, kemudian tandakan komputer riba sebagai **Stesen kawalan darat (GCS)**.
-5. Dalam **Rangkaian → Pengikatan strim**, tambahkan ikatan dari drone ke komputer riba. Fleet Manager menghantar destinasi ke drone, dan lajur **Port** menunjukkan port mana yang perlu didengar.
-6. Pada **Rangkaian**, pilih **Keutamaan Modem (Mod Luar)** supaya trafik melalui modem apabila Wi-Fi terputus.
+2. Dalam UAVcast-Pro, hidupkan **VPN** dan log masuk dron ke rangkaian Tailscale atau ZeroTier anda. Lihat [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Letakkan komputer riba pada VPN yang sama, dan catat alamat VPN-nya.
+4. Pada **Ground Control Stations**, tambah destinasi dengan alamat VPN komputer riba serta port telemetri dan video.
+5. Pada **Rangkaian**, pilih **Keutamaan Modem (Mod Luar)** supaya trafik melalui modem apabila Wi-Fi terputus.
 
 </Steps>
 
-Panduan penuh: [Terbang di luar jarak penglihatan melalui 4G](../guides/bvlos-4g.mdx). Sudah ada rangkaian Tailscale atau ZeroTier sendiri? Sertakan drone dan komputer riba ke dalamnya dan gunakan IP VPN komputer riba sebagai destinasi: lihat [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Panduan penuh: [Terbang di luar jarak penglihatan melalui 4G](../guides/bvlos-4g.mdx).
 
 :::danger Tetapkan failsafe GCS sebelum terbang melalui LTE
 Pautan selular boleh terputus. Pastikan pengawal penerbangan mempunyai failsafe GCS dikonfigurasi (`FS_GCS_ENABLE` pada ArduPilot, `NAV_DLL_ACT` pada PX4). Bar atas memaparkan **Failsafe GCS didayakan** atau **Failsafe GCS dilumpuhkan**.

@@ -35,21 +35,21 @@ Del dron. En UAVcast-Pro, abre **Fleet Management → Connect to Fleet Manager**
 
 Sí. El dron se conecta hacia afuera con Fleet Manager por el puerto TCP 8883, así que funciona detrás de NAT de operadora sin una IP pública. La operadora no debe bloquear el puerto 8883.
 
-### ¿Necesito la VPN? {/* #do-i-need-the-vpn */}
+### ¿Necesito una VPN? {/* #do-i-need-the-vpn */}
 
-Solo para enviar video y telemetría desde los drones a las estaciones de control en tierra a través de Fleet Manager. El mapa, la telemetría, los comandos, las misiones, la terminal y el acceso remoto a UAVcast-Pro funcionan sin ella. Consulta [Red y VPN](./connect-gcs.mdx).
+No. Fleet Manager ya no ejecuta su propia VPN. Muestra, traza en el mapa y controla los drones por su conexión cifrada, sin nada que configurar. Para volar desde MavCraft, conéctate por el enlace directo del dron, que no necesita VPN. Solo QGroundControl y Mission Planner necesitan una red hasta el dron, y para eso usas la VPN propia del dron: Tailscale o ZeroTier. Consulta [Conectar una estación de control en tierra](./connect-gcs.mdx).
 
 ### ¿Una estación de control en tierra puede recibir varios drones? {/* #can-one-ground-station-receive-several-drones */}
 
-Sí. Cada [vinculación de stream](./connect-gcs.mdx) tiene su propio bloque de puertos en esa estación de control en tierra, con espacio para una segunda cámara y audio. El primer dron usa 5600 / 14550.
+Sí. En MavCraft, conecta cada dron por su Connect ID. Para QGroundControl o Mission Planner sobre tu propia VPN, añade un destino en UAVcast-Pro por cada dron, cada uno con sus propios puertos. Consulta [Transmitir a varias estaciones de control en tierra](../guides/multiple-ground-stations.mdx).
 
-### ¿Puedo seguir usando mi propia red de ZeroTier o Tailscale? {/* #can-i-keep-using-my-own-zerotier-or-tailscale-network */}
+### ¿Puedo usar mi propia red de ZeroTier o Tailscale? {/* #can-i-keep-using-my-own-zerotier-or-tailscale-network */}
 
-Sí, si no necesitas las vinculaciones de stream de Fleet Manager. Puedes rechazar la VPN al emparejar. Si la aceptas, un dron que ya esté en una red de Tailscale se mueve a la red de tu organización. Un dron en ZeroTier conserva su red de ZeroTier y se une a la red de la organización junto a ella; ZeroTier solo se abandona al desemparejar el dron.
+Sí. Configura Tailscale o ZeroTier en UAVcast-Pro, y Fleet Manager no lo modifica. Como Fleet Manager ya no ejecuta su propia VPN, tu propia red es la forma en que QGroundControl o Mission Planner llegan al dron.
 
 ### ¿Funciona con ArduPilot y PX4? {/* #does-it-work-with-ardupilot-and-px4 */}
 
-Fleet Manager funciona con cualquier controlador de vuelo MAVLink con el que hable UAVcast-Pro, ya sea ArduPilot o PX4: el mapa en vivo, la telemetría, el estado, la terminal y las vinculaciones de stream son los mismos. Los controles de modo de vuelo usan los modos de ArduPilot para Copter, Plane, Rover y Sub, y la lista de comandos de misión sigue la nomenclatura de ArduPilot. Por eso, en PX4 cambia los modos y planifica las misiones desde tu estación de control en tierra.
+Fleet Manager funciona con cualquier controlador de vuelo MAVLink con el que hable UAVcast-Pro, ya sea ArduPilot o PX4: el mapa en vivo, la telemetría, el estado y la terminal son los mismos. Los controles de modo de vuelo usan los modos de ArduPilot para Copter, Plane, Rover y Sub, y la lista de comandos de misión sigue la nomenclatura de ArduPilot. Por eso, en PX4 cambia los modos y planifica las misiones desde tu estación de control en tierra.
 
 ### ¿Puedo volar un dron solo desde Fleet Manager? {/* #can-i-fly-a-drone-from-fleet-manager-alone */}
 
@@ -85,4 +85,4 @@ Hay una [vista Lite](./lite-view.mdx) adaptada al teléfono en el navegador.
 
 ### ¿Mis datos están seguros? {/* #is-my-data-safe */}
 
-Cada dron tiene su propio certificado de cliente TLS, cada organización tiene su propia VPN cifrada y los roles se aplican en el servidor. Consulta [Seguridad y privacidad](./security.mdx).
+Cada dron tiene su propio certificado de cliente TLS, se conecta a Fleet Manager mediante su propia conexión cifrada y los roles se aplican en el servidor. Consulta [Seguridad y privacidad](./security.mdx).

@@ -1,13 +1,15 @@
 ---
-title: "Полёт за пределами прямой видимости по 4G с VPN Fleet Manager"
+title: "Полёт за пределами прямой видимости по 4G"
 sidebar_label: Полёт за пределами прямой видимости по 4G
-description: "Полёт дрона по сети 4G/LTE с UAVcast-Pro, сотовым модемом и VPN Fleet Manager: телеметрия и живое видео в QGroundControl или Mission Planner."
+description: "Полёт дрона по сети 4G/LTE с UAVcast-Pro, сотовым модемом и собственной VPN Tailscale или ZeroTier: телеметрия и живое видео в QGroundControl или Mission Planner."
 sidebar_position: 2
 ---
 
 # Полёт за пределами прямой видимости по 4G {/* #fly-beyond-visual-range-over-4g */}
 
-Это руководство проведёт вас от стенда до полёта по сотовой сети: телеметрия и живое видео в QGroundControl или Mission Planner, везде, где есть покрытие с обеих сторон. Используется VPN, который входит в [Fleet Manager](../fleet-manager/index.mdx) и включён в вашу лицензию UAVcast-Pro, поэтому ни одной стороне не нужен публичный IP-адрес или проброс портов.
+Это руководство проведёт вас от стенда до полёта по сотовой сети: телеметрия и живое видео в QGroundControl или Mission Planner, везде, где есть покрытие с обеих сторон. По 4G у дрона нет публичного адреса, до которого может достучаться ваш ноутбук, поэтому дрон и ноутбук подключаются к одной VPN — вашей собственной сети Tailscale (tailnet) или ZeroTier. Ни одной стороне не нужны публичный IP-адрес или проброс портов.
+
+[Fleet Manager](../fleet-manager/index.mdx) показывает и контролирует дрон вообще без VPN; это руководство нужно, если вы хотите также использовать собственную наземную станцию.
 
 **Время:** около часа. **Вам понадобится:**
 
@@ -15,8 +17,8 @@ sidebar_position: 2
 - Полётный контроллер с поддержкой MAVLink (ArduPilot или PX4), USB-кабель для передачи данных или проводка к порту TELEM.
 - USB-модем 4G/LTE и SIM-карта с передачей данных. Отключите PIN-код SIM-карты в телефоне заранее, так проще.
 - Камера, если нужно видео.
-- Ноутбук с QGroundControl или Mission Planner и [клиент Tailscale](https://tailscale.com/download).
-- [Организация Fleet Manager](../fleet-manager/set-up-organization.mdx), где вы являетесь Owner или Admin.
+- Ноутбук с QGroundControl или Mission Planner и [клиент Tailscale](https://tailscale.com/download) или ZeroTier.
+- Собственная сеть Tailscale (tailnet) или ZeroTier с учётной записью, с которой можно подключать устройства.
 
 :::warning Правила полётов за пределами прямой видимости
 Полёты за пределами прямой видимости (BVLOS) в большинстве стран требуют разрешения. UAVcast-Pro обеспечивает канал связи; операционное одобрение, оценка рисков и аварийные меры — ваша ответственность.
@@ -27,15 +29,11 @@ sidebar_position: 2
 ```text
 Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
                                     │                               │
-                                    └──── Fleet Manager VPN ────────┘
-                  telemetry and video on the ports of the stream binding
+                                    └──── your VPN (Tailscale/ZeroTier) ────┘
+                           telemetry and video to the laptop's VPN address
 ```
 
 Дрон отправляет MAVLink и видео H.264 на VPN-адрес вашего ноутбука. VPN делает ноутбук доступным по 4G так, будто оба устройства находятся в одной локальной сети.
-
-:::tip Предпочитаете собственный VPN?
-Вместо Fleet Manager можно использовать собственную сеть ZeroTier или tailnet Tailscale: см. [VPN](../uavcast-pro/connectivity/vpn.mdx) и [Удалённый доступ через Tailscale](./remote-access-tailscale.mdx). Шаги 1, 2 и с 7 по 9 ниже остаются без изменений.
-:::
 
 ## 1. Подключите полётный контроллер {/* #1-connect-the-flight-controller */}
 
@@ -61,48 +59,40 @@ Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet �
 
 Подробнее: [Сотовый модем](../uavcast-pro/connectivity/cellular-modem.mdx). Если модем подключён, но ничего не загружается: [Модем подключён, но нет интернета](../troubleshooting/modem-no-internet.mdx).
 
-## 3. Включите VPN в Fleet Manager {/* #3-turn-on-the-vpn-in-fleet-manager */}
-
-В Fleet Manager откройте **Network**. Если там есть **Enable VPN Network**, выберите его. Так создаётся частная сеть вашей организации. См. [Сеть и VPN](../fleet-manager/connect-gcs.mdx).
-
-## 4. Сопрягите дрон и подключите его к VPN {/* #4-pair-the-drone-and-put-it-on-the-vpn */}
+## 3. Подключите дрон к VPN {/* #3-put-the-drone-on-a-vpn */}
 
 <Steps>
 
-1. В UAVcast-Pro перейдите в **Управление → Fleet Management** и выберите **Connect to Fleet Manager**. Запишите 8-значный код.
-2. В Fleet Manager перейдите в **Fleet → Connect a drone**, введите код и подтвердите устройство.
-3. На шаге **VPN Connection** оставьте включённым **Enable VPN for this UAV** и выберите **Complete Pairing**.
-4. Дрон появится в **Network → Connected Devices** с типом **UAV** и адресом `100.x.y.z`.
+1. В UAVcast-Pro откройте настройки **VPN** и установите **Включить VPN** в значение **Да**.
+2. Выберите **Tailscale** или **ZeroTier** и войдите с дроном: для Tailscale используйте **Веб-вход → Сгенерировать URL для входа** или **Ключ аутентификации**; для ZeroTier введите ваш **ID сети** и авторизуйте дрон в контроллере ZeroTier.
+3. Дождитесь, пока **Информация о VPN** покажет **Подключено** с адресом `100.x.y.z` (Tailscale) или `10.x` (ZeroTier).
 
 </Steps>
 
-Полное описание: [Добавьте первый дрон в Fleet Manager](../fleet-manager/pair-uav.mdx).
+Подробнее: [Подключение дрона по 4G через VPN](../uavcast-pro/connectivity/vpn.mdx) и [Удалённый доступ через Tailscale](./remote-access-tailscale.mdx).
 
-## 5. Подключите ноутбук к VPN {/* #5-put-the-laptop-on-the-vpn */}
+## 4. Подключите ноутбук к той же VPN {/* #4-put-the-laptop-on-the-same-vpn */}
 
 <Steps>
 
-1. Установите Tailscale на ноутбук. Учётная запись Tailscale не нужна: Fleet Manager работает собственный VPN-сервер.
-2. В Fleet Manager, в разделе **Network → Devices**, скопируйте **GCS Connection Command** в блоке **Connect a Device** и выполните его на ноутбуке от имени администратора (`sudo` в macOS и Linux).
-3. Ноутбук появится в **Connected Devices**. В столбце **Type** выберите **Configure**, укажите **Ground Control Station (GCS)** и нажмите **Complete Setup**.
-4. Проверка: выполните `ping <drone VPN IP>` на ноутбуке. Теперь веб-интерфейс дрона доступен по адресу `http://<drone VPN IP>/`.
+1. Установите клиент Tailscale или ZeroTier на ноутбук и подключитесь к той же tailnet или сети.
+2. Узнайте VPN-адрес ноутбука: `tailscale ip` (или приложение Tailscale) либо адрес адаптера ZeroTier.
+3. Проверка: выполните `ping <drone VPN IP>` с ноутбука. Теперь вы можете открыть веб-интерфейс дрона по адресу `http://<drone VPN IP>/`.
 
 </Steps>
 
-Подробнее и скриншоты: [Подключение наземной станции](../fleet-manager/connect-gcs.mdx).
-
-## 6. Отправьте телеметрию и видео на ноутбук {/* #6-send-telemetry-and-video-to-the-laptop */}
+## 5. Отправьте телеметрию и видео на ноутбук {/* #5-send-telemetry-and-video-to-the-laptop */}
 
 <Steps>
 
-1. В Fleet Manager перейдите в **Network → Stream Bindings** и выберите **Add Binding**.
-2. Выберите дрон и ноутбук, затем нажмите **Create Binding**. Fleet Manager передаст адрес назначения дрону; он появится на странице **Ground Control Stations** дрона со значком облака.
-3. Порты видео и телеметрии для привязки указаны в столбце **Ports**. Для первого дрона на ноутбуке это значения по умолчанию: `5600` и `14550`.
+1. В UAVcast-Pro откройте **Ground Control Stations** и нажмите **Add Destination**.
+2. В поле **Destination IP or Host** введите **VPN**-адрес ноутбука, а не его адрес Wi-Fi.
+3. Укажите порты телеметрии и видео. По умолчанию это `14550` и `5600`. Включите переключатели **Telemetry** и **Video**.
 4. На ноутбуке разрешите входящий UDP на этих портах в брандмауэре (команды см. в [Нет видео, проверка 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
 
 </Steps>
 
-## 7. Запустите камеру {/* #7-start-the-camera */}
+## 6. Запустите камеру {/* #6-start-the-camera */}
 
 <Steps>
 
@@ -112,19 +102,19 @@ Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet �
 
 </Steps>
 
-## 8. Откройте наземную станцию {/* #8-open-the-ground-station */}
+## 7. Откройте наземную станцию {/* #7-open-the-ground-station */}
 
-- **QGroundControl** подключается к UDP 14550 самостоятельно. Для видео в настройках видео установите **Source** в **UDP h.264 Video Stream** и укажите видеопорт привязки.
-- **Mission Planner**: выберите **UDP**, нажмите **Connect** и введите порт телеметрии привязки. Для видео задайте источник GStreamer, как описано на странице [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
+- **QGroundControl** подключается к UDP 14550 самостоятельно. Для видео в настройках видео установите **Source** в **UDP h.264 Video Stream** и укажите видеопорт назначения.
+- **Mission Planner**: выберите **UDP**, нажмите **Connect** и введите порт телеметрии назначения. Для видео задайте источник GStreamer, как описано на странице [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
 
-## 9. Проверьте работу по 4G перед полётом {/* #9-test-on-4g-before-you-fly */}
+## 8. Проверьте работу по 4G перед полётом {/* #8-test-on-4g-before-you-fly */}
 
 <Steps>
 
 1. Выключите Wi-Fi бортового компьютера или унесите дрон от него, чтобы единственным путём был модем.
 2. Проверьте панель управления: **Сотовая связь** подключена, **VPN** подключён, **Наземная станция** — *Отправка*, **Видео** работает.
 3. Понаблюдайте за связью 10 минут на земле, желательно на месте взлёта. Ищите зависания видео и пропуски телеметрии.
-4. В **Полётный контроллер → Подключение** проверьте **Информация о GCS Failsafe**. Если там **Внимание - Failsafe отключен**, включите GCS failsafe на полётном контроллере (ArduPilot: `FS_GCS_ENABL` для Plane, `FS_GCS_ENABLE` для Copter; PX4: `NAV_DLL_ACT`) и выберите его действие, чтобы дрон действовал самостоятельно при потере связи.
+4. В **Полётный контроллер → Подключение** проверьте **Информация о GCS Failsafe**. Если там **Внимание - Failsafe отключен**, включите GCS failsafe на полётном контроллере (ArduPilot: `FS_GCS_ENABL` на Plane, `FS_GCS_ENABLE` на Copter; PX4: `NAV_DLL_ACT`) и выберите его действие, чтобы дрон действовал самостоятельно при потере связи.
 
 </Steps>
 
@@ -132,8 +122,8 @@ Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet �
 Включите **Записывать автоматически при взведении** в разделе **Камера → Записи → Настройки**. Вы получите видео и журнал телеметрии каждого полёта для последующего разбора: [Записывайте полёты и разбирайте их](./recording-flight-review.mdx).
 :::
 
-:::note UAVnet выводится из эксплуатации
-UAVnet, размещённый контроллер ZeroTier от UAVmatrix, выводится из эксплуатации в пользу Fleet Manager. Если ваши дроны сейчас используют сеть UAVnet, перенесите их на VPN Fleet Manager, как описано выше.
+:::note Сеть UAVnet выводится из эксплуатации
+UAVnet, размещённый контроллер ZeroTier от UAVmatrix, прекращает работу. Если ваши дроны сейчас используют сеть UAVnet, перенесите их в собственную сеть Tailscale или ZeroTier, как описано выше.
 :::
 
 ## Дальнейшие шаги {/* #next-steps */}

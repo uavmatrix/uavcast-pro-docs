@@ -1,7 +1,7 @@
 ---
 title: "Keamanan, enkripsi, dan retensi data Fleet Manager"
 sidebar_label: "Keamanan dan retensi data"
-description: "Cara Fleet Manager mengamankan drone dengan sertifikat TLS per drone, memisahkan organisasi di VPN WireGuard pribadi, menegakkan peran, dan menyimpan data."
+description: "Cara Fleet Manager mengamankan drone dengan sertifikat TLS per drone, menegakkan peran per organisasi, dan menyimpan data."
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Halaman ini untuk orang yang harus menyetujui Fleet Manager: petugas keamanan, s
 - **Sertifikat klien per drone.** Saat pemasangan, Fleet Manager memberi setiap drone sertifikat klien TLS sendiri. Drone memakainya untuk terhubung ke broker MQTT Fleet Manager di port **8883**, satu-satunya listener publik broker. Tidak ada kata sandi bersama.
 - **Setiap drone hanya bisa memakai topiknya sendiri.** Identitas sertifikat adalah ID perangkat drone, dan broker hanya mengizinkan drone mempublikasikan dan berlangganan di bawah topiknya sendiri. Satu drone yang disusupi tidak bisa membaca atau memberi perintah pada drone lain.
 - **Hanya keluar.** Drone terhubung keluar ke Fleet Manager. Anda tidak membuka port masuk di drone atau jaringannya.
-- **Jendela pemasangan singkat.** Kode pemasangan adalah 8 digit acak, berlaku 5 menit, dan hanya bisa dipakai sekali. Pengecekan kode dibatasi (10 pengecekan dan 5 percobaan pemasangan per pengguna per menit). Sertifikat dan kunci VPN drone hanya diberikan sampai drone terhubung pertama kali, dan paling lambat 15 menit setelah kode kedaluwarsa.
+- **Jendela pemasangan singkat.** Kode pemasangan adalah 8 digit acak, berlaku 5 menit, dan hanya bisa dipakai sekali. Pengecekan kode dibatasi (10 pengecekan dan 5 percobaan pemasangan per pengguna per menit). Sertifikat drone hanya diberikan sampai drone terhubung pertama kali, dan paling lambat 15 menit setelah kode kedaluwarsa.
 - **Peningkatan sertifikat.** Saat Fleet Manager memperketat skema sertifikat, drone yang lebih lama ditandai **Perlu pasang ulang** alih-alih dipercaya begitu saja.
 
-## VPN pribadi per organisasi {#private-vpn-per-organization}
+## Menjangkau drone dari stasiun darat {#private-vpn-per-organization}
 
-- Setiap organisasi mendapat jaringan sendiri di server VPN Fleet Manager (`vpn-connect.uavmatrix.com`), yaitu server kontrol yang di-host sendiri dan kompatibel dengan Tailscale. Lalu lintas antarperangkat dienkripsi end-to-end dengan WireGuard. Perangkat satu organisasi tidak bisa melihat perangkat organisasi lain: server VPN menerapkan aturan akses terpisah untuk setiap organisasi. Jika Fleet Manager tidak bisa memastikan isolasi itu, ia menyembunyikan kunci autentikasi (*Isolasi VPN tidak dapat diverifikasi, jadi kunci autentikasi disembunyikan.*) alih-alih memberikan kunci.
-- Bergabung memerlukan kunci autentikasi yang hanya bisa dibuat oleh Pemilik dan Admin. Kunci kedaluwarsa setelah 90 hari. Drone menerima kunci secara otomatis saat pemasangan atau **Kirim ke drone**, dan hanya dengan persetujuan Pemilik atau Admin.
-- Menghapus perangkat di **Jaringan** juga menghapusnya dari server VPN.
+- Fleet Manager tidak lagi menjalankan VPN sendiri. Stasiun darat menjangkau drone lewat tautan langsung drone atau VPN milik drone sendiri. Lihat [Hubungkan stasiun darat](./connect-gcs.mdx).
+- Tautan langsung disetujui per drone di drone itu sendiri, di UAVcast-Pro, sehingga stasiun darat satu organisasi tidak pernah menjangkau drone organisasi lain.
 
 ## Kontrol akses {#access-control}
 
@@ -42,12 +41,9 @@ Halaman ini untuk orang yang harus menyetujui Fleet Manager: petugas keamanan, s
 | Misi | Sampai dihapus, atau organisasi dihapus |
 | Tiket dukungan dan tangkapan layarnya | Disimpan untuk dukungan |
 
-Fleet Manager tidak menyimpan video. Video dan MAVLink ke stasiun darat melewati VPN di antara perangkat Anda, dan Fleet Manager tidak merekamnya.
+Fleet Manager tidak menyimpan video. Video dan MAVLink ke stasiun darat berjalan langsung di antara perangkat Anda, lewat tautan langsung drone atau VPN Anda sendiri, dan Fleet Manager tidak merekamnya.
 
 Terminal dan proxy UAVcast-Pro jarak jauh melewati koneksi terenkripsi Fleet Manager ke drone. Isinya tidak disimpan.
-
-Lalu lintas VPN berjalan langsung antarperangkat jika jaringan memungkinkan. Jika tidak (misalnya di balik NAT ketat atau operator seluler), lalu lintas dialihkan ke server relay publik Tailscale (DERP). Lalu lintas tetap terenkripsi end-to-end dengan WireGuard dalam kedua kasus. UAVmatrix tidak menjalankan relay.
-
 ## Pihak ketiga {#third-parties}
 
 - **Peta:** ubin peta berasal dari Esri, dan lapisan ruang udara dari OpenAIP melalui Fleet Manager.

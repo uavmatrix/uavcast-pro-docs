@@ -58,10 +58,10 @@ Nagpapadala lang ang UAVcast-Pro ng video sa mga destination na naka-on ang vide
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Port ng Video na 5600 at naka-on ang switch na I-enable ang Video" caption="Mga ground station: destination na naka-on ang I-enable ang Video at Port ng Video na 5600." />
 
 :::warning Lumilipad sa 4G? Gamitin ang VPN IP
-Sa cellular link, hindi maaabot ng drone ang local address ng laptop mo (gaya ng `192.168.1.20`). Gamitin ang address na mayroon ang laptop mo sa VPN (VPN ng Fleet Manager, Tailscale, o ZeroTier). Sa Windows, patakbuhin ang `ipconfig` at hanapin ang Tailscale o ZeroTier adapter.
+Sa cellular link, hindi maaabot ng drone ang local address ng laptop mo (gaya ng `192.168.1.20`). Gamitin ang address na mayroon ang laptop mo sa VPN (sarili mong Tailscale o ZeroTier network). Sa Windows, patakbuhin ang `ipconfig` at hanapin ang Tailscale o ZeroTier adapter.
 :::
 
-Gumagamit ng Fleet Manager? Awtomatikong ginagawa ang mga destination kapag nagdagdag ka ng stream binding, at bawat dagdag na drone sa parehong ground station ay may sariling port. Tingnan ang video port na nakalagay sa binding, hindi ang 5600. Tingnan ang [Mga stream binding](../fleet-manager/connect-gcs.mdx).
+Lumilipad gamit ang naka-pair na drone mula sa ground station? Tingnan ang [Ikonekta ang ground station sa Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Suriin 3: Payagan ang UDP 5600 sa firewall {/* #check-3 */}
 

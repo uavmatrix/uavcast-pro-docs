@@ -11,7 +11,7 @@ Un drone appartiene a una sola organizzazione alla volta. Questa pagina riguarda
 
 ## Riaccoppia un drone {/* #re-pair-a-drone */}
 
-Il riaccoppiamento rinnova il certificato di connessione del drone. Il drone mantiene il suo record in Fleet Manager: nome, cronologia della telemetria, voli salvati e associazioni di flusso restano invariati.
+Il riaccoppiamento rinnova il certificato di connessione del drone. Il drone mantiene il suo record in Fleet Manager: nome, cronologia della telemetria e voli salvati restano invariati.
 
 Ti serve quando:
 
@@ -41,7 +41,7 @@ Usalo quando un drone viene ritirato, venduto o spostato in un'altra organizzazi
 
 </Steps>
 
-Se il drone è online, Fleet Manager dice prima a UAVcast-Pro di disaccoppiarsi e attende fino a 5 secondi una risposta. UAVcast-Pro mostra quindi di nuovo **Connect to Fleet Manager** e lascia la VPN dell'organizzazione.
+Se il drone è online, Fleet Manager dice prima a UAVcast-Pro di disaccoppiarsi e attende fino a 5 secondi una risposta. UAVcast-Pro mostra quindi di nuovo **Connect to Fleet Manager**.
 
 Se il drone è offline o non risponde, **UAVcast Not Responding** chiede se continuare. **Delete Anyway** lo rimuove solo da Fleet Manager. Poi, la prossima volta che potrai raggiungere il drone, seleziona tu stesso **Disconnect from Fleet** in UAVcast-Pro. Fino ad allora il drone pensa ancora di essere accoppiato.
 
@@ -53,8 +53,7 @@ Se il drone è offline o non risponde, **UAVcast Not Responding** chiede se cont
 |---|---|
 | Il record del drone e il suo nome | Voci in **Recent Activity** |
 | Tutta la telemetria memorizzata e la cronologia dei voli, inclusi i voli salvati | Missioni salvate (appartengono all'organizzazione) |
-| Cronologia dei comandi e associazioni di flusso | La licenza UAVcast-Pro, che resta attivata sul drone |
-| Il dispositivo VPN del drone | |
+| Cronologia dei comandi | La licenza UAVcast-Pro, che resta attivata sul drone |
 
 :::warning Non è reversibile
 Non esiste un'esportazione della cronologia dei voli prima di rimuovere un drone. Se ti servono i dati, riproduci o registra ciò che ti serve dalla [Cronologia dei voli](../map/flight-history.mdx) prima di procedere.
@@ -84,6 +83,6 @@ Fleet Manager identifica un drone tramite un ID dispositivo che UAVcast-Pro calc
 
 1. Rimuovi il vecchio drone in Fleet Manager (oppure conservalo finché non ti serve più la sua cronologia).
 2. Installa UAVcast-Pro sul nuovo computer e attiva la licenza. Vedi [Attiva la tua licenza](../../get-started/license-activation.mdx).
-3. Accoppialo come nuovo drone e ricrea le sue associazioni di flusso.
+3. Accoppialo come nuovo drone.
 
 </Steps>

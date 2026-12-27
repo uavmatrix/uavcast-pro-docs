@@ -34,7 +34,7 @@ Trods etiketten **Destinations-IP eller vært** accepterer UAVcast-Pro kun en IP
 | Hvor jordstationen er | Brug |
 |---|---|
 | Samme Wi-Fi- eller Ethernet-netværk som dronen | Jordstationens LAN-adresse, for eksempel `192.168.1.20`. |
-| Hvor som helst, over 4G/LTE | Jordstationens **VPN**-adresse (ZeroTier, Tailscale eller Fleet Manager). Se [VPN](../connectivity/vpn.mdx). |
+| Hvor som helst, over 4G/LTE | Jordstationens **VPN**-adresse (dit eget ZeroTier- eller Tailscale-netværk). Se [VPN](../connectivity/vpn.mdx). |
 | Flere computere | Én destination pr. computer. |
 
 ## Destinationsindstillinger {#destination-settings}
@@ -86,9 +86,9 @@ Tilføj én destination pr. computer. Kører to jordstationer på **samme** comp
 
 Brug **Kun visning** til observatører, nyttelastoperatører eller en ekstra skærm: De ser alt, men kan ikke styre køretøjet.
 
-## Destinationer fra Fleet Manager {#destinations-from-fleet-manager}
+## Godkend et direkte link fra Fleet Manager {#approve-a-direct-link-from-fleet-manager}
 
-Når dronen er parret med Fleet Manager, og du opretter en stream-binding der, tilføjer Fleet Manager destinationen for dig. Disse kort viser et skyikon (*Administreret af Fleet Manager*). Ændr dem i Fleet Manager i stedet for her. Se [Par med Fleet Manager](../fleet-pairing.mdx).
+Når dronen er parret med Fleet Manager, kan en MavCraft-jordstation nå den over dronens direkte link. En ventende anmodning vises på denne side under **Direct link**: vælg **Allow** og bekræft den 6-cifrede kode for at godkende den. Se [Forbind en jordstation til Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Kontrollér at data flyder {#check-that-data-is-flowing}
 

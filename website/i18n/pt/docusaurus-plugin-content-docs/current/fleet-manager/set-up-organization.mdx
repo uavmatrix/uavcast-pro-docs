@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Configure sua organização {/* #set-up-your-organization */}
 
-Tudo no Fleet Manager pertence a uma organização: drones, missões, a rede VPN, as vinculações de fluxo e os membros da equipe. Crie uma antes de parear o seu primeiro drone.
+Tudo no Fleet Manager pertence a uma organização: drones, missões e membros da equipe. Crie uma antes de parear o seu primeiro drone.
 
 ## Entre {/* #sign-in */}
 
@@ -31,7 +31,7 @@ Os dados do perfil (nome, e-mail e senha) são gerenciados na sua conta UAVmatri
 
 <Steps>
 
-1. Abra o seletor de organização no topo da barra lateral e selecione **Create organization**. Se você ainda não tiver uma organização, páginas como **Fleet** e **Network** também mostram **No Organization Yet** com um botão **Create Organization**.
+1. Abra o seletor de organização no topo da barra lateral e selecione **Create organization**. Se você ainda não tiver uma organização, páginas como **Fleet** e **Connect GCS** também mostram **No Organization Yet** com um botão **Create Organization**.
 2. Digite um **Organization Name** (de 2 a 50 caracteres), por exemplo o nome da sua empresa ou "Survey Operations North". Adicione uma **Description (optional)**, se quiser.
 3. Selecione **Create**.
 
@@ -39,7 +39,7 @@ Os dados do perfil (nome, e-mail e senha) são gerenciados na sua conta UAVmatri
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Caixa de diálogo Create Organization com os campos Organization Name e Description" caption="Caixa de diálogo Create Organization, preenchida com um nome de empresa, como Nordic Aerial Survey AS." />
 
-Você se torna o **Owner** da organização. O Fleet Manager também cria, em segundo plano, uma rede VPN privada para a organização. Ela fica desativada até você [habilitar a VPN](./connect-gcs.mdx).
+Você se torna o **Owner** da organização.
 
 :::note Uma organização por proprietário
 Cada usuário pode criar (ser dono de) uma organização. Se você tentar criar uma segunda, o Fleet Manager responde **You already own an organization**. Você ainda pode ser Admin ou Viewer em qualquer número de outras organizações, por exemplo de um cliente ou de um parceiro.
@@ -47,7 +47,7 @@ Cada usuário pode criar (ser dono de) uma organização. Se você tentar criar 
 
 ## Alterne entre organizações {/* #switch-between-organizations */}
 
-Se você pertencer a mais de uma organização, o seletor no topo da barra lateral as lista em **Organizations**. A organização escolhida define o que **Fleet**, **Fleet Map**, **Missions**, **Network** e o painel mostram. O Fleet Manager lembra da sua escolha neste navegador.
+Se você pertencer a mais de uma organização, o seletor no topo da barra lateral as lista em **Organizations**. A organização escolhida define o que **Fleet**, **Fleet Map**, **Missions**, **Connect GCS** e o painel mostram. O Fleet Manager lembra da sua escolha neste navegador.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Seletor de organização aberto na barra lateral, listando duas organizações" caption="Seletor de organização aberto, listando Nordwind Aerial Services e Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Se você pertencer a mais de uma organização, o seletor no topo da barra later
 Acesse **Settings → Organizations**. A aba lista as organizações em que você é Owner ou Admin.
 
 - **Renomear ou alterar a descrição:** Owner ou Admin. Edite **Name** ou **Description** e selecione **Save Changes**.
-- **Excluir:** somente Owner. Selecione **Delete Organization** e confirme. Isso remove todos os drones, o histórico de telemetria, as missões, as vinculações de fluxo e as participações na equipe, e não pode ser desfeito.
+- **Excluir:** somente Owner. Selecione **Delete Organization** e confirme. Isso remove todos os drones, o histórico de telemetria, as missões e as participações na equipe, e não pode ser desfeito.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Aba Organizations das configurações com nome, descrição e botão Delete Organization" caption="Settings → Organizations para o Owner, com Save Changes e Delete Organization." />
 

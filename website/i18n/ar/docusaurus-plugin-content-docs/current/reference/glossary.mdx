@@ -21,7 +21,7 @@ sidebar_position: 6
 
 ### مفتاح المصادقة (Auth key) {#auth-key}
 
-مفتاح Tailscale يسجّل جهازًا في شبكة tailnet دون الحاجة إلى متصفح. يستخدم Fleet Manager مفاتيح المصادقة لإدخال محطات التحكم الأرضية إلى شبكة VPN الخاصة بالمؤسسة.
+مفتاح Tailscale يسجّل جهازًا في شبكة tailnet دون الحاجة إلى متصفح. يستطيع UAVcast-Pro استخدام هذا المفتاح لإدخال الدرون إلى شبكة Tailscale الخاصة بك.
 
 ### معدل البت (Bitrate) {#bitrate}
 
@@ -119,10 +119,6 @@ sidebar_position: 6
 
 معاملات ArduPilot التي تحدد البروتوكول الذي يتحدث به المنفذ التسلسلي (2 = MAVLink2) وسرعته.
 
-### ارتباط البث (Stream binding) {#stream-binding}
-
-في Fleet Manager، ارتباط يرسل فيديو درون واحد وقياسه عن بُعد إلى محطة تحكم أرضية واحدة عبر منافذها الخاصة.
-
 ### sysid / compid {#sysid--compid}
 
 معرّف النظام في MAVLink (أي مركبة) ومعرّف المكوّن (أي جزء منها). تكون وحدة التحكم في الطيران عادةً sysid 1 وcompid 1.
@@ -133,11 +129,11 @@ sidebar_position: 6
 
 ### Tailscale {#tailscale}
 
-شبكة VPN تعتمد على WireGuard. يستطيع UAVcast-Pro الانضمام إلى tailnet الخاصة بك، أو إلى شبكة مؤسسة Fleet Manager.
+شبكة VPN تعتمد على WireGuard. يستطيع UAVcast-Pro الانضمام إلى tailnet الخاصة بك.
 
 ### UAVnet {#uavnet}
 
-متحكم شبكات ZeroTier المستضاف لدى UAVmatrix على uavnet.uavmatrix.com. يجري إيقافه لصالح شبكة VPN الخاصة بـ Fleet Manager؛ وعلى المستخدمين الحاليين الانتقال إلى Fleet Manager.
+متحكم شبكات ZeroTier المستضاف لدى UAVmatrix على uavnet.uavmatrix.com. يجري إيقافه؛ وعلى المستخدمين الحاليين الانتقال إلى شبكة Tailscale أو ZeroTier الخاصة بهم.
 
 ### VRS (محطة المرجع الافتراضية) {#vrs-virtual-reference-station}
 

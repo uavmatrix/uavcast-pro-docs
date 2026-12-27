@@ -20,9 +20,8 @@ Pradėkite nuo to, ką matote. Kiekviena eilutė veda į sprendimą: arba žemia
 | Dronas **NEPRISIJUNGĘS** | Nėra interneto, 8883 prievadas užblokuotas arba UAVcast-Pro neveikia | [Dronas neprisijungęs prie Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Reikia susieti iš naujo** | Senas ryšio sertifikatas | [Susiekite droną iš naujo](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **NĖRA MAVLINK** žemėlapyje | UAVcast-Pro negauna duomenų iš skrydžio valdiklio | [Nėra MAVLink heartbeat signalo](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Priskyrimas nepavyksta: **Nepavyko išsiųsti konfigūracijos į droną – galbūt jis neprisijungęs** | Dronas neprisijungęs arba nepatvirtino per 15 s | [Priskyrimas neišsaugomas](#binding-wont-save) |
-| Priskyrimas yra, bet antžeminėje stotyje nėra telemetrijos ar vaizdo | Ugniasienė, neteisingas prievadas arba srautas išjungtas | [Nėra srauto antžeminėje stotyje](#no-stream-at-the-ground-station) |
-| Antžeminė stotis prisijungė prie VPN, bet nepasiekia drono | Įrenginio tipas, dronas nėra VPN tinkle arba UDP blokuojamas | [VPN prisijungęs, bet dronas nepasiekiamas](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Antžeminėje stotyje nėra telemetrijos ar vaizdo | Ugniasienė, neteisingas prievadas arba srautas išjungtas | [Nėra srauto antžeminėje stotyje](#no-stream-at-the-ground-station) |
+| Antžeminė stotis VPN tinkle nepasiekia drono | Dronas nėra VPN tinkle, neteisingas adresas arba UDP blokuojamas | [VPN prisijungęs, bet dronas nepasiekiamas](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Komandos neveikia, rodoma **Reikia atnaujinti UAVcast** | Dronas neprisijungęs, stebėtojo vaidmuo arba sena UAVcast-Pro | [Komandos nepavyksta](#commands-fail) |
 | **Baigėsi užklausos laikas. UAVcast gali būti nepasiekiama.** atidarant UAVcast-Pro nuotoliniu būdu | Lėtas ryšys per tarpinį serverį | [Tarpinis serveris lėtas arba neužbaigtas](#proxy-is-slow-or-incomplete) |
 | Kvietimo el. laiškas neatėjo | Šlamšto aplankas arba neteisingas adresas | [Kvietimas neatėjo](#invitation-not-received) |
@@ -46,18 +45,14 @@ Pradėkite nuo to, ką matote. Kiekviena eilutė veda į sprendimą: arba žemia
 
 Dronas turi 15 minučių po kodo galiojimo pabaigos, kad gautų savo sertifikatą. Po to susiekite iš naujo.
 
-## Priskyrimas neišsaugomas {#binding-wont-save}
-
-Fleet Manager išsaugo priskyrimą tik tada, kai dronas jį patvirtina. Patikrinkite, ar dronas rodo **PRISIJUNGĘS**, ir bandykite dar kartą. Jei dronas prisijungęs, bet priskyrimai vis tiek nepavyksta, dronas gali būti ne VPN tinkle: skiltyje **Tinklas → Prijungti įrenginiai** patikrinkite, ar jis yra su tipu **UAV**, arba naudokite **Siųsti į droną**.
-
 ## Nėra srauto antžeminėje stotyje {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. Skiltyje **Tinklas → Srautų priskyrimai** patikrinkite, ar įjungti **Vaizdas** ir **Telemetrija**, ir užsirašykite **Prievadai**.
-2. Patikrinkite, ar antžeminės stoties programa klauso tiksliai tų prievadų. Tik pirmas dronas nešiojamajame kompiuteryje naudoja 5600 / 14550. Kiekvienas kitas dronas turi savo prievadus.
+1. UAVcast-Pro programoje drone atidarykite **Ground Control Stations** ir patikrinkite, ar antžeminės stoties paskirties vietoje įjungti **Vaizdas** ir **Telemetrija**, ir užsirašykite jos prievadus.
+2. Patikrinkite, ar antžeminės stoties programa klauso tiksliai tų prievadų. Numatytieji prievadai yra 5600 vaizdui ir 14550 telemetrijai; antras dronas tame pačiame nešiojamajame kompiuteryje turi savo prievadus.
 3. Leiskite įeinantį UDP tiems prievadams nešiojamojo kompiuterio ugniasienėje. Windows sistemoje leiskite QGroundControl ar Mission Planner tinkluose **Private** ir **Public**.
-4. Nešiojamajame kompiuteryje paleiskite `tailscale status` ir patikrinkite, ar dronas įtrauktas į sąrašą.
+4. Jei jungiatės per savo VPN, nešiojamajame kompiuteryje paleiskite `tailscale status` (arba patikrinkite ZeroTier) ir įsitikinkite, kad dronas įtrauktas į sąrašą.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Daugiau informacijos: [Nėra telemetrijos antžeminėje stotyje](../troubleshoot
 
 ## Tarpinis serveris lėtas arba neužbaigtas {#proxy-is-slow-or-incomplete}
 
-**Atidaryti per tarpinį serverį** perduoda kiekvieną puslapio užklausą per drono ryšį, su 30 sekundžių laiko riba kiekvienai užklausai, ir neperduoda tiesioginių (WebSocket) funkcijų. Silpname mobiliajame ryšyje palaukite, kol puslapis visiškai užsikraus, arba prisijunkite prie VPN ir naudokite **Atidaryti per VPN**. Žr. [Atidarykite UAVcast-Pro nuotoliniu būdu](./fleet/remote-uavcast.mdx).
+**Open via Proxy** perduoda kiekvieną puslapio užklausą per drono ryšį, su 30 sekundžių laiko riba kiekvienai užklausai, ir neperduoda tiesioginių (WebSocket) funkcijų. Silpname mobiliajame ryšyje palaukite, kol puslapis visiškai užsikraus. Žr. [Atidarykite UAVcast-Pro nuotoliniu būdu](./fleet/remote-uavcast.mdx).
 
 ## Kvietimas neatėjo {#invitation-not-received}
 

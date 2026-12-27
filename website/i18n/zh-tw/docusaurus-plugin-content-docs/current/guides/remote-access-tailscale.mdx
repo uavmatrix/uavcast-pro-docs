@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale 是以 WireGuard 為基礎的 VPN。若您的團隊已在使用它，這是透過 4G 連線至無人機最快的方式：無人機與您的筆電加入同一個 tailnet，並透過各自的 `100.x.y.z` 位址彼此通訊。
 
-沒有 tailnet 嗎？隨授權附贈的 Fleet Manager VPN 無需 Tailscale 帳號，即可達成相同效果：請參閱[透過 4G 超視距飛行](./bvlos-4g.mdx)與[機隊上線](./fleet-onboarding.mdx)。
+沒有 tailnet 嗎？UAVcast-Pro 也能改加入您自己的 ZeroTier 網路：請參閱[透過 VPN 經 4G 連線無人機](../uavcast-pro/connectivity/vpn.mdx)。
 
 **您需要**：具備網際網路連線（Wi-Fi 或數據機）的 UAVcast-Pro 無人機、一個 Tailscale 帳號，以及筆電上的 Tailscale 用戶端。
 
@@ -26,7 +26,7 @@ Tailscale 是以 WireGuard 為基礎的 VPN。若您的團隊已在使用它，�
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="虛擬專用網路頁面，啟用 VPN 設為是，服務為 Tailscale，並有 Fleet Manager、Web Login 與 Auth Key 分頁，VPN 資訊顯示未連接" caption="服務設為 Tailscale 且無人機尚未登入時的虛擬專用網路（未連接）。登入後，VPN 資訊會顯示連線詳細資料。" />
+<Screenshot id="uavcast-pro/private-network" alt="虛擬專用網路頁面，啟用 VPN 設為是，服務為 Tailscale，並有 Web Login 與 Auth Key 分頁，VPN 資訊顯示未連接" caption="服務設為 Tailscale 且無人機尚未登入時的虛擬專用網路（未連接）。登入後，VPN 資訊會顯示連線詳細資料。" />
 
 :::tip 為無人機停用金鑰到期
 Tailscale 裝置金鑰會到期，金鑰過期的無人機會離開 tailnet，直到有人再次登入為止。**Expires** 欄位會顯示到期時間。請在 Tailscale 管理控制台中，為您部署的無人機停用金鑰到期。
@@ -63,4 +63,3 @@ ping <drone tailscale ip>
 
 - 無法 ping 通無人機：[已連接 VPN 但無法連線至無人機](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping 正常但沒有遙測：[地面站沒有遙測](../troubleshooting/no-telemetry-in-gcs.mdx)
-- 若您稍後將無人機與 Fleet Manager 配對，並選擇 **Replace existing VPN with Fleet Manager network**，它會離開您的 tailnet，改為加入組織的網路。

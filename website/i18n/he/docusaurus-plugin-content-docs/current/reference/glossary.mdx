@@ -21,7 +21,7 @@ sidebar_position: 6
 
 ### מפתח אימות (Auth key) {#auth-key}
 
-מפתח של Tailscale שמכניס התקן ל-tailnet בלי דפדפן. Fleet Manager משתמש במפתחות אימות כדי להכניס תחנות קרקע לרשת ה-VPN של הארגון.
+מפתח של Tailscale שמכניס התקן ל-tailnet בלי דפדפן. UAVcast-Pro יכולה להשתמש בו כדי להכניס רחפן לרשת Tailscale שלכם.
 
 ### קצב סיביות {#bitrate}
 
@@ -119,10 +119,6 @@ sidebar_position: 6
 
 פרמטרים של ArduPilot שקובעים במה פורט טורי מדבר (2 = MAVLink2) ובאיזו מהירות.
 
-### שיוך שידור {#stream-binding}
-
-ב-Fleet Manager, קישור ששולח את הווידאו והטלמטריה של רחפן אחד לתחנת קרקע אחת, בפורטים משלו.
-
 ### sysid / compid {#sysid--compid}
 
 מזהה מערכת MAVLink (איזה כלי טיס) ומזהה רכיב (איזה חלק בו). בקר הטיסה הוא בדרך כלל sysid 1, compid 1.
@@ -133,11 +129,11 @@ sidebar_position: 6
 
 ### Tailscale {#tailscale}
 
-VPN שמבוסס על WireGuard. UAVcast-Pro יכולה להצטרף ל-tailnet שלכם, או לרשת הארגון של Fleet Manager.
+VPN שמבוסס על WireGuard. UAVcast-Pro יכולה להצטרף ל-tailnet שלכם.
 
 ### UAVnet {#uavnet}
 
-בקר רשת ZeroTier מאוחסן של UAVmatrix, בכתובת uavnet.uavmatrix.com. הוא מופסק לטובת ה-VPN של Fleet Manager; משתמשים קיימים צריכים לעבור ל-Fleet Manager.
+בקר רשת ZeroTier מאוחסן של UAVmatrix, בכתובת uavnet.uavmatrix.com. הוא מופסק; משתמשים קיימים צריכים לעבור לרשת Tailscale או ZeroTier משלהם.
 
 ### VRS (תחנת ייחוס וירטואלית) {#vrs-virtual-reference-station}
 

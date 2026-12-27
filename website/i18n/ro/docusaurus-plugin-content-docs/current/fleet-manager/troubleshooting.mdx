@@ -20,9 +20,8 @@ Porniți de la ce vedeți. Fiecare rând duce la remediere, fie mai jos, fie pe 
 | Drona este **OFFLINE** | Fără internet, port 8883 blocat sau UAVcast-Pro nu rulează | [Drona este offline în Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Reasociere necesară** | Certificat de conexiune vechi | [Reasocierea unei drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **FĂRĂ MAVLINK** pe hartă | UAVcast-Pro nu are date de la controlerul de zbor | [Lipsește heartbeat-ul MAVLink](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Atribuirea eșuează: **Configurația nu a putut fi trimisă dronei - este posibil să fie offline** | Drona este offline sau nu a confirmat în 15 s | [Atribuirea nu se salvează](#binding-wont-save) |
-| Atribuirea există, dar nu ajung telemetria și video în stația de sol | Firewall, port greșit sau flux oprit | [Niciun flux în stația de sol](#no-stream-at-the-ground-station) |
-| Stația de sol s-a alăturat VPN-ului, dar nu ajunge la dronă | Tipul dispozitivului, drona nu este în VPN sau UDP blocat | [VPN-ul este conectat, dar nu ajungeți la drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Nu ajung telemetria și video în stația de sol | Firewall, port greșit sau flux oprit | [Niciun flux în stația de sol](#no-stream-at-the-ground-station) |
+| Stația de sol este pe VPN, dar nu ajunge la dronă | Drona nu este în VPN, adresă greșită sau UDP blocat | [VPN-ul este conectat, dar nu ajungeți la drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Comenzile nu funcționează, apare **Este necesară actualizarea UAVcast** | Drona este offline, rol de Observator sau UAVcast-Pro vechi | [Comenzile eșuează](#commands-fail) |
 | **Cererea a expirat. Este posibil ca UAVcast să nu poată fi accesat.** la deschiderea UAVcast-Pro de la distanță | Legătură lentă prin proxy | [Proxy-ul este lent sau incomplet](#proxy-is-slow-or-incomplete) |
 | E-mailul de invitație nu a ajuns niciodată | Filtrul de spam sau adresă greșită | [Invitația nu a fost primită](#invitation-not-received) |
@@ -46,18 +45,14 @@ Porniți de la ce vedeți. Fiecare rând duce la remediere, fie mai jos, fie pe 
 
 Drona are 15 minute de la expirarea codului ca să-și ia certificatul. După aceea, asociați din nou.
 
-## Atribuirea nu se salvează {#binding-wont-save}
-
-Fleet Manager salvează o atribuire doar după ce drona o confirmă. Verificați că drona apare **ONLINE**, apoi încercați din nou. Dacă drona este online, dar atribuirile eșuează în continuare, este posibil ca drona să nu fie în VPN: verificați la **Rețea → Dispozitive conectate** dacă apare cu tipul **UAV**, sau folosiți **Trimite pe dronă**.
-
 ## Niciun flux în stația de sol {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. La **Rețea → Atribuiri de fluxuri**, verificați că **Video** și **Telemetrie** sunt pornite și notați **Porturile**.
-2. Verificați că programul stației de sol ascultă exact pe aceste porturi. Doar prima dronă de pe un laptop folosește 5600 / 14550; fiecare altă dronă are porturile ei.
+1. În UAVcast-Pro de pe dronă, deschideți **Ground Control Stations** și verificați că destinația stației de sol are **Video** și **Telemetrie** pornite și notați porturile ei.
+2. Verificați că programul stației de sol ascultă exact pe aceste porturi. Valorile implicite sunt 5600 pentru video și 14550 pentru telemetrie; a doua dronă de pe același laptop are nevoie de porturile ei.
 3. Permiteți UDP de intrare pe aceste porturi în firewall-ul laptopului. Pe Windows, permiteți QGroundControl sau Mission Planner pe rețelele **Private** și **Public**.
-4. Rulați `tailscale status` pe laptop și verificați că drona apare în listă.
+4. Dacă vă conectați prin propriul VPN, rulați `tailscale status` (sau verificați ZeroTier) pe laptop și confirmați că drona apare în listă.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Mai multe detalii: [Telemetria nu ajunge în stația de sol](../troubleshooting/
 
 ## Proxy-ul este lent sau incomplet {#proxy-is-slow-or-incomplete}
 
-**Deschide prin proxy** trimite fiecare cerere de pagină prin legătura dronei, cu 30 de secunde pentru fiecare cerere, și nu transportă funcțiile în timp real (WebSocket). Pe o legătură mobilă slabă, așteptați să se încarce complet pagina sau alăturați-vă VPN-ului și folosiți **Deschide prin VPN**. Consultați [Deschiderea UAVcast-Pro de la distanță](./fleet/remote-uavcast.mdx).
+**Open via Proxy** trimite fiecare cerere de pagină prin legătura dronei, cu 30 de secunde pentru fiecare cerere, și nu transportă funcțiile în timp real (WebSocket). Pe o legătură mobilă slabă, așteptați să se încarce complet pagina. Consultați [Deschiderea UAVcast-Pro de la distanță](./fleet/remote-uavcast.mdx).
 
 ## Invitația nu a fost primită {#invitation-not-received}
 

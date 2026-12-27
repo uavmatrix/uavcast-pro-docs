@@ -63,7 +63,7 @@ A **Rendszerterhelés** jelző mutatja, mennyire dolgozik a kódoló. A Raspberr
 
 Az **Élő előnézet** a beépített médiaszerveren keresztül játssza le az adatfolyamot a böngészőben (WebRTC, a **8889**-es porton). A hálózattól függően néhány száz milliszekundummal késik ahhoz az UDP-adatfolyamhoz képest, amelyet a földi állomás kap. Az új lapon megnyíló gombbal teljes képernyőn nézheti. A böngészők némítva indítják az előnézetet; ha használja a [hangot](./audio.mdx), a lejátszóban szüntesse meg a némítást.
 
-Az előnézethez a böngészőnek közvetlenül el kell érnie a drón 8889-es portját. Működik a helyi hálózaton és VPN-en keresztül, de a Fleet Manager **Megnyitás proxyn át** lehetőségén keresztül nem, mert az csak a webfelületet továbbítja. Az előnézethez használja a **Megnyitás VPN-en át** lehetőséget.
+Az előnézethez a böngészőnek közvetlenül el kell érnie a drón 8889-es portját. Működik a helyi hálózaton és VPN-en keresztül, de a Fleet Manager **Megnyitás proxyn át** lehetőségén keresztül nem, mert az csak a webfelületet továbbítja. Interneten keresztül a drón saját VPN-címén (Tailscale vagy ZeroTier) érheti el az előnézetet.
 
 ## Hogyan küldi az adatfolyamot {#how-the-stream-is-sent}
 

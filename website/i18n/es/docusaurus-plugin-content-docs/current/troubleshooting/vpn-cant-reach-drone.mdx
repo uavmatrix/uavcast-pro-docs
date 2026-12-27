@@ -1,7 +1,7 @@
 ---
 title: "VPN conectada pero no se alcanza el dron"
 sidebar_label: La VPN no alcanza el dron
-description: "¿La VPN de Fleet Manager, Tailscale o ZeroTier dice conectada, pero no puedes hacer ping al dron? Revisa la autorización, la red o tailnet, internet y la IP de la estación de control."
+description: "¿Tailscale o ZeroTier dice conectada, pero no puedes hacer ping al dron? Revisa la autorización, la red o tailnet, internet y la IP de la estación de control."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Tanto el dron como tu portátil dicen estar en la VPN, pero `ping` a la direcci�
 
 </Steps>
 
-En una red ZeroTier privada, cada dispositivo que se una (dron, portátil, tableta) debe autorizarse una vez en el controlador antes de obtener una dirección. (Las redes UAVnet también son privadas; UAVnet se está retirando, así que pásate a la VPN de Fleet Manager).
+En una red ZeroTier privada, cada dispositivo que se una (dron, portátil, tableta) debe autorizarse una vez en el controlador antes de obtener una dirección. (Las redes UAVnet también son privadas; UAVnet se está retirando, así que pásate a tu propia red de Tailscale o ZeroTier).
 
 **Tailscale:** el dron muestra **Conectado** con una **Dirección IPv4** (100.x.y.z) cuando está dentro. Si dice **No Conectado**, usa **Inicio de Sesión Web → Generar URL de inicio de sesión**, o la pestaña **Clave de Autenticación** con una clave de tu consola de administración de Tailscale.
 
@@ -40,10 +40,8 @@ Ambos extremos deben estar en la misma red ZeroTier o en el mismo tailnet.
 
 - **ZeroTier**: en el portátil, únete al mismo ID de Red y autoriza también el portátil en tu controlador. En Windows, revisa el icono de ZeroTier en la bandeja; en Linux, ejecuta `sudo zerotier-cli listnetworks`. El estado debe ser `OK`.
 - **Tailscale**: un cliente de Tailscale pertenece a un solo tailnet a la vez. En el portátil, ejecuta `tailscale status`. El dron debe aparecer en la lista. Si no aparece, el portátil inició sesión con otra cuenta o tailnet.
-- **VPN de Fleet Manager**: si el dron se emparejó con Fleet Manager y VPN, está en la red de tu organización, no en tu Tailscale personal. Conecta el portátil con el comando que Fleet Manager muestra en **Network** (`tailscale up --login-server=… --authkey=…`) y ejecútalo **en el portátil, nunca en el dron**. Consulta [Conecta una estación de control](../fleet-manager/connect-gcs.mdx).
-
-:::warning El emparejamiento puede reemplazar la VPN del dron
-Cuando emparejas un dron en Fleet Manager con **Replace existing VPN with Fleet Manager network**, el dron sale de su red Tailscale actual y se une a la red de la organización. Los portátiles en el tailnet anterior ya no pueden alcanzarlo.
+:::note ¿Vuelas un dron emparejado desde una estación de control?
+Fleet Manager ya no ejecuta su propia VPN. Para llegar a un dron emparejado desde MavCraft, QGroundControl o Mission Planner, consulta [Conectar una estación de control en tierra a Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Comprobación 3: Clave de Tailscale vencida {/* #check-3 */}
@@ -66,4 +64,4 @@ Si `ping <drone-vpn-ip>` funciona:
 
 [Descarga los registros](./collect-logs.mdx) con **VPN Manager** seleccionado y envíalos a **support@uavmatrix.com**, junto con la salida de `zerotier-cli listnetworks` o `tailscale status` desde el dron y desde el portátil.
 
-Relacionado: [Ajustes de VPN](../uavcast-pro/connectivity/vpn.mdx) · [Red de Fleet Manager](../fleet-manager/connect-gcs.mdx)
+Relacionado: [Ajustes de VPN](../uavcast-pro/connectivity/vpn.mdx) · [Conectar una estación de control en tierra a Fleet Manager](../fleet-manager/connect-gcs.mdx)

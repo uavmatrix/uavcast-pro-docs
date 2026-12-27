@@ -21,7 +21,7 @@ Avoimen lähdekoodin autopilottiohjelmisto monikopterille, lentokoneille, VTOL-k
 
 ### Todennusavain {#auth-key}
 
-Tailscale-avain, joka kirjaa laitteen tailnetiin ilman selainta. Fleet Manager käyttää todennusavaimia asettaakseen maa-asemat organisaation VPN:ään.
+Tailscale-avain, joka kirjaa laitteen tailnetiin ilman selainta. UAVcast-Pro voi käyttää sitä liittämään dronen Tailscale-verkkoosi.
 
 ### Bittinopeus {#bitrate}
 
@@ -119,10 +119,6 @@ Siirtoprotokolla, jota UAVcast-Pro käyttää videoon ja telemetriaan: nopea eik
 
 ArduPilotin parametrit, jotka määräävät, mitä sarjaportti puhuu (2 = MAVLink2) ja kuinka nopeasti.
 
-### Striimikytkentä {#stream-binding}
-
-Fleet Managerissa yhteys, joka lähettää yhden dronen videon ja telemetrian yhdelle maa-asemalle omissa porteissaan.
-
 ### sysid / compid {#sysid--compid}
 
 MAVLink-järjestelmätunnus (mikä ajoneuvo) ja komponenttitunnus (mikä sen osa). Lentokontrolleri on yleensä sysid 1, compid 1.
@@ -133,11 +129,11 @@ Yksityinen Tailscale-verkko.
 
 ### Tailscale {#tailscale}
 
-WireGuard-pohjainen VPN. UAVcast-Pro voi liittyä tailnetiisi tai Fleet Managerin organisaatioverkkoon.
+WireGuard-pohjainen VPN. UAVcast-Pro voi liittyä tailnetiisi.
 
 ### UAVnet {#uavnet}
 
-UAVmatrixin ylläpitämä ZeroTier-verkkokontrolleri osoitteessa uavnet.uavmatrix.com. Sen käyttö lopetetaan, ja Fleet Managerin VPN korvaa sen. Olemassa olevien käyttäjien pitää siirtyä Fleet Manageriin.
+UAVmatrixin ylläpitämä ZeroTier-verkkokontrolleri osoitteessa uavnet.uavmatrix.com. Sen käyttö lopetetaan. Siirry omaan Tailscale- tai ZeroTier-verkkoosi.
 
 ### VRS (virtuaalinen tukiasema) {#vrs-virtual-reference-station}
 

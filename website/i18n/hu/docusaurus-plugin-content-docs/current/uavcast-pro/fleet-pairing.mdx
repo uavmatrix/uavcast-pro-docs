@@ -24,7 +24,7 @@ A párosítás összeköti az UAVcast-Pro szoftvert futtató drónt a szervezet�
 2. Kattintson a **Csatlakozás a Fleet Managerhez** gombra. A drón kódot kér a Fleet Managertől, majd megjeleníti a **Párosítási kód** mezőt, mellette a **Lejár** visszaszámlálóval, és a *Várakozás a Manager párosítás-megerősítésére...* üzenetet.
 3. Egy másik lapon jelentkezzen be a [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) oldalon, és lépjen a **Flotta → Eszköz párosítása** menübe.
 4. Adja meg a drón kódját, és ellenőrizze, hogy az eszköz adatai (gépnév, architektúra, UAVcast-Pro verzió) egyeznek a helyszínen lévő drónnal.
-5. A Fleet Managerben fejezze be a lépéseket (VPN-választás és név).
+5. A Fleet Managerben fejezze be a lépéseket, és erősítse meg.
 6. Visszatérve a drónhoz, az oldal a **Fleet-kapcsolat** kártyára vált, **Csatlakozva** állapottal.
 
 </Steps>
@@ -35,7 +35,7 @@ A párosítás összeköti az UAVcast-Pro szoftvert futtató drónt a szervezet�
 Ha lejár, mielőtt megadná, kattintson újra a **Csatlakozás a Fleet Managerhez** gombra új kódért.
 :::
 
-A Fleet Manager oldalát, beleértve a szervezeteket, a VPN-t és azt, mit kell tenni a drónnal, miután bekerült a flottába, az [Első drón hozzáadása a Fleet Managerhez](../fleet-manager/pair-uav.mdx) oldal tárgyalja.
+A Fleet Manager oldalát, beleértve a szervezeteket és azt, mit kell tenni a drónnal, miután bekerült a flottába, az [Első drón hozzáadása a Fleet Managerhez](../fleet-manager/pair-uav.mdx) oldal tárgyalja.
 
 ## Párosítás után {#after-pairing}
 
@@ -49,9 +49,9 @@ A **Fleet-kapcsolat** kártya a következőket mutatja:
 | **Manager címe** | A Fleet Manager példány, amelyhez a drón párosítva van. |
 | **Utoljára csatlakozva** | Mikor ért el utoljára a drón a Fleet Managerig. |
 
-A Fleet Manager a drónról kapja: az élő telemetriát (pozíció, akkumulátor, GPS, repülési állapot), az UAVcast-Pro rendszerállapotát és a távoli szolgáltatásvezérlést. A Fleet Managerben létrehozott célok, amelyeket az adatfolyam-kötések hoznak létre, a [Földi állomások](./ground-stations/index.mdx) oldalon felhőikonnal jelennek meg.
+A Fleet Manager a drónról kapja: az élő telemetriát (pozíció, akkumulátor, GPS, repülési állapot), az UAVcast-Pro rendszerállapotát és a távoli szolgáltatásvezérlést. Ez mind a drón saját, titkosított kapcsolatán érkezik a Fleet Managerhez, VPN nélkül.
 
-A drónt később a szervezete VPN-jéhez a [Virtuális magánhálózat](./connectivity/vpn.mdx) oldal **Fleet Manager** fülén csatlakoztathatja.
+A párosított drónt földi állomásról, például MavCraftból, QGroundControlból vagy Mission Plannerből repülheti; lásd: [Földi állomás csatlakoztatása a Fleet Managerhez](../fleet-manager/connect-gcs.mdx).
 
 ## Párosítás megszüntetése {#unpair}
 

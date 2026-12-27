@@ -19,7 +19,7 @@ Données en direct, envoyées au navigateur dès leur réception.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Onglet Vue d’ensemble des détails du drone avec la carte Application UAVcast et la carte MAVLink / Contrôleur de vol" caption="Onglet Vue d’ensemble d’un VTOL armé en AUTO : carte Application UAVcast avec Temp. CPU, CPU, Mémoire et Disque, et carte MAVLink / Contrôleur de vol avec batterie, GPS, altitude et cap." />
 
-**Application UAVcast** décrit l’ordinateur compagnon : état de la connexion (**Connecté**, **En attente de données...** ou **Connexion...**), **Nom d’hôte**, **Durée d’activité**, **Temp. CPU**, **CPU**, utilisation de la **Mémoire** et du **Disque**, les services UAVcast-Pro et leur état, ainsi que les adresses réseau du drone (LAN et VPN). Elle comporte aussi les boutons pour [ouvrir UAVcast-Pro à distance](./remote-uavcast.mdx) : **Ouvrir via proxy** et, lorsque le drone est sur le VPN, **Ouvrir via VPN**.
+**Application UAVcast** décrit l’ordinateur compagnon : état de la connexion (**Connecté**, **En attente de données...** ou **Connexion...**), **Nom d’hôte**, **Durée d’activité**, **Temp. CPU**, **CPU**, utilisation de la **Mémoire** et du **Disque**, les services UAVcast-Pro et leur état, ainsi que les adresses réseau du drone (LAN et VPN). Elle comporte aussi le bouton pour [ouvrir UAVcast-Pro à distance](./remote-uavcast.mdx) : **Ouvrir via proxy**.
 
 **MAVLink / Contrôleur de vol** affiche ce que remonte le contrôleur de vol : **ARMÉ** ou **DÉSARMÉ**, les indicateurs **FAILSAFE** et **Sécurité GCS**, **Batterie**, **GPS** (satellites et fixation GPS), **Altitude** et **Cap**.
 
@@ -27,9 +27,9 @@ Données en direct, envoyées au navigateur dès leur réception.
 Un Raspberry Pi qui chauffe ralentit, et la vidéo est la première à en souffrir. Si **Temp. CPU** grimpe pendant un vol, voir [Sous-tension et limitation de performances](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Stations sol connectées {#connected-ground-stations}
+### Open in MavCraft {#open-in-mavcraft}
 
-Sous les cartes, **Stations sol connectées** liste les stations sol qui reçoivent les flux de ce drone, avec les interrupteurs **Vidéo** et **Télémétrie** et les boutons **Pause** / **Reprendre**. **Ajouter une GCS** (propriétaires et administrateurs) associe une autre station sol à ce drone. Cela crée la même affectation de flux que **Réseau → Affectations des flux**, avec les prochains ports libres sur cette station sol, et envoie la nouvelle destination au drone. Voir [Affectations des flux](../connect-gcs.mdx).
+Sous les cartes, une carte **Open in MavCraft** affiche le **Connect ID** de la liaison directe du drone. Copiez-le pour piloter le drone depuis [MavCraft](../../mavcraft/index.mdx) sans VPN. Pour QGroundControl ou Mission Planner, voir [Connecter une station sol](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

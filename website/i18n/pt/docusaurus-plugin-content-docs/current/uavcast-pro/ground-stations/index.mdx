@@ -34,7 +34,7 @@ Apesar do rótulo **IP ou Host de Destino**, o UAVcast-Pro aceita apenas um ende
 | Onde está a estação de controle terrestre | Use |
 |---|---|
 | Mesma rede Wi-Fi ou Ethernet do drone | O endereço LAN da estação de controle terrestre, por exemplo `192.168.1.20`. |
-| Em qualquer lugar, por 4G/LTE | O endereço **VPN** da estação de controle terrestre (ZeroTier, Tailscale ou Fleet Manager). Veja [VPN](../connectivity/vpn.mdx). |
+| Em qualquer lugar, por 4G/LTE | O endereço **VPN** da estação de controle terrestre (sua própria rede ZeroTier ou Tailscale). Veja [VPN](../connectivity/vpn.mdx). |
 | Vários computadores | Um destino por computador. |
 
 ## Configurações do destino {/* #destination-settings */}
@@ -86,9 +86,9 @@ Adicione um destino por computador. Se duas estações de controle terrestre rod
 
 Use **Somente leitura** para observadores, operadores de carga útil ou uma segunda tela: eles veem tudo, mas não podem comandar o veículo.
 
-## Destinos do Fleet Manager {/* #destinations-from-fleet-manager */}
+## Aprovar um link direto do Fleet Manager {/* #destinations-from-fleet-manager */}
 
-Quando o drone está pareado com o Fleet Manager e você cria ali uma vinculação de fluxo, o Fleet Manager adiciona o destino para você. Esses cartões exibem um ícone de nuvem (*Managed by Fleet Manager*). Altere-os no Fleet Manager, e não aqui. Veja [Parear com o Fleet Manager](../fleet-pairing.mdx).
+Quando o drone está pareado com o Fleet Manager, você pode permitir que uma estação de controle terrestre MavCraft alcance o drone pelo link direto dele. Um pedido em espera aparece nesta página em **Direct link**: selecione **Allow** e confirme o código de 6 dígitos para aprovar. Veja [Conectar uma estação de controle terrestre ao Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Verificar se os dados estão fluindo {/* #check-that-data-is-flowing */}
 

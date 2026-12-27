@@ -1,7 +1,7 @@
 ---
 title: Funções e permissões do Fleet Manager (Owner, Admin, Viewer)
 sidebar_label: Funções e permissões
-description: "A matriz exata de permissões das funções Owner, Admin e Viewer do Fleet Manager: pareamento, comandos de voo, terminal, missões, VPN e equipe."
+description: "A matriz exata de permissões das funções Owner, Admin e Viewer do Fleet Manager: pareamento, comandos de voo, terminal, missões e equipe."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ O Fleet Manager tem três funções, definidas por organização. Uma pessoa pod
 | Função | Em resumo |
 |---|---|
 | **Owner** | Tudo o que um Admin pode fazer, além de excluir a organização e transferir a propriedade. Exatamente um por organização: a pessoa que a criou, ou aquela para quem a propriedade foi transferida. |
-| **Admin** | Administra a frota: pareia e remove drones, envia comandos, abre o terminal, planeja e envia missões, gerencia a VPN e as vinculações de fluxo, e gerencia a equipe. |
-| **Viewer** | Somente leitura. Vê o painel, a frota, o mapa ao vivo, o histórico de voos, as missões, a rede e a equipe, mas não pode alterar nem comandar nada. |
+| **Admin** | Administra a frota: pareia e remove drones, envia comandos, abre o terminal, planeja e envia missões, e gerencia a equipe. |
+| **Viewer** | Somente leitura. Vê o painel, a frota, o mapa ao vivo, o histórico de voos, as missões, as estações de controle terrestre e a equipe, mas não pode alterar nem comandar nada. |
 
 Novos membros são convidados como Admin ou Viewer. A função Owner só muda de mãos por meio de [Transfer Ownership](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ A matriz vem das regras de permissão que o Fleet Manager aplica no servidor, en
 | Ver missões salvas | ✓ | ✓ | ✓ |
 | Criar, editar e excluir missões | ✓ | ✓ | – |
 | **Upload to Drone** | ✓ | ✓ | – |
-| **Rede e VPN** | | | |
-| Ver a página Network, os dispositivos e as vinculações de fluxo | ✓ | ✓ | ✓ |
-| Ver a chave de autenticação da VPN e o **GCS Connection Command** | ✓ | ✓ | – |
-| Habilitar a VPN, gerar chaves de autenticação, **Push to Drone** | ✓ | ✓ | – |
-| Renomear, alterar o tipo ou remover dispositivos da VPN | ✓ | ✓ | – |
-| Adicionar, pausar ou remover vinculações de fluxo | ✓ | ✓ | – |
-| Excluir a rede VPN | ✓ | ✓ | – |
 | **Equipe** | | | |
 | Ver membros e funções | ✓ | ✓ | ✓ |
 | Convidar membros (como Admin ou Viewer) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Um Admin pode convidar novos Admins, rebaixar outro Admin para Viewer e remover 
 :::
 
 :::info O que os Viewers veem
-Os Viewers têm acesso às mesmas páginas, sem os controles. O painel de controle do UAV mostra ao Viewer o status ao vivo e os registros, mas não os botões de modo de voo, missão ou armar, nem a aba Terminal. Em **Network**, os Viewers não veem a chave de autenticação da VPN: *Only Owners and Admins can see the VPN auth key.* O Fleet Manager também verifica cada comando no servidor, então um Viewer não consegue enviar um comando por outros meios.
+Os Viewers têm acesso às mesmas páginas, sem os controles. O painel de controle do UAV mostra ao Viewer o status ao vivo e os registros, mas não os botões de modo de voo, missão ou armar, nem a aba Terminal. O Fleet Manager também verifica cada comando no servidor, então um Viewer não consegue enviar um comando por outros meios.
 :::
 
 ## Como escolher funções para uma frota empresarial {/* #choosing-roles-for-a-business-fleet */}

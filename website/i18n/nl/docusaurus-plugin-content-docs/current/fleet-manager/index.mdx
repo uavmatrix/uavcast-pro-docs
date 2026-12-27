@@ -1,6 +1,6 @@
 ---
 title: Fleet Manager - software voor het beheren van dronevloten
-description: UAVmatrix Fleet Manager toont elke UAVcast-Pro-drone op één live kaart, met bediening op afstand, missies, VPN-streaming naar grondstations en teamrollen.
+description: UAVmatrix Fleet Manager toont elke UAVcast-Pro-drone op één live kaart, met bediening op afstand, missies, verbindingen met grondstations en teamrollen.
 sidebar_position: 1
 ---
 
@@ -16,7 +16,7 @@ UAVmatrix Fleet Manager is een webapp op [fleet-manager.uavmatrix.com](https://f
   <Card href="/fleet-manager/pair-uav/" title="Uw eerste drone toevoegen" description="Koppel een UAVcast-Pro-drone met een koppelcode van 8 cijfers in ongeveer twee minuten." />
   <Card href="/fleet-manager/map/" title="De vloot live volgen" description="Elke drone op één kaart, met statusringen, een spoor van 5 minuten en volgmodus." />
   <Card href="/fleet-manager/fleet/remote-control/" title="Drones op afstand bedienen" description="Vluchtmodi, armen en ontwapenen, missies en pre-flight kalibratie vanuit de browser." />
-  <Card href="/fleet-manager/connect-gcs/" title="Streamen naar grondstations" description="Video en MAVLink van veel drones naar QGroundControl of Mission Planner sturen via VPN." />
+  <Card href="/fleet-manager/connect-gcs/" title="Een grondstation verbinden" description="Vlieg vanuit MavCraft via de directe link van de drone, of vanuit QGroundControl of Mission Planner via uw eigen VPN." />
   <Card href="/fleet-manager/team/" title="Uw team uitnodigen" description="Owner-, Admin- en Viewer-rollen per organisatie." />
   <Card href="/fleet-manager/missions/" title="Missies plannen" description="Teken waypoints, sla missies op voor de organisatie en upload ze naar elke drone." />
 </CardGrid>
@@ -27,17 +27,17 @@ Fleet Manager praat nooit rechtstreeks met de vluchtcontroller. UAVcast-Pro op d
 
 1. **Koppelen.** UAVcast-Pro vraagt Fleet Manager om een koppelcode. U typt de code in Fleet Manager. Fleet Manager geeft de drone daarna een eigen clientcertificaat.
 2. **Besturingskanaal.** De drone maakt verbinding met de MQTT-broker van Fleet Manager via TLS op poort **8883**, geauthenticeerd met dat certificaat. Telemetrie, heartbeats, opdrachten, terminalsessies en toegang op afstand tot de webinterface van UAVcast-Pro lopen allemaal via deze verbinding. Dit werkt via NAT en mobiele netwerken, omdat de drone altijd naar buiten verbindt.
-3. **Datakanaal (optioneel).** Video en MAVLink naar een grondstation gaan peer-to-peer via het privé-VPN van uw organisatie, een WireGuard-netwerk dat door Fleet Manager wordt beheerd. Zonder VPN toont en bedient Fleet Manager de drone nog steeds, maar routeert het geen streams.
+3. **Grondsoftware (optioneel).** Om de drone ook te vliegen vanuit software op uw eigen computer, verbindt MavCraft via de directe link van de drone, en QGroundControl of Mission Planner via de eigen VPN van de drone. Fleet Manager heeft dit niet nodig om de drone te tonen en te bedienen. Zie [Een grondstation verbinden](./connect-gcs.mdx).
 
 ## Begrippen {/* #concepts */}
 
 | Term | Wat het betekent in Fleet Manager |
 |---|---|
-| **Organisatie** | Uw bedrijf of team. Drones, missies, het VPN-netwerk en leden horen bij één organisatie. Elke gebruiker kan één organisatie bezitten en lid zijn van willekeurig veel andere. |
+| **Organisatie** | Uw bedrijf of team. Drones, missies en leden horen bij één organisatie. Elke gebruiker kan één organisatie bezitten en lid zijn van willekeurig veel andere. |
 | **UAV** | Een drone (of rover, boot of ander voertuig) waarop UAVcast-Pro draait, op elk moment gekoppeld aan één organisatie. Fleet Manager herkent hem aan een apparaat-ID dat UAVcast-Pro afleidt uit het CPU-serienummer van de companion computer en de opstartschijf, zodat hij zijn identiteit behoudt na herstarts en netwerkwijzigingen. |
 | **Koppelen** | Een UAV koppelen aan een organisatie met een koppelcode van 8 cijfers die UAVcast-Pro toont. De code is 5 minuten geldig. |
-| **Grondstation (GCS)** | Een laptop of pc met QGroundControl, Mission Planner of vergelijkbare software, verbonden met het VPN van uw organisatie zodat hij streams kan ontvangen. |
-| **Streamkoppeling** | Een regel die zegt: "stuur de video en telemetrie van deze UAV naar dat grondstation". Elke koppeling krijgt eigen UDP-poorten, zodat één grondstation tegelijk veel drones kan ontvangen. |
+| **Grondstation (GCS)** | Een laptop of pc met MavCraft, QGroundControl, Mission Planner of vergelijkbare software die video en telemetrie van een drone ontvangt. Zie [Een grondstation verbinden](./connect-gcs.mdx). |
+| **Connect ID** | De code die de directe link van een drone identificeert. Plak hem in MavCraft om de drone te vliegen zonder VPN. |
 | **Rollen** | **Owner**, **Admin** of **Viewer**, per organisatie ingesteld. Viewers kunnen meekijken; Admins en de Owner kunnen koppelen, bedienen en configureren. Zie [Rollen en rechten](./team/roles-and-permissions.mdx). |
 | **Licenties en plaatsen** | Elke gekoppelde UAV heeft een actieve UAVcast-Pro-licentie nodig die eigendom is van een lid van de organisatie. Teamleden gebruiken geen plaatsen. Zie [Licenties](./licenses.mdx). |
 | **Status en waarschuwingen** | Waarschuwingen voor online, offline, geen MAVLink en GPS op de kaart en in de vlootlijst, plus systeemmeldingen. Zie [Statusindicatoren en meldingen](./alerts-and-status.mdx). |

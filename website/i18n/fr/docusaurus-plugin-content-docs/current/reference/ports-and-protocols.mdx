@@ -24,7 +24,7 @@ UAVcast-Pro **envoie** la télémétrie et la vidéo à chaque station sol. La s
 Depuis la v6.5.0, le routeur de télémétrie n'écoute plus sur le TCP 5760. Les stations sol se connectent en UDP aux destinations que vous ajoutez.
 :::
 
-**Avec les affectations de flux de Fleet Manager**, le premier drone affecté à une station sol utilise 5600/14550, et chaque drone supplémentaire reçoit son propre bloc de ports : un port vidéo, suivi de la place nécessaire pour la caméra 2 et l'audio, et un port de télémétrie. Lisez les ports indiqués sur chaque affectation.
+Lorsque plusieurs drones diffusent vers une même station sol, donnez à chacun ses propres ports dans UAVcast-Pro : un port vidéo, suivi de la place nécessaire pour la caméra 2 et l'audio, et un port de télémétrie. Le premier drone utilise 5600/14550.
 
 ## Drone : services auxquels vous vous connectez {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Le drone ouvre lui-même ces connexions. Les réseaux qui n'autorisent que le tr
 | `install.uavmatrix.com` | 443 | HTTPS | Installateur et mises à jour |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Appairage avec Fleet Manager |
 | Broker Fleet Manager | **8883** | MQTT sur TLS (certificats client) | État, télémétrie et commandes de Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Serveur de connexion du VPN Fleet Manager |
 | Votre caster NTRIP | 2101 (ou selon le réglage) | TCP, TLS facultatif | Corrections RTCM |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (et 443 en secours) | UDP | Tunnels VPN |
 | Votre fournisseur DNS | 443 | HTTPS | Mises à jour du DNS dynamique |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Ajoutez d'autres ports si vous utilisez d'autres ports de télémétrie ou vidéo, ou plusieurs drones via les affectations de flux de Fleet Manager.
+Ajoutez d'autres ports si vous utilisez d'autres ports de télémétrie ou vidéo, ou plusieurs drones vers une même station sol.

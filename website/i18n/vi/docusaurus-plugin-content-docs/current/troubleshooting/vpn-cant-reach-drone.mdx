@@ -1,7 +1,7 @@
 ---
 title: "VPN đã kết nối nhưng không tới được drone"
 sidebar_label: "VPN không tới được drone"
-description: "VPN Fleet Manager, Tailscale hoặc ZeroTier báo đã kết nối nhưng không ping được drone? Kiểm tra cấp quyền, mạng hoặc tailnet, internet và IP của trạm mặt đất."
+description: "Tailscale hoặc ZeroTier báo đã kết nối nhưng không ping được drone? Kiểm tra cấp quyền, mạng hoặc tailnet, internet và IP của trạm mặt đất."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Cả drone và laptop đều báo đang ở trên VPN, nhưng `ping` tới đị
 
 </Steps>
 
-Trên mạng ZeroTier riêng tư, mọi thiết bị tham gia (drone, laptop, máy tính bảng) phải được cấp quyền một lần trong bộ điều khiển trước khi nhận địa chỉ. (Mạng UAVnet cũng là mạng riêng tư; UAVnet đang được ngừng, nên hãy chuyển sang VPN Fleet Manager.)
+Trên mạng ZeroTier riêng tư, mọi thiết bị tham gia (drone, laptop, máy tính bảng) phải được cấp quyền một lần trong bộ điều khiển trước khi nhận địa chỉ. (Mạng UAVnet cũng là mạng riêng tư; UAVnet đang được ngừng, nên hãy chuyển sang mạng Tailscale hoặc ZeroTier riêng của bạn.)
 
 **Tailscale:** drone hiển thị **Đã kết nối** với **Địa chỉ IPv4** (100.x.y.z) khi đã vào mạng. Nếu báo **Chưa kết nối**, hãy dùng **Đăng nhập web → Tạo URL đăng nhập**, hoặc tab **Khóa xác thực** với khóa lấy từ bảng quản trị Tailscale của bạn.
 
@@ -40,10 +40,9 @@ Cả hai đầu phải cùng mạng ZeroTier hoặc cùng tailnet.
 
 - **ZeroTier**: trên laptop, tham gia cùng Network ID và cấp quyền cho laptop trong bộ điều khiển. Trên Windows, kiểm tra biểu tượng ZeroTier ở khay hệ thống; trên Linux, chạy `sudo zerotier-cli listnetworks`. Trạng thái phải là `OK`.
 - **Tailscale**: một client Tailscale chỉ thuộc một tailnet tại một thời điểm. Trên laptop, chạy `tailscale status`. Drone phải có trong danh sách. Nếu không có, laptop đang đăng nhập vào tài khoản hoặc tailnet khác.
-- **VPN Fleet Manager**: nếu drone đã được ghép nối với Fleet Manager và VPN, nó nằm trong mạng của tổ chức bạn, không phải Tailscale cá nhân. Kết nối laptop bằng lệnh Fleet Manager đưa ra trong mục **Mạng** (`tailscale up --login-server=… --authkey=…`), và chạy lệnh đó **trên laptop, không bao giờ trên drone**. Xem [Kết nối trạm mặt đất](../fleet-manager/connect-gcs.mdx).
 
-:::warning Ghép nối có thể thay VPN của drone
-Khi bạn ghép nối drone trong Fleet Manager với **Thay VPN hiện có bằng mạng Fleet Manager**, drone rời mạng Tailscale hiện tại và tham gia mạng của tổ chức. Các laptop trên tailnet cũ không còn tới được nó nữa.
+:::note Đang điều khiển drone đã ghép nối từ trạm mặt đất?
+Fleet Manager không còn chạy VPN riêng. Để kết nối tới drone đã ghép nối từ MavCraft, QGroundControl hoặc Mission Planner, xem [Kết nối trạm mặt đất với Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Kiểm tra 3: Khóa Tailscale đã hết hạn {/* #check-3 */}
@@ -66,4 +65,4 @@ Nếu `ping <drone-vpn-ip>` chạy được:
 
 [Tải log về](./collect-logs.mdx) với **Trình quản lý VPN** được chọn và gửi tới **support@uavmatrix.com**, kèm kết quả của `zerotier-cli listnetworks` hoặc `tailscale status` từ cả drone và laptop.
 
-Xem thêm: [Cài đặt VPN](../uavcast-pro/connectivity/vpn.mdx) · [Mạng Fleet Manager](../fleet-manager/connect-gcs.mdx)
+Xem thêm: [Cài đặt VPN](../uavcast-pro/connectivity/vpn.mdx) · [Kết nối trạm mặt đất với Fleet Manager](../fleet-manager/connect-gcs.mdx)

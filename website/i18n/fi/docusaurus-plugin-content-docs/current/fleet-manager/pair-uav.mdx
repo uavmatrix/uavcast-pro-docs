@@ -77,7 +77,7 @@ Rivi, joka päättyy tekstiin `succeeded!`, tarkoittaa, että portti on auki. Mi
 
 ## Lähetä video ja telemetria maa-asemalle {#send-video-and-telemetry-to-a-ground-station}
 
-Paritus ei käynnistä striimejä. Jotta voit lentää QGroundControlilla tai Mission Plannerilla, [yhdistä maa-asema](./connect-gcs.mdx) VPN:ään ja lisää [striimikytkentä](./connect-gcs.mdx). Fleet Manager antaa jokaiselle kytkennälle oman porttilohkonsa (video, tila kameralle 2 ja ääni sekä telemetria), joten useampi drone voi striimata samaan maa-asemaan yhtä aikaa. Ensimmäinen drone käyttää oletusportteja 5600 ja 14550. Muiden dronien portit löydät kytkennän sarakkeesta **Portit**.
+Paritus ei käynnistä erillistä yhteyttä, ja Fleet Manager näyttää dronen jo elävällä kartalla telemetrian kanssa ilman lisäasetuksia. Jos haluat lentää sillä omalla tietokoneellasi olevalla maa-ohjelmistolla, katso [Yhdistä maa-asema](./connect-gcs.mdx): MavCraft yhdistää dronen suoran yhteyden kautta, ja QGroundControl tai Mission Planner dronen oman VPN:n kautta.
 
 ## Jos paritus epäonnistuu {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Lisää syitä ja tarkistuksia: [Parituskoodi on virheellinen tai vanhentunut](.
 
 ## Parita sama drone uudelleen {#pairing-the-same-drone-again}
 
-Kun parit dronen uudelleen **samaan** organisaatioon, sen nimi, telemetriahistoria ja striimikytkennät säilyvät, ja vain varmenne uusitaan. Tätä tarvitset, kun olet valinnut UAVcast-Prosta **Katkaise yhteys Fleetiin** tai kun Fleet Manager näyttää **Paritettava uudelleen**. Katso [Parita drone uudelleen](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Kun parit dronen uudelleen **samaan** organisaatioon, sen nimi ja telemetriahistoria säilyvät, ja vain varmenne uusitaan. Tätä tarvitset, kun olet valinnut UAVcast-Prosta **Katkaise yhteys Fleetiin** tai kun Fleet Manager näyttää **Paritettava uudelleen**. Katso [Parita drone uudelleen](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

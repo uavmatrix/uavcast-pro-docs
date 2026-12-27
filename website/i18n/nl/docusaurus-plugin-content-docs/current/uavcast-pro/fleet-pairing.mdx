@@ -24,7 +24,7 @@ Met koppelen verbindt u een drone met UAVcast-Pro met uw organisatie in [UAVmatr
 2. Selecteer **Connect to Fleet Manager**. De drone vraagt Fleet Manager om een code en toont een **Pairing Code** met een aftelling bij **Expires in**, daarna *Waiting for Manager to confirm pairing...*.
 3. Log in op een ander tabblad op [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) en ga naar **Fleet → Connect a drone**.
 4. Voer de code van de drone in en controleer of de apparaatgegevens (hostnaam, architectuur, UAVcast-Pro-versie) overeenkomen met de drone die voor u staat.
-5. Rond de stappen in Fleet Manager af (VPN-keuze en naam).
+5. Rond de stappen in Fleet Manager af en bevestig.
 6. Terug op de drone schakelt de pagina over naar **Fleet Connection** met status **Connected**.
 
 </Steps>
@@ -35,7 +35,7 @@ Met koppelen verbindt u een drone met UAVcast-Pro met uw organisatie in [UAVmatr
 Als de code verloopt voordat u hem invoert, selecteert u opnieuw **Connect to Fleet Manager** voor een nieuwe code.
 :::
 
-De Fleet Manager-kant, inclusief organisaties, VPN en wat u met de drone doet zodra die in de vloot zit, wordt behandeld in [Uw eerste drone toevoegen aan Fleet Manager](../fleet-manager/pair-uav.mdx).
+De Fleet Manager-kant, inclusief organisaties en wat u met de drone doet zodra die in de vloot zit, wordt behandeld in [Uw eerste drone toevoegen aan Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## Na het koppelen {/* #after-pairing */}
 
@@ -49,9 +49,9 @@ De kaart **Fleet Connection** toont:
 | **Manager URL** | De Fleet Manager-instantie waarmee de drone is gekoppeld. |
 | **Last Connected** | Wanneer de drone voor het laatst contact had met Fleet Manager. |
 
-Wat Fleet Manager van de drone ontvangt: live telemetrie (positie, batterij, GPS, vluchtstatus), de UAVcast-Pro-systeemstatus en het op afstand beheren van diensten. Bestemmingen voor grondstations die Fleet Manager via streamkoppelingen aanmaakt, verschijnen op [Grondcontrolestations](./ground-stations/index.mdx) met een wolkicoon.
+Wat Fleet Manager van de drone ontvangt: live telemetrie (positie, batterij, GPS, vluchtstatus), de UAVcast-Pro-systeemstatus en het op afstand beheren van diensten. Dit alles gaat via de eigen versleutelde verbinding van de drone naar Fleet Manager, zonder VPN.
 
-Om de drone later aan het VPN van uw organisatie toe te voegen, gebruikt u het tabblad **Fleet Manager** op [Virtueel Privénetwerk](./connectivity/vpn.mdx).
+Om de drone vanaf een grondstation te vliegen, zoals MavCraft, QGroundControl of Mission Planner, zie [Een grondstation verbinden met Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Koppeling verbreken {/* #unpair */}
 

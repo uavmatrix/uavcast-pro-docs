@@ -1,6 +1,6 @@
 ---
-title: "4G üzerinden VPN ile drone'unuza ulaşın: Fleet Manager, Tailscale, ZeroTier"
-description: "Drone'unuzu ve yer kontrol istasyonunuzu Fleet Manager VPN'i veya kendi Tailscale ya da ZeroTier ağınızla tek bir özel ağa alın; böylece telemetri ve video 4G/LTE üzerinden çalışır."
+title: "4G üzerinden VPN ile drone'unuza ulaşın: Tailscale veya ZeroTier"
+description: "Drone'unuzu ve yer kontrol istasyonunuzu kendi Tailscale veya ZeroTier ağınızla tek bir özel ağa alın; böylece telemetri ve video 4G/LTE üzerinden çalışır."
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
@@ -9,43 +9,32 @@ sidebar_label: "VPN"
 
 4G/LTE üzerinde drone'unuz, yer kontrol istasyonunuzun ulaşamayacağı bir adresi mobil operatörden alır. VPN bu sorunu çözer: drone ve yer kontrol istasyonu aynı özel ağa katılır ve nerede olurlarsa olsunlar, hangi ağı kullanırlarsa kullansınlar bu ağda sabit adresler alır. Kenar çubuğunda **Sanal Özel Ağ** bölümünü açın.
 
-En hızlı yol, UAVcast-Pro lisansınıza dahil olan **Fleet Manager VPN**'dir. Zaten kendi Tailscale tailnet'inizi veya ZeroTier ağınızı çalıştırıyorsanız UAVcast-Pro bu ağa katılabilir.
+UAVcast-Pro drone'u kendi **Tailscale** tailnet'inize veya **ZeroTier** ağınıza katabilir. Zaten kullandığınızı veya ekibiniz için kurulumu en kolay olanı seçin.
 
-<Screenshot id="uavcast-pro/private-network" alt="VPN etkin, Tailscale seçili, Fleet Manager sekmesinin açık olduğu ve VPN Bilgileri alanında Bağlı Değil yazan Sanal Özel Ağ sayfası" caption="Henüz eşleştirilmemiş veya giriş yapılmamış bir drone'da Tailscale seçiliyken Sanal Özel Ağ." />
+<Screenshot id="uavcast-pro/private-network" alt="VPN etkin, Tailscale seçili ve VPN Bilgileri alanında Bağlı Değil yazan Sanal Özel Ağ sayfası" caption="Henüz giriş yapılmamış bir drone'da Tailscale seçiliyken Sanal Özel Ağ." />
+
+:::note Fleet Manager artık kendi VPN'ini çalıştırmıyor
+Fleet Manager drone'larınızı canlı haritada gösterir ve onları her drone'un kendi şifreli bağlantısı üzerinden kontrol eder; kurulacak bir VPN yoktur. Bu sayfadaki VPN yalnızca telemetri ve videoyu QGroundControl veya Mission Planner gibi bir yer kontrol istasyonuna doğrudan göndermek içindir. Eşleştirilmiş bir drone'u bir yer kontrol istasyonundan uçurmak için bkz. [Yer kontrol istasyonunu Fleet Manager'a bağlayın](../../fleet-manager/connect-gcs.mdx).
+:::
 
 ## Hangisini kullanmalıyım? {/* #which-one-should-i-use */}
 
-| | Fleet Manager VPN | Tailscale | ZeroTier |
-|---|---|---|---|
-| Hesap | Fleet Manager organizasyonunuz (lisansınıza dahil) | Kendi Tailscale hesabınız | Kendi ZeroTier ağınız (kendi yönettiğiniz) |
-| Drone'da kurulum | Eşleştirme sırasında veya sonrasında tek tıklama | Tarayıcı bağlantısıyla giriş yapın veya bir kimlik doğrulama anahtarı kullanın | Bir ağ kimliği yapıştırın |
-| Yer kontrol istasyonları | Fleet Manager'ın **Network** sayfasından katılır; akışlar akış bağlamalarıyla ayarlanır | Tailnet'inize katılın | Ağınıza katılın |
-| En uygun | Çoğu operatör ve her filo | Zaten Tailscale kullanan ekipler | Zaten ZeroTier kullanan ekipler |
+| | Tailscale | ZeroTier |
+|---|---|---|
+| Hesap | Kendi Tailscale hesabınız | Kendi ZeroTier ağınız (kendi yönettiğiniz) |
+| Drone'da kurulum | Tarayıcı bağlantısıyla giriş yapın veya bir kimlik doğrulama anahtarı kullanın | Bir ağ kimliği yapıştırın |
+| Yer kontrol istasyonları | Tailnet'inize katılın | Ağınıza katılın |
+| En uygun | Zaten Tailscale kullanan ekipler | Zaten ZeroTier kullanan ekipler |
 
 Bu sayfa üzerinden bir drone aynı anda yalnızca bir VPN'e bağlı olabilir.
 
 :::note UAVnet kullanımdan kaldırılıyor
-UAVmatrix'in barındırdığı ZeroTier denetleyicisi olan UAVnet (uavnet.uavmatrix.com), Fleet Manager lehine kullanımdan kaldırılıyor. Drone'larınız bir UAVnet ağı kullanıyorsa onları Fleet Manager VPN'e taşıyın. Bu sayfadaki **UAVNet Denetleyicisini Aç** düğmesi UAVnet'i açar.
+UAVmatrix'in barındırdığı ZeroTier denetleyicisi olan UAVnet (uavnet.uavmatrix.com) kullanımdan kaldırılıyor. Drone'larınız bir UAVnet ağı kullanıyorsa onları kendi Tailscale veya ZeroTier ağınıza taşıyın. Bu sayfadaki **UAVNet Denetleyicisini Aç** düğmesi UAVnet'i açar.
 :::
-
-## Fleet Manager VPN {/* #fleet-manager-vpn */}
-
-Fleet Manager VPN, Fleet Manager tarafından Tailscale istemcisi üzerinde çalıştırılan organizasyonunuzun özel ağıdır. Tailscale hesabınız olması gerekmez.
-
-<Steps>
-
-1. Fleet Manager'da **Network** sayfasını açın ve henüz etkin değilse **Enable VPN Network** seçeneğini seçin. Bkz. [Ağ ve VPN](../../fleet-manager/connect-gcs.mdx).
-2. [Drone'u eşleştirin](../fleet-pairing.mdx) ve eşleştirme sihirbazında **Enable VPN for this UAV** seçeneğini işaretli bırakın. Zaten eşleştirilmiş bir drone, bu sayfadaki **Fleet Manager** sekmesinden (aşağıya bakın) veya Fleet Manager'ın **Network** sayfasındaki **Push to Drone** seçeneğiyle ağa katılır.
-3. Her yer kontrol istasyonunu Fleet Manager'ın **Network** sayfasından ağa ekleyin: [Yer kontrol istasyonunu bağlayın](../../fleet-manager/connect-gcs.mdx).
-4. Akışları bir [akış bağlaması](../../fleet-manager/connect-gcs.mdx) ile bu ağa gönderin. Fleet Manager, hedefi sizin yerinize drone'un [Yer Kontrol İstasyonları](../ground-stations/index.mdx) sayfasına ekler.
-
-</Steps>
-
-4G üzerinden adım adım uçuş kurulumu için bkz. [4G üzerinden görüş ötesi uçuş](../../guides/bvlos-4g.mdx).
 
 ## Tailscale {/* #tailscale */}
 
-Bunu kendi tailnet'iniz için veya zaten eşleştirilmiş bir drone'da Fleet Manager VPN için kullanın. UAVcast-Pro Tailscale'i kurar. Drone'un nasıl giriş yapacağını üç sekmeden birinde seçin.
+UAVcast-Pro Tailscale'i kurar. Drone'un nasıl giriş yapacağını iki sekmeden birinde seçin.
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="Web Girişi" default>
@@ -73,22 +62,11 @@ Bunu kendi tailnet'iniz için veya zaten eşleştirilmiş bir drone'da Fleet Man
 Tarayıcınızın yanınızda olmadığı drone'lar için veya birçok drone'u aynı şekilde kurmak için bunu kullanın.
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-Drone [Fleet Manager ile eşleştirilmişse](../fleet-pairing.mdx) ve organizasyonunuzda VPN etkinse **Connect to Fleet Manager VPN** seçeneğini seçin. Bağlantı 30 saniyeye kadar sürebilir. Ardından durum **Fleet Manager'a Bağlı** olarak görünür.
-
-Henüz eşleştirilmediyse sekmede **Not Paired with Fleet Manager** yazar ve **Go to Fleet Manager Pairing** bağlantısı gösterilir.
-
-</TabItem>
 </Tabs>
 
 Yer kontrol istasyonuna Tailscale'i kurun, aynı tailnet'e giriş yapın ve Yer Kontrol İstasyonları sayfasında hedef olarak onun Tailscale IP adresini (`100.x.y.z`) kullanın.
 
 Bağlıyken **Arayüz Kapalı** Tailscale arayüzünü oturumu kapatmadan kapatır, **Arayüz Açık** onu yeniden açar, **Çıkış Yap** ise cihazı tailnet'ten çıkarır.
-
-:::warning Fleet Manager VPN, kendi Tailscale girişinizin yerini alır
-Fleet Manager VPN, Fleet Manager'ın kendi giriş sunucusuyla Tailscale üzerinde çalışır. Bu ağa bağlanmak drone'u kendi tailnet'inizden çıkarır. SSH oturumunuz bu tailnet üzerinden çalışıyorsa bağlantı kopar. Bu işlemi yerel ağdan yapın.
-:::
 
 ## ZeroTier {/* #zerotier */}
 

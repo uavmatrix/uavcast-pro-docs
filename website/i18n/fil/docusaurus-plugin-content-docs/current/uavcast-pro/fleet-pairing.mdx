@@ -24,7 +24,7 @@ Ikinokonekta ng pairing ang drone na may UAVcast-Pro sa organisasyon mo sa [UAVm
 2. Piliin ang **Ikonekta sa Fleet Manager**. Hihingi ang drone ng code sa Fleet Manager at ipapakita ang **Pairing Code** na may countdown na **Mag-e-expire sa**, saka *Naghihintay na kumpirmahin ng Manager ang pagpares...*.
 3. Sa ibang tab, mag-sign in sa [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) at pumunta sa **Fleet → I-pair ang device**.
 4. Ilagay ang code mula sa drone, at tingnan kung tugma ang mga detalye ng device (hostname, architecture, bersyon ng UAVcast-Pro) sa drone na nasa harap mo.
-5. Tapusin ang mga hakbang sa Fleet Manager, gaya ng pagpili ng VPN at pangalan.
+5. Tapusin ang mga hakbang sa Fleet Manager at kumpirmahin.
 6. Bumalik sa drone. Lilipat ang page sa **Koneksyon sa Fleet** na may status na **Konektado**.
 
 </Steps>
@@ -35,7 +35,7 @@ Ikinokonekta ng pairing ang drone na may UAVcast-Pro sa organisasyon mo sa [UAVm
 Kung mag-expire ito bago mo ilagay, piliin ulit ang **Ikonekta sa Fleet Manager** para sa bagong code.
 :::
 
-Tinalakay sa [Idagdag ang unang drone mo sa Fleet Manager](../fleet-manager/pair-uav.mdx) ang panig ng Fleet Manager, kasama ang mga organisasyon, VPN, at kung ano ang gagawin sa drone kapag nasa fleet na ito.
+Tinalakay sa [Idagdag ang unang drone mo sa Fleet Manager](../fleet-manager/pair-uav.mdx) ang panig ng Fleet Manager, kasama ang mga organisasyon at kung ano ang gagawin sa drone kapag nasa fleet na ito.
 
 ## Pagkatapos ng pairing {#after-pairing}
 
@@ -49,9 +49,9 @@ Ipinapakita ng card na **Koneksyon sa Fleet** ang:
 | **URL ng Manager** | Ang instance ng Fleet Manager na naka-pair sa drone. |
 | **Huling Nakakonekta** | Kailan huling nakarating ang drone sa Fleet Manager. |
 
-Kinukuha ng Fleet Manager mula sa drone ang live telemetry (posisyon, baterya, GPS, flight state), status ng sistema ng UAVcast-Pro, at remote na kontrol sa service. Lalabas ang mga destination ng ground station na ginawa ng Fleet Manager sa pamamagitan ng stream binding sa [Ground Control Stations](./ground-stations/index.mdx) na may cloud icon.
+Kinukuha ng Fleet Manager mula sa drone ang live telemetry (posisyon, baterya, GPS, flight state), status ng sistema ng UAVcast-Pro, at remote na kontrol sa service. Lahat ng ito ay dumadaan sa sarili nitong naka-encrypt na koneksyon ng drone papunta sa Fleet Manager, nang walang VPN.
 
-Kung gusto mong isali ang drone sa VPN ng organisasyon mo sa susunod, gamitin ang tab na **Fleet Manager** sa [Virtual Private Network](./connectivity/vpn.mdx).
+Para lumipad ang naka-pair na drone mula sa ground station gaya ng MavCraft, QGroundControl o Mission Planner, tingnan ang [Ikonekta ang ground station sa Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## I-unpair {#unpair}
 

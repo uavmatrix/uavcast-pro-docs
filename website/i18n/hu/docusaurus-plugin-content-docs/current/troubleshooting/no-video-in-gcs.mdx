@@ -58,10 +58,10 @@ Az UAVcast-Pro csak azokra a célokra küld videót, ahol a videó be van kapcso
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Videóport 5600, és a Videó engedélyezése kapcsoló bekapcsolva" caption="Földi állomások: egy cél, amelynél a Videó engedélyezése be van kapcsolva, a Videóport pedig 5600." />
 
 :::warning Repülés 4G-n? Használja a VPN-címet
-Mobilhálózati kapcsolaton a drón nem éri el a laptop helyi címét (például `192.168.1.20`). Használja azt a címet, amelyet a laptop a VPN-en kap (Fleet Manager VPN, Tailscale vagy ZeroTier). Windowson futtassa az `ipconfig` parancsot, és keresse a Tailscale vagy a ZeroTier adaptert.
+Mobilhálózati kapcsolaton a drón nem éri el a laptop helyi címét (például `192.168.1.20`). Használja azt a címet, amelyet a laptop a VPN-en kap (a saját Tailscale- vagy ZeroTier-hálózat). Windowson futtassa az `ipconfig` parancsot, és keresse a Tailscale vagy a ZeroTier adaptert.
 :::
 
-A Fleet Managert használja? A célok automatikusan létrejönnek, amikor adatfolyam-kötést ad hozzá, és az ugyanazon a földi állomáson lévő minden további drón saját portokat kap. Az 5600 helyett a kötésen látható videóportot ellenőrizze. Lásd: [Adatfolyam-kötések](../fleet-manager/connect-gcs.mdx).
+Párosított drónt repül földi állomásról? Lásd: [Földi állomás csatlakoztatása a Fleet Managerhez](../fleet-manager/connect-gcs.mdx).
 
 ## 3. ellenőrzés: Engedélyezze az UDP 5600-as portot a tűzfalon {/* #check-3 */}
 

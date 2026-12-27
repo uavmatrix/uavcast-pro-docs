@@ -24,7 +24,7 @@ UAVcast-Pro는 텔레메트리와 영상을 각 지상국으로 **보냅니다**
 v6.5.0부터 텔레메트리 라우터는 TCP 5760을 듣지 않습니다. 지상국은 추가한 대상으로 UDP를 통해 연결합니다.
 :::
 
-**Fleet Manager 스트림 바인딩을 쓰면**, 지상국에 처음 바인딩된 드론은 5600/14550을 사용합니다. 추가로 바인딩된 드론마다 자체 포트 묶음을 받으며, 영상 포트 뒤에는 카메라 2와 오디오를 위한 자리가 있고 텔레메트리 포트도 하나 있습니다. 각 바인딩의 포트를 확인하세요.
+한 지상국으로 드론 여러 대가 스트리밍한다면, UAVcast-Pro에서 드론마다 자체 포트를 지정하세요. 영상 포트 뒤에는 카메라 2와 오디오를 위한 자리가, 그리고 텔레메트리 포트가 하나 있어야 합니다. 첫 번째 드론은 5600/14550을 사용합니다.
 
 ## 드론: 연결할 서비스 {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ VPN을 통할 때는 이 포트들이 드론의 VPN 주소에서 접근 가능�
 | `install.uavmatrix.com` | 443 | HTTPS | 설치 프로그램과 업데이트 |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Fleet Manager 페어링 |
 | Fleet Manager 브로커 | **8883** | TLS를 쓰는 MQTT (클라이언트 인증서) | Fleet Manager 상태, 텔레메트리, 명령 |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Fleet Manager VPN 로그인 서버 |
 | 사용하는 NTRIP 캐스터 | 2101 (또는 설정한 값) | TCP, 선택적 TLS | RTCM 보정 데이터 |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (및 443 대체 포트) | UDP | VPN 터널 |
 | 사용하는 DNS 제공업체 | 443 | HTTPS | 동적 DNS 업데이트 |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-다른 텔레메트리나 영상 포트를 쓰거나, Fleet Manager 스트림 바인딩으로 여러 드론을 쓴다면 포트를 더 추가하세요.
+다른 텔레메트리나 영상 포트를 쓰거나, 한 지상국으로 여러 드론을 쓴다면 포트를 더 추가하세요.

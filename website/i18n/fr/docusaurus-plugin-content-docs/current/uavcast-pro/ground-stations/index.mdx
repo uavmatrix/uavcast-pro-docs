@@ -34,7 +34,7 @@ Malgré le libellé **IP ou hôte de destination**, UAVcast-Pro n’accepte qu�
 | Emplacement de la station au sol | À utiliser |
 |---|---|
 | Même réseau Wi-Fi ou Ethernet que le drone | L’adresse LAN de la station au sol, par exemple `192.168.1.20`. |
-| N’importe où, en 4G/LTE | L’adresse **VPN** de la station au sol (ZeroTier, Tailscale ou Fleet Manager). Voir [VPN](../connectivity/vpn.mdx). |
+| N’importe où, en 4G/LTE | L’adresse **VPN** de la station au sol (votre propre réseau ZeroTier ou Tailscale). Voir [VPN](../connectivity/vpn.mdx). |
 | Plusieurs ordinateurs | Une destination par ordinateur. |
 
 ## Réglages de destination {#destination-settings}
@@ -86,9 +86,9 @@ Ajoutez une destination par ordinateur. Si deux stations au sol tournent sur le 
 
 Utilisez **Lecture seule** pour les observateurs, les opérateurs de charge utile ou un second écran : ils voient tout, mais ne peuvent pas commander le véhicule.
 
-## Destinations venues de Fleet Manager {#destinations-from-fleet-manager}
+## Approuver une liaison directe depuis Fleet Manager {#destinations-from-fleet-manager}
 
-Lorsque le drone est associé à Fleet Manager et que vous créez là-bas une liaison de flux, Fleet Manager ajoute la destination pour vous. Ces cartes affichent une icône de nuage (*Géré par Fleet Manager*). Modifiez-les dans Fleet Manager plutôt qu’ici. Voir [Associer à Fleet Manager](../fleet-pairing.mdx).
+Lorsque le drone est associé à Fleet Manager, vous pouvez laisser une station sol MavCraft l’atteindre par la liaison directe du drone. Une demande en attente apparaît sur cette page sous **Liaison directe** : sélectionnez **Autoriser** et confirmez le code à 6 chiffres pour l’approuver. Voir [Connecter une station sol à Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Vérifier que les données circulent {#check-that-data-is-flowing}
 

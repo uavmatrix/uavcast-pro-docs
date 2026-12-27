@@ -77,7 +77,7 @@ Una línea que termine en `succeeded!` significa que el puerto está abierto. Cu
 
 ## Envía video y telemetría a una estación de control {/* #send-video-and-telemetry-to-a-ground-station */}
 
-El emparejamiento no inicia ningún stream. Para volar desde QGroundControl o Mission Planner, [conecta una estación de control](./connect-gcs.mdx) a la VPN y agrega una [vinculación de stream](./connect-gcs.mdx). Fleet Manager asigna a cada vinculación su propio bloque de puertos (video, espacio para la cámara 2 y audio, y telemetría), para que varios drones puedan transmitir a una misma estación de control a la vez. El primer dron usa los valores predeterminados, 5600 y 14550; lee los de los demás en la columna **Ports** de la vinculación.
+El emparejamiento no inicia ningún stream, y Fleet Manager ya muestra el dron en el mapa en vivo, con telemetría y sin configuración adicional. Para volarlo desde un software de control en tierra independiente en tu computadora, consulta [Conectar una estación de control en tierra](./connect-gcs.mdx): MavCraft se conecta por el enlace directo del dron, y QGroundControl o Mission Planner por la VPN propia del dron.
 
 ## Si el emparejamiento falla {/* #if-pairing-fails */}
 
@@ -95,4 +95,4 @@ Más causas y verificaciones: [Código de emparejamiento inválido o vencido](..
 
 ## Volver a emparejar el mismo dron {/* #pairing-the-same-drone-again */}
 
-Volver a emparejar un dron en la **misma** organización conserva su nombre, su historial de telemetría y sus vinculaciones de stream, y solo renueva su certificado. Lo necesitas después de seleccionar **Disconnect from Fleet** en UAVcast-Pro, o cuando Fleet Manager muestra **Re-pair required**. Consulta [Volver a emparejar un dron](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Volver a emparejar un dron en la **misma** organización conserva su nombre y su historial de telemetría, y solo renueva su certificado. Lo necesitas después de seleccionar **Disconnect from Fleet** en UAVcast-Pro, o cuando Fleet Manager muestra **Re-pair required**. Consulta [Volver a emparejar un dron](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

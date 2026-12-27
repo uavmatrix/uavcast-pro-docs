@@ -1,7 +1,7 @@
 ---
 title: "VPN je povezan, ali dron nije dostupan"
 sidebar_label: "VPN ne dopire do drona"
-description: "VPN aplikacije Fleet Manager, Tailscale ili ZeroTier kaže da je povezan, ali ne možete da pingujete dron? Proverite ovlašćenje, mrežu ili tailnet, internet i IP adresu GCS-a."
+description: "Tailscale ili ZeroTier kaže da je povezan, ali ne možete da pingujete dron? Proverite ovlašćenje, mrežu ili tailnet, internet i IP adresu GCS-a."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ I dron i vaš laptop javljaju da su na VPN-u, ali `ping` do VPN adrese drona ist
 
 </Steps>
 
-Na privatnoj ZeroTier mreži svaki uređaj koji se pridruži (dron, laptop, tablet) mora jednom da se ovlasti u kontroleru pre nego što dobije adresu. (Mreže UAVnet su takođe privatne. UAVnet se gasi, pa pređite na VPN aplikacije Fleet Manager.)
+Na privatnoj ZeroTier mreži svaki uređaj koji se pridruži (dron, laptop, tablet) mora jednom da se ovlasti u kontroleru pre nego što dobije adresu. (Mreže UAVnet su takođe privatne. UAVnet se gasi, pa pređite na sopstvenu Tailscale ili ZeroTier mrežu.)
 
 **Tailscale:** dron prikazuje **Povezano** sa **IPv4 adresom** (100.x.y.z) kad je u mreži. Ako piše **Nije povezano**, koristite **Prijava preko veba → Napravi URL za prijavu**, ili karticu **Auth ključ** sa ključem iz Tailscale admin konzole.
 
@@ -40,10 +40,8 @@ Obe strane moraju da budu na istoj ZeroTier mreži ili istom tailnet-u.
 
 - **ZeroTier**: na laptopu se pridružite istom ID-ju mreže i ovlastite laptop i u svom kontroleru. Na Windows-u proverite ikonicu ZeroTier u traci; na Linux-u pokrenite `sudo zerotier-cli listnetworks`. Stanje mora biti `OK`.
 - **Tailscale**: Tailscale klijent je u jednom tailnet-u u isto vreme. Na laptopu pokrenite `tailscale status`. Dron mora biti na listi. Ako nije, laptop je prijavljen na drugi nalog ili tailnet.
-- **VPN aplikacije Fleet Manager**: ako je dron uparen sa Fleet Manager-om i VPN-om, on je u mreži vaše organizacije, a ne u vašem ličnom Tailscale-u. Povežite laptop komandom koju Fleet Manager navodi pod **Mreža** (`tailscale up --login-server=… --authkey=…`) i pokrenite je **na laptopu, nikad na dronu**. Pogledajte [Povezivanje zemaljske stanice](../fleet-manager/connect-gcs.mdx).
-
-:::warning Uparivanje može da zameni VPN drona
-Kad uparite dron u aplikaciji Fleet Manager sa opcijom **Zameni postojeći VPN mrežom Fleet Manager-a**, dron napušta svoj trenutni Tailscale tailnet i pridružuje se mreži organizacije. Laptopovi na starom tailnet-u više ne mogu da mu pristupe.
+:::note Letite upareni dron iz zemaljske stanice?
+Fleet Manager više ne vodi sopstveni VPN. Da biste upareni dron dosegli iz MavCraft-a, QGroundControl-a ili Mission Planner-a, pogledajte [Povežite zemaljsku stanicu sa Fleet Manager-om](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Provera 3: Istekao Tailscale ključ {/* #check-3 */}
@@ -66,4 +64,4 @@ Ako `ping <drone-vpn-ip>` radi:
 
 [Preuzmite zapise](./collect-logs.mdx) sa izabranim **VPN menadžer** i pošaljite ih na **support@uavmatrix.com**, zajedno sa ispisom komandi `zerotier-cli listnetworks` ili `tailscale status` sa drona i sa laptopa.
 
-Srodno: [VPN podešavanja](../uavcast-pro/connectivity/vpn.mdx) · [Mreža aplikacije Fleet Manager](../fleet-manager/connect-gcs.mdx)
+Srodno: [VPN podešavanja](../uavcast-pro/connectivity/vpn.mdx) · [Povežite zemaljsku stanicu sa Fleet Manager-om](../fleet-manager/connect-gcs.mdx)

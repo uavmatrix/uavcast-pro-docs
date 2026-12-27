@@ -1,13 +1,15 @@
 ---
-title: "Fleet Manager VPN ile 4G üzerinden görüş mesafesi ötesinde uçuş"
+title: "4G üzerinden görüş mesafesi ötesinde uçuş"
 sidebar_label: 4G üzerinden görüş mesafesi ötesinde uçuş
-description: "UAVcast-Pro, hücresel modem ve Fleet Manager VPN ile drone'unuzu 4G/LTE üzerinden uçurun; telemetri ve canlı video QGroundControl veya Mission Planner'da görünür."
+description: "UAVcast-Pro, hücresel modem ve kendi Tailscale veya ZeroTier VPN'inizle drone'unuzu 4G/LTE üzerinden uçurun; telemetri ve canlı video QGroundControl veya Mission Planner'da görünür."
 sidebar_position: 2
 ---
 
 # 4G üzerinden görüş mesafesi ötesinde uçuş {/* #fly-beyond-visual-range-over-4g */}
 
-Bu kılavuz bir drone'u tezgâh başındaki hazırlıktan hücresel ağ üzerinden yapılan bir uçuşa kadar götürür: iki uçta da kapsama alanı olduğu sürece telemetri ve canlı video QGroundControl veya Mission Planner'da görüntülenir. [Fleet Manager](../fleet-manager/index.mdx) ile gelen VPN kullanılır; bu VPN UAVcast-Pro lisansınıza dahildir. Böylece iki tarafın da genel IP adresine veya port yönlendirmeye ihtiyacı olmaz.
+Bu kılavuz bir drone'u tezgâh başındaki hazırlıktan hücresel ağ üzerinden yapılan bir uçuşa kadar götürür: iki uçta da kapsama alanı olduğu sürece telemetri ve canlı video QGroundControl veya Mission Planner'da görüntülenir. 4G üzerinde drone'un dizüstü bilgisayarınızın erişebileceği bir adresi yoktur; bu nedenle drone ile dizüstü bilgisayar aynı VPN'e katılır — kendi Tailscale tailnet'iniz veya ZeroTier ağınız. Böylece iki tarafın da genel IP adresine veya port yönlendirmeye ihtiyacı olmaz.
+
+[Fleet Manager](../fleet-manager/index.mdx) drone'u VPN olmadan zaten gösterir ve kontrol eder; bu kılavuz, üstüne kendi yer kontrol istasyonunuzu da eklemek istediğinizde işinize yarar.
 
 **Süre:** yaklaşık bir saat. **Gerekenler:**
 
@@ -15,8 +17,8 @@ Bu kılavuz bir drone'u tezgâh başındaki hazırlıktan hücresel ağ üzerind
 - Bir MAVLink uçuş kontrolcüsü (ArduPilot veya PX4), bir USB veri kablosu ya da TELEM bağlantısı.
 - Bir USB 4G/LTE modem ve bir veri SIM kartı. Sorun yaşamamak için önce SIM PIN kodunu bir telefonda devre dışı bırakın.
 - Video istiyorsanız bir kamera.
-- QGroundControl veya Mission Planner yüklü bir dizüstü bilgisayar ve [Tailscale istemcisi](https://tailscale.com/download).
-- Owner veya Admin olduğunuz bir [Fleet Manager organizasyonu](../fleet-manager/set-up-organization.mdx).
+- QGroundControl veya Mission Planner yüklü bir dizüstü bilgisayar ve [Tailscale istemcisi](https://tailscale.com/download) veya ZeroTier.
+- Kendi Tailscale tailnet'iniz veya ZeroTier ağınız; bu hesaba giriş yapabiliyor ve cihaz ekleyebiliyor olmanız gerekir.
 
 :::warning Görüş mesafesi dışı uçuş kuralları
 Görüş hattının dışında uçuş (BVLOS) çoğu ülkede yetki gerektirir. UAVcast-Pro size bağlantıyı sağlar; operasyonel onay, risk değerlendirmesi ve güvenlik önlemleri ise sizin sorumluluğunuzdadır.
@@ -27,15 +29,11 @@ Görüş hattının dışında uçuş (BVLOS) çoğu ülkede yetki gerektirir. U
 ```text
 Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
                                     │                               │
-                                    └──── Fleet Manager VPN ────────┘
-                  telemetry and video on the ports of the stream binding
+                                    └──── your VPN (Tailscale/ZeroTier) ────┘
+                           telemetry and video to the laptop's VPN address
 ```
 
 Drone, MAVLink ve H.264 videoyu dizüstü bilgisayarınızın VPN adresine gönderir. VPN, dizüstü bilgisayara 4G üzerinden, ikisi de aynı yerel ağdaymış gibi erişilebilir olmasını sağlar.
-
-:::tip Kendi VPN'inizi mi kullanmak istiyorsunuz?
-Fleet Manager yerine kendi ZeroTier ağınızı veya Tailscale tailnet'inizi kullanabilirsiniz: [VPN](../uavcast-pro/connectivity/vpn.mdx) ve [Tailscale ile uzaktan erişim](./remote-access-tailscale.mdx) sayfalarına bakın. Aşağıdaki 1, 2 ve 7 ila 9. adımlar aynı kalır.
-:::
 
 ## 1. Uçuş kontrolcüsünü bağlayın {/* #1-connect-the-flight-controller */}
 
@@ -61,48 +59,40 @@ Fleet Manager yerine kendi ZeroTier ağınızı veya Tailscale tailnet'inizi kul
 
 Ayrıntılar: [Hücresel modem](../uavcast-pro/connectivity/cellular-modem.mdx). Modem bağlanıyor ama hiçbir şey yüklenmiyorsa: [Modem bağlı, internet yok](../troubleshooting/modem-no-internet.mdx).
 
-## 3. Fleet Manager'da VPN'i açın {/* #3-turn-on-the-vpn-in-fleet-manager */}
-
-Fleet Manager'da **Network** bölümünü açın. **Enable VPN Network** görünüyorsa onu seçin. Bu işlem organizasyonunuzun özel ağını oluşturur. Bkz. [Ağ ve VPN](../fleet-manager/connect-gcs.mdx).
-
-## 4. Drone'u eşleştirin ve VPN'e ekleyin {/* #4-pair-the-drone-and-put-it-on-the-vpn */}
+## 3. Drone'u bir VPN'e alın {/* #3-turn-on-the-vpn-in-fleet-manager */}
 
 <Steps>
 
-1. UAVcast-Pro'da **Yönetim → Fleet Management** bölümüne gidin ve **Connect to Fleet Manager** seçeneğini seçin. 8 haneli kodu not edin.
-2. Fleet Manager'da **Fleet → Connect a drone** bölümüne gidin, kodu girin ve cihazı onaylayın.
-3. **VPN Connection** adımında **Enable VPN for this UAV** seçeneğini işaretli bırakın ve **Complete Pairing** seçin.
-4. Drone, **UAV** türü ve bir `100.x.y.z` adresiyle **Network → Connected Devices** altında görünür.
+1. UAVcast-Pro'da **VPN** ayarlarını açın ve **VPN'i Etkinleştir** seçeneğini **Evet** yapın.
+2. **Tailscale** veya **ZeroTier** seçin ve drone'u giriş yaptırın: Tailscale için **Web Login → Giriş URL'si Oluştur** seçeneğini kullanın ya da bir **Doğrulama Anahtarı** girin; ZeroTier için **Ağ Kimliği** alanına ağ kimliğinizi yazın ve drone'u ZeroTier denetleyicinizde yetkilendirin.
+3. **VPN Bilgileri** alanında **Bağlı** durumunu ve bir `100.x.y.z` (Tailscale) veya `10.x` (ZeroTier) adresinin göründüğünü bekleyin.
 
 </Steps>
 
-Tam anlatım: [Fleet Manager'a ilk drone'unuzu ekleyin](../fleet-manager/pair-uav.mdx).
+Ayrıntılar: [4G üzerinden VPN ile drone'unuza ulaşın](../uavcast-pro/connectivity/vpn.mdx) ve [Tailscale ile uzaktan erişim](./remote-access-tailscale.mdx).
 
-## 5. Dizüstü bilgisayarı VPN'e ekleyin {/* #5-put-the-laptop-on-the-vpn */}
+## 4. Dizüstü bilgisayarı aynı VPN'e alın {/* #5-put-the-laptop-on-the-vpn */}
 
 <Steps>
 
-1. Dizüstü bilgisayara Tailscale'i kurun. Tailscale hesabına ihtiyacınız yoktur: Fleet Manager kendi VPN sunucusunu çalıştırır.
-2. Fleet Manager'da **Network → Devices** bölümünde, **Connect a Device** altındaki **GCS Connection Command** komutunu kopyalayın ve dizüstü bilgisayarda yönetici olarak çalıştırın (macOS ve Linux'ta `sudo`).
-3. Dizüstü bilgisayar **Connected Devices** listesinde görünür. **Type** sütununda **Configure** seçin, **Ground Control Station (GCS)** seçeneğini belirleyin ve **Complete Setup** seçin.
-4. Test edin: dizüstü bilgisayardan `ping <drone VPN IP>` komutunu çalıştırın. Artık drone'un web arayüzünü `http://<drone VPN IP>/` adresinde açabilirsiniz.
+1. Dizüstü bilgisayara Tailscale veya ZeroTier istemcisini kurun ve drone ile aynı tailnet'e veya ağa katılın.
+2. VPN adresini not edin: `tailscale ip` komutuyla (ya da Tailscale uygulamasından) veya ZeroTier bağdaştırıcısının adresi.
+3. Test edin: dizüstü bilgisayardan `ping <drone VPN IP>` komutunu çalıştırın. Artık drone'un web arayüzünü `http://<drone VPN IP>/` adresinde açabilirsiniz.
 
 </Steps>
 
-Ayrıntılar ve ekran görüntüleri: [Bir yer kontrol istasyonu bağlama](../fleet-manager/connect-gcs.mdx).
-
-## 6. Telemetri ve videoyu dizüstü bilgisayara gönderin {/* #6-send-telemetry-and-video-to-the-laptop */}
+## 5. Telemetri ve videoyu dizüstü bilgisayara gönderin {/* #6-send-telemetry-and-video-to-the-laptop */}
 
 <Steps>
 
-1. Fleet Manager'da **Network → Stream Bindings** bölümüne gidin ve **Add Binding** seçin.
-2. Drone'u ve dizüstü bilgisayarı seçin, ardından **Create Binding** seçin. Fleet Manager hedefi drone'a gönderir; hedef, drone'un **Ground Control Stations** sayfasında bulut simgesiyle görünür.
-3. Bağlamanın video ve telemetri portlarını **Ports** sütununda okuyun. Bir dizüstü bilgisayardaki ilk drone için bunlar varsayılan `5600` ve `14550` portlarıdır.
+1. UAVcast-Pro'da **Yer Kontrol İstasyonları** bölümünü açın ve **Hedef Ekle** seçin.
+2. **Hedef IP veya Sunucu** alanına Wi-Fi adresini değil, dizüstü bilgisayarın **VPN** adresini girin.
+3. Telemetri ve video portlarını ayarlayın. Varsayılanlar `14550` ve `5600`'dür. **Telemetri** ve **Video** anahtarlarını açın.
 4. Dizüstü bilgisayarda güvenlik duvarında bu portlar için gelen UDP trafiğine izin verin ([Video yok, kontrol 3](../troubleshooting/no-video-in-gcs.mdx#check-3) bölümündeki komutlar).
 
 </Steps>
 
-## 7. Kamerayı başlatın {/* #7-start-the-camera */}
+## 6. Kamerayı başlatın {/* #7-start-the-camera */}
 
 <Steps>
 
@@ -112,12 +102,12 @@ Ayrıntılar ve ekran görüntüleri: [Bir yer kontrol istasyonu bağlama](../fl
 
 </Steps>
 
-## 8. Yer kontrol istasyonunu açın {/* #8-open-the-ground-station */}
+## 7. Yer kontrol istasyonunu açın {/* #8-open-the-ground-station */}
 
-- **QGroundControl** UDP 14550'ye kendiliğinden bağlanır. Video için, video ayarlarında **Source** değerini bağlamanın video portunda **UDP h.264 Video Stream** olarak ayarlayın.
-- **Mission Planner**: **UDP** seçin, **Connect** düğmesine basın ve bağlamanın telemetri portunu girin. Video için, [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx) sayfasında anlatıldığı gibi GStreamer kaynağını ayarlayın.
+- **QGroundControl** UDP 14550'ye kendiliğinden bağlanır. Video için, video ayarlarında **Source** değerini hedefin video portunda **UDP h.264 Video Stream** olarak ayarlayın.
+- **Mission Planner**: **UDP** seçin, **Connect** düğmesine basın ve hedefin telemetri portunu girin. Video için, [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx) sayfasında anlatıldığı gibi GStreamer kaynağını ayarlayın.
 
-## 9. Uçmadan önce 4G üzerinde test edin {/* #9-test-on-4g-before-you-fly */}
+## 8. Uçmadan önce 4G üzerinde test edin {/* #9-test-on-4g-before-you-fly */}
 
 <Steps>
 
@@ -133,7 +123,7 @@ Ayrıntılar ve ekran görüntüleri: [Bir yer kontrol istasyonu bağlama](../fl
 :::
 
 :::note UAVnet kullanımdan kaldırılıyor
-UAVmatrix'in barındırdığı ZeroTier denetleyicisi UAVnet, Fleet Manager lehine kullanımdan kaldırılıyor. Drone'larınız bugün bir UAVnet ağı kullanıyorsa, bunları yukarıda anlatıldığı gibi Fleet Manager VPN'e taşıyın.
+UAVmatrix'in barındırdığı ZeroTier denetleyicisi UAVnet kullanımdan kaldırılıyor. Drone'larınız bugün bir UAVnet ağı kullanıyorsa, bunları yukarıda anlatıldığı gibi kendi Tailscale veya ZeroTier ağınıza taşıyın.
 :::
 
 ## Sonraki adımlar {/* #next-steps */}

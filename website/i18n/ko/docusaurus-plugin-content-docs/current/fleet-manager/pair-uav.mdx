@@ -77,7 +77,7 @@ nc -vz fleet-manager.uavmatrix.com 8883
 
 ## 지상국으로 영상과 텔레메트리 보내기 {#send-video-and-telemetry-to-a-ground-station}
 
-페어링만으로는 스트림이 시작되지 않습니다. QGroundControl이나 Mission Planner에서 비행하려면 [지상국을 VPN에 연결](./connect-gcs.mdx)하고 [스트림 바인딩](./connect-gcs.mdx)을 추가하세요. Fleet Manager는 바인딩마다 포트 묶음을 따로 줍니다(영상, 카메라 2와 오디오를 위한 자리, 텔레메트리). 그래서 드론 여러 대가 지상국 한 대로 동시에 스트리밍할 수 있습니다. 첫 번째 드론은 기본값인 5600과 14550을 사용합니다. 나머지 포트는 바인딩의 **포트** 열에서 확인하세요.
+페어링만으로는 스트림이 시작되지 않으며, Fleet Manager는 이미 드론을 텔레메트리와 함께 라이브 지도에 표시하고 추가 설정도 필요 없습니다. 자신의 컴퓨터에 있는 별도의 지상 관제 소프트웨어로 드론을 비행하려면 [지상국 연결하기](./connect-gcs.mdx)를 참고하세요. MavCraft는 드론의 직접 링크로, QGroundControl이나 Mission Planner는 드론 자체의 VPN으로 연결합니다.
 
 ## 페어링이 실패하면 {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ nc -vz fleet-manager.uavmatrix.com 8883
 
 ## 같은 드론을 다시 페어링하기 {#pairing-the-same-drone-again}
 
-드론을 **같은** 조직에 다시 페어링하면 이름, 텔레메트리 기록, 스트림 바인딩은 그대로 유지되고 인증서만 갱신됩니다. UAVcast-Pro에서 **Fleet 연결 해제**를 선택한 뒤나 Fleet Manager에 **재페어링 필요**가 표시될 때 이 작업이 필요합니다. [드론을 다시 페어링](./fleet/remove-or-transfer.mdx#re-pair-a-drone)하는 방법을 참고하세요.
+드론을 **같은** 조직에 다시 페어링하면 이름과 텔레메트리 기록은 그대로 유지되고 인증서만 갱신됩니다. UAVcast-Pro에서 **Fleet 연결 해제**를 선택한 뒤나 Fleet Manager에 **재페어링 필요**가 표시될 때 이 작업이 필요합니다. [드론을 다시 페어링](./fleet/remove-or-transfer.mdx#re-pair-a-drone)하는 방법을 참고하세요.

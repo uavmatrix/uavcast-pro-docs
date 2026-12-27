@@ -111,20 +111,19 @@ Mayroon ka na ngayong telemetry at video sa local network mo. Ang row na **Groun
 
 ## 6. Lumipad sa 4G/LTE {#6-fly-over-4glte}
 
-Sa cellular network, walang address na maaabot ng laptop mo ang drone, kaya parehong sumasali sa iisang VPN. Kasama sa license mo ang Fleet Manager VPN.
+Sa cellular network, walang address na maaabot ng laptop mo ang drone, kaya parehong sumasali ang drone at ang laptop sa iisang VPN — sarili mong Tailscale o ZeroTier network.
 
 <Steps>
 
 1. Isaksak ang modem. Sa **Modem**, itakda ang **Uri ng modem** sa **HiLink** o **Traditional (PPP)**. Iwanang walang laman ang **Access Point Name (Opsyonal)**: hahanapin ng UAVcast-Pro ang APN. Tingnan ang [Cellular modem](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Mag-sign in sa [Fleet Manager](https://fleet-manager.uavmatrix.com), buksan ang **Network**, at piliin ang **I-enable ang VPN network** kung hindi pa ito naka-on.
-3. I-pair ang drone: sa UAVcast-Pro, pumunta sa **Pamamahala → Pamamahala ng fleet → Ikonekta sa Fleet Manager**, tapos ilagay ang code sa Fleet Manager sa ilalim ng **Fleet → I-pair ang device**. Panatilihing naka-check ang **I-enable ang VPN para sa UAV na ito**.
-4. Ilagay ang laptop sa VPN: mag-install ng Tailscale at patakbuhin ang **Command ng koneksyon ng GCS** mula sa page na **Network** ng Fleet Manager, tapos markahan ang laptop bilang **Ground Control Station (GCS)**.
-5. Sa **Network → Mga stream binding**, magdagdag ng binding mula sa drone papunta sa laptop. Ipinapadala ng Fleet Manager ang destination sa drone, at ipinapakita ng column na **Mga port** kung aling mga port ang dapat pakinggan.
-6. Sa **Mga network**, piliin ang **Priyoridad ang Modem (Outdoor Mode)** para dumaan ang trapiko sa modem kapag nawala ang Wi-Fi.
+2. Sa UAVcast-Pro, i-on ang **VPN** at i-log in ang drone sa sarili mong Tailscale o ZeroTier network. Tingnan ang [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Ilagay ang laptop sa parehong VPN, at itala ang VPN address nito.
+4. Sa **Ground Control Stations**, magdagdag ng destination gamit ang VPN address ng laptop at ang mga telemetry at video port.
+5. Sa **Mga network**, piliin ang **Priyoridad ang Modem (Outdoor Mode)** para dumaan ang trapiko sa modem kapag nawala ang Wi-Fi.
 
 </Steps>
 
-Kumpletong gabay: [Lumipad nang lampas sa visual range sa 4G](../guides/bvlos-4g.mdx). May sarili ka nang Tailscale o ZeroTier network? Sumali na lang ang drone at ang laptop doon, at gamitin ang VPN IP ng laptop bilang destination. Tingnan ang [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Kumpletong gabay: [Lumipad nang lampas sa visual range sa 4G](../guides/bvlos-4g.mdx).
 
 :::danger Mag-set ng GCS failsafe bago lumipad sa LTE
 Nawawala ang koneksyon sa cellular. Siguraduhing may naka-configure na GCS failsafe ang flight controller (`FS_GCS_ENABLE` sa ArduPilot, `NAV_DLL_ACT` sa PX4). Ipinapakita ng top bar ang **Naka-enable ang GCS failsafe** o **Naka-disable ang GCS failsafe**.

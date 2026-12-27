@@ -20,9 +20,8 @@ Mulakan daripada apa yang anda lihat. Setiap baris memautkan kepada penyelesaian
 | Dron **LUAR TALIAN** | Tiada internet, port 8883 disekat, atau UAVcast-Pro tidak berjalan | [Dron luar talian dalam Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Perlu dipasangkan semula** | Sijil sambungan lama | [Pasangkan semula dron](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **TIADA MAVLINK** pada peta | UAVcast-Pro tiada data daripada pengawal penerbangan | [Tiada heartbeat MAVLink](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Pengikatan gagal: **Gagal menghantar konfigurasi kepada dron - ia mungkin luar talian** | Dron luar talian atau tidak mengesahkan dalam masa 15 s | [Pengikatan tidak dapat disimpan](#binding-wont-save) |
-| Pengikatan wujud, tiada telemetri atau video dalam stesen darat | Tembok api, port salah, atau strim dimatikan | [Tiada strim di stesen darat](#no-stream-at-the-ground-station) |
-| Stesen darat menyertai VPN tetapi tidak dapat mencapai dron | Jenis peranti, dron tidak dalam VPN, atau UDP disekat | [VPN bersambung tetapi tidak dapat mencapai dron](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Tiada telemetri atau video di stesen darat | Tembok api, port salah, atau strim dimatikan | [Tiada strim di stesen darat](#no-stream-at-the-ground-station) |
+| Stesen darat pada VPN tidak dapat mencapai dron | Dron tidak dalam VPN, alamat salah, atau UDP disekat | [VPN bersambung tetapi tidak dapat mencapai dron](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Arahan tidak berfungsi, **Naik taraf UAVcast diperlukan** | Dron luar talian, peranan Pemerhati, atau UAVcast-Pro yang lama | [Arahan gagal](#commands-fail) |
 | **Permintaan tamat masa. UAVcast mungkin tidak dapat dicapai.** apabila membuka UAVcast-Pro dari jauh | Pautan perlahan melalui proksi | [Proksi perlahan atau tidak lengkap](#proxy-is-slow-or-incomplete) |
 | E-mel jemputan tidak sampai | Penapis spam, atau alamat yang salah | [Jemputan tidak diterima](#invitation-not-received) |
@@ -46,18 +45,14 @@ Mulakan daripada apa yang anda lihat. Setiap baris memautkan kepada penyelesaian
 
 Dron mempunyai 15 minit selepas kod tamat tempoh untuk mengambil sijilnya. Selepas itu, pasangkan semula.
 
-## Pengikatan tidak dapat disimpan {#binding-wont-save}
-
-Fleet Manager hanya menyimpan pengikatan selepas dron mengesahkannya. Semak bahawa dron memaparkan **DALAM TALIAN**, kemudian cuba lagi. Jika dron dalam talian tetapi pengikatan masih gagal, dron itu mungkin tidak berada dalam VPN: semak **Rangkaian → Peranti bersambung** untuknya dengan jenis **UAV**, atau gunakan **Hantar ke dron**.
-
 ## Tiada strim di stesen darat {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. Dalam **Rangkaian → Pengikatan strim**, semak bahawa **Video** dan **Telemetri** dihidupkan dan catat **Port**.
-2. Semak bahawa perisian stesen darat mendengar tepat pada port itu. Hanya dron pertama pada komputer riba menggunakan 5600 / 14550; setiap dron lain mempunyai portnya sendiri.
+1. Dalam UAVcast-Pro pada dron, buka **Ground Control Stations** dan semak bahawa destinasi stesen darat mempunyai **Video** dan **Telemetri** dihidupkan, serta catat portnya.
+2. Semak bahawa perisian stesen darat mendengar tepat pada port itu. Nilai lalai ialah 5600 untuk video dan 14550 untuk telemetri; dron kedua pada komputer riba yang sama memerlukan portnya sendiri.
 3. Benarkan UDP masuk pada port tersebut dalam tembok api komputer riba. Pada Windows, benarkan QGroundControl atau Mission Planner pada rangkaian **Persendirian** dan **Awam**.
-4. Jalankan `tailscale status` pada komputer riba dan semak bahawa dron itu disenaraikan.
+4. Jika anda menyambung melalui VPN sendiri, jalankan `tailscale status` (atau semak ZeroTier) pada komputer riba dan sahkan dron disenaraikan.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Maklumat lanjut: [Tiada telemetri dalam stesen darat](../troubleshooting/no-tele
 
 ## Proksi perlahan atau tidak lengkap {#proxy-is-slow-or-incomplete}
 
-**Buka melalui proksi** menghantar setiap permintaan halaman melalui pautan dron, dengan 30 saat bagi setiap permintaan, dan tidak membawa ciri langsung (WebSocket). Pada pautan selular yang lemah, tunggu sehingga halaman selesai dimuatkan, atau sertai VPN dan gunakan **Buka melalui VPN**. Lihat [Buka UAVcast-Pro dari jauh](./fleet/remote-uavcast.mdx).
+**Open via Proxy** menghantar setiap permintaan halaman melalui pautan dron, dengan 30 saat bagi setiap permintaan, dan tidak membawa ciri langsung (WebSocket). Pada pautan selular yang lemah, tunggu sehingga halaman selesai dimuatkan. Lihat [Buka UAVcast-Pro dari jauh](./fleet/remote-uavcast.mdx).
 
 ## Jemputan tidak diterima {#invitation-not-received}
 

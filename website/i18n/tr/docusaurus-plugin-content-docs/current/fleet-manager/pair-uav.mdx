@@ -77,7 +77,7 @@ nc -vz fleet-manager.uavmatrix.com 8883
 
 ## Video ve telemetriyi yer kontrol istasyonuna gönderin {/* #send-video-and-telemetry-to-a-ground-station */}
 
-Eşleştirme herhangi bir akış başlatmaz. QGroundControl veya Mission Planner ile uçmak için [yer kontrol istasyonunu](./connect-gcs.mdx) VPN'e bağlayın ve bir [akış bağlama](./connect-gcs.mdx) ekleyin. Fleet Manager her bağlamaya kendi port bloğunu verir (video, kamera 2 ve ses için alan ve telemetri); böylece birden fazla drone aynı yer kontrol istasyonuna aynı anda akış gönderebilir. İlk drone varsayılan portları kullanır: 5600 ve 14550. Diğer portları bağlamanın **Ports** sütunundan okuyun.
+Eşleştirme herhangi bir akış başlatmaz; Fleet Manager drone'u zaten telemetriyle canlı haritada gösterir ve ek bir kurulum gerekmez. Drone'u kendi bilgisayarınızdaki ayrı yer kontrol yazılımıyla uçurmak için bkz. [Yer kontrol istasyonunu bağlayın](./connect-gcs.mdx): MavCraft drone'un doğrudan bağlantısına, QGroundControl veya Mission Planner ise drone'un kendi VPN'ine bağlanır.
 
 ## Eşleştirme başarısız olursa {/* #if-pairing-fails */}
 
@@ -95,4 +95,4 @@ Daha fazla neden ve kontrol için: [Eşleştirme kodu geçersiz veya süresi dol
 
 ## Aynı drone'u yeniden eşleştirme {/* #pairing-the-same-drone-again */}
 
-Drone'u **aynı** organizasyona yeniden eşleştirmek, adını, telemetri geçmişini ve akış bağlamalarını korur; yalnızca sertifikasını yeniler. Bunu, UAVcast-Pro'da Disconnect from Fleet seçtikten sonra veya Fleet Manager **Re-pair required** gösterdiğinde yapmanız gerekir. Bkz. [Drone'u yeniden eşleştirin](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Drone'u **aynı** organizasyona yeniden eşleştirmek, adını ve telemetri geçmişini korur; yalnızca sertifikasını yeniler. Bunu, UAVcast-Pro'da Disconnect from Fleet seçtikten sonra veya Fleet Manager **Re-pair required** gösterdiğinde yapmanız gerekir. Bkz. [Drone'u yeniden eşleştirin](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

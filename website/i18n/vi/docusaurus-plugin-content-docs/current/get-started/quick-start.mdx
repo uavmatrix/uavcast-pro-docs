@@ -111,20 +111,19 @@ Bây giờ bạn đã có telemetry và video trong mạng nội bộ. Dòng **T
 
 ## 6. Bay qua 4G/LTE {#6-fly-over-4glte}
 
-Qua mạng di động, drone không có địa chỉ mà laptop của bạn truy cập được, nên cả hai cùng tham gia một VPN. VPN của Fleet Manager được kèm theo giấy phép của bạn.
+Qua mạng di động, drone không có địa chỉ mà laptop của bạn truy cập được, nên drone và laptop cùng tham gia một VPN — mạng Tailscale hoặc ZeroTier riêng của bạn.
 
 <Steps>
 
 1. Cắm modem. Trong **Modem**, đặt **Loại modem** thành **HiLink** hoặc **Truyền thống (PPP)**. Để trống **Tên điểm truy cập APN (tùy chọn)**: UAVcast-Pro tự tìm APN. Xem [Modem di động](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Đăng nhập [Fleet Manager](https://fleet-manager.uavmatrix.com), mở **Mạng** và chọn **Bật mạng VPN** nếu chưa bật.
-3. Ghép nối drone: trong UAVcast-Pro, vào **Quản lý → Quản lý đội bay → Kết nối tới Fleet Manager**, rồi nhập mã trong Fleet Manager tại **Đội bay → Ghép nối thiết bị**. Giữ đánh dấu **Bật VPN cho UAV này**.
-4. Đưa laptop vào VPN: cài Tailscale và chạy **Lệnh kết nối GCS** từ trang **Mạng** của Fleet Manager, rồi đánh dấu laptop là **Trạm điều khiển mặt đất (GCS)**.
-5. Trong **Mạng → Liên kết luồng**, thêm một liên kết từ drone tới laptop. Fleet Manager gửi đích tới drone, còn cột **Cổng** cho biết nên lắng nghe các cổng nào.
-6. Trong **Mạng**, chọn **Ưu tiên modem (chế độ ngoài trời)** để lưu lượng đi qua modem khi Wi-Fi bị rớt.
+2. Trong UAVcast-Pro, bật **VPN** và đăng nhập drone vào mạng Tailscale hoặc ZeroTier của bạn. Xem [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Đưa laptop vào cùng VPN đó, rồi ghi lại địa chỉ VPN của nó.
+4. Trong **Ground Control Stations**, thêm một đích với địa chỉ VPN của laptop cùng cổng telemetry và video.
+5. Trong **Mạng**, chọn **Ưu tiên modem (chế độ ngoài trời)** để lưu lượng đi qua modem khi Wi-Fi bị rớt.
 
 </Steps>
 
-Hướng dẫn đầy đủ: [Bay ngoài tầm nhìn qua 4G](../guides/bvlos-4g.mdx). Bạn đã có mạng Tailscale hoặc ZeroTier riêng? Thay vào đó, hãy đưa drone và laptop vào mạng đó và dùng địa chỉ VPN của laptop làm đích: xem [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Hướng dẫn đầy đủ: [Bay ngoài tầm nhìn qua 4G](../guides/bvlos-4g.mdx).
 
 :::danger Hãy đặt failsafe GCS trước khi bay qua LTE
 Kết nối di động hay bị rớt. Hãy đảm bảo bộ điều khiển bay đã cấu hình failsafe GCS (`FS_GCS_ENABLE` trên ArduPilot, `NAV_DLL_ACT` trên PX4). Thanh trên cùng hiện **Đã bật failsafe GCS** hoặc **Đã tắt failsafe GCS**.

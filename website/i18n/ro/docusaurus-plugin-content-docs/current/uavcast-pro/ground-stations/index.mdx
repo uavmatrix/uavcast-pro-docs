@@ -34,7 +34,7 @@ Deși eticheta este **IP sau gazdă de destinație**, UAVcast-Pro acceptă doar 
 | Unde este stația la sol | Folosiți |
 |---|---|
 | Pe aceeași rețea Wi-Fi sau Ethernet cu drona | Adresa din LAN a stației la sol, de exemplu `192.168.1.20`. |
-| Oriunde, prin 4G/LTE | Adresa **VPN** a stației la sol (ZeroTier, Tailscale sau Fleet Manager). Vedeți [VPN](../connectivity/vpn.mdx). |
+| Oriunde, prin 4G/LTE | Adresa **VPN** a stației la sol (propria rețea ZeroTier sau Tailscale). Vedeți [VPN](../connectivity/vpn.mdx). |
 | Mai multe calculatoare | O destinație pentru fiecare calculator. |
 
 ## Setările destinației {#destination-settings}
@@ -86,9 +86,9 @@ Adăugați câte o destinație pentru fiecare calculator. Dacă două stații la
 
 Folosiți **Doar citire** pentru observatori, operatorii de sarcină utilă sau un al doilea ecran: ei văd tot, dar nu pot comanda vehiculul.
 
-## Destinații din Fleet Manager {#destinations-from-fleet-manager}
+## Aprobarea unei legături directe din Fleet Manager {#destinations-from-fleet-manager}
 
-Când drona este asociată cu Fleet Manager și creați acolo o asociere de flux, Fleet Manager adaugă destinația în locul dvs. Aceste carduri arată o pictogramă de nor (*Administrat de Fleet Manager*). Modificați-le în Fleet Manager, nu aici. Vedeți [Asocierea cu Fleet Manager](../fleet-pairing.mdx).
+Când drona este asociată cu Fleet Manager, puteți lăsa o stație la sol MavCraft să ajungă la ea prin legătura directă a dronei. O cerere în așteptare apare pe această pagină, la **Direct link**: selectați **Allow** și confirmați codul din șase cifre ca să o aprobați. Vedeți [Conectarea unei stații de sol la Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Verificați că datele circulă {#check-that-data-is-flowing}
 

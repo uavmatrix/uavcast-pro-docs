@@ -11,7 +11,7 @@ En drone hører til én organisasjon om gangen. Denne siden dekker de tre tingen
 
 ## Par en drone på nytt {#re-pair-a-drone}
 
-Ny paring fornyer tilkoblingssertifikatet til dronen. Dronen beholder oppføringen sin i Fleet Manager: navn, telemetrihistorikk, lagrede flyturer og strømbindinger blir som de er.
+Ny paring fornyer tilkoblingssertifikatet til dronen. Dronen beholder oppføringen sin i Fleet Manager: navn, telemetrihistorikk og lagrede flyturer blir som de er.
 
 Du trenger det når:
 
@@ -41,7 +41,7 @@ Bruk dette når en drone er utrangert, solgt eller skal over til en annen organi
 
 </Steps>
 
-Hvis dronen er tilkoblet, ber Fleet Manager først UAVcast-Pro om å avparre og venter i opptil 5 sekunder på svar. UAVcast-Pro viser da **Koble til Fleet Manager** igjen og forlater organisasjonens VPN.
+Hvis dronen er tilkoblet, ber Fleet Manager først UAVcast-Pro om å avparre og venter i opptil 5 sekunder på svar. UAVcast-Pro viser da **Koble til Fleet Manager** igjen.
 
 Hvis dronen er frakoblet eller ikke svarer, spør **UAVcast svarer ikke** om du vil fortsette. **Slett likevel** fjerner den bare fra Fleet Manager. Neste gang du kan nå dronen, velger du **Koble fra Fleet** i UAVcast-Pro selv. Inntil da tror den fortsatt at den er paret.
 
@@ -53,8 +53,7 @@ Hvis dronen er frakoblet eller ikke svarer, spør **UAVcast svarer ikke** om du 
 |---|---|
 | Dronens oppføring og navn | Oppføringene under **Siste aktivitet** |
 | All lagret telemetri og flyhistorikk, inkludert lagrede flyturer | Lagrede oppdrag (de tilhører organisasjonen) |
-| Kommandohistorikk og strømbindinger | Lisensen for UAVcast-Pro, som forblir aktivert på dronen |
-| Dronens VPN-enhet | |
+| Kommandohistorikk | Lisensen for UAVcast-Pro, som forblir aktivert på dronen |
 
 :::warning Dette kan ikke angres
 Det finnes ingen eksport av flyhistorikk før du fjerner en drone. Hvis du trenger dataene, spill av eller ta opp det du trenger i [Flyhistorikk](../map/flight-history.mdx) først.
@@ -84,6 +83,6 @@ Fleet Manager identifiserer en drone med en enhets-ID som UAVcast-Pro beregner f
 
 1. Fjern den gamle dronen i Fleet Manager (eller behold den til du ikke lenger trenger historikken).
 2. Installer UAVcast-Pro på den nye datamaskinen og aktiver lisensen. Se [Aktiver lisensen din](../../get-started/license-activation.mdx).
-3. Par den som en ny drone, og opprett strømbindingene på nytt.
+3. Par den som en ny drone.
 
 </Steps>

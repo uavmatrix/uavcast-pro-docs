@@ -24,7 +24,7 @@ UAVcast-Pro **sendet** Telemetrie und Video an jede Bodenstation. Die Bodenstati
 Seit v6.5.0 lauscht der Telemetrie-Router nicht mehr auf TCP 5760. Bodenstationen verbinden sich per UDP mit den Zielen, die Sie hinzufügen.
 :::
 
-**Mit Stream-Bindungen in Fleet Manager** nutzt die erste Drohne, die einer Bodenstation zugewiesen ist, 5600 und 14550. Jede weitere Drohne erhält einen eigenen Portblock: einen Video-Port mit Platz für Kamera 2 und Audio danach sowie einen Telemetrie-Port. Lesen Sie die Ports an jeder Bindung ab.
+Wenn mehrere Drohnen an eine Bodenstation streamen, geben Sie jeder in UAVcast-Pro eigene Ports: einen Video-Port mit Platz für Kamera 2 und Audio danach sowie einen Telemetrie-Port. Die erste Drohne nutzt 5600 und 14550.
 
 ## Drohne: Dienste, mit denen Sie sich verbinden {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Die Drohne öffnet diese Verbindungen selbst. Netze, die nur Webverkehr zulassen
 | `install.uavmatrix.com` | 443 | HTTPS | Installationsprogramm und Updates |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Kopplung mit Fleet Manager |
 | Fleet-Manager-Broker | **8883** | MQTT über TLS (Client-Zertifikate) | Status, Telemetrie und Befehle für Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Anmeldeserver des Fleet-Manager-VPN |
 | Ihr NTRIP-Caster | 2101 (oder wie eingestellt) | TCP, optional TLS | RTCM-Korrekturen |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (und 443 als Ausweichport) | UDP | VPN-Tunnel |
 | Ihr DNS-Anbieter | 443 | HTTPS | Aktualisierungen für Dynamisches DNS |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Öffnen Sie weitere Ports, wenn Sie andere Telemetrie- oder Video-Ports verwenden oder mehrere Drohnen über Fleet-Manager-Stream-Bindungen nutzen.
+Öffnen Sie weitere Ports, wenn Sie andere Telemetrie- oder Video-Ports verwenden oder mehrere Drohnen an eine Bodenstation senden.

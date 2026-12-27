@@ -34,7 +34,7 @@ Til tross for etiketten **Mål-IP eller vert** godtar UAVcast-Pro bare en IPv4-a
 | Der bakkestasjonen er | Bruk |
 |---|---|
 | Samme Wi-Fi- eller Ethernet-nettverk som dronen | Bakkestasjonens LAN-adresse, for eksempel `192.168.1.20`. |
-| Hvor som helst, over 4G/LTE | Bakkestasjonens **VPN**-adresse (ZeroTier, Tailscale eller Fleet Manager). Se [VPN](../connectivity/vpn.mdx). |
+| Hvor som helst, over 4G/LTE | Bakkestasjonens **VPN**-adresse (ditt eget ZeroTier- eller Tailscale-nettverk). Se [VPN](../connectivity/vpn.mdx). |
 | Flere datamaskiner | Ett mål per datamaskin. |
 
 ## Innstillinger for mål {#destination-settings}
@@ -86,9 +86,9 @@ Legg til ett mål per datamaskin. Hvis to bakkestasjoner kjører på **samme** d
 
 Bruk **Kun lesing** for observatører, nyttelastoperatører eller en andre skjerm: de ser alt, men kan ikke styre fartøyet.
 
-## Mål fra Fleet Manager {#destinations-from-fleet-manager}
+## Godkjenn en direkte forbindelse fra Fleet Manager {#approve-a-direct-link-from-fleet-manager}
 
-Når dronen er paret med Fleet Manager og du lager en strømbinding der, legger Fleet Manager til målet for deg. Disse kortene viser et skyikon (*Administreres av Fleet Manager*). Endre dem i Fleet Manager i stedet for her. Se [Par med Fleet Manager](../fleet-pairing.mdx).
+Når dronen er paret med Fleet Manager, kan du la en MavCraft-bakkestasjon nå den over dronens direkte forbindelse. En ventende forespørsel vises på denne siden under **Direct link**: velg **Allow** og bekreft den 6-sifrede koden for å godkjenne den. Se [Koble bakkestasjonen til Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Kontroller at data flyter {#check-that-data-is-flowing}
 

@@ -63,7 +63,7 @@ Indikatorn **Systemlast** visar hur hårt kodaren arbetar. På en Raspberry Pi 5
 
 **Live-förhandsvisning** spelar upp strömmen i webbläsaren via den inbyggda mediaservern (WebRTC på port **8889**). Den ligger några hundra millisekunder efter UDP-strömmen som din markstation får, beroende på nätet. Använd knappen för att öppna i en ny flik om du vill titta i helskärm. Webbläsare startar förhandsvisningen utan ljud. Slå på ljudet i spelaren om du använder [ljud](./audio.mdx).
 
-Förhandsvisningen kräver att webbläsaren når port 8889 på drönaren direkt. Den fungerar på det lokala nätverket och över en VPN, men inte via Fleet Managers **Öppna via proxy**, som bara skickar webbgränssnittet. Använd **Öppna via VPN** för förhandsvisningen.
+Förhandsvisningen kräver att webbläsaren når port 8889 på drönaren direkt. Den fungerar på det lokala nätverket och över en VPN, men inte via Fleet Managers **Öppna via proxy**, som bara skickar webbgränssnittet. Över internet når du drönaren på dess egen VPN-adress (Tailscale eller ZeroTier) för att se förhandsvisningen.
 
 ## Hur strömmen skickas {#how-the-stream-is-sent}
 

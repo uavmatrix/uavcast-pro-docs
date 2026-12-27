@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Настройка организации {/* #set-up-your-organization */}
 
-Всё в Fleet Manager принадлежит организации: дроны, миссии, сеть VPN, привязки потоков и участники команды. Создайте организацию перед сопряжением первого дрона.
+Всё в Fleet Manager принадлежит организации: дроны, миссии и участники команды. Создайте организацию перед сопряжением первого дрона.
 
 ## Вход {/* #sign-in */}
 
@@ -31,7 +31,7 @@ Fleet Manager принимает дрон, только если его лице
 
 <Steps>
 
-1. Откройте переключатель организаций вверху боковой панели и выберите **Create organization**. Если у вас ещё нет организации, такие страницы, как **Fleet** и **Network**, показывают **No Organization Yet** с кнопкой **Create Organization**.
+1. Откройте переключатель организаций вверху боковой панели и выберите **Create organization**. Если у вас ещё нет организации, такие страницы, как **Fleet** и **Connect GCS**, показывают **No Organization Yet** с кнопкой **Create Organization**.
 2. Введите **Organization Name** (от 2 до 50 символов), например название вашей компании или «Survey Operations North». При желании добавьте **Description (optional)**.
 3. Нажмите **Create**.
 
@@ -39,7 +39,7 @@ Fleet Manager принимает дрон, только если его лице
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Диалог Create Organization с полями Organization Name и Description" caption="Диалог Create Organization, заполненный, например, названием компании Nordic Aerial Survey AS." />
 
-Вы становитесь **Owner** организации. Fleet Manager также в фоновом режиме создаёт для организации частную сеть VPN. Она выключена, пока вы не [включите VPN](./connect-gcs.mdx).
+Вы становитесь **Owner** организации.
 
 :::note Одна организация на владельца
 Каждый пользователь может создать (и владеть) одну организацию. Если вы попытаетесь создать вторую, Fleet Manager ответит **You already own an organization**. При этом вы можете быть Admin или Viewer в любом количестве других организаций, например у клиента или партнёра.
@@ -47,7 +47,7 @@ Fleet Manager принимает дрон, только если его лице
 
 ## Переключение между организациями {/* #switch-between-organizations */}
 
-Если вы состоите в нескольких организациях, переключатель вверху боковой панели покажет их в разделе **Organizations**. Выбранная организация определяет, что показывают **Fleet**, **Fleet Map**, **Missions**, **Network** и панель управления. Fleet Manager запоминает ваш выбор в этом браузере.
+Если вы состоите в нескольких организациях, переключатель вверху боковой панели покажет их в разделе **Organizations**. Выбранная организация определяет, что показывают **Fleet**, **Fleet Map**, **Missions**, **Connect GCS** и панель управления. Fleet Manager запоминает ваш выбор в этом браузере.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Открытый переключатель организаций на боковой панели со списком из двух организаций" caption="Открытый переключатель организаций: Nordwind Aerial Services и Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Fleet Manager принимает дрон, только если его лице
 Перейдите в **Settings → Organizations**. На вкладке перечислены организации, где вы Owner или Admin.
 
 - **Переименование или изменение описания:** Owner или Admin. Измените **Name** или **Description** и нажмите **Save Changes**.
-- **Удаление:** только Owner. Нажмите **Delete Organization** и подтвердите действие. Это удалит все дроны, историю их телеметрии, миссии, привязки потоков и членство в команде; отменить это нельзя.
+- **Удаление:** только Owner. Нажмите **Delete Organization** и подтвердите действие. Это удалит все дроны, историю их телеметрии, миссии и членство в команде; отменить это нельзя.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Вкладка Settings Organizations с полями названия, описания и кнопкой Delete Organization" caption="Settings → Organizations для Owner: кнопки Save Changes и Delete Organization."  />
 

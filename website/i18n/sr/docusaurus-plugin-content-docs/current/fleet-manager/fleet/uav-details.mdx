@@ -19,7 +19,7 @@ Podaci uživo, prikazuju se u pregledaču čim stignu.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Jezičak Pregled na stranici detalja drona sa karticom UAVcast aplikacija i karticom MAVLink / Kontroler leta" caption="Jezičak Pregled za armovanu VTOL letelicu u režimu AUTO: kartica UAVcast aplikacija sa Temp. CPU, CPU, Memorija i Disk, i kartica MAVLink / Kontroler leta sa baterijom, GPS-om, visinom i pravcem." />
 
-**UAVcast aplikacija** opisuje prateći računar: stanje veze (**Povezano**, **Čekaju se podaci...** ili **Povezivanje...**), **Ime hosta**, **Vreme rada**, **Temp. CPU**, **CPU**, **Memorija** i **Disk** (zauzeće), UAVcast-Pro servise i njihovo stanje, kao i mrežne adrese drona (LAN i VPN). Tu su i dugmad za [daljinsko otvaranje UAVcast-Pro](./remote-uavcast.mdx): **Otvori preko proksija** i, kada je dron na VPN-u, **Otvori preko VPN-a**.
+**UAVcast aplikacija** opisuje prateći računar: stanje veze (**Povezano**, **Čekaju se podaci...** ili **Povezivanje...**), **Ime hosta**, **Vreme rada**, **Temp. CPU**, **CPU**, **Memorija** i **Disk** (zauzeće), UAVcast-Pro servise i njihovo stanje, kao i mrežne adrese drona (LAN i VPN). Tu je i dugme za [daljinsko otvaranje UAVcast-Pro](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Kontroler leta** prikazuje šta kontroler leta javlja: **ARMOVANO** ili **DISARMOVANO**, oznake **FAILSAFE** i **GCS failsafe**, **Baterija**, **GPS** (sateliti i fiks), **Visina** i **Pravac**.
 
@@ -27,9 +27,9 @@ Podaci uživo, prikazuju se u pregledaču čim stignu.
 Raspberry Pi koji se pregreje usporava, a video je prva stvar koja trpi. Ako **Temp. CPU** raste tokom leta, pogledajte [Podnapon i throttling](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Povezane zemaljske stanice {#connected-ground-stations}
+### Open in MavCraft {#connected-ground-stations}
 
-Ispod kartica, **Povezane zemaljske stanice** prikazuje zemaljske stanice koje primaju strimove ovog drona, sa prekidačima **Video** i **Telemetrija** i dugmadima **Pauziraj** / **Nastavi**. **Dodaj GCS** (vlasnici i administratori) povezuje još jednu zemaljsku stanicu sa ovim dronom. Pravi istu dodelu strima kao **Mreža → Dodele strimova**, sa sledećim slobodnim portovima na toj zemaljskoj stanici, i šalje novo odredište dronu. Pogledajte [Dodele strimova](../connect-gcs.mdx).
+Ispod kartica, **Open in MavCraft** prikazuje **Connect ID** drona za njegovu direktnu vezu. Kopirajte ga da biste leteli dronom iz [MavCraft-a](../../mavcraft/index.mdx) bez VPN-a. Za QGroundControl ili Mission Planner pogledajte [Povežite zemaljsku stanicu](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

@@ -20,9 +20,8 @@ Start med det du ser. Hver rad lenker til løsningen, enten nedenfor eller på d
 | Drone **FRAKOBLET** | Ingen internett, port 8883 blokkert, eller UAVcast-Pro kjører ikke | [Drone frakoblet i Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Må pares på nytt** | Dronen har et gammelt tilkoblingssertifikat | [Par en drone på nytt](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **INGEN MAVLINK** på kartet | UAVcast-Pro har ingen data fra flykontrolleren | [Ingen MAVLink-heartbeat](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Binding mislykkes: **Kunne ikke sende konfigurasjonen til dronen – den kan være frakoblet** | Dronen er frakoblet, eller den bekreftet ikke innen 15 sekunder | [Binding lagres ikke](#binding-wont-save) |
-| Binding finnes, men ingen telemetri eller video i bakkestasjonen | Brannmur, feil port, eller strømmen er slått av | [Ingen strøm i bakkestasjonen](#no-stream-at-the-ground-station) |
-| Bakkestasjonen er med i VPN-et, men kan ikke nå dronen | Enhetstype, dronen er ikke på VPN-et, eller UDP er blokkert | [VPN tilkoblet, men kan ikke nå dronen](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Ingen telemetri eller video i bakkestasjonen | Brannmur, feil port, eller strømmen er slått av | [Ingen strøm i bakkestasjonen](#no-stream-at-the-ground-station) |
+| Bakkestasjonen er med i VPN-et, men kan ikke nå dronen | Dronen er ikke på VPN-et, feil adresse, eller UDP er blokkert | [VPN tilkoblet, men kan ikke nå dronen](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Kommandoer virker ikke, **UAVcast må oppgraderes** | Dronen er frakoblet, du er Observatør, eller UAVcast-Pro er gammel | [Kommandoer feiler](#commands-fail) |
 | **Forespørselen tidsavbrutt. UAVcast er kanskje ikke tilgjengelig.** ved åpning av UAVcast-Pro eksternt | Treg forbindelse gjennom proxyen | [Proxyen er treg eller ufullstendig](#proxy-is-slow-or-incomplete) |
 | Invitasjons-e-posten kom aldri frem | Spamfilter, eller feil adresse | [Invitasjonen kom ikke frem](#invitation-not-received) |
@@ -46,18 +45,14 @@ Start med det du ser. Hver rad lenker til løsningen, enten nedenfor eller på d
 
 Dronen har 15 minutter etter at koden utløp til å hente sertifikatet sitt. Etter det må du pare på nytt.
 
-## Binding lagres ikke {#binding-wont-save}
-
-Fleet Manager lagrer bare en binding etter at dronen har bekreftet den. Sjekk at dronen viser **TILKOBLET**, og prøv igjen. Hvis dronen er tilkoblet, men bindingene fortsatt mislykkes, er dronen kanskje ikke på VPN-et. Sjekk under **Nettverk → Tilkoblede enheter** at den finnes med typen **UAV**, eller bruk **Send til drone**.
-
 ## Ingen strøm i bakkestasjonen {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. Under **Nettverk → Strømbindinger** sjekker du at **Video** og **Telemetri** er slått på, og noterer deg **Porter**.
-2. Sjekk at bakkestasjonsprogramvaren lytter på nøyaktig disse portene. Bare den første dronen på en laptop bruker 5600 / 14550. Hver ny drone har egne porter.
+1. I UAVcast-Pro på dronen åpner du **Ground Control Stations** og sjekker at målet for bakkestasjonen har **Video** og **Telemetri** slått på, og noterer portene.
+2. Sjekk at bakkestasjonsprogramvaren lytter på nøyaktig disse portene. Standardverdiene er 5600 for video og 14550 for telemetri; en andre drone på samme laptop trenger egne porter.
 3. Tillat innkommende UDP på disse portene i brannmuren på laptopen. På Windows tillater du QGroundControl eller Mission Planner på både **Private** og **Public** nettverk.
-4. Kjør `tailscale status` på laptopen, og sjekk at dronen står i listen.
+4. Hvis du kobler til over ditt eget VPN, kjører du `tailscale status` (eller sjekker ZeroTier) på laptopen og bekrefter at dronen står i listen.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Mer om dette: [Ingen telemetri i bakkestasjonen](../troubleshooting/no-telemetry
 
 ## Proxyen er treg eller ufullstendig {#proxy-is-slow-or-incomplete}
 
-**Åpne via proxy** sender hver sideforespørsel over dronens forbindelse, med 30 sekunder per forespørsel, og støtter ikke direkte funksjoner (WebSocket). På en svak mobilforbindelse venter du til siden er ferdig lastet, eller du blir med i VPN-et og bruker **Åpne via VPN**. Se [Åpne UAVcast-Pro eksternt](./fleet/remote-uavcast.mdx).
+**Open via Proxy** sender hver sideforespørsel over dronens forbindelse, med 30 sekunder per forespørsel, og støtter ikke direkte funksjoner (WebSocket). På en svak mobilforbindelse venter du til siden er ferdig lastet. Se [Åpne UAVcast-Pro eksternt](./fleet/remote-uavcast.mdx).
 
 ## Invitasjonen kom ikke frem {#invitation-not-received}
 

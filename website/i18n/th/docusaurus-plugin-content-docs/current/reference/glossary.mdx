@@ -21,7 +21,7 @@ sidebar_position: 6
 
 ### คีย์ยืนยันตัวตน (Auth key) {#auth-key}
 
-คีย์ของ Tailscale ที่ทำให้อุปกรณ์ล็อกอินเข้า tailnet ได้โดยไม่ต้องใช้เบราว์เซอร์ Fleet Manager ใช้ auth key เพื่อนำสถานีภาคพื้นเข้าสู่ VPN ขององค์กร
+คีย์ของ Tailscale ที่ทำให้อุปกรณ์ล็อกอินเข้า tailnet ได้โดยไม่ต้องใช้เบราว์เซอร์ UAVcast-Pro ใช้คีย์นี้เพื่อนำโดรนเข้า tailnet ของคุณได้
 
 ### บิตเรต {#bitrate}
 
@@ -119,10 +119,6 @@ sidebar_position: 6
 
 พารามิเตอร์ของ ArduPilot ที่กำหนดว่าพอร์ตอนุกรมจะใช้โปรโตคอลใด (2 = MAVLink2) และความเร็วเท่าใด
 
-### การผูกสตรีม {#stream-binding}
-
-ใน Fleet Manager คือการเชื่อมโยงที่ส่งวิดีโอและเทเลเมทรีของโดรนหนึ่งลำไปยังสถานีภาคพื้นหนึ่งแห่ง บนพอร์ตของมันเอง
-
 ### sysid / compid {#sysid--compid}
 
 ID ระบบ MAVLink (อากาศยานลำไหน) และ ID คอมโพเนนต์ (ส่วนไหนของอากาศยาน) ตัวควบคุมการบินมักเป็น sysid 1 และ compid 1
@@ -133,11 +129,11 @@ ID ระบบ MAVLink (อากาศยานลำไหน) และ ID �
 
 ### Tailscale {#tailscale}
 
-VPN ที่ใช้ WireGuard UAVcast-Pro เข้าร่วม tailnet ของคุณหรือเครือข่ายขององค์กร Fleet Manager ได้
+VPN ที่ใช้ WireGuard UAVcast-Pro เข้าร่วม tailnet ของคุณได้
 
 ### UAVnet {#uavnet}
 
-ตัวควบคุมเครือข่าย ZeroTier ที่ UAVmatrix โฮสต์ไว้ที่ uavnet.uavmatrix.com กำลังจะยกเลิกและให้ใช้ VPN ของ Fleet Manager แทน ผู้ใช้เดิมควรย้ายไปที่ Fleet Manager
+ตัวควบคุมเครือข่าย ZeroTier ที่ UAVmatrix โฮสต์ไว้ที่ uavnet.uavmatrix.com กำลังจะยกเลิก ผู้ใช้เดิมควรย้ายไปใช้เครือข่าย Tailscale หรือ ZeroTier ของตนเอง
 
 ### VRS (สถานีอ้างอิงเสมือน) {#vrs-virtual-reference-station}
 

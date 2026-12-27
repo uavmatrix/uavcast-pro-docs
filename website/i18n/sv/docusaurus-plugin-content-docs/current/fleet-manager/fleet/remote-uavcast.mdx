@@ -1,18 +1,13 @@
 ---
 title: "Öppna en drönares UAVcast-Pro-webbgränssnitt på distans"
 sidebar_label: "Öppna UAVcast-Pro på distans"
-description: "Nå en drönares UAVcast-Pro-inställningar varifrån som helst via Fleet Manager, antingen via den inbyggda proxyn utan VPN eller direkt över din organisations VPN."
+description: "Nå en drönares UAVcast-Pro-inställningar varifrån som helst via Fleet Managers inbyggda proxy, utan VPN och utan portvidarebefordran."
 sidebar_position: 4
 ---
 
 # Öppna UAVcast-Pro på distans
 
-Du kan ändra en drönares UAVcast-Pro-inställningar (kamera, modem, markstationer och så vidare) utan att vara på samma nätverk som drönaren. På [drönarsidan](./uav-details.mdx) har kortet **UAVcast-programmet** två knappar:
-
-| Knapp | Så ansluter den | Använd den till |
-|---|---|---|
-| **Öppna via proxy** | Via Fleet Managers krypterade anslutning till drönaren. Fungerar för alla drönare som är online, ingen VPN behövs. | Ändringar av inställningar och grundläggande hantering. |
-| **Öppna via VPN** | Öppnar `http://<drone VPN address>` direkt. Visas bara när drönaren är på din organisations VPN, och din dator måste vara på samma VPN. | Allt, inklusive den live-uppdaterade flygkartan och telemetrin. |
+Du kan ändra en drönares UAVcast-Pro-inställningar (kamera, modem, markstationer och så vidare) utan att vara på samma nätverk som drönaren. På [drönarsidan](./uav-details.mdx) har kortet **UAVcast-programmet** en knapp, **Open via Proxy**, som når drönaren via Fleet Managers krypterade anslutning – alla drönare som är online, ingen VPN behövs. Använd den för ändringar av inställningar och grundläggande hantering.
 
 Proxyn är till för ägare och admins. Fleet Manager nekar betraktare med **Åtkomst nekad. Endast administratörer kan komma åt UAVcast på distans.**
 
@@ -39,7 +34,3 @@ Varje förfrågan har 30 sekunder på sig att slutföras. På en långsam länk 
 :::warning Var försiktig med nätverksinställningar via proxyn
 Proxyn går över drönarens egen internetanslutning. Om du ändrar modem, nätverksprioritet eller VPN-inställningar och drönaren tappar internet, försvinner proxyn med den, och du behöver lokal åtkomst för att åtgärda det.
 :::
-
-## Öppna via VPN {#open-via-vpn}
-
-Anslut din dator till organisationens VPN på samma sätt som en markstation (se [Anslut en markstation](../connect-gcs.mdx)). Sedan öppnar **Öppna via VPN** drönarens gränssnitt direkt, med alla live-funktioner. Det är det bättre valet för allt utöver att ändra en inställning.

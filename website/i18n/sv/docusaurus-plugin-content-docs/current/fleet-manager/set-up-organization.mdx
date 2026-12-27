@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Konfigurera din organisation
 
-Allt i Fleet Manager hör till en organisation: drönare, uppdrag, VPN-nätverket, strömbindningar och teammedlemmar. Skapa en innan du parkopplar din första drönare.
+Allt i Fleet Manager hör till en organisation: drönare, uppdrag och teammedlemmar. Skapa en innan du parkopplar din första drönare.
 
 ## Logga in {#sign-in}
 
@@ -31,7 +31,7 @@ Profiluppgifter (namn, e-post, lösenord) hanteras i ditt UAVmatrix-konto, inte 
 
 <Steps>
 
-1. Öppna organisationsväxlaren överst i sidofältet och välj **Skapa organisation**. Om du inte har någon organisation än visar sidor som **Flotta** och **Nätverk** också **Ingen organisation än** med en knapp **Skapa organisation**.
+1. Öppna organisationsväxlaren överst i sidofältet och välj **Skapa organisation**. Om du inte har någon organisation än visar sidor som **Flotta** och **Connect GCS** också **Ingen organisation än** med en knapp **Skapa organisation**.
 2. Ange ett **Organisationens namn** (2 till 50 tecken), till exempel företagets namn eller ”Survey Operations North”. Lägg till en **Beskrivning (valfritt)** om du vill.
 3. Välj **Skapa**.
 
@@ -39,7 +39,7 @@ Profiluppgifter (namn, e-post, lösenord) hanteras i ditt UAVmatrix-konto, inte 
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Dialogen Skapa organisation med fälten Organisationens namn och Beskrivning" caption="Dialogen Skapa organisation, ifylld med ett företagsnamn som Nordic Aerial Survey AS." />
 
-Du blir organisationens **Ägare**. Fleet Manager skapar också ett privat VPN-nätverk för organisationen i bakgrunden. Det är avstängt tills du [aktiverar VPN](./connect-gcs.mdx).
+Du blir organisationens **Ägare**.
 
 :::note En organisation per ägare
 Varje användare kan skapa (äga) en organisation. Om du försöker skapa en till svarar Fleet Manager **Du äger redan en organisation**. Du kan fortfarande vara Admin eller Betraktare i valfritt antal andra organisationer, till exempel en kunds eller en partners.
@@ -47,7 +47,7 @@ Varje användare kan skapa (äga) en organisation. Om du försöker skapa en til
 
 ## Byt mellan organisationer {#switch-between-organizations}
 
-Om du tillhör fler än en organisation listar växlaren överst i sidofältet dem under **Organisationer**. Organisationen du väljer avgör vad **Flotta**, **Flottkarta**, **Uppdrag**, **Nätverk** och instrumentpanelen visar. Fleet Manager kommer ihåg ditt val i den här webbläsaren.
+Om du tillhör fler än en organisation listar växlaren överst i sidofältet dem under **Organisationer**. Organisationen du väljer avgör vad **Flotta**, **Flottkarta**, **Uppdrag**, **Connect GCS** och instrumentpanelen visar. Fleet Manager kommer ihåg ditt val i den här webbläsaren.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Organisationsväxlaren öppen i sidofältet med två organisationer" caption="Organisationsväxlaren öppen med Nordwind Aerial Services och Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Om du tillhör fler än en organisation listar växlaren överst i sidofältet d
 Gå till **Inställningar → Organisationer**. Fliken listar de organisationer där du är Ägare eller Admin.
 
 - **Byt namn eller ändra beskrivningen:** Ägare eller Admin. Redigera **Namn** eller **Beskrivning** och välj **Spara ändringar**.
-- **Ta bort:** endast Ägare. Välj **Ta bort organisation** och bekräfta. Det tar bort alla drönare, deras telemetrihistorik, uppdrag, strömbindningar och teammedlemskap, och det går inte att ångra.
+- **Ta bort:** endast Ägare. Välj **Ta bort organisation** och bekräfta. Det tar bort alla drönare, deras telemetrihistorik, uppdrag och teammedlemskap, och det går inte att ångra.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Fliken Organisationer i Inställningar med namn, beskrivning och knappen Ta bort organisation" caption="Inställningar → Organisationer för Ägaren, med Spara ändringar och Ta bort organisation." />
 

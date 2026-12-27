@@ -19,7 +19,7 @@ Az oldalon négy fül található: **Áttekintés**, **Terminál**, **Naplók** 
 
 <Screenshot id="fleet-manager/drone-detail" alt="UAV részletei, Áttekintés fül az UAVcast alkalmazás kártyával és a MAVLink / Repülésvezérlő kártyával" caption="Áttekintés fül egy élesített VTOL-ról AUTO módban: UAVcast alkalmazás kártya a CPU-hőm., CPU, Memória és Lemez adatokkal, valamint a MAVLink / Repülésvezérlő kártya akkumulátorral, GPS-sel, magassággal és iránnyal." />
 
-Az **UAVcast alkalmazás** kártya a társszámítógépet írja le: a kapcsolat állapotát (**Csatlakozva**, **Várakozás adatokra...** vagy **Csatlakozás...**), a **Gépnév** és az **Üzemidő** adatokat, a **CPU-hőm.**, a **CPU**, a **Memória** és a **Lemez** kihasználtságát, az UAVcast-Pro szolgáltatásokat és állapotukat, valamint a drón hálózati címeit (LAN és VPN). Itt vannak a gombok is az [UAVcast-Pro távoli megnyitásához](./remote-uavcast.mdx): a **Megnyitás proxyn át**, és ha a drón a VPN-en van, a **Megnyitás VPN-en át**.
+Az **UAVcast alkalmazás** kártya a társszámítógépet írja le: a kapcsolat állapotát (**Csatlakozva**, **Várakozás adatokra...** vagy **Csatlakozás...**), a **Gépnév** és az **Üzemidő** adatokat, a **CPU-hőm.**, a **CPU**, a **Memória** és a **Lemez** kihasználtságát, az UAVcast-Pro szolgáltatásokat és állapotukat, valamint a drón hálózati címeit (LAN és VPN). Itt van a gomb is az [UAVcast-Pro távoli megnyitásához](./remote-uavcast.mdx): az **Open via Proxy**.
 
 A **MAVLink / Repülésvezérlő** kártya azt mutatja, amit a repülésvezérlő jelez: **ÉLESÍTVE** vagy **LEFEGYVEREZVE** állapotot, a **FAILSAFE** és a **GCS failsafe** jelzéseket, az **Akku** értékét, a **GPS** adatait (műholdak és rögzítés), a **Magasság** és az **Irány** értékét.
 
@@ -27,9 +27,9 @@ A **MAVLink / Repülésvezérlő** kártya azt mutatja, amit a repülésvezérl�
 A forrón futó Raspberry Pi lelassul, és a videó szenved meg elsőként. Ha a **CPU-hőm.** repülés közben emelkedik, lásd: [Alulfeszültség és throttling](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Csatlakoztatott földi állomások {#connected-ground-stations}
+### Open in MavCraft {#open-in-mavcraft}
 
-A kártyák alatt a **Csatlakoztatott földi állomások** lista azokat a földi állomásokat mutatja, amelyek a drón adatfolyamait fogadják, a **Videó** és **Telemetria** kapcsolókkal, valamint a **Szünet** / **Folytatás** gombokkal. A **GCS hozzáadása** gomb (csak tulajdonosoknak és adminoknak) egy másik földi állomást rendel a drónhoz. Ez ugyanazt az adatfolyam-hozzárendelést hozza létre, mint a **Hálózat → Adatfolyam-hozzárendelések** menüpontban, a földi állomás következő szabad portjaival, és elküldi az új célt a drónnak. Lásd: [Adatfolyam-hozzárendelések](../connect-gcs.mdx).
+A kártyák alatt az **Open in MavCraft** kártya mutatja a drón **Connect ID**-ját a közvetlen kapcsolatához. Másolja ki, hogy VPN nélkül repülhessen a drónnal a [MavCraftból](../../mavcraft/index.mdx). QGroundControl vagy Mission Planner esetén lásd: [Földi állomás csatlakoztatása](../connect-gcs.mdx).
 
 ## Terminál {#terminal}
 

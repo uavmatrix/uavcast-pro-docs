@@ -20,9 +20,8 @@ Börja med det du ser. Varje rad länkar till åtgärden, antingen nedan eller p
 | Drönaren är **OFFLINE** | Ingen internetanslutning, port 8883 blockerad eller UAVcast-Pro körs inte | [Drönare offline i Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Ny parkoppling krävs** | Gammalt anslutningscertifikat | [Gör en ny parkoppling av drönaren](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **INGEN MAVLINK** på kartan | UAVcast-Pro har inga data från flygkontrollen | [Ingen MAVLink-heartbeat](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Bindningen misslyckas: **Det gick inte att skicka konfigurationen till drönaren – den kan vara offline** | Drönaren är offline, eller bekräftade inte inom 15 s | [Bindningen sparas inte](#binding-wont-save) |
-| Bindningen finns, ingen telemetri eller video i markstationen | Brandvägg, fel port eller att strömmen är avstängd | [Inga strömmar i markstationen](#no-stream-at-the-ground-station) |
-| Markstationen har gått med i VPN men kan inte nå drönaren | Enhetstyp, drönaren inte på VPN, eller UDP blockerad | [VPN ansluten men kan inte nå drönaren](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Ingen telemetri eller video i markstationen | Brandvägg, fel port eller att strömmen är avstängd | [Inga strömmar i markstationen](#no-stream-at-the-ground-station) |
+| Markstationen på VPN:et kan inte nå drönaren | Drönaren inte på VPN, fel adress, eller UDP blockerad | [VPN ansluten men kan inte nå drönaren](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Kommandon fungerar inte, **UAVcast måste uppgraderas** | Drönaren är offline, Betraktare-roll, eller äldre UAVcast-Pro | [Kommandon misslyckas](#commands-fail) |
 | **Tidsgränsen för begäran gick ut. UAVcast kanske inte går att nå.** när du öppnar UAVcast-Pro på distans | Långsam länk via proxyn | [Proxyn är långsam eller ofullständig](#proxy-is-slow-or-incomplete) |
 | Inbjudningen via e-post kom aldrig fram | Skräppostfilter, eller fel adress | [Inbjudan har inte kommit fram](#invitation-not-received) |
@@ -46,18 +45,14 @@ Börja med det du ser. Varje rad länkar till åtgärden, antingen nedan eller p
 
 Drönaren har 15 minuter efter kodens utgång på sig att hämta sitt certifikat. Efter det parkopplar du igen.
 
-## Bindningen sparas inte {#binding-wont-save}
-
-Fleet Manager sparar bara en bindning när drönaren har bekräftat den. Kontrollera att drönaren visar **ONLINE** och försök sedan igen. Om drönaren är online men bindningarna fortfarande misslyckas kanske drönaren inte är på VPN:et. Kontrollera **Nätverk → Anslutna enheter** efter den med typen **UAV**, eller använd **Skicka till drönaren**.
-
 ## Inga strömmar i markstationen {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. På **Nätverk → Strömbindningar** kontrollerar du att **Video** och **Telemetri** är påslagna och noterar **Portar**.
-2. Kontrollera att markstationsprogrammet lyssnar på exakt de portarna. Bara den första drönaren på en laptop använder 5600 / 14550. Varje ytterligare drönare har egna portar.
+1. I UAVcast-Pro på drönaren öppnar du **Ground Control Stations** och kontrollerar att markstationens mål har **Video** och **Telemetri** påslagna, och noterar dess portar.
+2. Kontrollera att markstationsprogrammet lyssnar på exakt de portarna. Standardvärdena är 5600 för video och 14550 för telemetri; en andra drönare på samma laptop behöver egna portar.
 3. Tillåt inkommande UDP på de portarna i laptopens brandvägg. På Windows tillåter du QGroundControl eller Mission Planner på **Privata** och **Offentliga** nätverk.
-4. Kör `tailscale status` på laptopen och kontrollera att drönaren finns med i listan.
+4. Om du ansluter över din egen VPN, kör `tailscale status` (eller kontrollera ZeroTier) på laptopen och bekräfta att drönaren finns med.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Mer information: [Ingen telemetri i markstationen](../troubleshooting/no-telemet
 
 ## Proxyn är långsam eller ofullständig {#proxy-is-slow-or-incomplete}
 
-**Öppna via proxy** skickar varje sidbegäran över drönarens datalänk, med 30 sekunder per begäran, och bär inte live-funktioner (WebSocket). På en svag mobil datalänk väntar du tills sidan har laddats klart, eller ansluter till VPN:et och använder **Öppna via VPN**. Se [Öppna UAVcast-Pro på distans](./fleet/remote-uavcast.mdx).
+**Open via Proxy** skickar varje sidbegäran över drönarens datalänk, med 30 sekunder per begäran, och bär inte live-funktioner (WebSocket). På en svag mobil datalänk väntar du tills sidan har laddats klart. Se [Öppna UAVcast-Pro på distans](./fleet/remote-uavcast.mdx).
 
 ## Inbjudan har inte kommit fram {#invitation-not-received}
 

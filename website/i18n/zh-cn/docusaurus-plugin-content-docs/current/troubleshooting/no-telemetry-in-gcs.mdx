@@ -50,7 +50,7 @@ UAVcast-Pro 通过 UDP 将 MAVLink 发送到您设置的地址和端口。地面
 
 ## 检查 3：蜂窝网络下使用 VPN 地址 {/* #check-3 */}
 
-通过 4G 连接时，无人机无法访问 `192.168.1.20` 之类的本地地址。请将您电脑的 VPN 地址（Fleet Manager VPN、Tailscale 或 ZeroTier）填入 **目标IP或主机**。
+通过 4G 连接时，无人机无法访问 `192.168.1.20` 之类的本地地址。请将您电脑的 VPN 地址（您自己的 Tailscale 或 ZeroTier 网络）填入 **目标IP或主机**。
 
 在电脑上对无人机的 VPN 地址执行 ping。如果 ping 失败，问题出在 VPN 上：请参阅 [VPN 已连接但无法访问无人机](./vpn-cant-reach-drone.mdx)。
 

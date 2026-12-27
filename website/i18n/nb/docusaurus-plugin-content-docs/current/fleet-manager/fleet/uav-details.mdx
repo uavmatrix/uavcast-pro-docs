@@ -19,7 +19,7 @@ Live data, sendt til nettleseren etter hvert som den kommer inn.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Fanen Oversikt på dronedetaljer med kortet UAVcast-applikasjonen og kortet MAVLink / flykontroller" caption="Fanen Oversikt for en armert VTOL i AUTO: kortet UAVcast-applikasjonen med CPU-temp., CPU, Minne og Disk, og kortet MAVLink / flykontroller med batteri, GPS, høyde og kurs." />
 
-**UAVcast-applikasjonen** beskriver følgedatamaskinen: tilkoblingstilstand (**Tilkoblet**, **Venter på data...** eller **Kobler til...**), **Vertsnavn**, **Oppetid**, **CPU-temp.**, **CPU**, bruken av **Minne** og **Disk**, tjenestene i UAVcast-Pro og deres tilstand, og dronens nettverksadresser (LAN og VPN). Den har også knappene for å [åpne UAVcast-Pro eksternt](./remote-uavcast.mdx): **Åpne via proxy** og, når dronen er på VPN-en, **Åpne via VPN**.
+**UAVcast-applikasjonen** beskriver følgedatamaskinen: tilkoblingstilstand (**Tilkoblet**, **Venter på data...** eller **Kobler til...**), **Vertsnavn**, **Oppetid**, **CPU-temp.**, **CPU**, bruken av **Minne** og **Disk**, tjenestene i UAVcast-Pro og deres tilstand, og dronens nettverksadresser (LAN og VPN). Den har også knappen for å [åpne UAVcast-Pro eksternt](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / flykontroller** viser det flykontrolleren rapporterer: **ARMERT** eller **AVARMERT**, flaggene **FAILSAFE** og **GCS-failsafe**, **Batteri**, **GPS** (satellitter og posisjonsfiks), **Høyde** og **Kurs**.
 
@@ -27,9 +27,9 @@ Live data, sendt til nettleseren etter hvert som den kommer inn.
 En Raspberry Pi som blir varm, går saktere, og video er det første som lider. Hvis **CPU-temp.** stiger under en flyging, se [Underspenning og strupping](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Tilkoblede bakkestasjoner {#connected-ground-stations}
+### Open in MavCraft {#open-in-mavcraft}
 
-Under kortene viser **Tilkoblede bakkestasjoner** bakkestasjonene som mottar strømmene fra denne dronen, med brytere for **Video** og **Telemetri** og **Pause** / **Fortsett**. **Legg til GCS** (for eiere og administratorer) binder en annen bakkestasjon til denne dronen. Den oppretter den samme strømbindingen som **Nettverk → Strømbindinger**, med de neste ledige portene på den bakkestasjonen, og sender den nye mottakeren til dronen. Se [Strømbindinger](../connect-gcs.mdx).
+Under kortene viser et kort **Open in MavCraft** dronens **Connect ID** for den direkte forbindelsen. Kopier den for å fly dronen fra [MavCraft](../../mavcraft/index.mdx) uten VPN. For QGroundControl eller Mission Planner, se [Koble til en bakkestasjon](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

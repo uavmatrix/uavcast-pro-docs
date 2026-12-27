@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager je cloudový přehled, který k němu patří. Když sp�
 ```
 
 - **Na dronu**: UAVcast-Pro spravuje sériový port řídicí jednotky a přeposílá MAVLink na každou pozemní stanici, kterou přidáte. Server kamery kóduje H.264 a posílá RTP přes UDP na stejné pozemní stanice. Bez vašeho zásahu nic nenaslouchá příchozím spojením s telemetrií.
-- **Mezi dronem a zemí**: v místní síti stačí vlastní IP adresa pozemní stanice. Přes 4G dron nemá veřejnou adresu, takže obě strany připojíte do VPN. [VPN Fleet Manager](../uavcast-pro/connectivity/vpn.mdx), která je součástí každé licence, to zařídí za vás. UAVcast-Pro se také může připojit k vaší vlastní síti Tailscale nebo ZeroTier.
+- **Mezi dronem a zemí**: v místní síti stačí vlastní IP adresa pozemní stanice. Přes 4G dron nemá veřejnou adresu, takže obě strany připojíte do [VPN](../uavcast-pro/connectivity/vpn.mdx) – vaší vlastní sítě Tailscale nebo ZeroTier.
 - **V cloudu**: po spárování dron udržuje odchozí spojení MQTT s Fleet Manager, ověřené certifikátem. Viz [Spárování dronu s Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## Co s ním můžete dělat {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager je cloudový přehled, který k němu patří. Když sp�
 | Video | Kamery CSI a USB pro Raspberry Pi, dvě kamery s přepínáním RC nebo dvojitým streamem, zvuk, vlastní pipeline GStreamer | [Kamera a video](../uavcast-pro/camera/index.mdx) |
 | Nahrávání | Ukládá video a telemetrii každého letu na dronu, s přehrávačem pro vyhodnocení letu | [Nahrávky](../uavcast-pro/camera/recordings.mdx) |
 | Letová mapa | Živá mapa, HUD v kokpitu, armování a odarmování, RTL a loiter, plánovač misí, inspektor MAVLinku, analýza logů | [Letová mapa](../uavcast-pro/flight-map/index.mdx) |
-| Připojení | 4G/LTE modemy s automatickým APN, VPN Fleet Manager nebo vaše vlastní síť Tailscale či ZeroTier, dynamické DNS, priorita Wi-Fi nebo modemu | [Připojení](/uavcast-pro/connectivity/) |
+| Připojení | 4G/LTE modemy s automatickým APN, vaše vlastní VPN Tailscale nebo ZeroTier, dynamické DNS, priorita Wi-Fi nebo modemu | [Připojení](/uavcast-pro/connectivity/) |
 | RTK | Klient NTRIP, který posílá korekce RTCM3 do řídicí jednotky | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Vlastní data | Propojí senzory a skripty s MAVLinkem a zobrazí je v grafech | [Injektory](../uavcast-pro/flight-controller/injectors.mdx), [Datové toky](../uavcast-pro/data-streams.mdx) |
 

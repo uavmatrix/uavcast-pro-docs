@@ -24,7 +24,7 @@ Parowanie łączy drona z UAVcast-Pro z Twoją organizacją w [UAVmatrix Fleet M
 2. Wybierz **Connect to Fleet Manager**. Dron pobiera kod z Fleet Manager i pokazuje **Pairing Code** z odliczaniem **Expires in**, a następnie *Waiting for Manager to confirm pairing...*.
 3. W drugiej karcie zaloguj się na [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) i przejdź do **Fleet → Connect a drone**.
 4. Wpisz kod z drona i sprawdź, czy dane urządzenia (nazwa hosta, architektura, wersja UAVcast-Pro) zgadzają się z dronem przed Tobą.
-5. Dokończ kroki w Fleet Manager (wybór VPN i nazwa).
+5. Dokończ kroki w Fleet Manager i potwierdź.
 6. Na dronie strona przełączy się na **Fleet Connection** ze statusem **Connected**.
 
 </Steps>
@@ -35,7 +35,7 @@ Parowanie łączy drona z UAVcast-Pro z Twoją organizacją w [UAVmatrix Fleet M
 Jeśli wygaśnie, zanim go wpiszesz, wybierz ponownie **Connect to Fleet Manager**, aby uzyskać nowy kod.
 :::
 
-Część po stronie Fleet Manager, w tym organizacje, VPN i to, co zrobić z dronem po dodaniu do floty, opisano w [Dodaj pierwszego drona do Fleet Manager](../fleet-manager/pair-uav.mdx).
+Część po stronie Fleet Manager, w tym organizacje i to, co zrobić z dronem po dodaniu do floty, opisano w [Dodaj pierwszego drona do Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## Po sparowaniu {/* #after-pairing */}
 
@@ -49,9 +49,9 @@ Karta **Fleet Connection** pokazuje:
 | **Manager URL** | Instancja Fleet Manager, z którą dron jest sparowany. |
 | **Last Connected** | Kiedy dron ostatnio połączył się z Fleet Manager. |
 
-Fleet Manager otrzymuje z drona telemetrię na żywo (pozycję, baterię, GPS, stan lotu), stan systemu UAVcast-Pro oraz możliwość zdalnego sterowania usługami. Miejsca docelowe stacji naziemnych, które Fleet Manager tworzy przez powiązania strumieni, pojawiają się na stronie [Stacje Naziemne](./ground-stations/index.mdx) z ikoną chmury.
+Fleet Manager otrzymuje z drona telemetrię na żywo (pozycję, baterię, GPS, stan lotu), stan systemu UAVcast-Pro oraz możliwość zdalnego sterowania usługami. Wszystko to przechodzi przez zaszyfrowane połączenie samego drona z Fleet Manager, bez VPN.
 
-Aby później dołączyć drona do VPN organizacji, użyj karty **Fleet Manager** na stronie [Sieć Prywatna VPN](./connectivity/vpn.mdx).
+Aby lecieć sparowanym dronem ze stacji naziemnej, takiej jak MavCraft, QGroundControl lub Mission Planner, zobacz [Podłącz stację naziemną do Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Rozparowanie {/* #unpair */}
 

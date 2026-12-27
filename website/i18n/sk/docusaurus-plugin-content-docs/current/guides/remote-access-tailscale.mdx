@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale je VPN postavená na WireGuard. Ak ju váš tím už používa, je to najrýchlejší spôsob, ako sa dostať k dronu cez 4G: dron aj váš notebook sa pripoja do tej istej tailnet siete a komunikujú cez svoje adresy `100.x.y.z`.
 
-Nemáte tailnet? VPN služby Fleet Manager, ktorá je súčasťou vašej licencie, robí to isté bez účtu Tailscale: pozrite si [Lietanie mimo vizuálneho dosahu cez 4G](./bvlos-4g.mdx) a [Zavedenie flotily](./fleet-onboarding.mdx).
+Nemáte tailnet? UAVcast-Pro sa môže pripojiť aj k vlastnej sieti ZeroTier: pozrite si [Dosiahnite dron cez 4G pomocou VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Potrebujete:** UAVcast-Pro s internetom na drone (Wi-Fi alebo modem), účet Tailscale a klienta Tailscale v notebooku.
 
@@ -26,7 +26,7 @@ Nemáte tailnet? VPN služby Fleet Manager, ktorá je súčasťou vašej licenci
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Stránka Virtuálna privátna sieť so zapnutým VPN, službou Tailscale, kartami Fleet Manager, Webové prihlásenie a Autentifikačný kľúč a informáciami o VPN zobrazujúcimi Nepripojené" caption="Virtuálna privátna sieť so službou Tailscale ešte pred prihlásením dronu (Nepripojené). Po prihlásení sa v časti Informácie o VPN zobrazia údaje o pripojení." />
+<Screenshot id="uavcast-pro/private-network" alt="Stránka Virtuálna privátna sieť so zapnutým VPN, službou Tailscale, kartami Webové prihlásenie a Autentifikačný kľúč a informáciami o VPN zobrazujúcimi Nepripojené" caption="Virtuálna privátna sieť so službou Tailscale ešte pred prihlásením dronu (Nepripojené). Po prihlásení sa v časti Informácie o VPN zobrazia údaje o pripojení." />
 
 :::tip Vypnite expiráciu kľúča pre drony
 Kľúče zariadení Tailscale expirujú a dron s expirovaným kľúčom vypadne z tailnetu, kým ho niekto znova neprihlási. Pole **Vyprší** ukazuje, kedy. V administračnej konzole Tailscale vypnite expiráciu kľúča pre drony, ktoré nasadzujete.
@@ -63,4 +63,3 @@ Pole **Relé** na stránke **Virtuálna privátna sieť** ukazuje, či premávka
 
 - Nefunguje ping na dron: [VPN je pripojená, ale k dronu sa nedá dostať](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping funguje, telemetria nie: [Žiadna telemetria v pozemnej stanici](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Ak sa dron neskôr spáruje s Fleet Manager a zvolíte **Nahradiť existujúcu VPN sieťou Fleet Managera**, opustí váš tailnet a pripojí sa do siete organizácie.

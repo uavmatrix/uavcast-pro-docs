@@ -25,7 +25,7 @@ Az UAVmatrix Fleet Manager a hozzá tartozó felhőalapú irányítópult. Ha az
 ```
 
 - **A drónon**: az UAVcast-Pro kezeli a repülésvezérlő soros portját, és minden hozzáadott földi állomásnak továbbítja a MAVLinket. A kameraszerver H.264-et kódol, és RTP-t küld UDP-n ugyanazoknak a földi állomásoknak. Bejövő telemetriakapcsolatokra nem figyel, hacsak nem ad hozzá ilyet.
-- **A drón és a föld között**: helyi hálózaton a földi állomás saját IP-címe elég. 4G-n a drónnak nincs nyilvános címe, ezért mindkét végét VPN-re kell kötni. A [Fleet Manager VPN](../uavcast-pro/connectivity/vpn.mdx), amely minden licenccel jár, ezt automatikusan elvégzi; az UAVcast-Pro csatlakozhat a saját Tailscale- vagy ZeroTier-hálózatához is.
+- **A drón és a föld között**: helyi hálózaton a földi állomás saját IP-címe elég. 4G-n a drónnak nincs nyilvános címe, ezért mindkét végét egy [VPN](../uavcast-pro/connectivity/vpn.mdx)-re kell kötni: a saját Tailscale- vagy ZeroTier-hálózatra.
 - **A felhőben**: párosítás után a drón egy kimenő, tanúsítvánnyal hitelesített MQTT-kapcsolatot tart fenn a Fleet Managerrel. Lásd: [Drón párosítása a Fleet Managerrel](../uavcast-pro/fleet-pairing.mdx).
 
 ## Mit tud vele csinálni {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ Az UAVmatrix Fleet Manager a hozzá tartozó felhőalapú irányítópult. Ha az
 | Videó | Raspberry Pi CSI- és USB-kamerák, két kamera RC-kapcsolással vagy kettős adatfolyammal, hang, egyéni GStreamer-pipeline-ok | [Kamera és videó](../uavcast-pro/camera/index.mdx) |
 | Felvétel | Minden repülés videóját és telemetriáját rögzíti a drónon, repüléselemző lejátszóval | [Felvételek](../uavcast-pro/camera/recordings.mdx) |
 | Repülési térkép | Élő térkép, pilótafülke-HUD, élesítés és lefegyverzés, RTL és loiter, missziótervező, MAVLink-vizsgáló, naplóelemzés | [Repülési térkép](../uavcast-pro/flight-map/index.mdx) |
-| Kapcsolódás | 4G/LTE-modemek automatikus APN-kereséssel, a Fleet Manager VPN vagy a saját Tailscale- vagy ZeroTier-hálózat, dinamikus DNS, a Wi-Fi és a modem közötti prioritás | [Kapcsolódás](/uavcast-pro/connectivity/) |
+| Kapcsolódás | 4G/LTE-modemek automatikus APN-kereséssel, a saját Tailscale- vagy ZeroTier-hálózat, dinamikus DNS, a Wi-Fi és a modem közötti prioritás | [Kapcsolódás](/uavcast-pro/connectivity/) |
 | RTK | NTRIP-kliens, amely RTCM3-korrekciókat küld a repülésvezérlőnek | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Egyéni adatok | Szenzorok és szkriptek bekötése MAVLinkbe, és ábrázolásuk diagramokon | [Injektorok](../uavcast-pro/flight-controller/injectors.mdx), [Adatfolyamok](../uavcast-pro/data-streams.mdx) |
 

@@ -20,9 +20,8 @@ Mulailah dari apa yang Anda lihat. Setiap baris menautkan ke solusinya, baik di 
 | Drone **LURING** | Tidak ada internet, port 8883 diblokir, atau UAVcast-Pro tidak berjalan | [Drone luring di Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Perlu pasang ulang** | Sertifikat koneksi lama | [Pasang ulang drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **TANPA MAVLINK** di peta | UAVcast-Pro tidak menerima data dari flight controller | [Tidak ada heartbeat MAVLink](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Binding gagal: **Gagal mengirim konfigurasi ke drone - drone mungkin luring** | Drone luring, atau tidak mengonfirmasi dalam 15 detik | [Binding tidak tersimpan](#binding-wont-save) |
-| Binding ada, tetapi tidak ada telemetri atau video di stasiun darat | Firewall, port salah, atau stream dimatikan | [Tidak ada stream di stasiun darat](#no-stream-at-the-ground-station) |
-| Stasiun darat sudah bergabung ke VPN tetapi tidak bisa menjangkau drone | Jenis perangkat, drone tidak ada di VPN, atau UDP diblokir | [VPN terhubung tetapi tidak bisa menjangkau drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Tidak ada telemetri atau video di stasiun darat | Firewall, port salah, atau stream dimatikan | [Tidak ada stream di stasiun darat](#no-stream-at-the-ground-station) |
+| Stasiun darat di VPN tidak bisa menjangkau drone | Drone tidak ada di VPN, alamat salah, atau UDP diblokir | [VPN terhubung tetapi tidak bisa menjangkau drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Perintah tidak berfungsi, **Perlu upgrade UAVcast** | Drone luring, peran Pengamat, atau UAVcast-Pro lama | [Perintah gagal](#commands-fail) |
 | **Waktu permintaan habis. UAVcast mungkin tidak dapat dijangkau** saat membuka UAVcast-Pro dari jarak jauh | Link lambat lewat proxy | [Proxy lambat atau tidak lengkap](#proxy-is-slow-or-incomplete) |
 | Email undangan tidak pernah sampai | Filter spam, atau alamat salah | [Undangan tidak diterima](#invitation-not-received) |
@@ -46,18 +45,14 @@ Mulailah dari apa yang Anda lihat. Setiap baris menautkan ke solusinya, baik di 
 
 Drone punya waktu 15 menit setelah kode kedaluwarsa untuk mengambil sertifikatnya. Setelah itu, pasangkan lagi.
 
-## Binding tidak tersimpan {#binding-wont-save}
-
-Fleet Manager hanya menyimpan binding setelah drone mengonfirmasinya. Pastikan drone menampilkan **DARING**, lalu coba lagi. Jika drone daring tetapi binding masih gagal, drone mungkin tidak berada di VPN. Periksa **Jaringan → Perangkat terhubung** untuk drone itu dengan jenis **UAV**, atau gunakan **Kirim ke drone**.
-
 ## Tidak ada stream di stasiun darat {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. Di **Jaringan → Binding stream**, pastikan **Video** dan **Telemetri** dalam keadaan aktif, lalu catat **Port**-nya.
-2. Pastikan perangkat lunak stasiun darat mendengarkan tepat di port tersebut. Hanya drone pertama di laptop yang memakai 5600 / 14550. Setiap drone berikutnya punya port sendiri.
+1. Di UAVcast-Pro pada drone, buka **Ground Control Stations** dan pastikan tujuan stasiun darat memiliki **Video** dan **Telemetri** yang aktif, lalu catat port-nya.
+2. Pastikan perangkat lunak stasiun darat mendengarkan tepat di port tersebut. Port default adalah 5600 untuk video dan 14550 untuk telemetri; drone kedua di laptop yang sama memerlukan port sendiri.
 3. Izinkan UDP masuk di port tersebut pada firewall laptop. Di Windows, izinkan QGroundControl atau Mission Planner di jaringan **Private** dan **Public**.
-4. Jalankan `tailscale status` di laptop dan pastikan drone tercantum.
+4. Jika Anda terhubung lewat VPN sendiri, jalankan `tailscale status` (atau periksa ZeroTier) di laptop dan pastikan drone tercantum.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Selengkapnya: [Tidak ada telemetri di stasiun darat](../troubleshooting/no-telem
 
 ## Proxy lambat atau tidak lengkap {#proxy-is-slow-or-incomplete}
 
-**Buka via proxy** meneruskan setiap permintaan halaman lewat link drone, dengan batas 30 detik per permintaan, dan tidak membawa fitur langsung (WebSocket). Pada link seluler yang lemah, tunggu halaman selesai dimuat, atau bergabunglah ke VPN dan gunakan **Buka via VPN**. Lihat [Buka UAVcast-Pro dari jarak jauh](./fleet/remote-uavcast.mdx).
+**Open via Proxy** meneruskan setiap permintaan halaman lewat link drone, dengan batas 30 detik per permintaan, dan tidak membawa fitur langsung (WebSocket). Pada link seluler yang lemah, tunggu halaman selesai dimuat. Lihat [Buka UAVcast-Pro dari jarak jauh](./fleet/remote-uavcast.mdx).
 
 ## Undangan tidak diterima {#invitation-not-received}
 

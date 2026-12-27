@@ -21,7 +21,7 @@ Nyílt forráskódú autopilóta-firmware multikopterekhez, repülőgépekhez, V
 
 ### Hitelesítési kulcs {#auth-key}
 
-Olyan Tailscale-kulcs, amely böngésző nélkül jelentkezteti be az eszközt egy tailnetbe. A Fleet Manager a hitelesítési kulcsokkal teszi a földi állomásokat a szervezet VPN-jére.
+Olyan Tailscale-kulcs, amely böngésző nélkül jelentkezteti be az eszközt egy tailnetbe. Az UAVcast-Pro ezzel csatlakoztathat egy drónt a saját Tailscale-hálózatához.
 
 ### Bitráta {#bitrate}
 
@@ -119,10 +119,6 @@ Az átvitel, amelyet az UAVcast-Pro a videóhoz és a telemetriához használ: g
 
 ArduPilot-paraméterek, amelyek megadják, milyen protokollt beszél egy soros port (2 = MAVLink2), és milyen gyorsan.
 
-### Adatfolyam-hozzárendelés {#stream-binding}
-
-A Fleet Managerben olyan kapcsolat, amely egy drón videóját és telemetriáját saját portokon egy földi állomásnak küldi.
-
 ### sysid / compid {#sysid--compid}
 
 A MAVLink-rendszerazonosító (melyik jármű) és a komponensazonosító (a jármű melyik része). A repülésvezérlő általában sysid 1, compid 1.
@@ -133,11 +129,11 @@ Privát Tailscale-hálózat.
 
 ### Tailscale {#tailscale}
 
-WireGuard-alapú VPN. Az UAVcast-Pro csatlakozhat a saját tailnetjéhez vagy a Fleet Manager szervezeti hálózatához.
+WireGuard-alapú VPN. Az UAVcast-Pro csatlakozhat a saját tailnetjéhez.
 
 ### UAVnet {#uavnet}
 
-Az UAVmatrix üzemeltetett ZeroTier-hálózati vezérlője, az uavnet.uavmatrix.com címen. Megszüntetése folyamatban van, a Fleet Manager VPN váltja; a meglévő felhasználóknak át kell állniuk a Fleet Managerre.
+Az UAVmatrix üzemeltetett ZeroTier-hálózati vezérlője, az uavnet.uavmatrix.com címen. Megszüntetése folyamatban van; a meglévő felhasználóknak saját Tailscale- vagy ZeroTier-hálózatra kell átállniuk.
 
 ### VRS (virtuális referenciaállomás) {#vrs-virtual-reference-station}
 

@@ -19,7 +19,7 @@ sidebar_position: 2
 
 <Screenshot id="fleet-manager/drone-detail" alt="無人機詳細資訊的 Overview 分頁，包含 UAVcast Application 卡片與 MAVLink / Flight Controller 卡片" caption="已在 AUTO 模式下解鎖的 VTOL 之 Overview 分頁：UAVcast Application 卡片含 CPU Temp、CPU、Memory 與 Disk，MAVLink / Flight Controller 卡片含電池、GPS、高度與航向。" />
 
-**UAVcast Application** 描述伴隨電腦：連線狀態（**Connected**、**Waiting for data...** 或 **Connecting...**）、**Hostname**、**Uptime**、**CPU Temp**、**CPU**、**Memory** 與 **Disk** 使用量、UAVcast-Pro 服務及其狀態，以及無人機的網路位址（LAN 與 VPN）。此卡片也有[遠端開啟 UAVcast-Pro](./remote-uavcast.mdx) 的按鈕：**Open via Proxy**，以及在無人機位於 VPN 上時才會出現的 **Open via VPN**。
+**UAVcast Application** 描述伴隨電腦：連線狀態（**Connected**、**Waiting for data...** 或 **Connecting...**）、**Hostname**、**Uptime**、**CPU Temp**、**CPU**、**Memory** 與 **Disk** 使用量、UAVcast-Pro 服務及其狀態，以及無人機的網路位址（LAN 與 VPN）。此卡片也有[遠端開啟 UAVcast-Pro](./remote-uavcast.mdx) 的按鈕：**Open via Proxy**。
 
 **MAVLink / Flight Controller** 顯示飛行控制器回報的資訊：**ARMED** 或 **DISARMED**、**FAILSAFE** 與 **GCS FAILSAFE** 旗標、**Battery**、**GPS**（衛星數與定位）、**Altitude** 與 **Heading**。
 
@@ -27,9 +27,9 @@ sidebar_position: 2
 運轉過熱的 Raspberry Pi 會降速，而視訊首先會受到影響。若飛行期間 **CPU Temp** 持續上升，請參閱[欠壓與降頻](../../troubleshooting/undervoltage-and-throttling.mdx)。
 :::
 
-### 已連線的地面站 {/* #connected-ground-stations */}
+### Open in MavCraft {/* #connected-ground-stations */}
 
-在卡片下方，**Connected Ground Stations** 會列出接收此無人機串流的地面站，並附有 **Video** 與 **Telemetry** 開關，以及 **Pause** ／ **Resume**。**Add GCS**（Owner 與 Admin）可將另一個地面站綁定到此無人機。它會建立與 **Network → Stream Bindings** 相同的串流綁定，使用該地面站上接續的可用連接埠，並將新的目的地傳送給無人機。請參閱[串流綁定](../connect-gcs.mdx)。
+在卡片下方，**Open in MavCraft** 卡片會顯示無人機用於 Direct link 直接連線的 **Connect ID**。複製它即可在 [MavCraft](../../mavcraft/index.mdx) 中飛行此無人機，無需 VPN。若要使用 QGroundControl 或 Mission Planner，請參閱[連接地面站](../connect-gcs.mdx)。
 
 ## 終端機 {/* #terminal */}
 

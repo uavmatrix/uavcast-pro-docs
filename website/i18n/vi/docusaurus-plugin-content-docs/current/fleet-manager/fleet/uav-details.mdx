@@ -19,7 +19,7 @@ Dữ liệu trực tiếp, được đẩy về trình duyệt ngay khi nhận �
 
 <Screenshot id="fleet-manager/drone-detail" alt="Tab Tổng quan trong chi tiết UAV với thẻ Ứng dụng UAVcast và thẻ MAVLink / Bộ điều khiển bay" caption="Tab Tổng quan của một VTOL đã arm ở AUTO: thẻ Ứng dụng UAVcast với Nhiệt độ CPU, CPU, Bộ nhớ và Đĩa, và thẻ MAVLink / Bộ điều khiển bay với pin, GPS, độ cao và hướng." />
 
-**Ứng dụng UAVcast** mô tả máy tính đồng hành: trạng thái kết nối (**Đã kết nối**, **Đang chờ dữ liệu...** hoặc **Đang kết nối...**), **Tên máy**, **Thời gian chạy**, **Nhiệt độ CPU**, **CPU**, mức sử dụng **Bộ nhớ** và **Đĩa**, các dịch vụ UAVcast-Pro cùng trạng thái, và địa chỉ mạng của drone (LAN và VPN). Thẻ này cũng có các nút [mở UAVcast-Pro từ xa](./remote-uavcast.mdx): **Mở qua Proxy** và, khi drone nằm trên VPN, **Mở qua VPN**.
+**Ứng dụng UAVcast** mô tả máy tính đồng hành: trạng thái kết nối (**Đã kết nối**, **Đang chờ dữ liệu...** hoặc **Đang kết nối...**), **Tên máy**, **Thời gian chạy**, **Nhiệt độ CPU**, **CPU**, mức sử dụng **Bộ nhớ** và **Đĩa**, các dịch vụ UAVcast-Pro cùng trạng thái, và địa chỉ mạng của drone (LAN và VPN). Thẻ này cũng có nút [mở UAVcast-Pro từ xa](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Bộ điều khiển bay** hiển thị những gì bộ điều khiển bay báo cáo: **ĐÃ ARM** hoặc **ĐÃ DISARM**, các nhãn **FAILSAFE** và **Failsafe GCS**, **Pin**, **GPS** (số vệ tinh và trạng thái định vị), **Độ cao** và **Hướng**.
 
@@ -27,9 +27,9 @@ Dữ liệu trực tiếp, được đẩy về trình duyệt ngay khi nhận �
 Raspberry Pi nóng lên sẽ chạy chậm lại, và video là thứ đầu tiên bị ảnh hưởng. Nếu **Nhiệt độ CPU** tăng trong chuyến bay, xem [Sụt áp và giảm xung nhịp](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Trạm mặt đất đã kết nối {#connected-ground-stations}
+### Open in MavCraft {#connected-ground-stations}
 
-Bên dưới các thẻ, **Trạm mặt đất đã kết nối** liệt kê các trạm mặt đất nhận luồng của drone này, với các công tắc **Video** và **Telemetry** cùng **Tạm dừng** / **Tiếp tục**. **Thêm GCS** (Owner và Admin) gắn thêm một trạm mặt đất khác vào drone này. Nút này tạo cùng liên kết luồng như **Mạng → Liên kết luồng**, dùng các cổng trống tiếp theo trên trạm mặt đất đó, rồi gửi đích mới tới drone. Xem [Liên kết luồng](../connect-gcs.mdx).
+Bên dưới các thẻ, một thẻ **Open in MavCraft** hiển thị **Connect ID** của drone cho liên kết trực tiếp (Direct link). Sao chép để bay drone từ [MavCraft](../../mavcraft/index.mdx) mà không cần VPN. Với QGroundControl hoặc Mission Planner, xem [Kết nối trạm mặt đất](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

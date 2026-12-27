@@ -11,7 +11,7 @@ Een drone hoort tegelijk bij één organisatie. Deze pagina behandelt de drie di
 
 ## Een drone opnieuw koppelen {/* #re-pair-a-drone */}
 
-Opnieuw koppelen vernieuwt het verbindingscertificaat van de drone. De drone behoudt zijn record in Fleet Manager: naam, telemetriegeschiedenis, opgeslagen vluchten en streamkoppelingen blijven zoals ze zijn.
+Opnieuw koppelen vernieuwt het verbindingscertificaat van de drone. De drone behoudt zijn record in Fleet Manager: naam, telemetriegeschiedenis en opgeslagen vluchten blijven zoals ze zijn.
 
 U hebt dit nodig wanneer:
 
@@ -41,7 +41,7 @@ Gebruik dit wanneer een drone buiten gebruik wordt gesteld, wordt verkocht of na
 
 </Steps>
 
-Als de drone online is, vertelt Fleet Manager eerst UAVcast-Pro om hem te ontkoppelen en wacht het maximaal 5 seconden op een antwoord. UAVcast-Pro toont dan opnieuw **Connect to Fleet Manager** en verlaat de VPN van de organisatie.
+Als de drone online is, vertelt Fleet Manager eerst UAVcast-Pro om hem te ontkoppelen en wacht het maximaal 5 seconden op een antwoord. UAVcast-Pro toont dan opnieuw **Connect to Fleet Manager**.
 
 Als de drone offline is of niet antwoordt, vraagt **UAVcast Not Responding** of u wilt doorgaan. **Delete Anyway** verwijdert hem alleen uit Fleet Manager. Selecteer daarna de eerstvolgende keer dat u de drone kunt bereiken zelf **Disconnect from Fleet** in UAVcast-Pro. Tot die tijd denkt hij nog dat hij gekoppeld is.
 
@@ -53,8 +53,7 @@ Als de drone offline is of niet antwoordt, vraagt **UAVcast Not Responding** of 
 |---|---|
 | Het drone-record en de naam | Vermeldingen in **Recent Activity** |
 | Alle opgeslagen telemetrie en vluchtgeschiedenis, inclusief opgeslagen vluchten | Opgeslagen missies (die horen bij de organisatie) |
-| Opdrachtgeschiedenis en streamkoppelingen | De UAVcast-Pro-licentie, die op de drone geactiveerd blijft |
-| Het VPN-apparaat van de drone | |
+| Opdrachtgeschiedenis | De UAVcast-Pro-licentie, die op de drone geactiveerd blijft |
 
 :::warning Dit kan niet ongedaan worden gemaakt
 Er is geen export van de vluchtgeschiedenis mogelijk voordat u een drone verwijdert. Als u de gegevens nodig hebt, speel dan of leg eerst vast wat u nodig hebt via de [Vlucthistorie](../map/flight-history.mdx).
@@ -84,6 +83,6 @@ Fleet Manager identificeert een drone met een apparaat-ID. UAVcast-Pro berekent 
 
 1. Verwijder de oude drone in Fleet Manager (of bewaar hem zolang u de geschiedenis nog nodig hebt).
 2. Installeer UAVcast-Pro op de nieuwe computer en activeer de licentie. Zie [Uw licentie activeren](../../get-started/license-activation.mdx).
-3. Koppel hem als nieuwe drone en maak de streamkoppelingen opnieuw aan.
+3. Koppel hem als nieuwe drone.
 
 </Steps>

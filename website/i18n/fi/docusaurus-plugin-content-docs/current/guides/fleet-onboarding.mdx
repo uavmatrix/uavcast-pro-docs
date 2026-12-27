@@ -1,13 +1,13 @@
 ---
 title: "Dronelaivaston käyttöönotto Fleet Managerilla"
 sidebar_label: "Dronelaivaston käyttöönotto"
-description: "Suunnittele lisenssit ja nimeä, paritä ja yhdistä yli 20 UAVcast-Pro-dronea UAVmatrix Fleet Manageriin. Mukana tiimin roolit, organisaation VPN ja striimikytkennät."
+description: "Suunnittele lisenssit ja nimeä, paritä ja yhdistä yli 20 UAVcast-Pro-dronea UAVmatrix Fleet Manageriin. Mukana tiimin roolit ja maa-asemat."
 sidebar_position: 9
 ---
 
 # Dronelaivaston käyttöönotto Fleet Managerilla
 
-Tämä opas käy läpi, miten noin 20 dronen laivasto tuodaan kerralla [UAVmatrix Fleet Manageriin](../fleet-manager/index.mdx): lisenssit, nimeäminen, paritus, organisaation VPN ja maa-asemien yhdistäminen droneihin. Oletamme, että jokaisessa dronessa on jo UAVcast-Pro, lentokontrolleri kytkettynä ja internetyhteys.
+Tämä opas käy läpi, miten noin 20 dronen laivasto tuodaan kerralla [UAVmatrix Fleet Manageriin](../fleet-manager/index.mdx): lisenssit, nimeäminen, paritus ja maa-asemien yhdistäminen droneihin. Oletamme, että jokaisessa dronessa on jo UAVcast-Pro, lentokontrolleri kytkettynä ja internetyhteys.
 
 ## 1. Suunnittele lisenssit {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Toista jokaiselle dronelle. Kun kaksi selainikkunaa on vierekkäin (dronen UAVca
 2. Siirry Fleet Managerissa kohtaan **Parvi → Parita laite**.
 3. Valitse **Valitse organisaatio** ja sitten **Syötä parituskoodi**.
 4. **Vahvista laite**: tarkista nimi, isäntänimi, arkkitehtuuri ja UAVcast-versio, jotta parität juuri sen dronen, jonka luulet parittavasi.
-5. **VPN-yhteys**: rastita **Ota VPN käyttöön tälle dronelle**, jos maa-asemien pitää tavoittaa drone organisaation VPN:n kautta. Jos drone käyttää jo Tailscalea, **Korvaa nykyinen VPN Fleet Managerin verkolla** siirtää sen organisaation verkkoon.
-6. **Viimeistele paritus**. UAVcast-Prossa **Fleet-yhteys** muuttuu tilaan **Yhdistetty**.
+5. **Viimeistele paritus**. UAVcast-Prossa **Fleet-yhteys** muuttuu tilaan **Yhdistetty**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Avaa **Parvi**. Jokaisen dronen pitäisi näkyä listalla online-tilassa. Kohdas
 
 ## 6. Yhdistä maa-asemat {#6-connect-the-ground-stations}
 
-<Steps>
+Fleet Manager näyttää itse jokaisen dronen elävällä kartalla telemetrian ja ohjauksen kanssa, ilman VPN:ää ja ilman mitään määritettävää. Jos haluat lentää dronea operaattorin tietokoneen maa-ohjelmistolla:
 
-1. Siirry kohtaan **Verkko** ja paina **Ota VPN-verkko käyttöön**, jos organisaation VPN ei ole vielä päällä.
-2. Paina **Yhdistä laite**, valitse **Maa-asema (GCS)** ja kopioi **GCS:n yhdistämiskomento**. Aja se päätteessä **maa-aseman kannettavalla**, johon Tailscale on asennettu. Älä liitä sitä UAVcast-Proon.
-3. Kannettava ilmestyy kohtaan **Maa-asemat**, kun se on yhdistetty.
-4. Paina kohdassa **Striimikytkennät** painiketta **Lisää striimikytkentä** ja yhdistä jokainen drone maa-asemaan, joka sen vastaanottaa. Dronen pitää olla online-tilassa, koska Fleet Manager lähettää sille kohteen.
-5. Jokainen kytkentä saa oman porttilohkonsa siinä maa-asemassa: ensimmäinen drone käyttää oletuksia, 5600 (video) ja 14550 (telemetria), ja jokainen seuraava drone saa seuraavan vapaan lohkon. Määritä maa-asemaohjelmisto kunkin kytkennän näyttämillä porteilla.
+- **MavCraft:** kopioi dronen **Connect ID** Fleet Managerin **Connect GCS** -sivulta ja liitä se MavCraftiin. Operaattori hyväksyy yhteyden dronella UAVcast-Prossa kohdassa **Ground Control Stations → Direct link**. Ei VPN:ää, ei porttiohjausta.
+- **QGroundControl tai Mission Planner:** ota dronen oma Tailscale- tai ZeroTier-VPN käyttöön UAVcast-Prossa, liitä kannettava samaan verkkoon ja lisää se kohteeksi dronen **Ground Control Stations** -sivulle omilla porteillaan.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Fleet Managerin Verkko-sivu, jossa striimikytkennät yhdistävät useita drooneja yhteen maa-asemaan automaattisesti määritettyine portteineen" caption="Verkko → Striimikytkennät: jokainen kytkentä näyttää maa-aseman sekä sen video- ja telemetriaportit." />
-
-Lisätiedot: [Yhdistä maa-asema Fleet Managerin VPN-verkkoon](../fleet-manager/connect-gcs.mdx) ja [Striimikytkennät](../fleet-manager/connect-gcs.mdx).
-
-:::note Kaksoisvirta ja ääni
-Jokainen kytkentä saa maa-asemalta oman porttilohkonsa. Lohkoon mahtuu dronen toisen kameran ja äänen portit videoportin jälkeen, joten useat drooneet voivat jakaa saman maa-aseman.
-:::
+Lisätiedot: [Yhdistä maa-asema](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Päivittäinen käyttö {#7-day-to-day}
 

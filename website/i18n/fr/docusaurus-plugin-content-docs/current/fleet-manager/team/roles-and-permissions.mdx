@@ -1,7 +1,7 @@
 ---
 title: "Rôles et permissions de Fleet Manager (propriétaire, administrateur, observateur)"
 sidebar_label: "Rôles et permissions"
-description: "Matrice exacte des permissions des rôles Propriétaire, Administrateur et Observateur de Fleet Manager : appairage, commandes de vol, terminal, missions, VPN et équipe."
+description: "Matrice exacte des permissions des rôles Propriétaire, Administrateur et Observateur de Fleet Manager : appairage, commandes de vol, terminal, missions et équipe."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager propose trois rôles, définis pour chaque organisation. Une perso
 | Rôle | En bref |
 |---|---|
 | **Propriétaire** | Tout ce que peut faire un administrateur, plus la suppression de l’organisation et le transfert de propriété. Il n’y en a qu’un par organisation : la personne qui l’a créée, ou celle à qui la propriété a été transférée. |
-| **Administrateur** | Gère la flotte : appaire et retire des drones, envoie des commandes, ouvre le terminal, prépare et envoie des missions, gère le VPN et les affectations de flux, et gère l’équipe. |
-| **Observateur** | Lecture seule. Voit le tableau de bord, la flotte, la carte en direct, l’historique des vols, les missions, le réseau et l’équipe, mais ne peut rien modifier ni commander. |
+| **Administrateur** | Gère la flotte : appaire et retire des drones, envoie des commandes, ouvre le terminal, prépare et envoie des missions, et gère l’équipe. |
+| **Observateur** | Lecture seule. Voit le tableau de bord, la flotte, la carte en direct, l’historique des vols, les missions, les stations sol et l’équipe, mais ne peut rien modifier ni commander. |
 
 Les nouveaux membres sont invités comme administrateur ou observateur. Le rôle de propriétaire ne change de mains que par le [transfert de propriété](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ La matrice découle des règles de permission que Fleet Manager applique côté 
 | Voir les missions enregistrées | ✓ | ✓ | ✓ |
 | Créer, modifier et supprimer des missions | ✓ | ✓ | – |
 | **Envoyer au drone** | ✓ | ✓ | – |
-| **Réseau et VPN** | | | |
-| Voir la page Réseau, les appareils et les affectations de flux | ✓ | ✓ | ✓ |
-| Voir la clé d’authentification VPN et la **Commande de connexion GCS** | ✓ | ✓ | – |
-| Activer le VPN, générer des clés d’authentification, **Envoyer au drone** | ✓ | ✓ | – |
-| Renommer, changer le type ou retirer des appareils VPN | ✓ | ✓ | – |
-| Ajouter, mettre en pause ou retirer des affectations de flux | ✓ | ✓ | – |
-| Supprimer le réseau VPN | ✓ | ✓ | – |
 | **Équipe** | | | |
 | Voir les membres et les rôles | ✓ | ✓ | ✓ |
 | Inviter des membres (comme administrateur ou observateur) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Un administrateur peut inviter de nouveaux administrateurs, rétrograder un autr
 :::
 
 :::info Ce que voient les observateurs
-Les observateurs voient les mêmes pages, sans les commandes. Le panneau de contrôle du drone affiche à un observateur l’état en direct et les journaux, mais aucun bouton de mode de vol, de mission ou d’armement, et pas d’onglet Terminal. Sur **Réseau**, les observateurs ne voient pas la clé d’authentification VPN : *Seuls les propriétaires et les administrateurs peuvent voir la clé d’authentification VPN.* Fleet Manager contrôle aussi chaque commande côté serveur : un observateur ne peut donc pas en envoyer une par un autre moyen.
+Les observateurs voient les mêmes pages, sans les commandes. Le panneau de contrôle du drone affiche à un observateur l’état en direct et les journaux, mais aucun bouton de mode de vol, de mission ou d’armement, et pas d’onglet Terminal. Fleet Manager contrôle aussi chaque commande côté serveur : un observateur ne peut donc pas en envoyer une par un autre moyen.
 :::
 
 ## Choisir les rôles pour une flotte professionnelle {#choosing-roles-for-a-business-fleet}

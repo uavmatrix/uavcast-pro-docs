@@ -19,7 +19,7 @@ sidebar_position: 2
 
 <Screenshot id="fleet-manager/drone-detail" alt="Вкладка Overview на странице сведений о UAV с карточками UAVcast Application и MAVLink / Flight Controller" caption="Вкладка Overview взлетевшего VTOL в режиме AUTO: карточка UAVcast Application с CPU Temp, CPU, Memory и Disk и карточка MAVLink / Flight Controller с батареей, GPS, высотой и курсом." />
 
-**UAVcast Application** описывает бортовой компаньон: состояние подключения (**Connected**, **Waiting for data...** или **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, загрузку **CPU**, использование **Memory** и **Disk**, службы UAVcast-Pro и их состояние, а также сетевые адреса дрона (локальная сеть и VPN). Здесь же находятся кнопки [открытия UAVcast-Pro удалённо](./remote-uavcast.mdx): **Open via Proxy** и, когда дрон подключён к VPN, **Open via VPN**.
+**UAVcast Application** описывает бортовой компаньон: состояние подключения (**Connected**, **Waiting for data...** или **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, загрузку **CPU**, использование **Memory** и **Disk**, службы UAVcast-Pro и их состояние, а также сетевые адреса дрона (локальная сеть и VPN). Здесь же находится кнопка [открытия UAVcast-Pro удалённо](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Flight Controller** показывает данные полётного контроллера: **ARMED** или **DISARMED**, флаги **FAILSAFE** и **GCS FAILSAFE**, **Battery**, **GPS** (спутники и фиксация), **Altitude** и **Heading**.
 
@@ -27,9 +27,9 @@ sidebar_position: 2
 Raspberry Pi, который перегревается, снижает частоту, и первым от этого страдает видео. Если **CPU Temp** растёт во время полёта, см. [Недостаточное напряжение и троттлинг](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Connected Ground Stations {/* #connected-ground-stations */}
+### Open in MavCraft {/* #connected-ground-stations */}
 
-Под карточками раздел **Connected Ground Stations** показывает наземные станции, которые принимают потоки этого дрона, с переключателями **Video** и **Telemetry** и кнопками **Pause** / **Resume**. Кнопка **Add GCS** (для Owner и Admin) привязывает к этому дрону ещё одну наземную станцию. Она создаёт ту же привязку потока, что и **Network → Stream Bindings**, с занятыми портами следующими по порядку на этой наземной станции, и передаёт новое назначение дрону. См. [Привязки потоков](../connect-gcs.mdx).
+Под карточками находится карточка **Open in MavCraft**: в ней показан **Connect ID** дрона для его прямой ссылки. Скопируйте его, чтобы управлять дроном из [MavCraft](../../mavcraft/index.mdx) без VPN. Для QGroundControl или Mission Planner см. [Подключение наземной станции](../connect-gcs.mdx).
 
 ## Terminal {/* #terminal */}
 

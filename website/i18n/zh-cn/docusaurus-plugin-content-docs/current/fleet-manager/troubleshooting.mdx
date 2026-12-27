@@ -20,9 +20,8 @@ sidebar_position: 17
 | 无人机显示 **OFFLINE** | 无互联网连接、8883 端口被阻止，或 UAVcast-Pro 未运行 | [Fleet Manager 中无人机离线](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Re-pair required** | 旧的连接证书 | [重新配对无人机](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | 地图上显示 **NO MAVLINK** | UAVcast-Pro 未从飞行控制器获取数据 | [没有 MAVLink 心跳](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| 绑定失败：**Failed to send configuration to drone - it may be offline** | 无人机离线，或未在 15 秒内确认 | [绑定无法保存](#binding-wont-save) |
-| 已有绑定，但地面站没有遥测或视频 | 防火墙、端口错误，或数据流已关闭 | [地面站没有数据流](#no-stream-at-the-ground-station) |
-| 地面站已加入 VPN，但无法连接无人机 | 设备类型错误、无人机未加入 VPN，或 UDP 被阻止 | [VPN 已连接但无法访问无人机](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| 地面站没有遥测或视频 | 防火墙、端口错误，或数据流已关闭 | [地面站没有数据流](#no-stream-at-the-ground-station) |
+| 地面站在 VPN 中但无法连接无人机 | 无人机未加入 VPN、地址错误，或 UDP 被阻止 | [VPN 已连接但无法访问无人机](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | 命令无法使用，显示 **UAVcast Upgrade Required** | 无人机离线、角色为 Viewer，或 UAVcast-Pro 版本过旧 | [命令失败](#commands-fail) |
 | 远程打开 UAVcast-Pro 时显示 **Request timed out. UAVcast may be unreachable.** | 经由代理的链路速度慢 | [代理速度慢或内容不完整](#proxy-is-slow-or-incomplete) |
 | 未收到邀请邮件 | 被垃圾邮件过滤器拦截，或地址有误 | [未收到邀请](#invitation-not-received) |
@@ -46,18 +45,14 @@ sidebar_position: 17
 
 无人机需要在配对码过期后的 15 分钟内获取其证书。超过该时间后，请重新配对。
 
-## 绑定无法保存 {/* #binding-wont-save */}
-
-只有在无人机确认后，Fleet Manager 才会保存绑定。请检查无人机是否显示 **ONLINE**，然后重试。如果无人机在线但绑定仍然失败，则无人机可能未加入 VPN：请在 **Network → Connected Devices** 中检查其类型是否为 **UAV**，或使用 **Push to Drone**。
-
 ## 地面站没有数据流 {/* #no-stream-at-the-ground-station */}
 
 <Steps>
 
-1. 在 **Network → Stream Bindings** 中，检查 **Video** 和 **Telemetry** 是否已开启，并记下 **Ports**。
-2. 检查地面站软件是否正在监听这些确切的端口。只有笔记本电脑上的第一台无人机使用 5600 / 14550；之后的每台无人机都有自己的端口。
+1. 在无人机的 UAVcast-Pro 中打开 **Ground Control Stations**，检查地面站的目的地是否已开启 **Video** 和 **Telemetry**，并记下其端口。
+2. 检查地面站软件是否正在监听这些确切的端口。默认视频端口为 5600，遥测端口为 14550；同一台笔记本电脑上的第二架无人机需要使用各自的端口。
 3. 在笔记本电脑的防火墙中允许这些端口的入站 UDP。在 Windows 上，请允许 QGroundControl 或 Mission Planner 通过 **Private** 和 **Public** 网络。
-4. 在笔记本电脑上运行 `tailscale status`，检查无人机是否已列出。
+4. 如果您通过自己的 VPN 连接，请在笔记本电脑上运行 `tailscale status`（或检查 ZeroTier），确认无人机已列出。
 
 </Steps>
 
@@ -72,7 +67,7 @@ sidebar_position: 17
 
 ## 代理速度慢或内容不完整 {/* #proxy-is-slow-or-incomplete */}
 
-**Open via Proxy** 会通过无人机的链路传递每个页面请求，每个请求最长等待 30 秒，且不支持实时（WebSocket）功能。在信号较弱的蜂窝网络上，请等待页面完全加载，或加入 VPN 后使用 **Open via VPN**。请参阅[远程打开 UAVcast-Pro](./fleet/remote-uavcast.mdx)。
+**Open via Proxy** 会通过无人机的链路传递每个页面请求，每个请求最长等待 30 秒，且不支持实时（WebSocket）功能。在信号较弱的蜂窝网络上，请等待页面完全加载。请参阅[远程打开 UAVcast-Pro](./fleet/remote-uavcast.mdx)。
 
 ## 未收到邀请 {/* #invitation-not-received */}
 

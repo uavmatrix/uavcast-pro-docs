@@ -35,21 +35,21 @@ De koppelcode komt van de drone. In UAVcast-Pro opent u **Fleet Management → C
 
 Ja. De drone maakt een verbinding naar buiten met Fleet Manager op TCP 8883, dus het werkt achter carrier-NAT zonder publiek IP-adres. De provider mag poort 8883 niet blokkeren.
 
-### Heb ik de VPN nodig? {/* #do-i-need-the-vpn */}
+### Heb ik een VPN nodig? {/* #do-i-need-the-vpn */}
 
-Alleen om video en telemetrie van drones via Fleet Manager naar grondstations te sturen. De kaart, telemetrie, commando's, missies, terminal en externe toegang tot UAVcast-Pro werken allemaal zonder VPN. Zie [Netwerk en VPN](./connect-gcs.mdx).
+Nee. Fleet Manager draait niet langer een eigen VPN. Een drone wordt op de live kaart getoond en kan worden bediend via de eigen versleutelde verbinding van de drone, zonder dat u iets hoeft in te stellen. Om vanuit MavCraft te vliegen, verbindt u via de directe link van de drone, die geen VPN nodig heeft. Alleen QGroundControl en Mission Planner hebben een netwerkverbinding met de drone nodig; daarvoor gebruikt u de eigen Tailscale- of ZeroTier-VPN van de drone. Zie [Een grondstation verbinden](./connect-gcs.mdx).
 
 ### Kan één grondstation meerdere drones ontvangen? {/* #can-one-ground-station-receive-several-drones */}
 
-Ja. Elke [streamkoppeling](./connect-gcs.mdx) krijgt een eigen blok poorten op dat grondstation, met ruimte voor een tweede camera en audio. De eerste drone gebruikt 5600 / 14550.
+Ja. In MavCraft verbindt u elke drone met zijn Connect ID. Voor QGroundControl of Mission Planner via uw eigen VPN voegt u in UAVcast-Pro voor elke drone een bestemming toe, elk met eigen poorten. Zie [Een grondstation verbinden](./connect-gcs.mdx).
 
-### Kan ik mijn eigen ZeroTier- of Tailscale-netwerk blijven gebruiken? {/* #can-i-keep-using-my-own-zerotier-or-tailscale-network */}
+### Kan ik mijn eigen ZeroTier- of Tailscale-netwerk gebruiken? {/* #can-i-keep-using-my-own-zerotier-or-tailscale-network */}
 
-Ja, als u geen streamkoppelingen van Fleet Manager nodig hebt. U kunt de VPN weigeren bij het koppelen. Als u accepteert, wordt een drone die al op een Tailscale-netwerk zit, verplaatst naar het netwerk van uw organisatie. Een drone op ZeroTier behoudt zijn ZeroTier-netwerk en sluit zich naast dat netwerk ook aan op het netwerk van de organisatie. ZeroTier wordt alleen verlaten wanneer u de drone ontkoppelt.
+Ja. Stel Tailscale of ZeroTier in UAVcast-Pro in, en Fleet Manager laat dat met rust. Koppelen heeft geen VPN-stap meer en Fleet Manager draait niet langer een eigen VPN, dus uw eigen netwerk is de manier waarop QGroundControl of Mission Planner de drone bereiken.
 
 ### Werkt het met ArduPilot en PX4? {/* #does-it-work-with-ardupilot-and-px4 */}
 
-Fleet Manager werkt met elke MAVLink-vluchtcontroller waarmee UAVcast-Pro communiceert, ArduPilot of PX4. Live kaart, telemetrie, status, de terminal en streamkoppelingen zijn hetzelfde. De vluchtmodusbediening gebruikt de ArduPilot-modi voor Copter, Plane, Rover en Sub, en de lijst met missiecommando's volgt de ArduPilot-naamgeving. Op PX4 wijzigt u daarom modi en plant u missies vanaf uw grondstation.
+Fleet Manager werkt met elke MAVLink-vluchtcontroller waarmee UAVcast-Pro communiceert, ArduPilot of PX4. Live kaart, telemetrie, status en de terminal zijn hetzelfde. De vluchtmodusbediening gebruikt de ArduPilot-modi voor Copter, Plane, Rover en Sub, en de lijst met missiecommando's volgt de ArduPilot-naamgeving. Op PX4 wijzigt u daarom modi en plant u missies vanaf uw grondstation.
 
 ### Kan ik een drone alleen vanuit Fleet Manager vliegen? {/* #can-i-fly-a-drone-from-fleet-manager-alone */}
 
@@ -85,4 +85,4 @@ Er is een telefoonvriendelijke [Lite view](./lite-view.mdx) in de browser.
 
 ### Zijn mijn gegevens veilig? {/* #is-my-data-safe */}
 
-Elke drone heeft een eigen TLS-clientcertificaat, elke organisatie heeft een eigen versleutelde VPN en rollen worden op de server afgedwongen. Zie [Beveiliging en privacy](./security.mdx).
+Elke drone heeft een eigen TLS-clientcertificaat, praat met Fleet Manager via een eigen versleutelde verbinding en rollen worden op de server afgedwongen. Zie [Beveiliging en privacy](./security.mdx).

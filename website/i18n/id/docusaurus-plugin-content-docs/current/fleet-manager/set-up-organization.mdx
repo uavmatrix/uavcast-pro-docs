@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Siapkan organisasi Anda
 
-Semua yang ada di Fleet Manager termasuk dalam sebuah organisasi: drone, misi, jaringan VPN, binding stream, dan anggota tim. Buat satu organisasi sebelum Anda memasangkan drone pertama.
+Semua yang ada di Fleet Manager termasuk dalam sebuah organisasi: drone, misi, dan anggota tim. Buat satu organisasi sebelum Anda memasangkan drone pertama.
 
 ## Masuk {#sign-in}
 
@@ -31,7 +31,7 @@ Detail profil (nama, email, kata sandi) dikelola di akun UAVmatrix Anda, bukan d
 
 <Steps>
 
-1. Buka pengalih organisasi di bagian atas bilah samping, lalu pilih **Buat organisasi**. Jika belum punya organisasi, halaman seperti **Armada** dan **Jaringan** juga menampilkan **Belum ada organisasi** dengan tombol **Buat Organisasi**.
+1. Buka pengalih organisasi di bagian atas bilah samping, lalu pilih **Buat organisasi**. Jika belum punya organisasi, halaman seperti **Armada** dan **Connect GCS** juga menampilkan **Belum ada organisasi** dengan tombol **Buat Organisasi**.
 2. Masukkan **Nama organisasi** (2 hingga 50 karakter), misalnya nama perusahaan Anda atau "Survey Operations North". Tambahkan **Deskripsi (opsional)** jika Anda mau.
 3. Pilih **Buat**.
 
@@ -39,7 +39,7 @@ Detail profil (nama, email, kata sandi) dikelola di akun UAVmatrix Anda, bukan d
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Dialog Buat Organisasi dengan kolom Nama organisasi dan Deskripsi" caption="Dialog Buat Organisasi, diisi dengan nama perusahaan seperti Nordic Aerial Survey AS." />
 
-Anda menjadi **Pemilik** organisasi. Fleet Manager juga membuat jaringan VPN pribadi untuk organisasi di latar belakang. Jaringan itu tetap mati sampai Anda [mengaktifkan VPN](./connect-gcs.mdx).
+Anda menjadi **Pemilik** organisasi.
 
 :::note Satu organisasi per pemilik
 Setiap pengguna dapat membuat (memiliki) satu organisasi. Jika Anda mencoba membuat yang kedua, Fleet Manager menjawab **Anda sudah memiliki sebuah organisasi**. Anda tetap bisa menjadi Admin atau Pengamat di organisasi lain, misalnya milik pelanggan atau mitra.
@@ -47,7 +47,7 @@ Setiap pengguna dapat membuat (memiliki) satu organisasi. Jika Anda mencoba memb
 
 ## Berpindah antar organisasi {#switch-between-organizations}
 
-Jika Anda menjadi anggota lebih dari satu organisasi, pengalih di bagian atas bilah samping mencantumkannya di bawah **Organisasi**. Organisasi yang Anda pilih menentukan apa yang ditampilkan **Armada**, **Peta armada**, **Misi**, **Jaringan**, dan dasbor. Fleet Manager mengingat pilihan Anda di browser ini.
+Jika Anda menjadi anggota lebih dari satu organisasi, pengalih di bagian atas bilah samping mencantumkannya di bawah **Organisasi**. Organisasi yang Anda pilih menentukan apa yang ditampilkan **Armada**, **Peta armada**, **Misi**, **Connect GCS**, dan dasbor. Fleet Manager mengingat pilihan Anda di browser ini.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Pengalih organisasi di bilah samping terbuka, menampilkan dua organisasi" caption="Pengalih organisasi terbuka, menampilkan Nordwind Aerial Services dan Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Jika Anda menjadi anggota lebih dari satu organisasi, pengalih di bagian atas bi
 Buka **Pengaturan → Organisasi**. Tab ini menampilkan organisasi tempat Anda menjadi Pemilik atau Admin.
 
 - **Ganti nama atau ubah deskripsi:** Pemilik atau Admin. Ubah **Nama** atau **Deskripsi**, lalu pilih **Simpan perubahan**.
-- **Hapus:** hanya Pemilik. Pilih **Hapus organisasi** lalu konfirmasi. Ini menghapus semua drone, riwayat telemetrinya, misi, binding stream, dan keanggotaan tim. Tindakan ini tidak bisa dibatalkan.
+- **Hapus:** hanya Pemilik. Pilih **Hapus organisasi** lalu konfirmasi. Ini menghapus semua drone, riwayat telemetrinya, misi, dan keanggotaan tim. Tindakan ini tidak bisa dibatalkan.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Tab Organisasi di Pengaturan dengan nama, deskripsi, dan tombol Hapus organisasi" caption="Pengaturan → Organisasi untuk Pemilik, dengan Simpan perubahan dan Hapus organisasi." />
 

@@ -21,7 +21,7 @@ sidebar_position: 6
 
 ### Auth key {#auth-key}
 
-Tailscale की वह कुंजी जो बिना ब्राउज़र के डिवाइस को tailnet में लॉग इन करती है। Fleet Manager ग्राउंड स्टेशनों को organization के VPN पर लाने के लिए auth key इस्तेमाल करता है।
+Tailscale की वह कुंजी जो बिना ब्राउज़र के डिवाइस को tailnet में लॉग इन करती है। UAVcast-Pro इसका इस्तेमाल करके ड्रोन को आपके Tailscale नेटवर्क में जोड़ सकता है।
 
 ### Bitrate {#bitrate}
 
@@ -119,8 +119,6 @@ GNSS सुधार के लिए मानक संदेश फ़ॉर�
 
 ArduPilot के पैरामीटर, जो तय करते हैं कि सीरियल पोर्ट किस भाषा में बात करेगा (2 = MAVLink2) और कितनी तेज़ी से।
 
-### Stream binding {#stream-binding}
-
 Fleet Manager में एक लिंक, जो एक ड्रोन का वीडियो और टेलीमेट्री अपने अलग पोर्ट पर एक ग्राउंड स्टेशन तक भेजता है।
 
 ### sysid / compid {#sysid--compid}
@@ -133,11 +131,11 @@ MAVLink का system ID (कौन सा वाहन) और component ID (�
 
 ### Tailscale {#tailscale}
 
-WireGuard पर आधारित VPN। UAVcast-Pro आपके tailnet से जुड़ सकता है, या Fleet Manager के organization नेटवर्क से।
+WireGuard पर आधारित VPN। UAVcast-Pro आपके tailnet से जुड़ सकता है।
 
 ### UAVnet {#uavnet}
 
-UAVmatrix का होस्टेड ZeroTier नेटवर्क कंट्रोलर, uavnet.uavmatrix.com पर। इसे Fleet Manager VPN के पक्ष में बंद किया जा रहा है; मौजूदा उपयोगकर्ता Fleet Manager पर चले जाएँ।
+UAVmatrix का होस्टेड ZeroTier नेटवर्क कंट्रोलर, uavnet.uavmatrix.com पर। इसे बंद किया जा रहा है; मौजूदा उपयोगकर्ता अपने Tailscale या ZeroTier नेटवर्क पर चले जाएँ।
 
 ### VRS (वर्चुअल रेफ़रेंस स्टेशन) {#vrs-virtual-reference-station}
 

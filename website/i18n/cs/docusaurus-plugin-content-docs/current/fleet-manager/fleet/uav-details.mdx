@@ -19,7 +19,7 @@ Stránka má čtyři záložky: **Přehled**, **Terminál**, **Logy** a **Akce**
 
 <Screenshot id="fleet-manager/drone-detail" alt="Záložka Přehled na detailu dronu s kartou Aplikace UAVcast a kartou MAVLink / řídicí jednotka" caption="Záložka Přehled armovaného VTOL letadla v režimu AUTO: karta Aplikace UAVcast s teplotou CPU, CPU, pamětí a diskem a karta MAVLink / řídicí jednotka s baterií, GPS, výškou a kurzem." />
 
-**Aplikace UAVcast** popisuje palubní počítač: stav spojení (**Připojeno**, **Čekání na data...** nebo **Připojování...**), **Název hostitele**, **Doba běhu**, **Teplota CPU**, **CPU**, využití **Paměti** a **Disku**, služby UAVcast-Pro a jejich stav a síťové adresy dronu (LAN a VPN). Obsahuje také tlačítka pro [otevření UAVcast-Pro na dálku](./remote-uavcast.mdx): **Otevřít přes proxy** a, pokud je dron ve VPN, **Otevřít přes VPN**.
+**Aplikace UAVcast** popisuje palubní počítač: stav spojení (**Připojeno**, **Čekání na data...** nebo **Připojování...**), **Název hostitele**, **Doba běhu**, **Teplota CPU**, **CPU**, využití **Paměti** a **Disku**, služby UAVcast-Pro a jejich stav a síťové adresy dronu (LAN a VPN). Obsahuje také tlačítko pro [otevření UAVcast-Pro na dálku](./remote-uavcast.mdx): **Otevřít přes proxy**.
 
 **MAVLink / řídicí jednotka** ukazuje, co hlásí řídicí jednotka: **ARMOVÁNO** nebo **ODZBROJENO**, příznaky **FAILSAFE** a **GCS failsafe**, **Baterii**, **GPS** (družice a fix), **Výšku** a **Kurs**.
 
@@ -27,9 +27,9 @@ Stránka má čtyři záložky: **Přehled**, **Terminál**, **Logy** a **Akce**
 Raspberry Pi, které se přehřívá, zpomaluje a jako první trpí video. Pokud se během letu **Teplota CPU** zvyšuje, podívejte se na [Podpětí a omezení výkonu](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Připojené pozemní stanice {#connected-ground-stations}
+### Open in MavCraft {#open-in-mavcraft}
 
-Pod kartami vypisuje **Připojené pozemní stanice**, které přijímají streamy tohoto dronu, s přepínači **Video** a **Telemetrie** a tlačítky **Pozastavit** / **Pokračovat**. Tlačítko **Přidat GCS** (pro vlastníky a správce) připojí k tomuto dronu další pozemní stanici. Vytvoří stejné přiřazení streamu jako **Síť → Přiřazení streamů**, s dalšími volnými porty na dané pozemní stanici, a novou adresu pošle dronu. Viz [Přiřazení streamů](../connect-gcs.mdx).
+Pod kartami se nachází karta **Open in MavCraft**, která ukazuje **Connect ID** dronu pro jeho přímé spojení. Zkopírujte ho, abyste mohli dron létat z [MavCraftu](../../mavcraft/index.mdx) bez VPN. Pro QGroundControl nebo Mission Planner viz [Připojení pozemní stanice](../connect-gcs.mdx).
 
 ## Terminál {#terminal}
 

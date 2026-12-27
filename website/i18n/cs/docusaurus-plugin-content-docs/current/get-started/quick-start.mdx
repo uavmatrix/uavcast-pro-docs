@@ -111,20 +111,19 @@ Máte telemetrii a video v místní síti. Na řádku **Pozemní stanice** na p�
 
 ## 6. Létejte přes 4G/LTE {#6-fly-over-4glte}
 
-Přes mobilní síť dron nemá adresu, kterou by notebook dosáhl, proto se obě strany připojí do stejné VPN. VPN Fleet Manager je součástí vaší licence.
+Přes mobilní síť dron nemá adresu, kterou by notebook dosáhl, proto se dron i notebook připojí do stejné VPN – vaší vlastní sítě Tailscale nebo ZeroTier.
 
 <Steps>
 
 1. Připojte modem. Na stránce **Modem** nastavte **Typ modemu** na **HiLink** nebo **Klasický (PPP)**. Pole **Přístupový bod (APN, nepovinné)** nechte prázdné: UAVcast-Pro APN najde sám. Viz [Mobilní modem](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Přihlaste se do [Fleet Manager](https://fleet-manager.uavmatrix.com), otevřete **Síť** a pokud ještě není zapnutá, vyberte **Zapnout síť VPN**.
-3. Spárujte dron: v UAVcast-Pro přejděte na **Správa → Správa flotily → Připojit k Fleet Manager**, pak zadejte kód ve Fleet Manager v **Flotila → Spárovat zařízení**. Nechte zaškrtnuté **Zapnout VPN pro tento dron**.
-4. Připojte notebook do VPN: nainstalujte Tailscale a spusťte **Příkaz pro připojení GCS** ze stránky **Síť** ve Fleet Manager. Potom označte notebook jako **Pozemní stanice (GCS)**.
-5. V **Síť → Přiřazení streamů** přidejte přiřazení z dronu do notebooku. Fleet Manager pošle cíl do dronu a ve sloupci **Porty** uvidíte, na kterých portech naslouchat.
-6. Na stránce **Sítě** vyberte **Priorita modemu (venkovní režim)**, aby provoz šel přes modem, když Wi-Fi vypadne.
+2. V UAVcast-Pro zapněte **VPN** a přihlaste dron do vaší sítě Tailscale nebo ZeroTier. Viz [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Připojte notebook do stejné VPN a poznamenejte si jeho adresu ve VPN.
+4. Na stránce **Pozemní stanice** přidejte cíl s VPN adresou notebooku a porty pro telemetrii a video.
+5. Na stránce **Sítě** vyberte **Priorita modemu (venkovní režim)**, aby provoz šel přes modem, když Wi-Fi vypadne.
 
 </Steps>
 
-Celý postup: [Lety mimo dohled přes 4G](../guides/bvlos-4g.mdx). Už provozujete vlastní síť Tailscale nebo ZeroTier? Připojte do ní místo toho dron i notebook a jako cíl použijte VPN IP adresu notebooku. Viz [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Celý postup: [Lety mimo dohled přes 4G](../guides/bvlos-4g.mdx).
 
 :::danger Před letem přes LTE nastavte failsafe GCS
 Mobilní spojení vypadávají. Ujistěte se, že řídicí jednotka má nastavený failsafe GCS (`FS_GCS_ENABLE` u ArduPilotu, `NAV_DLL_ACT` u PX4). Horní lišta ukazuje **Failsafe GCS zapnut** nebo **Failsafe GCS vypnut**.

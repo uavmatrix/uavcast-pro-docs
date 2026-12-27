@@ -19,7 +19,7 @@ sidebar_position: 2
 
 <Screenshot id="fleet-manager/drone-detail" alt="无人机详情的 Overview 标签页，包含 UAVcast Application 卡片和 MAVLink / Flight Controller 卡片" caption="处于 AUTO 模式、已解锁的 VTOL 的 Overview 标签页：UAVcast Application 卡片显示 CPU Temp、CPU、Memory 和 Disk，MAVLink / Flight Controller 卡片显示电池、GPS、高度和航向。" />
 
-**UAVcast Application** 用于描述伴随计算机：连接状态（**Connected**、**Waiting for data...** 或 **Connecting...**）、**Hostname**、**Uptime**、**CPU Temp**、**CPU**、**Memory** 和 **Disk** 使用情况、UAVcast-Pro 的各项服务及其状态，以及无人机的网络地址（局域网和 VPN）。该卡片还提供[远程打开 UAVcast-Pro](./remote-uavcast.mdx) 的按钮：**Open via Proxy**，以及在无人机接入 VPN 时显示的 **Open via VPN**。
+**UAVcast Application** 用于描述伴随计算机：连接状态（**Connected**、**Waiting for data...** 或 **Connecting...**）、**Hostname**、**Uptime**、**CPU Temp**、**CPU**、**Memory** 和 **Disk** 使用情况、UAVcast-Pro 的各项服务及其状态，以及无人机的网络地址（局域网和 VPN）。该卡片还提供[远程打开 UAVcast-Pro](./remote-uavcast.mdx) 的按钮：**Open via Proxy**。
 
 **MAVLink / Flight Controller** 显示飞控报告的信息：**ARMED** 或 **DISARMED**、**FAILSAFE** 和 **GCS FAILSAFE** 标志、**Battery**、**GPS**（卫星数和定位类型）、**Altitude** 和 **Heading**。
 
@@ -27,9 +27,9 @@ sidebar_position: 2
 树莓派过热时会降频，而视频是最先受影响的部分。如果飞行期间 **CPU Temp** 持续升高，请参见[欠压与降频](../../troubleshooting/undervoltage-and-throttling.mdx)。
 :::
 
-### 已连接的地面控制站 {/* #connected-ground-stations */}
+### 在 MavCraft 中打开 {/* #connected-ground-stations */}
 
-在卡片下方，**Connected Ground Stations** 列出接收该无人机数据流的地面控制站，并提供 **Video** 和 **Telemetry** 开关以及 **Pause** / **Resume** 按钮。**Add GCS**（仅限 Owner 和 Admin）可为此无人机绑定另一台地面控制站。它会在该地面控制站上使用下一组可用端口创建与 **Network → Stream Bindings** 中相同的流绑定，并将新的目标地址发送给无人机。参见[流绑定](../connect-gcs.mdx)。
+在卡片下方，**Open in MavCraft** 卡片显示该无人机直连链路的 **Connect ID**。复制它，即可在 MavCraft 中无需 VPN 飞行该无人机。若要使用 QGroundControl 或 Mission Planner，请参见[连接地面站](../connect-gcs.mdx)。
 
 ## 终端 {/* #terminal */}
 

@@ -24,7 +24,7 @@ UAVcast-Pro **šalje** telemetriju i video svakoj zemaljskoj stanici. Zemaljska 
 Od v6.5.0 telemetrijski ruter ne osluškuje TCP 5760. Zemaljske stanice se povezuju preko UDP-a na odredišta koja dodate.
 :::
 
-**Sa dodelama strimova u aplikaciji Fleet Manager**, prvi dron vezan za zemaljsku stanicu koristi 5600/14550, a svaki sledeći dron dobija sopstveni blok portova: video port sa prostorom za kameru 2 i zvuk iza njega, i port za telemetriju. Portove proverite na svakoj dodeli.
+Kada više dronova šalje strim na jednu zemaljsku stanicu, svakom dajte sopstvene portove u UAVcast-Pro: video port sa prostorom za kameru 2 i zvuk iza njega, i port za telemetriju. Prvi dron koristi 5600/14550.
 
 ## Dron: servisi kojima se povezujete {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Dron sam otvara ove veze. Mreže koje dozvoljavaju samo veb saobraćaj blokirać
 | `install.uavmatrix.com` | 443 | HTTPS | Instalacioni program i ažuriranja |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Uparivanje sa aplikacijom Fleet Manager |
 | Broker za Fleet Manager | **8883** | MQTT preko TLS-a (klijentski sertifikati) | Status, telemetrija i komande aplikacije Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Server za prijavu na Fleet Manager VPN |
 | Vaš NTRIP kaster | 2101 (ili kako je podešeno) | TCP, opciono TLS | RTCM korekcije |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (i 443 kao rezerva) | UDP | VPN tuneli |
 | Vaš DNS provajder | 443 | HTTPS | Ažuriranja dinamičkog DNS-a |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Dodajte još portova ako koristite druge portove za telemetriju ili video, ili više dronova preko dodela strimova u aplikaciji Fleet Manager.
+Dodajte još portova ako koristite druge portove za telemetriju ili video, ili više dronova na jednu zemaljsku stanicu.

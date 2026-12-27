@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale 是基于 WireGuard 的 VPN。如果您的团队已在使用它，这是通过 4G 访问无人机最快捷的方式：无人机和笔记本电脑加入同一个 tailnet，并使用各自的 `100.x.y.z` 地址相互通信。
 
-如果您没有 tailnet，随许可证附带的 Fleet Manager VPN 无需 Tailscale 账户即可实现相同功能：请参阅[通过 4G 超视距飞行](./bvlos-4g.mdx)和[批量接入机队](./fleet-onboarding.mdx)。
+如果您不使用 tailnet，UAVcast-Pro 也可以改为加入您自己的 ZeroTier 网络：请参阅[通过 4G 超视距飞行](./bvlos-4g.mdx)和[批量接入机队](./fleet-onboarding.mdx)。
 
 **所需条件：** 无人机具备互联网连接（Wi-Fi 或调制解调器）的 UAVcast-Pro、一个 Tailscale 账户，以及笔记本电脑上的 Tailscale 客户端。
 
@@ -26,7 +26,7 @@ Tailscale 是基于 WireGuard 的 VPN。如果您的团队已在使用它，这�
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="虚拟专用网络页面，启用 VPN 为是，服务为 Tailscale，包含 Fleet Manager、网页登录和认证密钥标签页，VPN 信息显示未连接" caption="服务设为 Tailscale 且无人机尚未登录（未连接）时的虚拟专用网络页面。登录后，VPN 信息会显示连接详情。" />
+<Screenshot id="uavcast-pro/private-network" alt="虚拟专用网络页面，启用 VPN 为是，服务为 Tailscale，包含网页登录和认证密钥标签页，VPN 信息显示未连接" caption="服务设为 Tailscale 且无人机尚未登录（未连接）时的虚拟专用网络页面。登录后，VPN 信息会显示连接详情。" />
 
 :::tip 为无人机关闭密钥过期
 Tailscale 设备密钥会过期，密钥过期的无人机将从 tailnet 中掉线，直到有人重新登录它。**过期时间** 字段会显示过期的时间点。请在 Tailscale 管理控制台中，为您部署的无人机关闭密钥过期。
@@ -63,4 +63,3 @@ ping <drone tailscale ip>
 
 - 无法 ping 通无人机：[VPN 已连接，但无法访问无人机](../troubleshooting/vpn-cant-reach-drone.mdx)
 - 可以 ping 通，但没有遥测数据：[地面站中没有遥测数据](../troubleshooting/no-telemetry-in-gcs.mdx)
-- 如果之后将无人机与 Fleet Manager 配对，并选择了 **Replace existing VPN with Fleet Manager network**，它将离开您的 tailnet 并加入组织网络。

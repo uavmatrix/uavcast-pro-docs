@@ -1,6 +1,6 @@
 ---
-title: "Ajungeți la drona prin 4G cu un VPN: Fleet Manager, Tailscale, ZeroTier"
-description: "Puneți drona și stația la sol în aceeași rețea privată, cu VPN-ul Fleet Manager sau cu propria rețea Tailscale ori ZeroTier, ca telemetria și video-ul să funcționeze prin 4G/LTE."
+title: "Ajungeți la drona prin 4G cu un VPN: Tailscale sau ZeroTier"
+description: "Puneți drona și stația la sol în aceeași rețea privată, cu propriul tailnet Tailscale sau propria rețea ZeroTier, ca telemetria și video-ul să funcționeze prin 4G/LTE."
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
@@ -9,43 +9,32 @@ sidebar_label: "VPN"
 
 Prin 4G/LTE drona primește o adresă de la operatorul mobil, la care stația la sol nu poate ajunge. Un VPN rezolvă asta: drona și stația la sol intră în aceeași rețea privată și primesc adrese fixe în ea, oriunde se află și oricare ar fi rețeaua pe care o folosesc. Deschideți **Rețea privată virtuală** din bara laterală.
 
-Cea mai rapidă cale este **VPN-ul Fleet Manager**, inclus în licența UAVcast-Pro. Dacă aveți deja propriul tailnet Tailscale sau propria rețea ZeroTier, UAVcast-Pro se poate alătura la acestea.
+UAVcast-Pro alătură drona la propriul tailnet **Tailscale** sau la propria rețea **ZeroTier**. Alegeți-o pe cea pe care o folosiți deja sau pe cea mai ușor de configurat pentru echipa dvs.
 
-<Screenshot id="uavcast-pro/private-network" alt="Pagina Rețea privată virtuală cu VPN activat, Tailscale selectat, fila Fleet Manager și Informații VPN care arată Neconectat" caption="Rețea privată virtuală cu Tailscale selectat, pe o dronă care nu este încă asociată și nici conectată." />
+<Screenshot id="uavcast-pro/private-network" alt="Pagina Rețea privată virtuală cu VPN activat, Tailscale selectat și Informații VPN care arată Neconectat" caption="Rețea privată virtuală cu Tailscale selectat, pe o dronă care nu este încă autentificată." />
 
-## Alegerea variantei {#which-one-should-i-use}
+:::note Fleet Manager nu mai rulează propriul VPN
+Fleet Manager afișează dronele pe harta în timp real și le controlează prin propria conexiune criptată a fiecăreia, fără niciun VPN de configurat. Un VPN de pe această pagină servește doar la trimiterea telemetriei și a video-ului direct către o stație de sol, precum QGroundControl sau Mission Planner. Pentru a zbura o dronă asociată dintr-o stație de sol, vedeți [Conectarea unei stații de sol la Fleet Manager](../../fleet-manager/connect-gcs.mdx).
+:::
 
-| | VPN Fleet Manager | Tailscale | ZeroTier |
-|---|---|---|---|
-| Cont | Organizația dvs. din Fleet Manager (inclusă în licență) | Contul dvs. Tailscale | Propria rețea ZeroTier (administrată de dvs.) |
-| Configurare pe dronă | Un singur clic în timpul asocierii sau după aceasta | Autentificare cu un link din browser sau cu o cheie de autentificare | Lipiți un ID de rețea |
-| Stații la sol | Adăugate de pe pagina **Rețea** din Fleet Manager; fluxurile se setează cu asocieri de flux | Alăturați-le tailnet-ului dvs. | Alăturați-le rețelei dvs. |
-| Cel mai potrivit pentru | Cei mai mulți operatori și orice flotă | Echipe care folosesc deja Tailscale | Echipe care folosesc deja ZeroTier |
+## Care să o alegeți? {#which-one-should-i-use}
+
+| | Tailscale | ZeroTier |
+|---|---|---|
+| Cont | Contul dvs. Tailscale | Propria rețea ZeroTier (administrată de dvs.) |
+| Configurare pe dronă | Autentificare cu un link din browser sau cu o cheie de autentificare | Lipiți un ID de rețea |
+| Stații la sol | Alăturați-le tailnet-ului dvs. | Alăturați-le rețelei dvs. |
+| Cel mai potrivit pentru | Echipe care folosesc deja Tailscale | Echipe care folosesc deja ZeroTier |
 
 Prin această pagină, drona poate fi conectată la un singur VPN la un moment dat.
 
 :::note UAVnet se închide
-UAVnet, controlerul ZeroTier găzduit de UAVmatrix la uavnet.uavmatrix.com, este scos din uz în favoarea Fleet Manager. Dacă dronele dvs. folosesc o rețea UAVnet, treceți-le pe VPN-ul Fleet Manager. Butonul **Deschide controlerul UAVNet** de pe această pagină deschide UAVnet.
+UAVnet, controlerul ZeroTier găzduit de UAVmatrix la uavnet.uavmatrix.com, este în curs de retragere. Dacă dronele dvs. folosesc o rețea UAVnet, treceți-le pe propria rețea Tailscale sau ZeroTier. Butonul **Deschide controlerul UAVNet** de pe această pagină deschide UAVnet.
 :::
-
-## VPN-ul Fleet Manager {#fleet-manager-vpn}
-
-VPN-ul Fleet Manager este rețeaua privată a organizației dvs., administrată de Fleet Manager pe clientul Tailscale. Nu aveți nevoie de un cont Tailscale.
-
-<Steps>
-
-1. În Fleet Manager, deschideți **Rețea** și selectați **Activează rețeaua VPN**, dacă nu este pornită încă. Vedeți [Rețea și VPN](../../fleet-manager/connect-gcs.mdx).
-2. [Asociați drona](../fleet-pairing.mdx) și lăsați bifat **Activează VPN pentru această dronă** în asistentul de asociere. O dronă deja asociată se conectează din fila **Fleet Manager** de pe această pagină (vezi mai jos) sau cu **Trimite pe dronă** de pe pagina **Rețea** din Fleet Manager.
-3. Puneți fiecare stație la sol în rețea din pagina **Rețea** din Fleet Manager: [Conectați o stație la sol](../../fleet-manager/connect-gcs.mdx).
-4. Trimiteți fluxurile către ea printr-o [asociere de flux](../../fleet-manager/connect-gcs.mdx). Fleet Manager adaugă singur destinația pe pagina [Stații la sol](../ground-stations/index.mdx) a dronei.
-
-</Steps>
-
-Configurarea pas cu pas a zborului pe 4G este descrisă în [Zborul dincolo de vizibilitatea vizuală prin 4G](../../guides/bvlos-4g.mdx).
 
 ## Tailscale {#tailscale}
 
-Folosiți-l pentru propriul tailnet sau pentru VPN-ul Fleet Manager pe o dronă deja asociată. UAVcast-Pro instalează Tailscale. Alegeți cum se autentifică drona dintr-una din cele trei file.
+UAVcast-Pro instalează Tailscale. Alegeți cum se autentifică drona dintr-una din cele două file.
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="Autentificare web" default>
@@ -73,26 +62,15 @@ Folosiți-l pentru propriul tailnet sau pentru VPN-ul Fleet Manager pe o dronă 
 Folosiți-o pentru drone fără un browser la îndemână sau pentru configurarea mai multor drone în același fel.
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-Dacă drona este [asociată cu Fleet Manager](../fleet-pairing.mdx) și organizația dvs. are VPN-ul activat, selectați **Conectează-te la VPN-ul Fleet Manager**. Conectarea poate dura până la 30 de secunde. Starea afișează apoi **Conectat la Fleet Manager**.
-
-Nu este asociată încă? Fila afișează **Nu este asociat cu Fleet Manager** și are un link către **Mergi la asocierea cu Fleet Manager**.
-
-</TabItem>
 </Tabs>
 
-Instalați Tailscale pe stația la sol, conectați-vă la același tailnet și folosiți adresa lui Tailscale (`100.x.y.z`) ca destinație pe pagina Stații la sol.
+Instalați Tailscale pe stația la sol, conectați-vă la același tailnet și folosiți adresa lui Tailscale (`100.x.y.z`) ca destinație pe pagina Ground Control Stations.
 
 Când este conectat, **Oprește interfața** oprește interfața Tailscale fără a vă deconecta, **Pornește interfața** o readuce, iar **Deconectare** scoate dispozitivul din tailnet.
 
-:::warning VPN-ul Fleet Manager înlocuiește propria autentificare Tailscale
-VPN-ul Fleet Manager rulează pe Tailscale, cu propriul server de autentificare al Fleet Manager. Conectarea la el deconectează drona din propriul dvs. tailnet. Dacă sesiunea SSH trece prin acel tailnet, se întrerupe. Faceți acest lucru din rețeaua locală.
-:::
-
 ## ZeroTier {#zerotier}
 
-Folosiți-l dacă aveți propria rețea ZeroTier, de exemplu în ZeroTier Central sau pe propriul controler.
+Folosiți-l dacă rulați propria rețea ZeroTier, de exemplu în ZeroTier Central sau pe propriul controler.
 
 ### Alăturarea dronei {#join-the-drone}
 
@@ -108,17 +86,17 @@ Folosiți-l dacă aveți propria rețea ZeroTier, de exemplu în ZeroTier Centra
 
 **ACCESS_DENIED** înseamnă că membrul nu este autorizat încă.
 
-### Alăturarea stației la sol {#join-the-ground-station}
+### Alăturarea stației de sol {#join-the-ground-station}
 
 <Steps>
 
-1. Instalați [ZeroTier One](https://www.zerotier.com/download/) pe calculatorul stației la sol.
+1. Instalați [ZeroTier One](https://www.zerotier.com/download/) pe calculatorul stației de sol.
 2. Alăturați-vă aceluiași ID de rețea: pe Windows și macOS, din pictograma ZeroTier din tavă sau din bara de meniu (**Join New Network**); pe Linux, cu `sudo zerotier-cli join <network-id>`.
 3. Autorizați-o în controler și notați adresa IP pe care o primește.
 
 </Steps>
 
-Pe pagina [Stații la sol](../ground-stations/index.mdx), setați **IP sau gazdă de destinație** la IP-ul **ZeroTier** al stației la sol. Telemetria și video-ul trec acum prin VPN.
+Pe pagina [Ground Control Stations](../ground-stations/index.mdx), setați **IP sau gazdă de destinație** la adresa IP **ZeroTier** a stației de sol. Telemetria și video-ul trec acum prin VPN.
 
 :::tip Trecerea între Wi-Fi și 4G
 ZeroTier și Tailscale urmează cea mai bună rețea disponibilă. Puteți porni pe Wi-Fi la câmp, iar legătura trece pe modem când Wi-Fi-ul iese din rază, fără să schimbați nicio adresă.
@@ -126,7 +104,7 @@ ZeroTier și Tailscale urmează cea mai bună rețea disponibilă. Puteți porni
 
 ## Referința setărilor {#settings-reference}
 
-| Setare | Implicit | Valori | Note |
+| Setare | Implicit | Valori | Observații |
 |---|---|---|---|
 | **Activează VPN** | **Nu** | **Da**, **Nu** | |
 | **Servicii** | **ZeroTier** | **ZeroTier**, **Tailscale** | Dezactivat până când VPN-ul este activat. |
@@ -139,7 +117,7 @@ ZeroTier și Tailscale urmează cea mai bună rețea disponibilă. Puteți porni
 | Simptom | Verificare |
 |---|---|
 | ZeroTier afișează **ACCESS_DENIED** | Autorizați membrul în controlerul ZeroTier. |
-| Conectat, dar nicio telemetrie la stația la sol | Destinația încă folosește IP-ul din LAN. Folosiți IP-ul VPN al stației la sol și permiteți UDP 14550 și 5600 în firewall-ul ei. |
+| Conectat, dar nicio telemetrie la stația de sol | Destinația încă folosește IP-ul din LAN. Folosiți IP-ul VPN al stației de sol și permiteți UDP 14550 și 5600 în firewall-ul ei. |
 | *Nu există informații VPN disponibile* | VPN-ul este dezactivat sau serviciul nu rulează. Verificați **Activează VPN** și **Jurnalele de acțiuni**. |
 | Autentificarea web cu Tailscale afișează *Lipsește URL-ul de autentificare* | Folosiți fila **Cheie de autentificare**. |
 

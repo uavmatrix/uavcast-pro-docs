@@ -34,7 +34,7 @@ Meskipun labelnya **IP atau host tujuan**, UAVcast-Pro hanya menerima alamat IPv
 | Lokasi stasiun darat | Gunakan |
 |---|---|
 | Wi-Fi atau Ethernet yang sama dengan drone | Alamat LAN stasiun darat, misalnya `192.168.1.20`. |
-| Di mana saja, lewat 4G/LTE | Alamat **VPN** stasiun darat (ZeroTier, Tailscale, atau Fleet Manager). Lihat [VPN](../connectivity/vpn.mdx). |
+| Di mana saja, lewat 4G/LTE | Alamat **VPN** stasiun darat (ZeroTier atau Tailscale Anda sendiri). Lihat [VPN](../connectivity/vpn.mdx). |
 | Beberapa komputer | Satu tujuan untuk setiap komputer. |
 
 ## Pengaturan tujuan {#destination-settings}
@@ -86,9 +86,9 @@ Tambahkan satu tujuan untuk setiap komputer. Jika dua stasiun darat berjalan di 
 
 Gunakan **Hanya baca** untuk pengamat, operator muatan, atau layar kedua: mereka melihat semuanya tetapi tidak bisa memberi perintah pada kendaraan.
 
-## Tujuan dari Fleet Manager {#destinations-from-fleet-manager}
+## Setujui tautan langsung dari Fleet Manager {#destinations-from-fleet-manager}
 
-Saat drone dipasangkan dengan Fleet Manager dan Anda membuat stream binding di sana, Fleet Manager menambahkan tujuan untuk Anda. Kartu ini menampilkan ikon awan (*Dikelola oleh Fleet Manager*). Ubah melalui Fleet Manager, bukan di sini. Lihat [Pasangkan dengan Fleet Manager](../fleet-pairing.mdx).
+Saat drone dipasangkan dengan Fleet Manager, Anda bisa membiarkan stasiun darat MavCraft menjangkau drone lewat tautan langsung drone. Permintaan yang menunggu muncul di halaman ini di bawah **Direct link**: pilih **Allow** dan konfirmasi kode 6 digit untuk menyetujuinya. Lihat [Hubungkan stasiun darat ke Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Periksa bahwa data mengalir {#check-that-data-is-flowing}
 

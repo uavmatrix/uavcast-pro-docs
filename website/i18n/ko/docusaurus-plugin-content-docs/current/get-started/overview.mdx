@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager는 UAVcast-Pro와 함께 쓰는 클라우드 대시보�
 ```
 
 - **드론에서**: UAVcast-Pro가 비행 컨트롤러의 시리얼 포트를 관리하고, 추가한 모든 지상국으로 MAVLink를 전달합니다. 카메라 서버는 H.264로 인코딩한 영상을 같은 지상국으로 UDP를 통해 RTP로 보냅니다. 직접 추가하지 않는 한 들어오는 텔레메트리 연결을 받는 것은 없습니다.
-- **드론과 지상 사이**: 로컬 네트워크에서는 지상국의 IP 주소만으로 충분합니다. 4G에서는 드론에 공인 주소가 없으므로 양쪽을 VPN에 연결해야 합니다. 모든 라이선스에 포함된 [Fleet Manager VPN](../uavcast-pro/connectivity/vpn.mdx)이 이 작업을 대신해 줍니다. UAVcast-Pro는 직접 운영하는 Tailscale이나 ZeroTier 네트워크에 참여할 수도 있습니다.
+- **드론과 지상 사이**: 로컬 네트워크에서는 지상국의 IP 주소만으로 충분합니다. 4G에서는 드론에 공인 주소가 없으므로 양쪽을 [VPN](../uavcast-pro/connectivity/vpn.mdx)에 연결해야 합니다. 직접 운영하는 Tailscale 또는 ZeroTier 네트워크를 쓰면 됩니다.
 - **클라우드에서**: 페어링되면 드론은 인증서로 보호되는 MQTT 연결을 Fleet Manager로 계속 유지합니다. 연결은 드론에서 나가는 방향입니다. [Fleet Manager에 드론 페어링하기](../uavcast-pro/fleet-pairing.mdx)를 참고하세요.
 
 ## 할 수 있는 일 {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager는 UAVcast-Pro와 함께 쓰는 클라우드 대시보�
 | 영상 | Raspberry Pi CSI 및 USB 카메라, RC 전환이나 듀얼 스트림을 쓰는 카메라 두 대, 오디오, 사용자 지정 GStreamer 파이프라인 | [카메라와 영상](../uavcast-pro/camera/index.mdx) |
 | 녹화 | 비행마다 영상과 텔레메트리를 드론에 기록하며, 비행 분석 재생기를 제공합니다 | [녹화](../uavcast-pro/camera/recordings.mdx) |
 | 비행 지도 | 실시간 지도, 조종석형 HUD, 무장과 무장 해제, RTL과 LOITER, 미션 계획기, MAVLink 검사기, 로그 분석 | [비행 지도](../uavcast-pro/flight-map/index.mdx) |
-| 연결 | 자동 APN을 쓰는 4G/LTE 모뎀, Fleet Manager VPN 또는 직접 운영하는 Tailscale이나 ZeroTier 네트워크, 동적 DNS, Wi-Fi와 모뎀 중 우선순위 | [연결](/uavcast-pro/connectivity/) |
+| 연결 | 자동 APN을 쓰는 4G/LTE 모뎀, 직접 운영하는 Tailscale이나 ZeroTier VPN, 동적 DNS, Wi-Fi와 모뎀 중 우선순위 | [연결](/uavcast-pro/connectivity/) |
 | RTK | RTCM3 보정 데이터를 비행 컨트롤러로 보내는 NTRIP 클라이언트 | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | 사용자 지정 데이터 | 센서와 스크립트를 MAVLink로 연결하고 차트로 표시합니다 | [인젝터](../uavcast-pro/flight-controller/injectors.mdx), [데이터 스트림](../uavcast-pro/data-streams.mdx) |
 

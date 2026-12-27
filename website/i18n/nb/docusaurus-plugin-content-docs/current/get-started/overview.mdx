@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager er det skybaserte dashbordet som følger med. Når du pa
 ```
 
 - **På dronen**: UAVcast-Pro eier flykontrollerens seriellport og videresender MAVLink til hver bakkestasjon du legger til. Kameraserveren koder H.264 og sender RTP over UDP til de samme bakkestasjonene. Ingenting lytter etter innkommende telemetritilkoblinger med mindre du legger det til.
-- **Mellom drone og bakke**: på et lokalt nettverk er bakkestasjonens egen IP-adresse nok. Over 4G har dronen ingen offentlig adresse, så du legger begge ender på et VPN. [VPN-en i Fleet Manager](../uavcast-pro/connectivity/vpn.mdx), som følger med hver lisens, gjør dette for deg. UAVcast-Pro kan også bli med i ditt eget Tailscale- eller ZeroTier-nettverk.
+- **Mellom drone og bakke**: på et lokalt nettverk er bakkestasjonens egen IP-adresse nok. Over 4G har dronen ingen offentlig adresse, så du legger begge ender på et [VPN](../uavcast-pro/connectivity/vpn.mdx) — ditt eget Tailscale- eller ZeroTier-nettverk.
 - **I skyen**: når dronen er paret, holder den en utgående MQTT-forbindelse til Fleet Manager, autentisert med sertifikat. Se [Par en drone med Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## Hva du kan gjøre med den {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager er det skybaserte dashbordet som følger med. Når du pa
 | Video | Raspberry Pi CSI- og USB-kameraer, to kameraer med RC-bytte eller dobbel strøm, lyd, egendefinerte GStreamer-pipelines | [Kamera og video](../uavcast-pro/camera/index.mdx) |
 | Opptak | Tar opp video og telemetri for hver flytur på dronen, med en avspiller for flygjennomgang | [Opptak](../uavcast-pro/camera/recordings.mdx) |
 | Flykart | Direkte kart, cockpit-HUD, armere og avarmere, RTL og Loiter, oppdragsplanlegger, MAVLink-inspektør, logganalyse | [Flykart](../uavcast-pro/flight-map/index.mdx) |
-| Forbindelse | 4G/LTE-modemer med automatisk APN, Fleet Manager-VPN eller ditt eget Tailscale- eller ZeroTier-nettverk, dynamisk DNS, prioritet mellom Wi-Fi og modem | [Forbindelse](/uavcast-pro/connectivity/) |
+| Forbindelse | 4G/LTE-modemer med automatisk APN, ditt eget Tailscale- eller ZeroTier-VPN, dynamisk DNS, prioritet mellom Wi-Fi og modem | [Forbindelse](/uavcast-pro/connectivity/) |
 | RTK | NTRIP-klient som sender RTCM3-korreksjoner til flykontrolleren | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Egne data | Kobler sensorer og skript inn i MAVLink og tegner dem i diagram | [Injektorer](../uavcast-pro/flight-controller/injectors.mdx), [Datastrømmer](../uavcast-pro/data-streams.mdx) |
 

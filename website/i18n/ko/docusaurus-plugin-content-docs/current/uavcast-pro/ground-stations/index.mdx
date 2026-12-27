@@ -34,7 +34,7 @@ sidebar_label: "대상"
 | 지상국의 위치 | 사용할 주소 |
 |---|---|
 | 드론과 같은 Wi-Fi 또는 이더넷 네트워크 | 지상국의 LAN 주소. 예: `192.168.1.20` |
-| 어디서든, 4G/LTE 사용 | 지상국의 **VPN** 주소(ZeroTier, Tailscale 또는 Fleet Manager). [VPN](../connectivity/vpn.mdx)을 참고하세요. |
+| 어디서든, 4G/LTE 사용 | 지상국의 **VPN** 주소(자체 ZeroTier 또는 Tailscale 네트워크). [VPN](../connectivity/vpn.mdx)을 참고하세요. |
 | 여러 대의 컴퓨터 | 컴퓨터마다 대상 하나씩. |
 
 ## 대상 설정 {#destination-settings}
@@ -86,9 +86,9 @@ sidebar_label: "대상"
 
 관찰자, 페이로드 운영자, 두 번째 화면에는 **읽기 전용**을 사용하세요. 이들은 모든 것을 보지만 기체에 명령을 내릴 수는 없습니다.
 
-## Fleet Manager에서 만든 대상 {#destinations-from-fleet-manager}
+## Fleet Manager에서 온 Direct link 승인 {#approve-a-direct-link-from-fleet-manager}
 
-드론이 Fleet Manager와 페어링되어 있고 Fleet Manager에서 스트림 바인딩을 만들면, Fleet Manager가 대상을 대신 추가합니다. 이 카드에는 구름 아이콘과 함께 *Fleet Manager가 관리 중*이 표시됩니다. 이 화면이 아니라 Fleet Manager에서 바꾸세요. [Fleet Manager와 페어링](../fleet-pairing.mdx)을 참고하세요.
+드론이 Fleet Manager와 페어링되어 있으면, MavCraft 지상국이 드론의 **Direct link**로 접속하도록 허용할 수 있습니다. 대기 중인 요청은 이 페이지의 **Direct link** 아래에 나타납니다. **Allow**를 선택하고 6자리 코드를 확인하면 승인됩니다. [Fleet Manager에 지상국 연결하기](../../fleet-manager/connect-gcs.mdx)를 참고하세요.
 
 ## 데이터가 흐르는지 확인 {#check-that-data-is-flowing}
 

@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager es el tablero en la nube que lo acompaña. Si vinculas u
 ```
 
 - **En el dron**: UAVcast-Pro controla el puerto serie del controlador de vuelo y reenvía MAVLink a cada estación de control que agregues. El servidor de cámara codifica H.264 y envía RTP por UDP a las mismas estaciones de control. Nada escucha conexiones de telemetría entrantes a menos que tú lo agregues.
-- **Entre el dron y tierra**: en una red local basta con la IP de la estación de control. Por 4G el dron no tiene dirección pública, así que conectas ambos extremos a una VPN. La [VPN de Fleet Manager](../uavcast-pro/connectivity/vpn.mdx), incluida en cada licencia, hace esto por ti; UAVcast-Pro también puede unirse a tu propia red de Tailscale o ZeroTier.
+- **Entre el dron y tierra**: en una red local basta con la IP de la estación de control. Por 4G el dron no tiene dirección pública, así que conectas ambos extremos a una [VPN](../uavcast-pro/connectivity/vpn.mdx): tu propia red de Tailscale o ZeroTier.
 - **En la nube**: cuando está vinculado, el dron mantiene una conexión MQTT saliente autenticada con certificado hacia Fleet Manager. Consulta [Vincular un dron con Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## Qué puedes hacer con él {/* #what-you-can-do-with-it */}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager es el tablero en la nube que lo acompaña. Si vinculas u
 | Video | Cámaras CSI y USB de Raspberry Pi, dos cámaras con cambio por RC o flujo doble, audio, pipelines personalizados de GStreamer | [Cámara y video](../uavcast-pro/camera/index.mdx) |
 | Grabación | Graba el video y la telemetría de cada vuelo en el dron, con un reproductor de revisión de vuelo | [Grabaciones](../uavcast-pro/camera/recordings.mdx) |
 | Mapa de vuelo | Mapa en vivo, HUD de cabina, armar/desarmar, RTL y loiter, planificador de misiones, inspector MAVLink, análisis de registros | [Mapa de vuelo](../uavcast-pro/flight-map/index.mdx) |
-| Conectividad | Módems 4G/LTE con APN automático, la VPN de Fleet Manager o tu propia red de Tailscale o ZeroTier, DNS dinámico, prioridad Wi-Fi frente a módem | [Conectividad](/uavcast-pro/connectivity/) |
+| Conectividad | Módems 4G/LTE con APN automático, tu propia VPN de Tailscale o ZeroTier, DNS dinámico, prioridad Wi-Fi frente a módem | [Conectividad](/uavcast-pro/connectivity/) |
 | RTK | Cliente NTRIP que envía correcciones RTCM3 al controlador de vuelo | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Datos personalizados | Conecta sensores y scripts a MAVLink y grafícalos | [Inyectores](../uavcast-pro/flight-controller/injectors.mdx), [Flujos de Datos](../uavcast-pro/data-streams.mdx) |
 

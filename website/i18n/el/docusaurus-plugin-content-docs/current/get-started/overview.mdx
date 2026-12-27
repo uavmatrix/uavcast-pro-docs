@@ -25,7 +25,7 @@ sidebar_label: "Επισκόπηση"
 ```
 
 - **Στο drone**: το UAVcast-Pro ελέγχει τη σειριακή θύρα του ελεγκτή πτήσης και προωθεί το MAVLink σε κάθε σταθμό εδάφους που προσθέτετε. Ο διακομιστής κάμερας κωδικοποιεί το H.264 και στέλνει RTP μέσω UDP στους ίδιους σταθμούς εδάφους. Τίποτα δεν ακούει για εισερχόμενες συνδέσεις τηλεμετρίας, εκτός αν το προσθέσετε εσείς.
-- **Ανάμεσα στο drone και στο έδαφος**: σε τοπικό δίκτυο αρκεί η IP του σταθμού εδάφους. Μέσω 4G το drone δεν έχει δημόσια διεύθυνση, γι’ αυτό βάζετε και τα δύο άκρα σε VPN. Το [VPN του Fleet Manager](../uavcast-pro/connectivity/vpn.mdx), που περιλαμβάνεται σε κάθε άδεια, το κάνει για εσάς. Το UAVcast-Pro μπορεί επίσης να συνδεθεί στο δικό σας δίκτυο Tailscale ή ZeroTier.
+- **Ανάμεσα στο drone και στο έδαφος**: σε τοπικό δίκτυο αρκεί η IP του σταθμού εδάφους. Μέσω 4G το drone δεν έχει δημόσια διεύθυνση, γι’ αυτό βάζετε και τα δύο άκρα σε ένα [VPN](../uavcast-pro/connectivity/vpn.mdx) — το δικό σας δίκτυο Tailscale ή ZeroTier.
 - **Στο cloud**: όταν είναι συζευγμένο, το drone διατηρεί μια εξερχόμενη σύνδεση MQTT με πιστοποιητικό προς το Fleet Manager. Δείτε [Σύζευξη ενός drone με το Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## Τι μπορείτε να κάνετε {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ sidebar_label: "Επισκόπηση"
 | Βίντεο | Κάμερες CSI και USB του Raspberry Pi, δύο κάμερες με εναλλαγή RC ή διπλή ροή, ήχος, προσαρμοσμένα pipeline GStreamer | [Κάμερα και βίντεο](../uavcast-pro/camera/index.mdx) |
 | Εγγραφή | Εγγράφει το βίντεο και την τηλεμετρία κάθε πτήσης στο drone, με πρόγραμμα αναπαραγωγής για ανασκόπηση πτήσης | [Εγγραφές](../uavcast-pro/camera/recordings.mdx) |
 | Χάρτης πτήσης | Ζωντανός χάρτης, HUD, οπλισμός και αφοπλισμός, RTL και Loiter, σχεδιαστής αποστολών, επιθεωρητής MAVLink, ανάλυση αρχείων καταγραφής | [Χάρτης πτήσης](../uavcast-pro/flight-map/index.mdx) |
-| Συνδεσιμότητα | Modem 4G/LTE με αυτόματο APN, το VPN του Fleet Manager ή το δικό σας δίκτυο Tailscale ή ZeroTier, δυναμικό DNS, προτεραιότητα Wi-Fi ή modem | [Συνδεσιμότητα](/uavcast-pro/connectivity/) |
+| Συνδεσιμότητα | Modem 4G/LTE με αυτόματο APN, το δικό σας VPN Tailscale ή ZeroTier, δυναμικό DNS, προτεραιότητα Wi-Fi ή modem | [Συνδεσιμότητα](/uavcast-pro/connectivity/) |
 | RTK | Πελάτης NTRIP που στέλνει διορθώσεις RTCM3 στον ελεγκτή πτήσης | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Προσαρμοσμένα δεδομένα | Μεταφέρει τις τιμές των δικών σας αισθητήρων και σεναρίων στο MAVLink και τις σχεδιάζει σε γράφημα | [Injectors](../uavcast-pro/flight-controller/injectors.mdx), [Ροές δεδομένων](../uavcast-pro/data-streams.mdx) |
 

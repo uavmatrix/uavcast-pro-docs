@@ -37,19 +37,19 @@ Ya. Dron menyambung keluar ke Fleet Manager pada TCP 8883, jadi ia berfungsi di 
 
 ### Adakah saya memerlukan VPN? {#do-i-need-the-vpn}
 
-Hanya untuk menghantar video dan telemetri daripada dron ke stesen darat melalui Fleet Manager. Peta, telemetri, arahan, misi, terminal dan akses jauh ke UAVcast-Pro semuanya berfungsi tanpa VPN. Lihat [Rangkaian dan VPN](./connect-gcs.mdx).
+Tidak. Fleet Manager tidak lagi menjalankan VPN sendiri. Ia memaparkan, memetakan dan mengawal dron melalui sambungan tersulit setiap dron, tanpa sebarang persediaan. Untuk menerbangkan dari MavCraft, sambung melalui pautan terus dron, yang tidak memerlukan VPN. Hanya QGroundControl dan Mission Planner memerlukan rangkaian ke dron, dan untuk itu anda guna VPN Tailscale atau ZeroTier milik dron. Lihat [Sambungkan stesen darat](./connect-gcs.mdx).
 
 ### Bolehkah satu stesen darat menerima beberapa dron? {#can-one-ground-station-receive-several-drones}
 
-Boleh. Setiap [pengikatan strim](./connect-gcs.mdx) mendapat blok port sendiri pada stesen darat itu, dengan ruang untuk kamera kedua dan audio. Dron pertama menggunakan 5600 / 14550.
+Boleh. Dalam MavCraft, sambungkan setiap dron melalui Connect IDnya. Untuk QGroundControl atau Mission Planner melalui VPN anda sendiri, tambah destinasi dalam UAVcast-Pro untuk setiap dron, masing-masing dengan port sendiri. Lihat [Strim ke beberapa stesen darat](../guides/multiple-ground-stations.mdx).
 
-### Bolehkah saya terus menggunakan rangkaian ZeroTier atau Tailscale sendiri? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### Bolehkah saya menggunakan rangkaian ZeroTier atau Tailscale sendiri? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
 
-Boleh, jika anda tidak memerlukan pengikatan strim Fleet Manager. Anda boleh menolak VPN semasa pemasangan. Jika anda menerimanya, dron yang sudah berada dalam rangkaian Tailscale akan dipindahkan ke rangkaian organisasi anda. Dron pada ZeroTier akan kekal dalam rangkaian ZeroTier dan turut menyertai rangkaian organisasi; ZeroTier hanya ditinggalkan apabila anda menyahpasang dron.
+Boleh. Sediakan Tailscale atau ZeroTier dalam UAVcast-Pro, dan Fleet Manager tidak menyentuhnya. Pemasangan tidak lagi mempunyai langkah VPN, dan Fleet Manager tidak lagi menjalankan VPN sendiri, jadi rangkaian anda sendiri ialah cara QGroundControl atau Mission Planner mencapai dron.
 
 ### Adakah ia berfungsi dengan ArduPilot dan PX4? {#does-it-work-with-ardupilot-and-px4}
 
-Fleet Manager berfungsi dengan mana-mana pengawal penerbangan MAVLink yang UAVcast-Pro berkomunikasi dengannya, sama ada ArduPilot atau PX4: peta langsung, telemetri, status, terminal dan pengikatan strim adalah sama. Kawalan mod penerbangan menggunakan mod ArduPilot untuk Copter, Plane, Rover dan Sub, dan senarai arahan misi mengikut penamaan ArduPilot. Maka, pada PX4, tukar mod dan rancang misi daripada stesen darat anda.
+Fleet Manager berfungsi dengan mana-mana pengawal penerbangan MAVLink yang UAVcast-Pro berkomunikasi dengannya, sama ada ArduPilot atau PX4: peta langsung, telemetri, status dan terminal adalah sama. Kawalan mod penerbangan menggunakan mod ArduPilot untuk Copter, Plane, Rover dan Sub, dan senarai arahan misi mengikut penamaan ArduPilot. Maka, pada PX4, tukar mod dan rancang misi daripada stesen darat anda.
 
 ### Bolehkah saya menerbangkan dron daripada Fleet Manager sahaja? {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ Ada [Paparan ringkas](./lite-view.mdx) yang mesra telefon dalam pelayar.
 
 ### Adakah data saya selamat? {#is-my-data-safe}
 
-Setiap dron mempunyai sijil klien TLS sendiri, setiap organisasi mempunyai VPN yang disulitkan sendiri, dan peranan dikuatkuasakan pada pelayan. Lihat [Keselamatan dan privasi](./security.mdx).
+Setiap dron mempunyai sijil klien TLS sendiri, berkomunikasi dengan Fleet Manager melalui sambungan tersulitnya sendiri, dan peranan dikuatkuasakan pada pelayan. Lihat [Keselamatan dan privasi](./security.mdx).

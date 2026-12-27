@@ -20,9 +20,8 @@ Začněte tím, co vidíte. Každý řádek odkazuje na opravu, buď níže, neb
 | Dron je **OFFLINE** | Bez internetu, port 8883 blokovaný, nebo UAVcast-Pro neběží | [Dron offline v aplikaci Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Nutné nové párování** | Starý certifikát připojení | [Znovu spárujte dron](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **BEZ MAVLINK** na mapě | UAVcast-Pro nemá data z řídicí jednotky | [Žádný heartbeat MAVLink](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Přiřazení selže: **Konfiguraci se nepodařilo odeslat do dronu – možná je offline** | Dron je offline, nebo nepotvrdil do 15 s | [Přiřazení se neuloží](#binding-wont-save) |
-| Přiřazení existuje, v pozemní stanici nejsou telemetrie ani video | Firewall, špatný port, nebo vypnutý stream | [Žádný stream v pozemní stanici](#no-stream-at-the-ground-station) |
-| Pozemní stanice je ve VPN, ale nedosáhne na dron | Typ zařízení, dron není ve VPN, nebo je blokovaný UDP | [VPN je připojená, ale k dronu se nelze dostat](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Žádné telemetrie ani video v pozemní stanici | Firewall, špatný port, nebo vypnutý stream | [Žádný stream v pozemní stanici](#no-stream-at-the-ground-station) |
+| Pozemní stanice je ve VPN, ale nedosáhne na dron | Dron není ve VPN, špatná adresa, nebo blokovaný UDP | [VPN je připojená, ale k dronu se nelze dostat](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Příkazy nefungují, zobrazí se **Je nutná aktualizace UAVcast** | Dron offline, role Pozorovatel, nebo starší UAVcast-Pro | [Příkazy selhávají](#commands-fail) |
 | **Vypršel časový limit požadavku. UAVcast může být nedostupný.** při otevírání UAVcast-Pro na dálku | Pomalé spojení přes proxy | [Proxy je pomalá nebo neúplná](#proxy-is-slow-or-incomplete) |
 | E-mail s pozvánkou nikdy nedorazil | Spamový filtr nebo špatná adresa | [Pozvánka nedorazila](#invitation-not-received) |
@@ -46,18 +45,14 @@ Začněte tím, co vidíte. Každý řádek odkazuje na opravu, buď níže, neb
 
 Dron má na stažení certifikátu 15 minut od vypršení kódu. Potom spárujte znovu.
 
-## Přiřazení se neuloží {#binding-wont-save}
-
-Fleet Manager uloží přiřazení až po potvrzení dronem. Zkontrolujte, že dron ukazuje **ONLINE**, a zkuste to znovu. Pokud je dron online, ale přiřazení stále selhávají, dron pravděpodobně není ve VPN: zkontrolujte ho v **Síť → Připojená zařízení** s typem **UAV**, nebo použijte **Odeslat do dronu**.
-
 ## Žádný stream v pozemní stanici {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. Na **Síť → Přiřazení streamů** zkontrolujte, že jsou zapnuté **Video** a **Telemetrie**, a poznamenejte si **Porty**.
-2. Zkontrolujte, že program pozemní stanice naslouchá přesně na těchto portech. Jen první dron na notebooku používá 5600 / 14550; každý další dron má vlastní porty.
+1. V UAVcast-Pro na dronu otevřete **Pozemní stanice** a zkontrolujte, že má cíl pozemní stanice zapnuté **Video** a **Telemetrie**, a poznamenejte si jeho porty.
+2. Zkontrolujte, že program pozemní stanice naslouchá přesně na těchto portech. Výchozí jsou 5600 pro video a 14550 pro telemetrii; druhý dron na stejném notebooku potřebuje vlastní porty.
 3. Povolte příchozí UDP na těchto portech v firewallu notebooku. Ve Windows povolte QGroundControl nebo Mission Planner v sítích **Privátní** a **Veřejné**.
-4. Spusťte na notebooku `tailscale status` a zkontrolujte, že je dron v seznamu.
+4. Pokud se připojujete přes vlastní VPN, spusťte na notebooku `tailscale status` (nebo zkontrolujte ZeroTier) a ověřte, že je dron v seznamu.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Více podrobností: [Žádná telemetrie v pozemní stanici](../troubleshooting/
 
 ## Proxy je pomalá nebo neúplná {#proxy-is-slow-or-incomplete}
 
-**Otevřít přes proxy** posílá každý požadavek na stránku přes spojení dronu, s limitem 30 sekund na požadavek, a nepřenáší živé funkce (WebSocket). Při slabém mobilním spojení počkejte, až se stránka načte, nebo se připojte k VPN a použijte **Otevřít přes VPN**. Viz [Vzdálené otevření UAVcast-Pro](./fleet/remote-uavcast.mdx).
+**Otevřít přes proxy** posílá každý požadavek na stránku přes spojení dronu, s limitem 30 sekund na požadavek, a nepřenáší živé funkce (WebSocket). Při slabém mobilním spojení počkejte, až se stránka načte. Viz [Vzdálené otevření UAVcast-Pro](./fleet/remote-uavcast.mdx).
 
 ## Pozvánka nedorazila {#invitation-not-received}
 

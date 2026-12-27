@@ -35,21 +35,21 @@ De la dronă. În UAVcast-Pro, deschideți **Gestionarea flotei → Conectează-
 
 Da. Drona se conectează spre exterior la Fleet Manager pe TCP 8883, deci funcționează și în spatele NAT-ului operatorului mobil, fără IP public. Operatorul mobil nu trebuie să blocheze portul 8883.
 
-### Am nevoie de VPN? {#do-i-need-the-vpn}
+### Am nevoie de un VPN? {#do-i-need-the-vpn}
 
-Doar pentru a trimite video și telemetria de la drone către stațiile de sol prin Fleet Manager. Harta, telemetria, comenzile, misiunile, terminalul și accesul de la distanță la UAVcast-Pro funcționează toate fără el. Consultați [Rețea și VPN](./connect-gcs.mdx).
+Nu. Fleet Manager nu mai rulează propriul VPN. Afișează dronele pe hartă și le controlează prin conexiunea lor criptată, fără nimic de configurat. Pentru a zbura din MavCraft, conectați-vă prin **Direct link**, care nu are nevoie de VPN. Doar QGroundControl și Mission Planner au nevoie de o rețea până la dronă, iar pentru asta folosiți propriul VPN Tailscale sau ZeroTier al dronei. Consultați [Conectarea unei stații de sol](./connect-gcs.mdx).
 
 ### O stație de sol poate primi mai multe drone? {#can-one-ground-station-receive-several-drones}
 
-Da. Fiecare [atribuire de flux](./connect-gcs.mdx) primește propriul bloc de porturi pe acea stație de sol, cu loc pentru a doua cameră și pentru audio. Prima dronă folosește 5600 / 14550.
+Da. În MavCraft, conectați fiecare dronă prin Connect ID. Pentru QGroundControl sau Mission Planner prin propriul VPN, adăugați în UAVcast-Pro câte o destinație pentru fiecare dronă, fiecare cu propriile porturi. Consultați [Transmiterea către mai multe stații de sol](../guides/multiple-ground-stations.mdx).
 
-### Pot folosi în continuare propria rețea ZeroTier sau Tailscale? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### Pot folosi propria rețea ZeroTier sau Tailscale? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
 
-Da, dacă nu aveți nevoie de atribuirile de fluxuri din Fleet Manager. Puteți refuza VPN-ul la asociere. Dacă îl acceptați, o dronă deja într-o rețea Tailscale este mutată în rețeaua organizației. O dronă din ZeroTier își păstrează rețeaua ZeroTier și se alătură rețelei organizației alături de aceasta; ZeroTier este părăsit doar când dezasociați drona.
+Da. Configurați Tailscale sau ZeroTier în UAVcast-Pro, iar Fleet Manager nu o atinge. Asocierea nu mai are un pas pentru VPN, iar Fleet Manager nu mai rulează propriul VPN, deci propria rețea este modul prin care QGroundControl sau Mission Planner ajung la dronă.
 
 ### Funcționează cu ArduPilot și PX4? {#does-it-work-with-ardupilot-and-px4}
 
-Fleet Manager funcționează cu orice controler de zbor MAVLink cu care vorbește UAVcast-Pro, ArduPilot sau PX4: harta în timp real, telemetria, starea, terminalul și atribuirile de fluxuri sunt aceleași. Comenzile de mod de zbor folosesc modurile ArduPilot pentru Copter, Plane, Rover și Sub, iar lista comenzilor de misiune urmează denumirea ArduPilot. Așadar, pe PX4 schimbați modurile și planificați misiunile din stația de sol.
+Fleet Manager funcționează cu orice controler de zbor MAVLink cu care vorbește UAVcast-Pro, ArduPilot sau PX4: harta în timp real, telemetria, starea și terminalul sunt aceleași. Comenzile de mod de zbor folosesc modurile ArduPilot pentru Copter, Plane, Rover și Sub, iar lista comenzilor de misiune urmează denumirea ArduPilot. Așadar, pe PX4 schimbați modurile și planificați misiunile din stația de sol.
 
 ### Pot zbura o dronă doar din Fleet Manager? {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ Există o [vizualizare simplificată](./lite-view.mdx), potrivită pentru telefo
 
 ### Datele mele sunt în siguranță? {#is-my-data-safe}
 
-Fiecare dronă are propriul certificat TLS de client, fiecare organizație are propriul VPN criptat, iar rolurile sunt aplicate pe server. Consultați [Securitate și confidențialitate](./security.mdx).
+Fiecare dronă are propriul certificat TLS de client, comunică cu Fleet Manager prin propria conexiune criptată, iar rolurile sunt aplicate pe server. Consultați [Securitate și confidențialitate](./security.mdx).

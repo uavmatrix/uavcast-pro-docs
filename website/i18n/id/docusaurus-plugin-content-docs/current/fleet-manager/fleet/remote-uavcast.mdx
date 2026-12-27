@@ -1,26 +1,21 @@
 ---
 title: "Buka antarmuka web UAVcast-Pro drone dari jarak jauh"
 sidebar_label: "Buka UAVcast-Pro dari jarak jauh"
-description: "Akses pengaturan UAVcast-Pro drone dari mana saja lewat Fleet Manager, baik melalui proxy bawaan tanpa VPN maupun langsung lewat VPN organisasi Anda."
+description: "Akses pengaturan UAVcast-Pro drone dari mana saja lewat proxy bawaan Fleet Manager, tanpa VPN dan tanpa port forwarding."
 sidebar_position: 4
 ---
 
 # Buka UAVcast-Pro dari jarak jauh
 
-Anda dapat mengubah pengaturan UAVcast-Pro drone (kamera, modem, stasiun darat, dan lainnya) tanpa berada di jaringan yang sama dengan drone. Di [halaman UAV](./uav-details.mdx), kartu **Aplikasi UAVcast** memiliki dua tombol:
-
-| Tombol | Cara terhubung | Untuk apa |
-|---|---|---|
-| **Buka via proxy** | Melalui koneksi terenkripsi Fleet Manager ke drone. Berfungsi untuk drone daring mana pun, tanpa perlu VPN. | Perubahan konfigurasi dan pengelolaan dasar. |
-| **Buka via VPN** | Membuka `http://<drone VPN address>` secara langsung. Hanya tampil jika drone ada di VPN organisasi Anda, dan komputer Anda juga harus ada di VPN tersebut. | Semua hal, termasuk peta penerbangan dan telemetri langsung. |
+Anda dapat mengubah pengaturan UAVcast-Pro drone (kamera, modem, stasiun darat, dan lainnya) tanpa berada di jaringan yang sama dengan drone. Di [halaman UAV](./uav-details.mdx), kartu **Aplikasi UAVcast** memiliki tombol **Open via Proxy**, yang menjangkau drone melalui koneksi terenkripsi Fleet Manager: drone daring mana pun, tanpa perlu VPN. Gunakan untuk perubahan konfigurasi dan pengelolaan dasar.
 
 Proxy hanya untuk Pemilik dan Admin. Fleet Manager menolaknya untuk Pengamat dengan pesan **Akses ditolak. Hanya administrator yang dapat mengakses UAVcast dari jarak jauh.**
 
-## Buka via proxy {#open-via-proxy}
+## Open via Proxy {#open-via-proxy}
 
 <Steps>
 
-1. Di halaman UAV, pilih **Buka via proxy**.
+1. Di halaman UAV, pilih **Open via Proxy**.
 2. Baca dialog **Akses UAVcast jarak jauh melalui proxy**, lalu pilih **Lanjutkan**.
 3. UAVcast-Pro terbuka di tab baru pada halaman **Aplikasi**. Masuk dengan pengguna UAVcast-Pro milik drone: proxy tidak meneruskan login Fleet Manager Anda. (Drone yang belum memiliki pengguna UAVcast-Pro akan terbuka tanpa login.)
 
@@ -39,7 +34,3 @@ Setiap permintaan diberi waktu 30 detik untuk selesai. Pada koneksi lambat, hala
 :::warning Berhati-hatilah dengan pengaturan jaringan lewat proxy
 Proxy berjalan di atas koneksi internet drone itu sendiri. Jika Anda mengubah modem, prioritas jaringan, atau pengaturan VPN dan drone kehilangan internet, proxy ikut terputus, dan Anda memerlukan akses lokal untuk memperbaikinya.
 :::
-
-## Buka via VPN {#open-via-vpn}
-
-Gabungkan komputer Anda ke VPN organisasi dengan cara yang sama seperti stasiun darat (lihat [Hubungkan stasiun darat](../connect-gcs.mdx)). Lalu **Buka via VPN** membuka antarmuka drone secara langsung, dengan semua fitur langsung. Pilihan ini lebih baik untuk apa pun selain mengubah pengaturan.

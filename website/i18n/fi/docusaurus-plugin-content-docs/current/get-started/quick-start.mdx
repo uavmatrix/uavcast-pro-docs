@@ -111,20 +111,19 @@ Nyt sinulla on telemetria ja video lähiverkossa. Kojelaudan **Maa-asema**-rivil
 
 ## 6. Lennä 4G/LTE-yhteydellä {#6-fly-over-4glte}
 
-Matkapuhelinverkossa dronella ei ole osoitetta, johon kannettava pääsee käsiksi, joten molemmat liittyvät samaan VPN:ään. Fleet Managerin VPN kuuluu lisenssiisi.
+Matkapuhelinverkossa dronella ei ole osoitetta, johon kannettava pääsee käsiksi, joten drone ja kannettava liittyvät samaan VPN:ään: omaan Tailscale- tai ZeroTier-verkkoosi.
 
 <Steps>
 
 1. Kytke modeemi. Kohdassa **Modeemi** aseta **Modeemin tyyppi** arvoon **HiLink** tai **Perinteinen (PPP)**. Jätä **Yhteyspisteen nimi (APN, valinnainen)** tyhjäksi: UAVcast-Pro löytää APN:n. Katso [Mobiilimodeemi](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Kirjaudu [Fleet Manageriin](https://fleet-manager.uavmatrix.com), avaa **Verkko** ja valitse **Ota VPN-verkko käyttöön**, jos se ei ole vielä päällä.
-3. Parita drone: UAVcast-Prossa mene kohtaan **Hallinta → Laivastonhallinta → Yhdistä Fleet Manageriin**, ja syötä sitten koodi Fleet Managerissa kohtaan **Parvi → Parita laite**. Pidä **Ota VPN käyttöön tälle dronelle** rastitettuna.
-4. Liitä kannettava VPN:ään: asenna Tailscale ja aja **GCS:n yhdistämiskomento** Fleet Managerin **Verkko**-sivulta, ja merkitse kannettava tietokone **Maa-asema (GCS)** -tyyppiseksi.
-5. Kohdassa **Verkko → Striimikytkennät** lisää kytkentä dronelta kannettavalle. Fleet Manager lähettää kohteen dronelle, ja sarake **Portit** näyttää, mitä portteja kuunnella.
-6. Kohdassa **Verkot** valitse **Modeemi ensisijainen (ulkotila)**, jotta liikenne kulkee modeemin kautta, kun Wi-Fi katkeaa.
+2. Ota UAVcast-Prossa **VPN** käyttöön ja kirjaa drone sisään Tailscale- tai ZeroTier-verkkoosi. Katso [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Liitä kannettava samaan VPN:ään ja merkitse muistiin sen VPN-osoite.
+4. Kohdassa **Ground Control Stations** lisää kohde, jossa on kannettavan VPN-osoite sekä telemetria- ja videoportit.
+5. Kohdassa **Verkot** valitse **Modeemi ensisijainen (ulkotila)**, jotta liikenne kulkee modeemin kautta, kun Wi-Fi katkeaa.
 
 </Steps>
 
-Täydellinen ohje: [Lento näkölinjan ulkopuolelle 4G-yhteydellä](../guides/bvlos-4g.mdx). Onko sinulla jo oma Tailscale- tai ZeroTier-verkko? Liitä drone ja kannettava siihen ja käytä kannettavan VPN-osoitetta kohteena: katso [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Täydellinen ohje: [Lento näkölinjan ulkopuolelle 4G-yhteydellä](../guides/bvlos-4g.mdx).
 
 :::danger Aseta GCS-failsafe ennen lentämistä LTE:n yli
 Matkapuhelinyhteydet katkeavat. Varmista, että lentokontrollerille on asetettu GCS-failsafe (`FS_GCS_ENABLE` ArduPilotissa, `NAV_DLL_ACT` PX4:ssä). Yläpalkki näyttää joko **GCS-failsafe otettu käyttöön** tai **GCS-failsafe poistettu käytöstä**.

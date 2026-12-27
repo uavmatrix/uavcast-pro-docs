@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Ang Tailscale ay VPN na nakabatay sa WireGuard. Kung gamit na ito ng team mo, ito ang pinakamabilis na paraan para maabot ang drone sa 4G: sumasali ang drone at ang laptop mo sa iisang tailnet at nag-uusap sila gamit ang kanilang mga address na `100.x.y.z`.
 
-Walang tailnet? Ginagawa ng Fleet Manager VPN, na kasama sa license mo, ang parehong bagay nang walang Tailscale account: tingnan ang [Lumipad nang lampas sa visual range sa 4G](./bvlos-4g.mdx) at [I-onboard ang fleet](./fleet-onboarding.mdx).
+Walang tailnet? Maaaring sumali ang UAVcast-Pro sa sarili mong ZeroTier network sa halip: tingnan ang [Abutin ang drone sa 4G gamit ang VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Kailangan mo:** UAVcast-Pro na may internet sa drone (Wi-Fi o modem), isang Tailscale account, at ang Tailscale client sa laptop mo.
 
@@ -26,7 +26,7 @@ Walang tailnet? Ginagawa ng Fleet Manager VPN, na kasama sa license mo, ang pare
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Pahina ng Virtual Private Network na may I-enable ang VPN na Oo, Mga serbisyo na Tailscale, ang mga tab na Fleet Manager, Web Login at Auth Key, at Impormasyon ng VPN na nagpapakitang Hindi konektado" caption="Virtual Private Network na may Mga serbisyo na nakatakda sa Tailscale, bago mag-login ang drone (Hindi konektado). Pagkatapos mag-login, ipinapakita ng Impormasyon ng VPN ang mga detalye ng koneksyon." />
+<Screenshot id="uavcast-pro/private-network" alt="Pahina ng Virtual Private Network na may I-enable ang VPN na Oo, Mga serbisyo na Tailscale, ang mga tab na Web Login at Auth Key, at Impormasyon ng VPN na nagpapakitang Hindi konektado" caption="Virtual Private Network na may Mga serbisyo na nakatakda sa Tailscale, bago mag-login ang drone (Hindi konektado). Pagkatapos mag-login, ipinapakita ng Impormasyon ng VPN ang mga detalye ng koneksyon." />
 
 :::tip I-off ang pag-expire ng key para sa mga drone
 Nag-e-expire ang mga device key ng Tailscale, at ang drone na may expired na key ay nawawala sa tailnet hanggang may mag-login ulit dito. Ipinapakita ng field na **Mag-e-expire** kung kailan. Sa Tailscale admin console, i-disable ang key expiry para sa mga drone na ide-deploy mo.
@@ -63,4 +63,3 @@ Ipinapakita ng field na **Relay** sa pahinang **Virtual Private Network** kung d
 
 - Hindi ma-ping ang drone: [Konektado ang VPN pero hindi maabot ang drone](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Gumagana ang ping, walang telemetry: [Walang telemetry sa ground station](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Kung kalaunan ay i-pa-pair ang drone sa Fleet Manager at pipiliin mo ang **Palitan ng network ng Fleet Manager ang kasalukuyang VPN**, aalis ito sa tailnet mo at sasali sa network ng organisasyon.

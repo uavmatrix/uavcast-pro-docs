@@ -19,7 +19,7 @@ Data langsung, dihantar ke pelayar semasa ia tiba.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Tab Gambaran keseluruhan butiran UAV dengan kad Aplikasi UAVcast dan kad MAVLink / Pengawal penerbangan" caption="Tab Gambaran keseluruhan bagi VTOL yang diarmkan dalam AUTO: kad Aplikasi UAVcast dengan Suhu CPU, CPU, Memori dan Cakera, dan kad MAVLink / Pengawal penerbangan dengan bateri, GPS, ketinggian dan haluan." />
 
-**Aplikasi UAVcast** menerangkan komputer pendamping: keadaan sambungan (**Bersambung**, **Menunggu data...** atau **Menyambung...**), **Nama hos**, **Masa hidup**, **Suhu CPU**, penggunaan **CPU**, **Memori** dan **Cakera**, perkhidmatan UAVcast-Pro dan keadaannya, serta alamat rangkaian dron (LAN dan VPN). Ia juga mempunyai butang untuk [membuka UAVcast-Pro dari jauh](./remote-uavcast.mdx): **Buka melalui proksi** dan, apabila dron berada pada VPN, **Buka melalui VPN**.
+**Aplikasi UAVcast** menerangkan komputer pendamping: keadaan sambungan (**Bersambung**, **Menunggu data...** atau **Menyambung...**), **Nama hos**, **Masa hidup**, **Suhu CPU**, penggunaan **CPU**, **Memori** dan **Cakera**, perkhidmatan UAVcast-Pro dan keadaannya, serta alamat rangkaian dron (LAN dan VPN). Ia juga mempunyai butang untuk [membuka UAVcast-Pro dari jauh](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Pengawal penerbangan** menunjukkan apa yang dilaporkan oleh pengawal penerbangan: **DIARMKAN** atau **DINYAHDIARMKAN**, bendera **FAILSAFE** dan **Failsafe GCS**, **Bateri**, **GPS** (satelit dan kedudukan), **Ketinggian** dan **Haluan**.
 
@@ -27,9 +27,9 @@ Data langsung, dihantar ke pelayar semasa ia tiba.
 Raspberry Pi yang panas akan menjadi perlahan, dan video ialah perkara pertama yang terjejas. Jika **Suhu CPU** meningkat semasa penerbangan, lihat [Voltan rendah dan throttling](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Stesen darat bersambung {#connected-ground-stations}
+### Open in MavCraft {#connected-ground-stations}
 
-Di bawah kad, **Stesen darat bersambung** menyenaraikan stesen darat yang menerima strim dron ini, dengan suis **Video** dan **Telemetri** serta **Jeda** / **Teruskan**. **Tambah GCS** (Pemilik dan Admin) mengikat stesen darat lain kepada dron ini. Ia mencipta pengikatan strim yang sama dengan **Rangkaian → Pengikatan strim**, dengan port kosong seterusnya pada stesen darat itu, dan menghantar destinasi baharu kepada dron. Lihat [Pengikatan strim](../connect-gcs.mdx).
+Di bawah kad, kad **Open in MavCraft** memaparkan **Connect ID** dron untuk pautan terusnya. Salin untuk menerbangkan dron dari [MavCraft](../../mavcraft/index.mdx) tanpa VPN. Untuk QGroundControl atau Mission Planner, lihat [Sambungkan stesen darat](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

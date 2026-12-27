@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Szervezet beállítása
 
-A Fleet Managerben minden egy szervezethez tartozik: a drónok, a missziók, a VPN-hálózat, az adatfolyam-hozzárendelések és a csapattagok. Hozzon létre egyet, mielőtt az első drónt párosítja.
+A Fleet Managerben minden egy szervezethez tartozik: a drónok, a missziók és a csapattagok. Hozzon létre egyet, mielőtt az első drónt párosítja.
 
 ## Bejelentkezés {#sign-in}
 
@@ -31,7 +31,7 @@ A profil adatait (név, e-mail-cím, jelszó) az UAVmatrix-fiókjában kezeli, n
 
 <Steps>
 
-1. Nyissa meg az oldalsáv tetején lévő szervezetváltót, és válassza a **Szervezet létrehozása** lehetőséget. Ha még nincs szervezete, az olyan oldalakon, mint a **Flotta** és a **Hálózat**, a **Még nincs szervezet** üzenet és a **Create Organization** gomb jelenik meg.
+1. Nyissa meg az oldalsáv tetején lévő szervezetváltót, és válassza a **Szervezet létrehozása** lehetőséget. Ha még nincs szervezete, az olyan oldalakon, mint a **Flotta** és a **Connect GCS**, a **Még nincs szervezet** üzenet és a **Create Organization** gomb jelenik meg.
 2. Adjon meg egy **Szervezet neve** mezőt (2 és 50 karakter között), például a cége nevét vagy „Survey Operations North”-t. Ha szeretné, töltse ki a **Leírás (nem kötelező)** mezőt is.
 3. Válassza a **Létrehozás** gombot.
 
@@ -39,7 +39,7 @@ A profil adatait (név, e-mail-cím, jelszó) az UAVmatrix-fiókjában kezeli, n
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Szervezet létrehozása párbeszédpanel a Szervezet neve és a Leírás mezőkkel" caption="Szervezet létrehozása párbeszédpanel, kitöltve egy cégnévvel, például Nordic Aerial Survey AS." />
 
-Ön lesz a szervezet **Tulajdonosa**. A Fleet Manager a háttérben a szervezetnek privát VPN-hálózatot is létrehoz. Ez kikapcsolva marad, amíg [engedélyezi a VPN-t](./connect-gcs.mdx).
+Ön lesz a szervezet **Tulajdonosa**.
 
 :::note Tulajdonosonként egy szervezet
 Minden felhasználó egy szervezetet hozhat létre (és lehet annak tulajdonosa). Ha másodikat próbál létrehozni, a Fleet Manager ezt válaszolja: **Már birtokol egy szervezetet**. Ettől még bármennyi más szervezetben lehet admin vagy megfigyelő, például egy ügyfélnél vagy partnernél.
@@ -47,7 +47,7 @@ Minden felhasználó egy szervezetet hozhat létre (és lehet annak tulajdonosa)
 
 ## Váltás szervezetek között {#switch-between-organizations}
 
-Ha több szervezet tagja, az oldalsáv tetején lévő váltó a **Szervezetek** alatt listázza őket. A kiválasztott szervezet határozza meg, mit mutat a **Flotta**, a **Flottatérkép**, a **Missziók**, a **Hálózat** és a vezérlőpult. A Fleet Manager megjegyzi a választását ebben a böngészőben.
+Ha több szervezet tagja, az oldalsáv tetején lévő váltó a **Szervezetek** alatt listázza őket. A kiválasztott szervezet határozza meg, mit mutat a **Flotta**, a **Flottatérkép**, a **Missziók**, a **Connect GCS** és a vezérlőpult. A Fleet Manager megjegyzi a választását ebben a böngészőben.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Az oldalsáv szervezetváltója nyitva, két szervezettel" caption="A szervezetváltó nyitva, két szervezet látszik: Nordwind Aerial Services és Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Ha több szervezet tagja, az oldalsáv tetején lévő váltó a **Szervezetek**
 Lépjen a **Beállítások → Szervezetek** menüpontra. A fül azokat a szervezeteket sorolja fel, ahol Ön tulajdonos vagy admin.
 
 - **Átnevezés vagy a leírás módosítása:** tulajdonos vagy admin. Szerkessze a **Név** vagy a **Leírás** mezőt, majd válassza a **Módosítások mentése** gombot.
-- **Törlés:** csak tulajdonos. Válassza a **Szervezet törlése** gombot, majd erősítse meg. Ez törli az összes drónt, azok telemetriatörténetét, a missziókat, az adatfolyam-hozzárendeléseket és a csapattagságokat. Ez a művelet nem vonható vissza.
+- **Törlés:** csak tulajdonos. Válassza a **Szervezet törlése** gombot, majd erősítse meg. Ez törli az összes drónt, azok telemetriatörténetét, a missziókat és a csapattagságokat. Ez a művelet nem vonható vissza.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Beállítások, Szervezetek fül a névvel, leírással és a Szervezet törlése gombbal" caption="Beállítások → Szervezetek a tulajdonosnak, a Módosítások mentése és a Szervezet törlése gombokkal." />
 

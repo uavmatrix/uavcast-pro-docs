@@ -19,7 +19,7 @@ Datos en vivo, enviados al navegador a medida que llegan.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Pestaña Overview de los detalles del dron con la tarjeta UAVcast Application y la tarjeta MAVLink / Flight Controller" caption="Pestaña Overview de un VTOL armado en AUTO: tarjeta UAVcast Application con CPU Temp, CPU, Memory y Disk, y tarjeta MAVLink / Flight Controller con batería, GPS, altitud y rumbo." />
 
-**UAVcast Application** describe la computadora de a bordo: estado de conexión (**Connected**, **Waiting for data...** o **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, **CPU**, uso de **Memory** y **Disk**, los servicios de UAVcast-Pro y su estado, y las direcciones de red del dron (LAN y VPN). También tiene los botones para [abrir UAVcast-Pro de forma remota](./remote-uavcast.mdx): **Open via Proxy** y, cuando el dron está en la VPN, **Open via VPN**.
+**UAVcast Application** describe la computadora de a bordo: estado de conexión (**Connected**, **Waiting for data...** o **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, **CPU**, uso de **Memory** y **Disk**, los servicios de UAVcast-Pro y su estado, y las direcciones de red del dron (LAN y VPN). También tiene el botón para [abrir UAVcast-Pro de forma remota](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Flight Controller** muestra lo que informa el controlador de vuelo: **ARMED** o **DISARMED**, las marcas **FAILSAFE** y **GCS FAILSAFE**, **Battery**, **GPS** (satélites y fijación), **Altitude** y **Heading**.
 
@@ -27,9 +27,9 @@ Datos en vivo, enviados al navegador a medida que llegan.
 Una Raspberry Pi que se calienta reduce su velocidad, y el video es lo primero que se afecta. Si **CPU Temp** sube durante un vuelo, consulta [Subtensión y limitación](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Estaciones de control en tierra conectadas {/* #connected-ground-stations */}
+### Abrir en MavCraft {/* #open-in-mavcraft */}
 
-Debajo de las tarjetas, **Connected Ground Stations** enumera las estaciones de control en tierra que reciben los streams de este dron, con los interruptores **Video** y **Telemetry** y los botones **Pause** / **Resume**. **Add GCS** (Owners y Admins) vincula otra estación de control en tierra a este dron. Crea la misma vinculación de stream que **Network → Stream Bindings**, con los siguientes puertos libres en esa estación de control en tierra, y envía el nuevo destino al dron. Consulta [Vinculaciones de stream](../connect-gcs.mdx).
+Debajo de las tarjetas, una tarjeta **Open in MavCraft** muestra el **Connect ID** del enlace directo del dron. Cópialo para volar el dron desde [MavCraft](../../mavcraft/index.mdx) sin VPN. Para QGroundControl o Mission Planner, consulta [Conectar una estación de control en tierra](../connect-gcs.mdx).
 
 ## Terminal {/* #terminal */}
 

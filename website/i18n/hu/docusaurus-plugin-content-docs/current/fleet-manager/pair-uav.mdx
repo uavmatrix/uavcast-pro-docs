@@ -77,7 +77,7 @@ A `succeeded!` szóval végződő sor azt jelenti, hogy a port nyitott. Minden m
 
 ## Videó és telemetria küldése földi állomásra {#send-video-and-telemetry-to-a-ground-station}
 
-A párosítás nem indít el adatfolyamot. A QGroundControlból vagy a Mission Plannerből való repüléshez [csatlakoztassa a földi állomást](./connect-gcs.mdx) a VPN-hez, és adjon hozzá egy [adatfolyam-hozzárendelést](./connect-gcs.mdx). A Fleet Manager minden hozzárendelésnek saját portblokkot ad (videó, hely a 2. kamerának és a hangnak, valamint telemetria), így egyszerre több drón is küldhet adatfolyamot egy földi állomásra. Az első drón az alapértelmezett 5600 és 14550 portot használja. A többiekét a hozzárendelés **Portok** oszlopából olvassa le.
+A párosítás nem indít el adatfolyamot, a Fleet Manager pedig a drónt telemetriával már most megjeleníti az élő térképen, külön beállítás nélkül. Ha a drónt a saját számítógépén futó, külön földi irányítószoftverből szeretné repülni, lásd: [Földi állomás csatlakoztatása](./connect-gcs.mdx): a MavCraft a drón közvetlen kapcsolatán, a QGroundControl és a Mission Planner a drón saját VPN-jén csatlakozik.
 
 ## Ha a párosítás nem sikerül {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ További okok és ellenőrzések: [Érvénytelen vagy lejárt párosítási kód
 
 ## Ugyanazon drón újrapárosítása {#pairing-the-same-drone-again}
 
-Ha a drónt ugyanabba a **szervezetbe** párosítja újra, megmarad a neve, a telemetriatörténete és az adatfolyam-hozzárendelései, csak a tanúsítványa újul meg. Erre akkor van szükség, ha az UAVcast-Pro szoftverben a **Lecsatlakozás a Fleetről** lehetőséget választotta, vagy ha a Fleet Manager megjeleníti az **Újrapárosítás szükséges** jelzést. Lásd: [A drón újrapárosítása](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Ha a drónt ugyanabba a **szervezetbe** párosítja újra, megmarad a neve és a telemetriatörténete, csak a tanúsítványa újul meg. Erre akkor van szükség, ha az UAVcast-Pro szoftverben a **Lecsatlakozás a Fleetről** lehetőséget választotta, vagy ha a Fleet Manager megjeleníti az **Újrapárosítás szükséges** jelzést. Lásd: [A drón újrapárosítása](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

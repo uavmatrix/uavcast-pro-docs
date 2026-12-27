@@ -1,7 +1,7 @@
 ---
 title: "VPN prijungtas, bet dronas nepasiekiamas"
 sidebar_label: "VPN nepasiekia drono"
-description: "Fleet Manager VPN, Tailscale ar ZeroTier rodo prisijungimą, bet į droną nepavyksta ping? Patikrinkite autorizaciją, tinklą ar tailnet, internetą ir antžeminės stoties IP."
+description: "Tailscale ar ZeroTier rodo prisijungimą, bet į droną nepavyksta ping? Patikrinkite autorizaciją, tinklą ar tailnet, internetą ir antžeminės stoties IP."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Ir dronas, ir jūsų nešiojamasis kompiuteris rodo, kad yra VPN tinkle, bet `pi
 
 </Steps>
 
-Privačiame ZeroTier tinkle kiekvienas prisijungiantis įrenginys (dronas, nešiojamasis kompiuteris, planšetė) turi būti kartą autorizuotas valdiklyje, kol gaus adresą. (UAVnet tinklai taip pat privatūs; UAVnet pasitraukiamas, todėl pereikite prie Fleet Manager VPN.)
+Privačiame ZeroTier tinkle kiekvienas prisijungiantis įrenginys (dronas, nešiojamasis kompiuteris, planšetė) turi būti kartą autorizuotas valdiklyje, kol gaus adresą. (UAVnet tinklai taip pat privatūs; UAVnet pasitraukiamas, todėl pereikite prie savo Tailscale ar ZeroTier tinklo.)
 
 **Tailscale:** dronas rodo **Prisijungta** su **IPv4 adresas** (100.x.y.z), kai yra tinkle. Jei rodoma **Neprisijungta**, naudokite **Prisijungimas per naršyklę → Generuoti prisijungimo URL** arba skirtuką **Autentifikavimo raktas** su raktu iš Tailscale administravimo konsolės.
 
@@ -40,10 +40,8 @@ Abu galai turi būti tame pačiame ZeroTier tinkle arba tame pačiame tailnet.
 
 - **ZeroTier**: nešiojamajame kompiuteryje prisijunkite prie to paties Tinklo ID ir taip pat autorizuokite nešiojamąjį kompiuterį savo valdiklyje. Windows sistemoje patikrinkite ZeroTier piktogramą sistemos dėkle; Linux sistemoje paleiskite `sudo zerotier-cli listnetworks`. Būsena turi būti `OK`.
 - **Tailscale**: Tailscale klientas vienu metu būna tik viename tailnet. Nešiojamajame kompiuteryje paleiskite `tailscale status`. Dronas turi būti sąraše. Jei jo nėra, nešiojamasis kompiuteris prisijungęs prie kitos paskyros ar tailnet.
-- **Fleet Manager VPN**: jei dronas susietas su Fleet Manager ir VPN, jis yra jūsų organizacijos tinkle, o ne jūsų asmeniniame Tailscale. Prijunkite nešiojamąjį kompiuterį komanda, kurią Fleet Manager pateikia skiltyje **Tinklas** (`tailscale up --login-server=… --authkey=…`), ir paleiskite ją **nešiojamajame kompiuteryje, niekada ne drone**. Žr. [Antžeminės stoties prijungimas](../fleet-manager/connect-gcs.mdx).
-
-:::warning Susiejimas gali pakeisti drono VPN
-Kai drono susiejimo metu Fleet Manager pasirenkate **Pakeisti esamą VPN į Fleet Manager tinklą**, dronas palieka dabartinį Tailscale tinklą ir prisijungia prie organizacijos tinklo. Nešiojamieji kompiuteriai senajame tailnet nebepasieks drono.
+:::note Skraidinate susietą droną iš antžeminės stoties?
+Fleet Manager nebeturi savo VPN. Norėdami pasiekti susietą droną iš MavCraft, QGroundControl ar Mission Planner, žr. [Antžeminės stoties prijungimas](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## 3 patikra: pasibaigęs Tailscale raktas {/* #check-3 */}
@@ -66,4 +64,4 @@ Jei `ping <drone-vpn-ip>` veikia:
 
 [Atsisiųskite žurnalus](./collect-logs.mdx) pasirinkę **VPN tvarkytuvė** ir siųskite juos el. paštu **support@uavmatrix.com** kartu su `zerotier-cli listnetworks` ar `tailscale status` išvestimi iš drono ir nešiojamojo kompiuterio.
 
-Susiję: [VPN nustatymai](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager tinklas](../fleet-manager/connect-gcs.mdx)
+Susiję: [VPN nustatymai](../uavcast-pro/connectivity/vpn.mdx) · [Antžeminės stoties prijungimas](../fleet-manager/connect-gcs.mdx)

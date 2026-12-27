@@ -34,7 +34,7 @@ sidebar_label: "目标地址"
 | 地面站所在位置 | 使用 |
 |---|---|
 | 与无人机位于同一 Wi-Fi 或以太网网络 | 地面站的局域网地址，例如 `192.168.1.20`。 |
-| 任意位置，通过 4G/LTE | 地面站的 **VPN** 地址（ZeroTier、Tailscale 或 Fleet Manager）。参见 [VPN](../connectivity/vpn.mdx)。 |
+| 任意位置，通过 4G/LTE | 地面站的 **VPN** 地址（您自己的 ZeroTier 或 Tailscale 网络）。参见 [VPN](../connectivity/vpn.mdx)。 |
 | 多台计算机 | 每台计算机分别设置一个目标地址。 |
 
 ## 目标地址设置 {/* #destination-settings */}
@@ -86,9 +86,9 @@ sidebar_label: "目标地址"
 
 对于观察者、载荷操作员或第二块屏幕，请使用 **只读**：他们可以看到所有内容，但无法控制飞行器。
 
-## 来自 Fleet Manager 的目标地址 {/* #destinations-from-fleet-manager */}
+## 从 Fleet Manager 批准直连链路 {/* #destinations-from-fleet-manager */}
 
-当无人机与 Fleet Manager 配对，并在那里创建流绑定时，Fleet Manager 会自动为您添加目标地址。这些卡片会显示云图标（*Managed by Fleet Manager*）。请在 Fleet Manager 中修改它们，而不是在此处修改。参见[与 Fleet Manager 配对](../fleet-pairing.mdx)。
+已与 Fleet Manager 配对的无人机，可让 MavCraft 地面站通过无人机的直连链路连接。等待中的请求会显示在本页的 **Direct link** 下：选择 **Allow**，并确认 6 位数字代码即可批准。参见[将地面控制站连接到 Fleet Manager](../../fleet-manager/connect-gcs.mdx)。
 
 ## 检查数据是否正在传输 {/* #check-that-data-is-flowing */}
 

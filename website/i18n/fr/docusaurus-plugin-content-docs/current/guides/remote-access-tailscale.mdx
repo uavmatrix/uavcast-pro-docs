@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale est un VPN basé sur WireGuard. Si votre équipe l’utilise déjà, c’est le moyen le plus rapide d’atteindre un drone en 4G : le drone et votre ordinateur portable rejoignent le même tailnet et communiquent entre eux via leurs adresses `100.x.y.z`.
 
-Vous n’avez pas de tailnet ? Le VPN Fleet Manager, inclus dans votre licence, fait la même chose sans compte Tailscale : voir [Vol hors vue en 4G](./bvlos-4g.mdx) et [Intégrer une flotte de drones](./fleet-onboarding.mdx).
+Vous n’avez pas de tailnet ? UAVcast-Pro peut rejoindre à la place votre propre réseau ZeroTier : voir [Joindre votre drone en 4G avec un VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Il vous faut :** UAVcast-Pro avec une connexion internet sur le drone (Wi-Fi ou modem), un compte Tailscale et le client Tailscale sur votre ordinateur portable.
 
@@ -26,7 +26,7 @@ Vous n’avez pas de tailnet ? Le VPN Fleet Manager, inclus dans votre licence,
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Page Réseau privé virtuel avec Activer le VPN sur Oui, Services sur Tailscale, les onglets Fleet Manager, Connexion web et Clé d’authentification, et Informations VPN indiquant Non connecté" caption="Réseau privé virtuel avec Services sur Tailscale, avant la connexion du drone (Non connecté). Après la connexion, Informations VPN affiche les détails de la connexion." />
+<Screenshot id="uavcast-pro/private-network" alt="Page Réseau privé virtuel avec Activer le VPN sur Oui, Services sur Tailscale, les onglets Connexion web et Clé d’authentification, et Informations VPN indiquant Non connecté" caption="Réseau privé virtuel avec Services sur Tailscale, avant la connexion du drone (Non connecté). Après la connexion, Informations VPN affiche les détails de la connexion." />
 
 :::tip Désactivez l’expiration des clés pour les drones
 Les clés des appareils Tailscale expirent : un drone dont la clé a expiré quitte le tailnet jusqu’à ce que quelqu’un le reconnecte. Le champ **Expiration** indique la date. Dans la console d’administration Tailscale, désactivez l’expiration des clés pour les drones que vous déployez.
@@ -63,4 +63,3 @@ Le champ **Relais** sur la page **Réseau privé virtuel** indique si le trafic 
 
 - Impossible de faire un ping vers le drone : [VPN connecté mais drone injoignable](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Le ping fonctionne, pas de télémétrie : [Pas de télémétrie dans la station au sol](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Si le drone est appairé plus tard avec Fleet Manager et que vous choisissez **Remplacer le VPN existant par le réseau Fleet Manager**, il quitte votre tailnet et rejoint le réseau de l’organisation.

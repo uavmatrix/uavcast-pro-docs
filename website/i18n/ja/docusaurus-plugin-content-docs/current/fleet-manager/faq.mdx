@@ -37,19 +37,19 @@ Fleet Manager 自体に上限はありません。各ドローンには UAVcast-
 
 ### VPN は必要ですか？ {#do-i-need-the-vpn}
 
-Fleet Manager を経由して、ドローンの映像とテレメトリを地上局に送る場合にだけ必要です。地図、テレメトリ、コマンド、ミッション、ターミナル、UAVcast-Pro へのリモートアクセスは、VPN がなくても動作します。[ネットワークと VPN](./connect-gcs.mdx) を参照してください。
+いいえ。Fleet Manager は独自の VPN を運用しなくなりました。ドローンは暗号化された接続を通じて、設定不要で表示・地図表示・操作ができます。MavCraft から飛ばすには、VPN が不要な直接リンク経由で接続します。QGroundControl と Mission Planner だけは、ドローンへのネットワークが必要で、その場合はドローン自身の Tailscale か ZeroTier の VPN を使います。[地上局を接続する](./connect-gcs.mdx) を参照してください。
 
 ### 1 台の地上局で複数のドローンを受信できますか？ {#can-one-ground-station-receive-several-drones}
 
-はい。各[ストリームバインディング](./connect-gcs.mdx) には、その地上局の中に専用のポートの範囲が割り当てられます。2 台目のカメラと音声にも対応しています。最初のドローンは 5600 / 14550 を使います。
+はい。はい。MavCraft では、ドローンごとに Connect ID で接続します。ご自身の VPN 経由で QGroundControl か Mission Planner を使う場合は、UAVcast-Pro でドローンごとに送信先を追加し、それぞれ専用のポートを設定します。[複数の地上局へのストリーム配信](../guides/multiple-ground-stations.mdx) を参照してください。
 
-### 自分の ZeroTier や Tailscale のネットワークを引き続き使えますか？ {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### 自分の ZeroTier や Tailscale のネットワークを使えますか？ {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
 
-はい。Fleet Manager のストリームバインディングが不要な場合は可能です。ペアリング時に VPN を辞退できます。承諾すると、すでに Tailscale ネットワークに参加しているドローンは組織のネットワークに移動します。ZeroTier のドローンは、ZeroTier のネットワークを保ったまま、組織のネットワークにも参加します。ZeroTier から離れるのは、ドローンのペアリングを解除したときだけです。
+はい。UAVcast-Pro で Tailscale か ZeroTier を設定すると、Fleet Manager はそれには触れません。ペアリングに VPN の手順はなくなり、Fleet Manager も独自の VPN を運用していないため、QGroundControl や Mission Planner がドローンに届くのはご自身のネットワークを通じてです。
 
 ### ArduPilot と PX4 に対応していますか？ {#does-it-work-with-ardupilot-and-px4}
 
-Fleet Manager は、UAVcast-Pro が通信できる MAVLink のフライトコントローラー（ArduPilot または PX4）であれば動作します。ライブ地図、テレメトリ、状態表示、ターミナル、ストリームバインディングは、どちらでも同じです。飛行モードの操作は、Copter、Plane、Rover、Sub 向けの ArduPilot のモードを使い、ミッションのコマンド一覧も ArduPilot の名称に従います。そのため PX4 では、地上局でモードを変更し、ミッションを計画してください。
+Fleet Manager は、UAVcast-Pro が通信できる MAVLink のフライトコントローラー（ArduPilot または PX4）であれば動作します。ライブ地図、テレメトリ、状態表示、ターミナルは、どちらでも同じです。飛行モードの操作は、Copter、Plane、Rover、Sub 向けの ArduPilot のモードを使い、ミッションのコマンド一覧も ArduPilot の名称に従います。そのため PX4 では、地上局でモードを変更し、ミッションを計画してください。
 
 ### Fleet Manager だけでドローンを飛ばせますか？ {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ Fleet Manager では、モードの変更、アーム、ミッションの開始
 
 ### データは安全ですか？ {#is-my-data-safe}
 
-各ドローンには専用の TLS クライアント証明書があり、組織ごとに暗号化された VPN があります。また、ロールはサーバー側で強制されます。[セキュリティとプライバシー](./security.mdx) を参照してください。
+各ドローンには専用の TLS クライアント証明書があり、Fleet Manager との間で独自の暗号化された接続を使います。また、ロールはサーバー側で強制されます。[セキュリティとプライバシー](./security.mdx) を参照してください。

@@ -35,21 +35,21 @@ Från drönaren. I UAVcast-Pro öppnar du **Flotthantering → Anslut till Fleet
 
 Ja. Drönaren ansluter utåt till Fleet Manager på TCP 8883, så den fungerar bakom operatörens NAT utan publik IP-adress. Operatören får inte blockera port 8883.
 
-### Behöver jag VPN? {#do-i-need-the-vpn}
+### Behöver jag en VPN? {#do-i-need-the-vpn}
 
-Bara för att skicka video och telemetri från drönare till markstationer via Fleet Manager. Kartan, telemetrin, kommandona, uppdragen, terminalen och fjärråtkomst till UAVcast-Pro fungerar alla utan det. Se [Nätverk och VPN](./connect-gcs.mdx).
+Nej. Fleet Manager kör inte längre sin egen VPN. Den visar, kartlägger och styr drönare över deras krypterade anslutning, utan något att konfigurera. För att flyga från MavCraft ansluter du över drönarens direkta länk, som inte kräver någon VPN. Endast QGroundControl och Mission Planner behöver ett nätverk till drönaren, och för det använder du drönarens egna Tailscale- eller ZeroTier-VPN. Se [Anslut en markstation](./connect-gcs.mdx).
 
 ### Kan en markstation ta emot flera drönare? {#can-one-ground-station-receive-several-drones}
 
-Ja. Varje [strömbindning](./connect-gcs.mdx) får ett eget block med portar på markstationen, med plats för en andra kamera och ljud. Den första drönaren använder 5600 / 14550.
+Ja. I MavCraft ansluter du varje drönare med dess Connect ID. För QGroundControl eller Mission Planner över din egen VPN lägger du till en måladress i UAVcast-Pro för varje drönare, var och en med egna portar. Se [Strömma till flera markstationer](../guides/multiple-ground-stations.mdx).
 
-### Kan jag fortsätta använda mitt eget ZeroTier- eller Tailscale-nätverk? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### Kan jag använda mitt eget ZeroTier- eller Tailscale-nätverk? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
 
-Ja, om du inte behöver Fleet Managers strömbindningar. Du kan avböja VPN vid parkoppling. Om du godkänner flyttas en drönare som redan finns i ett Tailscale-nätverk till organisationens nätverk. En drönare på ZeroTier behåller sitt ZeroTier-nätverk och ansluter till organisationens nätverk vid sidan av det. ZeroTier lämnas bara när du tar bort parkopplingen av drönaren.
+Ja. Konfigurera Tailscale eller ZeroTier i UAVcast-Pro, så rör inte Fleet Manager det. Parkopplingen har inget VPN-steg längre, och Fleet Manager kör inte längre sin egen VPN, så ditt eget nätverk är hur QGroundControl eller Mission Planner når drönaren.
 
 ### Fungerar det med ArduPilot och PX4? {#does-it-work-with-ardupilot-and-px4}
 
-Fleet Manager fungerar med alla MAVLink-flygkontroller som UAVcast-Pro kommunicerar med, ArduPilot eller PX4: kartan i realtid, telemetri, status, terminalen och strömbindningarna är desamma. Lägeskontrollerna använder ArduPilots lägen för Copter, Plane, Rover och Sub, och kommandolistan för uppdrag följer ArduPilots namngivning. På PX4 byter du läge och planerar uppdrag från din markstation.
+Fleet Manager fungerar med alla MAVLink-flygkontroller som UAVcast-Pro kommunicerar med, ArduPilot eller PX4: kartan i realtid, telemetri, status och terminalen är desamma. Lägeskontrollerna använder ArduPilots lägen för Copter, Plane, Rover och Sub, och kommandolistan för uppdrag följer ArduPilots namngivning. På PX4 byter du läge och planerar uppdrag från din markstation.
 
 ### Kan jag flyga en drönare enbart från Fleet Manager? {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ Det finns en mobilanpassad [Enkel vy](./lite-view.mdx) i webbläsaren.
 
 ### Är mina data säkra? {#is-my-data-safe}
 
-Varje drönare har sitt eget TLS-klientcertifikat, varje organisation har sitt eget krypterade VPN och roller upprätthålls på servern. Se [Säkerhet och integritet](./security.mdx).
+Varje drönare har sitt eget TLS-klientcertifikat, talar med Fleet Manager över sin egen krypterade anslutning och roller upprätthålls på servern. Se [Säkerhet och integritet](./security.mdx).

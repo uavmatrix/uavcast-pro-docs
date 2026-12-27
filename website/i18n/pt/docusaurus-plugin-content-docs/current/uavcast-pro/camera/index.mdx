@@ -63,7 +63,7 @@ O indicador **Carga do sistema** mostra o quanto o codificador está trabalhando
 
 A **Visualização ao Vivo** reproduz o fluxo no navegador pelo servidor de mídia integrado (WebRTC na porta **8889**). Ela fica algumas centenas de milissegundos atrás do fluxo UDP que a sua estação de controle terrestre recebe, dependendo da rede. Use o botão de abrir em nova aba para assistir em tela cheia. Os navegadores iniciam a pré-visualização sem som; ative o som no player se você usar o [áudio](./audio.mdx).
 
-A pré-visualização precisa que o navegador acesse a porta 8889 do drone diretamente. Ela funciona na rede local e pela VPN, mas não pelo **Open via Proxy** do Fleet Manager, que transporta apenas a interface web. Use **Open via VPN** para a pré-visualização.
+A pré-visualização precisa que o navegador acesse a porta 8889 do drone diretamente. Ela funciona na rede local e pela VPN, mas não pelo **Open via Proxy** do Fleet Manager, que transporta apenas a interface web. Pela internet, alcance o drone pelo endereço VPN próprio dele (Tailscale ou ZeroTier) para ver a pré-visualização.
 
 ## Como o fluxo é enviado {/* #how-the-stream-is-sent */}
 

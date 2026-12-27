@@ -58,10 +58,10 @@ UAVcast-Pro sender kun video til destinationer, hvor video er slået til. Teleme
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Videoport 5600 og kontakten Aktivér video slået til" caption="Jordstationer: en destination med Aktivér video slået til og Videoport 5600." />
 
 :::warning Flyver du over 4G? Brug VPN-IP'en
-Over et mobilnet kan dronen ikke nå din laptops lokale adresse (som `192.168.1.20`). Brug den adresse, din laptop har på VPN'et (Fleet Manager-VPN, Tailscale eller ZeroTier). På Windows kører du `ipconfig` og leder efter Tailscale- eller ZeroTier-adapteren.
+Over et mobilnet kan dronen ikke nå din laptops lokale adresse (som `192.168.1.20`). Brug den adresse, din laptop har på VPN'et (dit eget Tailscale- eller ZeroTier-netværk). På Windows kører du `ipconfig` og leder efter Tailscale- eller ZeroTier-adapteren.
 :::
 
-Bruger du Fleet Manager? Destinationer oprettes for dig, når du tilføjer en stream-binding, og hver ekstra drone på den samme jordstation får sine egne porte. Tjek videoporten, der vises på bindingen, ikke 5600. Se [Stream-bindinger](../fleet-manager/connect-gcs.mdx).
+Flyver du en parret drone fra en jordstation? Se [Forbind en jordstation til Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Tjek 3: Tillad UDP 5600 gennem firewallen {/* #check-3 */}
 

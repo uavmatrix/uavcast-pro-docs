@@ -1,7 +1,7 @@
 ---
 title: "Το VPN είναι συνδεδεμένο, αλλά δεν φτάνω στο drone"
 sidebar_label: Το VPN δεν φτάνει στο drone
-description: "Το VPN του Fleet Manager, το Tailscale ή το ZeroTier λέει ότι είναι συνδεδεμένο, αλλά δεν κάνετε ping στο drone; Ελέγξτε την εξουσιοδότηση, το δίκτυο ή το tailnet, το internet και τη διεύθυνση IP του σταθμού εδάφους."
+description: "Το Tailscale ή το ZeroTier λέει ότι είναι συνδεδεμένο, αλλά δεν κάνετε ping στο drone; Ελέγξτε την εξουσιοδότηση, το δίκτυο ή το tailnet, το internet και τη διεύθυνση IP του σταθμού εδάφους."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ sidebar_position: 11
 
 </Steps>
 
-Σε ιδιωτικό δίκτυο ZeroTier, κάθε συσκευή που μπαίνει (drone, φορητός, tablet) πρέπει να εξουσιοδοτηθεί μία φορά στον ελεγκτή πριν πάρει διεύθυνση. (Τα δίκτυα UAVnet είναι επίσης ιδιωτικά· το UAVnet καταργείται, οπότε μεταβείτε στο VPN του Fleet Manager.)
+Σε ιδιωτικό δίκτυο ZeroTier, κάθε συσκευή που μπαίνει (drone, φορητός, tablet) πρέπει να εξουσιοδοτηθεί μία φορά στον ελεγκτή πριν πάρει διεύθυνση. (Τα δίκτυα UAVnet είναι επίσης ιδιωτικά· το UAVnet καταργείται, οπότε μεταβείτε στο δικό σας δίκτυο Tailscale ή ZeroTier.)
 
 **Tailscale:** το drone δείχνει **Connected** με **IPv4 Address** (100.x.y.z) όταν είναι μέσα. Αν γράφει **Χωρίς σύνδεση**, χρησιμοποιήστε **Σύνδεση στο web → Δημιουργία συνδέσμου σύνδεσης**, ή την καρτέλα **Κλειδί πιστοποίησης** με κλειδί από την κονσόλα διαχείρισης του Tailscale.
 
@@ -40,10 +40,8 @@ sidebar_position: 11
 
 - **ZeroTier**: στον φορητό, μπείτε στο ίδιο ID δικτύου και εξουσιοδοτήστε και τον φορητό στον ελεγκτή σας. Στα Windows, ελέγξτε το εικονίδιο ZeroTier στη γραμμή εργασιών· στο Linux, τρέξτε `sudo zerotier-cli listnetworks`. Η κατάσταση πρέπει να είναι `OK`.
 - **Tailscale**: ένας πελάτης Tailscale βρίσκεται σε ένα tailnet τη φορά. Στον φορητό, τρέξτε `tailscale status`. Το drone πρέπει να είναι στη λίστα. Αν δεν είναι, ο φορητός είναι συνδεδεμένος σε άλλον λογαριασμό ή tailnet.
-- **VPN του Fleet Manager**: αν το drone συζεύχθηκε με το Fleet Manager και VPN, βρίσκεται στο δίκτυο του οργανισμού σας, όχι στο προσωπικό σας Tailscale. Συνδέστε τον φορητό με την εντολή που δίνει το Fleet Manager στο **Δίκτυο** (`tailscale up --login-server=… --authkey=…`) και τρέξτε την **στον φορητό, ποτέ στο drone**. Δείτε [Σύνδεση σταθμού εδάφους](../fleet-manager/connect-gcs.mdx).
-
-:::warning Η σύζευξη μπορεί να αντικαταστήσει το VPN του drone
-Όταν συζεύγνετε ένα drone στο Fleet Manager με **Αντικατάσταση του υπάρχοντος VPN με το δίκτυο του Fleet Manager**, το drone φεύγει από το τρέχον δίκτυο Tailscale και μπαίνει στο δίκτυο του οργανισμού. Οι φορητοί στο παλιό tailnet δεν μπορούν πια να το φτάσουν.
+:::note Πετάτε συζευγμένο drone από έναν σταθμό εδάφους;
+Το Fleet Manager δεν εκτελεί πλέον δικό του VPN. Για να φτάσετε σε συζευγμένο drone από το MavCraft, το QGroundControl ή το Mission Planner, δείτε [Σύνδεση σταθμού εδάφους με το Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Έλεγχος 3: Ληγμένο κλειδί Tailscale {/* #check-3 */}
@@ -66,4 +64,4 @@ sidebar_position: 11
 
 [Κατεβάστε τα αρχεία καταγραφής](./collect-logs.mdx) με επιλεγμένο το **Διαχείριση VPN** και στείλτε τα στο **support@uavmatrix.com**, μαζί με την έξοδο των `zerotier-cli listnetworks` ή `tailscale status` τόσο από το drone όσο και από τον φορητό.
 
-Σχετικά: [Ρυθμίσεις VPN](../uavcast-pro/connectivity/vpn.mdx) · [Δίκτυο του Fleet Manager](../fleet-manager/connect-gcs.mdx)
+Σχετικά: [Ρυθμίσεις VPN](../uavcast-pro/connectivity/vpn.mdx) · [Σύνδεση σταθμού εδάφους με το Fleet Manager](../fleet-manager/connect-gcs.mdx)

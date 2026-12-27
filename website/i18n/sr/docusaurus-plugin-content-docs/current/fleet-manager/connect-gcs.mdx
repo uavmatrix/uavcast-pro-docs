@@ -1,93 +1,58 @@
 ---
-title: "Povezivanje zemaljske stanice sa VPN-om aplikacije Fleet Manager"
+title: "Povezivanje zemaljske stanice sa Fleet Manager-om"
 sidebar_label: "Povezivanje zemaljske stanice"
-description: "Priključite laptop sa QGroundControl ili Mission Planner na VPN vaše organizacije jednom Tailscale komandom i počnite da primate video i telemetriju drona."
+description: "Kada je dron upariven, Fleet Manager ga prikazuje bez VPN-a i bez ikakvog podešavanja. Letite iz MavCraft-a preko direktne veze drona ili iz QGroundControl-a ili Mission Planner-a preko sopstvenog VPN-a drona."
 sidebar_position: 4
 ---
 
 # Povezivanje zemaljske stanice
 
-Zemaljska stanica (GCS) je laptop ili računar na kome pilot pokreće QGroundControl, Mission Planner ili sličan program. Da biste kroz Fleet Manager primali video i telemetriju drona, zemaljska stanica se priključuje na privatni VPN vaše organizacije. Posle toga birate koji dronovi šalju strim na nju preko [dodela strimova](./connect-gcs.mdx).
+Kada je dron [upariven](./pair-uav.mdx), Fleet Manager ga već prikazuje na živoj mapi, prenosi njegovu telemetriju i omogućava upravljanje, bez VPN-a i bez ikakvog podešavanja. Ta veza ide preko sopstvene šifrovane veze drona, pa za većinu timova **ovde nema ništa više da se uradi**: Fleet Manager je vaša zemaljska stanica, u pregledaču.
 
-Ovo traje oko pet minuta po zemaljskoj stanici.
+Ostatak ove stranice treba vam samo ako želite da dron letite i iz zasebnog softvera za zemaljsku kontrolu na sopstvenom računaru.
 
-## Pre početka {#before-you-begin}
-
-- **Uloga vlasnika ili administratora.** Posmatrači mogu da vide stranicu **Mreža**, ali ne i ključ za autentifikaciju ni komandu za povezivanje. Ne mogu da uključe VPN niti da podešavaju uređaje. Vide poruku *Zamolite vlasnika ili administratora ove organizacije da poveže novi uređaj na VPN.*
-- **Uključen VPN** za organizaciju. Ako **Mreža** prikazuje **Uključi VPN mrežu**, prvo ga izaberite. Pogledajte [Mreža i VPN](./connect-gcs.mdx).
-- **Administratorska prava na računaru zemaljske stanice**, za instalaciju Tailscale-a i pokretanje jedne komande.
-- Najmanje jedan dron [upariven](./pair-uav.mdx) i priključen na VPN.
-
-:::note Fleet Manager ima sopstveni VPN server
-Mreža organizacije koristi Tailscale klijent, ali kontrolni server je kontrolni server aplikacije Fleet Manager, a ne nalog na tailscale.com. Ne morate da se prijavljujete na Tailscale. Ako je računar već na nekoj drugoj Tailscale mreži, komanda ispod ga prebacuje na mrežu vaše organizacije.
+:::note Fleet Manager VPN je ukinut
+Fleet Manager više ne vodi privatni VPN za vašu organizaciju. Dronovi se povezuju sa Fleet Manager-om preko sopstvene šifrovane veze, a zemaljska stanica se povezuje ili preko direktne veze drona ili preko sopstvenog VPN-a drona, kako je opisano ispod. Tailscale ili ZeroTier mreža samog drona, podešena u UAVcast-Pro, i dalje radi.
 :::
 
-## Povežite zemaljsku stanicu na VPN {#join-the-ground-station-to-the-vpn}
+## Letenje iz MavCraft-a
+
+[MavCraft](../mavcraft/index.mdx) je aplikacija za zemaljsku kontrolu kompanije UAVmatrix, za Windows, macOS i Linux. Povezuje se direktno na dron preko **direktne veze** drona: bez VPN-a, bez prosleđivanja portova i bez ičega što treba otvoriti na ruteru.
 
 <Steps>
 
-1. **Instalirajte Tailscale** na zemaljskoj stanici sa [tailscale.com/download](https://tailscale.com/download) (Windows, macOS ili Linux).
+1. **Kopirajte Connect ID drona.**
+   U Fleet Manager-u otvorite **Connect GCS** u bočnoj traci. Svaki vaš dron prikazuje **Connect ID**, kod koji identifikuje njegovu direktnu vezu. Kopirajte Connect ID drona koji želite da letite.
 
-2. **Kopirajte komandu za povezivanje.**
-   U aplikaciji Fleet Manager otvorite **Mreža**, ostanite na kartici **Uređaji** i pronađite **Poveži uređaj**. Ispod **Komanda za povezivanje GCS-a** kopirajte komandu. Izgleda ovako:
+2. **Dodajte vezu u MavCraft.**
+   U MavCraft-u dodajte vezu i nalepite Connect ID. (Ako otvorite karticu **Open in MavCraft** na dronu u Fleet Manager-u, Connect ID se popunjava umesto vas.)
 
-   ```bash title="Komanda za povezivanje GCS-a"
-   tailscale up --authkey=<your-org-key> --login-server=https://vpn-connect.uavmatrix.com
-   ```
-
-   <Screenshot id="fleet-manager/network--connect-device" alt="Kartica Poveži uređaj sa upozorenjem samo za GCS računar i komandom tailscale up" caption="Mreža → Uređaji → Poveži uređaj, sa upozorenjem samo za GCS računar i dugmetom za kopiranje pored komande (ključ za autentifikaciju je zamućen)." />
-
-   :::danger Samo za zemaljsku stanicu
-   Ne lepite ovu komandu u UAVcast-Pro i ne pokrećite je na dronu. Dronovi se priključuju na VPN pri uparivanju ili pomoću **Pošalji na dron** na istoj stranici.
-   :::
-
-3. **Pokrenite komandu kao administrator.**
-   - Windows: otvorite **Terminal** ili **PowerShell** sa **Pokreni kao administrator** i nalepite komandu.
-   - macOS i Linux: nalepite je u terminal, sa `sudo` ispred.
-
-   Kada se komanda završi bez greške, računar je na mreži. `tailscale status` prikazuje dronove i druge uređaje koje vidi.
-
-4. **Pronađite računar u Povezani uređaji.**
-   Vratite se u Fleet Manager. Računar se pojavljuje u **Povezani uređaji** sa svojim imenom hosta i adresom `100.x.y.z`. Izaberite **Sinhronizuj** ako se ne pojavi u roku od nekoliko sekundi. Novi uređaj ima tip **Nepoznato**, a traka kaže koliko uređaja treba da se podesi.
-
-5. **Označite ga kao zemaljsku stanicu.**
-   U koloni **Tip** izaberite **Konfiguriši**. Izaberite **Zemaljska kontrolna stanica (GCS)**, izaberite **Nastavi**, pa **Završi podešavanje**.
-
-   <Screenshot id="fleet-manager/network--setup-wizard" alt="Čarobnjak za podešavanje uređaja sa pitanjem Koji je tip ovog uređaja i izabranom zemaljskom stanicom" caption="Dijalog Konfiguriši: Koji je tip ovog uređaja? sa izabranom Zemaljskom kontrolnom stanicom (GCS) za laptop pod imenom ops-laptop-03." />
+3. **Odobrite zemaljsku stanicu na dronu.**
+   Otvorite UAVcast-Pro, idite na **Ground Control Stations** i pod **Direct link** izaberite **Allow** za zemaljsku stanicu koja čeka. Potvrdite šestocifreni kod koji prikazuje MavCraft.
 
 </Steps>
 
-Računar sada ima oznaku **GCS** i pojavljuje se na listi **Zemaljska stanica** kada dodajete dodelu strima.
+MavCraft sada prima video i telemetriju drona preko direktne veze. Svaka zemaljska stanica se odobrava posebno za svaki dron, pa jedan operater nikada ne dolazi do drona drugog operatera.
 
-:::tip Imenujte zemaljske stanice po osobi ili poziciji
-Koristite **Preimenuj** u meniju radnji uređaja (dugme **⋯**) da mu date ime, na primer „Terenski laptop – tim Sever“. Liste dodela su mnogo čitljivije u velikoj floti.
-:::
+## Letenje iz QGroundControl-a ili Mission Planner-a
 
-## Počnite da primate dron {#start-receiving-a-drone}
+QGroundControl i Mission Planner dolaze do drona preko privatne mreže, a ne preko direktne veze. Fleet Manager više ne obezbeđuje tu mrežu, pa koristite **sopstveni VPN** drona:
 
 <Steps>
 
-1. Idite na **Mreža → Dodele strimova** i izaberite **Dodaj dodelu**.
-2. Izaberite **Dron** i **Zemaljska stanica**, pa izaberite **Napravi dodelu**. Dron mora biti na mreži.
-3. Pročitajte portove u koloni **Portovi**, na primer `5600 / 14550`.
-4. U softveru zemaljske stanice slušajte na tim portovima:
-   - **QGroundControl:** telemetrija na UDP 14550 se povezuje sama. Za video otvorite **Application Settings → Video** (u starijim verzijama pod **General**), postavite **Source** na **UDP h.264 Video Stream**, a UDP port na video port dodele (u novijim verzijama **UDP URL** `0.0.0.0:<port>`). Za još dronova dodajte UDP vezu na telemetrijski port svake dodele pod **Application Settings → Comm Links**.
+1. **Uključite VPN u UAVcast-Pro.**
+   Na dronu otvorite UAVcast-Pro i uključite **Tailscale** ili **ZeroTier** u podešavanjima VPN-a. Pogledajte [Pristup dronu preko 4G-a uz VPN: Tailscale ili ZeroTier](../uavcast-pro/connectivity/vpn.mdx).
+
+2. **Priključite zemaljsku stanicu na istu mrežu.**
+   Priključite laptop sa QGroundControl-om ili Mission Planner-om na istu Tailscale mrežu ili ZeroTier mrežu, tako da deli privatnu adresu sa dronom.
+
+3. **Pošaljite tokove na nju.**
+   U UAVcast-Pro otvorite **Ground Control Stations** i dodajte VPN adresu laptopa kao odredište, sa njegovim portovima za telemetriju i video. Pogledajte [Slanje telemetrije i videa zemaljskoj stanici](../uavcast-pro/ground-stations/index.mdx).
+
+4. **Povežite softver za zemaljsku kontrolu.**
+   - **QGroundControl:** telemetrija na UDP 14550 se povezuje sama. Za video otvorite **Application Settings → Video**, postavite **Source** na **UDP h.264 Video Stream**, a UDP port na onaj koji ste podesili u UAVcast-Pro.
    - **Mission Planner:** u padajućem meniju za vezu izaberite **UDP**, izaberite **Connect** i unesite telemetrijski port.
 
 </Steps>
 
-Više detalja, uključujući više dronova na jednoj zemaljskoj stanici: [Dodele strimova](./connect-gcs.mdx) i [Strim na više zemaljskih stanica](../guides/multiple-ground-stations.mdx).
-
-## Ključ za autentifikaciju {#the-auth-key}
-
-Komanda sadrži ključ za višekratnu upotrebu za mrežu vaše organizacije. Važi 90 dana i može da se koristi na bilo kom broju zemaljskih stanica. Vlasnici i administratori mogu da izaberu dugme za osvežavanje u **Poveži uređaj** da naprave novi ključ. Zemaljske stanice koje su se već priključile ostaju povezane. Ako kartica kaže **Nema važećeg ključa za autentifikaciju. Napravite novi ključ da biste povezali uređaje.**, ključ je istekao. Napravite novi.
-
-## Uklonite zemaljsku stanicu {#remove-a-ground-station}
-
-Na **Mreža → Uređaji** otvorite meni radnji uređaja i izaberite **Ukloni uređaj**. Time se uređaj uklanja sa VPN-a i brišu se njegove dodele strimova. Da ga kasnije ponovo povežete, pokrenite komandu za povezivanje ponovo.
-
-## Rešavanje problema {#troubleshooting}
-
-- **Komanda ne uspeva ili istekne vreme:** proverite da računar može da dođe do `https://vpn-connect.uavmatrix.com` i da ključ nije istekao.
-- **Zemaljska stanica je povezana, ali nema telemetrije ni videa:** proverite da postoji dodela, da su **Video** i **Telemetrija** uključeni i da program zemaljske stanice sluša na portovima dodele. Windows zaštitni zid često blokira dolazni UDP za novu aplikaciju. Pogledajte [Nema telemetrije u zemaljskoj stanici](../troubleshooting/no-telemetry-in-gcs.mdx) i [Nema videa u zemaljskoj stanici](../troubleshooting/no-video-in-gcs.mdx).
-- **Ne mogu da dođem do drona preko VPN-a:** pogledajte [VPN je povezan, ali nema pristupa dronu](../troubleshooting/vpn-cant-reach-drone.mdx).
+Za više dronova na jednom laptopu i raspored portova pogledajte [Strim na više zemaljskih stanica](../guides/multiple-ground-stations.mdx).

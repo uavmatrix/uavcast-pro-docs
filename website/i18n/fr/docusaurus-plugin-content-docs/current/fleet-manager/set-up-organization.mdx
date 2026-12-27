@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Configurer votre organisation
 
-Tout dans Fleet Manager appartient à une organisation : drones, missions, réseau VPN, affectations de flux et membres de l’équipe. Créez-en une avant d’appairer votre premier drone.
+Tout dans Fleet Manager appartient à une organisation : drones, missions et membres de l’équipe. Créez-en une avant d’appairer votre premier drone.
 
 ## Connexion {#sign-in}
 
@@ -31,7 +31,7 @@ Les informations de profil (nom, e-mail, mot de passe) se gèrent dans votre com
 
 <Steps>
 
-1. Ouvrez le sélecteur d’organisation en haut de la barre latérale et sélectionnez **Créer une organisation**. Si vous n’avez encore aucune organisation, des pages comme **Flotte** et **Réseau** affichent aussi **Pas encore d’organisation** avec un bouton **Créer une organisation**.
+1. Ouvrez le sélecteur d’organisation en haut de la barre latérale et sélectionnez **Créer une organisation**. Si vous n’avez encore aucune organisation, des pages comme **Flotte** et **Connect GCS** affichent aussi **Pas encore d’organisation** avec un bouton **Créer une organisation**.
 2. Saisissez un **Nom de l’organisation** (2 à 50 caractères), par exemple le nom de votre entreprise ou « Survey Operations North ». Ajoutez une **Description (facultative)** si vous le souhaitez.
 3. Sélectionnez **Créer**.
 
@@ -39,7 +39,7 @@ Les informations de profil (nom, e-mail, mot de passe) se gèrent dans votre com
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Boîte de dialogue Créer une organisation avec les champs Nom de l’organisation et Description" caption="Boîte de dialogue Créer une organisation, remplie avec un nom d’entreprise comme Nordic Aerial Survey AS." />
 
-Vous devenez le **Propriétaire** de l’organisation. Fleet Manager crée aussi, en arrière-plan, un réseau VPN privé pour l’organisation. Il reste désactivé tant que vous n’avez pas [activé le VPN](./connect-gcs.mdx).
+Vous devenez le **Propriétaire** de l’organisation.
 
 :::note Une seule organisation par propriétaire
 Chaque utilisateur peut créer (et posséder) une seule organisation. Si vous essayez d’en créer une deuxième, Fleet Manager répond **Vous possédez déjà une organisation**. Vous pouvez toutefois être administrateur ou observateur dans autant d’autres organisations que vous le souhaitez, par exemple celle d’un client ou d’un partenaire.
@@ -47,7 +47,7 @@ Chaque utilisateur peut créer (et posséder) une seule organisation. Si vous es
 
 ## Changer d’organisation {#switch-between-organizations}
 
-Si vous appartenez à plusieurs organisations, le sélecteur en haut de la barre latérale les liste sous **Organisations**. L’organisation choisie détermine ce qu’affichent **Flotte**, **Carte de la flotte**, **Missions**, **Réseau** et le tableau de bord. Fleet Manager se souvient de votre choix dans ce navigateur.
+Si vous appartenez à plusieurs organisations, le sélecteur en haut de la barre latérale les liste sous **Organisations**. L’organisation choisie détermine ce qu’affichent **Flotte**, **Carte de la flotte**, **Missions**, **Connect GCS** et le tableau de bord. Fleet Manager se souvient de votre choix dans ce navigateur.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Sélecteur d’organisation ouvert dans la barre latérale, listant deux organisations" caption="Sélecteur d’organisation ouvert, listant Nordwind Aerial Services et Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Si vous appartenez à plusieurs organisations, le sélecteur en haut de la barre
 Allez dans **Paramètres → Organisations**. L’onglet liste les organisations dont vous êtes propriétaire ou administrateur.
 
 - **Renommer ou modifier la description :** propriétaire ou administrateur. Modifiez le **Nom** ou la **Description**, puis sélectionnez **Enregistrer les modifications**.
-- **Supprimer :** propriétaire uniquement. Sélectionnez **Supprimer l’organisation** et confirmez. Cela supprime tous les drones, leur historique de télémétrie, les missions, les affectations de flux et les appartenances à l’équipe, et cette action est définitive.
+- **Supprimer :** propriétaire uniquement. Sélectionnez **Supprimer l’organisation** et confirmez. Cela supprime tous les drones, leur historique de télémétrie, les missions et les appartenances à l’équipe, et cette action est définitive.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Onglet Organisations des paramètres avec le nom, la description et le bouton Supprimer l’organisation" caption="Paramètres → Organisations pour le propriétaire, avec Enregistrer les modifications et Supprimer l’organisation." />
 

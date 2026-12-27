@@ -1,7 +1,7 @@
 ---
 title: "VPN bersambung tetapi tidak dapat mencapai drone"
 sidebar_label: "VPN tidak dapat mencapai drone"
-description: "VPN Fleet Manager, Tailscale atau ZeroTier berkata bersambung tetapi anda tidak dapat ping drone? Semak kebenaran, rangkaian atau tailnet, internet dan IP GCS."
+description: "Tailscale atau ZeroTier berkata bersambung tetapi anda tidak dapat ping drone? Semak kebenaran, rangkaian atau tailnet, internet dan IP GCS."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Kedua-dua drone dan komputer riba anda berkata mereka berada pada VPN, tetapi `p
 
 </Steps>
 
-Pada rangkaian ZeroTier persendirian, setiap peranti yang menyertai (drone, komputer riba, tablet) mesti dibenarkan sekali dalam pengawal sebelum ia mendapat alamat. (Rangkaian UAVnet juga persendirian; UAVnet sedang dihentikan, jadi beralihlah ke VPN Fleet Manager.)
+Pada rangkaian ZeroTier persendirian, setiap peranti yang menyertai (drone, komputer riba, tablet) mesti dibenarkan sekali dalam pengawal sebelum ia mendapat alamat. (Rangkaian UAVnet juga persendirian; UAVnet sedang dihentikan, jadi beralihlah ke rangkaian Tailscale atau ZeroTier anda sendiri.)
 
 **Tailscale:** drone memaparkan **Bersambung** dengan **Alamat IPv4** (100.x.y.z) apabila ia berada dalam rangkaian. Jika ia berbunyi **Tidak bersambung**, gunakan **Log Masuk Web → Jana URL Log Masuk**, atau tab **Kunci Pengesahan** dengan kunci daripada konsol pentadbir Tailscale anda.
 
@@ -40,10 +40,9 @@ Kedua-dua hujung mesti berada pada rangkaian ZeroTier yang sama atau tailnet yan
 
 - **ZeroTier**: pada komputer riba, sertai ID Rangkaian yang sama dan benarkan komputer riba dalam pengawal anda juga. Pada Windows, semak ikon dulang ZeroTier; pada Linux jalankan `sudo zerotier-cli listnetworks`. Status mesti `OK`.
 - **Tailscale**: klien Tailscale berada pada satu tailnet pada satu-satu masa. Pada komputer riba, jalankan `tailscale status`. Drone mesti ada dalam senarai. Jika tidak, komputer riba log masuk ke akaun atau tailnet lain.
-- **VPN Fleet Manager**: jika drone dipasangkan dengan Fleet Manager dan VPN, ia berada pada rangkaian organisasi anda, bukan Tailscale peribadi anda. Sambungkan komputer riba dengan arahan yang diberikan Fleet Manager di bawah **Rangkaian** (`tailscale up --login-server=… --authkey=…`) dan jalankannya **pada komputer riba, jangan sekali-kali pada drone**. Lihat [Sambungkan stesen darat](../fleet-manager/connect-gcs.mdx).
 
-:::warning Pemasangan boleh menggantikan VPN drone
-Apabila anda memasangkan drone dalam Fleet Manager dengan **Gantikan VPN sedia ada dengan rangkaian Fleet Manager**, drone meninggalkan rangkaian Tailscale semasanya dan menyertai rangkaian organisasi. Komputer riba pada tailnet lama tidak lagi dapat mencapainya.
+:::note Menerbangkan drone yang sudah dipasangkan dari stesen darat?
+Fleet Manager tidak lagi menjalankan VPN sendiri. Untuk mencapai drone yang sudah dipasangkan dari MavCraft, QGroundControl atau Mission Planner, lihat [Sambungkan stesen darat ke Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Semakan 3: Kunci Tailscale tamat tempoh {/* #check-3 */}
@@ -66,4 +65,4 @@ Jika `ping <drone-vpn-ip>` berjaya:
 
 [Muat turun log](./collect-logs.mdx) dengan **Pengurus VPN** dipilih dan hantar kepada **support@uavmatrix.com**, bersama output `zerotier-cli listnetworks` atau `tailscale status` dari kedua-dua drone dan komputer riba.
 
-Berkaitan: [Tetapan VPN](../uavcast-pro/connectivity/vpn.mdx) · [Rangkaian Fleet Manager](../fleet-manager/connect-gcs.mdx)
+Berkaitan: [Tetapan VPN](../uavcast-pro/connectivity/vpn.mdx) · [Sambungkan stesen darat ke Fleet Manager](../fleet-manager/connect-gcs.mdx)

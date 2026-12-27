@@ -34,7 +34,7 @@ Trots etiketten **Mål-IP eller värd** accepterar UAVcast-Pro bara en IPv4-adre
 | Var markstationen är | Använd |
 |---|---|
 | Samma Wi-Fi- eller Ethernet-nätverk som drönaren | Markstationens LAN-adress, till exempel `192.168.1.20`. |
-| Var som helst, över 4G/LTE | Markstationens **VPN**-adress (ZeroTier, Tailscale eller Fleet Manager). Se [VPN](../connectivity/vpn.mdx). |
+| Var som helst, över 4G/LTE | Markstationens **VPN**-adress (ditt eget ZeroTier- eller Tailscale-nätverk). Se [VPN](../connectivity/vpn.mdx). |
 | Flera datorer | Ett mål per dator. |
 
 ## Målinställningar {#destination-settings}
@@ -86,9 +86,9 @@ Lägg till ett mål per dator. Om två markstationer kör på **samma** dator (t
 
 Använd **Endast läsning** för observatörer, nyttolastoperatörer eller en andra skärm. De ser allt men kan inte styra farkosten.
 
-## Mål från Fleet Manager {#destinations-from-fleet-manager}
+## Godkänn en direktlänk från Fleet Manager {#destinations-from-fleet-manager}
 
-När drönaren är parkopplad med Fleet Manager och du skapar en strömbindning där lägger Fleet Manager till målet åt dig. Dessa kort visar en molnikon (*Hanteras av Fleet Manager*). Ändra dem i Fleet Manager i stället för här. Se [Parkoppla med Fleet Manager](../fleet-pairing.mdx).
+När drönaren är parkopplad med Fleet Manager kan en MavCraft-markstation nå den över drönarens direkta länk. En väntande förfrågan visas på den här sidan under **Direct link**: välj **Allow** och bekräfta den 6-siffriga koden för att godkänna den. Se [Anslut en markstation till Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Kontrollera att data flödar {#check-that-data-is-flowing}
 

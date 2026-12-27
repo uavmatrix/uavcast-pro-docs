@@ -77,7 +77,7 @@ Une ligne se terminant par `succeeded!` signifie que le port est ouvert. Tout au
 
 ## Envoyer la vidéo et la télémétrie à une station sol {#send-video-and-telemetry-to-a-ground-station}
 
-L’appairage ne démarre aucun flux. Pour piloter depuis QGroundControl ou Mission Planner, [rattachez une station sol](./connect-gcs.mdx) au VPN et ajoutez une [affectation de flux](./connect-gcs.mdx). Fleet Manager donne à chaque affectation son propre bloc de ports (vidéo, place pour la caméra 2 et l’audio, et télémétrie), si bien que plusieurs drones peuvent diffuser vers une même station sol en même temps. Le premier drone utilise les valeurs par défaut, 5600 et 14550 ; lisez les autres dans la colonne **Ports** de l’affectation.
+L’appairage ne démarre aucun flux, et Fleet Manager affiche déjà le drone sur la carte en direct avec la télémétrie, sans configuration supplémentaire. Pour piloter le drone depuis un logiciel de station sol distinct sur votre propre ordinateur, voir [Connecter une station sol](./connect-gcs.mdx) : MavCraft se connecte par la liaison directe du drone, et QGroundControl ou Mission Planner par le VPN propre au drone.
 
 ## En cas d’échec de l’appairage {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Autres causes et vérifications : [Code d’appairage non valide ou expiré](..
 
 ## Appairer de nouveau le même drone {#pairing-the-same-drone-again}
 
-Appairer un drone de nouveau dans la **même** organisation conserve son nom, son historique de télémétrie et ses affectations de flux, et renouvelle seulement son certificat. Vous en avez besoin après avoir sélectionné **Se déconnecter de la flotte** dans UAVcast-Pro, ou lorsque Fleet Manager affiche **Réappairage requis**. Voir [Réappairer un drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Appairer un drone de nouveau dans la **même** organisation conserve son nom et son historique de télémétrie, et renouvelle seulement son certificat. Vous en avez besoin après avoir sélectionné **Se déconnecter de la flotte** dans UAVcast-Pro, ou lorsque Fleet Manager affiche **Réappairage requis**. Voir [Réappairer un drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

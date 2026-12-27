@@ -1,7 +1,7 @@
 ---
 title: Fleet Manager-beveiliging, versleuteling en gegevensbewaring
 sidebar_label: Beveiliging en gegevensbewaring
-description: Hoe Fleet Manager drones beveiligt met TLS-certificaten per drone, organisaties isoleert op privé WireGuard-VPN's, rollen afdwingt en gegevens opslaat.
+description: Hoe Fleet Manager drones beveiligt met TLS-certificaten per drone, rollen per organisatie afdwingt en gegevens opslaat.
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Deze pagina is bedoeld voor de mensen die Fleet Manager moeten goedkeuren: bevei
 - **Clientcertificaten per drone.** Bij het koppelen geeft Fleet Manager elke drone een eigen TLS-clientcertificaat. De drone gebruikt dit om verbinding te maken met de MQTT-broker van Fleet Manager op poort **8883**, de enige openbare listener van de broker. Er is geen gedeeld wachtwoord.
 - **Elke drone kan alleen zijn eigen topics gebruiken.** De identiteit van het certificaat is het apparaat-ID van de drone, en de broker staat een drone alleen toe te publiceren en te abonneren onder zijn eigen topics. Eén gecompromitteerde drone kan een andere niet lezen of aansturen.
 - **Alleen uitgaand.** Drones maken verbinding naar buiten, naar Fleet Manager. U opent geen inkomende poorten op de drone of op het netwerk.
-- **Korte koppelperiode.** Koppelcodes bestaan uit 8 willekeurige cijfers, zijn 5 minuten geldig en kunnen één keer worden gebruikt. Codecontroles zijn beperkt (10 controles en 5 koppelpogingen per gebruiker per minuut). Het certificaat en de VPN-sleutel van de drone worden alleen uitgegeven totdat de drone voor het eerst verbinding maakt, en uiterlijk 15 minuten nadat de code is verlopen.
+- **Korte koppelperiode.** Koppelcodes bestaan uit 8 willekeurige cijfers, zijn 5 minuten geldig en kunnen één keer worden gebruikt. Codecontroles zijn beperkt (10 controles en 5 koppelpogingen per gebruiker per minuut). Het certificaat van de drone wordt alleen uitgegeven totdat de drone voor het eerst verbinding maakt, en uiterlijk 15 minuten nadat de code is verlopen.
 - **Upgrades van het certificaat.** Wanneer Fleet Manager het certificaatschema aanscherpt, worden oudere drones gemarkeerd als **Re-pair required** in plaats van stilzwijgend vertrouwd.
 
-## Privé-VPN per organisatie {/* #private-vpn-per-organization */}
+## Bereiken van drones vanaf een grondstation {/* #private-vpn-per-organization */}
 
-- Elke organisatie krijgt een eigen netwerk op de VPN-server van Fleet Manager (`vpn-connect.uavmatrix.com`), een zelf gehoste controleserver die compatibel is met Tailscale. Verkeer tussen apparaten is end-to-end versleuteld met WireGuard. Apparaten van één organisatie kunnen de apparaten van een andere organisatie niet zien: de VPN-server past voor elke organisatie een aparte toegangsregel toe. Kan Fleet Manager die isolatie niet bevestigen, dan verbergt het de authenticatiesleutel (*VPN isolation could not be verified, so the auth key is hidden.*) in plaats van een sleutel uit te geven.
-- Deelnemen vereist een authenticatiesleutel die alleen Owners en Admins kunnen aanmaken. Sleutels verlopen na 90 dagen. Drones ontvangen de sleutel automatisch tijdens het koppelen of bij **Push to Drone**, en alleen met toestemming van een Owner of Admin.
-- Het verwijderen van een apparaat onder **Network** verwijdert het ook van de VPN-server.
+- Fleet Manager draait niet langer een eigen VPN. Een grondstation bereikt een drone via de directe link van de drone of via de eigen VPN van de drone. Zie [Een grondstation verbinden](./connect-gcs.mdx).
+- De directe link wordt per drone goedgekeurd op de drone zelf, in UAVcast-Pro, zodat het grondstation van één organisatie nooit de drone van een andere organisatie bereikt.
 
 ## Toegangsbeheer {/* #access-control */}
 
@@ -42,11 +41,9 @@ Deze pagina is bedoeld voor de mensen die Fleet Manager moeten goedkeuren: bevei
 | Missies | Tot ze worden verwijderd, of de organisatie wordt verwijderd |
 | Supporttickets en hun schermafbeeldingen | Bewaard voor support |
 
-Fleet Manager slaat geen video op. Video en MAVLink naar grondstations reizen via het VPN tussen uw apparaten, en Fleet Manager neemt ze niet op.
+Fleet Manager slaat geen video op. Video en MAVLink naar grondstations reizen rechtstreeks tussen uw apparaten, via de directe link van de drone of uw eigen VPN, en Fleet Manager neemt ze niet op.
 
 De terminal en de externe UAVcast-Pro-proxy lopen via de versleutelde verbinding van Fleet Manager naar de drone; hun inhoud wordt niet opgeslagen.
-
-Verkeer via het VPN gaat rechtstreeks tussen uw apparaten wanneer de netwerken dat toestaan. Wanneer dat niet kan (bijvoorbeeld achter een strikte NAT of bij een mobiele provider), valt het terug op de openbare relayservers (DERP) van Tailscale. Het verkeer blijft in beide gevallen end-to-end versleuteld met WireGuard; UAVmatrix draait geen relay.
 
 ## Derden {/* #third-parties */}
 

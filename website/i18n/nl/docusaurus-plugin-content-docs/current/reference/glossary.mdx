@@ -21,7 +21,7 @@ Open-source autopilotfirmware voor multicopters, vliegtuigen, VTOL, rovers en bo
 
 ### Authenticatiesleutel {/* #auth-key */}
 
-Een Tailscale-sleutel die een apparaat zonder browser aanmeldt bij een tailnet. Fleet Manager gebruikt authenticatiesleutels om grondstations op het VPN van de organisatie te plaatsen.
+Een Tailscale-sleutel die een apparaat zonder browser aanmeldt bij een tailnet. UAVcast-Pro kan er één gebruiken om een drone aan uw Tailscale-netwerk toe te voegen.
 
 ### Bitrate {/* #bitrate */}
 
@@ -119,10 +119,6 @@ Het transportprotocol dat UAVcast-Pro gebruikt voor video en telemetrie: snel, z
 
 ArduPilot-parameters die bepalen welk protocol een seriële poort spreekt (2 = MAVLink2) en met welke snelheid.
 
-### Streamkoppeling {/* #stream-binding */}
-
-In Fleet Manager een koppeling die de video en telemetrie van één drone naar één grondstation stuurt, op eigen poorten.
-
 ### sysid / compid {/* #sysid--compid */}
 
 MAVLink-systeem-ID (welk voertuig) en component-ID (welk onderdeel daarvan). De vluchtcontroller heeft meestal sysid 1 en compid 1.
@@ -133,11 +129,11 @@ Een privé Tailscale-netwerk.
 
 ### Tailscale {/* #tailscale */}
 
-Een op WireGuard gebaseerde VPN. UAVcast-Pro kan lid worden van uw tailnet of van het organisatienetwerk van Fleet Manager.
+Een op WireGuard gebaseerde VPN. UAVcast-Pro kan lid worden van uw tailnet.
 
 ### UAVnet {/* #uavnet */}
 
-De gehoste ZeroTier-netwerkcontroller van UAVmatrix op uavnet.uavmatrix.com. Deze wordt uitgefaseerd ten gunste van het VPN van Fleet Manager; bestaande gebruikers moeten overstappen naar Fleet Manager.
+De gehoste ZeroTier-netwerkcontroller van UAVmatrix op uavnet.uavmatrix.com. Deze wordt uitgefaseerd; ga over naar uw eigen Tailscale- of ZeroTier-netwerk.
 
 ### VRS (virtueel referentiestation) {/* #vrs-virtual-reference-station */}
 

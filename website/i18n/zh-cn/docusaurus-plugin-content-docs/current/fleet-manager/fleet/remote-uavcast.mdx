@@ -1,18 +1,13 @@
 ---
 title: 远程打开无人机的 UAVcast-Pro Web 界面
 sidebar_label: 远程打开 UAVcast-Pro
-description: 无需与无人机位于同一网络，即可通过 Fleet Manager 访问无人机的 UAVcast-Pro 设置，既可以使用内置代理（无需 VPN），也可以直接通过组织的 VPN。
+description: 无需与无人机位于同一网络，即可通过 Fleet Manager 的内置代理访问无人机的 UAVcast-Pro 设置，无需 VPN，也无需端口转发。
 sidebar_position: 4
 ---
 
 # 远程打开 UAVcast-Pro {/* #open-uavcast-pro-remotely */}
 
-您无需与无人机位于同一网络，即可更改其 UAVcast-Pro 设置（摄像头、调制解调器、地面站等）。在[无人机页面](./uav-details.mdx)上，**UAVcast Application** 卡片有两个按钮：
-
-| 按钮 | 连接方式 | 用途 |
-|---|---|---|
-| **Open via Proxy** | 通过 Fleet Manager 与无人机之间的加密连接。适用于任何在线无人机，无需 VPN。 | 配置更改和基本管理。 |
-| **Open via VPN** | 直接打开 `http://<drone VPN address>`。仅当无人机已接入组织的 VPN 时显示，并且您的计算机也必须接入该 VPN。 | 所有功能，包括实时飞行地图和遥测。 |
+您无需与无人机位于同一网络，即可更改其 UAVcast-Pro 设置（摄像头、调制解调器、地面站等）。在[无人机页面](./uav-details.mdx)上，**UAVcast Application** 卡片有一个 **Open via Proxy** 按钮。它通过 Fleet Manager 与无人机之间的加密连接访问无人机，适用于任何在线无人机，无需 VPN。用于配置更改和基本管理。
 
 代理仅供 Owner 和 Admin 使用。对于 Viewer，Fleet Manager 会拒绝访问，并显示 **Access denied. Only administrators can access UAVcast remotely.**
 
@@ -39,7 +34,3 @@ sidebar_position: 4
 :::warning 通过代理修改网络设置时请务必谨慎
 代理通过无人机自身的互联网连接运行。如果您更改了调制解调器、网络优先级或 VPN 设置，导致无人机失去互联网连接，代理也会随之中断，届时您需要现场访问才能修复。
 :::
-
-## 通过 VPN 打开 {/* #open-via-vpn */}
-
-按照连接地面控制站的相同方式，将您的计算机接入组织的 VPN（参见[连接地面控制站](../connect-gcs.mdx)）。之后，**Open via VPN** 会直接打开无人机的界面，并支持所有实时功能。如果需要做的不只是更改设置，这种方式更为合适。

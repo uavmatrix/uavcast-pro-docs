@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager adalah dasbor berbasis cloud yang melengkapinya. Pasangk
 ```
 
 - **Di drone**: UAVcast-Pro mengendalikan port serial flight controller dan meneruskan MAVLink ke setiap stasiun darat yang Anda tambahkan. Server kamera meng-encode H.264 dan mengirim RTP lewat UDP ke stasiun darat yang sama. Tidak ada yang mendengarkan koneksi telemetri masuk kecuali Anda menambahkannya.
-- **Antara drone dan darat**: di jaringan lokal, IP stasiun darat saja sudah cukup. Lewat 4G drone tidak punya alamat publik, jadi kedua ujungnya harus berada di VPN. [VPN Fleet Manager](../uavcast-pro/connectivity/vpn.mdx), yang disertakan dalam setiap lisensi, melakukan ini untuk Anda. UAVcast-Pro juga bisa bergabung ke jaringan Tailscale atau ZeroTier milik Anda sendiri.
+- **Antara drone dan darat**: di jaringan lokal, IP stasiun darat saja sudah cukup. Lewat 4G drone tidak punya alamat publik, jadi kedua ujungnya harus berada di [VPN](../uavcast-pro/connectivity/vpn.mdx): jaringan Tailscale atau ZeroTier milik Anda sendiri.
 - **Di cloud**: setelah dipasangkan, drone menjaga koneksi MQTT keluar yang diautentikasi dengan sertifikat ke Fleet Manager. Lihat [Pasangkan drone dengan Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## Yang bisa Anda lakukan {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager adalah dasbor berbasis cloud yang melengkapinya. Pasangk
 | Video | Kamera CSI Raspberry Pi dan kamera USB, dua kamera dengan pergantian RC atau dual stream, audio, pipeline GStreamer kustom | [Kamera dan video](../uavcast-pro/camera/index.mdx) |
 | Perekaman | Merekam video dan telemetri setiap penerbangan di drone, dengan pemutar tinjauan penerbangan | [Rekaman](../uavcast-pro/camera/recordings.mdx) |
 | Peta penerbangan | Peta langsung, HUD kokpit, arm/disarm, RTL dan loiter, perencana misi, inspektur MAVLink, analisis log | [Peta penerbangan](../uavcast-pro/flight-map/index.mdx) |
-| Konektivitas | Modem 4G/LTE dengan APN otomatis, VPN Fleet Manager atau jaringan Tailscale atau ZeroTier milik Anda, DNS dinamis, prioritas Wi-Fi atau modem | [Konektivitas](/uavcast-pro/connectivity/) |
+| Konektivitas | Modem 4G/LTE dengan APN otomatis, VPN Tailscale atau ZeroTier milik Anda, DNS dinamis, prioritas Wi-Fi atau modem | [Konektivitas](/uavcast-pro/connectivity/) |
 | RTK | Klien NTRIP yang mengirim koreksi RTCM3 ke flight controller | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Data kustom | Menghubungkan sensor dan skrip ke MAVLink, lalu membuat grafiknya | [Injektor](../uavcast-pro/flight-controller/injectors.mdx), [Aliran data](../uavcast-pro/data-streams.mdx) |
 

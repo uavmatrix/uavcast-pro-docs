@@ -24,7 +24,7 @@ Párovanie pripojí dron s UAVcast-Pro k vašej organizácii v [UAVmatrix Fleet 
 2. Vyberte **Pripojiť k Fleet Manager**. Dron si od Fleet Manager vyžiada kód a zobrazí **Párovací kód** s odpočtom **Vyprší o**, potom *Čaká sa, kým Manager potvrdí párovanie...*.
 3. V inej karte sa prihláste na [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) a otvorte **Flotila → Spárovať zariadenie**.
 4. Zadajte kód z dronu a potvrďte, že údaje o zariadení (názov hostiteľa, architektúra, verzia UAVcast-Pro) zodpovedajú dronu, ktorý máte pred sebou.
-5. Dokončite kroky vo Fleet Manager (výber VPN a názov).
+5. Dokončite kroky vo Fleet Manager a potvrďte.
 6. Späť na dronu sa stránka prepne na **Pripojenie k flotile** so stavom **Pripojené**.
 
 </Steps>
@@ -35,7 +35,7 @@ Párovanie pripojí dron s UAVcast-Pro k vašej organizácii v [UAVmatrix Fleet 
 Ak vyprší skôr, ako ho zadáte, vyberte znova **Pripojiť k Fleet Manager** a získajte nový kód.
 :::
 
-Časť vo Fleet Manager vrátane organizácií, VPN a toho, čo s dronom robiť, keď je vo flotile, je popísaná v [Pridanie prvého dronu do Fleet Manager](../fleet-manager/pair-uav.mdx).
+Časť vo Fleet Manager vrátane organizácií a toho, čo s dronom robiť, keď je vo flotile, je popísaná v [Pridanie prvého dronu do Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## Po spárovaní {#after-pairing}
 
@@ -49,9 +49,9 @@ Karta **Pripojenie k flotile** zobrazuje:
 | **URL Manageru** | Inštancia Fleet Manager, s ktorou je dron spárovaný. |
 | **Naposledy pripojené** | Kedy sa dron naposledy pripojil k Fleet Manager. |
 
-Fleet Manager z dronu dostáva živú telemetriu (poloha, batéria, GPS, stav letu), stav systému UAVcast-Pro a vzdialené ovládanie služieb. Cieľové pozemné stanice, ktoré Fleet Manager vytvorí cez naviazania streamu (stream bindings), sa zobrazia na [Pozemných riadiacich staniciach](./ground-stations/index.mdx) s ikonou cloudu.
+Fleet Manager z dronu dostáva živú telemetriu (poloha, batéria, GPS, stav letu), stav systému UAVcast-Pro a vzdialené ovládanie služieb. Všetko to ide cez šifrované spojenie dronu s Fleet Managerom, bez VPN.
 
-Ak neskôr chcete dron pripojiť k VPN vašej organizácie, použite kartu **Fleet Manager** v časti [Virtuálna privátna sieť (VPN)](./connectivity/vpn.mdx).
+Ak chcete spárovaný dron lietať z pozemnej stanice, ako je MavCraft, QGroundControl alebo Mission Planner, pozrite si [Pripojenie pozemnej stanice k Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Zrušenie párovania {#unpair}
 

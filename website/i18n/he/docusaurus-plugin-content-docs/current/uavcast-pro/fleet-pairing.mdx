@@ -24,7 +24,7 @@ sidebar_label: "זיווג ל-Fleet Manager"
 2. לחצו על **״התחבר ל-Fleet Manager״**. הרחפן מבקש קוד מ-Fleet Manager ומציג **״קוד התאמה״** עם **״פג בעוד״** ספירה לאחור, ואז *ממתין לאישור ההתאמה מה-Manager...*.
 3. בלשונית אחרת, היכנסו ל-[fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) ועברו אל **צי ← זווג מכשיר**.
 4. הזינו את הקוד מהרחפן, ואשרו שפרטי המכשיר (שם המארח, הארכיטקטורה וגרסת UAVcast-Pro) תואמים לרחפן שלפניכם.
-5. סיימו את השלבים ב-Fleet Manager (בחירת ה-VPN והשם).
+5. סיימו את השלבים ב-Fleet Manager ואשרו.
 6. חזרו לרחפן: הדף עובר ל-**״חיבור Fleet״** עם סטטוס **״מחובר״**.
 
 </Steps>
@@ -35,7 +35,7 @@ sidebar_label: "זיווג ל-Fleet Manager"
 אם הוא פג לפני שהזנתם אותו, לחצו שוב על **״התחבר ל-Fleet Manager״** לקבלת קוד חדש.
 :::
 
-הצד של Fleet Manager, כולל ארגונים, VPN ומה עושים עם הרחפן אחרי שהוא בצי, מוסבר ב[הוספת הרחפן הראשון ל-Fleet Manager](../fleet-manager/pair-uav.mdx).
+הצד של Fleet Manager, כולל ארגונים ומה עושים עם הרחפן אחרי שהוא בצי, מוסבר ב[הוספת הרחפן הראשון ל-Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## אחרי הזיווג {#after-pairing}
 
@@ -49,9 +49,9 @@ sidebar_label: "זיווג ל-Fleet Manager"
 | **כתובת ה-Manager** | מופע Fleet Manager שהרחפן מזווג אליו. |
 | **התחבר לאחרונה** | מתי הרחפן הגיע ל-Fleet Manager בפעם האחרונה. |
 
-Fleet Manager מקבל מהרחפן: טלמטריה חיה (מיקום, סוללה, GPS, מצב טיסה), סטטוס מערכת של UAVcast-Pro, ושליטה מרחוק בשירותים. יעדי תחנות קרקע ש-Fleet Manager יוצר דרך **״שיוכי שידור״** מופיעים ב[תחנות בקרה קרקעיות](./ground-stations/index.mdx) עם סמל ענן.
+Fleet Manager מקבל מהרחפן: טלמטריה חיה (מיקום, סוללה, GPS, מצב טיסה), סטטוס מערכת של UAVcast-Pro, ושליטה מרחוק בשירותים. את כל זה הרחפן שולח דרך החיבור המוצפן שלו ל-Fleet Manager, בלי VPN.
 
-כדי לחבר את הרחפן ל-VPN של הארגון שלכם מאוחר יותר, השתמשו בלשונית **״Fleet Manager״** ב[רשת פרטית וירטואלית (VPN)](./connectivity/vpn.mdx).
+כדי להטיס את הרחפן המזווג מתחנת קרקע כמו MavCraft, QGroundControl או Mission Planner, ראו [חיבור תחנת קרקע ל-Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## ביטול זיווג {#unpair}
 

@@ -20,9 +20,8 @@ Magsimula sa nakikita mo. Bawat row ay may link sa ayos, alinman sa ibaba o sa m
 | Drone **OFFLINE** | Walang internet, hinaharang ang port 8883, o hindi tumatakbo ang UAVcast-Pro | [Drone offline sa Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Kailangang i-pair muli** | Lumang connection certificate | [I-pair muli ang drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **NO MAVLINK** sa mapa | Walang data mula sa flight controller ang UAVcast-Pro | [Walang MAVLink heartbeat](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Pumapalya ang binding: **Hindi naipadala ang configuration sa drone - maaaring offline ito** | Offline ang drone, o hindi ito nakumpirma sa loob ng 15 s | [Hindi nase-save ang binding](#binding-wont-save) |
-| May binding pero walang telemetry o video sa ground station | Firewall, maling port, o naka-off ang stream | [Walang stream sa ground station](#no-stream-at-the-ground-station) |
-| Nakasali na sa VPN ang ground station pero hindi ito maabot ang drone | Uri ng device, wala sa VPN ang drone, o hinaharangan ang UDP | [Konektado sa VPN pero hindi maabot ang drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Walang telemetry o video sa ground station | Firewall, maling port, o naka-off ang stream | [Walang stream sa ground station](#no-stream-at-the-ground-station) |
+| Nasa VPN ang ground station pero hindi ito maabot ang drone | Wala sa VPN ang drone, maling address, o hinaharangan ang UDP | [Konektado sa VPN pero hindi maabot ang drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Hindi gumagana ang mga command, **Kailangang i-upgrade ang UAVcast** | Offline ang drone, role na Viewer, o luma ang UAVcast-Pro | [Hindi gumagana ang mga command](#commands-fail) |
 | **Nag-time out ang request. Maaaring hindi maabot ang UAVcast.** kapag binubuksan ang UAVcast-Pro nang malayuan | Mabagal na link sa pamamagitan ng proxy | [Mabagal o hindi kumpleto ang proxy](#proxy-is-slow-or-incomplete) |
 | Hindi dumating ang email ng imbitasyon | Spam filter, o maling address | [Hindi natanggap ang imbitasyon](#invitation-not-received) |
@@ -46,18 +45,14 @@ Ang **NAGPE-PAIR** ay nangangahulugang tinanggap na ng Fleet Manager ang code at
 
 May 15 minuto ang drone pagkatapos mag-expire ng code para kunin ang certificate nito. Pagkatapos noon, i-pair ulit.
 
-## Hindi nase-save ang binding {#binding-wont-save}
-
-Nagse-save lang ang Fleet Manager ng binding pagkatapos kumpirmahin ng drone. Tingnan kung **ONLINE** ang drone, pagkatapos subukan ulit. Kung online ang drone pero pumapalya pa rin ang mga binding, baka wala sa VPN ang drone. Tingnan sa **Network → Mga konektadong device** kung nakalista ito bilang uring **UAV**, o gamitin ang **Push to Drone**.
-
 ## Walang stream sa ground station {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. Sa **Network → Mga stream binding**, tingnan kung naka-on ang **Video** at **Telemetry**, at itala ang **Mga port**.
-2. Tingnan kung nakikinig ang ground station software sa eksaktong mga port na iyon. Tanging ang unang drone sa laptop ang gumagamit ng 5600 / 14550. Bawat susunod na drone ay may sariling port.
+1. Sa UAVcast-Pro sa drone, buksan ang **Ground Control Stations** at tingnan kung naka-on ang **Video** at **Telemetry** ng destination ng ground station, at itala ang mga port nito.
+2. Tingnan kung nakikinig ang ground station software sa eksaktong mga port na iyon. Ang default ay 5600 para sa video at 14550 para sa telemetry; ang pangalawang drone sa parehong laptop ay nangangailangan ng sarili nitong mga port.
 3. Payagan ang inbound UDP sa mga port na iyon sa firewall ng laptop. Sa Windows, payagan ang QGroundControl o Mission Planner sa mga **Private** at **Public** na network.
-4. Patakbuhin ang `tailscale status` sa laptop at tingnan kung nakalista ang drone.
+4. Kung kumokonekta ka sa sarili mong VPN, patakbuhin ang `tailscale status` (o tingnan ang ZeroTier) sa laptop at tiyaking nakalista ang drone.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Mas maraming detalye: [Walang telemetry sa ground station](../troubleshooting/no
 
 ## Mabagal o hindi kumpleto ang proxy {#proxy-is-slow-or-incomplete}
 
-Ipinapadala ng **Buksan sa proxy** ang bawat request ng page sa link ng drone, na may 30 segundo kada request, at hindi nito dinadala ang mga live (WebSocket) na feature. Sa mahinang cellular link, hintayin na matapos mag-load ang page, o sumali sa VPN at gamitin ang **Buksan sa VPN**. Tingnan ang [Buksan nang malayuan ang UAVcast-Pro](./fleet/remote-uavcast.mdx).
+Ipinapadala ng **Buksan sa proxy** ang bawat request ng page sa link ng drone, na may 30 segundo kada request, at hindi nito dinadala ang mga live (WebSocket) na feature. Sa mahinang cellular link, hintayin na matapos mag-load ang page. Tingnan ang [Buksan nang malayuan ang UAVcast-Pro](./fleet/remote-uavcast.mdx).
 
 ## Hindi natanggap ang imbitasyon {#invitation-not-received}
 

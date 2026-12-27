@@ -111,20 +111,19 @@ Windows 會封鎖傳入的 UDP，除非應用程式已要求例外。若遙測�
 
 ## 6. 透過 4G/LTE 飛行 {/* #6-fly-over-4glte */}
 
-透過行動網路時，無人機沒有您的筆電可連到的位址，因此兩者都需加入同一個 VPN。每份許可證都包含 Fleet Manager VPN。
+透過行動網路時，無人機沒有您的筆電可連到的位址，因此無人機與筆電都需加入同一個 VPN：也就是您自己的 Tailscale 或 ZeroTier 網路。
 
 <Steps>
 
 1. 插入數據機。在**數據機**頁面中，將**數據機類型**設為 **HiLink** 或 **Traditional (PPP)**。**存取點名稱**請留空：UAVcast-Pro 會自動找到 APN。請參閱[行動數據機](../uavcast-pro/connectivity/cellular-modem.mdx)。
-2. 登入 [Fleet Manager](https://fleet-manager.uavmatrix.com)，開啟 **Network**，若尚未啟用，請選擇 **Enable VPN Network**。
-3. 配對無人機：在 UAVcast-Pro 中前往 **Management → Fleet Management → Connect to Fleet Manager**，然後在 Fleet Manager 的 **Fleet → Connect a drone** 中輸入配對碼。保持勾選 **Enable VPN for this UAV**。
-4. 將筆電連上 VPN：安裝 Tailscale，並從 Fleet Manager 的 **Network** 頁面執行 **GCS Connection Command**，然後將筆電標示為 **Ground Control Station (GCS)**。
-5. 在 **Network → Stream Bindings** 中，新增從無人機到筆電的綁定。Fleet Manager 會將目的地傳送至無人機，而 **Ports** 欄會顯示應監聽的連接埠。
-6. 在**網路**頁面中，選擇**數據機優先（戶外模式）**，讓 Wi-Fi 中斷時流量改走數據機。
+2. 在 UAVcast-Pro 中開啟 **VPN**，並讓無人機登入您的 Tailscale 或 ZeroTier 網路。請參閱 [VPN](../uavcast-pro/connectivity/vpn.mdx)。
+3. 將筆電加入同一個 VPN，並記下其 VPN 位址。
+4. 在 **Ground Control Stations** 中，新增一個目的地，填入筆電的 VPN 位址以及遙測與影像連接埠。
+5. 在**網路**頁面中，選擇**數據機優先（戶外模式）**，讓 Wi-Fi 中斷時流量改走數據機。
 
 </Steps>
 
-完整教學：[透過 4G 超視距飛行](../guides/bvlos-4g.mdx)。已有自己的 Tailscale 或 ZeroTier 網路？請改為將無人機與筆電加入該網路，並將筆電的 VPN IP 作為目的地。請參閱 [VPN](../uavcast-pro/connectivity/vpn.mdx)。
+完整教學：[透過 4G 超視距飛行](../guides/bvlos-4g.mdx)。
 
 :::danger 使用 4G/LTE 飛行前，請先設定 GCS 故障保護
 行動網路連線可能會中斷。請確認飛行控制器已設定 GCS 故障保護（ArduPilot 為 `FS_GCS_ENABLE`，PX4 為 `NAV_DLL_ACT`）。頂部列會顯示 **GCS Failsafe Enabled** 或 **GCS Failsafe Disabled**。

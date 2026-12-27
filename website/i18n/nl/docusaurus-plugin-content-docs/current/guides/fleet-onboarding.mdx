@@ -1,13 +1,13 @@
 ---
 title: "Een vloot drones onboarden met Fleet Manager"
 sidebar_label: Een vloot onboarden
-description: "Plan licenties en geef 20+ UAVcast-Pro-drones een naam, koppel ze en verbind ze met UAVmatrix Fleet Manager, met teamrollen, de organisatie-VPN en streambindingen."
+description: "Plan licenties en geef 20+ UAVcast-Pro-drones een naam, koppel ze en verbind ze met UAVmatrix Fleet Manager, met teamrollen en grondstations."
 sidebar_position: 9
 ---
 
 # Een vloot drones onboarden met Fleet Manager {/* #onboard-a-fleet-of-drones-with-fleet-manager */}
 
-Deze handleiding beschrijft hoe u in één keer een vloot van bijvoorbeeld 20 drones in [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) brengt: licenties, naamgeving, koppelen, de organisatie-VPN en het koppelen van grondstations aan drones. Ervan uitgaande dat elke drone al UAVcast-Pro draait met de vluchtcontroller verbonden en internettoegang heeft.
+Deze handleiding beschrijft hoe u in één keer een vloot van bijvoorbeeld 20 drones in [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) brengt: licenties, naamgeving, koppelen en het verbinden van grondstations. Ervan uitgaande dat elke drone al UAVcast-Pro draait met de vluchtcontroller verbonden en internettoegang heeft.
 
 ## 1. Licenties plannen {/* #1-plan-the-licenses */}
 
@@ -44,8 +44,7 @@ Herhaal dit voor elke drone. Met twee browservensters naast elkaar (de UAVcast-P
 2. Ga in Fleet Manager naar **Fleet → Connect a drone**.
 3. **Select Organization**, daarna **Enter Pairing Code**.
 4. **Confirm Device**: controleer de naam, hostnaam, architectuur en UAVcast-versie, zodat u de drone koppelt die u denkt te koppelen.
-5. **VPN Connection**: vink **Enable VPN for this UAV** aan als grondstations de drone via de VPN van de organisatie moeten bereiken. Gebruikt de drone al Tailscale, dan verplaatst **Replace existing VPN with Fleet Manager network** hem naar het netwerk van de organisatie.
-6. **Complete Pairing**. In UAVcast-Pro verandert **Fleet Connection** in **Verbonden**.
+5. **Complete Pairing**. In UAVcast-Pro verandert **Fleet Connection** in **Verbonden**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Open **Fleet**. Elke drone moet als online worden weergegeven. Op de **Fleet Map
 
 ## 6. De grondstations verbinden {/* #6-connect-the-ground-stations */}
 
-<Steps>
+Fleet Manager zelf toont elke drone op de live kaart met telemetrie en bediening, zonder VPN en zonder iets in te stellen. Om een drone te vliegen vanuit grondsoftware op de computer van een operator:
 
-1. Ga naar **Network** en druk op **Enable VPN Network** als de VPN van de organisatie nog niet aan staat.
-2. Druk op **Connect a Device**, kies **Ground Control Station (GCS)** en kopieer het **GCS Connection Command**. Voer het uit in een terminal **op de laptop van het grondstation**, met Tailscale geïnstalleerd. Plak het niet in UAVcast-Pro.
-3. Het grondstation verschijnt onder **Ground Stations** zodra het verbonden is.
-4. Druk onder **Stream Bindings** op **Add Stream Binding** en koppel elke drone aan het grondstation dat hem moet ontvangen. De drone moet online zijn, omdat Fleet Manager de bestemming naar hem stuurt.
-5. Elke binding krijgt een eigen blok poorten op dat grondstation: de eerste drone gebruikt de standaardwaarden, 5600 (video) en 14550 (telemetrie), en elke volgende drone krijgt het volgende vrije blok. Stel de grondstationsoftware in met de poorten die bij elke binding worden getoond.
+- **MavCraft:** kopieer het **Connect ID** van de drone van de pagina **Connect GCS** in Fleet Manager en plak het in MavCraft. De operator keurt de verbinding goed op de drone, in UAVcast-Pro onder **Grondcontrolestations → Direct link**. Geen VPN, geen poortdoorsturing.
+- **QGroundControl of Mission Planner:** stel het eigen Tailscale- of ZeroTier-VPN van de drone in via UAVcast-Pro, zet de laptop op hetzelfde netwerk en voeg hem toe als bestemming op de pagina **Grondcontrolestations** van de drone, met eigen poorten.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Netwerkpagina van Fleet Manager met streambindingen die meerdere drones aan één grondstation koppelen, met automatisch toegewezen poorten" caption="Network → Stream Bindings: elke binding toont het grondstation en de video- en telemetriepoorten." />
-
-Details: [Een grondstation verbinden met de Fleet Manager-VPN](../fleet-manager/connect-gcs.mdx) en [Streambindingen](../fleet-manager/connect-gcs.mdx).
-
-:::note Dubbele stream en audio
-Elke binding krijgt een eigen blok poorten op het grondstation, met ruimte voor de tweede camera van de drone en audio na de videopoort, zodat meerdere drones één grondstation kunnen delen.
-:::
+Details: [Een grondstation verbinden](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Dagelijks gebruik {/* #7-day-to-day */}
 

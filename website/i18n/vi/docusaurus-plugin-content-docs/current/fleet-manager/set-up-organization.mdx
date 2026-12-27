@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Thiết lập tổ chức
 
-Mọi thứ trong Fleet Manager đều thuộc về một tổ chức: drone, nhiệm vụ, mạng VPN, liên kết luồng và thành viên nhóm. Hãy tạo tổ chức trước khi ghép nối drone đầu tiên.
+Mọi thứ trong Fleet Manager đều thuộc về một tổ chức: drone, nhiệm vụ và thành viên nhóm. Hãy tạo tổ chức trước khi ghép nối drone đầu tiên.
 
 ## Đăng nhập {#sign-in}
 
@@ -31,7 +31,7 @@ Thông tin hồ sơ (tên, email, mật khẩu) được quản lý trong tài k
 
 <Steps>
 
-1. Mở bộ chuyển tổ chức ở đầu thanh bên và chọn **Tạo tổ chức**. Nếu bạn chưa có tổ chức nào, các trang như **Đội bay** và **Mạng** cũng hiển thị **Chưa có tổ chức** cùng nút **Tạo tổ chức**.
+1. Mở bộ chuyển tổ chức ở đầu thanh bên và chọn **Tạo tổ chức**. Nếu bạn chưa có tổ chức nào, các trang như **Đội bay** và **Connect GCS** cũng hiển thị **Chưa có tổ chức** cùng nút **Tạo tổ chức**.
 2. Nhập **Tên tổ chức** (từ 2 đến 50 ký tự), ví dụ tên công ty của bạn hoặc “Khảo sát Miền Bắc”. Thêm **Mô tả (không bắt buộc)** nếu bạn muốn.
 3. Chọn **Tạo**.
 
@@ -39,7 +39,7 @@ Thông tin hồ sơ (tên, email, mật khẩu) được quản lý trong tài k
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Hộp thoại Tạo tổ chức với các ô Tên tổ chức và Mô tả" caption="Hộp thoại Tạo tổ chức đã điền, với tên công ty như Nordic Aerial Survey AS." />
 
-Bạn trở thành **Chủ sở hữu** của tổ chức. Fleet Manager cũng tạo một mạng VPN riêng cho tổ chức ở phía sau. Mạng này vẫn tắt cho đến khi bạn [bật VPN](./connect-gcs.mdx).
+Bạn trở thành **Chủ sở hữu** của tổ chức.
 
 :::note Mỗi người sở hữu một tổ chức
 Mỗi người dùng chỉ có thể tạo (sở hữu) một tổ chức. Nếu bạn thử tạo tổ chức thứ hai, Fleet Manager sẽ trả lời **Bạn đã sở hữu một tổ chức**. Bạn vẫn có thể là Quản trị viên hoặc Người xem trong bất kỳ số tổ chức khác nào, ví dụ của khách hàng hoặc đối tác.
@@ -47,7 +47,7 @@ Mỗi người dùng chỉ có thể tạo (sở hữu) một tổ chức. Nếu
 
 ## Chuyển đổi giữa các tổ chức {#switch-between-organizations}
 
-Nếu bạn thuộc nhiều tổ chức, bộ chuyển ở đầu thanh bên liệt kê chúng dưới mục **Tổ chức**. Tổ chức bạn chọn sẽ quyết định nội dung hiển thị ở **Đội bay**, **Bản đồ đội bay**, **Nhiệm vụ**, **Mạng** và bảng điều khiển. Fleet Manager ghi nhớ lựa chọn của bạn trong trình duyệt này.
+Nếu bạn thuộc nhiều tổ chức, bộ chuyển ở đầu thanh bên liệt kê chúng dưới mục **Tổ chức**. Tổ chức bạn chọn sẽ quyết định nội dung hiển thị ở **Đội bay**, **Bản đồ đội bay**, **Nhiệm vụ**, **Connect GCS** và bảng điều khiển. Fleet Manager ghi nhớ lựa chọn của bạn trong trình duyệt này.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Bộ chuyển tổ chức ở thanh bên đang mở, liệt kê hai tổ chức" caption="Bộ chuyển tổ chức đang mở, liệt kê Nordwind Aerial Services và Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Nếu bạn thuộc nhiều tổ chức, bộ chuyển ở đầu thanh bên li�
 Vào **Cài đặt → Tổ chức**. Thẻ này liệt kê các tổ chức mà bạn là Chủ sở hữu hoặc Quản trị viên.
 
 - **Đổi tên hoặc thay đổi mô tả:** Chủ sở hữu hoặc Quản trị viên. Sửa **Tên** hoặc **Mô tả** rồi chọn **Lưu thay đổi**.
-- **Xóa:** chỉ Chủ sở hữu. Chọn **Xóa tổ chức** rồi xác nhận. Thao tác này xóa mọi drone, lịch sử telemetry, nhiệm vụ, liên kết luồng và tư cách thành viên nhóm, và không thể hoàn tác.
+- **Xóa:** chỉ Chủ sở hữu. Chọn **Xóa tổ chức** rồi xác nhận. Thao tác này xóa mọi drone, lịch sử telemetry, nhiệm vụ và tư cách thành viên nhóm, và không thể hoàn tác.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Tab Tổ chức trong Cài đặt với ô tên, mô tả và nút Xóa tổ chức" caption="Cài đặt → Tổ chức dành cho Chủ sở hữu, với Lưu thay đổi và Xóa tổ chức." />
 

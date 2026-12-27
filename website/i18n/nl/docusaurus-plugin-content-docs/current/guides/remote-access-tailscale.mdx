@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale is een op WireGuard gebaseerde VPN. Als uw team die al gebruikt, is het de snelste manier om via 4G bij een drone te komen: de drone en uw laptop treden toe tot hetzelfde tailnet en communiceren via hun `100.x.y.z`-adressen.
 
-Geen tailnet? De Fleet Manager-VPN, inbegrepen bij uw licentie, doet hetzelfde zonder Tailscale-account: zie [Vliegen buiten zichtafstand over 4G](./bvlos-4g.mdx) en [Een vloot onboarden](./fleet-onboarding.mdx).
+Geen tailnet? Dan kan UAVcast-Pro ook lid worden van uw eigen ZeroTier-netwerk: zie [VPN-instellingen](../uavcast-pro/connectivity/vpn.mdx).
 
 **U hebt nodig:** UAVcast-Pro met internet op de drone (wifi of modem), een Tailscale-account en de Tailscale-client op uw laptop.
 
@@ -26,7 +26,7 @@ Geen tailnet? De Fleet Manager-VPN, inbegrepen bij uw licentie, doet hetzelfde z
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Pagina Virtueel Privénetwerk met VPN Inschakelen op Ja, Diensten op Tailscale, de tabbladen Fleet Manager, Web Login en Authenticatiesleutel, en VPN Informatie met Niet Verbonden" caption="Virtueel Privénetwerk met Diensten op Tailscale, voordat de drone is aangemeld (Niet Verbonden). Na het inloggen toont VPN Informatie de verbindingsgegevens." />
+<Screenshot id="uavcast-pro/private-network" alt="Pagina Virtueel Privénetwerk met VPN Inschakelen op Ja, Diensten op Tailscale, de tabbladen Web Login en Authenticatiesleutel, en VPN Informatie met Niet Verbonden" caption="Virtueel Privénetwerk met Diensten op Tailscale, voordat de drone is aangemeld (Niet Verbonden). Na het inloggen toont VPN Informatie de verbindingsgegevens." />
 
 :::tip Schakel sleutelverval uit voor drones
 Tailscale-apparaatsleutels verlopen. Een drone met een verlopen sleutel valt van het tailnet af totdat iemand hem opnieuw aanmeldt. Het veld **Verloopt** toont wanneer dat is. Schakel in de Tailscale-beheerconsole sleutelverval uit voor drones die u uitrolt.
@@ -63,4 +63,3 @@ Het veld **Relay** op de pagina **Virtueel Privénetwerk** toont of het verkeer 
 
 - Kan de drone niet pingen: [VPN verbonden maar de drone is niet bereikbaar](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping werkt, geen telemetrie: [Geen telemetrie in het grondstation](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Als de drone later wordt gekoppeld aan Fleet Manager en u kiest **Replace existing VPN with Fleet Manager network**, verlaat hij uw tailnet en treedt hij toe tot het netwerk van de organisatie.

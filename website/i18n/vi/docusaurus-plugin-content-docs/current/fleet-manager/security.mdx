@@ -1,7 +1,7 @@
 ---
 title: "Bảo mật, mã hóa và lưu trữ dữ liệu của Fleet Manager"
 sidebar_label: "Bảo mật và lưu trữ dữ liệu"
-description: "Cách Fleet Manager bảo vệ drone bằng chứng chỉ TLS riêng cho từng drone, tách biệt các tổ chức trên VPN WireGuard riêng, áp dụng vai trò và lưu trữ dữ liệu."
+description: "Cách Fleet Manager bảo vệ drone bằng chứng chỉ TLS riêng cho từng drone, áp dụng vai trò theo từng tổ chức và lưu trữ dữ liệu."
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Trang này dành cho những người phải phê duyệt Fleet Manager: cán b�
 - **Chứng chỉ máy khách riêng cho từng drone.** Khi ghép nối, Fleet Manager cấp cho mỗi drone một chứng chỉ TLS máy khách riêng. Drone dùng chứng chỉ này để kết nối tới bộ môi giới MQTT của Fleet Manager trên cổng **8883**, đây là cổng công khai duy nhất của bộ môi giới. Không có mật khẩu dùng chung.
 - **Mỗi drone chỉ dùng được các topic của riêng nó.** Danh tính trong chứng chỉ là ID thiết bị của drone, và bộ môi giới chỉ cho phép drone phát và đăng ký trong các topic của chính nó. Một drone bị xâm nhập không thể đọc hoặc điều khiển drone khác.
 - **Chỉ kết nối đi ra.** Drone kết nối ra ngoài tới Fleet Manager. Bạn không cần mở cổng đi vào trên drone hoặc mạng của nó.
-- **Khoảng thời gian ghép nối ngắn.** Mã ghép nối gồm 8 chữ số ngẫu nhiên, có hiệu lực 5 phút và chỉ dùng được một lần. Số lần kiểm tra mã bị giới hạn tốc độ (10 lần kiểm tra và 5 lần ghép nối mỗi người dùng trong một phút). Chứng chỉ và khóa VPN của drone chỉ được cấp cho tới khi drone kết nối lần đầu, và không bao giờ muộn hơn 15 phút sau khi mã hết hạn.
+- **Khoảng thời gian ghép nối ngắn.** Mã ghép nối gồm 8 chữ số ngẫu nhiên, có hiệu lực 5 phút và chỉ dùng được một lần. Số lần kiểm tra mã bị giới hạn tốc độ (10 lần kiểm tra và 5 lần ghép nối mỗi người dùng trong một phút). Chứng chỉ của drone chỉ được cấp cho tới khi drone kết nối lần đầu, và không bao giờ muộn hơn 15 phút sau khi mã hết hạn.
 - **Nâng cấp chứng chỉ.** Khi Fleet Manager siết chặt cơ chế chứng chỉ, các drone cũ hơn sẽ được đánh dấu **Cần ghép nối lại** thay vì được tin cậy một cách âm thầm.
 
-## VPN riêng cho từng tổ chức {#private-vpn-per-organization}
+## Kết nối tới drone từ trạm mặt đất {#private-vpn-per-organization}
 
-- Mỗi tổ chức có một mạng riêng trên máy chủ VPN của Fleet Manager (`vpn-connect.uavmatrix.com`), một máy chủ điều khiển tự vận hành tương thích với Tailscale. Lưu lượng giữa các thiết bị được mã hóa đầu cuối bằng WireGuard. Thiết bị của một tổ chức không thể thấy thiết bị của tổ chức khác: máy chủ VPN áp dụng một quy tắc truy cập riêng cho mỗi tổ chức. Nếu Fleet Manager không xác nhận được sự cách ly đó, nó sẽ ẩn khóa xác thực (*Không xác minh được cách ly VPN, nên khóa xác thực đã bị ẩn.*) thay vì cấp khóa.
-- Muốn tham gia cần một khóa xác thực, chỉ Chủ sở hữu và Quản trị viên mới tạo được. Khóa hết hạn sau 90 ngày. Drone nhận khóa tự động khi ghép nối hoặc khi dùng **Đẩy lên drone**, và chỉ khi có sự đồng ý của Chủ sở hữu hoặc Quản trị viên.
-- Xóa một thiết bị trong **Mạng** sẽ gỡ nó khỏi máy chủ VPN.
+- Fleet Manager không còn chạy VPN riêng. Trạm mặt đất kết nối tới drone qua Direct link của drone hoặc VPN riêng của drone. Xem [Kết nối trạm mặt đất](./connect-gcs.mdx).
+- Direct link được phê duyệt cho từng drone ngay trên chính drone, trong UAVcast-Pro, nên trạm mặt đất của một tổ chức không bao giờ kết nối được tới drone của tổ chức khác.
 
 ## Kiểm soát truy cập {#access-control}
 
@@ -42,11 +41,9 @@ Trang này dành cho những người phải phê duyệt Fleet Manager: cán b�
 | Nhiệm vụ | Cho đến khi bị xóa, hoặc khi tổ chức bị xóa |
 | Phiếu hỗ trợ và ảnh chụp màn hình | Được giữ để hỗ trợ |
 
-Fleet Manager không lưu video. Video và MAVLink tới trạm mặt đất đi qua VPN giữa các thiết bị của bạn, và Fleet Manager không ghi lại chúng.
+Fleet Manager không lưu video. Video và MAVLink tới trạm mặt đất truyền trực tiếp giữa các thiết bị của bạn, qua Direct link của drone hoặc VPN riêng của bạn, và Fleet Manager không ghi lại chúng.
 
 Terminal và proxy từ xa tới UAVcast-Pro đi qua kết nối mã hóa của Fleet Manager tới drone; nội dung của chúng không được lưu.
-
-Lưu lượng VPN đi trực tiếp giữa các thiết bị của bạn khi mạng cho phép. Khi không cho phép (ví dụ sau NAT nghiêm ngặt hoặc nhà mạng di động), nó chuyển sang các máy chủ relay công khai (DERP) của Tailscale. Dù thế nào, lưu lượng vẫn được mã hóa đầu cuối bằng WireGuard; UAVmatrix không vận hành relay nào.
 
 ## Bên thứ ba {#third-parties}
 

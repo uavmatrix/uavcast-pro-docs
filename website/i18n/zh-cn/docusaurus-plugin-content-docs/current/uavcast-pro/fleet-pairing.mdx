@@ -24,7 +24,7 @@ sidebar_label: "Fleet Management 配对"
 2. 选择 **Connect to Fleet Manager**。无人机会向 Fleet Manager 请求代码，并显示 **Pairing Code** 以及 **Expires in** 倒计时，然后显示 *Waiting for Manager to confirm pairing...*。
 3. 在另一个标签页中登录 [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com)，然后进入 **Fleet → Connect a drone**。
 4. 输入无人机上显示的代码，并确认设备详细信息（主机名、架构、UAVcast-Pro 版本）与您面前的无人机一致。
-5. 在 Fleet Manager 中完成后续步骤（选择 VPN 并设置名称）。
+5. 在 Fleet Manager 中完成后续步骤并确认。
 6. 回到无人机，页面会切换到 **Fleet Connection**，状态为 **Connected**。
 
 </Steps>
@@ -49,9 +49,9 @@ Fleet Manager 端的内容（包括组织、VPN，以及无人机加入机队后
 | **Manager URL** | 无人机所配对的 Fleet Manager 实例。 |
 | **Last Connected** | 无人机最后一次连接到 Fleet Manager 的时间。 |
 
-Fleet Manager 从无人机获取的内容包括：实时遥测（位置、电池、GPS、飞行状态）、UAVcast-Pro 系统状态，以及远程服务控制。Fleet Manager 通过流绑定创建的地面站目标地址，会以云图标显示在[地面控制站](./ground-stations/index.mdx)页面中。
+Fleet Manager 从无人机获取的内容包括：实时遥测（位置、电池、GPS、飞行状态）、UAVcast-Pro 系统状态，以及远程服务控制。这些数据都通过无人机自身的加密连接传输，无需 VPN。
 
-稍后若要将无人机加入组织的 VPN，请使用[虚拟专用网络](./connectivity/vpn.mdx)页面上的 **Fleet Manager** 标签页。
+若要从地面站飞行已配对的无人机，请参阅[将地面控制站连接到 Fleet Manager](../fleet-manager/connect-gcs.mdx)。
 
 ## 取消配对 {/* #unpair */}
 

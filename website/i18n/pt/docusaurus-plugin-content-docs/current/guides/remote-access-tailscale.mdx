@@ -9,7 +9,7 @@ sidebar_position: 3
 
 O Tailscale é uma VPN baseada em WireGuard. Se a sua equipe já o utiliza, é a forma mais rápida de alcançar um drone pela 4G: o drone e o seu notebook entram na mesma tailnet e se comunicam pelos endereços `100.x.y.z`.
 
-Não tem uma tailnet? A VPN do Fleet Manager, incluída na sua licença, faz o mesmo sem uma conta Tailscale: veja [Voe além do alcance visual pela 4G](./bvlos-4g.mdx) e [Integre uma frota](./fleet-onboarding.mdx).
+Não usa uma tailnet? O UAVcast-Pro pode entrar na sua própria rede ZeroTier em vez disso: veja [Alcance seu drone via 4G com uma VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Você precisa de:** UAVcast-Pro com internet no drone (Wi-Fi ou modem), uma conta Tailscale e o cliente Tailscale no seu notebook.
 
@@ -26,7 +26,7 @@ Não tem uma tailnet? A VPN do Fleet Manager, incluída na sua licença, faz o m
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Página Rede Privada Virtual com Ativar VPN como Sim, Serviços como Tailscale, as abas Fleet Manager, Login Web e Chave de Autenticação, e Informações da VPN mostrando Não Conectado" caption="Rede Privada Virtual com Serviços definido como Tailscale, antes de o drone fazer login (Não Conectado). Após o login, Informações da VPN mostra os detalhes da conexão." />
+<Screenshot id="uavcast-pro/private-network" alt="Página Rede Privada Virtual com Ativar VPN como Sim, Serviços como Tailscale, as abas Login Web e Chave de Autenticação, e Informações da VPN mostrando Não Conectado" caption="Rede Privada Virtual com Serviços definido como Tailscale, antes de o drone fazer login (Não Conectado). Após o login, Informações da VPN mostra os detalhes da conexão." />
 
 :::tip Desative a expiração da chave para os drones
 As chaves de dispositivo do Tailscale expiram, e um drone com a chave expirada sai da tailnet até que alguém faça login novamente. O campo **Expira** mostra quando. No console de administração do Tailscale, desative a expiração da chave para os drones que você implantar.
@@ -63,4 +63,3 @@ O campo **Relay** na página **Rede Privada Virtual** mostra se o tráfego passa
 
 - Não consegue dar ping no drone: [VPN conectada, mas não é possível alcançar o drone](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping funciona, sem telemetria: [Sem telemetria na estação de controle terrestre](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Se o drone for pareado depois com o Fleet Manager e você escolher **Replace existing VPN with Fleet Manager network**, ele sai da sua tailnet e entra na rede da organização.

@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale este un VPN bazat pe WireGuard. Dacă echipa dumneavoastră îl folosește deja, este cea mai rapidă cale de a ajunge la o dronă prin 4G: drona și laptopul intră în același tailnet și comunică între ele pe adresele lor `100.x.y.z`.
 
-Nu aveți un tailnet? VPN-ul Fleet Manager, inclus în licența dumneavoastră, face același lucru fără cont Tailscale: vezi [Zbor dincolo de linia vizuală prin 4G](./bvlos-4g.mdx) și [Configurarea unei flote](./fleet-onboarding.mdx).
+Nu folosiți un tailnet? UAVcast-Pro se poate alătura în schimb propriei rețele ZeroTier: vezi [Ajungeți la drona prin 4G cu un VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Aveți nevoie de:** UAVcast-Pro cu internet pe dronă (Wi-Fi sau modem), un cont Tailscale și clientul Tailscale pe laptop.
 
@@ -26,7 +26,7 @@ Nu aveți un tailnet? VPN-ul Fleet Manager, inclus în licența dumneavoastră, 
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Pagina Rețea privată virtuală, cu Activează VPN pe Da, Servicii pe Tailscale, filele Fleet Manager, Autentificare web și Cheie de autentificare, iar Informații VPN afișează Neconectat" caption="Rețea privată virtuală cu Servicii setat pe Tailscale, înainte ca drona să fie autentificată (Neconectat). După autentificare, Informații VPN arată detaliile conexiunii." />
+<Screenshot id="uavcast-pro/private-network" alt="Pagina Rețea privată virtuală, cu Activează VPN pe Da, Servicii pe Tailscale, filele Autentificare web și Cheie de autentificare, iar Informații VPN afișează Neconectat" caption="Rețea privată virtuală cu Servicii setat pe Tailscale, înainte ca drona să fie autentificată (Neconectat). După autentificare, Informații VPN arată detaliile conexiunii." />
 
 :::tip Dezactivați expirarea cheii pentru drone
 Cheile dispozitivelor Tailscale expiră, iar o dronă cu cheia expirată iese din tailnet până când cineva o autentifică din nou. Câmpul **Expiră** arată când. În consola de administrare Tailscale, dezactivați expirarea cheii pentru dronele pe care le livrați.
@@ -63,4 +63,3 @@ Câmpul **Releu** de pe pagina **Rețea privată virtuală** arată dacă trafic
 
 - Nu puteți face ping la dronă: [VPN conectat, dar nu se poate ajunge la dronă](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping-ul funcționează, dar nu există telemetrie: [Nu există telemetrie în stația la sol](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Dacă drona este asociată mai târziu cu Fleet Manager și alegeți **Înlocuiește VPN-ul existent cu rețeaua Fleet Manager**, drona iese din tailnet-ul dumneavoastră și intră în rețeaua organizației.

@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager je oblačna kontrolna tabla koja ide uz njega. Kada upar
 ```
 
 - **Na dronu**: UAVcast-Pro upravlja serijskim portom kontrolera leta i prosleđuje MAVLink svakoj zemaljskoj stanici koju dodate. Server kamere enkodira H.264 i šalje RTP preko UDP-a istim zemaljskim stanicama. Ništa ne osluškuje dolazne telemetrijske veze osim ako ih sami ne dodate.
-- **Između drona i zemaljske stanice**: u lokalnoj mreži dovoljna je IP adresa same zemaljske stanice. Preko 4G-a dron nema javnu adresu, pa oba kraja stavljate na VPN. [Fleet Manager VPN](../uavcast-pro/connectivity/vpn.mdx), uključen u svaku licencu, to radi umesto vas; UAVcast-Pro može da se poveže i sa vašom Tailscale ili ZeroTier mrežom.
+- **Između drona i zemaljske stanice**: u lokalnoj mreži dovoljna je IP adresa same zemaljske stanice. Preko 4G-a dron nema javnu adresu, pa oba kraja stavljate na [VPN](../uavcast-pro/connectivity/vpn.mdx) — sopstvenu Tailscale ili ZeroTier mrežu.
 - **U oblaku**: kada je uparen, dron održava odlazni MQTT spoj ka Fleet Manager-u, overen sertifikatom. Pogledajte [Uparivanje drona sa aplikacijom Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## Šta sa njim možete da radite {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager je oblačna kontrolna tabla koja ide uz njega. Kada upar
 | Video | Raspberry Pi CSI i USB kamere, dve kamere sa prebacivanjem preko RC-a ili dvostrukim prenosom, zvuk, prilagođeni GStreamer pipeline-i | [Kamera i video](../uavcast-pro/camera/index.mdx) |
 | Snimanje | Snima video i telemetriju svakog leta na dronu, uz plejer za pregled leta | [Snimci](../uavcast-pro/camera/recordings.mdx) |
 | Mapa leta | Mapa uživo, kokpit HUD, armovanje i disarmovanje, RTL i loiter (zadržavanje na mestu), planer misija, MAVLink inspektor, analiza zapisa | [Mapa leta](../uavcast-pro/flight-map/index.mdx) |
-| Povezivanje | 4G/LTE modemi sa automatskim APN-om, Fleet Manager VPN ili vaša Tailscale ili ZeroTier mreža, dinamički DNS, prioritet Wi-Fi-ja i modema | [Povezivanje](/uavcast-pro/connectivity/) |
+| Povezivanje | 4G/LTE modemi sa automatskim APN-om, vaš Tailscale ili ZeroTier VPN, dinamički DNS, prioritet Wi-Fi-ja i modema | [Povezivanje](/uavcast-pro/connectivity/) |
 | RTK | NTRIP klijent koji šalje RTCM3 korekcije kontroleru leta | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Sopstveni podaci | Povezuje senzore i skripte sa MAVLink-om i crta ih na grafikonima | [Injektori](../uavcast-pro/flight-controller/injectors.mdx), [Tokovi podataka](../uavcast-pro/data-streams.mdx) |
 

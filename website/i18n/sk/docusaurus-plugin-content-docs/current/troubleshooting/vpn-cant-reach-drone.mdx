@@ -1,7 +1,7 @@
 ---
 title: "VPN je pripojená, ale k dronu sa nedá dostať"
 sidebar_label: "VPN nedosiahne dron"
-description: "VPN Fleet Manager, Tailscale alebo ZeroTier hlási pripojenie, ale nedá sa na dron pingnúť? Skontrolujte autorizáciu, sieť alebo tailnet, internet a IP pozemnej stanice."
+description: "Tailscale alebo ZeroTier hlási pripojenie, ale nedá sa na dron pingnúť? Skontrolujte autorizáciu, sieť alebo tailnet, internet a IP pozemnej stanice."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Dron aj váš notebook hlásia, že sú vo VPN, ale `ping` na VPN adresu dronu v
 
 </Steps>
 
-V privátnej sieti ZeroTier musí byť každé zariadenie, ktoré sa pripojí (dron, notebook, tablet), raz autorizované v radiči, skôr než dostane adresu. (Siete UAVnet sú tiež privátne; UAVnet sa vyraďuje, preto prejdite na VPN služby Fleet Manager.)
+V privátnej sieti ZeroTier musí byť každé zariadenie, ktoré sa pripojí (dron, notebook, tablet), raz autorizované v radiči, skôr než dostane adresu. (Siete UAVnet sú tiež privátne; UAVnet sa vyraďuje, preto prejdite na vlastnú sieť Tailscale alebo ZeroTier.)
 
 **Tailscale:** dron zobrazí **Pripojené** s **Adresa IPv4** (100.x.y.z), keď je v sieti. Ak hlási **Nepripojené**, použite **Webové prihlásenie → Vygenerovať prihlasovací odkaz** alebo záložku **Autentifikačný kľúč** s kľúčom z admin konzole Tailscale.
 
@@ -40,10 +40,8 @@ Obe strany musia byť v tej istej sieti ZeroTier alebo v tom istom tailnete.
 
 - **ZeroTier**: v notebooku sa pripojte k rovnakému ID siete a autorizujte notebook aj vo svojom radiči. V systéme Windows skontrolujte ikonu ZeroTier v systémovej lište; v Linuxe spustite `sudo zerotier-cli listnetworks`. Stav musí byť `OK`.
 - **Tailscale**: klient Tailscale je naraz len v jednom tailnete. Na notebooku spustite `tailscale status`. Dron musí byť v zozname. Ak nie je, notebook je prihlásený do iného účtu alebo tailnetu.
-- **VPN služby Fleet Manager**: ak bol dron spárovaný s Fleet Manager a VPN, je v sieti organizácie, nie vo vašom osobnom Tailscale. Pripojte notebook príkazom, ktorý Fleet Manager zobrazí v časti **Sieť** (`tailscale up --login-server=… --authkey=…`), a spustite ho **na notebooku, nikdy na drone**. Pozrite si [Pripojenie pozemnej stanice](../fleet-manager/connect-gcs.mdx).
-
-:::warning Spárovanie môže nahradiť VPN dronu
-Ak v Fleet Manager spárujete dron s možnosťou **Nahradiť existujúcu VPN sieťou Fleet Managera**, dron opustí svoju súčasnú sieť Tailscale a pripojí sa k sieti organizácie. Notebooky na starom tailnete sa k nemu už nedostanú.
+:::note Lietate spárovaný dron z pozemnej stanice?
+Fleet Manager už nespúšťa vlastnú VPN. Ak chcete dosiahnuť spárovaný dron z MavCraft, QGroundControl alebo Mission Planner, pozrite si [Pripojenie pozemnej stanice k Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Kontrola 3: Expirovaný kľúč Tailscale {/* #check-3 */}
@@ -66,4 +64,4 @@ Ak `ping <drone-vpn-ip>` funguje:
 
 [Stiahnite záznamy](./collect-logs.mdx) s vybratou položkou **Správca VPN** a pošlite ich na **support@uavmatrix.com** spolu s výstupom príkazov `zerotier-cli listnetworks` alebo `tailscale status` z dronu aj z notebooku.
 
-Súvisiace: [Nastavenia VPN](../uavcast-pro/connectivity/vpn.mdx) · [Sieť Fleet Manager](../fleet-manager/connect-gcs.mdx)
+Súvisiace: [Nastavenia VPN](../uavcast-pro/connectivity/vpn.mdx) · [Pripojenie pozemnej stanice k Fleet Manager](../fleet-manager/connect-gcs.mdx)

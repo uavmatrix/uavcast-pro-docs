@@ -1,93 +1,58 @@
 ---
-title: "Sambungkan stesen darat ke VPN Fleet Manager"
+title: "Sambungkan stesen darat ke Fleet Manager"
 sidebar_label: "Sambungkan stesen darat"
-description: "Sertai komputer riba QGroundControl atau Mission Planner ke VPN organisasi anda dengan satu arahan Tailscale dan mula menerima video dan telemetri dron."
+description: "Selepas pemasangan, Fleet Manager memaparkan dron anda tanpa VPN dan tanpa sebarang persediaan. Terbangkannya dari MavCraft melalui pautan terus dron, atau dari QGroundControl atau Mission Planner melalui VPN dron itu sendiri."
 sidebar_position: 4
 ---
 
 # Sambungkan stesen darat
 
-Stesen darat (GCS) ialah komputer riba atau PC tempat juruterbang menjalankan QGroundControl, Mission Planner atau perisian yang serupa. Untuk menerima video dan telemetri dron melalui Fleet Manager, stesen darat itu menyertai VPN peribadi organisasi anda. Selepas itu, anda tentukan dron mana yang strim ke stesen darat itu melalui [pengikatan strim](./connect-gcs.mdx).
+Sebaik sahaja dron [dipasangkan](./pair-uav.mdx), Fleet Manager sudah memaparkannya pada peta langsung, menstrim telemetrinya dan membolehkan anda mengawalnya — tanpa VPN dan tanpa sebarang persediaan. Sambungan itu berjalan melalui sambungan tersulit dron itu sendiri, jadi bagi kebanyakan pasukan **tiada apa lagi yang perlu dibuat di sini**: Fleet Manager ialah stesen darat anda, dalam pelayar.
 
-Proses ini mengambil masa kira-kira lima minit bagi setiap stesen darat.
+Anda hanya perlukan bahagian selebihnya halaman ini jika anda juga mahu menerbangkan dron dari perisian kawalan darat berasingan di komputer anda sendiri.
 
-## Sebelum anda mula {#before-you-begin}
-
-- **Peranan Pemilik atau Admin.** Pemerhati boleh melihat halaman **Rangkaian**, tetapi tidak boleh melihat kunci pengesahan atau arahan sambungan. Mereka juga tidak boleh mendayakan VPN atau mengkonfigurasi peranti. Mereka akan nampak *Minta Pemilik atau Admin organisasi ini untuk menyambungkan peranti baharu ke VPN.*
-- **VPN didayakan** untuk organisasi. Jika **Rangkaian** memaparkan **Dayakan rangkaian VPN**, pilih itu dahulu. Lihat [Rangkaian dan VPN](./connect-gcs.mdx).
-- **Hak pentadbir pada komputer stesen darat** untuk memasang Tailscale dan menjalankan satu arahan.
-- Sekurang-kurangnya satu dron [dipasangkan](./pair-uav.mdx) dan disertakan dalam VPN.
-
-:::note Fleet Manager menjalankan pelayan VPN sendiri
-Rangkaian organisasi menggunakan klien Tailscale tetapi pelayan kawalan Fleet Manager sendiri, bukan akaun tailscale.com. Anda tidak perlu mendaftar untuk Tailscale. Jika komputer sudah berada dalam rangkaian Tailscale yang lain, arahan di bawah akan memindahkannya ke rangkaian organisasi anda.
+:::note VPN Fleet Manager telah dihentikan
+Fleet Manager tidak lagi menjalankan VPN persendirian untuk organisasi anda. Dron menghubungi Fleet Manager melalui sambungan tersulitnya sendiri, dan stesen darat menyambung sama ada melalui pautan terus dron atau melalui VPN dron itu sendiri, seperti di bawah. Rangkaian Tailscale atau ZeroTier milik dron, yang disediakan dalam UAVcast-Pro, masih berfungsi.
 :::
 
-## Sertai stesen darat ke VPN {#join-the-ground-station-to-the-vpn}
+## Terbang dari MavCraft {#fly-from-mavcraft}
+
+[MavCraft](../mavcraft/index.mdx) ialah aplikasi kawalan darat UAVmatrix untuk Windows, macOS dan Linux. Ia menyambung terus ke dron melalui **pautan terus** dron — tanpa VPN, tanpa pemajuan port, dan tiada apa yang perlu dibuka pada penghala anda.
 
 <Steps>
 
-1. **Pasang Tailscale** pada stesen darat dari [tailscale.com/download](https://tailscale.com/download) (Windows, macOS atau Linux).
+1. **Salin Connect ID dron.**
+   Dalam Fleet Manager, buka **Connect GCS** dalam bar sisi. Setiap dron anda memaparkan **Connect ID**, kod yang mengenal pasti pautan terusnya. Salin Connect ID dron yang mahu anda terbangkan.
 
-2. **Salin arahan sambungan.**
-   Dalam Fleet Manager, buka **Rangkaian**, kekal pada tab **Peranti** dan cari **Sambungkan peranti**. Di bawah **Arahan sambungan GCS**, salin arahan itu. Bentuknya seperti ini:
+2. **Tambah sambungan dalam MavCraft.**
+   Dalam MavCraft, tambah sambungan dan tampal Connect ID. (Membuka kad **Open in MavCraft** pada dron dalam Fleet Manager akan mengisi Connect ID untuk anda.)
 
-   ```bash title="Arahan sambungan GCS"
-   tailscale up --authkey=<your-org-key> --login-server=https://vpn-connect.uavmatrix.com
-   ```
-
-   <Screenshot id="fleet-manager/network--connect-device" alt="Kad Sambungkan peranti dengan amaran Komputer GCS sahaja dan arahan tailscale up" caption="Rangkaian → Peranti → Sambungkan peranti, dengan amaran Komputer GCS sahaja dan butang salin di sebelah arahan (kunci pengesahan dikaburkan)." />
-
-   :::danger Untuk stesen darat sahaja
-   Jangan tampal arahan ini ke dalam UAVcast-Pro atau jalankannya pada dron. Dron menyertai VPN semasa pemasangan, atau dengan **Hantar ke dron** pada halaman yang sama.
-   :::
-
-3. **Jalankan arahan sebagai pentadbir.**
-   - Windows: buka **Terminal** atau **PowerShell** dengan **Jalankan sebagai pentadbir**, dan tampal arahan itu.
-   - macOS dan Linux: tampal arahan itu dalam terminal, dengan awalan `sudo`.
-
-   Apabila arahan kembali tanpa ralat, komputer sudah berada dalam rangkaian. `tailscale status` menyenaraikan dron dan peranti lain yang boleh dilihatnya.
-
-4. **Cari komputer dalam Peranti bersambung.**
-   Kembali ke Fleet Manager, komputer akan muncul dalam **Peranti bersambung** dengan nama hos dan alamat `100.x.y.z`. Pilih **Segerakkan** jika ia tidak muncul dalam beberapa saat. Peranti baharu mempunyai jenis **Tidak diketahui**, dan sepanduk memberitahu berapa banyak peranti yang perlu dikonfigurasi.
-
-5. **Tandakan sebagai stesen darat.**
-   Dalam lajur **Jenis**, pilih **Konfigurasikan**. Pilih **Stesen kawalan darat (GCS)**, pilih **Teruskan**, kemudian **Selesaikan persediaan**.
-
-   <Screenshot id="fleet-manager/network--setup-wizard" alt="Wizard persediaan peranti yang bertanya apakah jenis peranti ini, dengan Stesen kawalan darat dipilih" caption="Dialog Konfigurasikan: Apakah jenis peranti ini? dengan Stesen kawalan darat (GCS) dipilih untuk komputer riba bernama ops-laptop-03." />
+3. **Luluskan stesen darat pada dron.**
+   Buka UAVcast-Pro, pergi ke **Ground Control Stations**, dan di bawah **Direct link** pilih **Allow** untuk stesen darat yang sedang menunggu. Sahkan kod 6 digit yang dipaparkan MavCraft.
 
 </Steps>
 
-Komputer kini mempunyai lencana **GCS** dan muncul dalam senarai **Stesen darat** apabila anda menambah pengikatan strim.
+MavCraft kini menerima video dan telemetri dron melalui pautan terus. Setiap stesen darat diluluskan mengikut dron, jadi seorang pengendali tidak akan dapat mencapai dron pengendali lain.
 
-:::tip Namakan stesen darat mengikut orang atau jawatan
-Gunakan **Namakan semula** dalam menu tindakan peranti (butang **⋯**) untuk memberinya nama seperti "Komputer riba lapangan – Pasukan Utara". Senarai pengikatan lebih mudah dibaca dalam armada yang besar.
-:::
+## Terbang dari QGroundControl atau Mission Planner {#fly-from-qgroundcontrol-or-mission-planner}
 
-## Mula menerima dron {#start-receiving-a-drone}
+QGroundControl dan Mission Planner mencapai dron melalui rangkaian persendirian dan bukan pautan terus. Fleet Manager tidak lagi menyediakan rangkaian itu, jadi gunakan **VPN dron** sendiri:
 
 <Steps>
 
-1. Pergi ke **Rangkaian → Pengikatan strim** dan pilih **Tambah pengikatan**.
-2. Pilih **Dron** dan **Stesen darat**, kemudian pilih **Cipta pengikatan**. Dron mesti dalam talian.
-3. Baca port dalam lajur **Port**, contohnya `5600 / 14550`.
-4. Dalam perisian kawalan darat anda, dengar pada port tersebut:
-   - **QGroundControl:** telemetri pada UDP 14550 bersambung secara automatik. Untuk video, buka **Application Settings → Video** (di bawah **General** dalam versi lama), tetapkan **Source** kepada **UDP h.264 Video Stream** dan port UDP kepada port video pengikatan (**UDP URL** `0.0.0.0:<port>` dalam versi semasa). Untuk dron tambahan, tambah pautan UDP pada port telemetri setiap pengikatan di bawah **Application Settings → Comm Links**.
+1. **Hidupkan VPN dalam UAVcast-Pro.**
+   Pada dron, buka UAVcast-Pro dan dayakan **Tailscale** atau **ZeroTier** di bawah tetapan VPN. Lihat [Capai dron anda melalui 4G dengan VPN](../uavcast-pro/connectivity/vpn.mdx).
+
+2. **Letakkan stesen darat pada rangkaian yang sama.**
+   Sertai komputer riba yang menjalankan QGroundControl atau Mission Planner ke tailnet Tailscale atau rangkaian ZeroTier yang sama, supaya ia berkongsi alamat peribadi dengan dron.
+
+3. **Hantar strim kepadanya.**
+   Dalam UAVcast-Pro, buka **Ground Control Stations** dan tambah alamat VPN komputer riba sebagai destinasi, dengan port telemetri dan video. Lihat [Hantar telemetri dan video ke stesen darat anda](../uavcast-pro/ground-stations/index.mdx).
+
+4. **Sambungkan perisian kawalan darat.**
+   - **QGroundControl:** telemetri pada UDP 14550 bersambung secara automatik. Untuk video, buka **Application Settings → Video**, tetapkan **Source** kepada **UDP h.264 Video Stream** dan port UDP kepada port yang anda tetapkan dalam UAVcast-Pro.
    - **Mission Planner:** pilih **UDP** dalam senarai juntai bawah sambungan, pilih **Connect** dan masukkan port telemetri.
 
 </Steps>
 
-Maklumat lanjut, termasuk banyak dron pada satu stesen darat: [Pengikatan strim](./connect-gcs.mdx) dan [Strim ke beberapa stesen darat](../guides/multiple-ground-stations.mdx).
-
-## Kunci pengesahan {#the-auth-key}
-
-Arahan itu mengandungi kunci boleh guna semula untuk rangkaian organisasi anda. Kunci itu sah selama 90 hari dan boleh digunakan pada sebarang bilangan stesen darat. Pemilik dan Admin boleh memilih butang segar semula dalam **Sambungkan peranti** untuk mencipta kunci baharu. Stesen darat yang sudah menyertai kekal bersambung. Jika kad memaparkan **Tiada kunci pengesahan yang sah tersedia. Jana kunci baharu untuk menyambungkan peranti.**, kunci itu telah tamat tempoh. Cipta yang baharu.
-
-## Buang stesen darat {#remove-a-ground-station}
-
-Pada **Rangkaian → Peranti**, buka menu tindakan peranti dan pilih **Buang peranti**. Ini akan membuangnya daripada VPN dan memadam pengikatan strimnya. Untuk menyambungkannya semula kemudian, jalankan arahan sambungan sekali lagi.
-
-## Penyelesaian masalah {#troubleshooting}
-
-- **Arahan gagal atau tamat masa:** semak sama ada komputer boleh mencapai `https://vpn-connect.uavmatrix.com` dan kunci itu belum tamat tempoh.
-- **Stesen darat bersambung tetapi tiada telemetri atau video:** semak bahawa terdapat pengikatan, **Video** dan **Telemetri** dihidupkan, dan perisian stesen darat mendengar pada port pengikatan. Tembok api Windows sering menyekat UDP masuk untuk aplikasi baharu. Lihat [Tiada telemetri dalam stesen darat](../troubleshooting/no-telemetry-in-gcs.mdx) dan [Tiada video dalam stesen darat](../troubleshooting/no-video-in-gcs.mdx).
-- **Tidak dapat mencapai dron melalui VPN:** lihat [VPN bersambung tetapi tidak dapat mencapai dron](../troubleshooting/vpn-cant-reach-drone.mdx).
+Untuk beberapa dron pada satu komputer riba, dan susun atur port, lihat [Strim ke beberapa stesen darat](../guides/multiple-ground-stations.mdx).

@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale yra VPN, pagrįstas WireGuard. Jei jūsų komanda jau juo naudojasi, tai greičiausias būdas pasiekti droną per 4G: dronas ir nešiojamasis kompiuteris prisijungia prie to paties tailnet tinklo ir bendrauja savo `100.x.y.z` adresais.
 
-Neturite tailnet tinklo? Fleet Manager VPN, kuris įeina į jūsų licenciją, daro tą patį be Tailscale paskyros: žr. [Skrydis už regos ribų per 4G](./bvlos-4g.mdx) ir [Dronų parko įtraukimas](./fleet-onboarding.mdx).
+Neturite tailnet tinklo? UAVcast-Pro gali prisijungti prie jūsų pačių ZeroTier tinklo: žr. [Dronas per 4G su VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Jums reikės:** UAVcast-Pro su interneto ryšiu drone (Wi-Fi arba modemu), Tailscale paskyros ir Tailscale kliento nešiojamajame kompiuteryje.
 
@@ -26,7 +26,7 @@ Neturite tailnet tinklo? Fleet Manager VPN, kuris įeina į jūsų licenciją, d
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Virtualus privatus tinklas puslapis: Įjungti VPN – Taip, Paslaugos – Tailscale, skirtukai Fleet Manager, Prisijungimas per naršyklę ir Autentifikavimo raktas, o VPN informacija rodo Neprisijungta" caption="Virtualus privatus tinklas su Paslaugos – Tailscale prieš drono prisijungimą (Neprisijungta). Po prisijungimo skiltyje VPN informacija rodoma ryšio informacija." />
+<Screenshot id="uavcast-pro/private-network" alt="Virtualus privatus tinklas puslapis: Įjungti VPN – Taip, Paslaugos – Tailscale, skirtukai Prisijungimas per naršyklę ir Autentifikavimo raktas, o VPN informacija rodo Neprisijungta" caption="Virtualus privatus tinklas su Paslaugos – Tailscale prieš drono prisijungimą (Neprisijungta). Po prisijungimo skiltyje VPN informacija rodoma ryšio informacija." />
 
 :::tip Dronams išjunkite raktų galiojimo pabaigą
 Tailscale įrenginių raktai baigia galioti, ir dronas su pasibaigusiu raktu nebeprisijungia prie tailnet tinklo, kol kas nors jo vėl neprijungs. Lauke **Baigiasi** matote, kada tai nutiks. Tailscale administravimo konsolėje išjunkite raktų galiojimo pabaigą dronams, kuriuos diegiate.
@@ -63,4 +63,3 @@ Lauke **Per relę** puslapyje **Virtualus privatus tinklas** rodoma, ar srautas 
 
 - Nepavyksta pasiekti drono ping komanda: [VPN prijungtas, bet nepavyksta pasiekti drono](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping veikia, telemetrijos nėra: [Antžeminėje stotyje nėra telemetrijos](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Jei dronas vėliau susiejamas su Fleet Manager ir pasirenkate **Pakeisti esamą VPN į Fleet Manager tinklą**, jis palieka jūsų tailnet tinklą ir prisijungia prie organizacijos tinklo.

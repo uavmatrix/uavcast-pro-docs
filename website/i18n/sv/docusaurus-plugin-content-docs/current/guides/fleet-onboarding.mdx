@@ -1,13 +1,13 @@
 ---
 title: "Lägg till en flotta drönare i Fleet Manager"
 sidebar_label: "Lägg till en flotta"
-description: "Planera licenser och namnge, parkoppla och anslut sedan 20+ UAVcast-Pro-drönare till UAVmatrix Fleet Manager, med teamroller, organisationens VPN och strömbindningar."
+description: "Planera licenser och namnge, parkoppla och anslut sedan 20+ UAVcast-Pro-drönare till UAVmatrix Fleet Manager, med teamroller och markstationer."
 sidebar_position: 9
 ---
 
 # Lägg till en flotta drönare i Fleet Manager
 
-Den här guiden visar hur du får in en flotta på till exempel 20 drönare i [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) på en gång: licenser, namn, parkoppling, organisationens VPN och kopplingen av markstationer till drönare. Den förutsätter att varje drönare redan kör UAVcast-Pro, har flygkontrollen ansluten och har internetåtkomst.
+Den här guiden visar hur du får in en flotta på till exempel 20 drönare i [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) på en gång: licenser, namn, parkoppling och anslutning av markstationer. Den förutsätter att varje drönare redan kör UAVcast-Pro, har flygkontrollen ansluten och har internetåtkomst.
 
 ## 1. Planera licenserna {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Upprepa för varje drönare. Med två webbläsarfönster bredvid varandra (drön
 2. I Fleet Manager går du till **Flotta → Parkoppla enhet**.
 3. **Välj organisation**, och sedan **Ange parkopplingskod**.
 4. **Bekräfta enhet**: kontrollera namnet, värdnamnet, arkitekturen och UAVcast-versionen, så att du parkopplar den drönare du tror att du parkopplar.
-5. **VPN-anslutning**: bocka i **Aktivera VPN för den här drönaren** om markstationerna ska nå drönaren över organisationens VPN. Om drönaren redan använder Tailscale flyttar **Ersätt befintligt VPN med Fleet Managers nätverk** den till organisationens nätverk.
-6. **Slutför parkoppling**. I UAVcast-Pro ändras **Fleet-anslutning** till **Ansluten**.
+5. **Slutför parkoppling**. I UAVcast-Pro ändras **Fleet-anslutning** till **Ansluten**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Fel och vad de betyder: [Parkopplingskoden är ogiltig eller har gått ut](../tr
 
 ## 6. Anslut markstationerna {#6-connect-the-ground-stations}
 
-<Steps>
+Fleet Manager visar varje drönare på kartan i realtid med telemetri och styrning, utan VPN och utan något att konfigurera. För att flyga en drönare från markstationsprogramvara på operatörens dator:
 
-1. Gå till **Nätverk** och klicka på **Aktivera VPN-nätverk** om organisationens VPN inte är på än.
-2. Klicka på **Anslut en enhet**, välj **Markstation (GCS)** och kopiera **Anslutningskommando för GCS**. Kör det i en terminal **på markstationens bärbara dator**, med Tailscale installerat. Klistra inte in det i UAVcast-Pro.
-3. Den bärbara datorn visas under **Markstationer** när den är ansluten.
-4. Under **Strömbindningar** klickar du på **Lägg till strömbindning** och kopplar varje drönare till den markstation som ska ta emot den. Drönaren måste vara online, eftersom Fleet Manager skickar målet till den.
-5. Varje bindning får sitt eget block av portar på markstationen. Den första drönaren använder standardportarna, 5600 (video) och 14550 (telemetri), och varje ytterligare drönare får nästa lediga block. Ställ in markstationens programvara med de portar som visas för varje bindning.
+- **MavCraft:** kopiera drönarens **Connect ID** från **Connect GCS** i Fleet Manager och klistra in det i MavCraft. Operatören godkänner anslutningen på drönaren, i UAVcast-Pro under Ground Control Stations → Direct link. Ingen VPN, ingen portvidarebefordran.
+- **QGroundControl eller Mission Planner:** ställ in drönarens egna Tailscale- eller ZeroTier-VPN i UAVcast-Pro, lägg den bärbara datorn på samma nätverk och lägg till den som ett mål på drönarens sida Ground Control Stations, med egna portar.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Fleet Managers nätverkssida med strömbindningar som kopplar flera drönare till en markstation, med automatiskt tilldelade portar" caption="Nätverk → Strömbindningar: varje bindning visar sin markstation och sina video- och telemetriportar." />
-
-Mer information finns på sidorna [Anslut en markstation](../fleet-manager/connect-gcs.mdx) och [Strömbindningar](../fleet-manager/connect-gcs.mdx).
-
-:::note Dubbel ström och ljud
-Varje bindning får sitt eget block av portar på markstationen, med plats för drönarens andra kamera och ljud efter dess videoport. Därför kan flera drönare dela en markstation.
-:::
+Detaljer: [Anslut en markstation](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Vardagen {#7-day-to-day}
 

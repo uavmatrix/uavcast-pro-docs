@@ -1,7 +1,7 @@
 ---
 title: "Fleet Manager saugumas, šifravimas ir duomenų saugojimas"
 sidebar_label: "Saugumas ir duomenys"
-description: "Kaip Fleet Manager apsaugo dronus kiekvieno drono TLS sertifikatais, izoliuoja organizacijas privačiuose WireGuard VPN, taiko vaidmenis ir saugo duomenis."
+description: "Kaip Fleet Manager apsaugo dronus kiekvieno drono TLS sertifikatais, taiko vaidmenis kiekvienai organizacijai ir saugo duomenis."
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ sidebar_position: 16
 - **Kiekvieno drono kliento sertifikatai.** Susiejant Fleet Manager išduoda kiekvienam droniui jo paties TLS kliento sertifikatą. Dronas juo jungiasi prie Fleet Manager MQTT brokerio 8883 prievadu, vienintelio viešo brokerio prievado. Bendro slaptažodžio nėra.
 - **Kiekvienas dronas gali naudoti tik savo temas.** Sertifikato tapatybė yra drono ID, o brokeris leidžia dronui skelbti ir prenumeruoti tik savo temose. Vienas pažeistas dronas negali skaityti ar valdyti kito.
 - **Tik išeinantis ryšys.** Dronai jungiasi prie Fleet Manager išeinančiai. Drono ar jo tinklo įeinančių prievadų atidaryti nereikia.
-- **Trumpas susiejimo langas.** Susiejimo kodai yra 8 atsitiktiniai skaitmenys, galioja 5 minutes ir naudojami tik vieną kartą. Kodų patikrinimai ribojami (10 patikrinimų ir 5 susiejimo bandymai vienam naudotojui per minutę). Drono sertifikatas ir VPN raktas išduodami tik tol, kol dronas pirmą kartą prisijungia, ir ne vėliau kaip 15 minučių po kodo galiojimo pabaigos.
+- **Trumpas susiejimo langas.** Susiejimo kodai yra 8 atsitiktiniai skaitmenys, galioja 5 minutes ir naudojami tik vieną kartą. Kodų patikrinimai ribojami (10 patikrinimų ir 5 susiejimo bandymai vienam naudotojui per minutę). Drono sertifikatas išduodamas tik tol, kol dronas pirmą kartą prisijungia, ir ne vėliau kaip 15 minučių po kodo galiojimo pabaigos.
 - **Sertifikatų atnaujinimai.** Kai Fleet Manager sugriežtina sertifikatų schemą, senesni dronai pažymimi **Reikia susieti iš naujo**, o ne tyliai patikimi.
 
-## Privati VPN kiekvienai organizacijai {#private-vpn-per-organization}
+## Pasiekimas iš antžeminės stoties {#private-vpn-per-organization}
 
-- Kiekviena organizacija gauna savo tinklą Fleet Manager VPN serveryje (`vpn-connect.uavmatrix.com`), Tailscale suderinamame valdymo serveryje, kurį talpina pats Fleet Manager. Įrenginių srautas šifruojamas nuo galo iki galo WireGuard. Vienos organizacijos įrenginiai nemato kitos organizacijos įrenginių: VPN serveris taiko atskirą prieigos taisyklę kiekvienai organizacijai. Jei Fleet Manager negali patvirtinti tos izoliacijos, jis paslepia autentifikavimo raktą (*Negalima patvirtinti VPN izoliacijos, todėl autentifikavimo raktas paslėptas.*), o ne išduoda raktą.
-- Prisijungti prie tinklo reikia autentifikavimo rakto, kurį gali sukurti tik savininkai ir administratoriai. Raktai galioja 90 dienų. Dronai gauna raktą automatiškai susiejant arba naudojant **Siųsti į droną**, ir tik gavus savininko ar administratoriaus sutikimą.
-- Pašalinus įrenginį skiltyje **Tinklas**, jis pašalinamas ir iš VPN serverio.
+- Fleet Manager nebeturi savo VPN. Antžeminė stotis pasiekia droną per tiesioginį drono ryšį arba paties drono VPN. Žr. [Prijunkite antžeminę stotį](./connect-gcs.mdx).
+- Tiesioginis ryšys patvirtinamas kiekvienam droniui atskirai, UAVcast-Pro programoje pačiame drone, todėl vienos organizacijos antžeminė stotis niekada nepasiekia kitos organizacijos drono.
 
 ## Prieigos kontrolė {#access-control}
 
@@ -42,11 +41,9 @@ sidebar_position: 16
 | Misijos | Kol ištrinsite arba bus ištrinta organizacija |
 | Palaikymo užklausos ir jų ekrano nuotraukos | Saugoma palaikymui |
 
-Fleet Manager vaizdo neįrašo. Vaizdas ir MAVLink į antžemines stotis keliauja per VPN tarp jūsų įrenginių, o Fleet Manager jų neįrašo.
+Fleet Manager vaizdo neįrašo. Vaizdas ir MAVLink į antžemines stotis keliauja tiesiogiai tarp jūsų įrenginių, per drono tiesioginį ryšį arba jūsų VPN, o Fleet Manager jų neįrašo.
 
 Terminalas ir nuotolinis UAVcast-Pro tarpinis serveris eina per šifruotą Fleet Manager ryšį su dronu. Jų turinys nesaugomas.
-
-VPN srautas tiesiogiai keliauja tarp jūsų įrenginių, kai tinklai tai leidžia. Kai neleidžia (pavyzdžiui, už griežto NAT ar mobiliojo operatoriaus), jis perjungiamas į Tailscale viešus perdavimo (DERP) serverius. Srautas bet kuriuo atveju išlieka šifruotas nuo galo iki galo WireGuard. UAVmatrix nevaldo jokio relės serverio.
 
 ## Trečiosios šalys {#third-parties}
 

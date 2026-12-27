@@ -24,7 +24,7 @@ UAVcast-Pro **sender** telemetri og video til hver jordstation. Jordstationen sk
 Siden v6.5.0 lytter telemetrirouteren ikke på TCP 5760. Jordstationer forbinder over UDP til de destinationer, du tilføjer.
 :::
 
-**Med Fleet Manager-stream-bindinger** bruger den første drone, der er bundet til en jordstation, 5600/14550, og hver ekstra drone får sin egen blok af porte: en videoport med plads til kamera 2 og lyd efter den samt en telemetriport. Læs portene på hver binding.
+Når flere droner streamer til én jordstation, giver du hver sine egne porte i UAVcast-Pro: en videoport med plads til kamera 2 og lyd efter den samt en telemetriport. Den første drone bruger 5600/14550.
 
 ## Drone: tjenester, du forbinder til {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Dronen åbner selv disse forbindelser. Netværk, der kun tillader webtrafik, blo
 | `install.uavmatrix.com` | 443 | HTTPS | Installationsprogram og opdateringer |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Parring med Fleet Manager |
 | Fleet Manager-broker | **8883** | MQTT over TLS (klientcertifikater) | Fleet Manager-status, telemetri og kommandoer |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Login-server til Fleet Manager-VPN'en |
 | Din NTRIP-caster | 2101 (eller som angivet) | TCP, valgfri TLS | RTCM-korrektioner |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (og 443 som reserve) | UDP | VPN-tunneler |
 | Din DNS-udbyder | 443 | HTTPS | Opdateringer af dynamisk DNS |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Tilføj flere porte, hvis du bruger andre telemetri- eller videoporte, eller flere droner gennem Fleet Manager-stream-bindinger.
+Tilføj flere porte, hvis du bruger andre telemetri- eller videoporte, eller flere droner til én jordstation.

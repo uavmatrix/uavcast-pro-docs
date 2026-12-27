@@ -111,20 +111,19 @@ U heeft nu telemetrie en video op uw lokale netwerk. De rij **Grondstation** op 
 
 ## 6. Vlieg via 4G/LTE {/* #6-fly-over-4glte */}
 
-Over een mobiel netwerk heeft de drone geen adres dat uw laptop kan bereiken, dus komen beide op hetzelfde VPN. De Fleet Manager VPN is inbegrepen bij uw licentie.
+Over een mobiel netwerk heeft de drone geen adres dat uw laptop kan bereiken, dus komen de drone en de laptop op hetzelfde VPN: uw eigen Tailscale- of ZeroTier-netwerk.
 
 <Steps>
 
 1. Sluit het modem aan. Stel op **Modem** het **Modemtype** in op **HiLink** of **Traditional (PPP)**. Laat **Access Point Naam** leeg: UAVcast-Pro vindt de APN. Zie [Mobiel modem](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Meld u aan bij [Fleet Manager](https://fleet-manager.uavmatrix.com), open **Network** en selecteer **Enable VPN Network** als die nog niet aanstaat.
-3. Koppel de drone: ga in UAVcast-Pro naar **Beheer → Fleet Management → Connect to Fleet Manager** en voer daarna de code in Fleet Manager in onder **Fleet → Connect a drone**. Laat **Enable VPN for this UAV** aangevinkt.
-4. Zet de laptop op het VPN: installeer Tailscale, voer het **GCS Connection Command** uit vanaf de pagina **Network** van Fleet Manager en markeer daarna de laptop als **Ground Control Station (GCS)**.
-5. Voeg in **Network → Stream Bindings** een binding toe van de drone naar de laptop. Fleet Manager stuurt de bestemming naar de drone, en in de kolom **Ports** ziet u op welke poorten u moet luisteren.
-6. Selecteer op **Netwerken** de optie **Modem Prioriteit (Buitenmodus)** zodat het verkeer via het modem loopt wanneer wifi wegvalt.
+2. In UAVcast-Pro schakelt u de **VPN** in en meldt u de drone aan bij uw Tailscale- of ZeroTier-netwerk. Zie [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Zet de laptop op hetzelfde VPN en noteer het VPN-adres ervan.
+4. Voeg onder **Grondcontrolestations** een bestemming toe met het VPN-adres van de laptop en de telemetrie- en videopoorten.
+5. Selecteer op **Netwerken** de optie **Modem Prioriteit (Buitenmodus)** zodat het verkeer via het modem loopt wanneer wifi wegvalt.
 
 </Steps>
 
-Volledige handleiding: [Vliegen buiten het zicht via 4G](../guides/bvlos-4g.mdx). Gebruikt u al een eigen Tailscale- of ZeroTier-netwerk? Voeg de drone en de laptop dan daaraan toe en gebruik het VPN-IP-adres van de laptop als bestemming: zie [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Volledige handleiding: [Vliegen buiten het zicht via 4G](../guides/bvlos-4g.mdx).
 
 :::danger Stel een GCS-failsafe in voordat u via LTE vliegt
 Mobiele verbindingen vallen weleens weg. Zorg dat de vluchtcontroller een GCS-failsafe heeft ingesteld (`FS_GCS_ENABLE` op ArduPilot, `NAV_DLL_ACT` op PX4). De bovenste balk toont **GCS Failsafe Enabled** of **GCS Failsafe Disabled**.

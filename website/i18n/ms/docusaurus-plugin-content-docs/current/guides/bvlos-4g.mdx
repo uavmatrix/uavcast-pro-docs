@@ -1,13 +1,15 @@
 ---
-title: "Terbang di luar penglihatan visual melalui 4G dengan VPN Fleet Manager"
-sidebar_label: "Terbang di luar penglihatan melalui 4G"
-description: "Terbangkan dron melalui 4G/LTE dengan UAVcast-Pro, modem selular dan VPN Fleet Manager, dengan telemetri dan video langsung dalam QGroundControl atau Mission Planner."
+title: "Terbang melampaui penglihatan visual melalui 4G"
+sidebar_label: "Terbang melampaui penglihatan melalui 4G"
+description: "Terbangkan dron melalui 4G/LTE dengan UAVcast-Pro, modem selular dan VPN Tailscale atau ZeroTier anda sendiri, dengan telemetri dan video langsung dalam QGroundControl atau Mission Planner."
 sidebar_position: 2
 ---
 
-# Terbang di luar penglihatan visual melalui 4G
+# Terbang melampaui penglihatan visual melalui 4G
 
-Panduan ini membawa dron anda dari meja kerja ke penerbangan melalui rangkaian selular: telemetri dan video langsung dalam QGroundControl atau Mission Planner, di mana sahaja kedua-dua hujung mempunyai liputan mudah alih. Ia menggunakan VPN yang disertakan dengan [Fleet Manager](../fleet-manager/index.mdx), yang termasuk dalam lesen UAVcast-Pro anda, jadi kedua-dua pihak tidak memerlukan IP awam atau pemajuan port.
+Panduan ini membawa dron anda dari meja kerja ke penerbangan melalui rangkaian selular: telemetri dan video langsung dalam QGroundControl atau Mission Planner, di mana sahaja kedua-dua hujung mempunyai liputan. Melalui 4G dron tidak mempunyai alamat awam yang boleh dicapai oleh komputer riba anda, jadi dron dan komputer riba menyertai VPN yang sama — tailnet Tailscale atau rangkaian ZeroTier anda sendiri — dan kedua-dua pihak tidak memerlukan IP awam atau pemajuan port.
+
+[Fleet Manager](../fleet-manager/index.mdx) memaparkan dan mengawal dron tanpa sebarang VPN; panduan ini untuk apabila anda juga mahukan stesen darat sendiri di atasnya.
 
 **Masa:** kira-kira sejam. **Anda perlukan:**
 
@@ -15,29 +17,25 @@ Panduan ini membawa dron anda dari meja kerja ke penerbangan melalui rangkaian s
 - Pengawal penerbangan MAVLink (ArduPilot atau PX4), kabel data USB atau pendawaian TELEM.
 - Modem USB 4G/LTE dan kad SIM data. Nyahdayakan PIN SIM dalam telefon dahulu, ia menjimatkan masalah.
 - Kamera, jika anda mahukan video.
-- Komputer riba dengan QGroundControl atau Mission Planner, dan [klien Tailscale](https://tailscale.com/download).
-- Sebuah [organisasi Fleet Manager](../fleet-manager/set-up-organization.mdx) di mana anda ialah Pemilik atau Admin.
+- Komputer riba dengan QGroundControl atau Mission Planner, dan [klien Tailscale](https://tailscale.com/download) atau ZeroTier.
+- Tailnet Tailscale atau rangkaian ZeroTier anda sendiri, dengan akaun yang boleh anda gunakan untuk log masuk peranti.
 
-:::warning Peraturan untuk penerbangan di luar garis penglihatan visual
-Penerbangan di luar garis penglihatan visual (BVLOS) memerlukan kebenaran di kebanyakan negara. UAVcast-Pro menyediakan pautan; kelulusan operasi, penilaian risiko dan failsafe adalah tanggungjawab anda.
+:::warning Peraturan untuk penerbangan melampaui garis penglihatan visual
+Penerbangan melampaui garis penglihatan visual (BVLOS) memerlukan kebenaran di kebanyakan negara. UAVcast-Pro menyediakan pautan; kelulusan operasi, penilaian risiko dan failsafe adalah tanggungjawab anda.
 :::
 
-## Cara ia berfungsi bersama {#how-it-fits-together}
+## How it fits together {#how-it-fits-together}
 
 ```text
-Pengawal penerbangan ──USB/UART── UAVcast-Pro ──4G──► internet ──► komputer riba
-                                       │                                    │
-                                       └──── Fleet Manager VPN ─────────────┘
-                  telemetri dan video pada port pengikatan strim
+Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
+                                    │                               │
+                                    └──── your VPN (Tailscale/ZeroTier) ────┘
+                           telemetry and video to the laptop's VPN address
 ```
 
 Dron menghantar MAVLink dan video H.264 ke alamat VPN komputer riba anda. VPN menjadikan komputer riba boleh dicapai melalui 4G seolah-olah kedua-duanya berada pada rangkaian setempat yang sama.
 
-:::tip Lebih suka menjalankan VPN sendiri?
-Anda boleh guna rangkaian ZeroTier atau tailnet Tailscale sendiri dan bukannya Fleet Manager: lihat [VPN](../uavcast-pro/connectivity/vpn.mdx) dan [Akses jauh dengan Tailscale](./remote-access-tailscale.mdx). Langkah 1, 2 dan 7 hingga 9 di bawah kekal sama.
-:::
-
-## 1. Sambungkan pengawal penerbangan {#1-connect-the-flight-controller}
+## 1. Connect the flight controller {#1-connect-the-flight-controller}
 
 <Steps>
 
@@ -47,7 +45,7 @@ Anda boleh guna rangkaian ZeroTier atau tailnet Tailscale sendiri dan bukannya F
 
 </Steps>
 
-## 2. Sediakan modem {#2-set-up-the-modem}
+## 2. Set up the modem {#2-set-up-the-modem}
 
 <Steps>
 
@@ -61,82 +59,74 @@ Anda boleh guna rangkaian ZeroTier atau tailnet Tailscale sendiri dan bukannya F
 
 Butiran: [Modem selular](../uavcast-pro/connectivity/cellular-modem.mdx). Jika modem bersambung tetapi tiada apa yang dimuatkan: [Modem bersambung, tiada internet](../troubleshooting/modem-no-internet.mdx).
 
-## 3. Hidupkan VPN dalam Fleet Manager {#3-turn-on-the-vpn-in-fleet-manager}
-
-Dalam Fleet Manager, buka **Rangkaian**. Jika ia memaparkan **Dayakan rangkaian VPN**, pilihnya. Ini mencipta rangkaian persendirian organisasi anda. Lihat [Rangkaian dan VPN](../fleet-manager/connect-gcs.mdx).
-
-## 4. Pasangkan dron dan letakkannya pada VPN {#4-pair-the-drone-and-put-it-on-the-vpn}
+## 3. Put the drone on a VPN {#3-put-the-drone-on-a-vpn}
 
 <Steps>
 
-1. Dalam UAVcast-Pro, pergi ke **Pengurusan → Pengurusan Fleet** dan pilih **Sambung ke Fleet Manager**. Catat kod 8 digit.
-2. Dalam Fleet Manager, pergi ke **Armada → Pasangkan peranti**, masukkan kod dan sahkan peranti.
-3. Pada langkah **Sambungan VPN**, kekalkan **Dayakan VPN untuk UAV ini** ditandakan dan pilih **Selesaikan pemasangan**.
-4. Dron muncul di bawah **Rangkaian → Peranti bersambung** dengan jenis **UAV** dan alamat `100.x.y.z`.
+1. Dalam UAVcast-Pro, buka tetapan **VPN** dan tetapkan **Dayakan VPN** kepada **Ya**.
+2. Pilih **Tailscale** atau **ZeroTier** dan log masuk dron: untuk Tailscale, gunakan **Log Masuk Web → Jana URL Log Masuk** atau **Kunci Pengesahan**; untuk ZeroTier, masukkan **ID Rangkaian** anda dan benarkan dron dalam pengawal ZeroTier anda.
+3. Tunggu sehingga **Maklumat VPN** memaparkan **Bersambung** dengan alamat `100.x.y.z` (Tailscale) atau `10.x` (ZeroTier).
 
 </Steps>
 
-Panduan penuh: [Tambah dron pertama anda ke Fleet Manager](../fleet-manager/pair-uav.mdx).
+Butiran: [Capai dron anda melalui 4G dengan VPN](../uavcast-pro/connectivity/vpn.mdx) dan [Akses jauh dengan Tailscale](./remote-access-tailscale.mdx).
 
-## 5. Letakkan komputer riba pada VPN {#5-put-the-laptop-on-the-vpn}
+## 4. Put the laptop on the same VPN {#4-put-the-laptop-on-the-same-vpn}
 
 <Steps>
 
-1. Pasang Tailscale pada komputer riba. Anda tidak perlukan akaun Tailscale: Fleet Manager menjalankan pelayan VPN sendiri.
-2. Dalam Fleet Manager, pada **Rangkaian → Peranti**, salin **Arahan sambungan GCS** di bawah **Sambungkan peranti** dan jalankannya pada komputer riba sebagai pentadbir (`sudo` pada macOS dan Linux).
-3. Komputer riba muncul dalam **Peranti bersambung**. Dalam lajur **Jenis**, pilih **Konfigurasi**, pilih **Stesen kawalan darat (GCS)** dan pilih **Selesaikan persediaan**.
-4. Ujian: `ping <drone VPN IP>` dari komputer riba. Anda kini boleh membuka antara muka web dron di `http://<drone VPN IP>/`.
+1. Pasang klien Tailscale atau ZeroTier pada komputer riba dan sertai tailnet atau rangkaian yang sama.
+2. Catat alamat VPN komputer riba: `tailscale ip` (atau aplikasi Tailscale), atau alamat penyesuai ZeroTier.
+3. Uji: `ping <drone VPN IP>` dari komputer riba. Anda kini boleh membuka antara muka web dron di `http://<drone VPN IP>/`.
 
 </Steps>
 
-Butiran dan tangkapan skrin: [Sambungkan stesen darat](../fleet-manager/connect-gcs.mdx).
-
-## 6. Hantar telemetri dan video ke komputer riba {#6-send-telemetry-and-video-to-the-laptop}
+## 5. Send telemetry and video to the laptop {#5-send-telemetry-and-video-to-the-laptop}
 
 <Steps>
 
-1. Dalam Fleet Manager, pergi ke **Rangkaian → Pengikatan strim** dan pilih **Tambah pengikatan**.
-2. Pilih dron dan komputer riba, kemudian pilih **Cipta pengikatan**. Fleet Manager menghantar destinasi ke dron; ia muncul pada halaman **Stesen Darat** dron dengan ikon awan.
-3. Baca port video dan telemetri pada lajur **Port** pengikatan. Untuk dron pertama pada komputer riba, ini ialah nilai lalai, `5600` dan `14550`.
+1. Dalam UAVcast-Pro, buka **Ground Control Stations** dan **Add Destination**.
+2. Dalam **Destination IP or Host**, masukkan alamat **VPN** komputer riba, bukan alamat Wi-Finya.
+3. Tetapkan port telemetri dan video. Lalainya ialah `14550` dan `5600`. Hidupkan **Telemetry** dan **Video**.
 4. Pada komputer riba, benarkan UDP masuk pada port tersebut dalam tembok api (arahan dalam [Tiada video, semakan 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
 
 </Steps>
 
-## 7. Mulakan kamera {#7-start-the-camera}
+## 6. Start the camera {#6-start-the-camera}
 
 <Steps>
 
-1. Buka **Kamera → Tetapan Kamera**, tetapkan **Dayakan Kamera?** kepada **Ya** dan pilih kamera dalam **Pilih Kamera**.
-2. Untuk LTE, mulakan dengan **Resolusi** 1280×720, **Pilih FPS** 15–20 dan **Kadar bit:** sekitar 1000–1500 kbps.
-3. Tetapan disimpan semasa anda menukarnya. Tekan **Mula** jika kamera belum berjalan.
+1. Buka **Camera → Camera settings**, tetapkan **Enable Camera?** kepada **Yes** dan pilih kamera dalam **Select Camera**.
+2. Untuk LTE, mulakan dengan **Resolution** 1280×720, **Select FPS** 15–20 dan **Bitrate:** sekitar 1000–1500 kbps.
+3. Tetapan disimpan semasa anda menukarnya. Tekan **Start** jika kamera belum berjalan.
 
 </Steps>
 
-## 8. Buka stesen darat {#8-open-the-ground-station}
+## 7. Open the ground station {#7-open-the-ground-station}
 
-- **QGroundControl** bersambung ke UDP 14550 dengan sendirinya. Untuk video, tetapkan **Source** kepada **UDP h.264 Video Stream** pada port video pengikatan dalam tetapan video.
-- **Mission Planner**: pilih **UDP**, tekan **Sambung**, masukkan port telemetri pengikatan. Untuk video, tetapkan sumber GStreamer seperti diterangkan pada halaman [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
+- **QGroundControl** bersambung ke UDP 14550 dengan sendirinya. Untuk video, tetapkan **Source** kepada **UDP h.264 Video Stream** pada port video destinasi dalam tetapan video.
+- **Mission Planner**: pilih **UDP**, tekan **Connect**, masukkan port telemetri destinasi. Untuk video, tetapkan sumber GStreamer seperti diterangkan pada halaman [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
 
-## 9. Uji pada 4G sebelum anda terbang {#9-test-on-4g-before-you-fly}
+## 8. Test on 4G before you fly {#8-test-on-4g-before-you-fly}
 
 <Steps>
 
 1. Matikan Wi-Fi komputer pendamping, atau bawa dron jauh daripadanya, supaya satu-satunya laluan ialah modem.
-2. Semak papan pemuka: **Selular** bersambung, **VPN** bersambung, **Stesen darat** *Menghantar*, **Video** berjalan.
+2. Semak papan pemuka: **Cellular** bersambung, **VPN** bersambung, **Ground station** *Sending*, **Video** berjalan.
 3. Pantau pautan selama 10 minit di darat, sebaik-baiknya di tapak berlepas. Cari video yang beku dan jurang telemetri.
-4. Pada **Pengawal penerbangan → Sambungan**, semak **Maklumat Failsafe GCS**. Jika ia memaparkan **Amaran - Failsafe Dilumpuhkan**, dayakan failsafe GCS pada pengawal penerbangan (ArduPilot: `FS_GCS_ENABL` pada Plane, `FS_GCS_ENABLE` pada Copter; PX4: `NAV_DLL_ACT`) dan pilih tindakannya, supaya dron bertindak sendiri apabila pautan terputus.
+4. Pada **Flight Controller → Connection**, semak **GCS Failsafe Information**. Jika ia memaparkan **Warning - Failsafe Disabled**, dayakan failsafe GCS pada pengawal penerbangan (ArduPilot: `FS_GCS_ENABL` pada Plane, `FS_GCS_ENABLE` pada Copter; PX4: `NAV_DLL_ACT`) dan pilih tindakannya, supaya dron bertindak sendiri apabila pautan terputus.
 
 </Steps>
 
 :::tip Rakam setiap penerbangan
-Hidupkan **Rakam secara automatik apabila diarmkan** di bawah **Kamera → Rakaman → Tetapan**. Anda mendapat video dan log telemetri bagi setiap penerbangan untuk semakan kemudian: [Rakam dan semak penerbangan](./recording-flight-review.mdx).
+Hidupkan **Record automatically when armed** di bawah **Camera → Recordings → Settings**. Anda mendapat video dan log telemetri bagi setiap penerbangan untuk semakan kemudian: [Rakam dan semak penerbangan](./recording-flight-review.mdx).
 :::
 
 :::note UAVnet sedang dihentikan
-UAVnet, pengawal ZeroTier yang dihoskan oleh UAVmatrix, sedang dihentikan dan digantikan oleh Fleet Manager. Jika dron anda menggunakan rangkaian UAVnet hari ini, pindahkannya ke VPN Fleet Manager seperti diterangkan di atas.
+UAVnet, pengawal ZeroTier yang dihoskan oleh UAVmatrix, sedang dihentikan. Jika dron anda menggunakan rangkaian UAVnet hari ini, pindahkannya ke rangkaian Tailscale atau ZeroTier anda sendiri seperti diterangkan di atas.
 :::
 
-## Langkah seterusnya {#next-steps}
+## Next steps {#next-steps}
 
 - [Strim ke beberapa stesen darat](./multiple-ground-stations.mdx)
 - [Tambah pembetulan RTK dari pengagih NTRIP](./rtk-ntrip-caster.mdx)

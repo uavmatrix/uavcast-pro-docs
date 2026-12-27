@@ -34,7 +34,7 @@ Uprkos natpisu **Odredišna IP adresa ili host**, UAVcast-Pro prihvata samo IPv4
 | Gde je zemaljska stanica | Koristite |
 |---|---|
 | Ista Wi-Fi ili Ethernet mreža kao dron | LAN adresu zemaljske stanice, na primer `192.168.1.20`. |
-| Bilo gde, preko 4G/LTE-a | VPN adresu zemaljske stanice (ZeroTier, Tailscale ili Fleet Manager). Pogledajte [VPN](../connectivity/vpn.mdx). |
+| Bilo gde, preko 4G/LTE-a | VPN adresu zemaljske stanice (vaša sopstvena ZeroTier ili Tailscale mreža). Pogledajte [VPN](../connectivity/vpn.mdx). |
 | Više računara | Jedno odredište za svaki računar. |
 
 ## Podešavanja odredišta {#destination-settings}
@@ -86,9 +86,9 @@ Dodajte jedno odredište za svaki računar. Ako dve zemaljske stanice rade na **
 
 Koristite **Samo čitanje** za posmatrače, operatere tereta ili drugi ekran: vide sve, ali ne mogu da upravljaju vozilom.
 
-## Odredišta iz Fleet Managera {#destinations-from-fleet-manager}
+## Odobrite direktnu vezu iz Fleet Manager-a {#destinations-from-fleet-manager}
 
-Kada je dron upariven sa Fleet Managerom i tamo napravite dodelu toka, Fleet Manager dodaje odredište umesto vas. Ove kartice imaju ikonicu oblaka (*Upravlja Fleet Manager*). Menjajte ih u Fleet Manageru, a ne ovde. Pogledajte [Uparivanje sa Fleet Managerom](../fleet-pairing.mdx).
+Kada je dron upariven sa Fleet Manager-om, MavCraft zemaljska stanica može da mu dođe preko direktne veze drona. Zahtev koji čeka pojavljuje se na ovoj stranici pod **Direct link**: izaberite **Allow** i potvrdite šestocifreni kod da biste ga odobrili. Pogledajte [Povežite zemaljsku stanicu sa Fleet Manager-om](../../fleet-manager/connect-gcs.mdx).
 
 ## Provera da podaci teku {#check-that-data-is-flowing}
 

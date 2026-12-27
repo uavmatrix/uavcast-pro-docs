@@ -1,13 +1,13 @@
 ---
 title: "使用 Fleet Manager 批量接入无人机机队"
 sidebar_label: 批量接入机队
-description: "规划许可证，然后为 20 架以上的 UAVcast-Pro 无人机命名、配对并连接到 UAVmatrix Fleet Manager，同时配置团队角色、组织 VPN 和流绑定。"
+description: "规划许可证，然后为 20 架以上的 UAVcast-Pro 无人机命名、配对并连接到 UAVmatrix Fleet Manager，同时配置团队角色和地面站。"
 sidebar_position: 9
 ---
 
 # 使用 Fleet Manager 批量接入无人机机队 {/* #onboard-a-fleet-of-drones-with-fleet-manager */}
 
-本指南将介绍如何一次性将一个机队（例如 20 架无人机）接入 [UAVmatrix Fleet Manager](../fleet-manager/index.mdx)：包括许可证、命名、配对、组织 VPN，以及将地面控制站与无人机连接起来。本指南假定每架无人机都已运行 UAVcast-Pro，且飞行控制器已连接并可访问互联网。
+本指南将介绍如何一次性将一个机队（例如 20 架无人机）接入 [UAVmatrix Fleet Manager](../fleet-manager/index.mdx)：包括许可证、命名、配对，以及将地面控制站与无人机连接起来。本指南假定每架无人机都已运行 UAVcast-Pro，且飞行控制器已连接并可访问互联网。
 
 ## 1. 规划许可证 {/* #1-plan-the-licenses */}
 
@@ -44,8 +44,7 @@ sidebar_position: 9
 2. 在 Fleet Manager 中，前往 **Fleet → Connect a drone**。
 3. 选择 **Select Organization**，然后选择 **Enter Pairing Code**。
 4. **Confirm Device**：检查名称、主机名、架构和 UAVcast 版本，确保您配对的是预期的无人机。
-5. **VPN Connection**：如果地面控制站需要通过组织的 VPN 访问无人机，请勾选 **Enable VPN for this UAV**。如果该无人机已在使用 Tailscale，选择 **Replace existing VPN with Fleet Manager network** 可将其迁移到组织网络。
-6. 选择 **Complete Pairing**。在 UAVcast-Pro 中，**Fleet Connection** 将变为 **Connected**。
+5. 选择 **Complete Pairing**。在 UAVcast-Pro 中，**Fleet Connection** 将变为 **Connected**。
 
 </Steps>
 
@@ -59,23 +58,12 @@ sidebar_position: 9
 
 ## 6. 连接地面控制站 {/* #6-connect-the-ground-stations */}
 
-<Steps>
+Fleet Manager 本身会在实时地图上显示每架无人机及其遥测数据，并支持控制，无需 VPN，也无需任何设置。若要从操作员电脑上的地面控制软件飞行无人机：
 
-1. 前往 **Network**，如果组织 VPN 尚未启用，请按下 **Enable VPN Network**。
-2. 按下 **Connect a Device**，选择 **Ground Control Station (GCS)**，然后复制 **GCS Connection Command**。在已安装 Tailscale 的**地面控制站笔记本电脑**上的终端中运行该命令。请勿将其粘贴到 UAVcast-Pro 中。
-3. 笔记本电脑连接后，会出现在 **Ground Stations** 下。
-4. 在 **Stream Bindings** 下，按下 **Add Stream Binding**，并将每架无人机与应接收其数据的地面控制站关联起来。无人机必须在线，因为 Fleet Manager 会将目标地址推送给它。
-5. 每个绑定会在该地面控制站上获得自己的一组端口：第一架无人机使用默认端口，即 5600（视频）和 14550（遥测），之后的每架无人机将使用下一组可用端口。请使用每个绑定中显示的端口设置地面控制站软件。
+- **MavCraft：** 从 Fleet Manager 的 **Connect GCS** 页面复制无人机的 **Connect ID**，并粘贴到 MavCraft 中。操作员随后在无人机的 UAVcast-Pro 中，于 **Ground Control Stations → Direct link** 下批准该连接。无需 VPN，也无需端口转发。
+- **QGroundControl 或 Mission Planner：** 在 UAVcast-Pro 中设置无人机自己的 Tailscale 或 ZeroTier VPN，将笔记本电脑接入同一网络，并在无人机的 **Ground Control Stations** 页面中将其添加为目的地，同时设置其专用端口。
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Fleet Manager 网络页面，显示多个流绑定将若干无人机连接到同一地面控制站，并自动分配端口" caption="Network → Stream Bindings：每个绑定会显示其地面控制站以及视频和遥测端口。" />
-
-详细信息请参阅 [连接地面控制站](../fleet-manager/connect-gcs.mdx) 和 [流绑定](../fleet-manager/connect-gcs.mdx)。
-
-:::note 双路传输与音频
-每个绑定都会在地面控制站上获得自己的一组端口，视频端口之后预留了无人机第二个摄像头和音频的空间，因此多架无人机可以共用一个地面控制站。
-:::
+详细信息请参阅 [连接地面控制站](../fleet-manager/connect-gcs.mdx)。
 
 ## 7. 日常管理 {/* #7-day-to-day */}
 

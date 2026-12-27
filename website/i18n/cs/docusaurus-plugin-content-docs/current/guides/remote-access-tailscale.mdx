@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale je VPN založená na WireGuardu. Pokud ji váš tým už používá, je to nejrychlejší způsob, jak se přes 4G dostat k dronu. Dron i notebook se připojí do stejného tailnetu a budou spolu komunikovat na adresách `100.x.y.z`.
 
-Nemáte tailnet? VPN aplikace Fleet Manager, která je součástí vaší licence, dělá totéž bez účtu Tailscale. Viz [Lety mimo vizuální dohled přes 4G](./bvlos-4g.mdx) a [Zprovoznění flotily](./fleet-onboarding.mdx).
+Nemáte tailnet? UAVcast-Pro se může místo toho připojit k vaší vlastní síti ZeroTier. Viz [Dosah na dron přes 4G s VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Co potřebujete:** UAVcast-Pro s internetem na dronu (Wi-Fi nebo modem), účet Tailscale a klienta Tailscale na notebooku.
 
@@ -63,4 +63,3 @@ Pole **Relé** na stránce **Virtuální privátní síť** ukazuje, zda provoz 
 
 - Ping na dron nefunguje: [VPN je připojena, ale dron nedosáhne](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping funguje, ale telemetrie chybí: [Žádná telemetrie v pozemní stanici](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Pokud dron později spárujete s aplikací Fleet Manager a zvolíte **Nahradit stávající VPN sítí Fleet Manager**, opustí váš tailnet a připojí se do sítě organizace.

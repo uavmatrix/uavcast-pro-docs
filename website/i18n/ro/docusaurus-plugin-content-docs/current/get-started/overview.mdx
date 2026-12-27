@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager este panoul de control din cloud care merge împreună c
 ```
 
 - **Pe dronă**: UAVcast-Pro controlează portul serial al controlerului de zbor și trimite MAVLink către fiecare stație la sol pe care o adăugați. Serverul de cameră codifică H.264 și trimite RTP prin UDP către aceleași stații la sol. Nimic nu ascultă conexiuni de telemetrie care vin din exterior, decât dacă adăugați dvs. una.
-- **Între dronă și sol**: pe o rețea locală, adresa IP a stației la sol este suficientă. Prin 4G, drona nu are adresă publică, deci puneți ambele capete pe un VPN. [VPN-ul Fleet Manager](../uavcast-pro/connectivity/vpn.mdx), inclus în fiecare licență, face asta în locul dvs.; UAVcast-Pro se poate alătura și propriei rețele Tailscale sau ZeroTier.
+- **Între dronă și sol**: pe o rețea locală, adresa IP a stației la sol este suficientă. Prin 4G, drona nu are adresă publică, deci puneți ambele capete pe un [VPN](../uavcast-pro/connectivity/vpn.mdx) — propria rețea Tailscale sau ZeroTier.
 - **În cloud**: după asociere, drona păstrează o conexiune MQTT de ieșire, autentificată prin certificat, către Fleet Manager. Vezi [Asocierea unei drone cu Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## Ce puteți face cu el {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager este panoul de control din cloud care merge împreună c
 | Video | Camere CSI și USB pentru Raspberry Pi, două camere cu comutare RC sau dual stream, audio, pipeline-uri GStreamer personalizate | [Cameră și video](../uavcast-pro/camera/index.mdx) |
 | Înregistrare | Înregistrează video-ul și telemetria fiecărui zbor pe dronă, cu un player pentru analiza zborului | [Înregistrări](../uavcast-pro/camera/recordings.mdx) |
 | Harta zborului | Hartă live, HUD de cockpit, armare și dezarmare, RTL și loiter, planificator de misiuni, inspector MAVLink, analiza jurnalelor | [Harta zborului](../uavcast-pro/flight-map/index.mdx) |
-| Conectivitate | Modemuri 4G/LTE cu APN automat, VPN-ul Fleet Manager sau propria rețea Tailscale ori ZeroTier, DNS dinamic, prioritate Wi-Fi sau modem | [Conectivitate](/uavcast-pro/connectivity/) |
+| Conectivitate | Modemuri 4G/LTE cu APN automat, propriul VPN Tailscale sau ZeroTier, DNS dinamic, prioritate Wi-Fi sau modem | [Conectivitate](/uavcast-pro/connectivity/) |
 | RTK | Client NTRIP care trimite corecțiile RTCM3 către controlerul de zbor | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Date personalizate | Aduce senzori și scripturi în MAVLink și le reprezintă grafic | [Injectori](../uavcast-pro/flight-controller/injectors.mdx), [Fluxuri de date](../uavcast-pro/data-streams.mdx) |
 

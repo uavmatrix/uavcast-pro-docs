@@ -1,7 +1,7 @@
 ---
 title: "Mga role at pahintulot sa Fleet Manager (Owner, Admin, Viewer)"
 sidebar_label: "Mga role at pahintulot"
-description: "Ang eksaktong matrix ng pahintulot para sa mga role ng Owner, Admin at Viewer sa Fleet Manager: pag-pair, mga command sa lipad, terminal, misyon, VPN at team."
+description: "Ang eksaktong matrix ng pahintulot para sa mga role ng Owner, Admin at Viewer sa Fleet Manager: pag-pair, mga command sa lipad, terminal, misyon at team."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ May tatlong role ang Fleet Manager, itinatakda bawat organisasyon. Puwedeng Admi
 | Role | Sa madaling sabi |
 |---|---|
 | **Owner** | Lahat ng kayang gawin ng Admin, at dagdag pa ang pagbura ng organisasyon at paglipat ng pagmamay-ari. Iisa lang bawat organisasyon: ang taong gumawa nito, o ang taong nilipatan ng pagmamay-ari. |
-| **Admin** | Namamahala sa fleet: nagpa-pair at nag-aalis ng drone, nagpapadala ng command, nagbubukas ng terminal, nagpaplano at nag-a-upload ng misyon, namamahala sa VPN at mga stream binding, at namamahala sa team. |
-| **Viewer** | Read-only. Nakikita ang dashboard, fleet, live na mapa, history ng lipad, misyon, network at team, pero hindi makapagbago o makapag-utos ng kahit ano. |
+| **Admin** | Namamahala sa fleet: nagpa-pair at nag-aalis ng drone, nagpapadala ng command, nagbubukas ng terminal, nagpaplano at nag-a-upload ng misyon, at namamahala sa team. |
+| **Viewer** | Read-only. Nakikita ang dashboard, fleet, live na mapa, history ng lipad, misyon, ground station at team, pero hindi makapagbago o makapag-utos ng kahit ano. |
 
 Ang mga bagong miyembro ay iniimbitahan bilang Admin o Viewer. Nalilipat lang ang role ng Owner sa pamamagitan ng [Ilipat ang pagmamay-ari](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ Galing ang matrix sa mga patakaran sa pahintulot na ipinapatupad ng Fleet Manage
 | Tingnan ang mga naka-save na misyon | ✓ | ✓ | ✓ |
 | Gumawa, mag-edit at magbura ng misyon | ✓ | ✓ | – |
 | **I-upload sa drone** | ✓ | ✓ | – |
-| **Network at VPN** | | | |
-| Tingnan ang pahina ng Network, mga device at stream binding | ✓ | ✓ | ✓ |
-| Tingnan ang VPN auth key at ang **Command ng koneksyon ng GCS** | ✓ | ✓ | – |
-| I-enable ang VPN, gumawa ng auth key, **I-push sa drone** | ✓ | ✓ | – |
-| Palitan ang pangalan, palitan ang uri, o alisin ang mga VPN device | ✓ | ✓ | – |
-| Magdagdag, mag-pause o mag-alis ng stream binding | ✓ | ✓ | – |
-| Burahin ang VPN network | ✓ | ✓ | – |
 | **Team** | | | |
 | Tingnan ang mga miyembro at role | ✓ | ✓ | ✓ |
 | Mag-imbita ng miyembro (bilang Admin o Viewer) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Puwedeng mag-imbita ng bagong Admin ang Admin, ibaba sa Viewer ang ibang Admin, 
 :::
 
 :::info Ang nakikita ng Viewer
-Parehong mga pahina ang nakikita ng Viewer, pero walang mga kontrol. Ipinapakita ng control panel ng UAV sa Viewer ang live na status at mga log, pero walang button ng flight mode, misyon o arm at walang tab na Terminal. Sa **Network**, hindi nakikita ng Viewer ang VPN auth key: *Mga Owner at Admin lang ang nakakakita ng VPN auth key.* Sinusuri din ng Fleet Manager ang bawat command sa server, kaya hindi makapagpapadala ng command ang Viewer sa ibang paraan.
+Parehong mga pahina ang nakikita ng Viewer, pero walang mga kontrol. Ipinapakita ng control panel ng UAV sa Viewer ang live na status at mga log, pero walang button ng flight mode, misyon o arm at walang tab na Terminal. Sinusuri din ng Fleet Manager ang bawat command sa server, kaya hindi makapagpapadala ng command ang Viewer sa ibang paraan.
 :::
 
 ## Pagpili ng role para sa business na fleet {#choosing-roles-for-a-business-fleet}

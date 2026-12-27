@@ -24,7 +24,7 @@ sidebar_label: "フリート管理のペアリング"
 2. 「**Fleet Manager に接続**」を選択します。機体が Fleet Manager にコードを要求し、「**ペアリングコード**」と「**有効期限**」のカウントダウンを表示します。その後、*Manager がペアリングを確認するのを待っています...* と表示されます。
 3. 別のタブで [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) にサインインし、「**フリート → デバイスをペアリング**」を開きます。
 4. 機体に表示されたコードを入力し、デバイスの詳細（ホスト名、アーキテクチャ、UAVcast-Pro のバージョン）が、手元の機体と一致することを確認します。
-5. Fleet Manager で手順を完了します（VPN の選択と名前の設定）。
+5. Fleet Manager で手順を完了して、確定します。
 6. 機体の画面に戻ると、ページが「**Fleet 接続**」に切り替わり、ステータスが「**接続済み**」になります。
 
 </Steps>
@@ -35,7 +35,7 @@ sidebar_label: "フリート管理のペアリング"
 入力する前に期限が切れた場合は、「**Fleet Manager に接続**」をもう一度選ぶと、新しいコードが表示されます。
 :::
 
-Fleet Manager 側（組織、VPN、機体がフリートに入った後の操作を含む）は、[Fleet Manager に最初のドローンを追加する](../fleet-manager/pair-uav.mdx)で説明しています。
+Fleet Manager 側（組織と、機体がフリートに入った後の操作を含む）は、[Fleet Manager に最初のドローンを追加する](../fleet-manager/pair-uav.mdx)で説明しています。
 
 ## ペアリング後 {#after-pairing}
 
@@ -49,9 +49,9 @@ Fleet Manager 側（組織、VPN、機体がフリートに入った後の操作
 | 「**Manager の URL**」 | 機体がペアリングされている Fleet Manager のインスタンスです。 |
 | 「**最後の接続**」 | 機体が最後に Fleet Manager に接続した時刻です。 |
 
-Fleet Manager が機体から受け取るのは、ライブのテレメトリ（位置、バッテリー、GPS、飛行状態）、UAVcast-Pro のシステムステータス、そしてサービスのリモート操作です。Fleet Manager がストリームバインディングを通じて作成した地上局の送信先は、クラウドのアイコン付きで[グラウンドステーション](./ground-stations/index.mdx)に表示されます。
+Fleet Manager が機体から受け取るのは、ライブのテレメトリ（位置、バッテリー、GPS、飛行状態）、UAVcast-Pro のシステムステータス、そしてサービスのリモート操作です。これらはすべて、VPN を使わず、機体自身の暗号化された接続を通じて Fleet Manager に届きます。
 
-後から機体を組織の VPN に参加させるには、[仮想プライベートネットワーク](./connectivity/vpn.mdx)の「**Fleet Manager**」タブを使います。
+ペアリング済みのドローンを、MavCraft、QGroundControl、Mission Planner などの地上局から飛ばすには、[Fleet Manager に地上局を接続する](../fleet-manager/connect-gcs.mdx)を参照してください。
 
 ## ペアリングを解除する {#unpair}
 

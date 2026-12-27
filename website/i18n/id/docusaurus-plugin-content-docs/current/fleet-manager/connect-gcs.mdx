@@ -1,93 +1,58 @@
 ---
-title: "Hubungkan stasiun darat ke VPN Fleet Manager"
+title: "Hubungkan stasiun darat ke Fleet Manager"
 sidebar_label: "Hubungkan stasiun darat"
-description: "Gabungkan laptop QGroundControl atau Mission Planner ke VPN organisasi Anda dengan satu perintah Tailscale, lalu mulai terima video dan telemetri drone."
+description: "Setelah pemasangan, Fleet Manager menampilkan drone Anda tanpa VPN dan tanpa pengaturan apa pun. Terbangkan dari MavCraft lewat tautan langsung drone, atau dari QGroundControl atau Mission Planner lewat VPN milik drone."
 sidebar_position: 4
 ---
 
 # Hubungkan stasiun darat
 
-Stasiun darat (GCS) adalah laptop atau PC tempat pilot menjalankan QGroundControl, Mission Planner, atau perangkat lunak serupa. Agar bisa menerima video dan telemetri drone lewat Fleet Manager, stasiun darat bergabung ke VPN pribadi organisasi Anda. Setelah itu, Anda memutuskan drone mana yang di-stream ke stasiun darat tersebut lewat [binding stream](./connect-gcs.mdx).
+Setelah drone [dipasangkan](./pair-uav.mdx), Fleet Manager sudah menampilkannya di peta langsung, mengalirkan telemetrinya, dan memungkinkan Anda mengendalikannya, tanpa VPN dan tanpa pengaturan apa pun. Koneksi itu berjalan lewat tautan terenkripsi milik drone, jadi bagi sebagian besar tim **tidak ada lagi yang perlu dilakukan di sini**: Fleet Manager adalah stasiun darat Anda, di browser.
 
-Proses ini memakan waktu sekitar lima menit untuk setiap stasiun darat.
+Anda hanya memerlukan sisa halaman ini jika ingin juga menerbangkan drone dari perangkat lunak kontrol darat terpisah di komputer Anda sendiri.
 
-## Sebelum memulai {#before-you-begin}
-
-- **Peran Pemilik atau Admin.** Pengamat dapat melihat halaman **Jaringan**, tetapi tidak dapat melihat kunci autentikasi atau perintah koneksi, dan tidak dapat mengaktifkan VPN atau mengonfigurasi perangkat. Mereka melihat *Minta Pemilik atau Admin organisasi ini untuk menghubungkan perangkat baru ke VPN.*
-- **VPN diaktifkan** untuk organisasi. Jika **Jaringan** menampilkan **Aktifkan jaringan VPN**, pilih tombol itu dulu. Lihat [Jaringan dan VPN](./connect-gcs.mdx).
-- **Hak admin di komputer stasiun darat** untuk memasang Tailscale dan menjalankan satu perintah.
-- Minimal satu drone sudah [dipasangkan](./pair-uav.mdx) dan bergabung ke VPN.
-
-:::note Fleet Manager menjalankan server VPN sendiri
-Jaringan organisasi memakai klien Tailscale, tetapi server kontrolnya milik Fleet Manager sendiri, bukan akun tailscale.com. Anda tidak perlu mendaftar ke Tailscale. Jika komputer sudah berada di jaringan Tailscale lain, perintah di bawah akan memindahkannya ke jaringan organisasi Anda.
+:::note VPN Fleet Manager sudah dihentikan
+Fleet Manager tidak lagi menjalankan VPN pribadi untuk organisasi Anda. Drone terhubung ke Fleet Manager lewat koneksi terenkripsinya sendiri, dan stasiun darat terhubung baik lewat tautan langsung drone maupun lewat VPN milik drone, seperti di bawah. Jaringan Tailscale atau ZeroTier milik drone, yang diatur di UAVcast-Pro, tetap berfungsi.
 :::
 
-## Gabungkan stasiun darat ke VPN {#join-the-ground-station-to-the-vpn}
+## Terbang dari MavCraft {#fly-from-mavcraft}
+
+[MavCraft](../mavcraft/index.mdx) adalah aplikasi kontrol darat UAVmatrix untuk Windows, macOS, dan Linux. Aplikasi ini terhubung langsung ke drone lewat **tautan langsung** (direct link) drone: tanpa VPN, tanpa port forwarding, dan tidak ada yang perlu dibuka di router Anda.
 
 <Steps>
 
-1. **Pasang Tailscale** di stasiun darat dari [tailscale.com/download](https://tailscale.com/download) (Windows, macOS, atau Linux).
+1. **Salin Connect ID drone.**
+   Di Fleet Manager, buka **Connect GCS** di bilah samping. Setiap drone Anda menampilkan **Connect ID**, kode yang mengidentifikasi tautan langsungnya. Salin Connect ID drone yang ingin Anda terbangkan.
 
-2. **Salin perintah koneksi.**
-   Di Fleet Manager, buka **Jaringan**, tetap di tab **Perangkat**, lalu cari **Hubungkan perangkat**. Di bawah **Perintah koneksi GCS**, salin perintahnya. Bentuknya seperti ini:
+2. **Tambahkan koneksi di MavCraft.**
+   Di MavCraft, tambahkan koneksi dan tempel Connect ID. (Membuka kartu **Open in MavCraft** pada drone di Fleet Manager akan mengisi Connect ID untuk Anda.)
 
-   ```bash title="Perintah koneksi GCS"
-   tailscale up --authkey=<your-org-key> --login-server=https://vpn-connect.uavmatrix.com
-   ```
-
-   <Screenshot id="fleet-manager/network--connect-device" alt="Kartu Hubungkan perangkat dengan peringatan Khusus komputer GCS dan perintah tailscale up" caption="Jaringan → Perangkat → Hubungkan perangkat, dengan peringatan Khusus komputer GCS dan tombol salin di samping perintah (kunci autentikasi disamarkan)." />
-
-   :::danger Hanya untuk stasiun darat
-   Jangan tempel perintah ini ke UAVcast-Pro atau jalankan di drone. Drone bergabung ke VPN saat pemasangan, atau lewat **Kirim ke drone** di halaman yang sama.
-   :::
-
-3. **Jalankan perintah sebagai administrator.**
-   - Windows: buka **Terminal** atau **PowerShell**, pilih **Run as administrator**, lalu tempel perintahnya.
-   - macOS dan Linux: tempel di terminal, dengan awalan `sudo`.
-
-   Saat perintah selesai tanpa galat, komputer sudah berada di jaringan. `tailscale status` menampilkan drone dan perangkat lain yang bisa dilihatnya.
-
-4. **Cari komputer di Perangkat terhubung.**
-   Kembali ke Fleet Manager, komputer muncul di **Perangkat terhubung** dengan nama host dan alamat `100.x.y.z`. Pilih **Sinkronkan** jika belum muncul dalam beberapa detik. Perangkat baru bertipe **Tidak diketahui**, dan banner menyebutkan berapa perangkat yang perlu dikonfigurasi.
-
-5. **Tandai sebagai stasiun darat.**
-   Di kolom **Jenis**, pilih **Konfigurasi**. Pilih **Stasiun kendali darat (GCS)**, pilih **Lanjutkan**, lalu **Selesaikan penyiapan**.
-
-   <Screenshot id="fleet-manager/network--setup-wizard" alt="Dialog penyiapan perangkat yang menanyakan Ini perangkat jenis apa, dengan Stasiun kendali darat dipilih" caption="Dialog Konfigurasi: Ini perangkat jenis apa? dengan Stasiun kendali darat (GCS) dipilih untuk laptop bernama ops-laptop-03." />
+3. **Setujui stasiun darat di drone.**
+   Buka UAVcast-Pro, masuk ke **Ground Control Stations**, lalu di bawah **Direct link** pilih **Allow** untuk stasiun darat yang menunggu. Konfirmasi kode 6 digit yang ditampilkan MavCraft.
 
 </Steps>
 
-Komputer sekarang memiliki lencana **GCS** dan muncul di daftar **Stasiun darat** saat Anda menambahkan binding stream.
+MavCraft kini menerima video dan telemetri drone lewat tautan langsung. Setiap stasiun darat disetujui per drone, sehingga satu orang tidak pernah bisa menjangkau drone milik operator lain.
 
-:::tip Beri nama stasiun darat sesuai orang atau posisinya
-Gunakan **Ganti nama** di menu aksi perangkat (tombol **⋯**) untuk memberi nama seperti "Laptop lapangan – Tim Utara". Daftar binding jauh lebih mudah dibaca di armada yang besar.
-:::
+## Terbang dari QGroundControl atau Mission Planner {#fly-from-qgroundcontrol-or-mission-planner}
 
-## Mulai menerima drone {#start-receiving-a-drone}
+QGroundControl dan Mission Planner menjangkau drone lewat jaringan privat, bukan tautan langsung. Fleet Manager tidak lagi menyediakan jaringan itu, jadi gunakan **VPN milik drone** sendiri:
 
 <Steps>
 
-1. Buka **Jaringan → Binding stream**, lalu pilih **Tambah binding**.
-2. Pilih **Drone** dan **Stasiun darat**, lalu pilih **Buat binding**. Drone harus dalam keadaan daring.
-3. Baca port di kolom **Port**, misalnya `5600 / 14550`.
-4. Di perangkat lunak stasiun kontrol Anda, dengarkan port tersebut:
-   - **QGroundControl:** telemetri di UDP 14550 terhubung otomatis. Untuk video, buka **Application Settings → Video** (di bawah **General** pada versi lama), atur **Source** ke **UDP h.264 Video Stream**, lalu atur port UDP ke port video binding (**UDP URL** `0.0.0.0:<port>` pada versi terbaru). Untuk drone tambahan, tambahkan link UDP di port telemetri tiap binding di **Application Settings → Comm Links**.
+1. **Aktifkan VPN di UAVcast-Pro.**
+   Di drone, buka UAVcast-Pro dan aktifkan **Tailscale** atau **ZeroTier** di pengaturan VPN. Lihat [Jangkau drone lewat 4G dengan VPN](../uavcast-pro/connectivity/vpn.mdx).
+
+2. **Hubungkan stasiun darat ke jaringan yang sama.**
+   Gabungkan laptop yang menjalankan QGroundControl atau Mission Planner ke tailnet Tailscale atau jaringan ZeroTier yang sama, sehingga laptop memiliki alamat privat yang sama dengan drone.
+
+3. **Kirim stream ke laptop.**
+   Di UAVcast-Pro, buka **Ground Control Stations** dan tambahkan alamat VPN laptop sebagai tujuan, beserta port telemetri dan video-nya. Lihat [Kirim telemetri dan video ke stasiun darat Anda](../uavcast-pro/ground-stations/index.mdx).
+
+4. **Hubungkan perangkat lunak kontrol darat.**
+   - **QGroundControl:** telemetri di UDP 14550 terhubung otomatis. Untuk video, buka **Application Settings → Video**, atur **Source** ke **UDP h.264 Video Stream**, lalu atur port UDP ke port yang Anda atur di UAVcast-Pro.
    - **Mission Planner:** pilih **UDP** di daftar koneksi, pilih **Connect**, lalu masukkan port telemetri.
 
 </Steps>
 
-Penjelasan lebih lengkap, termasuk banyak drone di satu stasiun darat: [Binding stream](./connect-gcs.mdx) dan [Stream ke beberapa stasiun darat](../guides/multiple-ground-stations.mdx).
-
-## Kunci autentikasi {#the-auth-key}
-
-Perintah berisi kunci yang dapat dipakai ulang untuk jaringan organisasi Anda. Kunci berlaku 90 hari dan bisa dipakai di stasiun darat berapa pun. Pemilik dan Admin dapat memilih tombol segarkan di **Hubungkan perangkat** untuk membuat kunci baru. Stasiun darat yang sudah bergabung tetap terhubung. Jika kartu menampilkan **Tidak ada kunci autentikasi yang valid. Buat kunci baru untuk menghubungkan perangkat.**, kunci sudah kedaluwarsa. Buat yang baru.
-
-## Hapus stasiun darat {#remove-a-ground-station}
-
-Di **Jaringan → Perangkat**, buka menu aksi perangkat dan pilih **Hapus perangkat**. Tindakan ini menghapusnya dari VPN dan menghapus binding stream-nya. Untuk menghubungkannya lagi nanti, jalankan lagi perintah koneksi.
-
-## Pemecahan masalah {#troubleshooting}
-
-- **Perintah gagal atau waktu habis:** periksa apakah komputer bisa menjangkau `https://vpn-connect.uavmatrix.com` dan kuncinya belum kedaluwarsa.
-- **Stasiun darat terhubung, tetapi tidak ada telemetri atau video:** periksa apakah ada binding, apakah **Video** dan **Telemetry** dalam keadaan aktif, dan apakah perangkat lunak stasiun darat mendengarkan port binding. Firewall Windows sering memblokir UDP masuk untuk aplikasi baru. Lihat [Tidak ada telemetri di stasiun darat](../troubleshooting/no-telemetry-in-gcs.mdx) dan [Tidak ada video di stasiun darat](../troubleshooting/no-video-in-gcs.mdx).
-- **Tidak bisa menjangkau drone lewat VPN:** lihat [VPN terhubung tetapi tidak bisa menjangkau drone](../troubleshooting/vpn-cant-reach-drone.mdx).
+Untuk beberapa drone ke satu laptop, dan tata letak port-nya, lihat [Stream ke beberapa stasiun darat](../guides/multiple-ground-stations.mdx).

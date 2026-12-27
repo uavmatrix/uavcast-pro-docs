@@ -1,7 +1,7 @@
 ---
 title: "VPN terhubung, tetapi tidak bisa menjangkau drone"
 sidebar_label: "VPN tidak bisa menjangkau drone"
-description: "VPN Fleet Manager, Tailscale, atau ZeroTier menampilkan terhubung, tetapi Anda tidak bisa ping drone? Periksa otorisasi, jaringan atau tailnet, internet, dan IP GCS."
+description: "Tailscale atau ZeroTier menampilkan terhubung, tetapi Anda tidak bisa ping drone? Periksa otorisasi, jaringan atau tailnet, internet, dan IP GCS."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Drone dan laptop Anda sama-sama menyatakan berada di VPN, tetapi `ping` ke alama
 
 </Steps>
 
-Pada jaringan ZeroTier privat, setiap perangkat yang bergabung (drone, laptop, tablet) harus diotorisasi sekali di controller sebelum mendapat alamat. (Jaringan UAVnet juga bersifat privat; UAVnet sedang dihentikan, jadi pindahlah ke VPN Fleet Manager.)
+Pada jaringan ZeroTier privat, setiap perangkat yang bergabung (drone, laptop, tablet) harus diotorisasi sekali di controller sebelum mendapat alamat. (Jaringan UAVnet juga bersifat privat; UAVnet sedang dihentikan, jadi pindahlah ke jaringan Tailscale atau ZeroTier Anda sendiri.)
 
 **Tailscale:** drone menampilkan **Terhubung** dengan **Alamat IPv4** (100.x.y.z) saat sudah bergabung. Jika tertulis **Tidak terhubung**, gunakan **Login web → Buat URL login**, atau tab **Kunci autentikasi** dengan kunci dari konsol admin Tailscale Anda.
 
@@ -40,10 +40,8 @@ Kedua ujung harus berada di jaringan ZeroTier yang sama atau di tailnet yang sam
 
 - **ZeroTier**: di laptop, bergabung ke ID jaringan yang sama dan otorisasi laptop di controller Anda juga. Di Windows, periksa ikon ZeroTier di tray; di Linux jalankan `sudo zerotier-cli listnetworks`. Statusnya harus `OK`.
 - **Tailscale**: klien Tailscale hanya berada di satu tailnet dalam satu waktu. Di laptop, jalankan `tailscale status`. Drone harus ada di daftar. Jika tidak, laptop login ke akun atau tailnet lain.
-- **VPN Fleet Manager**: jika drone dipasangkan dengan Fleet Manager dan VPN, drone berada di jaringan organisasi Anda, bukan Tailscale pribadi Anda. Hubungkan laptop dengan perintah yang diberikan Fleet Manager di bawah **Jaringan** (`tailscale up --login-server=… --authkey=…`), dan jalankan **di laptop, jangan pernah di drone**. Lihat [Hubungkan stasiun darat](../fleet-manager/connect-gcs.mdx).
-
-:::warning Pemasangan bisa menggantikan VPN drone
-Saat Anda memasangkan drone di Fleet Manager dengan **Ganti VPN yang ada dengan jaringan Fleet Manager**, drone meninggalkan jaringan Tailscale-nya dan bergabung ke jaringan organisasi. Laptop di tailnet lama tidak lagi bisa menjangkau drone.
+:::note Menerbangkan drone yang sudah dipasangkan dari stasiun darat?
+Fleet Manager tidak lagi menjalankan VPN sendiri. Untuk menjangkau drone yang sudah dipasangkan dari MavCraft, QGroundControl, atau Mission Planner, lihat [Hubungkan stasiun darat ke Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Cek 3: Kunci Tailscale yang kedaluwarsa {/* #check-3 */}
@@ -66,4 +64,4 @@ Jika `ping <drone-vpn-ip>` berhasil:
 
 [Unduh log](./collect-logs.mdx) dengan **Manajer VPN** dipilih, lalu kirim ke **support@uavmatrix.com**, beserta output dari `zerotier-cli listnetworks` atau `tailscale status` dari drone dan laptop.
 
-Terkait: [Pengaturan VPN](../uavcast-pro/connectivity/vpn.mdx) · [Jaringan Fleet Manager](../fleet-manager/connect-gcs.mdx)
+Terkait: [Pengaturan VPN](../uavcast-pro/connectivity/vpn.mdx) · [Hubungkan stasiun darat ke Fleet Manager](../fleet-manager/connect-gcs.mdx)

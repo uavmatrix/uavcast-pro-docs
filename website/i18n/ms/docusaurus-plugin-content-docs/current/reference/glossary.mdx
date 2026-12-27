@@ -21,7 +21,7 @@ Perisian tegar autopilot sumber terbuka untuk multikopter, pesawat, VTOL, rover 
 
 ### Kunci pengesahan {#auth-key}
 
-Kunci Tailscale yang log masuk peranti ke dalam tailnet tanpa pelayar. Fleet Manager menggunakan kunci pengesahan untuk meletakkan stesen darat pada VPN organisasi.
+Kunci Tailscale yang log masuk peranti ke dalam tailnet tanpa pelayar. UAVcast-Pro boleh menggunakannya untuk menyertai dron anda ke rangkaian Tailscale anda.
 
 ### Kadar bit {#bitrate}
 
@@ -119,10 +119,6 @@ Protokol pengangkutan yang digunakan UAVcast-Pro untuk video dan telemetri: pant
 
 Parameter ArduPilot yang menetapkan protokol yang digunakan oleh port bersiri (2 = MAVLink2) dan kelajuannya.
 
-### Pengikatan strim {#stream-binding}
-
-Dalam Fleet Manager, satu pautan yang menghantar video dan telemetri satu drone ke satu stesen darat pada port tersendiri.
-
 ### sysid / compid {#sysid--compid}
 
 ID sistem MAVLink (kenderaan yang mana) dan ID komponen (bahagian yang mana satu daripadanya). Pengawal penerbangan biasanya ialah sysid 1, compid 1.
@@ -133,11 +129,11 @@ Rangkaian Tailscale peribadi.
 
 ### Tailscale {#tailscale}
 
-VPN berasaskan WireGuard. UAVcast-Pro boleh menyertai tailnet anda, atau rangkaian organisasi Fleet Manager.
+VPN berasaskan WireGuard. UAVcast-Pro boleh menyertai tailnet anda.
 
 ### UAVnet {#uavnet}
 
-Pengawal rangkaian ZeroTier yang dihoskan oleh UAVmatrix di uavnet.uavmatrix.com. Ia sedang dihentikan dan digantikan oleh VPN Fleet Manager; pengguna sedia ada patut berpindah ke Fleet Manager.
+Pengawal rangkaian ZeroTier yang dihoskan oleh UAVmatrix di uavnet.uavmatrix.com. Ia sedang dihentikan; pindah ke rangkaian Tailscale atau ZeroTier anda sendiri.
 
 ### VRS (stesen rujukan maya) {#vrs-virtual-reference-station}
 

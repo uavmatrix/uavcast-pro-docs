@@ -25,7 +25,7 @@ sidebar_label: "نظرة عامة"
 ```
 
 - **على الدرون**: يتولى UAVcast-Pro المنفذ التسلسلي لوحدة التحكم في الطيران، ويعيد توجيه MAVLink إلى كل محطة تحكم أرضية تضيفها. يشفّر خادم الكاميرا الفيديو بصيغة H.264 ويرسله عبر RTP وUDP إلى المحطات الأرضية نفسها. لا يستقبل النظام أي اتصال قياس وارد إلا إذا أضفته بنفسك.
-- **بين الدرون والأرض**: على شبكة محلية يكفي عنوان IP الخاص بالمحطة الأرضية. عبر 4G لا يملك الدرون عنوانًا عامًا، لذا تضع الطرفين على شبكة VPN. تقوم بذلك لك [شبكة VPN الخاصة بـ Fleet Manager](../uavcast-pro/connectivity/vpn.mdx) المُدرجة مع كل ترخيص؛ ويستطيع UAVcast-Pro أيضًا الانضمام إلى شبكة Tailscale أو ZeroTier الخاصة بك.
+- **بين الدرون والأرض**: على شبكة محلية يكفي عنوان IP الخاص بالمحطة الأرضية. عبر 4G لا يملك الدرون عنوانًا عامًا، لذا تضع الطرفين على [شبكة VPN](../uavcast-pro/connectivity/vpn.mdx)، أي شبكة Tailscale أو ZeroTier الخاصة بك.
 - **في السحابة**: عند الإقران، يحافظ الدرون على اتصال MQTT صادر إلى Fleet Manager موثّق بشهادة. راجع [إقران درون مع Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## ماذا يمكنك أن تفعل به {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ sidebar_label: "نظرة عامة"
 | الفيديو | كاميرات Raspberry Pi من نوع CSI وUSB، وكاميرتان مع التبديل عبر RC أو البث المزدوج، والصوت، وخطوط GStreamer مخصصة | [الكاميرا والفيديو](../uavcast-pro/camera/index.mdx) |
 | التسجيل | يسجّل فيديو كل رحلة وقياسها عن بُعد على الدرون، مع مشغّل لمراجعة الرحلة | [التسجيلات](../uavcast-pro/camera/recordings.mdx) |
 | خريطة الطيران | خريطة مباشرة، وHUD لقمرة القيادة، والتسليح وإلغاء التسليح، وRTL والانتظار في المكان، ومخطط المهام، ومفتش MAVLink، وتحليل السجلات | [خريطة الطيران](../uavcast-pro/flight-map/index.mdx) |
-| الاتصال | مودمات 4G/LTE مع نقطة الوصول (APN) تلقائيًا، وشبكة VPN الخاصة بـ Fleet Manager أو شبكة Tailscale أو ZeroTier الخاصة بك، وDNS الديناميكي، وأولوية Wi-Fi مقابل المودم | [الاتصال](/uavcast-pro/connectivity/) |
+| الاتصال | مودمات 4G/LTE مع نقطة الوصول (APN) تلقائيًا، وVPN الخاص بك (Tailscale أو ZeroTier)، وDNS الديناميكي، وأولوية Wi-Fi مقابل المودم | [الاتصال](/uavcast-pro/connectivity/) |
 | RTK | عميل NTRIP يرسل تصحيحات RTCM3 إلى وحدة التحكم في الطيران | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | بيانات مخصصة | ربط أجهزة الاستشعار والسكريبتات بـ MAVLink ورسمها بيانيًا | [الحاقنات](../uavcast-pro/flight-controller/injectors.mdx)، [تدفقات البيانات](../uavcast-pro/data-streams.mdx) |
 

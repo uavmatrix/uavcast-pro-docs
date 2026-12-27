@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale è una VPN basata su WireGuard. Se il tuo team la usa già, è il modo più rapido per raggiungere un drone via 4G: il drone e il tuo laptop entrano nello stesso tailnet e comunicano tra loro sui loro indirizzi `100.x.y.z`.
 
-Non hai un tailnet? La VPN di Fleet Manager, inclusa nella tua licenza, fa lo stesso senza un account Tailscale: vedi [Vola oltre la portata visiva su 4G](./bvlos-4g.mdx) e [Integra una flotta](./fleet-onboarding.mdx).
+Non usi un tailnet? UAVcast-Pro può entrare nella tua rete ZeroTier: vedi [Raggiungi il drone su 4G con una VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Ti serve:** UAVcast-Pro con internet sul drone (Wi-Fi o modem), un account Tailscale e il client Tailscale sul tuo laptop.
 
@@ -63,4 +63,3 @@ Il campo **Relay** nella pagina **Rete Privata Virtuale** indica se il traffico 
 
 - Non riesci a fare ping al drone: [VPN connessa ma non raggiungi il drone](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Il ping funziona, ma non c'è telemetria: [Nessuna telemetria nella stazione di terra](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Se il drone viene in seguito accoppiato con Fleet Manager e scegli **Replace existing VPN with Fleet Manager network**, esce dal tuo tailnet ed entra nella rete dell'organizzazione.

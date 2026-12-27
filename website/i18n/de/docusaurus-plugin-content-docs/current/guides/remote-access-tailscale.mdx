@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale ist ein VPN auf Basis von WireGuard. Nutzt Ihr Team es schon, ist es der schnellste Weg, über 4G auf eine Drohne zuzugreifen: Drohne und Laptop treten demselben Tailnet bei und sprechen über ihre `100.x.y.z`-Adressen miteinander.
 
-Sie haben kein Tailnet? Das VPN von Fleet Manager, das in Ihrer Lizenz enthalten ist, leistet dasselbe ohne Tailscale-Konto: siehe [Außerhalb der Sichtweite über 4G fliegen](./bvlos-4g.mdx) und [Flotte einrichten](./fleet-onboarding.mdx).
+Sie betreiben kein Tailnet? UAVcast-Pro kann stattdessen Ihrem eigenen ZeroTier-Netz beitreten: siehe [Über 4G mit VPN auf Ihre Drohne zugreifen](../uavcast-pro/connectivity/vpn.mdx).
 
 **Sie brauchen:** UAVcast-Pro mit Internetzugang auf der Drohne (WLAN oder Modem), ein Tailscale-Konto und den Tailscale-Client auf Ihrem Laptop.
 
@@ -26,7 +26,7 @@ Sie haben kein Tailnet? Das VPN von Fleet Manager, das in Ihrer Lizenz enthalten
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Seite Virtuelles privates Netzwerk mit VPN aktivieren auf Ja, Dienste auf Tailscale, den Reitern Fleet Manager, Web-Anmeldung und Auth Key sowie VPN-Informationen mit Nicht verbunden" caption="Virtuelles privates Netzwerk mit Dienste auf Tailscale, bevor sich die Drohne angemeldet hat (Nicht verbunden). Nach der Anmeldung zeigen die VPN-Informationen die Verbindungsdetails." />
+<Screenshot id="uavcast-pro/private-network" alt="Seite Virtuelles privates Netzwerk mit VPN aktivieren auf Ja, Dienste auf Tailscale, den Reitern Web-Anmeldung und Auth Key sowie VPN-Informationen mit Nicht verbunden" caption="Virtuelles privates Netzwerk mit Dienste auf Tailscale, bevor sich die Drohne angemeldet hat (Nicht verbunden). Nach der Anmeldung zeigen die VPN-Informationen die Verbindungsdetails." />
 
 :::tip Schlüsselablauf für Drohnen abschalten
 Tailscale-Gerätschlüssel laufen ab. Eine Drohne mit abgelaufenem Schlüssel fällt aus dem Tailnet, bis jemand sie erneut anmeldet. Das Feld **Läuft ab** zeigt, wann es so weit ist. Schalten Sie in der Tailscale-Admin-Konsole den Schlüsselablauf für alle Drohnen ab, die Sie einsetzen.
@@ -63,4 +63,3 @@ Das Feld **Relais** auf der Seite **Virtuelles privates Netzwerk** zeigt, ob der
 
 - Die Drohne lässt sich nicht pingen: [VPN verbunden, aber Drohne nicht erreichbar](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping funktioniert, keine Telemetrie: [Keine Telemetrie in der Bodenstation](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Wird die Drohne später mit Fleet Manager gekoppelt und wählen Sie **Bestehendes VPN durch das Fleet Manager Netzwerk ersetzen**, verlässt sie Ihr Tailnet und tritt dem Netzwerk der Organisation bei.

@@ -111,20 +111,19 @@ Sie haben jetzt Telemetrie und Video im lokalen Netz. In der Zeile **Bodenstatio
 
 ## 6. Über 4G/LTE fliegen {#6-fly-over-4glte}
 
-Über ein Mobilfunknetz hat die Drohne keine Adresse, die Ihr Laptop erreichen kann. Deshalb treten beide demselben VPN bei. Das Fleet-Manager-VPN ist in Ihrer Lizenz enthalten.
+Über ein Mobilfunknetz hat die Drohne keine Adresse, die Ihr Laptop erreichen kann. Deshalb treten Drohne und Laptop demselben VPN bei – Ihrem eigenen Tailscale- oder ZeroTier-Netz.
 
 <Steps>
 
 1. Schließen Sie das Modem an. Stellen Sie unter **Modem** den **Modemtyp** auf **HiLink** oder **Herkömmlich (PPP)**. Lassen Sie **Access Point Name** leer: UAVcast-Pro findet den APN. Siehe [Mobilfunkmodem](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Melden Sie sich bei [Fleet Manager](https://fleet-manager.uavmatrix.com) an, öffnen Sie **Netzwerk** und wählen Sie **VPN-Netzwerk aktivieren**, falls es noch nicht aktiv ist.
-3. Koppeln Sie die Drohne: Gehen Sie in UAVcast-Pro zu **Verwaltung → Flottenverwaltung → Mit Fleet Manager verbinden** und geben Sie dann in Fleet Manager unter **Flotte → Gerät koppeln** den Kopplungscode ein. Lassen Sie **VPN für dieses UAV aktivieren** angehakt.
-4. Verbinden Sie den Laptop mit dem VPN: Installieren Sie Tailscale und führen Sie den **GCS-Verbindungsbefehl** von der Seite **Netzwerk** in Fleet Manager aus. Markieren Sie danach den Laptop als **Bodenkontrollstation (GCS)**.
-5. Fügen Sie unter **Netzwerk → Stream-Bindungen** eine Bindung von der Drohne zum Laptop hinzu. Fleet Manager schickt das Ziel an die Drohne. In der Spalte **Ports** steht, auf welchen Ports der Laptop empfangen soll.
-6. Wählen Sie unter **Netzwerke** **Modempriorität (Außenmodus)**, damit der Datenverkehr über das Modem läuft, wenn das WLAN ausfällt.
+2. Stellen Sie in UAVcast-Pro das **VPN** ein, schalten Sie es ein und melden Sie die Drohne bei Ihrem Tailscale- oder ZeroTier-Netz an. Siehe [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Verbinden Sie den Laptop mit demselben VPN und notieren Sie seine VPN-Adresse.
+4. Fügen Sie unter **Ground Control Stations** ein Ziel mit der VPN-Adresse des Laptops sowie den Telemetrie- und Video-Ports hinzu.
+5. Wählen Sie unter **Netzwerke** **Modempriorität (Außenmodus)**, damit der Datenverkehr über das Modem läuft, wenn das WLAN ausfällt.
 
 </Steps>
 
-Komplette Anleitung: [Über 4G außerhalb der Sichtweite fliegen](../guides/bvlos-4g.mdx). Betreiben Sie bereits ein eigenes Tailscale- oder ZeroTier-Netz? Dann nehmen Sie stattdessen die Drohne und den Laptop darin auf und verwenden Sie die VPN-IP des Laptops als Ziel. Siehe [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Komplette Anleitung: [Über 4G außerhalb der Sichtweite fliegen](../guides/bvlos-4g.mdx).
 
 :::danger GCS-Failsafe vor einem Flug über LTE einrichten
 Mobilfunkverbindungen brechen ab. Stellen Sie sicher, dass am Flugcontroller ein GCS-Failsafe eingerichtet ist (`FS_GCS_ENABLE` bei ArduPilot, `NAV_DLL_ACT` bei PX4). Die obere Leiste zeigt **GCS-Failsafe aktiviert** oder **GCS-Failsafe deaktiviert**.

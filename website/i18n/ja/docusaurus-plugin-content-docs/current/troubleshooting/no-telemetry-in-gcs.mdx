@@ -50,7 +50,7 @@ UAVcast-Pro は、設定したアドレスとポートへ UDP で MAVLink を送
 
 ## 確認 3：4G では VPN のアドレスを使う {/* #check-3 */}
 
-4G 経由では、ドローンは `192.168.1.20` のようなローカルのアドレスに届きません。コンピューターの VPN のアドレス（Fleet Manager の VPN、Tailscale、または ZeroTier）を **Destination IP or Host** に入力してください。
+4G 経由では、ドローンは `192.168.1.20` のようなローカルのアドレスに届きません。コンピューターの VPN のアドレス（ご自身の Tailscale または ZeroTier ネットワーク）を **Destination IP or Host** に入力してください。
 
 コンピューターから、ドローンの VPN アドレスに ping を送ります。ping が失敗する場合は、VPN に問題があります。[VPN は接続済みだがドローンに届かない](./vpn-cant-reach-drone.mdx) をご覧ください。
 

@@ -1,7 +1,7 @@
 ---
 title: "Seguridad, encryption at retention ng data sa Fleet Manager"
 sidebar_label: "Seguridad at retention ng data"
-description: "Paano pinoprotektahan ng Fleet Manager ang mga drone gamit ang TLS certificate ng bawat drone, hinihiwalay ang mga organisasyon sa sariling WireGuard VPN, ipinatutupad ang mga role at iniimbak ang data."
+description: "Paano pinoprotektahan ng Fleet Manager ang mga drone gamit ang TLS certificate ng bawat drone, hinihiwalay ang mga organisasyon sa sariling WireGuard VPN, ipinatutupad ang mga role kada organisasyon at iniimbak ang data."
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Para ito sa mga taong kailangang aprubahan ang Fleet Manager: security officer, 
 - **Certificate ng client para sa bawat drone.** Sa pagpa-pair, naglalabas ang Fleet Manager ng sarili nitong TLS client certificate para sa bawat drone. Ginagamit ito ng drone para kumonekta sa MQTT broker ng Fleet Manager sa port **8883**, ang tanging public listener ng broker. Walang shared na password.
 - **Sariling topic lang ang magagamit ng bawat drone.** Ang identity ng certificate ay ang device ID ng drone, at pinapayagan lang ng broker ang drone na mag-publish at mag-subscribe sa sarili nitong mga topic. Hindi mababasa o makokontrol ng isang nakompromisong drone ang iba.
 - **Palabas lang.** Palabas kumokonekta ang mga drone sa Fleet Manager. Hindi mo kailangang magbukas ng inbound port sa drone o sa network nito.
-- **Maikling pairing window.** Ang pairing code ay 8 random na digit, valid nang 5 minuto, at magagamit nang isang beses. Limitado ang bilang ng pagsusuri ng code: 10 pagsusuri at 5 pagpa-pair kada user kada minuto. Ibinibigay lang ang certificate at VPN key ng drone hanggang sa unang pagkakakonekta nito, at hindi lalampas sa 15 minuto pagkatapos mag-expire ang code.
+- **Maikling pairing window.** Ang pairing code ay 8 random na digit, valid nang 5 minuto, at magagamit nang isang beses. Limitado ang bilang ng pagsusuri ng code: 10 pagsusuri at 5 pagpa-pair kada user kada minuto. Ibinibigay lang ang certificate ng drone hanggang sa unang pagkakakonekta nito, at hindi lalampas sa 15 minuto pagkatapos mag-expire ang code.
 - **Mga upgrade ng certificate.** Kapag hinigpitan ng Fleet Manager ang scheme ng certificate, mamarkahan ang mas lumang drone ng **Kailangang i-pair muli** sa halip na tahimik na pagkatiwalaan.
 
-## Pribadong VPN bawat organisasyon {#private-vpn-per-organization}
+## Pag-abot sa mga drone mula sa ground station {#reaching-drones-from-a-ground-station}
 
-- Bawat organisasyon ay may sariling network sa VPN server ng Fleet Manager (`vpn-connect.uavmatrix.com`), isang self-hosted na control server na tugma sa Tailscale. Naka-encrypt end-to-end ang trapiko sa pagitan ng mga device gamit ang WireGuard. Hindi nakikita ng mga device ng isang organisasyon ang mga device ng iba: may hiwalay na access rule ang VPN server para sa bawat organisasyon. Kapag hindi makumpirma ng Fleet Manager ang paghihiwalay na ito, itatago nito ang auth key (*Hindi makumpirma ang paghihiwalay ng VPN, kaya nakatago ang auth key.*) sa halip na magbigay ng key.
-- Kailangan ng auth key para sumali, at mga Owner at Admin lang ang makakagawa nito. Nag-e-expire ang mga key pagkalipas ng 90 araw. Awtomatikong natatanggap ng mga drone ang key sa pagpapa-pair o sa **Push to Drone**, at kapag may pahintulot lang ng Owner o Admin.
-- Ang pag-alis ng device sa **Network** ay inaalis din ito sa VPN server.
+- Hindi na nagpapatakbo ng sarili nitong VPN ang Fleet Manager. Kumokonekta ang ground station sa drone sa pamamagitan ng direct link ng drone o sa sariling VPN ng drone. Tingnan ang [Ikonekta ang ground station](./connect-gcs.mdx).
+- Naaaprubahan ang direct link kada drone, sa mismong drone sa UAVcast-Pro, kaya hindi kailanman maaabot ng ground station ng isang organisasyon ang drone ng iba.
 
 ## Kontrol sa access {#access-control}
 
@@ -42,11 +41,9 @@ Para ito sa mga taong kailangang aprubahan ang Fleet Manager: security officer, 
 | Mga misyon | Hanggang mabura, o mabura ang organisasyon |
 | Mga support ticket at ang kanilang screenshot | Itinatago para sa support |
 
-Hindi nag-iimbak ng video ang Fleet Manager. Dumadaan ang video at MAVLink papunta sa ground station sa VPN sa pagitan ng mga device mo, at hindi ito nire-record ng Fleet Manager.
+Hindi nag-iimbak ng video ang Fleet Manager. Direktang dumadaan sa pagitan ng mga device mo ang video at MAVLink papunta sa ground station, sa direct link ng drone o sa sarili mong VPN, at hindi ito nire-record ng Fleet Manager.
 
 Dumadaan sa naka-encrypt na connection ng Fleet Manager papunta sa drone ang terminal at ang remote proxy ng UAVcast-Pro. Hindi naiimbak ang laman ng mga ito.
-
-Direktang dumadaan sa pagitan ng mga device mo ang trapiko ng VPN kapag pinapayagan ito ng mga network. Kapag hindi (halimbawa sa mahigpit na NAT o sa mobile operator), bumabagsak ito sa public relay server ng Tailscale (DERP). Naka-encrypt end-to-end pa rin ito gamit ang WireGuard sa alinmang kaso. Hindi nagpapatakbo ng relay ang UAVmatrix.
 
 ## Mga third party {#third-parties}
 

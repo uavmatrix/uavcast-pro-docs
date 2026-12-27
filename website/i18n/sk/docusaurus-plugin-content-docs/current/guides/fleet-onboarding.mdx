@@ -1,13 +1,13 @@
 ---
 title: "Zavedenie flotily dronov do Fleet Manager"
 sidebar_label: "Zavedenie flotily"
-description: "Naplánujte licencie a potom pomenujte, spárujte a pripojte 20 a viac dronov UAVcast-Pro k službe UAVmatrix Fleet Manager, s rolami tímu, VPN organizácie a priradeniami streamov."
+description: "Naplánujte licencie a potom pomenujte, spárujte a pripojte 20 a viac dronov UAVcast-Pro k službe UAVmatrix Fleet Manager, s rolami tímu a pozemnými stanicami."
 sidebar_position: 9
 ---
 
 # Zavedenie flotily dronov do Fleet Manager
 
-Tento návod vás prevedie zavedením flotily, napríklad 20 dronov, do [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) naraz: licencie, pomenovanie, párovanie, VPN organizácie a pripojenie pozemných staníc k dronom. Predpokladá, že každý dron už beží s UAVcast-Pro, má pripojenú riadiacu jednotku letu a prístup na internet.
+Tento návod vás prevedie zavedením flotily, napríklad 20 dronov, do [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) naraz: licencie, pomenovanie, párovanie a pripojenie pozemných staníc. Predpokladá, že každý dron už beží s UAVcast-Pro, má pripojenú riadiacu jednotku letu a prístup na internet.
 
 ## 1. Naplánujte licencie {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Opakujte pre každý dron. Ak máte dve okná prehliadača vedľa seba (UAVcast-
 2. Vo Fleet Manager prejdite na **Flotila → Spárovať zariadenie**.
 3. Kliknite na **Vyberte organizáciu**, potom na **Zadajte párovací kód**.
 4. **Potvrďte zariadenie**: skontrolujte názov, hostname, architektúru a verziu UAVcast, aby ste párovali ten dron, o ktorý naozaj ide.
-5. **Pripojenie VPN**: označte **Zapnúť VPN pre toto UAV**, ak majú pozemné stanice k dronu pristupovať cez VPN organizácie. Ak už dron používa Tailscale, **Nahradiť existujúcu VPN sieťou Fleet Managera** ho presunie do siete organizácie.
-6. **Dokončiť párovanie**. V UAVcast-Pro sa **Pripojenie k flotile** zmení na **Pripojené**.
+5. **Dokončiť párovanie**. V UAVcast-Pro sa **Pripojenie k flotile** zmení na **Pripojené**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Otvorte **Flotila**. Každý dron by mal byť uvedený ako online. Na **Mapa flo
 
 ## 6. Pripojte pozemné stanice {#6-connect-the-ground-stations}
 
-<Steps>
+Samotný Fleet Manager zobrazí každý dron na živej mape s telemetriou a ovládaním, bez VPN a bez akéhokoľvek nastavovania. Ak chcete dron lietať z softvéru pozemnej stanice na počítači operátora:
 
-1. Prejdite na **Sieť** a stlačte **Zapnúť sieť VPN**, ak ešte nie je VPN organizácie zapnutá.
-2. Stlačte **Pripojiť zariadenie**, vyberte **Riadiaca pozemná stanica (GCS)** a skopírujte **Príkaz na pripojenie GCS**. Spustite ho v termináli **na notebooku pozemnej stanice**, kde je nainštalovaný Tailscale. Nevkladajte ho do UAVcast-Pro.
-3. Notebook sa objaví v časti **Pozemné stanice**, keď sa pripojí.
-4. V časti **Priradenia streamov** stlačte **Pridať priradenie streamu** a priraďte každý dron k pozemnej stanici, ktorá ho má prijímať. Dron musí byť online, pretože mu Fleet Manager posiela cieľ.
-5. Každé priradenie dostane vlastný blok portov na tejto pozemnej stanici: prvý dron používa predvolené hodnoty, 5600 (video) a 14550 (telemetria), a každý ďalší dron dostane ďalší voľný blok. Nastavte softvér pozemnej stanice s portami, ktoré sa zobrazia pri každom priradení.
+- **MavCraft:** skopírujte Connect ID dronu zo stránky **Connect GCS** vo Fleet Manager a vložte ho do MavCraft. Operátor schváli pripojenie na drone v UAVcast-Pro v časti **Ground Control Stations → Direct link**. Bez VPN a bez presmerovania portov.
+- **QGroundControl alebo Mission Planner:** v UAVcast-Pro nastavte vlastnú VPN dronu, Tailscale alebo ZeroTier, pripojte notebook do tej istej siete a pridajte ho ako cieľ na stránke **Ground Control Stations** dronu s vlastnými portami.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Stránka Sieť vo Fleet Manager s priradeniami streamov, ktoré prepájajú viac dronov s jednou pozemnou stanicou s automaticky pridelenými portami" caption="Sieť → Priradenia streamov: každé priradenie zobrazuje svoju pozemnú stanicu a porty videa a telemetrie." />
-
-Podrobnosti: [Pripojenie pozemnej stanice](../fleet-manager/connect-gcs.mdx) a [Priradenia streamov](../fleet-manager/connect-gcs.mdx).
-
-:::note Dvojitý stream a zvuk
-Každé priradenie dostane vlastný blok portov na pozemnej stanici, s miestom pre druhú kameru dronu a zvuk za jeho video portom, takže na jednej pozemnej stanici môže zdieľať video viacero dronov.
-:::
+Podrobnosti: [Pripojenie pozemnej stanice](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Každodenná práca {#7-day-to-day}
 

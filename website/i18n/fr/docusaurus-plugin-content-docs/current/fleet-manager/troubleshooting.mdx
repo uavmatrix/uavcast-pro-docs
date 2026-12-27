@@ -20,9 +20,8 @@ Partez de ce que vous voyez. Chaque ligne renvoie vers la solution, ci-dessous o
 | Drone **HORS LIGNE** | Pas d’Internet, port 8883 bloqué, ou UAVcast-Pro non lancé | [Drone hors ligne dans Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Réappairage requis** | Ancien certificat de connexion | [Réappairer un drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **PAS DE MAVLINK** sur la carte | UAVcast-Pro ne reçoit aucune donnée du contrôleur de vol | [Pas de heartbeat MAVLink](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| L’affectation échoue : **Échec de l’envoi de la configuration au drone : il est peut-être hors ligne** | Drone hors ligne, ou qui n’a pas confirmé dans les 15 s | [L’affectation ne s’enregistre pas](#binding-wont-save) |
-| L’affectation existe, mais aucune télémétrie ni vidéo dans la station sol | Pare-feu, mauvais port, ou flux désactivé | [Aucun flux dans la station sol](#no-stream-at-the-ground-station) |
-| La station sol a rejoint le VPN mais n’atteint pas le drone | Type d’appareil, drone absent du VPN, ou UDP bloqué | [VPN connecté, mais drone inaccessible](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Pas de télémétrie ni de vidéo à la station sol | Pare-feu, mauvais port, ou flux désactivé | [Aucun flux dans la station sol](#no-stream-at-the-ground-station) |
+| La station sol est sur le VPN mais n’atteint pas le drone | Drone absent du VPN, mauvaise adresse, ou UDP bloqué | [VPN connecté, mais drone inaccessible](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Les commandes ne fonctionnent pas, **Mise à jour d’UAVcast requise** | Drone hors ligne, rôle d’observateur, ou UAVcast-Pro ancien | [Les commandes échouent](#commands-fail) |
 | **Délai de la requête dépassé. UAVcast est peut-être injoignable.** lors de l’ouverture d’UAVcast-Pro à distance | Liaison lente à travers le proxy | [Le proxy est lent ou incomplet](#proxy-is-slow-or-incomplete) |
 | L’e-mail d’invitation n’est jamais arrivé | Filtre anti-spam, ou mauvaise adresse | [Invitation non reçue](#invitation-not-received) |
@@ -46,18 +45,14 @@ Partez de ce que vous voyez. Chaque ligne renvoie vers la solution, ci-dessous o
 
 Le drone dispose de 15 minutes après l’expiration du code pour récupérer son certificat. Ensuite, appairez-le à nouveau.
 
-## L’affectation ne s’enregistre pas {#binding-wont-save}
-
-Fleet Manager n’enregistre une affectation qu’après la confirmation du drone. Vérifiez que le drone affiche **EN LIGNE**, puis réessayez. Si le drone est en ligne mais que les affectations échouent encore, il n’est peut-être pas sur le VPN : vérifiez dans **Réseau → Appareils connectés** qu’il figure avec le type **Drone**, ou utilisez **Envoyer au drone**.
-
 ## Aucun flux dans la station sol {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. Dans **Réseau → Affectations des flux**, vérifiez que **Vidéo** et **Télémétrie** sont activées et notez les **Ports**.
-2. Vérifiez que le logiciel de la station sol écoute exactement sur ces ports. Seul le premier drone d’un ordinateur utilise 5600 / 14550 ; chaque drone suivant a ses propres ports.
+1. Dans UAVcast-Pro, sur le drone, ouvrez **Stations sol** et vérifiez que la destination de la station sol a **Vidéo** et **Télémétrie** activées, puis notez ses ports.
+2. Vérifiez que le logiciel de la station sol écoute exactement sur ces ports. Les valeurs par défaut sont 5600 pour la vidéo et 14550 pour la télémétrie ; un second drone sur le même ordinateur a besoin de ses propres ports.
 3. Autorisez l’UDP entrant sur ces ports dans le pare-feu de l’ordinateur. Sous Windows, autorisez QGroundControl ou Mission Planner sur les réseaux **Privé** et **Public**.
-4. Exécutez `tailscale status` sur l’ordinateur et vérifiez que le drone y figure.
+4. Si vous vous connectez par votre propre VPN, exécutez `tailscale status` (ou vérifiez ZeroTier) sur l’ordinateur et confirmez que le drone y figure.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Plus de détails : [Pas de télémétrie dans la station sol](../troubleshootin
 
 ## Le proxy est lent ou incomplet {#proxy-is-slow-or-incomplete}
 
-**Ouvrir via proxy** transmet chaque requête de page par la liaison du drone, avec 30 secondes par requête, et ne prend pas en charge les fonctions en direct (WebSocket). Sur une liaison mobile faible, attendez la fin du chargement de la page, ou rejoignez le VPN et utilisez **Ouvrir via VPN**. Voir [Ouvrir UAVcast-Pro à distance](./fleet/remote-uavcast.mdx).
+**Ouvrir via proxy** transmet chaque requête de page par la liaison du drone, avec 30 secondes par requête, et ne prend pas en charge les fonctions en direct (WebSocket). Sur une liaison mobile faible, attendez la fin du chargement de la page. Voir [Ouvrir UAVcast-Pro à distance](./fleet/remote-uavcast.mdx).
 
 ## Invitation non reçue {#invitation-not-received}
 

@@ -1,7 +1,7 @@
 ---
 title: Fleet Manager 角色与权限（Owner、Admin、Viewer）
 sidebar_label: 角色与权限
-description: "Fleet Manager 中 Owner、Admin 和 Viewer 角色的完整权限矩阵：配对、飞行命令、终端、任务、VPN 和团队管理。"
+description: "Fleet Manager 中 Owner、Admin 和 Viewer 角色的完整权限矩阵：配对、飞行命令、终端、任务和团队管理。"
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager 共有三种角色，按组织单独设置。同一人员可以在
 | 角色 | 简要说明 |
 |---|---|
 | **Owner** | 拥有 Admin 的全部权限，另外还可以删除组织和转让所有权。每个组织有且仅有一位 Owner：即创建该组织的人，或获得所有权转让的人。 |
-| **Admin** | 负责管理机队：配对和移除无人机，发送命令，打开终端，规划和上传任务，管理 VPN 和流绑定，并管理团队。 |
-| **Viewer** | 只读。可查看仪表盘、机队、实时地图、飞行历史、任务、网络和团队，但不能更改或控制任何内容。 |
+| **Admin** | 负责管理机队：配对和移除无人机，发送命令，打开终端，规划和上传任务，并管理团队。 |
+| **Viewer** | 只读。可查看仪表盘、机队、实时地图、飞行历史、任务、地面站和团队，但不能更改或控制任何内容。 |
 
 新成员以 Admin 或 Viewer 的身份受邀加入。Owner 角色只能通过[转让所有权](./index.mdx#transfer-ownership)交接。
 
@@ -42,13 +42,6 @@ Fleet Manager 共有三种角色，按组织单独设置。同一人员可以在
 | 查看已保存的任务 | ✓ | ✓ | ✓ |
 | 创建、编辑和删除任务 | ✓ | ✓ | – |
 | **Upload to Drone** | ✓ | ✓ | – |
-| **网络与 VPN** | | | |
-| 查看 Network 页面、设备和流绑定 | ✓ | ✓ | ✓ |
-| 查看 VPN 认证密钥和 **GCS Connection Command** | ✓ | ✓ | – |
-| 启用 VPN、生成认证密钥、**Push to Drone** | ✓ | ✓ | – |
-| 重命名、更改类型或移除 VPN 设备 | ✓ | ✓ | – |
-| 添加、暂停或移除流绑定 | ✓ | ✓ | – |
-| 删除 VPN 网络 | ✓ | ✓ | – |
 | **团队** | | | |
 | 查看成员及其角色 | ✓ | ✓ | ✓ |
 | 邀请成员（以 Admin 或 Viewer 身份） | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Admin 可以邀请新的 Admin，将其他 Admin 降级为 Viewer，并移除其
 :::
 
 :::info Viewer 可以看到的内容
-Viewer 看到的页面与其他角色相同，但没有控制功能。UAV 控制面板会向 Viewer 显示实时状态和日志，但不显示飞行模式、任务或解锁按钮，也没有 Terminal 标签页。在 **Network** 页面上，Viewer 无法看到 VPN 认证密钥：*Only Owners and Admins can see the VPN auth key.* 此外，Fleet Manager 会在服务器端检查每条命令，因此 Viewer 无法通过其他方式发送命令。
+Viewer 看到的页面与其他角色相同，但没有控制功能。UAV 控制面板会向 Viewer 显示实时状态和日志，但不显示飞行模式、任务或解锁按钮，也没有 Terminal 标签页。此外，Fleet Manager 会在服务器端检查每条命令，因此 Viewer 无法通过其他方式发送命令。
 :::
 
 ## 为企业机队选择角色 {/* #choosing-roles-for-a-business-fleet */}

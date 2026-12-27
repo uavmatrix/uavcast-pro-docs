@@ -1,7 +1,7 @@
 ---
 title: "VPN conectat, dar nu se poate ajunge la dronă"
 sidebar_label: "VPN nu ajunge la dronă"
-description: "VPN-ul Fleet Manager, Tailscale sau ZeroTier spune conectat, dar nu puteți face ping la dronă? Verificați autorizarea, rețeaua sau tailnet-ul, internetul și IP-ul stației la sol."
+description: "Tailscale sau ZeroTier spune conectat, dar nu puteți face ping la dronă? Verificați autorizarea, rețeaua sau tailnet-ul, internetul și IP-ul stației la sol."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Atât drona, cât și laptopul spun că sunt în VPN, dar `ping` către adresa V
 
 </Steps>
 
-Pe o rețea ZeroTier privată, fiecare dispozitiv care se alătură (dronă, laptop, tabletă) trebuie autorizat o dată în controller înainte de a primi o adresă. (Rețelele UAVnet sunt și ele private; UAVnet se retrage, deci treceți la VPN-ul Fleet Manager.)
+Pe o rețea ZeroTier privată, fiecare dispozitiv care se alătură (dronă, laptop, tabletă) trebuie autorizat o dată în controller înainte de a primi o adresă. (Rețelele UAVnet sunt și ele private; UAVnet se retrage, deci treceți la propria rețea Tailscale sau ZeroTier.)
 
 **Tailscale:** drona arată **Conectat** cu o **Adresă IPv4** (100.x.y.z) când este înăuntru. Dacă spune **Neconectat**, folosiți **Autentificare web → Generează URL de conectare**, sau fila **Cheie de autentificare** cu o cheie din consola de administrare Tailscale.
 
@@ -40,10 +40,8 @@ Ambele capete trebuie să fie în aceeași rețea ZeroTier sau în același tail
 
 - **ZeroTier**: pe laptop, alăturați-vă aceluiași ID de rețea și autorizați laptopul și în controller. Pe Windows, verificați iconița ZeroTier din bara de sistem; pe Linux, rulați `sudo zerotier-cli listnetworks`. Starea trebuie să fie `OK`.
 - **Tailscale**: un client Tailscale este într-un singur tailnet la un moment dat. Pe laptop, rulați `tailscale status`. Drona trebuie să fie în listă. Dacă nu este, laptopul este conectat la alt cont sau alt tailnet.
-- **VPN-ul Fleet Manager**: dacă drona a fost asociată cu Fleet Manager și VPN, ea se află în rețeaua organizației dumneavoastră, nu în Tailscale-ul personal. Conectați laptopul cu comanda pe care o oferă Fleet Manager sub **Rețea** (`tailscale up --login-server=… --authkey=…`) și rulați-o **pe laptop, niciodată pe dronă**. Vezi [Conectarea unei stații la sol](../fleet-manager/connect-gcs.mdx).
-
-:::warning Asocierea poate înlocui VPN-ul dronei
-Când asociați o dronă în Fleet Manager cu **Înlocuiește VPN-ul existent cu rețeaua Fleet Manager**, drona părăsește rețeaua Tailscale actuală și se alătură rețelei organizației. Laptopurile din tailnet-ul vechi nu o mai pot atinge.
+:::note Zburați o dronă asociată dintr-o stație la sol?
+Fleet Manager nu mai rulează propriul VPN. Pentru a ajunge la o dronă asociată din MavCraft, QGroundControl sau Mission Planner, vezi [Conectarea unei stații de sol la Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Verificarea 3: cheie Tailscale expirată {/* #check-3 */}
@@ -66,4 +64,4 @@ Dacă `ping <drone-vpn-ip>` funcționează:
 
 [Descărcați jurnalele](./collect-logs.mdx) cu **Manager VPN** selectat și trimiteți-le la **support@uavmatrix.com**, împreună cu rezultatul comenzii `zerotier-cli listnetworks` sau `tailscale status` de pe dronă și de pe laptop.
 
-Vezi și: [Setările VPN](../uavcast-pro/connectivity/vpn.mdx) · [Rețeaua Fleet Manager](../fleet-manager/connect-gcs.mdx)
+Vezi și: [Setările VPN](../uavcast-pro/connectivity/vpn.mdx) · [Conectarea unei stații de sol la Fleet Manager](../fleet-manager/connect-gcs.mdx)

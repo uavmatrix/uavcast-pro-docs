@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Configura la tua organizzazione {/* #set-up-your-organization */}
 
-Tutto in Fleet Manager appartiene a un'organizzazione: droni, missioni, la rete VPN, le associazioni dei flussi e i membri del team. Creane una prima di accoppiare il primo drone.
+Tutto in Fleet Manager appartiene a un'organizzazione: droni, missioni e i membri del team. Creane una prima di accoppiare il primo drone.
 
 ## Accesso {/* #sign-in */}
 
@@ -31,7 +31,7 @@ I dati del profilo (nome, email, password) vengono gestiti nel tuo account UAVma
 
 <Steps>
 
-1. Apri il selettore delle organizzazioni in cima alla barra laterale e seleziona **Create organization**. Se non hai ancora un'organizzazione, pagine come **Fleet** e **Network** mostrano **No Organization Yet** con un pulsante **Create Organization**.
+1. Apri il selettore delle organizzazioni in cima alla barra laterale e seleziona **Create organization**. Se non hai ancora un'organizzazione, pagine come **Fleet** e **Connect GCS** mostrano **No Organization Yet** con un pulsante **Create Organization**.
 2. Inserisci un **Organization Name** (da 2 a 50 caratteri), ad esempio il nome della tua azienda o "Survey Operations North". Se vuoi, aggiungi una **Description (optional)**.
 3. Seleziona **Create**.
 
@@ -39,7 +39,7 @@ I dati del profilo (nome, email, password) vengono gestiti nel tuo account UAVma
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Finestra di dialogo Create Organization con i campi Organization Name e Description" caption="Finestra di dialogo Create Organization compilata con un nome aziendale, ad esempio Nordic Aerial Survey AS." />
 
-Diventi **Owner** dell'organizzazione. Fleet Manager crea anche in background una rete VPN privata per l'organizzazione. Resta disattivata finché non [attivi la VPN](./connect-gcs.mdx).
+Diventi **Owner** dell'organizzazione.
 
 :::note Un'organizzazione per proprietario
 Ogni utente può creare (possedere) una sola organizzazione. Se provi a crearne una seconda, Fleet Manager risponde **You already own an organization**. Puoi comunque essere Admin o Viewer in un numero qualsiasi di altre organizzazioni, ad esempio quelle di un cliente o di un partner.
@@ -47,7 +47,7 @@ Ogni utente può creare (possedere) una sola organizzazione. Se provi a crearne 
 
 ## Passa da un'organizzazione all'altra {/* #switch-between-organizations */}
 
-Se appartieni a più di un'organizzazione, il selettore in cima alla barra laterale le elenca sotto **Organizations**. L'organizzazione scelta determina ciò che mostrano **Fleet**, **Fleet Map**, **Missions**, **Network** e la dashboard. Fleet Manager ricorda la tua scelta in questo browser.
+Se appartieni a più di un'organizzazione, il selettore in cima alla barra laterale le elenca sotto **Organizations**. L'organizzazione scelta determina ciò che mostrano **Fleet**, **Fleet Map**, **Missions**, **Connect GCS** e la dashboard. Fleet Manager ricorda la tua scelta in questo browser.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Selettore delle organizzazioni nella barra laterale aperto, con due organizzazioni elencate" caption="Selettore delle organizzazioni aperto, con Nordwind Aerial Services e Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Se appartieni a più di un'organizzazione, il selettore in cima alla barra later
 Vai su **Settings → Organizations**. La scheda elenca le organizzazioni in cui sei Owner o Admin.
 
 - **Rinominare o cambiare la descrizione:** Owner o Admin. Modifica **Name** o **Description** e seleziona **Save Changes**.
-- **Eliminare:** solo Owner. Seleziona **Delete Organization** e conferma. Questa operazione rimuove tutti i droni, la loro cronologia di telemetria, le missioni, le associazioni dei flussi e le appartenenze al team, e non può essere annullata.
+- **Eliminare:** solo Owner. Seleziona **Delete Organization** e conferma. Questa operazione rimuove tutti i droni, la loro cronologia di telemetria, le missioni e le appartenenze al team, e non può essere annullata.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Scheda Organizations nelle impostazioni con nome, descrizione e pulsante Delete Organization" caption="Settings → Organizations per l'Owner, con Save Changes e Delete Organization." />
 

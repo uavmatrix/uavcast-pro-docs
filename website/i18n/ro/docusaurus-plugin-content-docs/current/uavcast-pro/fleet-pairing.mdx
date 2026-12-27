@@ -24,7 +24,7 @@ Asocierea conectează o dronă cu UAVcast-Pro la organizația din [UAVmatrix Fle
 2. Selectați **Conectare la Fleet Manager**. Drona cere un cod de la Fleet Manager și afișează un **Cod de asociere** cu numărătoarea **Expiră în**, apoi *Se așteaptă confirmarea asocierii de către Manager...*.
 3. Într-un alt tab, conectați-vă la [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) și mergeți la **Flotă → Asociază dispozitiv**.
 4. Introduceți codul de pe dronă și confirmați că detaliile dispozitivului (nume gazdă, arhitectură, versiunea UAVcast-Pro) corespund dronei din față.
-5. Terminați pașii din Fleet Manager (alegerea VPN-ului și numele).
+5. Terminați pașii din Fleet Manager și confirmați.
 6. Înapoi pe dronă, pagina trece la **Conexiune la Fleet**, cu starea **Conectat**.
 
 </Steps>
@@ -49,9 +49,9 @@ Cardul **Conexiune la Fleet** arată:
 | **URL Manager** | Instanța Fleet Manager cu care este asociată drona. |
 | **Ultima conectare** | Când a ajuns ultima dată drona la Fleet Manager. |
 
-Fleet Manager primește de la dronă telemetria în timp real (poziția, bateria, GPS-ul și starea de zbor), starea sistemului UAVcast-Pro și controlul de la distanță al serviciilor. Destinațiile de stații de sol pe care Fleet Manager le creează prin atribuiri de fluxuri apar în [Stații la sol](./ground-stations/index.mdx), cu o pictogramă de cloud.
+Fleet Manager primește de la dronă telemetria în timp real (poziția, bateria, GPS-ul și starea de zbor), starea sistemului UAVcast-Pro și controlul de la distanță al serviciilor. Totul circulă prin conexiunea criptată a dronei către Fleet Manager, fără VPN.
 
-Ca să adăugați drona la VPN-ul organizației mai târziu, folosiți fila **Fleet Manager** din [Rețea privată virtuală](./connectivity/vpn.mdx).
+Ca să zburați drona asociată dintr-o stație la sol, precum MavCraft, QGroundControl sau Mission Planner, vezi [Conectarea unei stații de sol la Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Dezasociere {#unpair}
 

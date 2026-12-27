@@ -19,7 +19,7 @@ Live-data som skickas till webbläsaren i takt med att den kommer in.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Översikten för drönardetaljer med kortet UAVcast-programmet och kortet MAVLink / Flygkontroll" caption="Översikten för en armerad VTOL i AUTO: kortet UAVcast-programmet med CPU-temp., CPU, Minne och Disk, samt kortet MAVLink / Flygkontroll med batteri, GPS, höjd och kurs." />
 
-**UAVcast-programmet** beskriver följdatorn: anslutningsläge (**Ansluten**, **Väntar på data...** eller **Ansluter...**), **Värdnamn**, **Drifttid**, **CPU-temp.**, **CPU**, användningen av **Minne** och **Disk**, UAVcast-Pro-tjänsterna och deras läge, samt drönarens nätverksadresser (LAN och VPN). Där finns också knapparna för att [öppna UAVcast-Pro på distans](./remote-uavcast.mdx): **Öppna via proxy** och, när drönaren är på VPN:et, **Öppna via VPN**.
+**UAVcast-programmet** beskriver följdatorn: anslutningsläge (**Ansluten**, **Väntar på data...** eller **Ansluter...**), **Värdnamn**, **Drifttid**, **CPU-temp.**, **CPU**, användningen av **Minne** och **Disk**, UAVcast-Pro-tjänsterna och deras läge, samt drönarens nätverksadresser (LAN och VPN). Där finns också knappen för att [öppna UAVcast-Pro på distans](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Flygkontroll** visar vad flygkontrollen rapporterar: **ARMERAD** eller **AVARMERAD**, flaggorna **FAILSAFE** och **GCS-failsafe**, **Batteri**, **GPS** (satelliter och fix), **Höjd** och **Kurs**.
 
@@ -29,7 +29,7 @@ En Raspberry Pi som blir för varm saktar ner, och videon är det första som li
 
 ### Anslutna markstationer {#connected-ground-stations}
 
-Under korten listar **Anslutna markstationer** de markstationer som tar emot den här drönarens strömmar, med omkopplarna **Video** och **Telemetri** samt **Pausa** / **Återuppta**. **Lägg till GCS** (ägare och admins) kopplar en annan markstation till den här drönaren. Det skapar samma strömbindning som **Nätverk → Strömbindningar**, med nästa lediga portar på den markstationen, och skickar det nya målet till drönaren. Se [Strömbindningar](../connect-gcs.mdx).
+Under korten visar ett kort **Open in MavCraft** drönarens **Connect ID** för dess direkta länk. Kopiera det för att flyga drönaren från [MavCraft](../../mavcraft/index.mdx) utan VPN. För QGroundControl eller Mission Planner, se [Anslut en markstation](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

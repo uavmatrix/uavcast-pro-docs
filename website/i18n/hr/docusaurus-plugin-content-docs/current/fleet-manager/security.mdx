@@ -1,7 +1,7 @@
 ---
 title: "Sigurnost, šifriranje i čuvanje podataka u aplikaciji Fleet Manager"
 sidebar_label: "Sigurnost i čuvanje podataka"
-description: "Kako aplikacija Fleet Manager štiti dronove certifikatima po dronu, izolira organizacije na privatnim WireGuard VPN-ovima, provodi uloge i čuva podatke."
+description: "Kako aplikacija Fleet Manager štiti dronove certifikatima po dronu, provodi uloge po organizaciji i čuva podatke."
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Ova stranica je za ljude koji moraju odobriti aplikaciju Fleet Manager: sigurnos
 - **Certifikati klijenta po dronu.** Pri uparivanju Fleet Manager svakom dronu izdaje vlastiti TLS klijentski certifikat. Dron ga koristi za spajanje na MQTT posrednika na portu **8883**, jedinom javnom ulazu posrednika. Nema zajedničke lozinke.
 - **Svaki dron smije koristiti samo svoje teme.** Identitet certifikata je ID uređaja drona, a posrednik dopušta dronu da objavljuje i pretplaćuje se samo na vlastite teme. Jedan kompromitirani dron ne može čitati niti upravljati drugim.
 - **Samo odlazna veza.** Dronovi se spajaju prema aplikaciji Fleet Manager. Ne otvarate dolazne portove na dronu ni na njegovoj mreži.
-- **Kratak prozor za uparivanje.** Kodovi za uparivanje su 8 nasumičnih znamenki, vrijede 5 minuta i mogu se iskoristiti jednom. Provjere koda su ograničene (10 provjera i 5 pokušaja uparivanja po korisniku u minuti). Certifikat i VPN ključ drona izdaju se samo dok se dron prvi put ne spoji, a nikad kasnije od 15 minuta nakon isteka koda.
+- **Kratak prozor za uparivanje.** Kodovi za uparivanje su 8 nasumičnih znamenki, vrijede 5 minuta i mogu se iskoristiti jednom. Provjere koda su ograničene (10 provjera i 5 pokušaja uparivanja po korisniku u minuti). Certifikat drona izdaje se samo dok se dron prvi put ne spoji, a nikad kasnije od 15 minuta nakon isteka koda.
 - **Nadogradnje certifikata.** Kad Fleet Manager pooštri shemu certifikata, stariji dronovi se označavaju **Potrebno ponovno uparivanje** umjesto da se bez provjere prihvaćaju.
 
-## Privatni VPN po organizaciji {#private-vpn-per-organization}
+## Pristup dronovima sa zemaljske stanice {#reaching-drones-from-a-ground-station}
 
-- Svaka organizacija dobiva vlastitu mrežu na VPN poslužitelju aplikacije Fleet Manager (`vpn-connect.uavmatrix.com`), vlastitom poslužitelju kompatibilnom s Tailscaleom. Promet između uređaja šifriran je od kraja do kraja pomoću WireGuarda. Uređaji jedne organizacije ne vide uređaje druge: VPN poslužitelj provodi zasebno pravilo pristupa za svaku organizaciju. Ako aplikacija Fleet Manager ne može potvrditi tu izolaciju, sakriva ključ za autentikaciju (*Izolacija VPN-a nije mogla biti potvrđena, pa je ključ za autentikaciju skriven.*) umjesto da ga izda.
-- Pridruživanje zahtijeva ključ za autentikaciju koji mogu stvoriti samo vlasnici i administratori. Ključevi istječu nakon 90 dana. Dronovi automatski dobivaju ključ pri uparivanju ili pri **Pošalji na dron**, i to samo uz pristanak vlasnika ili administratora.
-- Uklanjanje uređaja u **Mreža** uklanja ga s VPN poslužitelja.
+- Fleet Manager više ne vodi vlastiti VPN. Zemaljska stanica dolazi do drona preko izravne veze drona ili vlastitog VPN-a drona. Pogledajte [Spajanje zemaljske stanice](./connect-gcs.mdx).
+- Izravna veza odobrava se po dronu, na samom dronu u UAVcast-Pro, pa zemaljska stanica jedne organizacije nikad ne dolazi do drona druge organizacije.
 
 ## Kontrola pristupa {#access-control}
 
@@ -42,11 +41,9 @@ Ova stranica je za ljude koji moraju odobriti aplikaciju Fleet Manager: sigurnos
 | Misije | Dok se ne obrišu ili dok se organizacija ne obriše |
 | Zahtjevi za podršku i njihove snimke zaslona | Čuvaju se za podršku |
 
-Fleet Manager ne sprema video. Video i MAVLink prema zemaljskim stanicama putuju preko VPN-a između vaših uređaja, a Fleet Manager ih ne snima.
+Fleet Manager ne sprema video. Video i MAVLink prema zemaljskim stanicama putuju izravno između vaših uređaja, preko izravne veze drona ili vlastitog VPN-a, a Fleet Manager ih ne snima.
 
 Terminal i udaljeni UAVcast-Pro proxy prolaze kroz šifriranu vezu aplikacije Fleet Manager prema dronu. Njihov sadržaj se ne sprema.
-
-Promet VPN-a ide izravno između vaših uređaja kad mreže to dopuštaju. Kad ne dopuštaju (na primjer iza strogog NAT-a ili mobilnog operatera), prelazi na javne releje Tailscalea (DERP). Promet je i tada šifriran od kraja do kraja pomoću WireGuarda. UAVmatrix ne vodi nikakav relej.
 
 ## Treće strane {#third-parties}
 

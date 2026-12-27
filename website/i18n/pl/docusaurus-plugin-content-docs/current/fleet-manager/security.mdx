@@ -1,7 +1,7 @@
 ---
 title: Bezpieczeństwo, szyfrowanie i przechowywanie danych w Fleet Manager
 sidebar_label: Bezpieczeństwo i przechowywanie danych
-description: Jak Fleet Manager zabezpiecza drony certyfikatami TLS przypisanymi do każdego drona, izoluje organizacje w prywatnych sieciach VPN WireGuard, egzekwuje role i przechowuje dane.
+description: Jak Fleet Manager zabezpiecza drony certyfikatami TLS przypisanymi do każdego drona, egzekwuje role w każdej organizacji i przechowuje dane.
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Ta strona jest przeznaczona dla osób, które zatwierdzają Fleet Manager: specj
 - **Certyfikaty klienta przypisane do każdego drona.** Podczas parowania Fleet Manager wydaje każdemu dronowi własny certyfikat klienta TLS. Dron używa go do połączenia z brokerem MQTT Fleet Manager na porcie **8883**, który jest jedynym publicznym punktem nasłuchu brokera. Nie ma wspólnego hasła.
 - **Każdy dron może używać tylko własnych tematów.** Tożsamością certyfikatu jest identyfikator urządzenia drona, a broker pozwala dronowi publikować i subskrybować wyłącznie w ramach jego własnych tematów. Jeden przejęty dron nie może odczytać ani sterować innym.
 - **Tylko połączenia wychodzące.** Drony łączą się z Fleet Manager na zewnątrz. Nie otwierasz portów przychodzących na dronie ani w jego sieci.
-- **Krótkie okno parowania.** Kody parowania to 8 losowych cyfr, ważne przez 5 minut i jednorazowe. Sprawdzanie kodów jest ograniczone liczbą żądań (10 sprawdzeń i 5 prób parowania na użytkownika w ciągu minuty). Certyfikat drona i klucz VPN są wydawane tylko do momentu pierwszego połączenia drona i nigdy później niż 15 minut po wygaśnięciu kodu.
+- **Krótkie okno parowania.** Kody parowania to 8 losowych cyfr, ważne przez 5 minut i jednorazowe. Sprawdzanie kodów jest ograniczone liczbą żądań (10 sprawdzeń i 5 prób parowania na użytkownika w ciągu minuty). Certyfikat drona jest wydawany tylko do momentu pierwszego połączenia drona i nigdy później niż 15 minut po wygaśnięciu kodu.
 - **Aktualizacje certyfikatów.** Gdy Fleet Manager zaostrza schemat certyfikatów, starsze drony są oznaczane jako **Re-pair required**, zamiast być po cichu uznawane za zaufane.
 
-## Prywatny VPN dla każdej organizacji {/* #private-vpn-per-organization */}
+## Dostęp do drona od strony stacji naziemnej {/* #private-vpn-per-organization */}
 
-- Każda organizacja otrzymuje własną sieć na serwerze VPN Fleet Manager (`vpn-connect.uavmatrix.com`), samodzielnie hostowanym serwerze sterowania zgodnym z Tailscale. Ruch między urządzeniami jest szyfrowany end-to-end przez WireGuard. Urządzenia jednej organizacji nie widzą urządzeń innej organizacji: serwer VPN egzekwuje oddzielną regułę dostępu dla każdej organizacji. Jeśli Fleet Manager nie może potwierdzić tej izolacji, ukrywa klucz uwierzytelniający (*VPN isolation could not be verified, so the auth key is hidden.*) zamiast go wydawać.
-- Dołączenie wymaga klucza uwierzytelniającego, który mogą utworzyć tylko Owner i Admin. Klucze wygasają po 90 dniach. Drony otrzymują klucz automatycznie podczas parowania lub **Push to Drone**, i tylko za zgodą Owner lub Admin.
-- Usunięcie urządzenia w **Network** usuwa je z serwera VPN.
+- Fleet Manager nie prowadzi już własnej sieci VPN. Stacja naziemna łączy się z dronem przez bezpośredni link drona lub własny VPN drona. Zobacz [Podłącz stację naziemną](./connect-gcs.mdx).
+- Bezpośredni link jest zatwierdzany dla każdego drona na samym dronie, w UAVcast-Pro, więc stacja naziemna jednej organizacji nigdy nie dociera do drona innej organizacji.
 
 ## Kontrola dostępu {/* #access-control */}
 
@@ -42,11 +41,9 @@ Ta strona jest przeznaczona dla osób, które zatwierdzają Fleet Manager: specj
 | Misje | Do momentu usunięcia lub usunięcia organizacji |
 | Zgłoszenia do wsparcia i ich zrzuty ekranu | Przechowywane na potrzeby wsparcia |
 
-Fleet Manager nie przechowuje wideo. Wideo i MAVLink do stacji naziemnych przechodzą przez VPN między twoimi urządzeniami, a Fleet Manager ich nie nagrywa.
+Fleet Manager nie przechowuje wideo. Wideo i MAVLink do stacji naziemnych przechodzą bezpośrednio między twoimi urządzeniami, przez bezpośredni link drona lub własny VPN, a Fleet Manager ich nie nagrywa.
 
 Terminal i zdalne proxy UAVcast-Pro przechodzą przez szyfrowane połączenie Fleet Manager do drona; ich zawartość nie jest zapisywana.
-
-Ruch VPN przechodzi bezpośrednio między twoimi urządzeniami, gdy na to pozwalają sieci. Gdy nie pozwalają (na przykład za ścisłym NAT lub w sieci operatora komórkowego), przechodzi przez publiczne serwery przekaźnikowe Tailscale (DERP). Ruch pozostaje w obu przypadkach szyfrowany end-to-end przez WireGuard; UAVmatrix nie prowadzi przekaźnika.
 
 ## Podmioty trzecie {/* #third-parties */}
 

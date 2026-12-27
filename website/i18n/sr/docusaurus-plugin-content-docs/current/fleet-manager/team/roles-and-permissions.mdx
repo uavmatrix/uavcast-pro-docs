@@ -1,7 +1,7 @@
 ---
 title: "Uloge i dozvole u aplikaciji Fleet Manager (Vlasnik, Admin, Posmatrač)"
 sidebar_label: "Uloge i dozvole"
-description: "Tačna matrica dozvola za uloge Vlasnik, Admin i Posmatrač u aplikaciji Fleet Manager: uparivanje, komande letenja, terminal, misije, VPN i tim."
+description: "Tačna matrica dozvola za uloge Vlasnik, Admin i Posmatrač u aplikaciji Fleet Manager: uparivanje, komande letenja, terminal, misije i tim."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager ima tri uloge, podešene po organizaciji. Osoba može biti Admin u
 | Uloga | Ukratko |
 |---|---|
 | **Vlasnik** | Sve što može Admin, plus brisanje organizacije i prenos vlasništva. Tačno jedan po organizaciji: osoba koja ju je napravila ili ona kojoj je vlasništvo preneto. |
-| **Admin** | Vodi flotu: uparuje i uklanja dronove, šalje komande, otvara terminal, planira i otprema misije, upravlja VPN-om i dodelama strimova, i upravlja timom. |
-| **Posmatrač** | Samo za čitanje. Vidi kontrolnu tablu, flotu, mapu uživo, istoriju letova, misije, mrežu i tim, ali ne može ništa da menja ni da komanduje. |
+| **Admin** | Vodi flotu: uparuje i uklanja dronove, šalje komande, otvara terminal, planira i otprema misije, i upravlja timom. |
+| **Posmatrač** | Samo za čitanje. Vidi kontrolnu tablu, flotu, mapu uživo, istoriju letova, misije, zemaljske stanice i tim, ali ne može ništa da menja ni da komanduje. |
 
 Novi članovi se pozivaju kao Admin ili Posmatrač. Uloga vlasnika menja nosioca samo preko opcije [Prenesi vlasništvo](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ Matrica dolazi iz pravila o dozvolama koje Fleet Manager primenjuje na serveru, 
 | Vidi sačuvane misije | ✓ | ✓ | ✓ |
 | Pravi, menja i briše misije | ✓ | ✓ | – |
 | **Otpremi na dron** | ✓ | ✓ | – |
-| **Mreža i VPN** | | | |
-| Vidi stranicu Mreža, uređaje i dodele strimova | ✓ | ✓ | ✓ |
-| Vidi VPN ključ za autentifikaciju i **Komanda za povezivanje GCS-a** | ✓ | ✓ | – |
-| Uključuje VPN, generiše ključeve za autentifikaciju, **Pošalji na dron** | ✓ | ✓ | – |
-| Preimenuje, menja tip ili uklanja VPN uređaje | ✓ | ✓ | – |
-| Dodaje, pauzira ili uklanja dodele strimova | ✓ | ✓ | – |
-| Briše VPN mrežu | ✓ | ✓ | – |
 | **Tim** | | | |
 | Vidi članove i uloge | ✓ | ✓ | ✓ |
 | Poziva članove (kao Admin ili Posmatrač) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Admin može da poziva nove administratore, da spusti drugog administratora na Po
 :::
 
 :::info Šta vide posmatrači
-Posmatrači dobijaju iste stranice, bez kontrola. Kontrolni panel drona posmatraču prikazuje stanje i zapise uživo, ali bez dugmadi za režim leta, misiju ili armovanje i bez jezička Terminal. Na stranici **Mreža** posmatrači ne vide VPN ključ za autentifikaciju: *Samo vlasnici i administratori mogu da vide VPN ključ za autentifikaciju.* Fleet Manager takođe proverava svaku komandu na serveru, pa posmatrač ne može da je pošalje ni na neki drugi način.
+Posmatrači dobijaju iste stranice, bez kontrola. Kontrolni panel drona posmatraču prikazuje stanje i zapise uživo, ali bez dugmadi za režim leta, misiju ili armovanje i bez jezička Terminal. Fleet Manager takođe proverava svaku komandu na serveru, pa posmatrač ne može da je pošalje ni na neki drugi način.
 :::
 
 ## Izbor uloga za poslovnu flotu {#choosing-roles-for-a-business-fleet}

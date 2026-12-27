@@ -1,7 +1,7 @@
 ---
 title: Fleet Manager güvenliği, şifreleme ve veri saklama
 sidebar_label: Güvenlik ve veri saklama
-description: Fleet Manager, drone'ları drone başına TLS sertifikalarıyla korur, organizasyonları özel WireGuard VPN'lerinde birbirinden yalıtır, rolleri sunucuda uygular ve verileri saklar.
+description: Fleet Manager, drone'ları drone başına TLS sertifikalarıyla korur, rolleri organizasyon bazında sunucuda uygular ve verileri saklar.
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Bu sayfa, Fleet Manager'ı onaylamak zorunda olan kişiler içindir: güvenlik g
 - **Drone başına istemci sertifikaları.** Eşleştirme sırasında Fleet Manager her drone'a kendi TLS istemci sertifikasını verir. Drone, bu sertifikayla Fleet Manager'ın MQTT aracısına **8883** portundan bağlanır; bu, aracının tek genel dinleyicisidir. Paylaşılan bir parola yoktur.
 - **Her drone yalnızca kendi konularını kullanabilir.** Sertifikanın kimliği drone'un cihaz kimliğidir ve aracı, bir drone'un yalnızca kendi konuları altında yayın yapmasına ve abone olmasına izin verir. Ele geçirilen bir drone, diğerini okuyamaz veya komut veremez.
 - **Yalnızca giden bağlantı.** Drone'lar Fleet Manager'a dışarıya doğru bağlanır. Drone'da veya ağında gelen bağlantılar için port açmanız gerekmez.
-- **Kısa eşleştirme süresi.** Eşleştirme kodları rastgele 8 rakamdan oluşur, 5 dakika geçerlidir ve yalnızca bir kez kullanılabilir. Kod kontrolleri hız sınırlıdır (kullanıcı başına dakikada 10 kod kontrolü ve 5 eşleştirme denemesi). Drone'un sertifikası ve VPN anahtarı yalnızca drone ilk kez bağlanana kadar verilir ve hiçbir zaman kodun süresi dolduktan 15 dakika sonrasına kalmaz.
+- **Kısa eşleştirme süresi.** Eşleştirme kodları rastgele 8 rakamdan oluşur, 5 dakika geçerlidir ve yalnızca bir kez kullanılabilir. Kod kontrolleri hız sınırlıdır (kullanıcı başına dakikada 10 kod kontrolü ve 5 eşleştirme denemesi). Drone'un sertifikası yalnızca drone ilk kez bağlanana kadar verilir ve hiçbir zaman kodun süresi dolduktan 15 dakika sonrasına kalmaz.
 - **Sertifika yükseltmeleri.** Fleet Manager sertifika şemasını sıkılaştırdığında, eski drone'lar sessizce güvenilmek yerine **Re-pair required** olarak işaretlenir.
 
-## Organizasyon başına özel VPN {/* #private-vpn-per-organization */}
+## Yer kontrol istasyonundan drone'lara ulaşma {/* #private-vpn-per-organization */}
 
-- Her organizasyon, Fleet Manager'ın VPN sunucusunda (`vpn-connect.uavmatrix.com`) kendi ağını alır. Bu, kendi barındırdığımız, Tailscale ile uyumlu bir denetim sunucusudur. Cihazlar arasındaki trafik WireGuard ile uçtan uca şifrelenir. Bir organizasyonun cihazları, başka bir organizasyonun cihazlarını göremez: VPN sunucusu her organizasyon için ayrı bir erişim kuralı uygular. Fleet Manager bu izolasyonu doğrulayamazsa, bir anahtar vermek yerine doğrulama anahtarını gizler (*VPN isolation could not be verified, so the auth key is hidden.*).
-- Katılmak için yalnızca Owner ve Admin rollerinin oluşturabildiği bir doğrulama anahtarı (auth key) gerekir. Anahtarlar 90 gün sonra sona erer. Drone'lar anahtarı eşleştirme sırasında veya **Push to Drone** ile otomatik olarak alır; bu, yalnızca bir Owner'ın veya Admin'in onayıyla olur.
-- **Network** sayfasında bir cihazı kaldırmak, onu VPN sunucusundan da kaldırır.
+- Fleet Manager artık kendi VPN'ini çalıştırmıyor. Yer kontrol istasyonu, drone'a doğrudan bağlantı veya drone'un kendi VPN'i üzerinden ulaşır. Bkz. [Yer kontrol istasyonunu bağlayın](./connect-gcs.mdx).
+- Doğrudan bağlantı her drone için drone üzerinde UAVcast-Pro'da onaylanır; bir organizasyonun yer kontrol istasyonu başka bir organizasyonun drone'una hiçbir zaman ulaşamaz.
 
 ## Erişim denetimi {/* #access-control */}
 
@@ -42,11 +41,9 @@ Bu sayfa, Fleet Manager'ı onaylamak zorunda olan kişiler içindir: güvenlik g
 | Görevler | Silinene kadar veya organizasyon silinene kadar |
 | Destek talepleri ve ekran görüntüleri | Destek için saklanır |
 
-Fleet Manager video saklamaz. Yer kontrol istasyonlarına giden video ve MAVLink, cihazlarınız arasında VPN üzerinden iletilir; Fleet Manager bunları kaydetmez.
+Fleet Manager video saklamaz. Yer kontrol istasyonlarına giden video ve MAVLink, doğrudan bağlantı veya kendi VPN'iniz üzerinden cihazlarınız arasında iletilir; Fleet Manager bunları kaydetmez.
 
 Terminal ve uzaktan UAVcast-Pro proxy'si, Fleet Manager'ın şifreli bağlantısı üzerinden drone'a iletilir; içerikleri saklanmaz.
-
-Ağlar izin verdiğinde VPN trafiği doğrudan cihazlarınız arasında gider. İzin vermediğinde (örneğin sıkı NAT veya mobil operatör arkasında), Tailscale'in genel röle (DERP) sunucularına geçer. Her durumda trafik WireGuard ile uçtan uca şifreli kalır; UAVmatrix bir röle işletmez.
 
 ## Üçüncü taraflar {/* #third-parties */}
 

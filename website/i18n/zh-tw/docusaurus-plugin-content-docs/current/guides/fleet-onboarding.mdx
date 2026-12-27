@@ -1,13 +1,13 @@
 ---
 title: "使用 Fleet Manager 完成無人機機隊上線"
 sidebar_label: 機隊上線
-description: "規劃授權，然後為 20 台以上的 UAVcast-Pro 無人機命名、配對並連接至 UAVmatrix Fleet Manager，包含團隊角色、組織 VPN 與串流綁定。"
+description: "規劃授權，然後為 20 台以上的 UAVcast-Pro 無人機命名、配對並連接至 UAVmatrix Fleet Manager，包含團隊角色與地面站。"
 sidebar_position: 9
 ---
 
 # 使用 Fleet Manager 完成無人機機隊上線 {/* #onboard-a-fleet-of-drones-with-fleet-manager */}
 
-本指南說明如何一次將約 20 台無人機加入 [UAVmatrix Fleet Manager](../fleet-manager/index.mdx)：包括授權、命名、配對、組織 VPN，以及將地面站連接至無人機。本指南假設每台無人機都已執行 UAVcast-Pro、飛行控制器已連接，且可存取網際網路。
+本指南說明如何一次將約 20 台無人機加入 [UAVmatrix Fleet Manager](../fleet-manager/index.mdx)：包括授權、命名、配對，以及連接地面站。本指南假設每台無人機都已執行 UAVcast-Pro、飛行控制器已連接，且可存取網際網路。
 
 ## 1. 規劃授權 {/* #1-plan-the-licenses */}
 
@@ -44,8 +44,7 @@ sidebar_position: 9
 2. 在 Fleet Manager 中，前往 **Fleet → Connect a drone**。
 3. **Select Organization**，然後 **Enter Pairing Code**。
 4. **Confirm Device**：確認名稱、主機名稱、架構與 UAVcast 版本，以確保您配對的是預期的那台無人機。
-5. **VPN Connection**：若地面站應透過組織的 VPN 連線至無人機，請勾選 **Enable VPN for this UAV**。若無人機已使用 Tailscale，**Replace existing VPN with Fleet Manager network** 會將它移至組織的網路。
-6. **Complete Pairing**。在 UAVcast-Pro 中，**Fleet Connection** 會變為 **Connected**。
+5. **Complete Pairing**。在 UAVcast-Pro 中，**Fleet Connection** 會變為 **Connected**。
 
 </Steps>
 
@@ -59,19 +58,12 @@ sidebar_position: 9
 
 ## 6. 連接地面站 {/* #6-connect-the-ground-stations */}
 
-<Steps>
+Fleet Manager 本身就會在即時地圖上顯示每架無人機的遙測與控制，無需 VPN，也無需任何設定。若要從操作員電腦上的地面控制軟體飛行無人機：
 
-1. 前往 **Network**，若組織的 VPN 尚未開啟，請按下 **Enable VPN Network**。
-2. 按下 **Connect a Device**，選擇 **Ground Control Station (GCS)**，並複製 **GCS Connection Command**。請在已安裝 Tailscale 的**地面站筆電**上於終端機執行此指令。請勿將其貼到 UAVcast-Pro 中。
-3. 地面站連線後，會出現在 **Ground Stations** 下。
-4. 在 **Stream Bindings** 下，按下 **Add Stream Binding**，並將每台無人機連結至應接收其串流的地面站。無人機必須在線上，因為 Fleet Manager 會將目的地推送給它。
-5. 每個綁定都會在該地面站上取得自己的一組連接埠：第一台無人機使用預設值 5600（視訊）與 14550（遙測），之後每台無人機各取得下一組可用的連接埠。請依各綁定所示的連接埠設定地面站軟體。
+- **MavCraft**：從 Fleet Manager 的 **Connect GCS** 複製無人機的 **Connect ID**，並貼到 MavCraft。操作員會在無人機上的 UAVcast-Pro 中，於 **Ground Control Stations → Direct link** 核准連線。無需 VPN，也無需連接埠轉發。
+- **QGroundControl 或 Mission Planner**：在 UAVcast-Pro 中設定無人機自己的 Tailscale 或 ZeroTier VPN，讓筆電連上同一網路，並在無人機的 **Ground Control Stations** 頁面中將其新增為目的地，使用各自的連接埠。
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Fleet Manager 的 Network 頁面，串流綁定將多台無人機連結至同一地面站，並自動分配連接埠" caption="Network → Stream Bindings：每個綁定會顯示其地面站，以及視訊與遙測連接埠。" />
-
-詳細說明：[連接地面站](../fleet-manager/connect-gcs.mdx) 與 [串流綁定](../fleet-manager/connect-gcs.mdx)。
+詳細說明：[連接地面站](../fleet-manager/connect-gcs.mdx)。
 
 :::note 雙路串流與音訊
 每個綁定在地面站上都有自己的一組連接埠，並在視訊連接埠之後保留空間，供無人機的第二台攝影機與音訊使用，因此多台無人機可共用同一個地面站。

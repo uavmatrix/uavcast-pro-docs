@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale är ett VPN baserat på WireGuard. Om ditt team redan använder det är det snabbaste sättet att nå en drönare över 4G: drönaren och din bärbara dator ansluter till samma tailnet och pratar med varandra på sina `100.x.y.z`-adresser.
 
-Har du inget tailnet? Fleet Manager-VPN:et, som ingår i din licens, gör samma sak utan Tailscale-konto. Se [Flyg bortom synhåll över 4G](./bvlos-4g.mdx) och [Lägg till en flotta](./fleet-onboarding.mdx).
+Kör du inget tailnet? UAVcast-Pro kan i stället ansluta till ditt eget ZeroTier-nätverk: se [Nå din drönare över 4G med ett VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Du behöver:** UAVcast-Pro med internet på drönaren (Wi-Fi eller modem), ett Tailscale-konto och Tailscale-klienten på din bärbara dator.
 
@@ -26,7 +26,7 @@ Har du inget tailnet? Fleet Manager-VPN:et, som ingår i din licens, gör samma 
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Sidan Virtuellt privat nätverk med Aktivera VPN Ja, Tjänster Tailscale, flikarna Fleet Manager, Webbinloggning och Autentiseringsnyckel, och VPN-information som visar Inte ansluten" caption="Virtuellt privat nätverk med Tjänster inställd på Tailscale, innan drönaren har loggats in (Inte ansluten). Efter inloggningen visar VPN-information anslutningsdetaljerna." />
+<Screenshot id="uavcast-pro/private-network" alt="Sidan Virtuellt privat nätverk med Aktivera VPN Ja, Tjänster Tailscale, flikarna Webbinloggning och Autentiseringsnyckel, och VPN-information som visar Inte ansluten" caption="Virtuellt privat nätverk med Tjänster inställd på Tailscale, innan drönaren har loggats in (Inte ansluten). Efter inloggningen visar VPN-information anslutningsdetaljerna." />
 
 :::tip Stäng av nyckelutgång för drönare
 Tailscale-enhetsnycklar går ut, och en drönare med en utgången nyckel faller ut ur tailnet tills någon loggar in den igen. Fältet **Går ut** visar när. Inaktivera nyckelutgång för de drönare du driftsätter i Tailscales adminkonsol.
@@ -63,4 +63,3 @@ Fältet **Relä** på sidan **Virtuellt privat nätverk** visar om trafiken går
 
 - Kan inte pinga drönaren: [VPN är anslutet men kan inte nå drönaren](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping fungerar men ingen telemetri: [Ingen telemetri i markstationen](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Om drönaren senare parkopplas med Fleet Manager och du väljer **Ersätt befintligt VPN med Fleet Managers nätverk**, lämnar den ditt tailnet och ansluter till organisationens nätverk.

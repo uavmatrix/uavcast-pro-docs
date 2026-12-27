@@ -34,7 +34,7 @@ Trotz der Bezeichnung **Ziel-IP oder Host** akzeptiert UAVcast-Pro nur eine IPv4
 | Wo sich die Bodenstation befindet | Verwenden |
 |---|---|
 | Im gleichen WLAN oder Ethernet-Netz wie die Drohne | Die LAN-Adresse der Bodenstation, zum Beispiel `192.168.1.20`. |
-| Überall, über 4G/LTE | Die **VPN**-Adresse der Bodenstation (ZeroTier, Tailscale oder Fleet Manager). Siehe [VPN](../connectivity/vpn.mdx). |
+| Überall, über 4G/LTE | Die **VPN**-Adresse der Bodenstation (Ihr eigenes ZeroTier- oder Tailscale-Netz). Siehe [VPN](../connectivity/vpn.mdx). |
 | Mehrere Computer | Ein Ziel pro Computer. |
 
 ## Einstellungen des Ziels {#destination-settings}
@@ -86,9 +86,9 @@ Legen Sie pro Computer ein Ziel an. Laufen zwei Bodenstationen auf **demselben**
 
 Nutzen Sie **Nur Lesen** für Beobachter, Nutzlast-Bediener oder einen zweiten Bildschirm: Sie sehen alles, können das Fahrzeug aber nicht steuern.
 
-## Ziele aus Fleet Manager {#destinations-from-fleet-manager}
+## Eine direkte Verbindung aus Fleet Manager genehmigen {#approve-a-direct-link-from-fleet-manager}
 
-Ist die Drohne mit Fleet Manager gekoppelt und legen Sie dort ein Stream-Binding an, trägt Fleet Manager das Ziel für Sie ein. Diese Karten zeigen ein Wolkensymbol (*Verwaltet vom Fleet Manager*). Ändern Sie sie in Fleet Manager statt hier. Siehe [Mit Fleet Manager koppeln](../fleet-pairing.mdx).
+Ist die Drohne mit Fleet Manager gekoppelt, können Sie eine MavCraft-Bodenstation die direkte Verbindung der Drohne nutzen lassen. Eine wartende Anfrage erscheint auf dieser Seite unter **Direct link**: Wählen Sie **Allow** und bestätigen Sie den 6-stelligen Code, um sie zu genehmigen. Siehe [Bodenstation mit Fleet Manager verbinden](../../fleet-manager/connect-gcs.mdx).
 
 ## Prüfen, ob Daten ankommen {#check-that-data-is-flowing}
 

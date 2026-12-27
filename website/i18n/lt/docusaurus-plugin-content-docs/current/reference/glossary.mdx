@@ -21,7 +21,7 @@ Atvirasis autopiloto firmware multikopteriams, lėktuvams, VTOL, ropėms ir valt
 
 ### Autentifikavimo raktas {#auth-key}
 
-Tailscale raktas, kuris prijungia įrenginį prie tailnet be naršyklės. Fleet Manager naudoja autentifikavimo raktus, kad antžeminės stotys patektų į organizacijos VPN.
+Tailscale raktas, kuris prijungia įrenginį prie tailnet be naršyklės. UAVcast-Pro gali juo prijungti droną prie jūsų Tailscale tinklo.
 
 ### Bitų srautas {#bitrate}
 
@@ -119,10 +119,6 @@ Transportas, kurį UAVcast-Pro naudoja vaizdui ir telemetrijai: greitas, be paka
 
 ArduPilot parametrai, nustatantys, kokiu protokolu kalba nuosekliasis prievadas (2 = MAVLink2) ir kokia sparta jis veikia.
 
-### Srauto priskyrimas {#stream-binding}
-
-Fleet Manager ryšys, kuris siunčia vieno drono vaizdą ir telemetriją vienai antžeminei stočiai jos pačios prievadais.
-
 ### sysid / compid {#sysid--compid}
 
 MAVLink sistemos ID (kuris aparatas) ir komponento ID (kuri jo dalis). Skrydžio valdiklis paprastai turi sysid 1 ir compid 1.
@@ -133,11 +129,11 @@ Privatus Tailscale tinklas.
 
 ### Tailscale {#tailscale}
 
-VPN, pagrįstas WireGuard. UAVcast-Pro gali prisijungti prie jūsų tailnet arba prie Fleet Manager organizacijos tinklo.
+VPN, pagrįstas WireGuard. UAVcast-Pro gali prisijungti prie jūsų tailnet.
 
 ### UAVnet {#uavnet}
 
-UAVmatrix talpinamas ZeroTier tinklo valdiklis adresu uavnet.uavmatrix.com. Jis atsisakomas ir keičiamas Fleet Manager VPN; esami naudotojai turėtų persikelti į Fleet Manager.
+UAVmatrix talpinamas ZeroTier tinklo valdiklis adresu uavnet.uavmatrix.com. Jis atsisakomas; persikelkite į savo Tailscale ar ZeroTier tinklą.
 
 ### VRS (virtuali bazinė stotis) {#vrs-virtual-reference-station}
 

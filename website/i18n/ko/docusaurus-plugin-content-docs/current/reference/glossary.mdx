@@ -21,7 +21,7 @@ sidebar_position: 6
 
 ### 인증 키 {#auth-key}
 
-브라우저 없이 장치를 테일넷에 로그인시키는 Tailscale 키입니다. Fleet Manager는 인증 키를 사용해 지상국을 조직의 VPN에 참여시킵니다.
+브라우저 없이 장치를 테일넷에 로그인시키는 Tailscale 키입니다. UAVcast-Pro는 이 키로 드론을 자신의 Tailscale 네트워크에 참여시킬 수 있습니다.
 
 ### 비트레이트 {#bitrate}
 
@@ -119,10 +119,6 @@ UAVcast-Pro가 영상과 텔레메트리에 쓰는 전송 방식입니다. 빠�
 
 시리얼 포트가 사용할 프로토콜(2 = MAVLink2)과 속도를 정하는 ArduPilot 파라미터입니다.
 
-### 스트림 바인딩 {#stream-binding}
-
-Fleet Manager에서 드론 하나의 영상과 텔레메트리를, 자체 포트를 써서 지상국 하나로 보내는 링크입니다.
-
 ### sysid / compid {#sysid--compid}
 
 MAVLink 시스템 ID(어느 기체인지)와 컴포넌트 ID(기체의 어느 부분인지)입니다. 비행 컨트롤러는 보통 sysid 1, compid 1입니다.
@@ -133,11 +129,11 @@ MAVLink 시스템 ID(어느 기체인지)와 컴포넌트 ID(기체의 어느 �
 
 ### Tailscale {#tailscale}
 
-WireGuard 기반의 VPN입니다. UAVcast-Pro는 사용자의 테일넷이나 Fleet Manager 조직 네트워크에 참여할 수 있습니다.
+WireGuard 기반의 VPN입니다. UAVcast-Pro는 사용자의 테일넷에 참여할 수 있습니다.
 
 ### UAVnet {#uavnet}
 
-uavnet.uavmatrix.com에서 호스팅되는 UAVmatrix의 ZeroTier 네트워크 컨트롤러입니다. Fleet Manager VPN으로 대체하기 위해 서비스가 종료되는 중입니다. 기존 사용자는 Fleet Manager로 옮기세요.
+uavnet.uavmatrix.com에서 호스팅되는 UAVmatrix의 ZeroTier 네트워크 컨트롤러입니다. 서비스가 종료되는 중입니다. 자체 Tailscale 또는 ZeroTier 네트워크로 옮기세요.
 
 ### VRS (가상 기준국) {#vrs-virtual-reference-station}
 

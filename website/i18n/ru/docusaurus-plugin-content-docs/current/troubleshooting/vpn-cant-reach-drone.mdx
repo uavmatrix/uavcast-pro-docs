@@ -1,7 +1,7 @@
 ---
 title: "VPN подключён, но до дрона нет доступа"
 sidebar_label: VPN не видит дрон
-description: "VPN Fleet Manager, Tailscale или ZeroTier сообщает о подключении, но ping до дрона не проходит? Проверьте авторизацию, сеть или tailnet, интернет и IP наземной станции."
+description: "Tailscale или ZeroTier сообщает о подключении, но ping до дрона не проходит? Проверьте авторизацию, сеть или tailnet, интернет и IP наземной станции."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ sidebar_position: 11
 
 </Steps>
 
-В приватной сети ZeroTier каждое устройство, которое подключается (дрон, ноутбук, планшет), нужно один раз авторизовать в контроллере, прежде чем оно получит адрес. (Сети UAVnet тоже приватные; UAVnet выводится из эксплуатации, поэтому перейдите на Fleet Manager VPN.)
+В приватной сети ZeroTier каждое устройство, которое подключается (дрон, ноутбук, планшет), нужно один раз авторизовать в контроллере, прежде чем оно получит адрес. (Сети UAVnet тоже приватные; UAVnet выводится из эксплуатации, поэтому перейдите на собственную сеть Tailscale или ZeroTier.)
 
 **Tailscale:** дрон показывает **Подключено** с **IPv4 адрес** (100.x.y.z), когда он в сети. Если там написано **Нет подключения**, используйте **Веб-вход → Сгенерировать URL для входа** или вкладку **Ключ аутентификации** с ключом из консоли администратора Tailscale.
 
@@ -40,10 +40,8 @@ sidebar_position: 11
 
 - **ZeroTier**: на ноутбуке подключитесь к тому же Network ID и авторизуйте ноутбук в контроллере. В Windows проверьте значок ZeroTier в трее; в Linux выполните `sudo zerotier-cli listnetworks`. Статус должен быть `OK`.
 - **Tailscale**: клиент Tailscale одновременно состоит только в одном tailnet. На ноутбуке выполните `tailscale status`. Дрон должен быть в списке. Если его там нет, ноутбук вошёл в другой аккаунт или tailnet.
-- **Fleet Manager VPN**: если дрон сопряжён с Fleet Manager и VPN, он находится в сети вашей организации, а не в вашем личном Tailscale. Подключите ноутбук командой, которую Fleet Manager выдаёт в разделе **Network** (`tailscale up --login-server=… --authkey=…`), и выполняйте её **на ноутбуке, но никогда на дроне**. См. [Подключение наземной станции](../fleet-manager/connect-gcs.mdx).
-
-:::warning Сопряжение может заменить VPN дрона
-Когда вы сопрягаете дрон в Fleet Manager с опцией **Replace existing VPN with Fleet Manager network**, дрон покидает текущую сеть Tailscale и подключается к сети организации. Ноутбуки в старом tailnet больше не могут до него достучаться.
+:::note Летаете сопряжённым дроном из наземной станции?
+Fleet Manager больше не запускает собственный VPN. Чтобы подключиться к сопряжённому дрону из MavCraft, QGroundControl или Mission Planner, см. [Подключение наземной станции к Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Проверка 3: истёкший ключ Tailscale {/* #check-3 */}
@@ -66,4 +64,4 @@ VPN работает через собственное интернет-подк
 
 [Скачайте журналы](./collect-logs.mdx) с выбранным **VPN менеджер** и отправьте их на **support@uavmatrix.com** вместе с выводом `zerotier-cli listnetworks` или `tailscale status` с дрона и с ноутбука.
 
-Связанное: [Настройки VPN](../uavcast-pro/connectivity/vpn.mdx) · [Сеть Fleet Manager](../fleet-manager/connect-gcs.mdx)
+Связанное: [Настройки VPN](../uavcast-pro/connectivity/vpn.mdx) · [Подключение наземной станции к Fleet Manager](../fleet-manager/connect-gcs.mdx)

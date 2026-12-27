@@ -1,7 +1,7 @@
 ---
 title: "Roluri și permisiuni în Fleet Manager (Proprietar, Administrator, Observator)"
 sidebar_label: "Roluri și permisiuni"
-description: "Matricea exactă de permisiuni pentru rolurile Proprietar, Administrator și Observator din Fleet Manager: asociere, comenzi de zbor, terminal, misiuni, VPN și echipă."
+description: "Matricea exactă de permisiuni pentru rolurile Proprietar, Administrator și Observator din Fleet Manager: asociere, comenzi de zbor, terminal, misiuni și echipă."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager are trei roluri, stabilite pe organizație. O persoană poate fi A
 | Rol | Pe scurt |
 |---|---|
 | **Proprietar** | Tot ce poate face un Administrator, plus ștergerea organizației și transferul proprietății. Exact unul pe organizație: persoana care a creat-o sau cea către care a fost transferată proprietatea. |
-| **Administrator** | Conduce flota: asociază și elimină drone, trimite comenzi, deschide terminalul, planifică și încarcă misiuni, gestionează VPN-ul și atribuirile de fluxuri și gestionează echipa. |
-| **Observator** | Doar citire. Vede panoul de control, flota, harta în timp real, istoricul zborurilor, misiunile, rețeaua și echipa, dar nu poate modifica sau comanda nimic. |
+| **Administrator** | Conduce flota: asociază și elimină drone, trimite comenzi, deschide terminalul, planifică și încarcă misiuni și gestionează echipa. |
+| **Observator** | Doar citire. Vede panoul de control, flota, harta în timp real, istoricul zborurilor, misiunile, stațiile de sol și echipa, dar nu poate modifica sau comanda nimic. |
 
 Membrii noi sunt invitați ca Administrator sau Observator. Rolul de Proprietar se schimbă doar prin [Transferă proprietatea](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ Matricea provine din regulile de permisiuni pe care Fleet Manager le aplică pe 
 | Vezi misiunile salvate | ✓ | ✓ | ✓ |
 | Creează, editează și șterge misiuni | ✓ | ✓ | – |
 | **Încarcă pe dronă** | ✓ | ✓ | – |
-| **Rețea și VPN** | | | |
-| Vezi pagina Rețea, dispozitivele și atribuirile de fluxuri | ✓ | ✓ | ✓ |
-| Vezi cheia de autentificare VPN și **Comanda de conectare GCS** | ✓ | ✓ | – |
-| Activează VPN-ul, generează chei de autentificare, **Trimite pe dronă** | ✓ | ✓ | – |
-| Redenumește, schimbă tipul sau elimină dispozitivele VPN | ✓ | ✓ | – |
-| Adaugă, pune pe pauză sau elimină atribuiri de fluxuri | ✓ | ✓ | – |
-| Șterge rețeaua VPN | ✓ | ✓ | – |
 | **Echipă** | | | |
 | Vezi membrii și rolurile | ✓ | ✓ | ✓ |
 | Invită membri (ca Administrator sau Observator) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Un Administrator poate invita noi Administratori, poate retrograda un alt Admini
 :::
 
 :::info Ce vede un Observator
-Observatorii văd aceleași pagini, fără comenzi. Panoul de control dronă îi arată unui Observator starea în timp real și jurnalele, dar nu și butoanele pentru modul de zbor, misiune sau armare și nici fila Terminal. Pe **Rețea**, Observatorii nu văd cheia de autentificare VPN: *Doar proprietarii și administratorii pot vedea cheia de autentificare VPN.* Fleet Manager verifică și el fiecare comandă pe server, așa că un Observator nu poate trimite una pe alte căi.
+Observatorii văd aceleași pagini, fără comenzi. Panoul de control dronă îi arată unui Observator starea în timp real și jurnalele, dar nu și butoanele pentru modul de zbor, misiune sau armare și nici fila Terminal. Fleet Manager verifică și el fiecare comandă pe server, așa că un Observator nu poate trimite una pe alte căi.
 :::
 
 ## Alegerea rolurilor pentru o flotă comercială {#choosing-roles-for-a-business-fleet}

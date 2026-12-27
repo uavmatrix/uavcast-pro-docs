@@ -21,7 +21,7 @@ sidebar_position: 6
 
 ### Κλειδί πιστοποίησης (Auth key) {#auth-key}
 
-Κλειδί Tailscale που συνδέει μια συσκευή σε ένα tailnet χωρίς περιηγητή. Το Fleet Manager χρησιμοποιεί κλειδιά πιστοποίησης για να βάλει τους σταθμούς εδάφους στο VPN του οργανισμού.
+Κλειδί Tailscale που συνδέει μια συσκευή σε ένα tailnet χωρίς περιηγητή. Το UAVcast-Pro μπορεί να χρησιμοποιήσει ένα για να συνδέσει ένα drone στο δικό σας tailnet Tailscale.
 
 ### Bitrate {#bitrate}
 
@@ -119,10 +119,6 @@ sidebar_position: 6
 
 Παράμετροι του ArduPilot που ορίζουν τι μιλά μια σειριακή θύρα (2 = MAVLink2) και με ποια ταχύτητα.
 
-### Αντιστοίχιση ροής {#stream-binding}
-
-Στο Fleet Manager, μια σύνδεση που στέλνει το βίντεο και την τηλεμετρία ενός drone σε έναν σταθμό εδάφους, στις δικές της θύρες.
-
 ### sysid / compid {#sysid--compid}
 
 Το αναγνωριστικό συστήματος MAVLink (ποιο όχημα) και το αναγνωριστικό συστατικού (ποιο μέρος του οχήματος). Ο ελεγκτής πτήσης είναι συνήθως sysid 1, compid 1.
@@ -133,11 +129,11 @@ sidebar_position: 6
 
 ### Tailscale {#tailscale}
 
-Ένα VPN βασισμένο στο WireGuard. Το UAVcast-Pro μπορεί να συνδεθεί στο tailnet σας ή στο δίκτυο του οργανισμού στο Fleet Manager.
+Ένα VPN βασισμένο στο WireGuard. Το UAVcast-Pro μπορεί να συνδεθεί στο tailnet σας.
 
 ### UAVnet {#uavnet}
 
-Ο φιλοξενούμενος ελεγκτής δικτύου ZeroTier της UAVmatrix, στο uavnet.uavmatrix.com. Καταργείται και αντικαθίσταται από το VPN του Fleet Manager· οι υπάρχοντες χρήστες πρέπει να μεταφερθούν στο Fleet Manager.
+Ο φιλοξενούμενος ελεγκτής δικτύου ZeroTier της UAVmatrix, στο uavnet.uavmatrix.com. Καταργείται· οι υπάρχοντες χρήστες πρέπει να μεταφερθούν στο δικό τους δίκτυο Tailscale ή ZeroTier.
 
 ### VRS (εικονικός σταθμός αναφοράς) {#vrs-virtual-reference-station}
 

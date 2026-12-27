@@ -1,13 +1,13 @@
 ---
 title: "Eine Drohnenflotte mit Fleet Manager einrichten"
 sidebar_label: "Flotte einrichten"
-description: "Lizenzen planen, dann 20 und mehr UAVcast-Pro-Drohnen benennen, koppeln und mit UAVmatrix Fleet Manager verbinden, mit Teamrollen, dem VPN der Organisation und Stream-Bindungen."
+description: "Lizenzen planen, dann 20 und mehr UAVcast-Pro-Drohnen benennen, koppeln und mit UAVmatrix Fleet Manager verbinden, mit Teamrollen und Bodenstationen."
 sidebar_position: 9
 ---
 
 # Eine Drohnenflotte mit Fleet Manager einrichten
 
-Diese Anleitung führt Sie durch die Aufnahme einer Flotte von zum Beispiel 20 Drohnen in [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) in einem Durchgang: Lizenzen, Benennung, Kopplung, das VPN der Organisation und die Verbindung der Bodenstationen mit den Drohnen. Sie setzt voraus, dass auf jeder Drohne bereits UAVcast-Pro mit angeschlossenem Flugcontroller und Internetzugang läuft.
+Diese Anleitung führt Sie durch die Aufnahme einer Flotte von zum Beispiel 20 Drohnen in [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) in einem Durchgang: Lizenzen, Benennung, Kopplung und die Verbindung der Bodenstationen mit den Drohnen. Sie setzt voraus, dass auf jeder Drohne bereits UAVcast-Pro mit angeschlossenem Flugcontroller und Internetzugang läuft.
 
 ## 1. Die Lizenzen planen {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Wiederholen Sie das für jede Drohne. Mit zwei nebeneinander geöffneten Browser
 2. Gehen Sie in Fleet Manager zu **Flotte → Gerät koppeln**.
 3. Wählen Sie **Organisation auswählen** und dann **Kopplungscode eingeben**.
 4. **Gerät bestätigen**: Prüfen Sie Name, Hostname, Architektur und UAVcast-Version, damit Sie wirklich die Drohne koppeln, die Sie meinen.
-5. **VPN-Verbindung**: Setzen Sie den Haken bei **VPN für dieses UAV aktivieren**, wenn Bodenstationen die Drohne über das VPN der Organisation erreichen sollen. Nutzt die Drohne bereits Tailscale, verschiebt **Bestehendes VPN durch das Fleet Manager Netzwerk ersetzen** sie in das Netzwerk der Organisation.
-6. **Kopplung abschließen**. In UAVcast-Pro wechselt **Flottenverbindung** zu **Verbunden**.
+5. **Kopplung abschließen**. In UAVcast-Pro wechselt **Flottenverbindung** zu **Verbunden**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Fehler und ihre Bedeutung: [Kopplungscode ungültig oder abgelaufen](../troubles
 
 ## 6. Die Bodenstationen verbinden {#6-connect-the-ground-stations}
 
-<Steps>
+Fleet Manager selbst zeigt jede Drohne mit Telemetrie und Steuerung auf der Live-Karte, ohne VPN und ohne Einrichtung. Um eine Drohne aus Bodenkontrollsoftware auf dem Computer eines Bedieners zu fliegen:
 
-1. Gehen Sie zu **Netzwerk** und drücken Sie **VPN-Netzwerk aktivieren**, falls das VPN der Organisation noch nicht aktiv ist.
-2. Drücken Sie **Gerät verbinden**, wählen Sie **Bodenkontrollstation (GCS)** und kopieren Sie den **GCS-Verbindungsbefehl**. Führen Sie ihn in einem Terminal **auf dem Laptop der Bodenstation** aus, auf dem Tailscale installiert ist. Fügen Sie ihn nicht in UAVcast-Pro ein.
-3. Der Laptop erscheint unter **Bodenstationen**, sobald er verbunden ist.
-4. Drücken Sie unter **Stream-Bindungen** **Stream-Bindung hinzufügen** und verknüpfen Sie jede Drohne mit der Bodenstation, die sie empfangen soll. Die Drohne muss online sein, denn Fleet Manager sendet das Ziel an sie.
-5. Jede Bindung bekommt einen eigenen Portblock auf dieser Bodenstation: Die erste Drohne nutzt die Standardwerte 5600 (Video) und 14550 (Telemetrie), jede weitere Drohne bekommt den nächsten freien Block. Richten Sie die Bodenstations-Software mit den Ports ein, die bei jeder Bindung angezeigt werden.
+- **MavCraft:** Kopieren Sie die **Connect ID** der Drohne von **Connect GCS** in Fleet Manager und fügen Sie sie in MavCraft ein. Der Bediener genehmigt die Verbindung auf der Drohne, in UAVcast-Pro unter **Ground Control Stations → Direct link**. Kein VPN, keine Portweiterleitung.
+- **QGroundControl oder Mission Planner:** Richten Sie das eigene Tailscale- oder ZeroTier-VPN der Drohne in UAVcast-Pro ein, bringen Sie den Laptop ins selbe Netz und fügen Sie ihn als Ziel auf der Seite **Ground Control Stations** der Drohne mit eigenen Ports hinzu.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Netzwerkseite von Fleet Manager mit Stream-Bindungen, die mehrere Drohnen mit einer Bodenstation verbinden, mit automatisch zugewiesenen Ports" caption="Netzwerk → Stream-Bindungen: Jede Bindung zeigt ihre Bodenstation und ihre Video- und Telemetrie-Ports." />
-
-Details: [Bodenstation verbinden](../fleet-manager/connect-gcs.mdx) und [Stream-Bindungen](../fleet-manager/connect-gcs.mdx).
-
-:::note Doppelstream und Audio
-Jede Bindung bekommt auf der Bodenstation einen eigenen Portblock mit Platz für die zweite Kamera der Drohne und das Audio nach ihrem Videoport. So können sich mehrere Drohnen eine Bodenstation teilen.
-:::
+Details: [Bodenstation verbinden](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Im Alltag {#7-day-to-day}
 

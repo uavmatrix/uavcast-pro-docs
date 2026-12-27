@@ -24,7 +24,7 @@ Eşleştirme, UAVcast-Pro çalıştıran bir drone'u, filonuz için bulut tabanl
 2. **Connect to Fleet Manager** seçeneğini seçin. Drone, Fleet Manager'dan bir kod ister ve **Expires in** geri sayımıyla birlikte bir **Pairing Code** gösterir; ardından *Waiting for Manager to confirm pairing...* yazar.
 3. Başka bir sekmede [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) adresinden oturum açın ve **Fleet → Connect a drone** bölümüne gidin.
 4. Drone'dan aldığınız kodu girin ve cihaz bilgilerini (ana bilgisayar adı, mimari, UAVcast-Pro sürümü) önünüzdeki drone ile eşleştiğini doğrulayın.
-5. Fleet Manager'daki adımları tamamlayın (VPN seçimi ve ad).
+5. Fleet Manager'daki adımları tamamlayın ve onaylayın.
 6. Drone'a dönün; sayfa **Fleet Connection** görünümüne geçer ve durum **Connected** olur.
 
 </Steps>
@@ -35,7 +35,7 @@ Eşleştirme, UAVcast-Pro çalıştıran bir drone'u, filonuz için bulut tabanl
 Kodu girmeden süre dolarsa yeni bir kod için **Fleet Manager'a Bağlan** seçeneğini tekrar seçin.
 :::
 
-Organizasyonlar, VPN ve drone filoya eklendikten sonra yapılacaklar dahil Fleet Manager tarafı, [İlk drone'unuzu Fleet Manager'a ekleyin](../fleet-manager/pair-uav.mdx) sayfasında anlatılmıştır.
+Organizasyonlar ve drone filoya eklendikten sonra yapılacaklar dahil Fleet Manager tarafı, [İlk drone'unuzu Fleet Manager'a ekleyin](../fleet-manager/pair-uav.mdx) sayfasında anlatılmıştır.
 
 ## Eşleştirmeden sonra {/* #after-pairing */}
 
@@ -49,9 +49,9 @@ Organizasyonlar, VPN ve drone filoya eklendikten sonra yapılacaklar dahil Fleet
 | **Manager URL** | Drone'un eşleştirildiği Fleet Manager örneği. |
 | **Last Connected** | Drone'un Fleet Manager'a en son ulaştığı zaman. |
 
-Fleet Manager, drone'dan şunları alır: canlı telemetri (konum, batarya, GPS, uçuş durumu), UAVcast-Pro sistem durumu ve uzaktan servis kontrolü. Fleet Manager'ın stream binding'ler aracılığıyla oluşturduğu yer kontrol istasyonu hedefleri, [Yer Kontrol İstasyonları](./ground-stations/index.mdx) sayfasında bulut simgesiyle görünür.
+Fleet Manager, drone'dan şunları alır: canlı telemetri (konum, batarya, GPS, uçuş durumu), UAVcast-Pro sistem durumu ve uzaktan servis kontrolü. Bunların hepsi drone'un kendi şifreli bağlantısı üzerinden, VPN olmadan Fleet Manager'a gider.
 
-Drone'u daha sonra organizasyonunuzun VPN'ine eklemek için [Sanal Özel Ağ](./connectivity/vpn.mdx) sayfasındaki **Fleet Manager** sekmesini kullanın.
+Eşleştirilmiş drone'u MavCraft, QGroundControl veya Mission Planner gibi bir yer kontrol istasyonundan uçurmak için bkz. [Yer kontrol istasyonunu Fleet Manager'a bağlayın](../fleet-manager/connect-gcs.mdx).
 
 ## Eşleştirmeyi kaldırma {/* #unpair */}
 

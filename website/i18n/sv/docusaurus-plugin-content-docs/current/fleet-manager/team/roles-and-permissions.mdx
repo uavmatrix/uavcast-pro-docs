@@ -1,7 +1,7 @@
 ---
 title: "Roller och behörigheter i Fleet Manager (Ägare, Admin, Betraktare)"
 sidebar_label: "Roller och behörigheter"
-description: "Den exakta behörighetsmatrisen för Fleet Managers roller Ägare, Admin och Betraktare: parkoppling, flygkommandon, terminal, uppdrag, VPN och team."
+description: "Den exakta behörighetsmatrisen för Fleet Managers roller Ägare, Admin och Betraktare: parkoppling, flygkommandon, terminal, uppdrag och team."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager har tre roller, som sätts per organisation. En person kan vara Ad
 | Roll | Kort sagt |
 |---|---|
 | **Ägare** | Allt en Admin kan göra, plus att radera organisationen och överföra ägarskapet. Exakt en per organisation: den som skapade den, eller den som ägarskapet överfördes till. |
-| **Admin** | Sköter flottan: parkopplar och tar bort drönare, skickar kommandon, öppnar terminalen, planerar och laddar upp uppdrag, hanterar VPN och strömbindningar samt hanterar teamet. |
-| **Betraktare** | Skrivskyddad. Ser instrumentpanelen, flottan, live-kartan, flyghistoriken, uppdrag, nätverk och teamet, men kan inte ändra eller styra något. |
+| **Admin** | Sköter flottan: parkopplar och tar bort drönare, skickar kommandon, öppnar terminalen, planerar och laddar upp uppdrag samt hanterar teamet. |
+| **Betraktare** | Skrivskyddad. Ser instrumentpanelen, flottan, live-kartan, flyghistoriken, uppdrag, markstationer och teamet, men kan inte ändra eller styra något. |
 
 Nya medlemmar bjuds in som Admin eller Betraktare. Ägarrollen byter bara ägare via [Överför ägarskap](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ Matrisen kommer från de behörighetsregler Fleet Manager tillämpar på servern
 | Se sparade uppdrag | ✓ | ✓ | ✓ |
 | Skapa, redigera och ta bort uppdrag | ✓ | ✓ | – |
 | **Ladda upp till drönaren** | ✓ | ✓ | – |
-| **Nätverk och VPN** | | | |
-| Se nätverkssidan, enheter och strömbindningar | ✓ | ✓ | ✓ |
-| Se VPN-autentiseringsnyckeln och **Anslutningskommando för GCS** | ✓ | ✓ | – |
-| Aktivera VPN, skapa autentiseringsnycklar, **Skicka till drönaren** | ✓ | ✓ | – |
-| Byta namn på, ändra typ av eller ta bort VPN-enheter | ✓ | ✓ | – |
-| Lägga till, pausa eller ta bort strömbindningar | ✓ | ✓ | – |
-| Ta bort VPN-nätverket | ✓ | ✓ | – |
 | **Team** | | | |
 | Se medlemmar och roller | ✓ | ✓ | ✓ |
 | Bjuda in medlemmar (som Admin eller Betraktare) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ En Admin kan bjuda in nya admins, sänka en annan admin till Betraktare och ta b
 :::
 
 :::info Vad betraktare ser
-Betraktare får samma sidor, utan kontrollerna. Kontrollpanelen för drönare visar för en betraktare live-status och loggar, men inga knappar för flygläge, uppdrag eller armering och ingen flik Terminal. På **Nätverk** ser betraktare inte VPN-autentiseringsnyckeln: *Endast ägare och admins kan se VPN-autentiseringsnyckeln.* Fleet Manager kontrollerar dessutom varje kommando på servern, så en betraktare kan inte skicka ett på annat sätt.
+Betraktare får samma sidor, utan kontrollerna. Kontrollpanelen för drönare visar för en betraktare live-status och loggar, men inga knappar för flygläge, uppdrag eller armering och ingen flik Terminal. Fleet Manager kontrollerar dessutom varje kommando på servern, så en betraktare kan inte skicka ett på annat sätt.
 :::
 
 ## Välja roller för en företagsflotta {#choosing-roles-for-a-business-fleet}

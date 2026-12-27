@@ -111,20 +111,19 @@ Du har nu telemetri og video på dit lokale netværk. Rækken **Jordstation** p�
 
 ## 6. Flyv over 4G/LTE {#6-fly-over-4glte}
 
-Over et mobilnet har dronen ingen adresse, som din bærbare kan nå, så begge tilslutter sig den samme VPN. Fleet Manager-VPN'en er inkluderet i din licens.
+Over et mobilnet har dronen ingen adresse, som din bærbare kan nå, så både dronen og den bærbare går ind i det samme VPN – dit eget Tailscale- eller ZeroTier-netværk.
 
 <Steps>
 
 1. Sæt modemmet i. Under **Modem** sætter du **Modemtype** til **HiLink** eller **Traditionel (PPP)**. Lad **Access Point Name** stå tomt: UAVcast-Pro finder APN'en. Se [Mobilmodem](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Log ind på [Fleet Manager](https://fleet-manager.uavmatrix.com), åbn **Netværk**, og vælg **Aktivér VPN-netværk**, hvis det ikke allerede er slået til.
-3. Par dronen: I UAVcast-Pro går du til **Administration → Flådestyring → Forbind til Fleet Manager**, og så indtaster du koden i Fleet Manager under **Flåde → Par enhed**. Lad **Aktivér VPN for denne UAV** være markeret.
-4. Læg den bærbare på VPN'en: Installér Tailscale, kør **GCS-forbindelseskommando** fra siden **Netværk** i Fleet Manager, og markér derefter den bærbare som **Jordstation (GCS)**.
-5. Under **Netværk → Stream-bindinger** tilføjer du en binding fra dronen til den bærbare. Fleet Manager sender destinationen til dronen, og kolonnen **Porte** viser, hvilke porte du skal lytte på.
-6. Under **Netværk** vælger du **Modemprioritet (udendørstilstand)**, så trafikken går over modemmet, når Wi-Fi forsvinder.
+2. I UAVcast-Pro slår du **VPN** til og logger dronen ind på dit Tailscale- eller ZeroTier-netværk. Se [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Læg den bærbare på samme VPN, og notér dens VPN-adresse.
+4. Under **Ground Control Stations** tilføjer du en destination med den bærbares VPN-adresse og telemetri- og videoporte.
+5. Under **Netværk** vælger du **Modemprioritet (udendørstilstand)**, så trafikken går over modemmet, når Wi-Fi forsvinder.
 
 </Steps>
 
-Fuld gennemgang: [Flyvning uden for synsrækkevidde over 4G](../guides/bvlos-4g.mdx). Har du allerede dit eget Tailscale- eller ZeroTier-netværk? Så tilslut dronen og den bærbare til det i stedet, og brug den bærbares VPN-IP som destination. Se [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Fuld gennemgang: [Flyvning uden for synsrækkevidde over 4G](../guides/bvlos-4g.mdx).
 
 :::danger Konfigurér en GCS-failsafe, før du flyver over LTE
 Mobillinks falder ud. Sørg for, at flycontrolleren har en GCS-failsafe konfigureret (`FS_GCS_ENABLE` på ArduPilot, `NAV_DLL_ACT` på PX4). Topbjælken viser **GCS-failsafe er aktiveret** eller **GCS-failsafe er deaktiveret**.

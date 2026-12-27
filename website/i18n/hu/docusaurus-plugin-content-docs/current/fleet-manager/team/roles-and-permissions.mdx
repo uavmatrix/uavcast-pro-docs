@@ -1,7 +1,7 @@
 ---
 title: "Fleet Manager szerepkörök és jogosultságok (Tulajdonos, Admin, Megfigyelő)"
 sidebar_label: "Szerepkörök és jogosultságok"
-description: "A Fleet Manager tulajdonos, admin és megfigyelő szerepköreinek pontos jogosultsági mátrixa: párosítás, repülési parancsok, terminál, missziók, VPN és csapat."
+description: "A Fleet Manager tulajdonos, admin és megfigyelő szerepköreinek pontos jogosultsági mátrixa: párosítás, repülési parancsok, terminál, missziók és csapat."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ A Fleet Managerben három szerepkör van, szervezetenként beállítva. Valaki l
 | Szerepkör | Röviden |
 |---|---|
 | **Tulajdonos** | Minden, amit egy admin megtehet, plusz a szervezet törlése és a tulajdonjog átadása. Szervezetenként pontosan egy van: aki létrehozta, vagy akire a tulajdonjogot átadták. |
-| **Admin** | Üzemelteti a flottát: párosítja és eltávolítja a drónokat, parancsokat küld, megnyitja a terminált, missziókat tervez és tölt fel, kezeli a VPN-t és az adatfolyam-hozzárendeléseket, és kezeli a csapatot. |
-| **Megfigyelő** | Csak olvasható. Látja az irányítópultot, a flottát, az élő térképet, a repülési előzményeket, a missziókat, a hálózatot és a csapatot, de nem módosíthat és nem adhat ki parancsot. |
+| **Admin** | Üzemelteti a flottát: párosítja és eltávolítja a drónokat, parancsokat küld, megnyitja a terminált, missziókat tervez és tölt fel, és kezeli a csapatot. |
+| **Megfigyelő** | Csak olvasható. Látja az irányítópultot, a flottát, az élő térképet, a repülési előzményeket, a missziókat, a földi állomásokat és a csapatot, de nem módosíthat és nem adhat ki parancsot. |
 
 Az új tagokat adminként vagy megfigyelőként hívják meg. A tulajdonosi szerepkör csak a [Tulajdonjog átadása](./index.mdx#transfer-ownership) lehetőséggel kerülhet másik személyhez.
 
@@ -42,13 +42,6 @@ A mátrix a Fleet Manager szerveroldalon érvényesített jogosultsági szabály
 | Mentett missziók megtekintése | ✓ | ✓ | ✓ |
 | Missziók létrehozása, szerkesztése és törlése | ✓ | ✓ | – |
 | **Feltöltés a drónra** | ✓ | ✓ | – |
-| **Hálózat és VPN** | | | |
-| A Hálózat oldal, az eszközök és az adatfolyam-hozzárendelések megtekintése | ✓ | ✓ | ✓ |
-| A VPN hitelesítési kulcs és a **GCS csatlakozási parancs** megtekintése | ✓ | ✓ | – |
-| VPN engedélyezése, hitelesítési kulcsok generálása, **Küldés a drónra** | ✓ | ✓ | – |
-| VPN-eszközök átnevezése, típusának módosítása vagy eltávolítása | ✓ | ✓ | – |
-| Adatfolyam-hozzárendelések hozzáadása, szüneteltetése vagy eltávolítása | ✓ | ✓ | – |
-| A VPN-hálózat törlése | ✓ | ✓ | – |
 | **Csapat** | | | |
 | Tagok és szerepkörök megtekintése | ✓ | ✓ | ✓ |
 | Tagok meghívása (adminként vagy megfigyelőként) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Egy admin új adminokat hívhat meg, másik admint megfigyelői szintre sorolhat
 :::
 
 :::info Mit lát a megfigyelő
-A megfigyelők ugyanazokat az oldalakat látják, a vezérlőelemek nélkül. Az UAV vezérlőpanel megfigyelőnek megmutatja az élő állapotot és a naplókat, de repülési mód-, misszió- és élesítő gombok, valamint Terminál fül nincs. A **Hálózat** oldalon a megfigyelők nem látják a VPN hitelesítési kulcsát: *Csak a tulajdonosok és adminok láthatják a VPN hitelesítési kulcsát.* A Fleet Manager minden parancsot a szerveren is ellenőriz, így egy megfigyelő más úton sem küldhet parancsot.
+A megfigyelők ugyanazokat az oldalakat látják, a vezérlőelemek nélkül. Az UAV vezérlőpanel megfigyelőnek megmutatja az élő állapotot és a naplókat, de repülési mód-, misszió- és élesítő gombok, valamint Terminál fül nincs. A Fleet Manager minden parancsot a szerveren is ellenőriz, így egy megfigyelő más úton sem küldhet parancsot.
 :::
 
 ## Szerepkörök kiválasztása üzleti flottához {#choosing-roles-for-a-business-fleet}

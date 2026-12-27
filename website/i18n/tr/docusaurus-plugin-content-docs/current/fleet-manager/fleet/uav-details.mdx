@@ -19,7 +19,7 @@ Canlı veriler, geldikçe tarayıcıya gönderilir.
 
 <Screenshot id="fleet-manager/drone-detail" alt="UAVcast Application kartı ve MAVLink / Flight Controller kartı içeren UAV ayrıntıları Overview sekmesi" caption="AUTO modunda armed bir VTOL için Overview sekmesi: CPU Temp, CPU, Memory ve Disk içeren UAVcast Application kartı; batarya, GPS, irtifa ve yön içeren MAVLink / Flight Controller kartı." />
 
-**UAVcast Application**, eşlik eden bilgisayarı tanımlar: bağlantı durumu (**Connected**, **Waiting for data...** veya **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, **CPU**, **Memory** ve **Disk** kullanımı, UAVcast-Pro servisleri ve durumları ile drone'un ağ adresleri (LAN ve VPN). Ayrıca [UAVcast-Pro'yu uzaktan açma](./remote-uavcast.mdx) düğmelerini içerir: **Open via Proxy** ve drone VPN'deyse **Open via VPN**.
+**UAVcast Application**, eşlik eden bilgisayarı tanımlar: bağlantı durumu (**Connected**, **Waiting for data...** veya **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, **CPU**, **Memory** ve **Disk** kullanımı, UAVcast-Pro servisleri ve durumları ile drone'un ağ adresleri (LAN ve VPN). Ayrıca [UAVcast-Pro'yu uzaktan açma](./remote-uavcast.mdx) düğmesini içerir: **Open via Proxy**.
 
 **MAVLink / Flight Controller**, uçuş kontrolcüsünün bildirdiklerini gösterir: **ARMED** veya **DISARMED**, **FAILSAFE** ve **GCS FAILSAFE** bayrakları, **Battery**, **GPS** (uydular ve konum), **Altitude** ve **Heading**.
 
@@ -27,9 +27,9 @@ Canlı veriler, geldikçe tarayıcıya gönderilir.
 Aşırı ısınan bir Raspberry Pi yavaşlar ve video bundan ilk etkilenen olur. Uçuş sırasında **CPU Temp** yükseliyorsa [Düşük voltaj ve kısıtlama](../../troubleshooting/undervoltage-and-throttling.mdx) bölümüne bakın.
 :::
 
-### Connected Ground Stations {/* #connected-ground-stations */}
+### MavCraft'ta aç {/* #connected-ground-stations */}
 
-Kartların altındaki **Connected Ground Stations** bölümü, bu drone'un akışlarını alan yer kontrol istasyonlarını listeler; **Video** ve **Telemetry** anahtarları ile **Pause** / **Resume** düğmelerini içerir. **Add GCS** (Owner ve Admin için) bu drone'a başka bir yer kontrol istasyonu bağlar. Bu işlem, **Network → Stream Bindings** ile aynı akış bağlamasını oluşturur; yer kontrol istasyonunda bir sonraki boş portları kullanır ve yeni hedefi drone'a gönderir. Bkz. [Akış bağlamaları](../connect-gcs.mdx).
+Kartların altındaki **Open in MavCraft** kartı, drone'un doğrudan bağlantısı için **Connect ID** değerini gösterir. Drone'u VPN olmadan [MavCraft](../../mavcraft/index.mdx) ile uçurmak için bu kodu kopyalayın. QGroundControl veya Mission Planner için bkz. [Yer kontrol istasyonunu bağlayın](../connect-gcs.mdx).
 
 ## Terminal {/* #terminal */}
 

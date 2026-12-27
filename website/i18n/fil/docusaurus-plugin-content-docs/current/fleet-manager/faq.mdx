@@ -37,19 +37,19 @@ Oo. Palabas na kumokonekta ang drone sa Fleet Manager sa TCP 8883, kaya gumagana
 
 ### Kailangan ko ba ng VPN? {#do-i-need-the-vpn}
 
-Kailangan lang para magpadala ng video at telemetry mula sa mga drone papunta sa mga ground station sa pamamagitan ng Fleet Manager. Gumagana nang wala ito ang mapa, telemetry, command, mission, terminal at remote access sa UAVcast-Pro. Tingnan ang [Network at VPN](./connect-gcs.mdx).
+Hindi. Hindi na nagpapatakbo ng sarili nitong VPN ang Fleet Manager. Ipinapakita, minamapa at kinokontrol nito ang mga drone sa pamamagitan ng naka-encrypt nilang koneksyon, nang walang kailangang i-set up. Para lumipad mula sa MavCraft, kumonekta sa pamamagitan ng direct link ng drone, na hindi nangangailangan ng VPN. Ang QGroundControl at Mission Planner lang ang nangangailangan ng network papunta sa drone, at para doon, gamitin ang sariling Tailscale o ZeroTier VPN ng drone. Tingnan ang [Ikonekta ang ground station](./connect-gcs.mdx).
 
 ### Puwede bang tumanggap ng ilang drone ang isang ground station? {#can-one-ground-station-receive-several-drones}
 
-Oo. Bawat [stream binding](./connect-gcs.mdx) ay may sariling hanay ng port sa ground station na iyon, at may puwang para sa pangalawang camera at audio. Ang unang drone ay gumagamit ng 5600 / 14550.
+Oo. Sa MavCraft, ikonekta ang bawat drone gamit ang Connect ID nito. Para sa QGroundControl o Mission Planner sa sarili mong VPN, magdagdag ng destination sa UAVcast-Pro para sa bawat drone, na may kanya-kanyang port. Tingnan ang [Mag-stream sa maraming ground station](../guides/multiple-ground-stations.mdx).
 
-### Puwede ko bang gamitin pa rin ang sarili kong ZeroTier o Tailscale network? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### Puwede ko bang gamitin ang sarili kong ZeroTier o Tailscale network? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
 
-Oo, kung hindi mo kailangan ang stream binding ng Fleet Manager. Puwede mong tanggihan ang VPN habang nagpe-pair. Kung tatanggapin mo, ililipat sa network ng organisasyon mo ang drone na nasa Tailscale network na. Ang drone na nasa ZeroTier ay mananatili sa ZeroTier network nito at sasali rin sa network ng organisasyon; aalisin lang sa ZeroTier kapag na-unpair mo ang drone.
+Oo. I-set up ang Tailscale o ZeroTier sa UAVcast-Pro, at hindi ito gagalawin ng Fleet Manager. Wala nang VPN step sa pag-pair, at hindi na nagpapatakbo ng sarili nitong VPN ang Fleet Manager, kaya ang sarili mong network ang paraan para maabot ng QGroundControl o Mission Planner ang drone.
 
 ### Gumagana ba ito sa ArduPilot at PX4? {#does-it-work-with-ardupilot-and-px4}
 
-Gumagana ang Fleet Manager sa anumang MAVLink flight controller na kinakausap ng UAVcast-Pro, ArduPilot man o PX4: pareho ang live map, telemetry, status, terminal at stream binding. Ginagamit ng mga flight-mode control ang mga mode ng ArduPilot para sa Copter, Plane, Rover at Sub, at sumusunod ang listahan ng mission command sa pangalan ng ArduPilot. Kaya sa PX4, magpalit ng mode at magplano ng mission sa ground station mo.
+Gumagana ang Fleet Manager sa anumang MAVLink flight controller na kinakausap ng UAVcast-Pro, ArduPilot man o PX4: pareho ang live map, telemetry, status at terminal. Ginagamit ng mga flight-mode control ang mga mode ng ArduPilot para sa Copter, Plane, Rover at Sub, at sumusunod ang listahan ng mission command sa pangalan ng ArduPilot. Kaya sa PX4, magpalit ng mode at magplano ng mission sa ground station mo.
 
 ### Kaya ko bang lumipad ng drone gamit lang ang Fleet Manager? {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ May [Lite View](./lite-view.mdx) na angkop sa telepono, sa browser.
 
 ### Ligtas ba ang data ko? {#is-my-data-safe}
 
-Bawat drone ay may sariling TLS client certificate, bawat organisasyon ay may sariling naka-encrypt na VPN, at ipinapatupad sa server ang mga role. Tingnan ang [Seguridad at privacy](./security.mdx).
+Bawat drone ay may sariling TLS client certificate, nakikipag-ugnayan sa Fleet Manager sa sarili nitong naka-encrypt na koneksyon, at ipinapatupad sa server ang mga role. Tingnan ang [Seguridad at privacy](./security.mdx).

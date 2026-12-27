@@ -77,7 +77,7 @@ Linia kończąca się na `succeeded!` oznacza, że port jest otwarty. Każdy inn
 
 ## Wysyłanie wideo i telemetrii do stacji naziemnej {/* #send-video-and-telemetry-to-a-ground-station */}
 
-Parowanie nie uruchamia żadnych strumieni. Aby lecieć z QGroundControl lub Mission Planner, [połącz stację naziemną](./connect-gcs.mdx) z VPN i dodaj [powiązanie strumienia](./connect-gcs.mdx). Fleet Manager przydziela każdemu powiązaniu własny zestaw portów (wideo, miejsce na kamerę 2 i dźwięk oraz telemetrię), dzięki czemu kilka dronów może jednocześnie przesyłać dane do jednej stacji naziemnej. Pierwszy dron używa wartości domyślnych, 5600 i 14550; pozostałe porty odczytasz z kolumny **Ports** w powiązaniu.
+Parowanie nie uruchamia żadnych strumieni, a Fleet Manager pokazuje już drona na mapie na żywo z telemetrią i bez dodatkowej konfiguracji. Aby lecieć nim z oprogramowania stacji naziemnej na własnym komputerze, zobacz [Podłącz stację naziemną](./connect-gcs.mdx): MavCraft łączy się przez bezpośredni link drona, a QGroundControl lub Mission Planner przez własny VPN drona.
 
 ## Gdy parowanie się nie udaje {/* #if-pairing-fails */}
 
@@ -95,4 +95,4 @@ Więcej przyczyn i sprawdzeń: [Kod parowania nieprawidłowy lub wygasły](../tr
 
 ## Ponowne parowanie tego samego drona {/* #pairing-the-same-drone-again */}
 
-Ponowne sparowanie drona z **tą samą** organizacją zachowuje jego nazwę, historię telemetrii i powiązania strumieni, a jedynie odnawia certyfikat. Jest to potrzebne po wybraniu **Disconnect from Fleet** w UAVcast-Pro lub gdy Fleet Manager pokazuje **Re-pair required**. Zobacz [Ponowne parowanie drona](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Ponowne sparowanie drona z **tą samą** organizacją zachowuje jego nazwę i historię telemetrii, a jedynie odnawia certyfikat. Jest to potrzebne po wybraniu **Disconnect from Fleet** w UAVcast-Pro lub gdy Fleet Manager pokazuje **Re-pair required**. Zobacz [Ponowne parowanie drona](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

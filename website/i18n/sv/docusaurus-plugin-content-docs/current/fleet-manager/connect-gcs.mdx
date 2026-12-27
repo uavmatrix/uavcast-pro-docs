@@ -1,93 +1,55 @@
 ---
-title: "Anslut en markstation till Fleet Managers VPN"
+title: "Anslut en markstation till Fleet Manager"
 sidebar_label: "Anslut en markstation"
-description: "Anslut en laptop med QGroundControl eller Mission Planner till organisationens VPN med ett Tailscale-kommando och börja ta emot drönarens video och telemetri."
+description: "Efter parkopplingen visar Fleet Manager din drönare utan VPN och utan något att konfigurera. Flyg den från MavCraft över drönarens direkta länk, eller från QGroundControl eller Mission Planner över drönarens egna VPN."
 sidebar_position: 4
 ---
 
 # Anslut en markstation
 
-En markstation (GCS) är datorn eller laptopen där piloten kör QGroundControl, Mission Planner eller liknande. För att ta emot en drönares video och telemetri via Fleet Manager ansluter markstationen till organisationens privata VPN. Sedan väljer du vilka drönare som ska strömma till den med [strömbindningar](./connect-gcs.mdx).
+När en drönare är [parkopplad](./pair-uav.mdx) visar Fleet Manager den redan på kartan i realtid, strömmar dess telemetri och låter dig styra den, utan VPN och utan något att konfigurera. Anslutningen går över drönarens egna krypterade länk, så för de flesta team **finns det inget mer att göra här**: Fleet Manager är din markstation, i webbläsaren.
 
-Det tar cirka fem minuter per markstation.
+Resten av den här sidan behöver du bara om du även vill flyga drönaren från separat markstationsprogramvara på din egen dator.
 
-## Innan du börjar {#before-you-begin}
-
-- **Roll som Ägare eller Admin.** Betraktare kan se sidan **Nätverk** men inte autentiseringsnyckeln eller anslutningskommandot, och de kan inte aktivera VPN eller konfigurera enheter. De ser *Be en Ägare eller Admin i den här organisationen att ansluta en ny enhet till VPN:et.*
-- **VPN aktiverat** för organisationen. Om **Nätverk** visar **Aktivera VPN-nätverk** väljer du den först. Se [Nätverk och VPN](./connect-gcs.mdx).
-- **Administratörsrättigheter** på markstationens dator, för att installera Tailscale och köra ett kommando.
-- Minst en drönare [parkopplad](./pair-uav.mdx) och ansluten till VPN:et.
-
-:::note Fleet Manager kör sin egen VPN-server
-Organisationens nätverk använder Tailscale-klienten men Fleet Managers egna kontrollserver, inte ett tailscale.com-konto. Du behöver inte registrera dig hos Tailscale. Om datorn redan är ansluten till ett annat Tailscale-nätverk flyttar kommandot nedan den till organisationens nätverk.
+:::note Fleet Managers VPN har avvecklats
+Fleet Manager kör inte längre någon privat VPN för din organisation. Drönare når Fleet Manager över sin egen krypterade anslutning, och en markstation ansluter antingen över drönarens direkta länk eller över drönarens egna VPN, enligt nedan. En drönares egna Tailscale- eller ZeroTier-nätverk, konfigurerade i UAVcast-Pro, fungerar fortfarande.
 :::
 
-## Anslut markstationen till VPN:et {#join-the-ground-station-to-the-vpn}
+## Flyg från MavCraft
+
+[MavCraft](../mavcraft/index.mdx) är UAVmatrix markstationsapp för Windows, macOS och Linux. Den ansluter direkt till en drönare över drönarens **direkta länk**: ingen VPN, ingen portvidarebefordran och inget att öppna i routern.
 
 <Steps>
 
-1. **Installera Tailscale** på markstationen från [tailscale.com/download](https://tailscale.com/download) (Windows, macOS eller Linux).
+1. **Kopiera drönarens Connect ID.**
+   I Fleet Manager öppnar du **Connect GCS** i sidofältet. Varje drönare visar ett **Connect ID**, koden som identifierar dess direkta länk. Kopiera Connect ID för den drönare du vill flyga.
 
-2. **Kopiera anslutningskommandot.**
-   I Fleet Manager öppnar du **Nätverk**, stannar kvar på fliken **Enheter** och hittar **Anslut en enhet**. Under **Anslutningskommando för GCS** kopierar du kommandot. Det ser ut så här:
+2. **Lägg till anslutningen i MavCraft.**
+   I MavCraft lägger du till en anslutning och klistrar in Connect ID:t. (Om du öppnar en drönares kort **Open in MavCraft** i Fleet Manager fylls Connect ID i åt dig.)
 
-   ```bash title="Anslutningskommando för GCS"
-   tailscale up --authkey=<your-org-key> --login-server=https://vpn-connect.uavmatrix.com
-   ```
-
-   <Screenshot id="fleet-manager/network--connect-device" alt="Kortet Anslut en enhet med varningen Endast GCS-dator och kommandot tailscale up" caption="Nätverk → Enheter → Anslut en enhet, med varningen Endast GCS-dator och kopieringsknappen bredvid kommandot (autentiseringsnyckeln är suddad)." />
-
-   :::danger För endast markstationen
-   Klistra inte in det här kommandot i UAVcast-Pro och kör det inte på drönaren. Drönare ansluter till VPN:et vid parkoppling, eller med **Skicka till drönaren** på samma sida.
-   :::
-
-3. **Kör kommandot som administratör.**
-   - Windows: öppna **Terminal** eller **PowerShell** med **Kör som administratör** och klistra in kommandot.
-   - macOS och Linux: klistra in det i en terminal, med `sudo` först.
-
-   När kommandot avslutas utan fel är datorn på nätverket. `tailscale status` listar drönarna och andra enheter som den ser.
-
-4. **Hitta datorn under Anslutna enheter.**
-   Tillbaka i Fleet Manager visas datorn under **Anslutna enheter** med sitt värdnamn och en adress `100.x.y.z`. Välj **Synka** om den inte dyker upp inom några sekunder. En ny enhet har typen **Okänd**, och en banner visar hur många enheter som behöver konfigureras.
-
-5. **Markera den som markstation.**
-   I kolumnen **Typ** väljer du **Konfigurera**. Välj **Markstation (GCS)**, välj **Fortsätt** och sedan **Slutför konfigurationen**.
-
-   <Screenshot id="fleet-manager/network--setup-wizard" alt="Enhetsguiden med frågan Vilken typ av enhet är det här? och Markstation (GCS) vald" caption="Dialogen Konfigurera: Vilken typ av enhet är det här? med Markstation (GCS) vald för en laptop som heter ops-laptop-03." />
+3. **Godkänn markstationen på drönaren.**
+   Öppna UAVcast-Pro, gå till **Ground Control Stations** och välj **Allow** för den väntande markstationen under **Direct link**. Bekräfta den 6-siffriga kod som MavCraft visar.
 
 </Steps>
 
-Datorn har nu märket **GCS** och visas i listan **Markstation** när du lägger till en strömbindning.
+MavCraft tar nu emot drönarens video och telemetri över den direkta länken. Varje markstation godkänns per drönare, så ingen når någon annan operatörs drönare.
 
-:::tip Ge markstationerna namn efter person eller position
-Använd **Byt namn** i enhetens åtgärdsmeny (knappen **⋯**) för att ge den ett namn som "Fältlaptop – Team Nord". Bindningslistorna är mycket lättare att läsa i en stor flotta.
-:::
+## Flyg från QGroundControl eller Mission Planner {#join-the-ground-station-to-the-vpn}
 
-## Börja ta emot en drönare {#start-receiving-a-drone}
+QGroundControl och Mission Planner når en drönare över ett privat nätverk i stället för över den direkta länken. Fleet Manager tillhandahåller inte längre det nätverket, så använd drönarens **egna VPN**:
 
 <Steps>
 
-1. Gå till **Nätverk → Strömbindningar** och välj **Lägg till bindning**.
-2. Välj **Drönare** och **Markstation**, och välj sedan **Skapa bindning**. Drönaren måste vara online.
-3. Läs portarna i kolumnen **Portar**, till exempel `5600 / 14550`.
-4. Lyssna på de portarna i ditt markstationsprogram:
-   - **QGroundControl:** telemetri på UDP 14550 ansluts automatiskt. För video öppnar du **Application Settings → Video** (under **General** i äldre versioner), ställer in **Source** på **UDP h.264 Video Stream** och UDP-porten till bindningens videoport (**UDP URL** `0.0.0.0:<port>` i nyare versioner). För fler drönare lägger du till en UDP-länk på telemetriporten för varje bindning under **Application Settings → Comm Links**.
+1. **Slå på en VPN i UAVcast-Pro.** På drönaren öppnar du UAVcast-Pro och aktiverar **Tailscale** eller **ZeroTier** under VPN-inställningarna. Se [Nå din drönare över 4G med ett VPN: Tailscale eller ZeroTier](../uavcast-pro/connectivity/vpn.mdx).
+
+2. **Lägg markstationen på samma nätverk.** Anslut laptopen med QGroundControl eller Mission Planner till samma Tailscale-tailnet eller ZeroTier-nätverk, så att den delar en privat adress med drönaren.
+
+3. **Skicka strömmarna dit.** I UAVcast-Pro öppnar du **Ground Control Stations** och lägger till laptopens VPN-adress som ett mål, med dess telemetri- och videoportar. Se [Skicka telemetri och video till din markstation](../uavcast-pro/ground-stations/index.mdx).
+
+4. **Anslut markstationsprogramvaran.**
+   - **QGroundControl:** telemetri på UDP 14550 ansluts automatiskt. För video öppnar du **Application Settings → Video**, ställer in **Source** på **UDP h.264 Video Stream** och UDP-porten på den du angav i UAVcast-Pro.
    - **Mission Planner:** välj **UDP** i anslutningslistan, välj **Connect** och ange telemetriporten.
 
 </Steps>
 
-Mer information, inklusive många drönare på en markstation: [Strömbindningar](./connect-gcs.mdx) och [Strömma till flera markstationer](../guides/multiple-ground-stations.mdx).
-
-## Autentiseringsnyckeln {#the-auth-key}
-
-Kommandot innehåller en återanvändbar nyckel för organisationens nätverk. Den gäller i 90 dagar och kan användas på hur många markstationer som helst. Ägare och Admin kan välja uppdateringsknappen i **Anslut en enhet** för att skapa en ny nyckel. Markstationer som redan har anslutit förblir anslutna. Om kortet visar **Ingen giltig autentiseringsnyckel finns. Skapa en ny nyckel för att ansluta enheter.**, så har nyckeln gått ut. Skapa en ny.
-
-## Ta bort en markstation {#remove-a-ground-station}
-
-Under **Nätverk → Enheter** öppnar du enhetens åtgärdsmeny och väljer **Ta bort enhet**. Det tar bort den från VPN:et och raderar dess strömbindningar. För att ansluta den igen senare kör du anslutningskommandot på nytt.
-
-## Felsökning {#troubleshooting}
-
-- **Kommandot misslyckas eller får timeout:** kontrollera att datorn kan nå `https://vpn-connect.uavmatrix.com` och att nyckeln inte har gått ut.
-- **Markstationen är ansluten men ingen telemetri eller video:** kontrollera att det finns en bindning, att **Video** och **Telemetri** är påslagna och att markstationsprogrammet lyssnar på bindningens portar. Windows-brandväggen blockerar ofta inkommande UDP för en ny app. Se [Ingen telemetri i markstationen](../troubleshooting/no-telemetry-in-gcs.mdx) och [Ingen video i markstationen](../troubleshooting/no-video-in-gcs.mdx).
-- **Kan inte nå drönaren över VPN:** se [VPN ansluten men kan inte nå drönaren](../troubleshooting/vpn-cant-reach-drone.mdx).
+För flera drönare till en laptop, och portlayouten, se [Strömma till flera markstationer](../guides/multiple-ground-stations.mdx).

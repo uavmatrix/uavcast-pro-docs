@@ -58,10 +58,10 @@ UAVcast-Pro sendet Video nur an Ziele, bei denen Video eingeschaltet ist. Teleme
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Videoport 5600 und der Schalter Video aktivieren eingeschaltet" caption="Bodenstationen: ein Ziel mit eingeschaltetem Video aktivieren und Videoport 5600." />
 
 :::warning Über 4G fliegen? Verwenden Sie die VPN-IP
-Über eine Mobilfunkverbindung kann die Drohne die lokale Adresse Ihres Laptops nicht erreichen (wie `192.168.1.20`). Nutzen Sie die Adresse, die Ihr Laptop im VPN hat (Fleet-Manager-VPN, Tailscale oder ZeroTier). Unter Windows führen Sie `ipconfig` aus und suchen Sie den Tailscale- oder ZeroTier-Adapter.
+Über eine Mobilfunkverbindung kann die Drohne die lokale Adresse Ihres Laptops nicht erreichen (wie `192.168.1.20`). Nutzen Sie die Adresse, die Ihr Laptop im VPN hat (Ihr eigenes Tailscale- oder ZeroTier-Netz). Unter Windows führen Sie `ipconfig` aus und suchen Sie den Tailscale- oder ZeroTier-Adapter.
 :::
 
-Nutzen Sie Fleet Manager? Ziele werden für Sie angelegt, wenn Sie eine Stream-Bindung hinzufügen, und jede weitere Drohne auf derselben Bodenstation erhält eigene Ports. Prüfen Sie den Videoport, der an der Bindung angezeigt wird, nicht 5600. Siehe [Stream-Bindungen](../fleet-manager/connect-gcs.mdx).
+Fliegen Sie eine gekoppelte Drohne von einer Bodenstation aus? Siehe [Bodenstation mit Fleet Manager verbinden](../fleet-manager/connect-gcs.mdx).
 
 ## Prüfung 3: UDP 5600 durch die Firewall erlauben {/* #check-3 */}
 

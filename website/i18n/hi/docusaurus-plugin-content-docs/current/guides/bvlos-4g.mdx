@@ -1,13 +1,15 @@
 ---
-title: "Fleet Manager VPN से 4G पर विज़ुअल रेंज से आगे उड़ान"
+title: "4G पर विज़ुअल रेंज से आगे उड़ान"
 sidebar_label: "4G पर विज़ुअल रेंज से आगे"
-description: "UAVcast-Pro, सेल्युलर मॉडेम और Fleet Manager VPN से 4G/LTE पर ड्रोन उड़ाएँ। टेलीमेट्री और लाइव वीडियो QGroundControl या Mission Planner में।"
+description: "UAVcast-Pro, सेल्युलर मॉडेम और अपने Tailscale या ZeroTier VPN से 4G/LTE पर ड्रोन उड़ाएँ। टेलीमेट्री और लाइव वीडियो QGroundControl या Mission Planner में।"
 sidebar_position: 2
 ---
 
 # 4G पर विज़ुअल रेंज से आगे उड़ान
 
-यह गाइड ड्रोन को वर्कबेंच से लेकर मोबाइल नेटवर्क पर उड़ान तक ले जाती है: टेलीमेट्री और लाइव वीडियो QGroundControl या Mission Planner में, जहाँ भी दोनों तरफ़ मोबाइल कवरेज हो। इसमें [Fleet Manager](../fleet-manager/index.mdx) का VPN इस्तेमाल होता है, जो आपके UAVcast-Pro लाइसेंस में शामिल है। इसलिए किसी भी तरफ़ पब्लिक IP या पोर्ट फ़ॉरवर्डिंग की ज़रूरत नहीं होती।
+यह गाइड ड्रोन को वर्कबेंच से लेकर मोबाइल नेटवर्क पर उड़ान तक ले जाती है: टेलीमेट्री और लाइव वीडियो QGroundControl या Mission Planner में, जहाँ भी दोनों तरफ़ मोबाइल कवरेज हो। 4G पर ड्रोन का कोई पब्लिक पता नहीं होता जिस तक आपका लैपटॉप पहुँच सके, इसलिए ड्रोन और लैपटॉप एक ही VPN से जुड़ते हैं, यानी आपका अपना Tailscale tailnet या ZeroTier नेटवर्क। दोनों में से किसी तरफ़ पब्लिक IP या पोर्ट फ़ॉरवर्डिंग की ज़रूरत नहीं होती।
+
+[Fleet Manager](../fleet-manager/index.mdx) ड्रोन को बिना किसी VPN के दिखाता और नियंत्रित करता है। यह गाइड तब के लिए है जब आप ऊपर से अपना खुद का ग्राउंड स्टेशन भी चाहते हैं।
 
 **समय:** लगभग एक घंटा। **आपको चाहिए:**
 
@@ -15,8 +17,8 @@ sidebar_position: 2
 - एक MAVLink फ़्लाइट कंट्रोलर (ArduPilot या PX4), और USB डेटा केबल या TELEM वायरिंग।
 - एक USB 4G/LTE मॉडेम और डेटा SIM। पहले फ़ोन में SIM PIN बंद कर दें, इससे आगे परेशानी नहीं होगी।
 - कैमरा, अगर आपको वीडियो चाहिए।
-- QGroundControl या Mission Planner वाला लैपटॉप, और [Tailscale क्लाइंट](https://tailscale.com/download)।
-- एक [Fleet Manager संगठन](../fleet-manager/set-up-organization.mdx), जिसमें आप Owner या Admin हों।
+- QGroundControl या Mission Planner वाला लैपटॉप, और [Tailscale क्लाइंट](https://tailscale.com/download) या ZeroTier।
+- आपका अपना Tailscale tailnet या ZeroTier नेटवर्क, जिसमें डिवाइस लॉगिन करने के लिए आपके पास खाता हो।
 
 :::warning विज़ुअल लाइन ऑफ़ साइट से आगे उड़ान के नियम
 ज़्यादातर देशों में विज़ुअल लाइन ऑफ़ साइट से आगे (BVLOS) उड़ाने के लिए अनुमति चाहिए होती है। UAVcast-Pro आपको लिंक देता है। ऑपरेशन की मंज़ूरी, जोखिम का आकलन और फ़ेलसेफ़ आपकी ज़िम्मेदारी हैं।
@@ -27,15 +29,11 @@ sidebar_position: 2
 ```text
 Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
                                     │                               │
-                                    └──── Fleet Manager VPN ────────┘
-                  टेलीमेट्री और वीडियो, स्ट्रीम बाइंडिंग के पोर्ट पर
+                                    └──── your VPN (Tailscale/ZeroTier) ────┘
+                           telemetry and video to the laptop's VPN address
 ```
 
 ड्रोन MAVLink और H.264 वीडियो आपके लैपटॉप के VPN पते पर भेजता है। VPN की वजह से लैपटॉप 4G पर ऐसे पहुँचता है, जैसे दोनों एक ही लोकल नेटवर्क पर हों।
-
-:::tip अपना VPN चलाना चाहते हैं?
-Fleet Manager की जगह अपना ZeroTier नेटवर्क या Tailscale tailnet भी इस्तेमाल कर सकते हैं: देखें [VPN](../uavcast-pro/connectivity/vpn.mdx) और [Tailscale से रिमोट एक्सेस](./remote-access-tailscale.mdx)। नीचे के चरण 1, 2 और 7 से 9 वैसे ही रहते हैं।
-:::
 
 ## 1. फ़्लाइट कंट्रोलर जोड़ें {#1-connect-the-flight-controller}
 
@@ -61,48 +59,40 @@ Fleet Manager की जगह अपना ZeroTier नेटवर्क य�
 
 विवरण: [सेल्युलर मॉडेम](../uavcast-pro/connectivity/cellular-modem.mdx)। अगर मॉडेम कनेक्ट हो जाए पर कुछ न खुले: [मॉडेम कनेक्ट है, इंटरनेट नहीं](../troubleshooting/modem-no-internet.mdx)।
 
-## 3. Fleet Manager में VPN चालू करें {#3-turn-on-the-vpn-in-fleet-manager}
-
-Fleet Manager में **नेटवर्क** खोलें। अगर वहाँ **VPN नेटवर्क सक्षम करें** दिखे, तो उसे चुनें। इससे आपके संगठन का निजी नेटवर्क बनता है। देखें [नेटवर्क और VPN](../fleet-manager/connect-gcs.mdx)।
-
-## 4. ड्रोन पेयर करें और उसे VPN पर लाएँ {#4-pair-the-drone-and-put-it-on-the-vpn}
+## 3. ड्रोन को VPN पर लाएँ {#3-put-the-drone-on-a-vpn}
 
 <Steps>
 
-1. UAVcast-Pro में **प्रबंधन → फ़्लीट मैनेजमेंट** पर जाएँ और **Fleet Manager से कनेक्ट करें** चुनें। 8 अंकों का कोड नोट कर लें।
-2. Fleet Manager में **फ़्लीट → डिवाइस पेयर करें** पर जाएँ, कोड डालें और डिवाइस की पुष्टि करें।
-3. **VPN कनेक्शन** चरण पर **इस UAV के लिए VPN सक्षम करें** टिक किया हुआ रहने दें और **पेयरिंग पूरी करें** चुनें।
-4. ड्रोन **नेटवर्क → कनेक्टेड डिवाइस** में **UAV** प्रकार और `100.x.y.z` पते के साथ दिखेगा।
+1. UAVcast-Pro में **VPN** सेटिंग्स खोलें और **VPN चालू करें** को **हाँ** पर सेट करें।
+2. **Tailscale** या **ZeroTier** चुनें और ड्रोन को लॉगिन कराएँ: Tailscale के लिए **वेब लॉगिन → लॉगिन URL बनाएँ** या **Auth Key** इस्तेमाल करें; ZeroTier के लिए अपना **Network ID** डालें और अपने ZeroTier कंट्रोलर में ड्रोन को अधिकृत करें।
+3. इंतज़ार करें जब तक **VPN जानकारी** में **कनेक्ट है** और `100.x.y.z` (Tailscale) या `10.x` (ZeroTier) वाला पता न दिखे।
 
 </Steps>
 
-पूरा तरीका: [Fleet Manager में अपना पहला ड्रोन जोड़ें](../fleet-manager/pair-uav.mdx)।
+विवरण: [4G पर VPN से ड्रोन तक पहुँचें](../uavcast-pro/connectivity/vpn.mdx) और [Tailscale से रिमोट एक्सेस](./remote-access-tailscale.mdx)।
 
-## 5. लैपटॉप को VPN पर लाएँ {#5-put-the-laptop-on-the-vpn}
+## 4. लैपटॉप को उसी VPN पर लाएँ {#4-put-the-laptop-on-the-same-vpn}
 
 <Steps>
 
-1. लैपटॉप पर Tailscale इंस्टॉल करें। Tailscale अकाउंट की ज़रूरत नहीं है: Fleet Manager अपना VPN सर्वर खुद चलाता है।
-2. Fleet Manager में **नेटवर्क → डिवाइस** पर **डिवाइस कनेक्ट करें** के अंतर्गत **GCS कनेक्शन कमांड** कॉपी करें और उसे लैपटॉप पर एडमिनिस्ट्रेटर के रूप में चलाएँ (macOS और Linux पर `sudo`)।
-3. लैपटॉप **कनेक्टेड डिवाइस** में दिखेगा। **प्रकार** कॉलम में **कॉन्फ़िगर करें** चुनें, **ग्राउंड कंट्रोल स्टेशन (GCS)** चुनें और **सेटअप पूरा करें** चुनें।
-4. जाँच: लैपटॉप से `ping <drone VPN IP>` चलाएँ। अब आप `http://<drone VPN IP>/` पर ड्रोन का वेब इंटरफ़ेस खोल सकते हैं।
+1. लैपटॉप पर Tailscale या ZeroTier क्लाइंट इंस्टॉल करें और उसी tailnet या नेटवर्क से जुड़ें।
+2. लैपटॉप का VPN पता नोट करें: `tailscale ip` (या Tailscale ऐप), या ZeroTier एडैप्टर का पता।
+3. जाँच: लैपटॉप से `ping <drone VPN IP>` चलाएँ। अब आप `http://<drone VPN IP>/` पर ड्रोन का वेब इंटरफ़ेस खोल सकते हैं।
 
 </Steps>
 
-विवरण और स्क्रीनशॉट: [ग्राउंड स्टेशन जोड़ें](../fleet-manager/connect-gcs.mdx)।
-
-## 6. लैपटॉप पर टेलीमेट्री और वीडियो भेजें {#6-send-telemetry-and-video-to-the-laptop}
+## 5. लैपटॉप पर टेलीमेट्री और वीडियो भेजें {#5-send-telemetry-and-video-to-the-laptop}
 
 <Steps>
 
-1. Fleet Manager में **नेटवर्क → स्ट्रीम बाइंडिंग** पर जाएँ और **बाइंडिंग जोड़ें** चुनें।
-2. ड्रोन और लैपटॉप चुनें, फिर **बाइंडिंग बनाएँ** चुनें। Fleet Manager गंतव्य ड्रोन को भेजता है; वह ड्रोन के **ग्राउंड स्टेशन** पेज पर क्लाउड आइकन के साथ दिखता है।
-3. बाइंडिंग के वीडियो और टेलीमेट्री पोर्ट **पोर्ट** कॉलम में पढ़ें। किसी लैपटॉप पर पहले ड्रोन के लिए ये डिफ़ॉल्ट पोर्ट होते हैं, `5600` और `14550`।
+1. UAVcast-Pro में **Ground Control Stations** खोलें और **Add Destination** चुनें।
+2. **गंतव्य IP या होस्ट** में लैपटॉप का **VPN** पता डालें, उसका Wi-Fi पता नहीं।
+3. टेलीमेट्री और वीडियो के पोर्ट सेट करें। डिफ़ॉल्ट `14550` और `5600` हैं। **Telemetry** और **Video** चालू करें।
 4. लैपटॉप पर फ़ायरवॉल में उन पोर्ट पर आने वाले UDP की अनुमति दें (कमांड के लिए देखें [कोई वीडियो नहीं, जाँच 3](../troubleshooting/no-video-in-gcs.mdx#check-3))।
 
 </Steps>
 
-## 7. कैमरा शुरू करें {#7-start-the-camera}
+## 6. कैमरा शुरू करें {#6-start-the-camera}
 
 <Steps>
 
@@ -112,19 +102,19 @@ Fleet Manager में **नेटवर्क** खोलें। अगर �
 
 </Steps>
 
-## 8. ग्राउंड स्टेशन खोलें {#8-open-the-ground-station}
+## 7. ग्राउंड स्टेशन खोलें {#7-open-the-ground-station}
 
-- **QGroundControl** अपने आप UDP 14550 से जुड़ता है। वीडियो के लिए, वीडियो सेटिंग्स में बाइंडिंग के वीडियो पोर्ट पर **Source** को **UDP h.264 Video Stream** पर सेट करें।
-- **Mission Planner**: **UDP** चुनें, **Connect** दबाएँ, और बाइंडिंग का टेलीमेट्री पोर्ट डालें। वीडियो के लिए, [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx) पेज में बताए अनुसार GStreamer स्रोत सेट करें।
+- **QGroundControl** अपने आप UDP 14550 से जुड़ता है। वीडियो के लिए, वीडियो सेटिंग्स में डेस्टिनेशन के वीडियो पोर्ट पर **Source** को **UDP h.264 Video Stream** पर सेट करें।
+- **Mission Planner**: **UDP** चुनें, **Connect** दबाएँ, और डेस्टिनेशन का टेलीमेट्री पोर्ट डालें। वीडियो के लिए, [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx) पेज में बताए अनुसार GStreamer स्रोत सेट करें।
 
-## 9. उड़ने से पहले 4G पर जाँचें {#9-test-on-4g-before-you-fly}
+## 8. उड़ने से पहले 4G पर जाँचें {#8-test-on-4g-before-you-fly}
 
 <Steps>
 
 1. कम्पेनियन कंप्यूटर का WiFi बंद करें, या ड्रोन को WiFi की पहुँच से दूर ले जाएँ, ताकि केवल मॉडेम वाला रास्ता बचे।
 2. डैशबोर्ड देखें: **मोबाइल नेटवर्क** कनेक्ट है, **VPN** कनेक्ट है, **ग्राउंड स्टेशन** *भेज रहा है*, **वीडियो** चल रहा है।
 3. ज़मीन पर 10 मिनट तक लिंक देखें, अगर हो सके तो टेकऑफ़ की जगह पर। वीडियो रुकने और टेलीमेट्री में रुकावटों (गैप) पर नज़र रखें।
-4. **फ़्लाइट कंट्रोलर → कनेक्शन** पर **GCS फ़ेलसेफ़ जानकारी** देखें। अगर वहाँ **चेतावनी - फ़ेलसेफ़ बंद** दिखे, तो फ़्लाइट कंट्रोलर पर GCS फ़ेलसेफ़ चालू करें (ArduPilot: Plane पर `FS_GCS_ENABL`, Copter पर `FS_GCS_ENABLE`; PX4: `NAV_DLL_ACT`) और उसकी कार्रवाई चुनें, ताकि लिंक टूटने पर ड्रोन खुद कार्रवाई करे।
+4. **फ़्लाइट कंट्रोलर → कनेक्शन** पर **GCS फ़ेलसेफ़ जानकारी** देखें। अगर वहाँ **चेतावनी - फ़ेलसेफ़ बंद** दिखे, तो फ़्लाइट कंट्रोलर पर GCS फ़ेलसेफ़ चालू करें (ArduPilot: `FS_GCS_ENABL` on Plane, `FS_GCS_ENABLE` on Copter; PX4: `NAV_DLL_ACT`) और उसकी कार्रवाई चुनें, ताकि लिंक टूटने पर ड्रोन खुद कार्रवाई करे।
 
 </Steps>
 
@@ -133,7 +123,7 @@ Fleet Manager में **नेटवर्क** खोलें। अगर �
 :::
 
 :::note UAVnet बंद किया जा रहा है
-UAVnet, UAVmatrix का होस्ट किया हुआ ZeroTier कंट्रोलर है। इसे बंद करके Fleet Manager अपनाया जा रहा है। अगर आपके ड्रोन अभी UAVnet नेटवर्क पर हैं, तो उन्हें ऊपर बताए अनुसार Fleet Manager VPN पर ले जाएँ।
+UAVnet, UAVmatrix का होस्ट किया हुआ ZeroTier कंट्रोलर है। इसे बंद किया जा रहा है। अगर आपके ड्रोन अभी UAVnet नेटवर्क पर हैं, तो उन्हें ऊपर बताए अनुसार अपने Tailscale या ZeroTier नेटवर्क पर ले जाएँ।
 :::
 
 ## आगे के चरण {#next-steps}

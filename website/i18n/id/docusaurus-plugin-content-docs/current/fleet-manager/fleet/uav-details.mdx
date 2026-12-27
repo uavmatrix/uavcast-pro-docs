@@ -19,7 +19,7 @@ Data langsung, dikirim ke browser saat tiba.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Tab Ringkasan Detail UAV dengan kartu Aplikasi UAVcast dan kartu MAVLink / Flight Controller" caption="Tab Ringkasan untuk VTOL yang sudah di-arm dalam AUTO: kartu Aplikasi UAVcast dengan Suhu CPU, CPU, Memori dan Disk, serta kartu MAVLink / Flight Controller dengan Baterai, GPS, Ketinggian dan Heading." />
 
-**Aplikasi UAVcast** menjelaskan komputer pendamping: status koneksi (**Terhubung**, **Menunggu data...** atau **Menghubungkan...**), **Nama host**, **Waktu aktif**, **Suhu CPU**, **CPU**, pemakaian **Memori** dan **Disk**, layanan UAVcast-Pro beserta statusnya, dan alamat jaringan drone (LAN dan VPN). Kartu ini juga memiliki tombol untuk [membuka UAVcast-Pro dari jarak jauh](./remote-uavcast.mdx): **Buka via proxy** dan, saat drone ada di VPN, **Buka via VPN**.
+**Aplikasi UAVcast** menjelaskan komputer pendamping: status koneksi (**Terhubung**, **Menunggu data...** atau **Menghubungkan...**), **Nama host**, **Waktu aktif**, **Suhu CPU**, **CPU**, pemakaian **Memori** dan **Disk**, layanan UAVcast-Pro beserta statusnya, dan alamat jaringan drone (LAN dan VPN). Kartu ini juga memiliki tombol untuk [membuka UAVcast-Pro dari jarak jauh](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Flight Controller** menampilkan apa yang dilaporkan flight controller: **ARMED** atau **DISARMED**, penanda **FAILSAFE** dan **Failsafe GCS**, **Baterai**, **GPS** (satelit dan fix), **Ketinggian** dan **Heading**.
 
@@ -27,9 +27,9 @@ Data langsung, dikirim ke browser saat tiba.
 Raspberry Pi yang panas akan melambat, dan video adalah yang pertama terdampak. Jika **Suhu CPU** naik selama penerbangan, lihat [Tegangan rendah dan throttling](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Stasiun darat terhubung {#connected-ground-stations}
+### Open in MavCraft {#connected-ground-stations}
 
-Di bawah kartu, **Stasiun darat terhubung** mencantumkan stasiun darat yang menerima stream drone ini, dengan sakelar **Video** dan **Telemetri** serta **Jeda** / **Lanjutkan**. **Tambah GCS** (Pemilik dan Admin) mengikat stasiun darat lain ke drone ini. Tombol ini membuat binding stream yang sama dengan **Jaringan → Binding stream**, dengan port kosong berikutnya di stasiun darat tersebut, lalu mengirim tujuan baru ke drone. Lihat [Binding stream](../connect-gcs.mdx).
+Di bawah kartu, kartu **Open in MavCraft** menampilkan **Connect ID** drone untuk tautan langsungnya. Salin untuk menerbangkan drone dari [MavCraft](../../mavcraft/index.mdx) tanpa VPN. Untuk QGroundControl atau Mission Planner, lihat [Hubungkan stasiun darat](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

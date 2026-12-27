@@ -19,7 +19,7 @@ Date în timp real, trimise în browser pe măsură ce sosesc.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Fila Prezentare generală a detaliilor dronei, cu cardul Aplicația UAVcast și cardul MAVLink / Controler de zbor" caption="Fila Prezentare generală a unui VTOL armat în AUTO: cardul Aplicația UAVcast cu Temp. CPU, CPU, Memorie și Disc, și cardul MAVLink / Controler de zbor cu bateria, GPS-ul, altitudinea și capul." />
 
-**Aplicația UAVcast** descrie calculatorul companion: starea conexiunii (**Conectat**, **Se așteaptă date...** sau **Se conectează...**), **Nume gazdă**, **Timp de funcționare**, **Temp. CPU**, **CPU**, utilizarea **Memorie** și **Disc**, serviciile UAVcast-Pro și starea lor, precum și adresele de rețea ale dronei (LAN și VPN). Are și butoanele pentru [deschiderea UAVcast-Pro de la distanță](./remote-uavcast.mdx): **Deschide prin proxy** și, când drona este în VPN, **Deschide prin VPN**.
+**Aplicația UAVcast** descrie calculatorul companion: starea conexiunii (**Conectat**, **Se așteaptă date...** sau **Se conectează...**), **Nume gazdă**, **Timp de funcționare**, **Temp. CPU**, **CPU**, utilizarea **Memorie** și **Disc**, serviciile UAVcast-Pro și starea lor, precum și adresele de rețea ale dronei (LAN și VPN). Are și butonul pentru [deschiderea UAVcast-Pro de la distanță](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Controler de zbor** arată ce raportează controlerul de zbor: **ARMAT** sau **DEZARMAT**, indicatoarele **FAILSAFE** și **Failsafe GCS**, **Baterie**, **GPS** (sateliți și fixare), **Altitudine** și **Cap**.
 
@@ -27,9 +27,9 @@ Date în timp real, trimise în browser pe măsură ce sosesc.
 Un Raspberry Pi care se încălzește încetinește, iar videoul este primul care suferă. Dacă **Temp. CPU** crește în timpul zborului, vezi [Subtensiune și limitarea performanței](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Stații de sol conectate {#connected-ground-stations}
+### Open in MavCraft {#connected-ground-stations}
 
-Sub carduri, **Stații de sol conectate** listează stațiile la sol care primesc fluxurile acestei drone, cu comutatoarele **Video** și **Telemetrie** și cu **Pauză** / **Reia**. **Adaugă GCS** (proprietari și administratori) atribuie o altă stație la sol acestei drone. Creează aceeași atribuire de flux ca **Rețea → Atribuiri de fluxuri**, cu următoarele porturi libere de pe stația respectivă, și trimite noua destinație către dronă. Vezi [Atribuirile de fluxuri](../connect-gcs.mdx).
+Sub carduri, un card **Open in MavCraft** arată **Connect ID**-ul dronei pentru legătura sa directă. Copiați-l ca să zburați drona din [MavCraft](../../mavcraft/index.mdx) fără VPN. Pentru QGroundControl sau Mission Planner, vezi [Conectarea unei stații de sol](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

@@ -1,13 +1,13 @@
 ---
 title: "Fleet Manager로 드론 편대 등록하기"
 sidebar_label: "편대 등록"
-description: "라이선스를 계획한 뒤 UAVcast-Pro 드론 20대 이상의 이름을 정하고 페어링해 UAVmatrix Fleet Manager에 연결합니다. 팀 역할, 조직 VPN, 스트림 바인딩도 함께 설정합니다."
+description: "라이선스를 계획한 뒤 UAVcast-Pro 드론 20대 이상의 이름을 정하고 페어링해 UAVmatrix Fleet Manager에 연결합니다. 팀 역할과 지상국도 함께 설정합니다."
 sidebar_position: 9
 ---
 
 # Fleet Manager로 드론 편대 등록하기
 
-이 가이드는 예를 들어 드론 20대로 이루어진 편대를 한 번에 [UAVmatrix Fleet Manager](../fleet-manager/index.mdx)에 등록하는 과정을 안내합니다. 라이선스, 이름 지정, 페어링, 조직 VPN, 그리고 지상국과 드론의 연결까지 다룹니다. 각 드론에는 이미 UAVcast-Pro가 설치되어 있고 비행 컨트롤러가 연결되어 있으며 인터넷에 접속할 수 있다고 가정합니다.
+이 가이드는 예를 들어 드론 20대로 이루어진 편대를 한 번에 [UAVmatrix Fleet Manager](../fleet-manager/index.mdx)에 등록하는 과정을 안내합니다. 라이선스, 이름 지정, 페어링, 그리고 지상국 연결까지 다룹니다. 각 드론에는 이미 UAVcast-Pro가 설치되어 있고 비행 컨트롤러가 연결되어 있으며 인터넷에 접속할 수 있다고 가정합니다.
 
 ## 1. 라이선스 계획 {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ UAVcast-Pro에서 드론이 가진 이름이 Fleet Manager에서도 그대로 �
 2. Fleet Manager에서 **편대 → 장치 페어링**으로 가세요.
 3. **조직 선택**을 고른 다음 **페어링 코드 입력**을 선택하세요.
 4. **장치 확인** 단계에서 이름, 호스트 이름, 아키텍처, UAVcast 버전을 살펴보세요. 그래야 의도한 드론을 페어링하게 됩니다.
-5. **VPN 연결**: 지상국이 조직 VPN으로 드론에 닿아야 한다면 **이 UAV에 VPN 사용**을 체크하세요. 드론이 이미 Tailscale을 쓴다면 **기존 VPN을 Fleet Manager 네트워크로 교체**를 고르면 드론이 조직 네트워크로 옮겨 갑니다.
-6. **페어링 완료**를 선택하세요. UAVcast-Pro에서 **Fleet 연결** 상태가 **연결됨**으로 바뀝니다.
+5. **페어링 완료**를 선택하세요. UAVcast-Pro에서 **Fleet 연결** 상태가 **연결됨**으로 바뀝니다.
 
 </Steps>
 
@@ -59,23 +58,12 @@ UAVcast-Pro에서 드론이 가진 이름이 Fleet Manager에서도 그대로 �
 
 ## 6. 지상국 연결 {#6-connect-the-ground-stations}
 
-<Steps>
+Fleet Manager 자체가 VPN 없이, 별도 설정 없이 드론을 라이브 지도에 텔레메트리와 제어 기능과 함께 보여 줍니다. 드론에서 운영자의 컴퓨터에 있는 지상 관제 소프트웨어로 비행하려면:
 
-1. **네트워크**로 가서, 조직 VPN이 아직 켜져 있지 않다면 **VPN 네트워크 사용**을 누르세요.
-2. **장치 연결**을 누르고, **지상 관제소 (GCS)** 옵션을 고른 뒤 **GCS 연결 명령**을 복사하세요. Tailscale이 설치된 **지상국 노트북**의 터미널에서 실행하세요. UAVcast-Pro에는 붙여 넣지 마세요.
-3. 노트북이 연결되면 **지상국** 아래에 나타납니다.
-4. **스트림 바인딩**에서 **스트림 바인딩 추가**를 누르고, 각 드론을 그 영상을 받을 지상국에 연결하세요. 드론은 온라인 상태여야 합니다. Fleet Manager가 목적지를 드론에 보내기 때문입니다.
-5. 각 바인딩은 지상국에서 자신만의 포트 묶음을 가집니다. 첫 드론은 기본값인 5600(영상)과 14550(텔레메트리)을 쓰고, 이후 드론마다 다음 빈 묶음을 씁니다. 각 바인딩에 표시된 포트로 지상국 소프트웨어를 설정하세요.
+- **MavCraft:** Fleet Manager의 **Connect GCS**에서 드론의 **Connect ID**를 복사해 MavCraft에 붙여 넣으세요. 운영자는 UAVcast-Pro의 **Ground Control Stations → Direct link**에서 드론 쪽 연결을 승인합니다. VPN도, 포트 포워딩도 필요 없습니다.
+- **QGroundControl 또는 Mission Planner:** UAVcast-Pro에서 드론 자체의 Tailscale 또는 ZeroTier VPN을 설정하고, 노트북을 같은 네트워크에 참여시킨 다음, 드론의 **Ground Control Stations** 페이지에 노트북을 자체 포트를 가진 대상으로 추가하세요.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="여러 드론을 자동 할당된 포트를 가진 지상국 하나에 연결한 스트림 바인딩이 있는 Fleet Manager 네트워크 페이지" caption="네트워크 → 스트림 바인딩: 각 바인딩은 지상국과 영상 및 텔레메트리 포트를 표시합니다." />
-
-자세한 내용은 [지상국 연결](../fleet-manager/connect-gcs.mdx)과 [스트림 바인딩](../fleet-manager/connect-gcs.mdx)을 보세요.
-
-:::note 듀얼 스트림과 오디오
-각 바인딩은 지상국에서 자신만의 포트 묶음을 가지며, 그 묶음에는 영상 포트 뒤에 드론의 두 번째 카메라와 오디오를 위한 자리도 있습니다. 그래서 여러 드론이 지상국 하나를 함께 쓸 수 있습니다.
-:::
+자세한 내용은 [지상국 연결하기](../fleet-manager/connect-gcs.mdx)를 참고하세요.
 
 ## 7. 일상 운영 {#7-day-to-day}
 

@@ -1,6 +1,6 @@
 ---
-title: "Dosiahnite dron cez 4G pomocou VPN: Fleet Manager, Tailscale, ZeroTier"
-description: "Umiestnite dron aj pozemnú stanicu do jednej súkromnej siete pomocou VPN Fleet Manager alebo vlastnej siete Tailscale či ZeroTier, aby telemetria a video fungovali cez 4G/LTE."
+title: "Dosiahnite dron cez 4G pomocou VPN: Tailscale alebo ZeroTier"
+description: "Umiestnite dron aj pozemnú stanicu do jednej súkromnej siete pomocou vlastnej siete Tailscale alebo ZeroTier, aby telemetria a video fungovali cez 4G/LTE."
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
@@ -9,43 +9,32 @@ sidebar_label: "VPN"
 
 Cez 4G/LTE dostane dron od mobilného operátora adresu, ktorú pozemná stanica nedosiahne. VPN to vyrieši: dron aj pozemná stanica sa pripoja do tej istej súkromnej siete a dostanú na nej pevné adresy, nech sú kdekoľvek a nech používajú akúkoľvek sieť. Na bočnom paneli otvorte **Virtuálna privátna sieť**.
 
-Najrýchlejšia cesta je **VPN Fleet Manager**, ktorá je súčasťou vašej licencie UAVcast-Pro. Ak už prevádzkujete vlastnú sieť tailnet v Tailscale alebo sieť ZeroTier, UAVcast-Pro sa môže pripojiť k nej.
+UAVcast-Pro pripojí dron k vašej vlastnej sieti **Tailscale** (tailnet) alebo **ZeroTier**. Vyberte si tú, ktorú už používate, alebo tú, ktorú je pre váš tím najjednoduchšie nastaviť.
 
-<Screenshot id="uavcast-pro/private-network" alt="Stránka Virtuálna privátna sieť so zapnutou VPN, vybratým Tailscale, záložkou Fleet Manager a informáciami o VPN s hodnotou Nepripojené" caption="Virtuálna privátna sieť s vybratým Tailscale na drone, ktorý ešte nie je spárovaný ani prihlásený." />
+<Screenshot id="uavcast-pro/private-network" alt="Stránka Virtuálna privátna sieť so zapnutou VPN, vybratým Tailscale a informáciami o VPN s hodnotou Nepripojené" caption="Virtuálna privátna sieť s vybratým Tailscale na drone, ktorý ešte nie je prihlásený." />
+
+:::note Vlastnú VPN Fleet Manager už nespúšťa
+Fleet Manager zobrazuje vaše drony na živej mape a ovláda ich cez vlastné šifrované spojenie každého dronu, bez akejkoľvek VPN na nastavovanie. VPN na tejto stránke slúži iba na posielanie telemetrie a videa priamo do pozemnej stanice, ako je QGroundControl alebo Mission Planner. Ak chcete spárovaný dron lietať z pozemnej stanice, pozrite si [Pripojenie pozemnej stanice k Fleet Manager](../../fleet-manager/connect-gcs.mdx).
+:::
 
 ## Ktorú by som mal použiť? {#which-one-should-i-use}
 
-| | VPN Fleet Manager | Tailscale | ZeroTier |
-|---|---|---|---|
-| Účet | Vaša organizácia v službe Fleet Manager (súčasť licencie) | Váš vlastný účet Tailscale | Vaša vlastná sieť ZeroTier (spravovaná sami) |
-| Nastavenie na drone | Jedno kliknutie počas párovania alebo po ňom | Prihlásenie cez odkaz v prehliadači alebo autentifikačným kľúčom | Vložte ID siete |
-| Pozemné stanice | Pripoja sa zo stránky **Sieť** v službe Fleet Manager, streamy sa nastavia priradeniami streamov | Pripojte sa k svojmu tailnetu | Pripojte sa k svojej sieti |
-| Najlepšie pre | Väčšinu operátorov a každú flotilu | Tímy, ktoré už používajú Tailscale | Tímy, ktoré už používajú ZeroTier |
+| | Tailscale | ZeroTier |
+|---|---|---|
+| Účet | Váš vlastný účet Tailscale | Vaša vlastná sieť ZeroTier (spravovaná sami) |
+| Nastavenie na drone | Prihlásenie cez odkaz v prehliadači alebo autentifikačným kľúčom | Vložte ID siete |
+| Pozemné stanice | Pripojte sa k svojmu tailnetu | Pripojte sa k svojej sieti |
+| Najlepšie pre | Tímy, ktoré už používajú Tailscale | Tímy, ktoré už používajú ZeroTier |
 
 Cez túto stránku môže byť dron naraz na jednej VPN.
 
 :::note UAVnet sa ukončuje
-Služba UAVnet, hostiteľský ovládač ZeroTier od UAVmatrix na adrese uavnet.uavmatrix.com, sa ukončuje a nahrádza ju Fleet Manager. Ak vaše drony používajú sieť UAVnet, presuňte ich na VPN Fleet Manager. Tlačidlo **Otvoriť ovládač UAVNet** na tejto stránke otvorí UAVnet.
+Služba UAVnet, hostiteľský ovládač ZeroTier od UAVmatrix na adrese uavnet.uavmatrix.com, sa ukončuje. Ak vaše drony používajú sieť UAVnet, presuňte ich na vlastnú sieť Tailscale alebo ZeroTier. Tlačidlo **Otvoriť ovládač UAVNet** na tejto stránke otvorí UAVnet.
 :::
-
-## VPN Fleet Manager {#fleet-manager-vpn}
-
-VPN Fleet Manager je súkromná sieť vašej organizácie, ktorú spravuje Fleet Manager cez klienta Tailscale. Účet Tailscale nepotrebujete.
-
-<Steps>
-
-1. V službe Fleet Manager otvorte **Sieť** a vyberte **Zapnúť sieť VPN**, ak ešte nie je zapnutá. Pozrite si [Sieť a VPN](../../fleet-manager/connect-gcs.mdx).
-2. [Spárujte dron](../fleet-pairing.mdx) a v sprievodcovi párovaním nechajte označené **Zapnúť VPN pre toto UAV**. Už spárovaný dron sa pripojí z karty **Fleet Manager** na tejto stránke (pozri nižšie) alebo cez **Odoslať do dronu** na stránke **Sieť** v službe Fleet Manager.
-3. Každú pozemnú stanicu pripojte do siete zo stránky **Sieť** v službe Fleet Manager: [Pripojenie pozemnej stanice](../../fleet-manager/connect-gcs.mdx).
-4. Posielajte na ňu streamy cez [priradenie streamu](../../fleet-manager/connect-gcs.mdx). Fleet Manager za vás pridá cieľ na stránku [Pozemné stanice](../ground-stations/index.mdx) na drone.
-
-</Steps>
-
-Postup nastavenia letu cez 4G krok za krokom nájdete v článku [Lety mimo vizuálneho dosahu cez 4G](../../guides/bvlos-4g.mdx).
 
 ## Tailscale {#tailscale}
 
-Použite to pre vlastnú sieť tailnet alebo pre VPN Fleet Manager na drone, ktorý je už spárovaný. UAVcast-Pro nainštaluje Tailscale. Spôsob prihlásenia dronu vyberte na jednej z troch záložiek.
+UAVcast-Pro nainštaluje Tailscale. Spôsob prihlásenia dronu vyberte na jednej z dvoch záložiek.
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="Webové prihlásenie" default>
@@ -73,22 +62,11 @@ Použite to pre vlastnú sieť tailnet alebo pre VPN Fleet Manager na drone, kto
 Použite to pri dronoch, na ktorých nemáte prehliadač po ruke, alebo keď nastavujete viac dronov rovnakým spôsobom.
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-Ak je dron [spárovaný so službou Fleet Manager](../fleet-pairing.mdx) a vaša organizácia má VPN zapnutú, vyberte **Pripojiť sa k VPN Fleet Manager**. Pripojenie môže trvať až 30 sekúnd. Stav potom ukáže **Pripojené k Fleet Manager**.
-
-Ešte nie je spárovaný? Záložka hovorí **Nespárované s Fleet Manager** a odkazuje na **Prejsť na párovanie s Fleet Manager**.
-
-</TabItem>
 </Tabs>
 
-Tailscale nainštalujte na pozemnú stanicu, prihláste sa do rovnakej siete tailnet a jej adresu Tailscale (`100.x.y.z`) použite ako cieľ na stránke Pozemné stanice.
+Tailscale nainštalujte na pozemnú stanicu, prihláste sa do rovnakej siete tailnet a jej adresu Tailscale (`100.x.y.z`) použite ako cieľ na stránke Ground Control Stations.
 
 Po pripojení **Vypnúť rozhranie** vypne rozhranie Tailscale bez odhlásenia, **Zapnúť rozhranie** ho znova zapne a **Odhlásiť sa** odstráni zariadenie zo siete tailnet.
-
-:::warning VPN Fleet Manager nahrádza vaše vlastné prihlásenie do Tailscale
-VPN Fleet Manager beží na Tailscale s vlastným prihlasovacím serverom služby Fleet Manager. Pripojenie k nej odhlási dron z vašej vlastnej siete tailnet. Ak vaša relácia SSH beží cez túto sieť, preruší sa. Robte to z lokálnej siete.
-:::
 
 ## ZeroTier {#zerotier}
 
@@ -102,7 +80,7 @@ Použite to, ak prevádzkujete vlastnú sieť ZeroTier, napríklad v ZeroTier Ce
 2. Nastavte **Zapnúť VPN** na **Áno**.
 3. V **Službách** vyberte **ZeroTier**.
 4. Do poľa **ID siete** vložte 16-znakové ID siete a vyberte **Pripojiť sa k sieti**.
-5. Ak je sieť súkromná, autorizujte dron vo svojom ovládači ZeroTier. Panel **Sieť ZeroTier** potom ukáže **Pripojené** a **IP adresu zariadenia**.
+5. Ak je sieť súkromná, autorizujte dron vo svojom ovládači ZeroTier. Panel **Sieť ZeroTier** potom zobrazí **Pripojené** a **IP adresu zariadenia**.
 
 </Steps>
 
@@ -118,7 +96,7 @@ Použite to, ak prevádzkujete vlastnú sieť ZeroTier, napríklad v ZeroTier Ce
 
 </Steps>
 
-Na stránke [Pozemné stanice](../ground-stations/index.mdx) nastavte **Cieľová IP adresa alebo hostiteľ** na IP adresu pozemnej stanice v **ZeroTier**. Telemetria a video teraz idú cez VPN.
+Na stránke [Ground Control Stations](../ground-stations/index.mdx) nastavte **Cieľová IP adresa alebo hostiteľ** na IP adresu pozemnej stanice v **ZeroTier**. Telemetria a video teraz idú cez VPN.
 
 :::tip Prepínanie medzi Wi-Fi a 4G
 ZeroTier a Tailscale používajú najlepšiu dostupnú sieť. Môžete začať na Wi-Fi na letisku a spojenie sa prepne na modem, keď Wi-Fi stratí dosah, bez zmeny akejkoľvek adresy.
@@ -145,4 +123,4 @@ ZeroTier a Tailscale používajú najlepšiu dostupnú sieť. Môžete začať n
 
 Rozhrania sa zobrazujú na stránke [Siete](./networks.mdx) ako `zt…` (ZeroTier) alebo `tailscale0`, označené **VPN**.
 
-Stále máte problém? Pozrite si [VPN je pripojená, ale dron sa nedá dosiahnuť](../../troubleshooting/vpn-cant-reach-drone.mdx).
+Stále máte problém? Pozrite si [VPN je pripojená, ale k dronu sa nedá dostať](../../troubleshooting/vpn-cant-reach-drone.mdx).

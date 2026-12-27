@@ -77,7 +77,7 @@ nc -vz fleet-manager.uavmatrix.com 8883
 
 ## 向地面站发送视频和遥测数据 {/* #send-video-and-telemetry-to-a-ground-station */}
 
-配对本身不会启动任何数据流。要使用 QGroundControl 或 Mission Planner 飞行，请先将[地面站连接](./connect-gcs.mdx)到 VPN，并添加[流绑定](./connect-gcs.mdx)。Fleet Manager 会为每个绑定分配独立的端口组（包括视频、为摄像头 2 和音频预留的端口，以及遥测端口），因此多台无人机可以同时向同一个地面站传输数据。第一台无人机使用默认端口 5600 和 14550；其他无人机的端口请在绑定的 **Ports** 列中查看。
+配对不会启动任何数据流，Fleet Manager 已可在实时地图上显示该无人机及其遥测数据，无需任何额外设置。若要在您自己电脑上的独立地面控制软件中飞行，请参见[连接地面站](./connect-gcs.mdx)：MavCraft 通过无人机的直连链路连接，QGroundControl 或 Mission Planner 则通过无人机自己的 VPN 连接。
 
 ## 配对失败时 {/* #if-pairing-fails */}
 
@@ -95,4 +95,4 @@ nc -vz fleet-manager.uavmatrix.com 8883
 
 ## 重新配对同一台无人机 {/* #pairing-the-same-drone-again */}
 
-将同一台无人机重新配对到**同一个**组织时，会保留其名称、遥测历史和流绑定，并仅更新其证书。在 UAVcast-Pro 中选择 **Disconnect from Fleet** 之后，或当 Fleet Manager 显示 **Re-pair required** 时，需要执行此操作。请参阅[重新配对无人机](./fleet/remove-or-transfer.mdx#re-pair-a-drone)。
+将同一台无人机重新配对到**同一个**组织时，会保留其名称和遥测历史，并仅更新其证书。在 UAVcast-Pro 中选择 **Disconnect from Fleet** 之后，或当 Fleet Manager 显示 **Re-pair required** 时，需要执行此操作。请参阅[重新配对无人机](./fleet/remove-or-transfer.mdx#re-pair-a-drone)。

@@ -21,7 +21,7 @@ sidebar_position: 6
 
 ### Ключ аутентификации (Auth key) {/* #auth-key */}
 
-Ключ Tailscale, который входит устройство в tailnet без браузера. Fleet Manager использует ключи аутентификации, чтобы подключать наземные станции к VPN организации.
+Ключ Tailscale, который входит устройство в tailnet без браузера. UAVcast-Pro может использовать его, чтобы подключить дрон к вашей сети Tailscale.
 
 ### Битрейт (Bitrate) {/* #bitrate */}
 
@@ -119,10 +119,6 @@ USB-модем со встроенным маршрутизатором, кот�
 
 Параметры ArduPilot, которые задают, какой протокол использует последовательный порт (2 = MAVLink2), и его скорость.
 
-### Привязка потока (Stream binding) {/* #stream-binding */}
-
-В Fleet Manager — связь, которая отправляет видео и телеметрию одного дрона на одну наземную станцию по её собственным портам.
-
 ### sysid / compid {/* #sysid--compid */}
 
 ID системы MAVLink (какой аппарат) и ID компонента (какая его часть). Полётный контроллер обычно имеет sysid 1, compid 1.
@@ -133,11 +129,11 @@ ID системы MAVLink (какой аппарат) и ID компонента
 
 ### Tailscale {/* #tailscale */}
 
-VPN на основе WireGuard. UAVcast-Pro может подключаться к вашему tailnet или к сети организации Fleet Manager.
+VPN на основе WireGuard. UAVcast-Pro может подключаться к вашему tailnet.
 
 ### UAVnet {/* #uavnet */}
 
-Размещённый контроллер сети ZeroTier компании UAVmatrix по адресу uavnet.uavmatrix.com. Он выводится из эксплуатации в пользу VPN Fleet Manager; существующим пользователям следует перейти на Fleet Manager.
+Размещённый контроллер сети ZeroTier компании UAVmatrix по адресу uavnet.uavmatrix.com. Он выводится из эксплуатации; перейдите на собственную сеть Tailscale или ZeroTier.
 
 ### VRS (виртуальная опорная станция) {/* #vrs-virtual-reference-station */}
 

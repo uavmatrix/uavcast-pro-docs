@@ -35,21 +35,21 @@ Fleet Manager 자체에는 제한이 없습니다. 드론마다 UAVcast-Pro 라�
 
 네. 드론은 TCP 8883으로 Fleet Manager에 먼저 연결하므로, 공인 IP가 없어도 이동통신사의 NAT 뒤에서 동작합니다. 이동통신사가 포트 8883을 차단하지 않아야 합니다.
 
-### VPN이 필요한가요? {#do-i-need-the-vpn}
+### VPN이 필요한가요? {#do-i-need-a-vpn}
 
-Fleet Manager를 통해 드론의 영상과 텔레메트리를 지상국으로 보낼 때만 필요합니다. 지도, 텔레메트리, 명령, 미션, 터미널, UAVcast-Pro 원격 접속은 VPN 없이도 모두 동작합니다. [네트워크와 VPN](./connect-gcs.mdx)을 참고하세요.
+아니요. Fleet Manager는 더 이상 자체 VPN을 운영하지 않습니다. 드론은 자체 암호화된 연결로 지도에 표시되고, 텔레메트리와 명령을 주고받으며, 별도 설정이 필요 없습니다. MavCraft에서 비행하려면 드론의 직접 링크로 연결하면 되므로 VPN이 필요 없습니다. QGroundControl과 Mission Planner만 드론과 같은 네트워크가 필요하며, 이때는 드론 자체의 Tailscale 또는 ZeroTier VPN을 사용합니다. [지상국 연결하기](./connect-gcs.mdx)를 참고하세요.
 
 ### 지상국 한 대가 드론 여러 대를 받을 수 있나요? {#can-one-ground-station-receive-several-drones}
 
-네. [스트림 바인딩](./connect-gcs.mdx)마다 그 지상국에 포트 묶음이 따로 할당되며, 두 번째 카메라와 오디오를 위한 포트도 포함됩니다. 첫 번째 드론은 5600 / 14550을 사용합니다.
+네. MavCraft에서는 드론마다 Connect ID로 연결하세요. 자체 VPN을 통해 QGroundControl이나 Mission Planner를 쓴다면, 드론마다 UAVcast-Pro에 대상을 추가하고 각각 자체 포트를 지정하세요. [여러 지상국으로 스트리밍](../guides/multiple-ground-stations.mdx)을 참고하세요.
 
-### 내 ZeroTier나 Tailscale 네트워크를 계속 쓸 수 있나요? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### 내 ZeroTier나 Tailscale 네트워크를 쓸 수 있나요? {#can-i-use-my-own-zerotier-or-tailscale-network}
 
-네, Fleet Manager의 스트림 바인딩이 필요하지 않다면 가능합니다. 페어링할 때 VPN을 사용하지 않을 수 있습니다. VPN을 사용하기로 하면, 이미 Tailscale 네트워크에 있는 드론은 조직의 네트워크로 옮겨집니다. ZeroTier에 있는 드론은 ZeroTier 네트워크를 유지한 채 조직의 네트워크에도 함께 참여합니다. ZeroTier 네트워크에서는 드론의 페어링을 해제할 때에만 빠져나옵니다.
+네. UAVcast-Pro에서 Tailscale 또는 ZeroTier를 설정하면, Fleet Manager는 그 네트워크에 관여하지 않습니다. 페어링에는 더 이상 VPN 단계가 없고 Fleet Manager는 자체 VPN을 운영하지 않으므로, QGroundControl이나 Mission Planner가 드론에 접속하는 방법은 자신의 네트워크입니다.
 
 ### ArduPilot과 PX4에서도 동작하나요? {#does-it-work-with-ardupilot-and-px4}
 
-Fleet Manager는 UAVcast-Pro가 통신하는 MAVLink 비행 컨트롤러라면 ArduPilot이든 PX4든 동작합니다. 실시간 지도, 텔레메트리, 상태, 터미널, 스트림 바인딩은 똑같습니다. 비행 모드 조작은 Copter, Plane, Rover, Sub에 대한 ArduPilot 모드를 사용하고, 미션 명령 목록도 ArduPilot 명칭을 따릅니다. 그러므로 PX4에서는 지상국에서 모드를 바꾸고 미션을 계획하세요.
+Fleet Manager는 UAVcast-Pro가 통신하는 MAVLink 비행 컨트롤러라면 ArduPilot이든 PX4든 동작합니다. 실시간 지도, 텔레메트리, 상태, 터미널은 똑같습니다. 비행 모드 조작은 Copter, Plane, Rover, Sub에 대한 ArduPilot 모드를 사용하고, 미션 명령 목록도 ArduPilot 명칭을 따릅니다. 그러므로 PX4에서는 지상국에서 모드를 바꾸고 미션을 계획하세요.
 
 ### Fleet Manager만으로 드론을 비행시킬 수 있나요? {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ Fleet Manager에서는 모드를 바꾸고, 무장하고, 미션을 시작, 일�
 
 ### 내 데이터는 안전한가요? {#is-my-data-safe}
 
-드론마다 자체 TLS 클라이언트 인증서가 있고, 조직마다 암호화된 VPN이 따로 있으며, 역할은 서버에서 강제로 적용됩니다. [보안과 개인정보](./security.mdx)를 참고하세요.
+드론마다 자체 TLS 클라이언트 인증서가 있고, 드론은 자체 암호화된 연결로 Fleet Manager와 통신하며, 역할은 서버에서 강제로 적용됩니다. [보안과 개인정보](./security.mdx)를 참고하세요.

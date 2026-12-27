@@ -1,7 +1,7 @@
 ---
 title: "VPN متصل، لكن لا يمكن الوصول إلى الدرون"
 sidebar_label: "VPN لا يصل إلى الدرون"
-description: "شبكة VPN الخاصة بـ Fleet Manager أو Tailscale أو ZeroTier تقول إنها متصلة، لكن لا تستطيع عمل ping للدرون؟ افحص التفويض والشبكة أو tailnet والإنترنت وعنوان محطة التحكم."
+description: "Tailscale أو ZeroTier تقول إنها متصلة، لكن لا تستطيع عمل ping للدرون؟ افحص التفويض والشبكة أو tailnet والإنترنت وعنوان محطة التحكم."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ sidebar_position: 11
 
 </Steps>
 
-في شبكة ZeroTier الخاصة، يجب تصريح كل جهاز ينضم (درون، أو حاسوب محمول، أو جهاز لوحي) مرة واحدة في وحدة التحكم قبل أن يحصل على عنوان. (شبكات UAVnet خاصة أيضًا؛ وUAVnet يُوقف تدريجيًا، لذا انتقل إلى VPN الخاصة بـ Fleet Manager.)
+في شبكة ZeroTier الخاصة، يجب تصريح كل جهاز ينضم (درون، أو حاسوب محمول، أو جهاز لوحي) مرة واحدة في وحدة التحكم قبل أن يحصل على عنوان. (شبكات UAVnet خاصة أيضًا؛ وUAVnet يُوقف تدريجيًا، لذا انتقل إلى شبكة Tailscale أو ZeroTier الخاصة بك.)
 
 **Tailscale:** يُظهر الدرون **متصل** مع **عنوان IPv4** (100.x.y.z) عندما ينضم. إذا قال **غير متصل**، فاستخدم **تسجيل الدخول عبر الويب ← إنشاء رابط تسجيل الدخول**، أو تبويب **مفتاح المصادقة** مع مفتاح من لوحة إدارة Tailscale.
 
@@ -40,10 +40,8 @@ sidebar_position: 11
 
 - **ZeroTier**: على الحاسوب المحمول، انضم إلى معرّف الشبكة نفسه، وصرّح للحاسوب في وحدة التحكم أيضًا. على Windows، افحص أيقونة ZeroTier في شريط المهام؛ وعلى Linux نفّذ `sudo zerotier-cli listnetworks`. يجب أن تكون الحالة `OK`.
 - **Tailscale**: يكون عميل Tailscale على tailnet واحدة في كل مرة. على الحاسوب المحمول، نفّذ `tailscale status`. يجب أن يظهر الدرون في القائمة. إذا لم يظهر، فالحاسوب المحمول مسجّل دخوله إلى حساب أو tailnet آخر.
-- **VPN الخاصة بـ Fleet Manager**: إذا اقترن الدرون مع Fleet Manager وVPN، فهو على شبكة مؤسستك لا على Tailscale الشخصي. صِل الحاسوب المحمول بالأمر الذي تعطيه Fleet Manager تحت **الشبكة** (`tailscale up --login-server=… --authkey=…`)، ونفّذه **على الحاسوب المحمول، لا على الدرون أبدًا**. انظر [ربط محطة تحكم أرضية](../fleet-manager/connect-gcs.mdx).
-
-:::warning قد يستبدل الاقتران VPN الدرون
-عندما تقترن درونًا في Fleet Manager مع خيار **استبدال VPN القائمة بشبكة Fleet Manager**، يخرج الدرون من شبكة Tailscale الحالية ويدخل شبكة المؤسسة. الحواسيب المحمولة على tailnet القديمة لم تعد تستطيع الوصول إليه.
+:::note تطير بدرون مقترن من محطة أرضية؟
+لم يعد Fleet Manager يشغّل VPN خاصًا به. للوصول إلى درون مقترن من MavCraft أو QGroundControl أو Mission Planner، راجع [ربط محطة أرضية بـ Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## الفحص 3: مفتاح Tailscale منتهٍ {/* #check-3 */}
@@ -66,4 +64,4 @@ sidebar_position: 11
 
 [نزّل السجلات](./collect-logs.mdx) مع اختيار **مدير VPN**، وأرسلها إلى **support@uavmatrix.com** مع ناتج `zerotier-cli listnetworks` أو `tailscale status` من الدرون والحاسوب المحمول.
 
-ذات صلة: [إعدادات VPN](../uavcast-pro/connectivity/vpn.mdx) · [شبكة Fleet Manager](../fleet-manager/connect-gcs.mdx)
+ذات صلة: [إعدادات VPN](../uavcast-pro/connectivity/vpn.mdx) · [ربط محطة أرضية بـ Fleet Manager](../fleet-manager/connect-gcs.mdx)

@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Nastavenie organizácie
 
-Všetko vo Fleet Manager patrí organizácii: drony, misie, sieť VPN, priradenia streamov a členovia tímu. Vytvorte ju skôr, než spárujete prvý dron.
+Všetko vo Fleet Manager patrí organizácii: drony, misie a členovia tímu. Vytvorte ju skôr, než spárujete prvý dron.
 
 ## Prihlásenie {#sign-in}
 
@@ -31,7 +31,7 @@ Fleet Manager prijme dron iba vtedy, keď jeho licenciu UAVcast-Pro vlastní čl
 
 <Steps>
 
-1. Otvorte prepínač organizácií v hornej časti bočného panela a vyberte **Vytvoriť organizáciu**. Ak zatiaľ nemáte žiadnu organizáciu, stránky ako **Flotila** a **Sieť** zobrazia **Zatiaľ žiadna organizácia** s tlačidlom **Vytvoriť organizáciu**.
+1. Otvorte prepínač organizácií v hornej časti bočného panela a vyberte **Vytvoriť organizáciu**. Ak zatiaľ nemáte žiadnu organizáciu, stránky ako **Flotila** a **Connect GCS** zobrazia **Zatiaľ žiadna organizácia** s tlačidlom **Vytvoriť organizáciu**.
 2. Zadajte **Názov organizácie** (2 až 50 znakov), napríklad názov firmy alebo „Prieskumná prevádzka sever“. Ak chcete, pridajte **Popis (voliteľné)**.
 3. Vyberte **Vytvoriť**.
 
@@ -39,7 +39,7 @@ Fleet Manager prijme dron iba vtedy, keď jeho licenciu UAVcast-Pro vlastní čl
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Dialóg Vytvoriť organizáciu s poľami Názov organizácie a Popis" caption="Dialóg Vytvoriť organizáciu vyplnený názvom firmy, napríklad Nordic Aerial Survey AS." />
 
-Stanete sa **Vlastníkom** organizácie. Fleet Manager na pozadí vytvorí aj súkromnú sieť VPN pre organizáciu. Zostane vypnutá, kým ju [nezapnete](./connect-gcs.mdx).
+Stanete sa **Vlastníkom** organizácie.
 
 :::note Jedna organizácia na vlastníka
 Každý používateľ môže vytvoriť (vlastniť) jednu organizáciu. Ak skúsite vytvoriť druhú, Fleet Manager odpovie **Už vlastníte organizáciu**. Môžete však byť správcom alebo pozorovateľom v ľubovoľnom počte ďalších organizácií, napríklad u zákazníka alebo partnera.
@@ -47,7 +47,7 @@ Každý používateľ môže vytvoriť (vlastniť) jednu organizáciu. Ak skúsi
 
 ## Prepínanie medzi organizáciami {#switch-between-organizations}
 
-Ak patríte do viacerých organizácií, prepínač v hornej časti bočného panela ich vypíše v časti **Organizácie**. Organizácia, ktorú vyberiete, určuje, čo zobrazujú **Flotila**, **Mapa flotily**, **Misie**, **Sieť** a nástenka. Fleet Manager si vašu voľbu zapamätá v tomto prehliadači.
+Ak patríte do viacerých organizácií, prepínač v hornej časti bočného panela ich vypíše v časti **Organizácie**. Organizácia, ktorú vyberiete, určuje, čo zobrazujú **Flotila**, **Mapa flotily**, **Misie**, **Connect GCS** a nástenka. Fleet Manager si vašu voľbu zapamätá v tomto prehliadači.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Otvorený prepínač organizácií v bočnom paneli so zoznamom dvoch organizácií" caption="Otvorený prepínač organizácií so zoznamom Nordwind Aerial Services a Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Ak patríte do viacerých organizácií, prepínač v hornej časti bočného pa
 Otvorte **Nastavenia → Organizácie**. Karta vypíše organizácie, v ktorých ste Vlastník alebo Správca.
 
 - **Premenovanie alebo zmena popisu:** Vlastník alebo Správca. Upravte **Názov** alebo **Popis** a vyberte **Uložiť zmeny**.
-- **Odstránenie:** iba Vlastník. Vyberte **Odstrániť organizáciu** a potvrďte. Tým sa odstránia všetky drony, ich história telemetrie, misie, priradenia streamov a členstvá v tíme. Nedá sa to vrátiť späť.
+- **Odstránenie:** iba Vlastník. Vyberte **Odstrániť organizáciu** a potvrďte. Tým sa odstránia všetky drony, ich história telemetrie, misie a členstvá v tíme. Nedá sa to vrátiť späť.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Karta Organizácie v Nastaveniach s názvom, popisom a tlačidlom Odstrániť organizáciu" caption="Nastavenia → Organizácie pre vlastníka s tlačidlami Uložiť zmeny a Odstrániť organizáciu." />
 

@@ -24,7 +24,7 @@ UAVcast-Pro **skickar** telemetri och video till varje markstation. Markstatione
 Sedan v6.5.0 lyssnar telemetriroutern inte på TCP 5760. Markstationer ansluter via UDP till de mål du lägger till.
 :::
 
-**Med strömbindningar i Fleet Manager** använder den första drönaren som är bunden till en markstation 5600/14550, och varje ytterligare drönare får ett eget block av portar: en videoport med plats för kamera 2 och ljud efter den, och en telemetriport. Läs av portarna på varje bindning.
+När flera drönare strömmar till en markstation ger du varje en egen portar i UAVcast-Pro: en videoport med plats för kamera 2 och ljud efter den, och en telemetriport. Den första drönaren använder 5600/14550.
 
 ## Drönare: tjänster du ansluter till {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Drönaren öppnar dessa anslutningar själv. Nätverk som bara tillåter webbtra
 | `install.uavmatrix.com` | 443 | HTTPS | Installationsprogram och uppdateringar |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Parkoppling med Fleet Manager |
 | Fleet Manager-broker | **8883** | MQTT över TLS (klientcertifikat) | Fleet Manager-status, telemetri och kommandon |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Inloggningsserver för Fleet Manager-VPN |
 | Din NTRIP-caster | 2101 (eller som ställts in) | TCP, valfri TLS | RTCM-korrigeringar |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (och 443 som reserv) | UDP | VPN-tunnlar |
 | Din DNS-leverantör | 443 | HTTPS | Uppdateringar av dynamisk DNS |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Lägg till fler portar om du använder andra telemetri- eller videoportar, eller flera drönare via strömbindningar i Fleet Manager.
+Lägg till fler portar om du använder andra telemetri- eller videoportar, eller flera drönare till samma markstation.

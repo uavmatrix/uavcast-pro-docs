@@ -24,7 +24,7 @@ L’appairage relie un drone sous UAVcast-Pro à votre organisation dans [UAVmat
 2. Sélectionnez **Connexion à Fleet Manager**. Le drone demande un code à Fleet Manager et affiche un **Code d'appairage** avec un compte à rebours **Expire dans**, puis *En attente de la confirmation de l'appairage par le Manager...*.
 3. Dans un autre onglet, connectez-vous sur [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) et allez dans **Flotte → Appairer un appareil**.
 4. Saisissez le code affiché par le drone, et vérifiez que les informations de l’appareil (nom d’hôte, architecture, version d’UAVcast-Pro) correspondent au drone devant vous.
-5. Terminez les étapes dans Fleet Manager (choix du VPN et nom).
+5. Terminez les étapes dans Fleet Manager et confirmez.
 6. De retour sur le drone, la page passe à **Connexion à la flotte** avec l’état **Connecté**.
 
 </Steps>
@@ -35,7 +35,7 @@ L’appairage relie un drone sous UAVcast-Pro à votre organisation dans [UAVmat
 Si le code expire avant que vous le saisissiez, sélectionnez de nouveau **Connexion à Fleet Manager** pour en obtenir un nouveau.
 :::
 
-Le côté Fleet Manager, y compris les organisations, le VPN et ce qu’il faut faire du drone une fois dans la flotte, est décrit dans [Ajouter votre premier drone à Fleet Manager](../fleet-manager/pair-uav.mdx).
+Le côté Fleet Manager, y compris les organisations et ce qu’il faut faire du drone une fois dans la flotte, est décrit dans [Ajouter votre premier drone à Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## Après l’appairage {#after-pairing}
 
@@ -49,9 +49,9 @@ La carte **Connexion à la flotte** affiche :
 | **URL du Manager** | L’instance de Fleet Manager à laquelle le drone est appairé. |
 | **Dernière connexion** | La dernière fois que le drone a atteint Fleet Manager. |
 
-Fleet Manager reçoit du drone la télémétrie en direct (position, batterie, GPS, état de vol), l’état système d’UAVcast-Pro et le contrôle à distance des services. Les destinations de stations sol que Fleet Manager crée via les liaisons de flux apparaissent dans [Stations sol](./ground-stations/index.mdx), avec une icône de nuage.
+Fleet Manager reçoit du drone la télémétrie en direct (position, batterie, GPS, état de vol), l’état système d’UAVcast-Pro et le contrôle à distance des services. Tout cela transite par la connexion chiffrée propre au drone vers Fleet Manager, sans VPN.
 
-Pour rattacher plus tard le drone au VPN de votre organisation, utilisez l’onglet **Fleet Manager** de [Réseau privé virtuel](./connectivity/vpn.mdx).
+Pour piloter le drone appairé depuis une station sol comme MavCraft, QGroundControl ou Mission Planner, voir [Connecter une station sol à Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Désappairer {#unpair}
 

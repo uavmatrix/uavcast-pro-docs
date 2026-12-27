@@ -34,7 +34,7 @@ sidebar_label: "ปลายทาง"
 | สถานีภาคพื้นอยู่ที่ไหน | ใช้ |
 |---|---|
 | บนเครือข่าย Wi-Fi หรืออีเทอร์เน็ตเดียวกับโดรน | ที่อยู่ LAN ของสถานีภาคพื้น เช่น `192.168.1.20` |
-| ที่ไหนก็ได้ ผ่าน 4G/LTE | ที่อยู่ **VPN** ของสถานีภาคพื้น (ZeroTier, Tailscale หรือ Fleet Manager) ดู [VPN](../connectivity/vpn.mdx) |
+| ที่ไหนก็ได้ ผ่าน 4G/LTE | ที่อยู่ **VPN** ของสถานีภาคพื้น (ZeroTier หรือ Tailscale ของคุณเอง) ดู [VPN](../connectivity/vpn.mdx) |
 | หลายคอมพิวเตอร์ | ปลายทางหนึ่งรายการต่อคอมพิวเตอร์หนึ่งเครื่อง |
 
 ## การตั้งค่าปลายทาง {#destination-settings}
@@ -86,9 +86,9 @@ sidebar_label: "ปลายทาง"
 
 ใช้ **อ่านอย่างเดียว** สำหรับผู้สังเกตการณ์ ผู้ควบคุมสัมภาระ หรือจอที่สอง ทั้งหมดนี้จะเห็นทุกอย่างแต่สั่งการอากาศยานไม่ได้
 
-## ปลายทางจาก Fleet Manager {#destinations-from-fleet-manager}
+## อนุมัติ direct link จาก Fleet Manager {#destinations-from-fleet-manager}
 
-เมื่อโดรนถูกจับคู่กับ Fleet Manager และคุณสร้างการผูกสตรีม (stream binding) ใน Fleet Manager ระบบจะเพิ่มปลายทางให้คุณ การ์ดเหล่านี้จะมีไอคอนคลาวด์ (*จัดการโดย Fleet Manager*) ให้แก้ไขใน Fleet Manager แทนที่จะแก้ที่นี่ ดู[จับคู่กับ Fleet Manager](../fleet-pairing.mdx)
+เมื่อโดรนจับคู่กับ Fleet Manager แล้ว คุณสามารถให้สถานีภาคพื้นดิน MavCraft เข้าถึงโดรนผ่าน direct link ของโดรนได้ คำขอที่รอการอนุมัติจะปรากฏในหน้านี้ใต้ **Direct link** ให้เลือก **Allow** และยืนยันรหัส 6 หลักเพื่ออนุมัติ ดู[เชื่อมต่อสถานีภาคพื้นดินกับ Fleet Manager](../../fleet-manager/connect-gcs.mdx)
 
 ## ตรวจว่าข้อมูลไหลอยู่ {#check-that-data-is-flowing}
 

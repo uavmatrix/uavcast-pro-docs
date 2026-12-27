@@ -1,18 +1,13 @@
 ---
 title: "Atidarykite drono UAVcast-Pro žiniatinklio sąsają nuotoliniu būdu"
 sidebar_label: "UAVcast-Pro nuotoliniu būdu"
-description: "Pasiekite drono UAVcast-Pro nustatymus iš bet kur per Fleet Manager: per integruotą tarpinį serverį be VPN arba tiesiogiai per organizacijos VPN."
+description: "Pasiekite drono UAVcast-Pro nustatymus iš bet kur per integruotą Fleet Manager tarpinį serverį, be VPN ir be prievadų peradresavimo."
 sidebar_position: 4
 ---
 
 # UAVcast-Pro atidarymas nuotoliniu būdu
 
-Drono UAVcast-Pro nustatymus (kamerą, modemą, antžemines stotis ir t. t.) galite keisti nebūdami tame pačiame tinkle kaip dronas. [Drono puslapyje](./uav-details.mdx) kortelėje **UAVcast programa** yra du mygtukai:
-
-| Mygtukas | Kaip prisijungiama | Kam naudoti |
-|---|---|---|
-| **Atidaryti per tarpinį serverį** | Per šifruotą Fleet Manager ryšį su dronu. Veikia su bet kuriuo prisijungusiu dronu, VPN nereikia. | Konfigūracijos keitimui ir pagrindiniam valdymui. |
-| **Atidaryti per VPN** | Tiesiogiai atidaro `http://<drone VPN address>`. Rodoma tik tada, kai dronas yra organizacijos VPN, ir jūsų kompiuteris taip pat turi būti tame VPN. | Viskam, įskaitant gyvą skrydžio žemėlapį ir telemetriją. |
+Drono UAVcast-Pro nustatymus (kamerą, modemą, antžemines stotis ir t. t.) galite keisti nebūdami tame pačiame tinkle kaip dronas. [Drono puslapyje](./uav-details.mdx) kortelėje **UAVcast programa** yra mygtukas **Open via Proxy**, kuris pasiekia droną per šifruotą Fleet Manager ryšį – bet kuriam prisijungusiam droniui, VPN nereikia. Naudokite jį konfigūracijos keitimui ir pagrindiniam valdymui.
 
 Tarpiniu serveriu gali naudotis tik savininkai ir administratoriai. Stebėtojams Fleet Manager jį atmeta su pranešimu **Prieiga draudžiama. UAVcast nuotoliniu būdu gali pasiekti tik administratoriai.**
 
@@ -39,7 +34,3 @@ Kiekvienai užklausai skiriama 30 sekundžių. Lėtame ryšyje dideli puslapiai 
 :::warning Būkite atsargūs keisdami tinklo nustatymus per tarpinį serverį
 Tarpinis serveris veikia per paties drono interneto ryšį. Jei pakeisite modemo, tinklo prioriteto ar VPN nustatymus ir dronas praras internetą, kartu nebeveiks ir tarpinis serveris, o taisyti reikės vietoje.
 :::
-
-## Atidarymas per VPN {#open-via-vpn}
-
-Prijunkite kompiuterį prie organizacijos VPN taip pat, kaip prijungiate antžeminę stotį (žr. [Antžeminės stoties prijungimas](../connect-gcs.mdx)). Tada **Atidaryti per VPN** tiesiogiai atidaro drono sąsają su visomis gyvosiomis funkcijomis. Tai geresnis pasirinkimas, jei reikia bet ko, kas viršija vieno nustatymo keitimą.

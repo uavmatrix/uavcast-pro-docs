@@ -20,9 +20,8 @@ Aloita siitä, mitä näet. Jokainen rivi vie korjaukseen, joko tämän sivun al
 | Drone on **OFFLINE**-tilassa | Ei internetyhteyttä, portti 8883 on estetty tai UAVcast-Pro ei ole käynnissä | [Drone on offline-tilassa Fleet Managerissa](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Paritettava uudelleen** | Vanha yhteysvarmenne | [Parita drone uudelleen](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **EI MAVLINKIÄ** kartalla | UAVcast-Prolla ei ole dataa lentokontrollerilta | [Ei MAVLink-heartbeatia](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Kytkentä epäonnistuu: **Kokoonpanon lähettäminen droneen epäonnistui – se voi olla offline** | Drone on offline-tilassa tai ei vahvistanut 15 sekunnin kuluessa | [Kytkentää ei voi tallentaa](#binding-wont-save) |
-| Kytkentä on olemassa, mutta maa-asemalla ei ole telemetriaa tai videota | Palomuuri, väärä portti tai striimi on kytketty pois päältä | [Ei striimiä maa-asemalla](#no-stream-at-the-ground-station) |
-| Maa-asema on liittynyt VPN:ään, mutta ei tavoita dronea | Laitetyyppi, drone ei ole VPN:ssä tai UDP on estetty | [VPN on yhdistetty, mutta drone ei ole tavoitettavissa](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Maa-asemalla ei ole telemetriaa tai videota | Palomuuri, väärä portti tai striimi on kytketty pois päältä | [Ei striimiä maa-asemalla](#no-stream-at-the-ground-station) |
+| Maa-asema VPN:ssä ei tavoita dronea | Drone ei ole VPN:ssä, väärä osoite tai UDP on estetty | [VPN on yhdistetty, mutta drone ei ole tavoitettavissa](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Komennot eivät toimi, **UAVcast on päivitettävä** | Drone on offline-tilassa, olet katselija tai UAVcast-Pro on vanha | [Komennot epäonnistuvat](#commands-fail) |
 | **Pyyntö aikakatkaistiin. UAVcast ei ehkä ole tavoitettavissa.** kun avaat UAVcast-Pron etänä | Hidas yhteys välityspalvelimen kautta | [Välityspalvelin on hidas tai epätäydellinen](#proxy-is-slow-or-incomplete) |
 | Kutsusähköposti ei koskaan saapunut | Roskapostisuodatin tai väärä osoite | [Kutsua ei ole saatu](#invitation-not-received) |
@@ -46,18 +45,14 @@ Aloita siitä, mitä näet. Jokainen rivi vie korjaukseen, joko tämän sivun al
 
 Dronella on 15 minuuttia koodin vanhenemisen jälkeen aikaa hakea varmenteensa. Sen jälkeen parita uudelleen.
 
-## Kytkentää ei voi tallentaa {#binding-wont-save}
-
-Fleet Manager tallentaa kytkennän vasta, kun drone vahvistaa sen. Tarkista, että drone näyttää merkkiä **ONLINE**, ja yritä sitten uudelleen. Jos drone on online-tilassa, mutta kytkennät epäonnistuvat yhä, drone ei ehkä ole VPN:ssä. Tarkista se kohdasta **Verkko → Yhdistetyt laitteet**, jossa sen tyypin pitää olla **UAV**, tai käytä toimintoa **Lähetä droneen**.
-
 ## Ei striimiä maa-asemalla {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. Tarkista kohdassa **Verkko → Striimikytkennät**, että **Video** ja **Telemetria** ovat päällä, ja merkitse itsellesi **Portit**.
-2. Tarkista, että maa-asemaohjelma kuuntelee juuri näitä portteja. Vain kannettavan ensimmäinen drone käyttää portteja 5600 / 14550. Jokaisella muulla dronella on omat porttinsa.
+1. Avaa dronella UAVcast-Prossa **Ground Control Stations** ja tarkista, että maa-aseman kohteella ovat **Video** ja **Telemetria** päällä. Merkitse itsellesi sen portit.
+2. Tarkista, että maa-asemaohjelma kuuntelee juuri näitä portteja. Oletukset ovat 5600 videolle ja 14550 telemetrialle; toinen drone samalla kannettavalla tarvitsee omat porttinsa.
 3. Salli saapuva UDP näissä porteissa kannettavan palomuurissa. Windowsissa salli QGroundControl tai Mission Planner verkoissa **Yksityinen** ja **Julkinen**.
-4. Aja kannettavalla `tailscale status` ja tarkista, että drone näkyy listassa.
+4. Jos yhdistät oman VPN:si kautta, aja kannettavalla `tailscale status` (tai tarkista ZeroTier) ja varmista, että drone näkyy listassa.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Lisätietoja: [Ei telemetriaa maa-asemalla](../troubleshooting/no-telemetry-in-g
 
 ## Välityspalvelin on hidas tai epätäydellinen {#proxy-is-slow-or-incomplete}
 
-**Avaa välityspalvelimella** välittää jokaisen sivupyynnön dronen yhteyden kautta. Kukin pyyntö saa 30 sekuntia aikaa, eikä se kuljeta reaaliaikaisia (WebSocket) toimintoja. Heikolla matkapuhelinyhteydellä odota, että sivu latautuu loppuun, tai liity VPN:ään ja käytä painiketta **Avaa VPN:llä**. Katso [Avaa UAVcast-Pro etänä](./fleet/remote-uavcast.mdx).
+**Open via Proxy** välittää jokaisen sivupyynnön dronen yhteyden kautta. Kukin pyyntö saa 30 sekuntia aikaa, eikä se kuljeta reaaliaikaisia (WebSocket) toimintoja. Heikolla matkapuhelinyhteydellä odota, että sivu latautuu loppuun. Katso [Avaa UAVcast-Pro etänä](./fleet/remote-uavcast.mdx).
 
 ## Kutsua ei ole saatu {#invitation-not-received}
 

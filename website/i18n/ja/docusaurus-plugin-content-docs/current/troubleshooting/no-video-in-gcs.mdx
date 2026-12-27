@@ -58,10 +58,10 @@ UAVcast-Pro は、映像が有効になっている送信先にだけ映像を�
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Video Port が 5600 で、Enable Video のスイッチがオンになっている" caption="Ground Control Stations。Enable Video がオンで、Video Port が 5600 の送信先。" />
 
 :::warning 4G で飛ばす場合は VPN の IP を使う
-セルラー回線では、ドローンはノートパソコンのローカルのアドレス（`192.168.1.20` など）に届きません。Fleet Manager の VPN、Tailscale、または ZeroTier で、ノートパソコンに割り当てられたアドレスを使ってください。Windows では `ipconfig` を実行して、Tailscale または ZeroTier のアダプターを探します。
+セルラー回線では、ドローンはノートパソコンのローカルのアドレス（`192.168.1.20` など）に届きません。ご自身の Tailscale または ZeroTier ネットワークで、ノートパソコンに割り当てられたアドレスを使ってください。Windows では `ipconfig` を実行して、Tailscale または ZeroTier のアダプターを探します。
 :::
 
-Fleet Manager を使っていますか？ ストリームバインディングを追加すると送信先が自動で作られ、同じグラウンドステーションに接続する機体ごとに別のポートが割り当てられます。5600 ではなく、バインディングに表示される映像ポートを確認してください。[ストリームバインディング](../fleet-manager/connect-gcs.mdx) をご覧ください。
+ペアリング済みのドローンをグラウンドステーションから飛ばしていますか？[Fleet Manager に地上局を接続する](../fleet-manager/connect-gcs.mdx) をご覧ください。
 
 ## 確認 3：ファイアウォールで UDP 5600 を許可する {/* #check-3 */}
 

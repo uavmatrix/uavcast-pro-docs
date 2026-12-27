@@ -1,13 +1,13 @@
 ---
 title: "I-onboard ang fleet ng mga drone gamit ang Fleet Manager"
 sidebar_label: "I-onboard ang fleet"
-description: "Magplano ng mga license, pagkatapos pangalanan, ipa-pair at ikonekta ang 20+ na drone ng UAVcast-Pro sa UAVmatrix Fleet Manager, kasama ang mga team role, VPN ng organisasyon at mga stream binding."
+description: "Magplano ng mga license, pagkatapos pangalanan, ipa-pair at ikonekta ang 20+ na drone ng UAVcast-Pro sa UAVmatrix Fleet Manager, kasama ang mga team role at mga ground station."
 sidebar_position: 9
 ---
 
 # I-onboard ang fleet ng mga drone gamit ang Fleet Manager
 
-Ginagabayan ka ng gabay na ito sa pagdadala ng fleet ng, halimbawa, 20 drone sa [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) sa isang hakbangan: mga license, pagpapangalan, pagpa-pair, VPN ng organisasyon, at pagkonekta ng ground station sa mga drone. Ipinapalagay nito na may UAVcast-Pro na ang bawat drone, nakakonekta ang flight controller nito at may internet access.
+Ginagabayan ka ng gabay na ito sa pagdadala ng fleet ng, halimbawa, 20 drone sa [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) sa isang hakbangan: mga license, pagpapangalan, pagpa-pair, at pagkonekta ng ground station sa mga drone. Ipinapalagay nito na may UAVcast-Pro na ang bawat drone, nakakonekta ang flight controller nito at may internet access.
 
 ## 1. Planuhin ang mga license {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Ulitin para sa bawat drone. Kapag dalawang browser window ang magkatabi (ang UAV
 2. Sa Fleet Manager, pumunta sa **Fleet → I-pair ang device**.
 3. **Pumili ng organisasyon**, pagkatapos **Ilagay ang pairing code**.
 4. **Kumpirmahin ang device**: tingnan ang pangalan, hostname, architecture at bersyon ng UAVcast, para siguradong ang drone na nasa isip mo ang ipinapa-pair mo.
-5. **Koneksyon ng VPN**: lagyan ng tsek ang **I-enable ang VPN para sa UAV na ito** kung dapat maabot ng mga ground station ang drone sa VPN ng organisasyon. Kung gumagamit na ng Tailscale ang drone, inililipat ito ng **Palitan ng network ng Fleet Manager ang kasalukuyang VPN** sa network ng organisasyon.
-6. **Tapusin ang pagpa-pair**. Sa UAVcast-Pro, magiging **Konektado** ang **Fleet Connection**.
+5. **Tapusin ang pagpa-pair**. Sa UAVcast-Pro, magiging **Konektado** ang **Fleet Connection**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Buksan ang **Fleet**. Dapat nakalista ang bawat drone bilang online. Sa **Fleet 
 
 ## 6. Ikonekta ang mga ground station {#6-connect-the-ground-stations}
 
-<Steps>
+Mismong ipinapakita ng Fleet Manager ang bawat drone sa live na mapa kasama ang telemetry at kontrol, nang walang VPN at walang kailangang i-set up. Para lumipad ng drone mula sa ground control software sa computer ng operator:
 
-1. Pumunta sa **Network** at pindutin ang **I-enable ang VPN network** kung hindi pa naka-on ang VPN ng organisasyon.
-2. Pindutin ang **Magkonekta ng device**, piliin ang **Ground Control Station (GCS)** at kopyahin ang **Command ng koneksyon ng GCS**. Patakbuhin ito sa terminal **sa laptop ng ground station**, na may naka-install na Tailscale. Huwag itong i-paste sa UAVcast-Pro.
-3. Lalabas ang laptop sa ilalim ng **Mga ground station** kapag nakakonekta na ito.
-4. Sa ilalim ng **Mga stream binding**, pindutin ang **Magdagdag ng stream binding** at i-link ang bawat drone sa ground station na dapat tumanggap nito. Dapat online ang drone, dahil itinutulak ng Fleet Manager dito ang destination.
-5. Ang bawat binding ay may sariling bloke ng port sa ground station na iyon: ang unang drone ay gumagamit ng mga default, 5600 (video) at 14550 (telemetry), at ang bawat susunod na drone ay kumukuha ng susunod na bakanteng bloke. I-set up ang software ng ground station gamit ang mga port na nakasaad sa bawat binding.
+- **MavCraft:** kopyahin ang **Connect ID** ng drone mula sa **Connect GCS** sa Fleet Manager at i-paste ito sa MavCraft. Ina-approve ng operator ang koneksyon sa drone, sa UAVcast-Pro sa ilalim ng **Ground Control Stations → Direct link**. Walang VPN, walang port forwarding.
+- **QGroundControl o Mission Planner:** i-set up ang sariling Tailscale o ZeroTier VPN ng drone sa UAVcast-Pro, ilagay ang laptop sa parehong network, at idagdag ito bilang destination sa page na **Ground Control Stations** ng drone, na may sarili nitong mga port.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Pahina ng Network sa Fleet Manager na may mga stream binding na nag-uugnay sa ilang drone sa iisang ground station, na may awtomatikong itinalagang port" caption="Network → Mga stream binding: ipinapakita ng bawat binding ang ground station nito at ang video at telemetry port nito." />
-
-Mga detalye: [Ikonekta ang ground station](../fleet-manager/connect-gcs.mdx) at [Mga stream binding](../fleet-manager/connect-gcs.mdx).
-
-:::note Dual stream at audio
-Bawat binding ay may sariling bloke ng port sa ground station, na may puwang para sa ikalawang camera ng drone at audio pagkatapos ng video port nito, kaya maraming drone ang maaaring magbahagi ng iisang ground station.
-:::
+Mga detalye: [Ikonekta ang ground station](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Araw-araw na paggamit {#7-day-to-day}
 

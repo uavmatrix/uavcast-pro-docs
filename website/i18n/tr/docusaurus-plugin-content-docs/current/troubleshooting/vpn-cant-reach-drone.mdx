@@ -1,7 +1,7 @@
 ---
 title: "VPN bağlı ama drone'a ulaşılamıyor"
 sidebar_label: VPN drone'a ulaşamıyor
-description: "Fleet Manager VPN, Tailscale veya ZeroTier bağlı diyor ama drone'a ping atamıyor musunuz? Yetkilendirmeyi, ağı veya tailnet'i, interneti ve GCS IP adresini kontrol edin."
+description: "Tailscale veya ZeroTier bağlı diyor ama drone'a ping atamıyor musunuz? Yetkilendirmeyi, ağı veya tailnet'i, interneti ve GCS IP adresini kontrol edin."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Hem drone hem dizüstü bilgisayarınız VPN'de olduğunu söylüyor, ancak dron
 
 </Steps>
 
-Özel bir ZeroTier ağında, katılan her cihaz (drone, dizüstü bilgisayar, tablet) adres almadan önce denetleyicide bir kez yetkilendirilmelidir. (UAVnet ağları da özeldir; UAVnet kullanımdan kaldırılıyor, bu yüzden Fleet Manager VPN'e geçin.)
+Özel bir ZeroTier ağında, katılan her cihaz (drone, dizüstü bilgisayar, tablet) adres almadan önce denetleyicide bir kez yetkilendirilmelidir. (UAVnet ağları da özeldir; UAVnet kullanımdan kaldırılıyor, bu yüzden kendi Tailscale veya ZeroTier ağınıza geçin.)
 
 **Tailscale:** Drone içeride olduğunda **Connected** durumunu ve bir **IPv4 Address** (100.x.y.z) gösterir. **Not Connected** yazıyorsa **Web Login → Generate Login URL** seçeneğini kullanın veya Tailscale yönetici konsolunuzdan bir anahtarla **Auth Key** sekmesini kullanın.
 
@@ -40,10 +40,9 @@ Her iki uç da aynı ZeroTier ağında veya aynı tailnet'te olmalıdır.
 
 - **ZeroTier**: dizüstü bilgisayarda aynı Network ID ile katılın ve dizüstü bilgisayarı da denetleyicinizde yetkilendirin. Windows'ta ZeroTier tepsi simgesini kontrol edin; Linux'ta `sudo zerotier-cli listnetworks` komutunu çalıştırın. Durum `OK` olmalıdır.
 - **Tailscale**: bir Tailscale istemcisi aynı anda yalnızca bir tailnet'tedir. Dizüstü bilgisayarda `tailscale status` komutunu çalıştırın. Drone listede olmalıdır. Değilse, dizüstü bilgisayar başka bir hesaba veya tailnet'e giriş yapmıştır.
-- **Fleet Manager VPN**: drone Fleet Manager ve VPN ile eşleştirildiyse, kişisel Tailscale'inizde değil, organizasyonunuzun ağındadır. Dizüstü bilgisayarı, Fleet Manager'ın **Network** altında verdiği komutla bağlayın (`tailscale up --login-server=… --authkey=…`) ve komutu **dizüstü bilgisayarda, asla drone üzerinde çalıştırmayın**. Bkz. [Yer istasyonunu bağlama](../fleet-manager/connect-gcs.mdx).
 
-:::warning Eşleştirme, drone'un VPN'ini değiştirebilir
-Fleet Manager'da bir drone'u **Replace existing VPN with Fleet Manager network** seçeneğiyle eşleştirdiğinizde, drone mevcut Tailscale ağından ayrılır ve organizasyonun ağına katılır. Eski tailnet üzerindeki dizüstü bilgisayarlar artık ona ulaşamaz.
+:::note Eşleştirilmiş bir drone'u yer kontrol istasyonundan mı uçuruyorsunuz?
+Fleet Manager artık kendi VPN'ini çalıştırmıyor. Eşleştirilmiş bir drone'a MavCraft, QGroundControl veya Mission Planner'dan ulaşmak için bkz. [Yer kontrol istasyonunu Fleet Manager'a bağlayın](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Kontrol 3: Süresi dolmuş Tailscale anahtarı {/* #check-3 */}
@@ -66,4 +65,4 @@ VPN, drone'un kendi internet bağlantısı üzerinden çalışır. Modemin inter
 
 **VPN Manager** seçiliyken [günlükleri indirin](./collect-logs.mdx) ve hem drone'dan hem dizüstü bilgisayardan alınan `zerotier-cli listnetworks` veya `tailscale status` çıktısını ekleyerek **support@uavmatrix.com** adresine gönderin.
 
-İlgili: [VPN ayarları](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager ağı](../fleet-manager/connect-gcs.mdx)
+İlgili: [VPN ayarları](../uavcast-pro/connectivity/vpn.mdx) · [Yer kontrol istasyonunu Fleet Manager'a bağlayın](../fleet-manager/connect-gcs.mdx)

@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale to VPN oparty na WireGuard. Jeśli Twój zespół już z niego korzysta, to najszybszy sposób, aby dotrzeć do drona przez 4G: dron i laptop dołączają do tego samego tailnetu i komunikują się przez adresy `100.x.y.z`.
 
-Nie masz tailnetu? VPN Fleet Manager, dołączony do Twojej licencji, robi to samo bez konta Tailscale: zobacz [Lot poza zasięgiem wzroku przez 4G](./bvlos-4g.mdx) i [Wdrożenie floty](./fleet-onboarding.mdx).
+Nie prowadzisz tailnetu? UAVcast-Pro może dołączyć zamiast tego do Twojej własnej sieci ZeroTier: zobacz [VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Potrzebujesz:** UAVcast-Pro z dostępem do internetu na dronie (Wi-Fi lub modem), konta Tailscale i klienta Tailscale na laptopie.
 
@@ -26,7 +26,7 @@ Nie masz tailnetu? VPN Fleet Manager, dołączony do Twojej licencji, robi to sa
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Strona Sieć Prywatna VPN z Włącz VPN ustawionym na Tak, usługą Tailscale, zakładkami Fleet Manager, Web Login i Auth Key oraz informacją VPN pokazującą Not Connected" caption="Sieć Prywatna VPN z usługą Tailscale przed zalogowaniem drona (Not Connected). Po zalogowaniu VPN Information pokazuje szczegóły połączenia." />
+<Screenshot id="uavcast-pro/private-network" alt="Strona Sieć Prywatna VPN z Włącz VPN ustawionym na Tak, usługą Tailscale, zakładkami Web Login i Auth Key oraz informacją VPN pokazującą Not Connected" caption="Sieć Prywatna VPN z usługą Tailscale przed zalogowaniem drona (Not Connected). Po zalogowaniu VPN Information pokazuje szczegóły połączenia." />
 
 :::tip Wyłącz wygasanie kluczy dla dronów
 Klucze urządzeń Tailscale wygasają, a dron z wygasłym kluczem wypada z tailnetu, dopóki ktoś ponownie go nie zaloguje. Pole **Expires** pokazuje, kiedy to nastąpi. W konsoli administracyjnej Tailscale wyłącz wygasanie kluczy dla dronów, które wdrażasz.
@@ -63,4 +63,3 @@ Pole **Relay** na stronie **Sieć Prywatna VPN** pokazuje, czy ruch przechodzi p
 
 - Nie możesz pingować drona: [VPN połączony, ale nie można dotrzeć do drona](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping działa, brak telemetrii: [Brak telemetrii w stacji naziemnej](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Jeśli dron zostanie później sparowany z Fleet Manager i wybierzesz **Replace existing VPN with Fleet Manager network**, opuści on Twój tailnet i dołączy do sieci organizacji.

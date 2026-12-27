@@ -1,7 +1,7 @@
 ---
 title: Seguridad, cifrado y retención de datos de Fleet Manager
 sidebar_label: Seguridad y retención de datos
-description: Cómo Fleet Manager protege los drones con certificados TLS por dron, aísla las organizaciones en VPN WireGuard privadas, aplica los roles y almacena los datos.
+description: Cómo Fleet Manager protege los drones con certificados TLS por dron, aplica los roles por organización y almacena los datos.
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Esta página es para las personas que deben aprobar Fleet Manager: responsables 
 - **Certificados de cliente por dron.** Al emparejar, Fleet Manager emite a cada dron su propio certificado de cliente TLS. El dron lo usa para conectarse al broker MQTT de Fleet Manager por el puerto **8883**, el único listener público del broker. No hay contraseña compartida.
 - **Cada dron solo puede usar sus propios topics.** La identidad del certificado es el ID de dispositivo del dron, y el broker solo permite que un dron publique y se suscriba bajo sus propios topics. Un dron comprometido no puede leer ni controlar a otro.
 - **Solo salida.** Los drones se conectan hacia afuera, hacia Fleet Manager. No abres puertos de entrada en el dron ni en su red.
-- **Ventana de emparejamiento corta.** Los códigos de emparejamiento son 8 dígitos aleatorios, válidos durante 5 minutos y de un solo uso. Las verificaciones de código tienen límite de frecuencia (10 verificaciones y 5 intentos de emparejamiento por usuario por minuto). El certificado y la clave VPN del dron solo se entregan hasta que el dron se conecta por primera vez, y nunca más tarde de 15 minutos después de que venza el código.
+- **Ventana de emparejamiento corta.** Los códigos de emparejamiento son 8 dígitos aleatorios, válidos durante 5 minutos y de un solo uso. Las verificaciones de código tienen límite de frecuencia (10 verificaciones y 5 intentos de emparejamiento por usuario por minuto). El certificado del dron solo se entrega hasta que el dron se conecta por primera vez, y nunca más tarde de 15 minutos después de que venza el código.
 - **Actualizaciones de certificados.** Cuando Fleet Manager endurece el esquema de certificados, los drones más antiguos se marcan como **Re-pair required** en lugar de confiar en ellos en silencio.
 
-## VPN privada por organización {/* #private-vpn-per-organization */}
+## Cómo llegar a los drones desde una estación de control {/* #reaching-drones-from-a-ground-station */}
 
-- Cada organización tiene su propia red en el servidor VPN de Fleet Manager (`vpn-connect.uavmatrix.com`), un servidor de control autoalojado compatible con Tailscale. El tráfico entre dispositivos está cifrado de extremo a extremo con WireGuard. Los dispositivos de una organización no pueden ver los dispositivos de otra: el servidor VPN aplica una regla de acceso separada para cada organización. Si Fleet Manager no puede confirmar ese aislamiento, oculta la clave de autenticación (*VPN isolation could not be verified, so the auth key is hidden.*) en lugar de entregar una clave.
-- Unirse requiere una clave de autenticación que solo pueden crear los Owner y Admin. Las claves vencen a los 90 días. Los drones reciben la clave automáticamente durante el emparejamiento o con **Push to Drone**, y solo con el consentimiento de un Owner o Admin.
-- Quitar un dispositivo en **Network** lo elimina del servidor VPN.
+- Fleet Manager ya no ejecuta su propia VPN. Una estación de control llega a un dron por el enlace directo del dron o por la VPN propia del dron. Consulta [Conectar una estación de control en tierra](./connect-gcs.mdx).
+- El enlace directo se aprueba dron por dron, en UAVcast-Pro, así que la estación de control de una organización nunca llega al dron de otra.
 
 ## Control de acceso {/* #access-control */}
 
@@ -42,11 +41,9 @@ Esta página es para las personas que deben aprobar Fleet Manager: responsables 
 | Misiones | Hasta que se eliminen, o hasta que se elimine la organización |
 | Tickets de soporte y sus capturas de pantalla | Se conservan para soporte |
 
-Fleet Manager no almacena video. El video y el MAVLink hacia las estaciones de control viajan por la VPN entre tus dispositivos, y Fleet Manager no los graba.
+Fleet Manager no almacena video. El video y el MAVLink hacia las estaciones de control viajan directamente entre tus dispositivos, por el enlace directo del dron o por tu propia VPN, y Fleet Manager no los graba.
 
 La terminal y el proxy remoto de UAVcast-Pro pasan por la conexión cifrada de Fleet Manager hacia el dron; su contenido no se almacena.
-
-El tráfico VPN va directamente entre tus dispositivos cuando las redes lo permiten. Cuando no lo permiten (por ejemplo, detrás de un NAT estricto o de una operadora móvil), recurre a los servidores de relevo públicos de Tailscale (DERP). El tráfico sigue cifrado de extremo a extremo con WireGuard en ambos casos; UAVmatrix no opera ningún relevo.
 
 ## Terceros {/* #third-parties */}
 

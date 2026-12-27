@@ -58,10 +58,10 @@ UAVcast-Pro posiela video len na ciele, kde je video zapnuté. Telemetria a vide
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Port videa 5600 a prepínač Zapnúť video zapnutý" caption="Pozemné stanice: cieľ so zapnutým Zapnúť video a Port videa 5600." />
 
 :::warning Lietate cez 4G? Použite IP adresu VPN
-Cez mobilné spojenie dron nedosiahne lokálnu adresu vášho notebooku (napríklad `192.168.1.20`). Použite adresu, ktorú má váš notebook vo VPN (VPN služby Fleet Manager, Tailscale alebo ZeroTier). V systéme Windows spustite `ipconfig` a hľadajte adaptér Tailscale alebo ZeroTier.
+Cez mobilné spojenie dron nedosiahne lokálnu adresu vášho notebooku (napríklad `192.168.1.20`). Použite adresu, ktorú má váš notebook vo VPN (vlastnú sieť Tailscale alebo ZeroTier). V systéme Windows spustite `ipconfig` a hľadajte adaptér Tailscale alebo ZeroTier.
 :::
 
-Používate Fleet Manager? Ciele sa vytvoria automaticky, keď pridáte väzbu streamu, a každý ďalší dron na tej istej pozemnej stanici dostane vlastné porty. Skontrolujte port videa zobrazený vo väzbe, nie 5600. Pozrite si [Väzby streamov](../fleet-manager/connect-gcs.mdx).
+Lietate spárovaný dron z pozemnej stanice? Pozrite si [Pripojenie pozemnej stanice k Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Kontrola 3: Povoľte UDP 5600 cez firewall {/* #check-3 */}
 

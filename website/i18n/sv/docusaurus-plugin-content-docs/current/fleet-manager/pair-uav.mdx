@@ -77,7 +77,7 @@ En rad som slutar med `succeeded!` betyder att porten är öppen. Allt annat pek
 
 ## Skicka video och telemetri till en markstation {#send-video-and-telemetry-to-a-ground-station}
 
-Parkopplingen startar inga strömmar. För att flyga från QGroundControl eller Mission Planner [ansluter du en markstation](./connect-gcs.mdx) till VPN:et och lägger till en [strömbindning](./connect-gcs.mdx). Fleet Manager ger varje bindning ett eget block med portar (video, plats för kamera 2 och ljud, samt telemetri), så flera drönare kan strömma till en markstation samtidigt. Den första drönaren använder standardportarna, 5600 och 14550. Läs de andra från bindningens kolumn **Portar**.
+Parkopplingen startar inga strömmar, och Fleet Manager visar redan drönaren på kartan i realtid med telemetri och utan extra inställning. För att flyga den från separat markstationsprogramvara på din egen dator, se [Anslut en markstation](./connect-gcs.mdx): MavCraft ansluter över drönarens direkta länk, och QGroundControl eller Mission Planner över drönarens egna VPN.
 
 ## Om parkopplingen misslyckas {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Fler orsaker och kontroller: [Parkopplingskod ogiltig eller har gått ut](../tro
 
 ## Parkoppla samma drönare igen {#pairing-the-same-drone-again}
 
-Om du parkopplar en drönare igen till **samma** organisation behålls dess namn, telemetrihistorik och strömbindningar, och bara certifikatet förnyas. Det behöver du efter att du väljer **Koppla från Fleet** i UAVcast-Pro, eller när Fleet Manager visar **Ny parkoppling krävs**. Se [Gör en ny parkoppling av drönaren](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Om du parkopplar en drönare igen till **samma** organisation behålls dess namn och telemetrihistorik, och bara certifikatet förnyas. Det behöver du efter att du väljer **Koppla från Fleet** i UAVcast-Pro, eller när Fleet Manager visar **Ny parkoppling krävs**. Se [Gör en ny parkoppling av drönaren](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

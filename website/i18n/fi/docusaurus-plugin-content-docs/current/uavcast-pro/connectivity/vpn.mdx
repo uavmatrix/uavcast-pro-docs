@@ -1,6 +1,6 @@
 ---
-title: "Yhteys dronelle 4G:n yli VPN:llä: Fleet Manager, Tailscale, ZeroTier"
-description: "Yhdistä drone ja maa-asema samaan yksityiseen verkkoon Fleet Manager VPN:llä tai omalla Tailscale- tai ZeroTier-verkolla, jotta telemetria ja video toimivat 4G/LTE-yhteydellä."
+title: "Yhteys dronelle 4G:n yli VPN:llä: Tailscale tai ZeroTier"
+description: "Yhdistä drone ja maa-asema samaan yksityiseen verkkoon omalla Tailscale- tai ZeroTier-verkolla, jotta telemetria ja video toimivat 4G/LTE-yhteydellä."
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
@@ -9,43 +9,32 @@ sidebar_label: "VPN"
 
 4G/LTE-yhteydellä drone saa matkapuhelinoperaattorin osoitteen, jonka maa-asema ei tavoita. VPN ratkaisee tämän: drone ja maa-asema liittyvät samaan yksityiseen verkkoon ja saavat siinä kiinteät osoitteet, missä ikinä ovatkin ja mitä verkkoa käyttävät. Avaa sivupalkista **Virtuaalinen yksityisverkko**.
 
-Nopein tapa on **Fleet Manager VPN**, joka kuuluu UAVcast-Pro-lisenssiisi. Jos sinulla on jo oma Tailscale-tailnet tai ZeroTier-verkko, UAVcast-Pro voi liittyä siihen.
+UAVcast-Pro liittää dronen omaan **Tailscale**-tailnetiisi tai **ZeroTier**-verkkoosi. Valitse se, jota käytät jo, tai se, joka on tiimillesi helpoin ottaa käyttöön.
 
-<Screenshot id="uavcast-pro/private-network" alt="Virtuaalinen yksityisverkko -sivu, jolla VPN on käytössä ja Tailscale on valittuna, Fleet Manager -välilehti ja VPN-tiedot-kohta, jossa lukee Ei yhdistetty" caption="Virtuaalinen yksityisverkko, jossa Tailscale on valittuna dronella, joka ei ole vielä liitetty tai kirjautunut." />
+<Screenshot id="uavcast-pro/private-network" alt="Virtuaalinen yksityisverkko -sivu, jolla VPN on käytössä ja Tailscale on valittuna, sekä VPN-tiedot-kohta, jossa lukee Ei yhdistetty" caption="Virtuaalinen yksityisverkko, jossa Tailscale on valittuna dronella, joka ei ole vielä kirjautunut." />
+
+:::note Fleet Manager ei enää pyöritä omaa VPN:ää
+Fleet Manager näyttää dronesi kartalla ja ohjaa niitä dronen oman salatun yhteyden kautta, ilman VPN:ää, jota pitäisi määrittää. Tämän sivun VPN on vain telemetrian ja videon lähettämiseen suoraan maa-asemalle, kuten QGroundControlille tai Mission Plannerille. Paritetun dronen lentämisestä maa-asemalta katso [Yhdistä maa-asema Fleet Manageriin](../../fleet-manager/connect-gcs.mdx).
+:::
 
 ## Mitä niistä kannattaa käyttää? {#which-one-should-i-use}
 
-| | Fleet Manager VPN | Tailscale | ZeroTier |
-|---|---|---|---|
-| Tili | Fleet Manager -organisaatiosi (kuuluu lisenssiisi) | Oma Tailscale-tilisi | Oma ZeroTier-verkkosi (itse hallinnoitu) |
-| Käyttöönotto dronella | Yksi napsautus parituksen aikana tai sen jälkeen | Kirjaudu selainlinkillä tai todennusavaimella | Liitä verkkotunnus |
-| Maa-asemat | Liitetään Fleet Managerin **Verkko**-sivulta, striimit asetetaan striimikytkennöillä | Liity tailnetiisi | Liity omaan verkkoosi |
-| Parhaimmillaan | Useimmille käyttäjille ja jokaiselle parvelle | Tiimeille, jotka käyttävät jo Tailscalea | Tiimeille, jotka käyttävät jo ZeroTieriä |
+| | Tailscale | ZeroTier |
+|---|---|---|
+| Tili | Oma Tailscale-tilisi | Oma ZeroTier-verkkosi (itse hallinnoitu) |
+| Käyttöönotto dronella | Kirjaudu selainlinkillä tai todennusavaimella | Liitä verkkotunnus |
+| Maa-asemat | Liity tailnetiisi | Liity omaan verkkoosi |
+| Parhaimmillaan | Tiimeille, jotka käyttävät jo Tailscalea | Tiimeille, jotka käyttävät jo ZeroTieriä |
 
 Tämän sivun kautta drone voi olla kerrallaan yhdessä VPN:ssä.
 
 :::note UAVnet lopetetaan
-UAVnet, UAVmatrixin ylläpitämä ZeroTier-ohjain osoitteessa uavnet.uavmatrix.com, lopetetaan Fleet Managerin hyväksi. Jos dronesi käyttävät UAVnet-verkkoa, siirrä ne Fleet Manager VPN:ään. Tällä sivulla oleva painike **Avaa UAVNet-ohjain** avaa UAVnetin.
+UAVnet, UAVmatrixin ylläpitämä ZeroTier-ohjain osoitteessa uavnet.uavmatrix.com, lopetetaan. Jos dronesi käyttävät UAVnet-verkkoa, siirrä ne omaan Tailscale- tai ZeroTier-verkkoosi. Tällä sivulla oleva painike **Avaa UAVNet-ohjain** avaa UAVnetin.
 :::
-
-## Fleet Manager VPN {#fleet-manager-vpn}
-
-Fleet Manager VPN on organisaatiosi yksityinen verkko, jota Fleet Manager ylläpitää Tailscale-asiakasohjelmalla. Et tarvitse Tailscale-tiliä.
-
-<Steps>
-
-1. Avaa Fleet Managerissa **Verkko** ja valitse **Ota VPN-verkko käyttöön**, jos se ei ole vielä päällä. Katso [Verkko ja VPN](../../fleet-manager/connect-gcs.mdx).
-2. [Paritä drone](../fleet-pairing.mdx) ja pidä **Ota VPN käyttöön tälle dronelle** valittuna paritusavustajassa. Jo parituksen tehnyt drone liittyy tämän sivun välilehdeltä **Fleet Manager** (katso alla) tai Fleet Managerin **Verkko**-sivun painikkeella **Lähetä droneen**.
-3. Liitä jokainen maa-asema verkkoon Fleet Managerin **Verkko**-sivulta: [Liitä maa-asema](../../fleet-manager/connect-gcs.mdx).
-4. Lähetä striimit sinne [striimikytkennällä](../../fleet-manager/connect-gcs.mdx). Fleet Manager lisää kohteen dronen [Maa-asemat](../ground-stations/index.mdx)-sivulle puolestasi.
-
-</Steps>
-
-Vaiheittaiset lentoasetukset 4G:n yli ovat ohjeessa [Lentäminen näköetäisyyden ulkopuolelle 4G:n yli](../../guides/bvlos-4g.mdx).
 
 ## Tailscale {#tailscale}
 
-Käytä tätä omaan tailnetiisi tai Fleet Manager VPN:ään dronella, joka on jo paritettu. UAVcast-Pro asentaa Tailscalen. Valitse, miten drone kirjautuu, yhdeltä kolmesta välilehdestä.
+UAVcast-Pro asentaa Tailscalen. Valitse, miten drone kirjautuu, yhdeltä kahdesta välilehdestä.
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="Web-kirjautuminen" default>
@@ -65,7 +54,7 @@ Käytä tätä omaan tailnetiisi tai Fleet Manager VPN:ään dronella, joka on j
 <Steps>
 
 1. Luo todennusavain [Tailscalen hallintakonsolissa](https://login.tailscale.com/admin/settings/keys). Tee siitä ennalta hyväksytty. Jos määrität useita drooneja, tee siitä uudelleenkäytettävä.
-2. Valitse UAVcast-Prossa **Tailscale**, liitä avain (`tskey-auth-…`) kenttään **Todennusavain** ja aseta halutessasi **Isäntänimi (valinnainen)**.
+2. Valitse UAVcast-Prossa **Tailscale**, avaa **Todennusavain**, liitä avain (`tskey-auth-…`) ja aseta halutessasi **Isäntänimi (valinnainen)**.
 3. Valitse **Yhdistä todennusavaimella**.
 
 </Steps>
@@ -73,22 +62,11 @@ Käytä tätä omaan tailnetiisi tai Fleet Manager VPN:ään dronella, joka on j
 Käytä tätä, kun selain ei ole käsillä, tai kun määrität monta dronea samalla tavalla.
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-Jos drone on [paritettu Fleet Manageriin](../fleet-pairing.mdx) ja organisaatiosi on ottanut VPN:n käyttöön, valitse **Yhdistä Laivastonhallinnan VPN:ään**. Yhdistäminen voi kestää jopa 30 sekuntia. Sen jälkeen tila näyttää **Yhdistetty Laivastonhallintaan**.
-
-Eikö drone ole vielä paritettu? Välilehti kertoo **Ei liitetty Laivastonhallintaan** ja linkittää kohtaan **Siirry Laivastonhallinnan liittämiseen**.
-
-</TabItem>
 </Tabs>
 
-Asenna Tailscale maa-asemaan, kirjaudu samaan tailnetiin ja käytä sen Tailscale-IP-osoitetta (`100.x.y.z`) kohteena sivulla Maa-asemat.
+Asenna Tailscale maa-asemaan, kirjaudu samaan tailnetiin ja käytä sen Tailscale-IP-osoitetta (`100.x.y.z`) kohteena sivulla **Ground Control Stations**.
 
 Kun yhteys on muodostettu, **Sammuta liitäntä** sammuttaa Tailscale-liitännän kirjautumatta ulos, **Ota liitäntä käyttöön** palauttaa sen ja **Kirjaudu ulos** poistaa laitteen tailnetista.
-
-:::warning Fleet Manager VPN korvaa oman Tailscale-kirjautumisesi
-Fleet Manager VPN toimii Tailscalella Fleet Managerin omalla kirjautumispalvelimella. Yhdistäminen siihen kirjaa dronen ulos omasta tailnetistasi. Jos SSH-yhteytesi kulkee tuon tailnetin kautta, se katkeaa. Tee tämä paikallisverkosta.
-:::
 
 ## ZeroTier {#zerotier}
 
@@ -102,11 +80,11 @@ Käytä tätä, jos ylläpidät omaa ZeroTier-verkkoa, esimerkiksi ZeroTier Cent
 2. Aseta **Ota VPN käyttöön** arvoon **Kyllä**.
 3. Valitse **Palvelut**-kohdasta **ZeroTier**.
 4. Liitä 16-merkkinen verkkotunnus kenttään **Verkkotunnus** ja valitse **Liity verkkoon**.
-5. Hyväksy drone ZeroTier-ohjaimessasi, jos verkko on yksityinen. **ZeroTier-verkko** -paneeli näyttää sitten tilan **Yhdistetty** ja **laitteen IP-osoitteen**.
+5. Hyväksy drone ZeroTier-ohjaimessasi, jos verkko on yksityinen. **ZeroTier-verkko** -paneeli näyttää sitten tilan **Yhdistetty** ja **Laitteen IP-osoitteen**.
 
 </Steps>
 
-**Pääsy estetty** tarkoittaa, että jäsen ei ole vielä valtuutettu.
+**ACCESS_DENIED** tarkoittaa, että jäsen ei ole vielä valtuutettu.
 
 ### Liitä maa-asema {#join-the-ground-station}
 
@@ -118,7 +96,7 @@ Käytä tätä, jos ylläpidät omaa ZeroTier-verkkoa, esimerkiksi ZeroTier Cent
 
 </Steps>
 
-Sivulla [Maa-asemat](../ground-stations/index.mdx) aseta **Kohteen IP tai isäntä** maa-aseman **ZeroTier**-IP-osoitteeksi. Telemetria ja video kulkevat nyt VPN:n kautta.
+Sivulla **Ground Control Stations** aseta **Kohteen IP tai isäntä** maa-aseman **ZeroTier**-IP-osoitteeksi. Telemetria ja video kulkevat nyt VPN:n kautta.
 
 :::tip Vaihtaminen Wi-Fi:n ja 4G:n välillä
 ZeroTier ja Tailscale seuraavat parasta käytettävissä olevaa verkkoa. Voit aloittaa kentällä Wi-Fi:llä, ja yhteys siirtyy modeemille, kun Wi-Fi jää kantaman ulkopuolelle, ilman että mikään osoite muuttuu.
@@ -138,7 +116,7 @@ ZeroTier ja Tailscale seuraavat parasta käytettävissä olevaa verkkoa. Voit al
 
 | Oire | Tarkista |
 |---|---|
-| ZeroTier näyttää **Pääsy estetty** | Hyväksy jäsen ZeroTier-ohjaimessasi. |
+| ZeroTier näyttää **ACCESS_DENIED** | Hyväksy jäsen ZeroTier-ohjaimessasi. |
 | Yhdistetty, mutta maa-asemalla ei ole telemetriaa | Kohde käyttää yhä lähiverkon IP-osoitetta. Käytä maa-aseman VPN-IP-osoitetta ja salli UDP 14550 ja 5600 sen palomuurissa. |
 | *VPN-tietoja ei ole saatavilla* | VPN on pois käytöstä tai palvelu ei ole käynnissä. Tarkista **Ota VPN käyttöön** ja **Toimintolokit**. |
 | Tailscalen web-kirjautuminen näyttää *Todennuslinkkiä ei ole* | Käytä sen sijaan välilehteä **Todennusavain**. |

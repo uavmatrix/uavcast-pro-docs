@@ -24,7 +24,7 @@ sidebar_label: "Сопряжение с Fleet Management"
 2. Нажмите **Connect to Fleet Manager**. Дрон запросит у Fleet Manager код и покажет код сопряжения (**Pairing Code**) с обратным отсчётом **Expires in**, затем *Waiting for Manager to confirm pairing...*.
 3. В другой вкладке войдите на [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) и перейдите в **Fleet → Connect a drone**.
 4. Введите код с дрона и убедитесь, что данные устройства (имя хоста, архитектура, версия UAVcast-Pro) совпадают с дроном перед вами.
-5. Завершите шаги в Fleet Manager (выбор VPN и название).
+5. Завершите шаги в Fleet Manager и подтвердите.
 6. На дроне страница переключится на **Fleet Connection** со статусом **Connected**.
 
 </Steps>
@@ -35,7 +35,7 @@ sidebar_label: "Сопряжение с Fleet Management"
 Если код истечёт до ввода, нажмите **Connect to Fleet Manager** ещё раз, чтобы получить новый.
 :::
 
-Всё, что касается Fleet Manager — организаций, VPN и действий с дроном, добавленным в парк, — описано в разделе [Добавление первого дрона в Fleet Manager](../fleet-manager/pair-uav.mdx).
+Всё, что касается Fleet Manager — организаций и действий с дроном, добавленным в парк, — описано в разделе [Добавление первого дрона в Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## После сопряжения {/* #after-pairing */}
 
@@ -49,9 +49,9 @@ sidebar_label: "Сопряжение с Fleet Management"
 | **Manager URL** | Экземпляр Fleet Manager, с которым сопряжён дрон. |
 | **Last Connected** | Когда дрон в последний раз связывался с Fleet Manager. |
 
-Fleet Manager получает с дрона живую телеметрию (положение, батарею, GPS, состояние полёта), состояние системы UAVcast-Pro и возможность удалённого управления службами. Пункты назначения наземных станций, которые Fleet Manager создаёт через привязки потоков, появляются на странице [Наземные станции управления](./ground-stations/index.mdx) со значком облака.
+Fleet Manager получает с дрона живую телеметрию (положение, батарею, GPS, состояние полёта), состояние системы UAVcast-Pro и возможность удалённого управления службами. Всё это проходит по собственному зашифрованному соединению дрона с Fleet Manager, без VPN.
 
-Чтобы позже подключить дрон к VPN вашей организации, используйте вкладку **Fleet Manager** на странице [Виртуальная частная сеть](./connectivity/vpn.mdx).
+Чтобы управлять сопряжённым дроном из наземной станции, например MavCraft, QGroundControl или Mission Planner, см. [Подключение наземной станции к Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Разрыв сопряжения {/* #unpair */}
 
