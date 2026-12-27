@@ -1,7 +1,7 @@
 ---
 title: "Fleet Manager에 첫 드론 추가하기"
 sidebar_label: "첫 드론 추가하기"
-description: "8자리 페어링 코드로 UAVcast-Pro 드론을 Fleet Manager 조직에 페어링하고, VPN 사용을 고르고, 편대 지도에서 실시간으로 확인하세요."
+description: "8자리 페어링 코드로 UAVcast-Pro 드론을 Fleet Manager 조직에 페어링하고, 편대 지도에서 실시간으로 확인하세요."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ sidebar_position: 3
    <Screenshot id="fleet-manager/pair-device--code" alt="8자리 코드를 입력한 페어링 코드 단계의 UAV 페어링 마법사" caption="편대 → 장치 페어링, 페어링 코드 단계. 진행 막대에 조직 단계가 완료로 표시되어 있습니다." />
 
 5. **장치를 확인하세요.**
-   UAVcast-Pro가 보낸 정보를 확인하세요: **이름**, **호스트 이름**, **OS**, **아키텍처**, **UAVcast 버전**. 눈앞에 있는 드론과 일치하는지 확인한 다음 **페어링 완료**를 선택하세요. 조직에서 VPN을 사용 중이면 버튼에 **계속**이 표시되고, 다음 단계는 VPN입니다.
+   UAVcast-Pro가 보낸 정보를 확인하세요: **이름**, **호스트 이름**, **OS**, **아키텍처**, **UAVcast 버전**. 눈앞에 있는 드론과 일치하는지 확인한 다음 **페어링 완료**를 선택하세요.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="이름, 호스트 이름, OS, 아키텍처, UAVcast 버전이 나열된 장치 확인 단계" caption="장치 확인 단계. 이름, 호스트 이름, OS, 아키텍처, UAVcast 버전이 눈앞의 드론과 일치하는지 확인하세요." />
 
-6. **VPN 접속을 고르세요 (VPN을 사용할 때만).**
-   조직에서 [VPN을 사용](./network/index.mdx)하면 **VPN 연결** 단계가 나타납니다. VPN을 켜면 조직 네트워크의 지상국이 포트 포워딩 없이 4G, Wi-Fi 또는 위성 연결로 이 드론의 영상과 텔레메트리를 직접 받습니다.
-
-   - **이 UAV에 VPN 사용**은 기본으로 체크되어 있습니다. 페어링 직후 UAVcast-Pro가 조직의 VPN에 참여합니다.
-   - 드론이 이미 Tailscale 네트워크에 있으면 Fleet Manager가 그 네트워크의 서버와 IP와 함께 **기존 VPN 연결이 감지됨**을 표시합니다. 체크 상자는 **기존 VPN을 Fleet Manager 네트워크로 교체**로 바뀌며 체크되지 않은 상태입니다. 드론이 현재 네트워크를 떠나게 하려는 경우에만 체크하세요.
-
-   **페어링 완료**를 선택하세요.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="‘이 UAV에 VPN 사용’ 체크 상자가 선택된 VPN 연결 단계" caption="VPN 연결 단계. 세 가지 장점이 나열되어 있고 이 UAV에 VPN 사용이 체크되어 있습니다." />
-
-   :::warning VPN을 교체하면 SSH 세션이 끊길 수 있습니다
-   기존 Tailscale 연결을 교체할 때 드론으로 향하는 현재 SSH나 브라우저 세션이 그 연결을 통하고 있다면, 그 세션은 끊깁니다. 계속하기 전에 로컬 네트워크로 드론에 연결하거나, 나중에 새 VPN 주소를 사용하세요.
-   :::
-
-7. **드론 이름을 정하세요.**
+6. **드론 이름을 정하세요.**
    **페어링 완료!** 화면이 나타나고 **UAV 이름** 칸이 보입니다. 지도에서 팀이 알아볼 수 있는 이름을 입력하세요. 예를 들어 기체의 꼬리 번호나 “Survey-14”처럼 입력하고 **저장**을 선택하세요. 드론이 온라인이면 이름이 UAVcast-Pro에도 동기화됩니다. **UAV 보기**를 선택하면 페이지가 열립니다.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="UAV 이름 칸과 UAV 보기 버튼이 있는 페어링 완료 화면" caption="페어링 완료! 화면에서 UAV 이름 칸에 꼬리 번호를 입력한 모습." />
 
 </Steps>
 
-그 사이 UAVcast-Pro는 5초마다 Fleet Manager를 확인하며, 드론의 인증서와 연결 설정을 받습니다(VPN을 선택했다면 VPN 키도 받습니다). UAVcast-Pro의 편대 관리 페이지는 **연결됨**으로 바뀝니다.
+그 사이 UAVcast-Pro는 5초마다 Fleet Manager를 확인하며, 드론의 인증서와 연결 설정을 받습니다. UAVcast-Pro의 편대 관리 페이지는 **연결됨**으로 바뀝니다.
 
 ## 연결 확인하기 {#check-the-connection}
 

@@ -1,7 +1,7 @@
 ---
 title: "Přidání prvního dronu do aplikace Fleet Manager"
 sidebar_label: "Přidání prvního dronu"
-description: "Spárujte dron s UAVcast-Pro s vaší organizací v aplikaci Fleet Manager pomocí osmimístného párovacího kódu, vyberte přístup přes VPN a sledujte dron živě na mapě flotily."
+description: "Spárujte dron s UAVcast-Pro s vaší organizací v aplikaci Fleet Manager pomocí osmimístného párovacího kódu a sledujte dron živě na mapě flotily."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Budete pracovat ve dvou záložkách prohlížeče: webové rozhraní UAVcast-Pr
    <Screenshot id="fleet-manager/pair-device--code" alt="Průvodce Spárovat dron v kroku Párovací kód s osmimístným kódem" caption="Flotila → Spárovat zařízení, krok Párovací kód, s ukazatelem postupu, kde je Organizace dokončena." />
 
 5. **Potvrďte zařízení.**
-   Zkontrolujte údaje, které UAVcast-Pro odeslal: **Název**, **Název hostitele**, **OS**, **Architektura** a **Verze UAVcast**. Ujistěte se, že odpovídají dronu, který máte před sebou, a potom vyberte **Dokončit párování**. Pokud má vaše organizace zapnutou VPN, tlačítko se jmenuje **Pokračovat** a dalším krokem je VPN.
+   Zkontrolujte údaje, které UAVcast-Pro odeslal: **Název**, **Název hostitele**, **OS**, **Architektura** a **Verze UAVcast**. Ujistěte se, že odpovídají dronu, který máte před sebou, a potom vyberte **Dokončit párování**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Krok Potvrzení zařízení se seznamem názvu, názvu hostitele, OS, architektury a verze UAVcast" caption="Krok Potvrzení zařízení: zkontrolujte, že název, název hostitele, OS, architektura a Verze UAVcast odpovídají dronu, který máte před sebou." />
 
-6. **Vyberte přístup přes VPN (jen pokud je VPN zapnutá).**
-   Krok **Připojení VPN** se objeví, když má organizace [zapnutou VPN](./network/index.mdx). S VPN pozemní stanice v síti vaší organizace přijímají video a telemetrii tohoto dronu přímo, přes 4G, Wi-Fi nebo satelit, bez přesměrování portů.
-
-   - **Zapnout VPN pro tento dron** je ve výchozím stavu zaškrtnuté. UAVcast-Pro se připojí k VPN vaší organizace hned po spárování.
-   - Pokud je dron už v síti Tailscale, Fleet Manager zobrazí **Zjištěno existující připojení VPN** se serverem a IP adresou této sítě. Políčko se změní na **Nahradit stávající VPN sítí Fleet Manager** a nebude zaškrtnuté. Zaškrtněte ho, jen pokud chcete, aby dron opustil svou současnou síť.
-
-   Vyberte **Dokončit párování**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Krok Připojení VPN se zaškrtnutým políčkem Zapnout VPN pro tento dron" caption="Krok Připojení VPN s výčtem tří výhod a zaškrtnutým políčkem Zapnout VPN pro tento dron." />
-
-   :::warning Nahrazení VPN může ukončit vaši relaci SSH
-   Pokud nahradíte stávající připojení Tailscale a vaše současná relace SSH nebo v prohlížeči k dronu jde přes něj, relace se přeruší. Než budete pokračovat, připojte se k dronu přes místní síť, nebo pak použijte jeho novou adresu VPN.
-   :::
-
-7. **Pojmenujte dron.**
+6. **Pojmenujte dron.**
    Objeví se **Párování dokončeno!** s polem **Název dronu**. Napište název, podle kterého ho tým pozná na mapě, například registrační značku rámu nebo „Survey-14“, a vyberte **Uložit**. Název se po připojení dronu synchronizuje s UAVcast-Pro. Vyberte **Zobrazit dron**, otevřete jeho stránku.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Obrazovka Párování dokončeno s polem Název dronu a tlačítkem Zobrazit dron" caption="Párování dokončeno! s polem Název dronu vyplněným registrační značkou." />
 
 </Steps>
 
-Mezitím UAVcast-Pro, který se ozývá každých 5 sekund, přijme certifikát a nastavení připojení dronu (a klíč VPN, pokud jste ji zvolili). Jeho stránka Správa flotily přepne na **Připojeno**.
+Mezitím UAVcast-Pro, který se ozývá každých 5 sekund, přijme certifikát a nastavení připojení dronu. Jeho stránka Správa flotily přepne na **Připojeno**.
 
 ## Kontrola spojení {#check-the-connection}
 

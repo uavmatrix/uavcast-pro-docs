@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T06:38:39.308Z",
+  "generated": "2026-12-27T07:40:30.096Z",
   "source": "Local Fleet Manager dev server with seeded demo data (Nordwind Aerial Services). Not production.",
   "viewport": "1440x900 @2x (lite-view: 390x844 @2x)",
   "format": "webp q88",
@@ -541,24 +541,14 @@
       "darkBytes": 91814
     },
     {
-      "id": "fleet-manager/pair-device--organization",
-      "file": "pair-device--organization.webp",
-      "description": "Connect a drone, Organization step.",
-      "width": 2880,
-      "height": 1800,
-      "bytes": 54752,
-      "darkFile": "pair-device--organization.dark.webp",
-      "darkBytes": 54518
-    },
-    {
       "id": "fleet-manager/pair-device--code",
       "file": "pair-device--code.webp",
       "description": "Connect a drone, Pairing Code step with an 8-digit code entered.",
       "width": 2880,
       "height": 1800,
-      "bytes": 59850,
+      "bytes": 93708,
       "darkFile": "pair-device--code.dark.webp",
-      "darkBytes": 59580
+      "darkBytes": 93550
     },
     {
       "id": "fleet-manager/pair-device--confirm",
@@ -566,19 +556,9 @@
       "description": "Connect a drone, Confirm Device step: name, hostname, OS, architecture, UAVcast version.",
       "width": 2880,
       "height": 1800,
-      "bytes": 64110,
+      "bytes": 84924,
       "darkFile": "pair-device--confirm.dark.webp",
-      "darkBytes": 63686
-    },
-    {
-      "id": "fleet-manager/pair-device--vpn",
-      "file": "pair-device--vpn.webp",
-      "description": "Connect a drone, VPN Connection step with Enable VPN for this UAV ticked.",
-      "width": 2880,
-      "height": 1800,
-      "bytes": 85972,
-      "darkFile": "pair-device--vpn.dark.webp",
-      "darkBytes": 85912
+      "darkBytes": 84596
     },
     {
       "id": "fleet-manager/pair-device--complete",
@@ -586,9 +566,9 @@
       "description": "Pairing Complete with the UAV Name being edited.",
       "width": 2880,
       "height": 1800,
-      "bytes": 62864,
+      "bytes": 81206,
       "darkFile": "pair-device--complete.dark.webp",
-      "darkBytes": 62754
+      "darkBytes": 81056
     },
     {
       "id": "fleet-manager/pair-device--code-expired",
@@ -596,9 +576,9 @@
       "description": "Pairing error toast: This pairing code has expired.",
       "width": 2880,
       "height": 1800,
-      "bytes": 61054,
+      "bytes": 95308,
       "darkFile": "pair-device--code-expired.dark.webp",
-      "darkBytes": 60728
+      "darkBytes": 94974
     },
     {
       "id": "fleet-manager/pair-device--license-not-owned",
@@ -606,9 +586,9 @@
       "description": "Pairing error toast: License is not owned by any member of this organization.",
       "width": 2880,
       "height": 1800,
-      "bytes": 90232,
+      "bytes": 86972,
       "darkFile": "pair-device--license-not-owned.dark.webp",
-      "darkBytes": 89822
+      "darkBytes": 86390
     },
     {
       "id": "fleet-manager/admin-user--license-emails",

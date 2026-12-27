@@ -1,7 +1,7 @@
 ---
 title: "Első drón hozzáadása a Fleet Managerhez"
 sidebar_label: "Első drón hozzáadása"
-description: "Párosítson egy UAVcast-Pro drónt a Fleet Manager szervezetével 8 számjegyű párosítási kóddal, válassza ki a VPN-hozzáférést, és lássa élőben a flottatérképen."
+description: "Párosítson egy UAVcast-Pro drónt a Fleet Manager szervezetével 8 számjegyű párosítási kóddal és lássa élőben a flottatérképen."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Két böngészőfülön dolgozik: a drón UAVcast-Pro webes felületén és a Fl
    <Screenshot id="fleet-manager/pair-device--code" alt="UAV párosítása varázsló a Párosítási kód lépésnél, beírt 8 számjegyű kóddal" caption="Flotta → Eszköz párosítása, Párosítási kód lépés, a folyamatjelzőn a Szervezet lépés már kész." />
 
 5. **Erősítse meg az eszközt.**
-   Ellenőrizze az UAVcast-Pro által küldött adatokat: **Név**, **Gépnév**, **OS**, **Architektúra** és **UAVcast-verzió**. Győződjön meg róla, hogy egyeznek az Ön előtt álló drónnal, majd válassza a **Párosítás befejezése** gombot. Ha a szervezetnél engedélyezve van a VPN, a gomb **Folytatás** feliratú, és a következő lépés a VPN.
+   Ellenőrizze az UAVcast-Pro által küldött adatokat: **Név**, **Gépnév**, **OS**, **Architektúra** és **UAVcast-verzió**. Győződjön meg róla, hogy egyeznek az Ön előtt álló drónnal, majd válassza a **Párosítás befejezése** gombot.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Eszköz megerősítése lépés a név, gépnév, OS, architektúra és UAVcast-verzió adatokkal" caption="Eszköz megerősítése lépés: ellenőrizze, hogy a név, a gépnév, az OS, az architektúra és az UAVcast-verzió egyezik az Ön előtt álló drónnal." />
 
-6. **Válassza ki a VPN-hozzáférést (csak ha a VPN engedélyezve van).**
-   A **VPN-kapcsolat** lépés akkor jelenik meg, ha a szervezetnél [engedélyezve van a VPN](./network/index.mdx). VPN-nel a szervezet hálózatán lévő földi állomások közvetlenül, 4G-n, Wi-Fi-n vagy műholdas kapcsolaton keresztül, porttovábbítás nélkül kapják meg a drón videóját és telemetriáját.
-
-   - A **VPN engedélyezése ennél az UAV-nál** jelölőnégyzet alapból be van jelölve. Az UAVcast-Pro a párosítás után azonnal csatlakozik a szervezet VPN-jéhez.
-   - Ha a drón már egy Tailscale-hálózaton van, a Fleet Manager megjeleníti a **Meglévő VPN-kapcsolat észlelve** üzenetet, az adott hálózat szerverével és IP-címével. A jelölőnégyzet szövege **A meglévő VPN lecserélése a Fleet Manager hálózatára** lesz, és nincs bejelölve. Csak akkor jelölje be, ha azt szeretné, hogy a drón hagyja el jelenlegi hálózatát.
-
-   Válassza a **Párosítás befejezése** gombot.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="VPN-kapcsolat lépés a VPN engedélyezése ennél az UAV-nál jelölőnégyzettel, bejelölve" caption="VPN-kapcsolat lépés a három előnnyel felsorolva, és a bejelölt VPN engedélyezése ennél az UAV-nál jelölőnégyzettel." />
-
-   :::warning A VPN cseréje megszakíthatja az SSH-munkamenetet
-   Ha egy meglévő Tailscale-kapcsolatot cserél le, és a drónhoz jelenleg használt SSH- vagy böngészőmunkamenet ezen fut, az a munkamenet megszakad. Mielőtt folytatja, csatlakozzon a drónhoz a helyi hálózaton, vagy utána használja annak új VPN-címét.
-   :::
-
-7. **Nevezze el a drónt.**
+6. **Nevezze el a drónt.**
    Megjelenik a **A párosítás kész!** üzenet és az **UAV neve** mező. Adjon olyan nevet, amelyet a csapata felismer a térképen, például a gép lajstromjelét vagy a „Survey-14”-et, majd válassza a **Mentés** gombot. A név szinkronizálódik az UAVcast-Pro szoftverrel, amikor a drón online lesz. A drón oldalának megnyitásához válassza az **UAV megtekintése** gombot.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="A párosítás kész képernyő az UAV neve mezővel és az UAV megtekintése gombbal" caption="A párosítás kész! képernyő az UAV neve mezővel, amelyet a drón lajstromjelére módosítottak." />
 
 </Steps>
 
-Eközben az UAVcast-Pro, amely 5 másodpercenként ellenőriz, megkapja a drón tanúsítványát és kapcsolatbeállításait (és a VPN-kulcsot, ha VPN-t választott). A Flottakezelés oldala **Csatlakozva** állapotra vált.
+Eközben az UAVcast-Pro, amely 5 másodpercenként ellenőriz, megkapja a drón tanúsítványát és kapcsolatbeállításait. A Flottakezelés oldala **Csatlakozva** állapotra vált.
 
 ## A kapcsolat ellenőrzése {#check-the-connection}
 

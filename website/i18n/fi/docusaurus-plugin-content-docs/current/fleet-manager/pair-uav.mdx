@@ -1,7 +1,7 @@
 ---
 title: "Lisää ensimmäinen drone Fleet Manageriin"
 sidebar_label: "Lisää ensimmäinen drone"
-description: "Parita UAVcast-Pro-drone Fleet Managerin organisaatioosi 8-numeroisella parituskoodilla, valitse VPN-yhteys ja näe drone elävällä parvikartalla."
+description: "Parita UAVcast-Pro-drone Fleet Managerin organisaatioosi 8-numeroisella parituskoodilla ja näe drone elävällä parvikartalla."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Työskentelet kahdessa selainvälilehdessä: dronen UAVcast-Pron verkkokäyttöl
    <Screenshot id="fleet-manager/pair-device--code" alt="Parita drone -velho Parituskoodi-vaiheessa, jossa on syötetty 8-numeroinen koodi" caption="Parita laite -velho, Parituskoodi-vaihe. Edistymispalkissa näkyy, että Organisaatio on valmis." />
 
 5. **Vahvista laite.**
-   Tarkista UAVcast-Pron lähettämät tiedot: **Nimi**, **Isäntänimi**, **Käyttöjärjestelmä**, **Arkkitehtuuri** ja **UAVcast-versio**. Varmista, että ne vastaavat edessäsi olevaa dronea, ja valitse sitten **Viimeistele paritus**. Jos organisaatiossasi on VPN käytössä, painike on **Jatka** ja seuraava vaihe on VPN.
+   Tarkista UAVcast-Pron lähettämät tiedot: **Nimi**, **Isäntänimi**, **Käyttöjärjestelmä**, **Arkkitehtuuri** ja **UAVcast-versio**. Varmista, että ne vastaavat edessäsi olevaa dronea, ja valitse sitten **Viimeistele paritus**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Vahvista laite -vaihe, jossa luetellaan nimi, isäntänimi, käyttöjärjestelmä, arkkitehtuuri ja UAVcast-versio" caption="Vahvista laite -vaihe: tarkista, että nimi, isäntänimi, käyttöjärjestelmä, arkkitehtuuri ja UAVcast Version vastaavat edessäsi olevaa dronea." />
 
-6. **Valitse VPN-käyttö (vain, jos VPN on käytössä).**
-   Vaihe **VPN-yhteys** tulee näkyviin, kun organisaatiossa on [VPN käytössä](./network/index.mdx). Kun VPN on päällä, organisaatiosi verkon maa-asemat saavat tämän dronen videon ja telemetrian suoraan 4G:n, Wi-Fi:n tai satelliitin kautta ilman porttiohjausta.
-
-   - **Ota VPN käyttöön tälle dronelle** on oletuksena valittuna. UAVcast-Pro liittyy organisaatiosi VPN:ään heti parituksen jälkeen.
-   - Jos drone on jo Tailscale-verkossa, Fleet Manager näyttää kohdan **Olemassa oleva VPN-yhteys havaittu** sen verkon palvelimen ja IP-osoitteen kanssa. Valintaruudun teksti vaihtuu muotoon **Korvaa nykyinen VPN Fleet Managerin verkolla**, eikä ruutu ole valittuna. Valitse se vain, jos haluat dronen poistuvan nykyisestä verkostaan.
-
-   Valitse **Viimeistele paritus**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="VPN-yhteys-vaihe, jossa Ota VPN käyttöön tälle dronelle -ruutu on valittuna" caption="VPN-yhteys-vaihe: kolme etua listattuna ja Ota VPN käyttöön tälle dronelle valittuna." />
-
-   :::warning VPN:n korvaaminen voi katkaista SSH-istuntosi
-   Jos korvaat olemassa olevan Tailscale-yhteyden ja nykyinen SSH- tai selainistuntosi dronelle kulkee sen kautta, istunto katkeaa. Yhdistä dronelle paikallisen verkon kautta ennen kuin jatkat, tai käytä sen uutta VPN-osoitetta myöhemmin.
-   :::
-
-7. **Anna dronelle nimi.**
+6. **Anna dronelle nimi.**
    **Paritus valmis!** -teksti tulee näkyviin, ja sen alla on kenttä **Dronen nimi**. Kirjoita nimi, jonka tiimisi tunnistaa kartalta, kuten rungon rekisterinumero tai ”Survey-14”, ja valitse **Tallenna**. Nimi siirtyy UAVcast-Proon, kun drone on online-tilassa. Avaa dronen sivu valitsemalla **Näytä drone**.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Paritus valmis -näyttö, jossa on Dronen nimi -kenttä ja Näytä drone -painike" caption="Paritus valmis! Dronen nimi -kentässä on muokattu rekisterinumero." />
 
 </Steps>
 
-Sillä välin UAVcast-Pro, joka tarkistaa tilanteen 5 sekunnin välein, saa dronen varmenteen ja yhteysasetukset (sekä VPN-avaimen, jos valitsit VPN:n). Sen Parven hallinta -sivu vaihtuu tilaan **Yhdistetty**.
+Sillä välin UAVcast-Pro, joka tarkistaa tilanteen 5 sekunnin välein, saa dronen varmenteen ja yhteysasetukset. Sen Parven hallinta -sivu vaihtuu tilaan **Yhdistetty**.
 
 ## Tarkista yhteys {#check-the-connection}
 

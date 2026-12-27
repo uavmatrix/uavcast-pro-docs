@@ -1,7 +1,7 @@
 ---
 title: 將第一架無人機新增到 Fleet Manager
 sidebar_label: 新增第一架無人機
-description: 使用 8 位數配對碼將 UAVcast-Pro 無人機與 Fleet Manager 組織配對，選擇 VPN 存取，並在機隊地圖上即時查看。
+description: 使用 8 位數配對碼將 UAVcast-Pro 無人機與 Fleet Manager 組織配對，並在機隊地圖上即時查看。
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ sidebar_position: 3
    <Screenshot id="fleet-manager/pair-device--code" alt="Connect a drone 精靈的 Pairing Code 步驟，已輸入 8 位數配對碼" caption="Fleet → Connect a drone，位於 Pairing Code 步驟，進度列顯示 Organization 已完成。" />
 
 5. **確認裝置。**
-   檢查 UAVcast-Pro 傳送的詳細資料：**Name**、**Hostname**、**OS**、**Architecture** 與 **UAVcast Version**。確認它們與您眼前的無人機相符，然後選擇 **Complete Pairing**。若您的組織已啟用 VPN，按鈕會顯示 **Continue**，下一步為 VPN。
+   檢查 UAVcast-Pro 傳送的詳細資料：**Name**、**Hostname**、**OS**、**Architecture** 與 **UAVcast Version**。確認它們與您眼前的無人機相符，然後選擇 **Complete Pairing**。
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="確認裝置步驟，列出名稱、主機名稱、作業系統、架構與 UAVcast 版本" caption="確認裝置步驟：請檢查 Name、Hostname、OS、Architecture 與 UAVcast Version 是否與眼前的無人機相符。" />
 
-6. **選擇 VPN 存取（僅在啟用 VPN 時）。**
-   當組織已[啟用 VPN](./network/index.mdx)時，會出現 **VPN Connection** 步驟。啟用 VPN 後，您組織網路上的地面站可直接透過 4G、Wi-Fi 或衛星接收此無人機的視訊與遙測，無需連接埠轉送。
-
-   - **Enable VPN for this UAV** 預設為勾選。UAVcast-Pro 會在配對後立即加入您組織的 VPN。
-   - 若無人機已在 Tailscale 網路上，Fleet Manager 會顯示 **Existing VPN Connection Detected**，以及該網路的伺服器與 IP。方塊會變更為 **Replace existing VPN with Fleet Manager network**，且預設不勾選。只有在您希望無人機離開目前的網路時才勾選。
-
-   選擇 **Complete Pairing**。
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="VPN Connection 步驟，已勾選 Enable VPN for this UAV 方塊" caption="VPN Connection 步驟，列出三項優點，並已勾選 Enable VPN for this UAV。" />
-
-   :::warning 取代 VPN 可能會中斷您的 SSH 工作階段
-   若您取代現有的 Tailscale 連線，而您目前連往無人機的 SSH 或瀏覽器工作階段是透過該連線進行，該工作階段將會中斷。請在繼續之前透過本地網路連線到無人機，或之後改用其新的 VPN 位址。
-   :::
-
-7. **為無人機命名。**
+6. **為無人機命名。**
    **Pairing Complete!** 會出現，並附有 **UAV Name** 欄位。請輸入團隊在地圖上能辨識的名稱，例如機身的機號或「Survey-14」，然後選擇 **Save**。無人機上線時，名稱會同步到 UAVcast-Pro。選擇 **View UAV** 可開啟其頁面。
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Pairing Complete 畫面，包含 UAV Name 欄位與 View UAV 按鈕" caption="Pairing Complete!，UAV Name 欄位已編輯為機號。" />
 
 </Steps>
 
-同時，UAVcast-Pro 每 5 秒會再次查詢一次，接收無人機的憑證與連線設定（若您選擇 VPN，還會接收 VPN 金鑰）。其 Fleet Management 頁面會切換為 **Connected**。
+同時，UAVcast-Pro 每 5 秒會再次查詢一次，接收無人機的憑證與連線設定。其 Fleet Management 頁面會切換為 **Connected**。
 
 ## 檢查連線 {/* #check-the-connection */}
 

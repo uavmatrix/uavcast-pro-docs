@@ -1,7 +1,7 @@
 ---
 title: "Magdagdag ng unang drone sa Fleet Manager"
 sidebar_label: "Magdagdag ng unang drone"
-description: "I-pair ang drone na may UAVcast-Pro sa organisasyon mo gamit ang 8-digit na pairing code, piliin ang VPN access at tingnan ang drone nang live sa fleet map."
+description: "I-pair ang drone na may UAVcast-Pro sa organisasyon mo gamit ang 8-digit na pairing code at tingnan ang drone nang live sa fleet map."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Dalawang browser tab ang gagamitin mo: ang web interface ng UAVcast-Pro ng drone
    <Screenshot id="fleet-manager/pair-device--code" alt="Wizard na I-pair ang UAV sa hakbang na Pairing code na may nailagay na 8-digit na code" caption="Fleet → I-pair ang device, hakbang na Pairing code, na may progress bar na nagpapakitang tapos na ang Organisasyon." />
 
 5. **Kumpirmahin ang device.**
-   Tingnan ang detalyeng ipinadala ng UAVcast-Pro: **Pangalan**, **Hostname**, **OS**, **Architecture** at **Version ng UAVcast**. Siguraduhing tugma ang mga ito sa drone sa harap mo, pagkatapos piliin ang **Tapusin ang pagpa-pair**. Kung naka-enable ang VPN ng organisasyon mo, ang button ay magsasabing **Magpatuloy**, at ang susunod na hakbang ay ang VPN.
+   Tingnan ang detalyeng ipinadala ng UAVcast-Pro: **Pangalan**, **Hostname**, **OS**, **Architecture** at **Version ng UAVcast**. Siguraduhing tugma ang mga ito sa drone sa harap mo, pagkatapos piliin ang **Tapusin ang pagpa-pair**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Hakbang na Kumpirmahin ang device na nagpapakita ng pangalan, hostname, OS, architecture at bersyon ng UAVcast" caption="Hakbang na Kumpirmahin ang device: tiyaking tugma ang pangalan, hostname, OS, architecture at Version ng UAVcast sa drone sa harap mo." />
 
-6. **Piliin ang VPN access (kung naka-enable lang ang VPN).**
-   Lumalabas ang hakbang na **VPN Connection** kapag [naka-enable ang VPN](./network/index.mdx) ng organisasyon. Kapag naka-on ang VPN, direktang makakatanggap ang mga ground station sa network ng organisasyon mo ng video at telemetry ng drone na ito, sa pamamagitan ng 4G, Wi-Fi o satellite, nang walang port forwarding.
-
-   - **I-enable ang VPN para sa UAV na ito** ay naka-tick bilang default. Sasali ang UAVcast-Pro sa VPN ng organisasyon mo kaagad pagkatapos ng pagpapa-pair.
-   - Kung nasa Tailscale network na ang drone, magpapakita ang Fleet Manager ng **May natukoy na kasalukuyang VPN connection** kasama ang server at IP ng network na iyon. Magiging **Palitan ng network ng Fleet Manager ang kasalukuyang VPN** ang checkbox, at hindi ito naka-tick. I-tick lang ito kung gusto mong umalis ang drone sa kasalukuyang network nito.
-
-   Piliin ang **Tapusin ang pagpa-pair**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Hakbang ng VPN Connection na naka-tick ang checkbox na I-enable ang VPN para sa UAV na ito" caption="Hakbang ng VPN Connection, kasama ang tatlong nakalistang benepisyo at naka-tick ang I-enable ang VPN para sa UAV na ito." />
-
-   :::warning Maaaring maputol ng pagpalit ng VPN ang SSH session mo
-   Kung papalitan mo ang kasalukuyang koneksyon sa Tailscale at dumadaan doon ang kasalukuyang SSH o browser session mo papunta sa drone, mapuputol ang session na iyon. Kumonekta sa drone sa local network bago ka magpatuloy, o gamitin ang bago nitong VPN address pagkatapos.
-   :::
-
-7. **Pangalanan ang drone.**
+6. **Pangalanan ang drone.**
    Lalabas ang **Tapos na ang pagpa-pair!** kasama ang field na **Pangalan ng UAV**. I-type ang pangalang makikilala ng team mo sa mapa, gaya ng tail number ng airframe o "Survey-14", at piliin ang **I-save**. Masi-sync ang pangalan sa UAVcast-Pro kapag online ang drone. Piliin ang **Tingnan ang UAV** para buksan ang page nito.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Screen na Tapos na ang pagpa-pair! na may field na Pangalan ng UAV at button na Tingnan ang UAV" caption="Tapos na ang pagpa-pair! na may Pangalan ng UAV na ini-edit bilang tail number." />
 
 </Steps>
 
-Samantala, sinusuri ng UAVcast-Pro ang Fleet Manager tuwing 5 segundo, at tinatanggap ang certificate ng drone at mga setting ng connection nito (at ang VPN key, kung pinili mo ang VPN). Lumilipat sa **Konektado** ang Pamamahala ng Fleet page nito.
+Samantala, sinusuri ng UAVcast-Pro ang Fleet Manager tuwing 5 segundo, at tinatanggap ang certificate ng drone at mga setting ng connection nito. Lumilipat sa **Konektado** ang Pamamahala ng Fleet page nito.
 
 ## Tingnan ang connection {#check-the-connection}
 

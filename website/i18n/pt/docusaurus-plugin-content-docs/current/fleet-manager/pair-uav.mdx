@@ -1,7 +1,7 @@
 ---
 title: Adicione seu primeiro drone ao Fleet Manager
 sidebar_label: Adicione seu primeiro drone
-description: Pareie um drone com UAVcast-Pro à sua organização no Fleet Manager usando o código de pareamento de 8 dígitos, escolha o acesso à VPN e veja o drone ao vivo no mapa da frota.
+description: Pareie um drone com UAVcast-Pro à sua organização no Fleet Manager usando o código de pareamento de 8 dígitos e veja o drone ao vivo no mapa da frota.
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Você trabalha em duas abas do navegador: a interface web do UAVcast-Pro do dron
    <Screenshot id="fleet-manager/pair-device--code" alt="Assistente Connect a drone na etapa Pairing Code com um código de 8 dígitos digitado" caption="Fleet → Connect a drone, etapa Pairing Code, com a barra de progresso mostrando Organization concluída." />
 
 5. **Confirme o dispositivo.**
-   Verifique os detalhes enviados pelo UAVcast-Pro: **Name**, **Hostname**, **OS**, **Architecture** e **UAVcast Version**. Certifique-se de que correspondem ao drone à sua frente e selecione **Complete Pairing**. Se a sua organização tiver a VPN habilitada, o botão mostra **Continue** e a próxima etapa é a VPN.
+   Verifique os detalhes enviados pelo UAVcast-Pro: **Name**, **Hostname**, **OS**, **Architecture** e **UAVcast Version**. Certifique-se de que correspondem ao drone à sua frente e selecione **Complete Pairing**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Etapa Confirm Device listando nome, hostname, SO, arquitetura e versão do UAVcast" caption="Etapa Confirm Device: verifique se o nome, o hostname, o SO, a arquitetura e a UAVcast Version correspondem ao drone à sua frente." />
 
-6. **Escolha o acesso à VPN (somente se a VPN estiver habilitada).**
-   A etapa **VPN Connection** aparece quando a organização tem a [VPN habilitada](./network/index.mdx). Com a VPN ativa, as estações de controle terrestre na rede da sua organização recebem o vídeo e a telemetria deste drone diretamente, por 4G, Wi-Fi ou satélite, sem redirecionamento de portas.
-
-   - **Enable VPN for this UAV** vem marcada por padrão. O UAVcast-Pro entra na VPN da sua organização logo após o pareamento.
-   - Se o drone já estiver em uma rede Tailscale, o Fleet Manager mostra **Existing VPN Connection Detected** com o servidor e o IP dessa rede. A caixa muda para **Replace existing VPN with Fleet Manager network** e não vem marcada. Marque-a somente se quiser que o drone deixe a rede atual.
-
-   Selecione **Complete Pairing**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Etapa VPN Connection com a caixa Enable VPN for this UAV marcada" caption="Etapa VPN Connection, com os três benefícios listados e Enable VPN for this UAV marcada." />
-
-   :::warning Substituir uma VPN pode derrubar sua sessão SSH
-   Se você substituir uma conexão Tailscale existente e sua sessão SSH ou de navegador atual com o drone passar por ela, a sessão será desconectada. Conecte-se ao drone pela rede local antes de continuar, ou use o novo endereço de VPN depois.
-   :::
-
-7. **Dê um nome ao drone.**
+6. **Dê um nome ao drone.**
    **Pairing Complete!** aparece com o campo **UAV Name**. Digite um nome que sua equipe reconheça no mapa, como o número de cauda da aeronave ou "Survey-14", e selecione **Save**. O nome é sincronizado com o UAVcast-Pro quando o drone estiver online. Selecione **View UAV** para abrir a página dele.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Tela Pairing Complete com o campo UAV Name e o botão View UAV" caption="Pairing Complete! com o campo UAV Name editado para um número de cauda." />
 
 </Steps>
 
-Enquanto isso, o UAVcast-Pro, que verifica a cada 5 segundos, recebe o certificado do drone e as configurações de conexão (e a chave da VPN, se você escolheu a VPN). A página Fleet Management dele muda para **Connected**.
+Enquanto isso, o UAVcast-Pro, que verifica a cada 5 segundos, recebe o certificado do drone e as configurações de conexão. A página Fleet Management dele muda para **Connected**.
 
 ## Verifique a conexão {/* #check-the-connection */}
 

@@ -1,7 +1,7 @@
 ---
 title: "Erste Drohne zu Fleet Manager hinzufügen"
 sidebar_label: "Erste Drohne hinzufügen"
-description: "Koppeln Sie eine UAVcast-Pro-Drohne mit dem 8-stelligen Kopplungscode, wählen Sie den VPN-Zugang und sehen Sie die Drohne live auf der Flottenkarte."
+description: "Koppeln Sie eine UAVcast-Pro-Drohne mit dem 8-stelligen Kopplungscode und sehen Sie die Drohne live auf der Flottenkarte."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Sie arbeiten mit zwei Browser-Tabs: der Weboberfläche von UAVcast-Pro auf der D
    <Screenshot id="fleet-manager/pair-device--code" alt="Assistent UAV koppeln im Schritt Kopplungscode mit eingegebenen 8 Ziffern" caption="Flotte → Gerät koppeln, Schritt Kopplungscode. Der Fortschrittsbalken zeigt Organisation abgeschlossen." />
 
 5. **Bestätigen Sie das Gerät.**
-   Prüfen Sie die Angaben, die UAVcast-Pro gesendet hat: **Name**, **Hostname**, **Betriebssystem**, **Architektur** und **UAVcast-Version**. Vergewissern Sie sich, dass sie zu der Drohne vor Ihnen passen, und wählen Sie dann **Kopplung abschließen**. Ist für Ihre Organisation das VPN aktiviert, heißt die Schaltfläche **Weiter**, und der nächste Schritt ist das VPN.
+   Prüfen Sie die Angaben, die UAVcast-Pro gesendet hat: **Name**, **Hostname**, **Betriebssystem**, **Architektur** und **UAVcast-Version**. Vergewissern Sie sich, dass sie zu der Drohne vor Ihnen passen, und wählen Sie dann **Kopplung abschließen**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Schritt Gerät bestätigen mit Name, Hostname, Betriebssystem, Architektur und UAVcast-Version" caption="Schritt Gerät bestätigen: Prüfen Sie, ob Name, Hostname, Betriebssystem, Architektur und UAVcast-Version zu der Drohne vor Ihnen passen." />
 
-6. **Wählen Sie den VPN-Zugang (nur wenn das VPN aktiviert ist).**
-   Der Schritt **VPN-Verbindung** erscheint, wenn für die Organisation das [VPN aktiviert](./network/index.mdx) ist. Mit eingeschaltetem VPN erhalten Bodenstationen in Ihrem Netzwerk Video und Telemetrie dieser Drohne direkt, über 4G, WLAN oder Satellit, ohne Portweiterleitung.
-
-   - **VPN für dieses UAV aktivieren** ist standardmäßig angehakt. UAVcast-Pro tritt dem VPN Ihrer Organisation direkt nach der Kopplung bei.
-   - Ist die Drohne schon in einem Tailscale-Netzwerk, zeigt Fleet Manager **Bestehende VPN-Verbindung erkannt** mit Server und IP dieses Netzwerks. Das Kästchen wechselt zu **Bestehendes VPN durch das Fleet Manager Netzwerk ersetzen** und ist nicht angehakt. Haken Sie es nur an, wenn die Drohne ihr bisheriges Netzwerk verlassen soll.
-
-   Wählen Sie **Kopplung abschließen**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Schritt VPN-Verbindung mit angehaktem Kästchen VPN für dieses UAV aktivieren" caption="Schritt VPN-Verbindung mit den drei aufgelisteten Vorteilen und angehaktem Kästchen VPN für dieses UAV aktivieren." />
-
-   :::warning Das Ersetzen eines VPN kann Ihre SSH-Sitzung beenden
-   Ersetzen Sie eine bestehende Tailscale-Verbindung, während Ihre aktuelle SSH- oder Browsersitzung zur Drohne darüber läuft, bricht diese Sitzung ab. Verbinden Sie sich vor dem Weitermachen über das lokale Netzwerk mit der Drohne. Danach können Sie auch die neue VPN-Adresse nutzen.
-   :::
-
-7. **Benennen Sie die Drohne.**
+6. **Benennen Sie die Drohne.**
    **Kopplung abgeschlossen!** erscheint mit dem Feld **UAV-Name**. Geben Sie einen Namen ein, den Ihr Team auf der Karte wiedererkennt, etwa die Kennung des Fluggeräts oder „Survey-14“, und wählen Sie **Speichern**. Der Name wird mit UAVcast-Pro synchronisiert, sobald die Drohne online ist. Wählen Sie **UAV ansehen**, um ihre Seite zu öffnen.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Bildschirm Kopplung abgeschlossen mit Feld UAV-Name und Schaltfläche UAV ansehen" caption="Kopplung abgeschlossen! mit dem Feld UAV-Name, das auf die Kennung des Fluggeräts gesetzt ist." />
 
 </Steps>
 
-Währenddessen fragt UAVcast-Pro alle 5 Sekunden bei Fleet Manager nach und erhält das Zertifikat der Drohne und die Verbindungseinstellungen (und den VPN-Schlüssel, falls Sie VPN gewählt haben). Seine Seite Flottenverwaltung wechselt zu **Verbunden**.
+Währenddessen fragt UAVcast-Pro alle 5 Sekunden bei Fleet Manager nach und erhält das Zertifikat der Drohne und die Verbindungseinstellungen. Seine Seite Flottenverwaltung wechselt zu **Verbunden**.
 
 ## Verbindung prüfen {#check-the-connection}
 
