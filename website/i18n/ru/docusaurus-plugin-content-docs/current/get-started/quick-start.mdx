@@ -117,7 +117,7 @@ Windows блокирует входящий UDP, если приложение �
 
 1. Подключите модем. В разделе **Модем** установите **Тип модема** в значение **HiLink** или **Традиционный (PPP)**. Оставьте **Имя точки доступа (APN)** пустым: UAVcast-Pro найдёт APN. См. [Сотовый модем](../uavcast-pro/connectivity/cellular-modem.mdx).
 2. Войдите в [Fleet Manager](https://fleet-manager.uavmatrix.com), откройте **Network** и выберите **Enable VPN Network**, если он ещё не включён.
-3. Сопрягите дрон: в UAVcast-Pro перейдите в **Управление → Fleet Management → Connect to Fleet Manager**, затем введите код сопряжения в Fleet Manager в разделе **Fleet → Pair Device**. Оставьте отмеченным **Enable VPN for this UAV**.
+3. Сопрягите дрон: в UAVcast-Pro перейдите в **Управление → Fleet Management → Connect to Fleet Manager**, затем введите код сопряжения в Fleet Manager в разделе **Fleet → Connect a drone**. Оставьте отмеченным **Enable VPN for this UAV**.
 4. Подключите ноутбук к VPN: установите Tailscale и выполните **GCS Connection Command** на странице **Network** Fleet Manager, затем отметьте ноутбук как **Ground Control Station (GCS)**.
 5. В разделе **Network → Stream Bindings** добавьте привязку потока от дрона к ноутбуку. Fleet Manager передаст пункт назначения на дрон, а в столбце **Ports** показано, какие порты нужно слушать.
 6. В разделе **Сети** выберите **Приоритет модема (Режим на улице)**, чтобы трафик шёл через модем при пропадании Wi-Fi.

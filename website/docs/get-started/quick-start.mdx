@@ -117,7 +117,7 @@ Over a cellular network the drone has no address your laptop can reach, so both 
 
 1. Plug in the modem. On **Modem**, set **Modem type** to **HiLink** or **Traditional (PPP)**. Leave **Access Point Name** empty: UAVcast-Pro finds the APN. See [Cellular modem](../uavcast-pro/connectivity/cellular-modem.mdx).
 2. Sign in to [Fleet Manager](https://fleet-manager.uavmatrix.com), open **Network** and select **Enable VPN Network** if it isn't on yet.
-3. Pair the drone: in UAVcast-Pro, **Management → Fleet Management → Connect to Fleet Manager**, then enter the code in Fleet Manager under **Fleet → Pair Device**. Keep **Enable VPN for this UAV** ticked.
+3. Pair the drone: in UAVcast-Pro, **Management → Fleet Management → Connect to Fleet Manager**, then enter the code in Fleet Manager under **Fleet → Connect a drone**. Keep **Enable VPN for this UAV** ticked.
 4. Put the laptop on the VPN: install Tailscale and run the **GCS Connection Command** from Fleet Manager's **Network** page, then mark the laptop as a **Ground Control Station (GCS)**.
 5. In **Network → Stream Bindings**, add a binding from the drone to the laptop. Fleet Manager sends the destination to the drone, and the **Ports** column shows which ports to listen on.
 6. On **Networks**, select **Modem Priority (Outdoor Mode)** so traffic goes over the modem when Wi-Fi drops.

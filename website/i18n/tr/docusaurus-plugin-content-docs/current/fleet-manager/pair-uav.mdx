@@ -15,7 +15,7 @@ Eşleştirme, UAVcast-Pro çalıştıran bir drone'u organizasyonunuza bağlar. 
 
 - **Etkinleştirilmiş bir lisansla kurulu UAVcast-Pro.** UAVcast-Pro, lisans olmadan eşleştirmeyi başlatmaz ve **No valid license found. Please activate your license first.** uyarısını gösterir. Bkz. [Lisansınızı etkinleştirin](../get-started/license-activation.mdx).
 - **Lisansın sahibi organizasyonunuzun bir üyesi olmalıdır.** Fleet Manager, UAVmatrix mağazasındaki lisans sahibinin e-postasını üyelerinizin e-postalarıyla karşılaştırır. Bkz. [Lisanslar](./licenses.mdx).
-- **Organizasyonda Owner veya Admin rolü.** Viewer rolündeki kullanıcılar **Pair Device** düğmesini görmez. Bkz. [Roller ve izinler](./team/roles-and-permissions.mdx).
+- **Organizasyonda Owner veya Admin rolü.** Viewer rolündeki kullanıcılar **Connect a drone** düğmesini görmez. Bkz. [Roller ve izinler](./team/roles-and-permissions.mdx).
 - **Drone'da internet bağlantısı**; Ethernet, Wi-Fi veya hücresel modem üzerinden, giden HTTPS (TCP 443) ve TCP **8883** açık olmalıdır. 8883 portu, Fleet Manager ile şifreli MQTT bağlantısını taşır.
 - **Güncel bir UAVcast-Pro 6 sürümü.** Eşleştirme, UAVcast-Pro'da **Yönetim → Fleet Management** menüsünden başlar. Fleet Manager'dan arm et, disarm et ve Uçuş Öncesi Kalibrasyon için UAVcast-Pro 6.3.0_rc13 veya daha yeni bir sürüm gerekir; Fleet Manager eski drone'larda bunu bir sürüm rozetiyle işaretler.
 
@@ -32,8 +32,8 @@ Eşleştirme, UAVcast-Pro çalıştıran bir drone'u organizasyonunuza bağlar. 
    Kodu girmeden geri sayım biterse **Connect to Fleet Manager** düğmesini yeniden seçin. Her zaman ekranda görünen kodu yazın; UAVcast-Pro yalnızca en yeni kodu bekler.
    :::
 
-2. **Fleet Manager'da Pair Device'ı açın.**
-   **Fleet** sayfasına gidin ve **Pair Device** seçin. **Pair UAV** sihirbazı açılır.
+2. **Fleet Manager'da Connect a drone'ı açın.**
+   **Fleet** sayfasına gidin ve **Connect a drone** seçin. **Connect a drone** sihirbazı açılır.
 
 3. **Organizasyonu seçin.**
    **Organization** adımında bu drone'un ait olması gereken organizasyonu seçin ve **Continue** seçin. Listede yalnızca Owner veya Admin olduğunuz organizasyonlar görünür. Yalnızca bir organizasyonunuz varsa Fleet Manager onu otomatik seçer ve bu adımı atlar.
@@ -41,7 +41,7 @@ Eşleştirme, UAVcast-Pro çalıştıran bir drone'u organizasyonunuza bağlar. 
 4. **Kodu girin.**
    **Pairing Code** adımında 8 rakamı yazın ve **Continue** seçin. Fleet Manager kodu doğrular ve **Confirm Device** adımına geçer.
 
-   <Screenshot id="fleet-manager/pair-device--code" alt="8 haneli kodun girildiği Pairing Code adımındaki Pair UAV sihirbazı" caption="Fleet → Pair Device, Pairing Code adımı; ilerleme çubuğunda Organization tamamlandı olarak görünür." />
+   <Screenshot id="fleet-manager/pair-device--code" alt="8 haneli kodun girildiği Pairing Code adımındaki Connect a drone sihirbazı" caption="Fleet → Connect a drone, Pairing Code adımı; ilerleme çubuğunda Organization tamamlandı olarak görünür." />
 
 5. **Drone'u onaylayın.**
    UAVcast-Pro'nun gönderdiği bilgileri kontrol edin: **Name**, **Hostname**, **OS**, **Architecture** ve **UAVcast Version**. Bilgilerin önünüzdeki drone ile eşleştiğinden emin olun, ardından **Complete Pairing** seçin. Organizasyonunuzda VPN etkinse düğme **Continue** yazar ve sonraki adım VPN olur.

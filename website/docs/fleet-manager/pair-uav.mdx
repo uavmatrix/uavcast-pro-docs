@@ -15,7 +15,7 @@ You work in two browser tabs: the drone's UAVcast-Pro web interface, and Fleet M
 
 - **UAVcast-Pro installed with an activated license.** UAVcast-Pro refuses to start pairing without one and shows **No valid license found. Please activate your license first.** See [Activate your license](../get-started/license-activation.mdx).
 - **The license is owned by a member of your organization.** Fleet Manager compares the email of the license owner in the UAVmatrix store with the emails of your members. See [Licenses](./licenses.mdx).
-- **Owner or Admin role** in the organization. Viewers don't see **Pair Device**. See [Roles and permissions](./team/roles-and-permissions.mdx).
+- **Owner or Admin role** in the organization. Viewers don't see **Connect a drone**. See [Roles and permissions](./team/roles-and-permissions.mdx).
 - **Internet on the drone** over Ethernet, Wi-Fi or a cellular modem, with outbound HTTPS (TCP 443) and TCP **8883** open. Port 8883 carries the encrypted MQTT connection to Fleet Manager.
 - **A current UAVcast-Pro 6 release.** Pairing starts from **Management → Fleet Management** in UAVcast-Pro. Arm and disarm and pre-flight calibration from Fleet Manager need UAVcast-Pro 6.3.0_rc13 or newer; Fleet Manager marks them with a version badge on older drones.
 
@@ -32,8 +32,8 @@ You work in two browser tabs: the drone's UAVcast-Pro web interface, and Fleet M
    If the countdown runs out before you enter it, select **Connect to Fleet Manager** again. Always type the code that is on screen now: UAVcast-Pro only waits for its newest code.
    :::
 
-2. **Open Pair Device in Fleet Manager.**
-   Go to **Fleet** and select **Pair Device**. The **Pair UAV** wizard opens.
+2. **Open Connect a drone in Fleet Manager.**
+   Go to **Fleet** and select **Connect a drone**. The **Connect a drone** wizard opens.
 
 3. **Choose the organization.**
    On the **Organization** step, pick the organization this drone should belong to and select **Continue**. The list only shows organizations where you are Owner or Admin. If you have just one, Fleet Manager selects it and skips this step.
@@ -41,7 +41,7 @@ You work in two browser tabs: the drone's UAVcast-Pro web interface, and Fleet M
 4. **Enter the code.**
    On the **Pairing Code** step, type the 8 digits and select **Continue**. Fleet Manager looks the code up and moves on to **Confirm Device**.
 
-   <Screenshot id="fleet-manager/pair-device--code" alt="Pair UAV wizard on the Pairing Code step with an 8-digit code entered" caption="Fleet → Pair Device, Pairing Code step, with the progress bar showing Organization completed." />
+   <Screenshot id="fleet-manager/pair-device--code" alt="Connect a drone wizard on the Pairing Code step with an 8-digit code entered" caption="Fleet → Connect a drone, Pairing Code step, with the progress bar showing Organization completed." />
 
 5. **Confirm the device.**
    Check the details UAVcast-Pro sent: **Name**, **Hostname**, **OS**, **Architecture** and **UAVcast Version**. Make sure they match the drone in front of you, then select **Complete Pairing**. If your organization has VPN enabled, the button says **Continue** and the next step is VPN.

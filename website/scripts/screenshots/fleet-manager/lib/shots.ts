@@ -641,10 +641,10 @@ export function buildShots({ seed, sql }: Ctx): Shot[] {
 		{ id: "fleet-manager/status", description: "System Status: all systems operational, with past incidents.", path: "/status" },
 
 		// ------------------------------------------------------------ pairing wizard
-		{ id: "fleet-manager/pair-device--organization", description: "Pair UAV, Organization step.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "org") },
-		{ id: "fleet-manager/pair-device--code", description: "Pair UAV, Pairing Code step with an 8-digit code entered.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "code") },
-		{ id: "fleet-manager/pair-device--confirm", description: "Pair UAV, Confirm Device step: name, hostname, OS, architecture, UAVcast version.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "confirm") },
-		{ id: "fleet-manager/pair-device--vpn", description: "Pair UAV, VPN Connection step with Enable VPN for this UAV ticked.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "vpn") },
+		{ id: "fleet-manager/pair-device--organization", description: "Connect a drone, Organization step.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "org") },
+		{ id: "fleet-manager/pair-device--code", description: "Connect a drone, Pairing Code step with an 8-digit code entered.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "code") },
+		{ id: "fleet-manager/pair-device--confirm", description: "Connect a drone, Confirm Device step: name, hostname, OS, architecture, UAVcast version.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "confirm") },
+		{ id: "fleet-manager/pair-device--vpn", description: "Connect a drone, VPN Connection step with Enable VPN for this UAV ticked.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "vpn") },
 		{ id: "fleet-manager/pair-device--complete", description: "Pairing Complete with the UAV Name being edited.", path: "/fleet/pairing", before: pairingReset, after: pairingReset, action: (p) => pairTo(p, "complete") },
 		{
 			id: "fleet-manager/pair-device--code-expired",

@@ -117,7 +117,7 @@ Windows 會封鎖傳入的 UDP，除非應用程式已要求例外。若遙測�
 
 1. 插入數據機。在**數據機**頁面中，將**數據機類型**設為 **HiLink** 或 **Traditional (PPP)**。**存取點名稱**請留空：UAVcast-Pro 會自動找到 APN。請參閱[行動數據機](../uavcast-pro/connectivity/cellular-modem.mdx)。
 2. 登入 [Fleet Manager](https://fleet-manager.uavmatrix.com)，開啟 **Network**，若尚未啟用，請選擇 **Enable VPN Network**。
-3. 配對無人機：在 UAVcast-Pro 中前往 **Management → Fleet Management → Connect to Fleet Manager**，然後在 Fleet Manager 的 **Fleet → Pair Device** 中輸入配對碼。保持勾選 **Enable VPN for this UAV**。
+3. 配對無人機：在 UAVcast-Pro 中前往 **Management → Fleet Management → Connect to Fleet Manager**，然後在 Fleet Manager 的 **Fleet → Connect a drone** 中輸入配對碼。保持勾選 **Enable VPN for this UAV**。
 4. 將筆電連上 VPN：安裝 Tailscale，並從 Fleet Manager 的 **Network** 頁面執行 **GCS Connection Command**，然後將筆電標示為 **Ground Control Station (GCS)**。
 5. 在 **Network → Stream Bindings** 中，新增從無人機到筆電的綁定。Fleet Manager 會將目的地傳送至無人機，而 **Ports** 欄會顯示應監聽的連接埠。
 6. 在**網路**頁面中，選擇**數據機優先（戶外模式）**，讓 Wi-Fi 中斷時流量改走數據機。
