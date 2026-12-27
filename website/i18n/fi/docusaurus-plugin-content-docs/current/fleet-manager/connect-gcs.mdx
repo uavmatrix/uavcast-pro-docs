@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Yhdistä maa-asema
 
-Maa-asema (GCS) on kannettava tietokone tai PC, jolla lentäjä ajaa QGroundControlia, Mission Plannerria tai vastaavaa ohjelmaa. Jotta maa-asema saa dronen videon ja telemetrian Fleet Managerin kautta, se liittyy organisaatiosi yksityiseen VPN-verkkoon. Sen jälkeen päätät [striimikytkennöillä](./network/stream-bindings.mdx), mitkä dronet lähettävät sille striimin.
+Maa-asema (GCS) on kannettava tietokone tai PC, jolla lentäjä ajaa QGroundControlia, Mission Plannerria tai vastaavaa ohjelmaa. Jotta maa-asema saa dronen videon ja telemetrian Fleet Managerin kautta, se liittyy organisaatiosi yksityiseen VPN-verkkoon. Sen jälkeen päätät [striimikytkennöillä](./connect-gcs.mdx), mitkä dronet lähettävät sille striimin.
 
 Tämä vie noin viisi minuuttia maa-asemaa kohden.
 
 ## Ennen aloittamista {#before-you-begin}
 
 - **Omistajan tai ylläpitäjän rooli.** Katselijat näkevät sivun **Verkko**, mutta eivät todennusavainta eivätkä yhdistämiskomentoa. He eivät myöskään voi ottaa VPN:ää käyttöön tai määrittää laitteita. He näkevät tekstin *Pyydä tämän organisaation omistajaa tai ylläpitäjää yhdistämään uusi laite VPN:ään.*
-- **VPN on käytössä** organisaatiossa. Jos kohdassa **Verkko** lukee **Ota VPN-verkko käyttöön**, valitse se ensin. Katso [Verkko ja VPN](./network/index.mdx).
+- **VPN on käytössä** organisaatiossa. Jos kohdassa **Verkko** lukee **Ota VPN-verkko käyttöön**, valitse se ensin. Katso [Verkko ja VPN](./connect-gcs.mdx).
 - **Ylläpitäjän oikeudet maa-aseman tietokoneella**, jotta voit asentaa Tailscalen ja suorittaa yhden komennon.
 - Vähintään yksi drone, joka on [parittu](./pair-uav.mdx) ja liitetty VPN-verkkoon.
 
@@ -76,7 +76,7 @@ Käytä laitteen toimintovalikon (painike **⋯**) kohtaa **Nimeä uudelleen** j
 
 </Steps>
 
-Lisätietoja, myös useasta dronesta samaan maa-asemaan: [Striimikytkennät](./network/stream-bindings.mdx) ja [Striimaus useille maa-asemille](../guides/multiple-ground-stations.mdx).
+Lisätietoja, myös useasta dronesta samaan maa-asemaan: [Striimikytkennät](./connect-gcs.mdx) ja [Striimaus useille maa-asemille](../guides/multiple-ground-stations.mdx).
 
 ## Todennusavain {#the-auth-key}
 

@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Ikonekta ang ground station
 
-Ang ground station (GCS) ang laptop o PC kung saan pinapatakbo ng piloto ang QGroundControl, Mission Planner, o katulad nito. Para matanggap ang video at telemetry ng drone sa pamamagitan ng Fleet Manager, sumasali ang ground station sa pribadong VPN ng organisasyon mo. Pagkatapos, ikaw ang magpapasya kung aling mga drone ang mag-i-stream dito, gamit ang [stream binding](./network/stream-bindings.mdx).
+Ang ground station (GCS) ang laptop o PC kung saan pinapatakbo ng piloto ang QGroundControl, Mission Planner, o katulad nito. Para matanggap ang video at telemetry ng drone sa pamamagitan ng Fleet Manager, sumasali ang ground station sa pribadong VPN ng organisasyon mo. Pagkatapos, ikaw ang magpapasya kung aling mga drone ang mag-i-stream dito, gamit ang [stream binding](./connect-gcs.mdx).
 
 Mga limang minuto ang kailangan para sa bawat ground station.
 
 ## Bago ka magsimula {#before-you-begin}
 
 - **Role na Owner o Admin.** Nakikita ng mga Viewer ang page na **Network**, pero hindi ang auth key o ang connection command. Hindi rin sila makakapag-enable ng VPN o makakapag-configure ng device. Ang makikita nila ay *Humingi ng tulong sa Owner o Admin ng organisasyong ito para ikonekta ang bagong device sa VPN.*
-- **Naka-enable ang VPN** para sa organisasyon. Kung **I-enable ang VPN network** ang nakikita mo sa **Network**, piliin muna iyon. Tingnan ang [Network at VPN](./network/index.mdx).
+- **Naka-enable ang VPN** para sa organisasyon. Kung **I-enable ang VPN network** ang nakikita mo sa **Network**, piliin muna iyon. Tingnan ang [Network at VPN](./connect-gcs.mdx).
 - **Admin rights sa ground station** na computer, para mai-install ang Tailscale at mapatakbo ang isang command.
 - Kahit isang drone na [naka-pair](./pair-uav.mdx) at nakasali na sa VPN.
 
@@ -76,7 +76,7 @@ Gamitin ang **Palitan ang pangalan** sa actions menu ng device (ang button na **
 
 </Steps>
 
-Para sa mas detalyadong impormasyon, kasama ang maraming drone sa iisang ground station: [Stream bindings](./network/stream-bindings.mdx) at [Mag-stream sa maraming ground station](../guides/multiple-ground-stations.mdx).
+Para sa mas detalyadong impormasyon, kasama ang maraming drone sa iisang ground station: [Stream bindings](./connect-gcs.mdx) at [Mag-stream sa maraming ground station](../guides/multiple-ground-stations.mdx).
 
 ## Ang auth key {#the-auth-key}
 

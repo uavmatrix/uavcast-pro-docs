@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Koble til en bakkestasjon
 
-En bakkestasjon (GCS) er laptopen eller PC-en der piloten kjører QGroundControl, Mission Planner eller lignende. For å motta en drones video og telemetri gjennom Fleet Manager, må bakkestasjonen koble seg til organisasjonens private VPN. Deretter bestemmer du hvilke droner som skal strømme til den, med [strømbindinger](./network/stream-bindings.mdx).
+En bakkestasjon (GCS) er laptopen eller PC-en der piloten kjører QGroundControl, Mission Planner eller lignende. For å motta en drones video og telemetri gjennom Fleet Manager, må bakkestasjonen koble seg til organisasjonens private VPN. Deretter bestemmer du hvilke droner som skal strømme til den, med [strømbindinger](./connect-gcs.mdx).
 
 Dette tar ca. fem minutter per bakkestasjon.
 
 ## Før du begynner {#before-you-begin}
 
 - **Rollen eier eller administrator.** Observatører kan se siden **Nettverk**, men ikke autentiseringsnøkkelen eller tilkoblingskommandoen, og de kan ikke aktivere VPN eller konfigurere enheter. De ser *Be en eier eller administrator i denne organisasjonen om å koble en ny enhet til VPN-et.*
-- **VPN aktivert** for organisasjonen. Hvis **Nettverk** viser **Aktiver VPN-nettverk**, velger du den først. Se [Nettverk og VPN](./network/index.mdx).
+- **VPN aktivert** for organisasjonen. Hvis **Nettverk** viser **Aktiver VPN-nettverk**, velger du den først. Se [Nettverk og VPN](./connect-gcs.mdx).
 - **Administratorrettigheter på bakkestasjonen**, for å installere Tailscale og kjøre én kommando.
 - Minst én drone [paret](./pair-uav.mdx) og koblet til VPN-et.
 
@@ -76,7 +76,7 @@ Velg **Gi nytt navn** i enhetens handlingsmeny (knappen **⋯**), og gi den et n
 
 </Steps>
 
-Mer om dette, også flere droner på én bakkestasjon: [Strømbindinger](./network/stream-bindings.mdx) og [Strøm til flere bakkestasjoner](../guides/multiple-ground-stations.mdx).
+Mer om dette, også flere droner på én bakkestasjon: [Strømbindinger](./connect-gcs.mdx) og [Strøm til flere bakkestasjoner](../guides/multiple-ground-stations.mdx).
 
 ## Autentiseringsnøkkelen {#the-auth-key}
 

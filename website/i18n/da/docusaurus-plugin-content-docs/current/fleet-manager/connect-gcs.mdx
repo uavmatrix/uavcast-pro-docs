@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Forbind en jordstation
 
-En jordstation (GCS) er den laptop eller pc, hvor en pilot kører QGroundControl, Mission Planner eller lignende. For at modtage en drones video og telemetri gennem Fleet Manager skal jordstationen være med i din organisations private VPN. Derefter bestemmer du, hvilke droner der streamer til den, med [stream-bindinger](./network/stream-bindings.mdx).
+En jordstation (GCS) er den laptop eller pc, hvor en pilot kører QGroundControl, Mission Planner eller lignende. For at modtage en drones video og telemetri gennem Fleet Manager skal jordstationen være med i din organisations private VPN. Derefter bestemmer du, hvilke droner der streamer til den, med [stream-bindinger](./connect-gcs.mdx).
 
 Det tager cirka fem minutter pr. jordstation.
 
 ## Inden du går i gang {#before-you-begin}
 
 - **Rollen Ejer eller Admin.** Læsere kan se siden **Netværk**, men ikke godkendelsesnøglen eller forbindelseskommandoen, og de kan ikke aktivere VPN eller konfigurere enheder. De ser teksten *Bed en ejer eller administrator i denne organisation om at forbinde en ny enhed til VPN’en.*
-- **VPN aktiveret** for organisationen. Hvis **Netværk** viser **Aktivér VPN-netværk**, så vælg det først. Se [Netværk og VPN](./network/index.mdx).
+- **VPN aktiveret** for organisationen. Hvis **Netværk** viser **Aktivér VPN-netværk**, så vælg det først. Se [Netværk og VPN](./connect-gcs.mdx).
 - **Admin-rettigheder på computeren** til jordstationen, så du kan installere Tailscale og køre én kommando.
 - Mindst én drone, der er [parret](./pair-uav.mdx) og tilsluttet VPN’en.
 
@@ -76,7 +76,7 @@ Brug **Omdøb** i enhedens handlingsmenu (knappen **⋯**) til at give den et na
 
 </Steps>
 
-Mere detaljer, herunder mange droner på én jordstation: [Stream-bindinger](./network/stream-bindings.mdx) og [Stream til flere jordstationer](../guides/multiple-ground-stations.mdx).
+Mere detaljer, herunder mange droner på én jordstation: [Stream-bindinger](./connect-gcs.mdx) og [Stream til flere jordstationer](../guides/multiple-ground-stations.mdx).
 
 ## Godkendelsesnøglen {#the-auth-key}
 

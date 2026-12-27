@@ -34,7 +34,7 @@ Despite the label **Destination IP or Host**, UAVcast-Pro only accepts an IPv4 a
 | Where the ground station is | Use |
 |---|---|
 | Same Wi-Fi or Ethernet network as the drone | The ground station's LAN address, for example `192.168.1.20`. |
-| Anywhere, over 4G/LTE | The ground station's **VPN** address (ZeroTier, Tailscale or Fleet Manager). See [VPN](../connectivity/vpn.mdx). |
+| Anywhere, over 4G/LTE | The ground station's **VPN** address (your own ZeroTier or Tailscale network). See [VPN](../connectivity/vpn.mdx). |
 | Several computers | One destination per computer. |
 
 ## Destination settings
@@ -86,9 +86,9 @@ Add one destination per computer. If two ground stations run on the **same** com
 
 Use **Read Only** for observers, payload operators or a second screen: they see everything but can't command the vehicle.
 
-## Destinations from Fleet Manager
+## Approve a direct link from Fleet Manager
 
-When the drone is paired with Fleet Manager and you create a stream binding there, Fleet Manager adds the destination for you. These cards show a cloud icon (*Managed by Fleet Manager*). Change them in Fleet Manager rather than here. See [Pair with Fleet Manager](../fleet-pairing.mdx).
+When the drone is paired with Fleet Manager, you can let a MavCraft ground station reach it over the drone's direct link. A waiting request appears on this page under **Direct link**: select **Allow** and confirm the 6-digit code to approve it. See [Connect a ground station to Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Check that data is flowing
 

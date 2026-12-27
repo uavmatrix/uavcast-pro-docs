@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Antžeminės stoties prijungimas
 
-Antžeminė stotis (GCS) – tai nešiojamasis ar stacionarus kompiuteris, kuriame veikia QGroundControl, Mission Planner ar panaši programa. Kad per Fleet Manager gautumėte drono vaizdą ir telemetriją, antžeminė stotis prisijungia prie jūsų organizacijos privataus VPN. Vėliau [srautų priskyrimais](./network/stream-bindings.mdx) nusprendžiate, kurie dronai siųs į ją srautus.
+Antžeminė stotis (GCS) – tai nešiojamasis ar stacionarus kompiuteris, kuriame veikia QGroundControl, Mission Planner ar panaši programa. Kad per Fleet Manager gautumėte drono vaizdą ir telemetriją, antžeminė stotis prisijungia prie jūsų organizacijos privataus VPN. Vėliau [srautų priskyrimais](./connect-gcs.mdx) nusprendžiate, kurie dronai siųs į ją srautus.
 
 Kiekvienai antžeminei stočiai tai užtrunka apie penkias minutes.
 
 ## Prieš pradedant {#before-you-begin}
 
 - **Savininko arba administratoriaus vaidmuo.** Stebėtojai mato puslapį **Tinklas**, bet ne autentifikavimo raktą ir ne prisijungimo komandą, negali įjungti VPN ar konfigūruoti įrenginių. Jie mato *Paprašykite šios organizacijos savininko arba administratoriaus prijungti naują įrenginį prie VPN.*
-- **VPN įjungtas** organizacijai. Jei **Tinklas** rodo **Įjungti VPN tinklą**, pirmiausia jį pasirinkite. Žr. [Tinklas ir VPN](./network/index.mdx).
+- **VPN įjungtas** organizacijai. Jei **Tinklas** rodo **Įjungti VPN tinklą**, pirmiausia jį pasirinkite. Žr. [Tinklas ir VPN](./connect-gcs.mdx).
 - **Administratoriaus teisės antžeminės stoties** kompiuteryje, kad įdiegtumėte Tailscale ir paleistumėte vieną komandą.
 - Bent vienas dronas, [susietas](./pair-uav.mdx) ir prijungtas prie VPN.
 
@@ -76,7 +76,7 @@ Kompiuteris dabar turi **GCS** ženklelį ir pasirodo sąraše **Antžeminė sto
 
 </Steps>
 
-Daugiau informacijos, įskaitant kelis dronus vienoje antžeminėje stotyje: [Srautų priskyrimai](./network/stream-bindings.mdx) ir [Srauto siuntimas į kelias antžemines stotis](../guides/multiple-ground-stations.mdx).
+Daugiau informacijos, įskaitant kelis dronus vienoje antžeminėje stotyje: [Srautų priskyrimai](./connect-gcs.mdx) ir [Srauto siuntimas į kelias antžemines stotis](../guides/multiple-ground-stations.mdx).
 
 ## Autentifikavimo raktas {#the-auth-key}
 

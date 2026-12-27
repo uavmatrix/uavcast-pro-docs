@@ -111,20 +111,19 @@ You now have telemetry and video on your local network. The dashboard's **Ground
 
 ## 6. Fly over 4G/LTE
 
-Over a cellular network the drone has no address your laptop can reach, so both join the same VPN. The Fleet Manager VPN is included with your license.
+Over a cellular network the drone has no address your laptop can reach, so the drone and the laptop join the same VPN — your own Tailscale or ZeroTier network.
 
 <Steps>
 
 1. Plug in the modem. On **Modem**, set **Modem type** to **HiLink** or **Traditional (PPP)**. Leave **Access Point Name** empty: UAVcast-Pro finds the APN. See [Cellular modem](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Sign in to [Fleet Manager](https://fleet-manager.uavmatrix.com), open **Network** and select **Enable VPN Network** if it isn't on yet.
-3. Pair the drone: in UAVcast-Pro, **Management → Fleet Management → Connect to Fleet Manager**, then enter the code in Fleet Manager under **Fleet → Connect a drone**. Keep **Enable VPN for this UAV** ticked.
-4. Put the laptop on the VPN: install Tailscale and run the **GCS Connection Command** from Fleet Manager's **Network** page, then mark the laptop as a **Ground Control Station (GCS)**.
-5. In **Network → Stream Bindings**, add a binding from the drone to the laptop. Fleet Manager sends the destination to the drone, and the **Ports** column shows which ports to listen on.
-6. On **Networks**, select **Modem Priority (Outdoor Mode)** so traffic goes over the modem when Wi-Fi drops.
+2. In UAVcast-Pro, turn on the **VPN** and log the drone in to your Tailscale or ZeroTier network. See [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Put the laptop on the same VPN, and note its VPN address.
+4. On **Ground Control Stations**, add a destination with the laptop's VPN address and the telemetry and video ports.
+5. On **Networks**, select **Modem Priority (Outdoor Mode)** so traffic goes over the modem when Wi-Fi drops.
 
 </Steps>
 
-Full walkthrough: [Fly beyond visual range over 4G](../guides/bvlos-4g.mdx). Already run your own Tailscale or ZeroTier network? Join the drone and the laptop to it instead and use the laptop's VPN IP as the destination: see [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Full walkthrough: [Fly beyond visual range over 4G](../guides/bvlos-4g.mdx).
 
 :::danger Set a GCS failsafe before flying over LTE
 Cellular links drop. Make sure the flight controller has a GCS failsafe configured (`FS_GCS_ENABLE` on ArduPilot, `NAV_DLL_ACT` on PX4). The top bar shows **GCS Failsafe Enabled** or **GCS Failsafe Disabled**.

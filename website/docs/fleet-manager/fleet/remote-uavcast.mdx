@@ -1,18 +1,13 @@
 ---
 title: Open a drone's UAVcast-Pro web interface remotely
 sidebar_label: Open UAVcast-Pro remotely
-description: Reach a drone's UAVcast-Pro settings from anywhere through Fleet Manager, either via the built-in proxy without VPN or directly over your organization's VPN.
+description: Reach a drone's UAVcast-Pro settings from anywhere through Fleet Manager's built-in proxy, with no VPN and no port forwarding.
 sidebar_position: 4
 ---
 
 # Open UAVcast-Pro remotely
 
-You can change a drone's UAVcast-Pro settings (camera, modem, ground stations and so on) without being on the same network as the drone. On the [UAV page](./uav-details.mdx), the **UAVcast Application** card has two buttons:
-
-| Button | How it connects | Use it for |
-|---|---|---|
-| **Open via Proxy** | Through Fleet Manager's encrypted connection to the drone. Works for any online drone, no VPN needed. | Configuration changes and basic management. |
-| **Open via VPN** | Opens `http://<drone VPN address>` directly. Shown only when the drone is on your organization's VPN, and your computer must be on that VPN too. | Everything, including the live flight map and telemetry. |
+You can change a drone's UAVcast-Pro settings (camera, modem, ground stations and so on) without being on the same network as the drone. On the [UAV page](./uav-details.mdx), the **UAVcast Application** card has an **Open via Proxy** button, which reaches the drone through Fleet Manager's encrypted connection — any online drone, no VPN needed. Use it for configuration changes and basic management.
 
 The proxy is for Owners and Admins. Fleet Manager refuses it for Viewers with **Access denied. Only administrators can access UAVcast remotely.**
 
@@ -39,7 +34,3 @@ Each request has 30 seconds to complete. On a slow link, large pages can time ou
 :::warning Be careful with network settings through the proxy
 The proxy runs over the drone's own internet connection. If you change the modem, network priority or VPN settings and the drone loses internet, the proxy goes with it, and you'll need local access to fix it.
 :::
-
-## Open via VPN
-
-Join your computer to the organization's VPN the same way as a ground station (see [Connect a ground station](../connect-gcs.mdx)). Then **Open via VPN** opens the drone's interface directly, with all live features. It is the better choice for anything beyond changing a setting.

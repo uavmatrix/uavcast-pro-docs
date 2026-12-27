@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Podłącz stację naziemną {/* #connect-a-ground-station */}
 
-Stacja naziemna (GCS) to laptop lub komputer, na którym pilot uruchamia QGroundControl, Mission Planner lub podobne oprogramowanie. Aby odbierać wideo i telemetrię drona przez Fleet Manager, stacja naziemna dołącza do prywatnej sieci VPN twojej organizacji. Potem decydujesz, które drony mają strumieniować do niej, za pomocą [powiązań strumieni](./network/stream-bindings.mdx).
+Stacja naziemna (GCS) to laptop lub komputer, na którym pilot uruchamia QGroundControl, Mission Planner lub podobne oprogramowanie. Aby odbierać wideo i telemetrię drona przez Fleet Manager, stacja naziemna dołącza do prywatnej sieci VPN twojej organizacji. Potem decydujesz, które drony mają strumieniować do niej, za pomocą [powiązań strumieni](./connect-gcs.mdx).
 
 Zajmuje to około pięciu minut na jedną stację naziemną.
 
 ## Zanim zaczniesz {/* #before-you-begin */}
 
 - **Rola Owner lub Admin.** Viewer widzi stronę **Network**, ale nie widzi klucza autoryzacyjnego ani polecenia połączenia i nie może włączać VPN ani konfigurować urządzeń. Zobaczy komunikat *Ask an Owner or Admin of this organization to connect a new device to the VPN.*
-- **VPN włączony** dla organizacji. Jeśli **Network** pokazuje **Enable VPN Network**, najpierw wybierz tę opcję. Zobacz [Sieć i VPN](./network/index.mdx).
+- **VPN włączony** dla organizacji. Jeśli **Network** pokazuje **Enable VPN Network**, najpierw wybierz tę opcję. Zobacz [Sieć i VPN](./connect-gcs.mdx).
 - **Uprawnienia administratora na komputerze stacji naziemnej**, aby zainstalować Tailscale i uruchomić jedno polecenie.
 - Co najmniej jeden dron [sparowany](./pair-uav.mdx) i dołączony do VPN.
 
@@ -76,7 +76,7 @@ Użyj **Rename** w menu akcji urządzenia (przycisk **⋯**), aby nadać nazwę 
 
 </Steps>
 
-Więcej szczegółów, w tym o wielu dronach na jednej stacji naziemnej: [Powiązania strumieni](./network/stream-bindings.mdx) i [Strumieniowanie do wielu stacji naziemnych](../guides/multiple-ground-stations.mdx).
+Więcej szczegółów, w tym o wielu dronach na jednej stacji naziemnej: [Powiązania strumieni](./connect-gcs.mdx) i [Strumieniowanie do wielu stacji naziemnych](../guides/multiple-ground-stations.mdx).
 
 ## Klucz autoryzacyjny {/* #the-auth-key */}
 

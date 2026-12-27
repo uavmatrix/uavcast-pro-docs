@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # 連接地面站 {/* #connect-a-ground-station */}
 
-地面站（GCS）是飛行員執行 QGroundControl、Mission Planner 或類似軟體的筆電或電腦。若要透過 Fleet Manager 接收無人機的視訊與遙測，地面站必須加入組織的私有 VPN。之後，您可以透過[串流綁定](./network/stream-bindings.mdx)決定哪些無人機要串流到該地面站。
+地面站（GCS）是飛行員執行 QGroundControl、Mission Planner 或類似軟體的筆電或電腦。若要透過 Fleet Manager 接收無人機的視訊與遙測，地面站必須加入組織的私有 VPN。之後，您可以透過[串流綁定](./connect-gcs.mdx)決定哪些無人機要串流到該地面站。
 
 每台地面站大約需要五分鐘。
 
 ## 開始之前 {/* #before-you-begin */}
 
 - **Owner 或 Admin 角色。** Viewer 可以查看 **Network** 頁面，但無法看到驗證金鑰或連線指令，也無法啟用 VPN 或設定裝置。他們會看到 *Ask an Owner or Admin of this organization to connect a new device to the VPN.*
-- **已為組織啟用 VPN。** 若 **Network** 顯示 **Enable VPN Network**，請先選擇它。請參閱[網路與 VPN](./network/index.mdx)。
+- **已為組織啟用 VPN。** 若 **Network** 顯示 **Enable VPN Network**，請先選擇它。請參閱[網路與 VPN](./connect-gcs.mdx)。
 - **地面站電腦上的管理員權限**，用於安裝 Tailscale 並執行一條指令。
 - 至少有一架無人機已[配對](./pair-uav.mdx)並加入 VPN。
 
@@ -76,7 +76,7 @@ sidebar_position: 4
 
 </Steps>
 
-更多細節，包括在單一地面站上接收多架無人機：請參閱[串流綁定](./network/stream-bindings.mdx)與[串流到多個地面站](../guides/multiple-ground-stations.mdx)。
+更多細節，包括在單一地面站上接收多架無人機：請參閱[串流綁定](./connect-gcs.mdx)與[串流到多個地面站](../guides/multiple-ground-stations.mdx)。
 
 ## 驗證金鑰 {/* #the-auth-key */}
 

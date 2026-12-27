@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # 连接地面控制站 {/* #connect-a-ground-station */}
 
-地面控制站（GCS）是飞手运行 QGroundControl、Mission Planner 或类似软件的笔记本电脑或台式机。要通过 Fleet Manager 接收无人机的视频和遥测数据，地面控制站需要加入组织的私有 VPN。之后，您可以通过[流绑定](./network/stream-bindings.mdx)决定哪些无人机向它传输数据。
+地面控制站（GCS）是飞手运行 QGroundControl、Mission Planner 或类似软件的笔记本电脑或台式机。要通过 Fleet Manager 接收无人机的视频和遥测数据，地面控制站需要加入组织的私有 VPN。之后，您可以通过[流绑定](./connect-gcs.mdx)决定哪些无人机向它传输数据。
 
 每台地面控制站大约需要五分钟即可完成设置。
 
 ## 开始之前 {/* #before-you-begin */}
 
 - **Owner 或 Admin 角色。** Viewer 可以查看 **Network** 页面，但无法查看认证密钥或连接命令，也无法启用 VPN 或配置设备。他们会看到 *Ask an Owner or Admin of this organization to connect a new device to the VPN.*
-- **已为组织启用 VPN。** 如果 **Network** 显示 **Enable VPN Network**，请先选择它。参见 [Network 与 VPN](./network/index.mdx)。
+- **已为组织启用 VPN。** 如果 **Network** 显示 **Enable VPN Network**，请先选择它。参见 [Network 与 VPN](./connect-gcs.mdx)。
 - **地面控制站计算机的管理员权限**，用于安装 Tailscale 并运行一条命令。
 - 至少有一架无人机已[配对](./pair-uav.mdx)并加入 VPN。
 
@@ -76,7 +76,7 @@ sidebar_position: 4
 
 </Steps>
 
-更多详细信息（包括一台地面站接收多架无人机）请参见[流绑定](./network/stream-bindings.mdx)和[将流传输到多台地面站](../guides/multiple-ground-stations.mdx)。
+更多详细信息（包括一台地面站接收多架无人机）请参见[流绑定](./connect-gcs.mdx)和[将流传输到多台地面站](../guides/multiple-ground-stations.mdx)。
 
 ## 认证密钥 {/* #the-auth-key */}
 

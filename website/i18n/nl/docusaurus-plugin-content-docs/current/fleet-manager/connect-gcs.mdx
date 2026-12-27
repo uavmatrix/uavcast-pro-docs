@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Een grondstation verbinden {/* #connect-a-ground-station */}
 
-Een grondstation (GCS) is de laptop of pc waarop een piloot QGroundControl, Mission Planner of een vergelijkbare app gebruikt. Om video en telemetrie van een drone via Fleet Manager te ontvangen, sluit het grondstation aan op de privé-VPN van uw organisatie. Daarna bepaalt u met [streamkoppelingen](./network/stream-bindings.mdx) welke drones naar het grondstation streamen.
+Een grondstation (GCS) is de laptop of pc waarop een piloot QGroundControl, Mission Planner of een vergelijkbare app gebruikt. Om video en telemetrie van een drone via Fleet Manager te ontvangen, sluit het grondstation aan op de privé-VPN van uw organisatie. Daarna bepaalt u met [streamkoppelingen](./connect-gcs.mdx) welke drones naar het grondstation streamen.
 
 Dit duurt ongeveer vijf minuten per grondstation.
 
 ## Voordat u begint {/* #before-you-begin */}
 
 - **Rol Owner of Admin.** Viewers kunnen de pagina **Network** zien, maar niet de authenticatiesleutel of het verbindingscommando, en ze kunnen de VPN niet inschakelen of apparaten configureren. Zij zien de melding *Ask an Owner or Admin of this organization to connect a new device to the VPN.*
-- **VPN ingeschakeld** voor de organisatie. Als **Network** **Enable VPN Network** toont, selecteert u dat eerst. Zie [Netwerk en VPN](./network/index.mdx).
+- **VPN ingeschakeld** voor de organisatie. Als **Network** **Enable VPN Network** toont, selecteert u dat eerst. Zie [Netwerk en VPN](./connect-gcs.mdx).
 - **Beheerdersrechten op de computer van het grondstation**, om Tailscale te installeren en één opdracht uit te voeren.
 - Ten minste één drone die [is gekoppeld](./pair-uav.mdx) en aan de VPN is toegevoegd.
 
@@ -76,7 +76,7 @@ Gebruik **Rename** in het actiemenu van het apparaat (de knop **⋯**) om het ee
 
 </Steps>
 
-Meer details, inclusief meerdere drones op één grondstation: [Streamkoppelingen](./network/stream-bindings.mdx) en [Streamen naar meerdere grondstations](../guides/multiple-ground-stations.mdx).
+Meer details, inclusief meerdere drones op één grondstation: [Streamkoppelingen](./connect-gcs.mdx) en [Streamen naar meerdere grondstations](../guides/multiple-ground-stations.mdx).
 
 ## De authenticatiesleutel {/* #the-auth-key */}
 

@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Připojení pozemní stanice
 
-Pozemní stanice (GCS) je notebook nebo počítač, na kterém pilot spouští QGroundControl, Mission Planner nebo podobný program. Aby přes aplikaci Fleet Manager přijímala video a telemetrii dronu, připojí se k soukromé VPN vaší organizace. Potom rozhodnete, které drony na ni budou streamovat, pomocí [přiřazení streamů](./network/stream-bindings.mdx).
+Pozemní stanice (GCS) je notebook nebo počítač, na kterém pilot spouští QGroundControl, Mission Planner nebo podobný program. Aby přes aplikaci Fleet Manager přijímala video a telemetrii dronu, připojí se k soukromé VPN vaší organizace. Potom rozhodnete, které drony na ni budou streamovat, pomocí [přiřazení streamů](./connect-gcs.mdx).
 
 Připojení jedné pozemní stanice zabere asi pět minut.
 
 ## Než začnete {#before-you-begin}
 
 - **Role Vlastník nebo Správce.** Pozorovatelé vidí stránku **Síť**, ale ověřovací klíč ani příkaz pro připojení neuvidí a nemohou zapnout VPN ani nastavovat zařízení. Zobrazí se jim *Požádejte vlastníka nebo správce této organizace, aby k VPN připojil nové zařízení.*
-- **Zapnutá VPN** pro organizaci. Pokud stránka **Síť** zobrazuje **Zapnout síť VPN**, nejdřív ji vyberte. Viz [Síť a VPN](./network/index.mdx).
+- **Zapnutá VPN** pro organizaci. Pokud stránka **Síť** zobrazuje **Zapnout síť VPN**, nejdřív ji vyberte. Viz [Síť a VPN](./connect-gcs.mdx).
 - **Administrátorská oprávnění** na počítači pozemní stanice, abyste mohli nainstalovat Tailscale a spustit jeden příkaz.
 - Alespoň jeden dron [spárovaný](./pair-uav.mdx) a připojený k VPN.
 
@@ -76,7 +76,7 @@ V nabídce akcí zařízení (tlačítko **⋯**) použijte **Přejmenovat** a d
 
 </Steps>
 
-Více podrobností, včetně více dronů na jedné pozemní stanici: [Přiřazení streamů](./network/stream-bindings.mdx) a [Stream na více pozemních stanic](../guides/multiple-ground-stations.mdx).
+Více podrobností, včetně více dronů na jedné pozemní stanici: [Přiřazení streamů](./connect-gcs.mdx) a [Stream na více pozemních stanic](../guides/multiple-ground-stations.mdx).
 
 ## Ověřovací klíč {#the-auth-key}
 

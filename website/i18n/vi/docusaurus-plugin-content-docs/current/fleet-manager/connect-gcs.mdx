@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Kết nối trạm mặt đất
 
-Trạm mặt đất (GCS) là laptop hoặc PC mà phi công dùng để chạy QGroundControl, Mission Planner hoặc phần mềm tương tự. Để nhận video và telemetry của drone qua Fleet Manager, trạm mặt đất tham gia VPN riêng của tổ chức bạn. Sau đó, bạn quyết định drone nào sẽ truyền luồng về trạm bằng [liên kết luồng](./network/stream-bindings.mdx).
+Trạm mặt đất (GCS) là laptop hoặc PC mà phi công dùng để chạy QGroundControl, Mission Planner hoặc phần mềm tương tự. Để nhận video và telemetry của drone qua Fleet Manager, trạm mặt đất tham gia VPN riêng của tổ chức bạn. Sau đó, bạn quyết định drone nào sẽ truyền luồng về trạm bằng [liên kết luồng](./connect-gcs.mdx).
 
 Mỗi trạm mặt đất mất khoảng năm phút để thiết lập.
 
 ## Trước khi bắt đầu {#before-you-begin}
 
 - **Vai trò Chủ sở hữu hoặc Quản trị viên.** Người xem chỉ thấy trang **Mạng** chứ không thấy khóa xác thực hay lệnh kết nối, và không thể bật VPN hoặc cấu hình thiết bị. Họ sẽ thấy dòng *Nhờ Chủ sở hữu hoặc Quản trị viên của tổ chức này kết nối thiết bị mới vào VPN.*
-- **Đã bật VPN** cho tổ chức. Nếu **Mạng** hiển thị **Bật mạng VPN**, hãy chọn nó trước. Xem [Mạng và VPN](./network/index.mdx).
+- **Đã bật VPN** cho tổ chức. Nếu **Mạng** hiển thị **Bật mạng VPN**, hãy chọn nó trước. Xem [Mạng và VPN](./connect-gcs.mdx).
 - **Quyền quản trị trên máy trạm mặt đất**, để cài Tailscale và chạy một lệnh.
 - Ít nhất một drone đã [ghép nối](./pair-uav.mdx) và tham gia VPN.
 
@@ -76,7 +76,7 @@ Dùng **Đổi tên** trong menu thao tác của thiết bị (nút **⋯**) đ�
 
 </Steps>
 
-Chi tiết hơn, gồm cả nhiều drone trên một trạm mặt đất: [Liên kết luồng](./network/stream-bindings.mdx) và [Truyền luồng tới nhiều trạm mặt đất](../guides/multiple-ground-stations.mdx).
+Chi tiết hơn, gồm cả nhiều drone trên một trạm mặt đất: [Liên kết luồng](./connect-gcs.mdx) và [Truyền luồng tới nhiều trạm mặt đất](../guides/multiple-ground-stations.mdx).
 
 ## Khóa xác thực {#the-auth-key}
 

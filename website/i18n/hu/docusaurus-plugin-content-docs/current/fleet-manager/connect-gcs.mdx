@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Földi állomás csatlakoztatása
 
-A földi állomás (GCS) az a laptop vagy számítógép, amelyen a pilóta a QGroundControlt, a Mission Plannert vagy hasonló szoftvert futtatja. Ahhoz, hogy a drón videóját és telemetriáját a Fleet Manageren keresztül fogadja, a földi állomás csatlakozik a szervezet privát VPN-jéhez. Ezután az [adatfolyam-hozzárendelésekkel](./network/stream-bindings.mdx) döntheti el, mely drónok küldjenek adatfolyamot neki.
+A földi állomás (GCS) az a laptop vagy számítógép, amelyen a pilóta a QGroundControlt, a Mission Plannert vagy hasonló szoftvert futtatja. Ahhoz, hogy a drón videóját és telemetriáját a Fleet Manageren keresztül fogadja, a földi állomás csatlakozik a szervezet privát VPN-jéhez. Ezután az [adatfolyam-hozzárendelésekkel](./connect-gcs.mdx) döntheti el, mely drónok küldjenek adatfolyamot neki.
 
 Egy földi állomás csatlakoztatása körülbelül öt percet vesz igénybe.
 
 ## Mielőtt elkezdi {#before-you-begin}
 
 - **Tulajdonos vagy admin szerepkör.** A Megfigyelők látják a **Hálózat** oldalt, de nem látják a hitelesítési kulcsot és a csatlakozási parancsot, nem engedélyezhetnek VPN-t, és nem állíthatnak be eszközöket. Számukra ez jelenik meg: *Kérje meg a szervezet egyik tulajdonosát vagy adminisztrátorát, hogy csatlakoztasson új eszközt a VPN-hez.*
-- **A VPN engedélyezve van** a szervezetnél. Ha a **Hálózat** oldalon a **VPN-hálózat engedélyezése** gomb látszik, előbb ezt válassza ki. Lásd: [Hálózat és VPN](./network/index.mdx).
+- **A VPN engedélyezve van** a szervezetnél. Ha a **Hálózat** oldalon a **VPN-hálózat engedélyezése** gomb látszik, előbb ezt válassza ki. Lásd: [Hálózat és VPN](./connect-gcs.mdx).
 - **Rendszergazdai jogosultság a földi állomás** számítógépén, a Tailscale telepítéséhez és egy parancs futtatásához.
 - Legalább egy drón [párosítva](./pair-uav.mdx), és csatlakoztatva a VPN-hez.
 
@@ -76,7 +76,7 @@ Az eszköz műveletmenüjében (a **⋯** gomb) használja az **Átnevezés** le
 
 </Steps>
 
-Részletek, többek között arról, hogyan fogadjon több drónt egy földi állomáson: [Adatfolyam-hozzárendelések](./network/stream-bindings.mdx) és [Adatfolyam több földi állomásra](../guides/multiple-ground-stations.mdx).
+Részletek, többek között arról, hogyan fogadjon több drónt egy földi állomáson: [Adatfolyam-hozzárendelések](./connect-gcs.mdx) és [Adatfolyam több földi állomásra](../guides/multiple-ground-stations.mdx).
 
 ## A hitelesítési kulcs {#the-auth-key}
 

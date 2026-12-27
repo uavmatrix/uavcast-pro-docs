@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Anslut en markstation
 
-En markstation (GCS) är datorn eller laptopen där piloten kör QGroundControl, Mission Planner eller liknande. För att ta emot en drönares video och telemetri via Fleet Manager ansluter markstationen till organisationens privata VPN. Sedan väljer du vilka drönare som ska strömma till den med [strömbindningar](./network/stream-bindings.mdx).
+En markstation (GCS) är datorn eller laptopen där piloten kör QGroundControl, Mission Planner eller liknande. För att ta emot en drönares video och telemetri via Fleet Manager ansluter markstationen till organisationens privata VPN. Sedan väljer du vilka drönare som ska strömma till den med [strömbindningar](./connect-gcs.mdx).
 
 Det tar cirka fem minuter per markstation.
 
 ## Innan du börjar {#before-you-begin}
 
 - **Roll som Ägare eller Admin.** Betraktare kan se sidan **Nätverk** men inte autentiseringsnyckeln eller anslutningskommandot, och de kan inte aktivera VPN eller konfigurera enheter. De ser *Be en Ägare eller Admin i den här organisationen att ansluta en ny enhet till VPN:et.*
-- **VPN aktiverat** för organisationen. Om **Nätverk** visar **Aktivera VPN-nätverk** väljer du den först. Se [Nätverk och VPN](./network/index.mdx).
+- **VPN aktiverat** för organisationen. Om **Nätverk** visar **Aktivera VPN-nätverk** väljer du den först. Se [Nätverk och VPN](./connect-gcs.mdx).
 - **Administratörsrättigheter** på markstationens dator, för att installera Tailscale och köra ett kommando.
 - Minst en drönare [parkopplad](./pair-uav.mdx) och ansluten till VPN:et.
 
@@ -76,7 +76,7 @@ Använd **Byt namn** i enhetens åtgärdsmeny (knappen **⋯**) för att ge den 
 
 </Steps>
 
-Mer information, inklusive många drönare på en markstation: [Strömbindningar](./network/stream-bindings.mdx) och [Strömma till flera markstationer](../guides/multiple-ground-stations.mdx).
+Mer information, inklusive många drönare på en markstation: [Strömbindningar](./connect-gcs.mdx) och [Strömma till flera markstationer](../guides/multiple-ground-stations.mdx).
 
 ## Autentiseringsnyckeln {#the-auth-key}
 

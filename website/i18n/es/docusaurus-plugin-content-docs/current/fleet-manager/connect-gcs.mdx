@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Conectar una estación de control en tierra {/* #connect-a-ground-station */}
 
-Una estación de control en tierra (GCS) es el portátil o PC desde el que un piloto ejecuta QGroundControl, Mission Planner o software similar. Para recibir el video y la telemetría de un dron a través de Fleet Manager, la estación de control en tierra se une a la VPN privada de tu organización. Después, decides qué drones transmiten hacia ella mediante [vinculaciones de stream](./network/stream-bindings.mdx).
+Una estación de control en tierra (GCS) es el portátil o PC desde el que un piloto ejecuta QGroundControl, Mission Planner o software similar. Para recibir el video y la telemetría de un dron a través de Fleet Manager, la estación de control en tierra se une a la VPN privada de tu organización. Después, decides qué drones transmiten hacia ella mediante [vinculaciones de stream](./connect-gcs.mdx).
 
 Esto toma unos cinco minutos por cada estación de control en tierra.
 
 ## Antes de empezar {/* #before-you-begin */}
 
 - **Rol de Owner o Admin.** Los Viewers pueden ver la página **Network**, pero no la clave de autenticación ni el comando de conexión, y no pueden habilitar la VPN ni configurar dispositivos. Verán *Ask an Owner or Admin of this organization to connect a new device to the VPN.*
-- **VPN habilitada** para la organización. Si **Network** muestra **Enable VPN Network**, selecciónalo primero. Consulta [Network y VPN](./network/index.mdx).
+- **VPN habilitada** para la organización. Si **Network** muestra **Enable VPN Network**, selecciónalo primero. Consulta [Network y VPN](./connect-gcs.mdx).
 - **Derechos de administrador en la computadora de la estación de control en tierra**, para instalar Tailscale y ejecutar un comando.
 - Al menos un dron [emparejado](./pair-uav.mdx) y unido a la VPN.
 
@@ -76,7 +76,7 @@ Usa **Rename** en el menú de acciones del dispositivo (el botón **⋯**) para 
 
 </Steps>
 
-Más detalle, incluido el uso de muchos drones en una misma estación de control en tierra: [Vinculaciones de stream](./network/stream-bindings.mdx) y [Transmitir a varias estaciones de control en tierra](../guides/multiple-ground-stations.mdx).
+Más detalle, incluido el uso de muchos drones en una misma estación de control en tierra: [Vinculaciones de stream](./connect-gcs.mdx) y [Transmitir a varias estaciones de control en tierra](../guides/multiple-ground-stations.mdx).
 
 ## La clave de autenticación {/* #the-auth-key */}
 

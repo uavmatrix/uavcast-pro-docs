@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Pripojenie pozemnej stanice
 
-Pozemná stanica (GCS) je notebook alebo počítač, na ktorom pilot používa QGroundControl, Mission Planner alebo podobný program. Aby cez Fleet Manager prijímal video a telemetriu dronu, pripojí sa k súkromnej VPN vašej organizácie. Potom rozhodnete, ktoré drony budú streamovať do nej, pomocou [priradení streamov](./network/stream-bindings.mdx).
+Pozemná stanica (GCS) je notebook alebo počítač, na ktorom pilot používa QGroundControl, Mission Planner alebo podobný program. Aby cez Fleet Manager prijímal video a telemetriu dronu, pripojí sa k súkromnej VPN vašej organizácie. Potom rozhodnete, ktoré drony budú streamovať do nej, pomocou [priradení streamov](./connect-gcs.mdx).
 
 Pripojenie jednej pozemnej stanice trvá asi päť minút.
 
 ## Skôr než začnete {#before-you-begin}
 
 - **Rola Vlastník alebo Správca.** Pozorovatelia vidia stránku **Sieť**, ale nevidia autentifikačný kľúč ani príkaz na pripojenie a nemôžu zapnúť VPN ani nastavovať zariadenia. Uvidia text *Požiadajte vlastníka alebo správcu tejto organizácie, aby pripojil nové zariadenie k VPN.*
-- **Zapnutá VPN** pre organizáciu. Ak stránka **Sieť** zobrazuje **Zapnúť sieť VPN**, najprv ju vyberte. Pozri [Sieť a VPN](./network/index.mdx).
+- **Zapnutá VPN** pre organizáciu. Ak stránka **Sieť** zobrazuje **Zapnúť sieť VPN**, najprv ju vyberte. Pozri [Sieť a VPN](./connect-gcs.mdx).
 - **Správcovské práva na počítači pozemnej stanice**, aby ste mohli nainštalovať Tailscale a spustiť jeden príkaz.
 - Aspoň jeden dron [spárovaný](./pair-uav.mdx) a pripojený k VPN.
 
@@ -76,7 +76,7 @@ Vyberte **Premenovať** v ponuke akcií zariadenia (tlačidlo **⋯**) a dajte m
 
 </Steps>
 
-Viac podrobností, vrátane viacerých dronov na jednej pozemnej stanici: [Priradenia streamov](./network/stream-bindings.mdx) a [Streamovanie na viac pozemných staníc](../guides/multiple-ground-stations.mdx).
+Viac podrobností, vrátane viacerých dronov na jednej pozemnej stanici: [Priradenia streamov](./connect-gcs.mdx) a [Streamovanie na viac pozemných staníc](../guides/multiple-ground-stations.mdx).
 
 ## Autentifikačný kľúč {#the-auth-key}
 

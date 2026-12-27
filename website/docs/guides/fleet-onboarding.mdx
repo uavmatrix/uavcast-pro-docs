@@ -1,13 +1,13 @@
 ---
 title: "Onboard a fleet of drones with Fleet Manager"
 sidebar_label: Onboard a fleet
-description: "Plan licenses, then name, pair and connect 20+ UAVcast-Pro drones to UAVmatrix Fleet Manager, with team roles, the organization VPN and stream bindings."
+description: "Plan licenses, then name, pair and connect 20+ UAVcast-Pro drones to UAVmatrix Fleet Manager, with team roles and ground stations."
 sidebar_position: 9
 ---
 
 # Onboard a fleet of drones with Fleet Manager
 
-This guide walks through bringing a fleet of, say, 20 drones into [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) in one go: licenses, naming, pairing, the organization VPN, and wiring ground stations to drones. It assumes each drone already runs UAVcast-Pro with its flight controller connected and internet access.
+This guide walks through bringing a fleet of, say, 20 drones into [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) in one go: licenses, naming, pairing, and connecting ground stations. It assumes each drone already runs UAVcast-Pro with its flight controller connected and internet access.
 
 ## 1. Plan the licenses
 
@@ -44,8 +44,7 @@ Repeat for every drone. With two browser windows side by side (the drone's UAVca
 2. In Fleet Manager, go to **Fleet → Connect a drone**.
 3. **Select Organization**, then **Enter Pairing Code**.
 4. **Confirm Device**: check the name, hostname, architecture and UAVcast version, so you pair the drone you think you are pairing.
-5. **VPN Connection**: tick **Enable VPN for this UAV** if ground stations should reach the drone over the organization's VPN. If the drone already uses Tailscale, **Replace existing VPN with Fleet Manager network** moves it to the organization's network.
-6. **Complete Pairing**. In UAVcast-Pro, **Fleet Connection** changes to **Connected**.
+5. **Complete Pairing**. In UAVcast-Pro, **Fleet Connection** changes to **Connected**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Open **Fleet**. Every drone should be listed as online. On **Fleet Map**, each d
 
 ## 6. Connect the ground stations
 
-<Steps>
+Fleet Manager itself shows every drone on the live map with telemetry and control, with no VPN and nothing to set up. To fly a drone from ground control software on an operator's computer:
 
-1. Go to **Network** and press **Enable VPN Network** if the organization's VPN is not on yet.
-2. Press **Connect a Device**, choose **Ground Control Station (GCS)** and copy the **GCS Connection Command**. Run it in a terminal **on the ground station laptop**, with Tailscale installed. Do not paste it into UAVcast-Pro.
-3. The laptop appears under **Ground Stations** once it is connected.
-4. Under **Stream Bindings**, press **Add Stream Binding** and link each drone to the ground station that should receive it. The drone must be online, because Fleet Manager pushes the destination to it.
-5. Each binding gets its own block of ports on that ground station: the first drone uses the defaults, 5600 (video) and 14550 (telemetry), and each further drone gets the next free block. Set up the ground station software with the ports shown on each binding.
+- **MavCraft:** copy the drone's **Connect ID** from **Connect GCS** in Fleet Manager and paste it into MavCraft. The operator approves the connection on the drone, in UAVcast-Pro under **Ground Control Stations → Direct link**. No VPN, no port forwarding.
+- **QGroundControl or Mission Planner:** set up the drone's own Tailscale or ZeroTier VPN in UAVcast-Pro, put the laptop on the same network, and add it as a destination on the drone's **Ground Control Stations** page with its own ports.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Fleet Manager Network page with stream bindings linking several drones to one ground station with auto-assigned ports" caption="Network → Stream Bindings: each binding shows its ground station and its video and telemetry ports." />
-
-Details: [Connect a ground station](../fleet-manager/connect-gcs.mdx) and [Stream bindings](../fleet-manager/network/stream-bindings.mdx).
-
-:::note Dual stream and audio
-Each binding gets its own block of ports on the ground station, with room for the drone's second camera and audio after its video port, so several drones can share one ground station.
-:::
+Details: [Connect a ground station](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Day-to-day
 

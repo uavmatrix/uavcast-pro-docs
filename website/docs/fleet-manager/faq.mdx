@@ -35,21 +35,21 @@ From the drone. In UAVcast-Pro, open **Fleet Management → Connect to Fleet Man
 
 Yes. The drone connects outward to Fleet Manager on TCP 8883, so it works behind carrier NAT without a public IP. The carrier must not block port 8883.
 
-### Do I need the VPN?
+### Do I need a VPN?
 
-Only to send video and telemetry from drones to ground stations through Fleet Manager. The map, telemetry, commands, missions, terminal and remote access to UAVcast-Pro all work without it. See [Network and VPN](./network/index.mdx).
+No. Fleet Manager no longer runs its own VPN. It shows, maps and controls drones over their encrypted connection, with nothing to set up. To fly from MavCraft, connect over the drone's direct link, which needs no VPN. Only QGroundControl and Mission Planner need a network to the drone, and for that you use the drone's own Tailscale or ZeroTier VPN. See [Connect a ground station](./connect-gcs.mdx).
 
 ### Can one ground station receive several drones?
 
-Yes. Each [stream binding](./network/stream-bindings.mdx) gets its own block of ports on that ground station, with room for a second camera and audio. The first drone uses 5600 / 14550.
+Yes. In MavCraft, connect each drone by its Connect ID. For QGroundControl or Mission Planner over your own VPN, add a destination in UAVcast-Pro for each drone, each with its own ports. See [Stream to multiple ground stations](../guides/multiple-ground-stations.mdx).
 
-### Can I keep using my own ZeroTier or Tailscale network?
+### Can I use my own ZeroTier or Tailscale network?
 
-Yes, if you don't need Fleet Manager's stream bindings. You can decline VPN when pairing. If you accept, a drone already on a Tailscale network is moved to your organization's network. A drone on ZeroTier keeps its ZeroTier network and joins the organization's network alongside it; ZeroTier is only left when you unpair the drone.
+Yes. Set up Tailscale or ZeroTier in UAVcast-Pro, and Fleet Manager leaves it alone. Pairing no longer has a VPN step, and Fleet Manager no longer runs its own VPN, so your own network is how QGroundControl or Mission Planner reach the drone.
 
 ### Does it work with ArduPilot and PX4?
 
-Fleet Manager works with any MAVLink flight controller that UAVcast-Pro talks to, ArduPilot or PX4: live map, telemetry, status, the terminal and stream bindings are the same. The flight-mode controls use ArduPilot's modes for Copter, Plane, Rover and Sub, and the mission command list follows ArduPilot naming, so on PX4 change modes and plan missions from your ground station.
+Fleet Manager works with any MAVLink flight controller that UAVcast-Pro talks to, ArduPilot or PX4: live map, telemetry, status and the terminal are the same. The flight-mode controls use ArduPilot's modes for Copter, Plane, Rover and Sub, and the mission command list follows ArduPilot naming, so on PX4 change modes and plan missions from your ground station.
 
 ### Can I fly a drone from Fleet Manager alone?
 

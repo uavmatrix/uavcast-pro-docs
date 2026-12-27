@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Bodenstation verbinden
 
-Eine Bodenstation (GCS) ist der Laptop oder PC, auf dem der Pilot QGroundControl, Mission Planner oder eine ähnliche Software ausführt. Damit Sie Video und Telemetrie einer Drohne über Fleet Manager empfangen, tritt die Bodenstation dem privaten VPN Ihrer Organisation bei. Danach legen Sie mit [Stream-Bindungen](./network/stream-bindings.mdx) fest, welche Drohnen an sie streamen.
+Eine Bodenstation (GCS) ist der Laptop oder PC, auf dem der Pilot QGroundControl, Mission Planner oder eine ähnliche Software ausführt. Damit Sie Video und Telemetrie einer Drohne über Fleet Manager empfangen, tritt die Bodenstation dem privaten VPN Ihrer Organisation bei. Danach legen Sie mit [Stream-Bindungen](./connect-gcs.mdx) fest, welche Drohnen an sie streamen.
 
 Das dauert etwa fünf Minuten pro Bodenstation.
 
 ## Bevor Sie beginnen {#before-you-begin}
 
 - **Rolle Eigentümer oder Admin.** Betrachter sehen die Seite **Netzwerk**, aber nicht den Auth-Schlüssel oder den Verbindungsbefehl, und können das VPN nicht aktivieren oder Geräte konfigurieren. Sie sehen den Hinweis *Bitten Sie einen Eigentümer oder Admin dieser Organisation, ein neues Gerät mit dem VPN zu verbinden.*
-- **VPN aktiviert** für die Organisation. Wenn **Netzwerk** den Eintrag **VPN-Netzwerk aktivieren** zeigt, wählen Sie ihn zuerst aus. Siehe [Netzwerk und VPN](./network/index.mdx).
+- **VPN aktiviert** für die Organisation. Wenn **Netzwerk** den Eintrag **VPN-Netzwerk aktivieren** zeigt, wählen Sie ihn zuerst aus. Siehe [Netzwerk und VPN](./connect-gcs.mdx).
 - **Admin-Rechte auf dem Rechner der Bodenstation**, um Tailscale zu installieren und einen Befehl auszuführen.
 - Mindestens eine Drohne [gekoppelt](./pair-uav.mdx) und mit dem VPN verbunden.
 
@@ -76,7 +76,7 @@ Nutzen Sie **Umbenennen** im Aktionsmenü des Geräts (die Schaltfläche **⋯**
 
 </Steps>
 
-Mehr dazu, auch mit vielen Drohnen an einer Bodenstation: [Stream-Bindungen](./network/stream-bindings.mdx) und [Stream an mehrere Bodenstationen](../guides/multiple-ground-stations.mdx).
+Mehr dazu, auch mit vielen Drohnen an einer Bodenstation: [Stream-Bindungen](./connect-gcs.mdx) und [Stream an mehrere Bodenstationen](../guides/multiple-ground-stations.mdx).
 
 ## Der Auth-Schlüssel {#the-auth-key}
 

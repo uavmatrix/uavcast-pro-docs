@@ -50,7 +50,7 @@ UAVcast-Pro sends MAVLink over UDP to the address and port you set. The ground s
 
 ## Check 3: Use the VPN address over cellular {/* #check-3 */}
 
-Over 4G the drone can't reach a local address like `192.168.1.20`. Put your computer's VPN address (Fleet Manager VPN, Tailscale or ZeroTier) in **Destination IP or Host**.
+Over 4G the drone can't reach a local address like `192.168.1.20`. Put your computer's VPN address (your own Tailscale or ZeroTier network) in **Destination IP or Host**.
 
 From the computer, ping the drone's VPN address. If the ping fails, the VPN is the problem: see [VPN connected but can't reach the drone](./vpn-cant-reach-drone.mdx).
 

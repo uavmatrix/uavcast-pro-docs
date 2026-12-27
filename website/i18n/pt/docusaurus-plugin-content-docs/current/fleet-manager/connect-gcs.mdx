@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Conectar uma estação de controle terrestre {/* #connect-a-ground-station */}
 
-Uma estação de controle terrestre (GCS) é o notebook ou PC onde o piloto executa o QGroundControl, o Mission Planner ou um software semelhante. Para receber o vídeo e a telemetria de um drone pelo Fleet Manager, a estação de controle terrestre entra na rede privada virtual da sua organização. Depois disso, você decide quais drones transmitem para ela, usando as [vinculações de fluxo](./network/stream-bindings.mdx).
+Uma estação de controle terrestre (GCS) é o notebook ou PC onde o piloto executa o QGroundControl, o Mission Planner ou um software semelhante. Para receber o vídeo e a telemetria de um drone pelo Fleet Manager, a estação de controle terrestre entra na rede privada virtual da sua organização. Depois disso, você decide quais drones transmitem para ela, usando as [vinculações de fluxo](./connect-gcs.mdx).
 
 Isso leva cerca de cinco minutos por estação de controle terrestre.
 
 ## Antes de começar {/* #before-you-begin */}
 
 - **Função Owner ou Admin.** Viewers podem ver a página **Network**, mas não a chave de autenticação nem o comando de conexão, e não podem ativar a VPN nem configurar dispositivos. Eles veem *Ask an Owner or Admin of this organization to connect a new device to the VPN.*
-- **VPN ativada** para a organização. Se **Network** mostrar **Enable VPN Network**, selecione essa opção primeiro. Veja [Rede e VPN](./network/index.mdx).
+- **VPN ativada** para a organização. Se **Network** mostrar **Enable VPN Network**, selecione essa opção primeiro. Veja [Rede e VPN](./connect-gcs.mdx).
 - **Direitos de administrador no computador** da estação de controle terrestre, para instalar o Tailscale e executar um comando.
 - Pelo menos um drone [pareado](./pair-uav.mdx) e conectado à VPN.
 
@@ -76,7 +76,7 @@ Use **Rename** no menu de ações do dispositivo (o botão **⋯**) para dar um 
 
 </Steps>
 
-Para mais detalhes, incluindo vários drones em uma mesma estação de controle terrestre, veja [Vinculações de fluxo](./network/stream-bindings.mdx) e [Transmitir para várias estações de controle terrestre](../guides/multiple-ground-stations.mdx).
+Para mais detalhes, incluindo vários drones em uma mesma estação de controle terrestre, veja [Vinculações de fluxo](./connect-gcs.mdx) e [Transmitir para várias estações de controle terrestre](../guides/multiple-ground-stations.mdx).
 
 ## A chave de autenticação {/* #the-auth-key */}
 

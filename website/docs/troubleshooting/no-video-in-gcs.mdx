@@ -58,10 +58,10 @@ UAVcast-Pro only sends video to destinations where video is switched on. Telemet
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Video Port 5600 and the Enable Video switch turned on" caption="Ground Control Stations: a destination with Enable Video on and Video Port 5600." />
 
 :::warning Flying over 4G? Use the VPN IP
-Over a cellular link the drone can't reach your laptop's local address (like `192.168.1.20`). Use the address your laptop has on the VPN (Fleet Manager VPN, Tailscale or ZeroTier). On Windows, run `ipconfig` and look for the Tailscale or ZeroTier adapter.
+Over a cellular link the drone can't reach your laptop's local address (like `192.168.1.20`). Use the address your laptop has on the VPN (your own Tailscale or ZeroTier network). On Windows, run `ipconfig` and look for the Tailscale or ZeroTier adapter.
 :::
 
-Using Fleet Manager? Destinations are created for you when you add a stream binding, and each extra drone on the same ground station gets its own ports. Check the video port shown on the binding, not 5600. See [Stream bindings](../fleet-manager/network/stream-bindings.mdx).
+Flying a paired drone from a ground station? See [Connect a ground station to Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Check 3: Allow UDP 5600 through the firewall {/* #check-3 */}
 

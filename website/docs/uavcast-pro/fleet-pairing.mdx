@@ -24,7 +24,7 @@ Pairing connects a drone running UAVcast-Pro to your organization in [UAVmatrix 
 2. Select **Connect to Fleet Manager**. The drone asks Fleet Manager for a code and shows a **Pairing Code** with an **Expires in** countdown, then *Waiting for Manager to confirm pairing...*.
 3. In another tab, sign in at [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) and go to **Fleet → Connect a drone**.
 4. Enter the code from the drone and confirm the device details (hostname, architecture, UAVcast-Pro version) match the drone in front of you.
-5. Finish the steps in Fleet Manager (VPN choice and name).
+5. Finish the steps in Fleet Manager and confirm.
 6. Back on the drone, the page switches to **Fleet Connection** with status **Connected**.
 
 </Steps>
@@ -35,7 +35,7 @@ Pairing connects a drone running UAVcast-Pro to your organization in [UAVmatrix 
 If it runs out before you enter it, select **Connect to Fleet Manager** again for a new code.
 :::
 
-The Fleet Manager side, including organizations, VPN and what to do with the drone once it's in the fleet, is covered in [Add your first drone to Fleet Manager](../fleet-manager/pair-uav.mdx).
+The Fleet Manager side, including organizations and what to do with the drone once it's in the fleet, is covered in [Add your first drone to Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## After pairing
 
@@ -49,9 +49,9 @@ The **Fleet Connection** card shows:
 | **Manager URL** | The Fleet Manager instance the drone is paired with. |
 | **Last Connected** | When the drone last reached Fleet Manager. |
 
-What Fleet Manager gets from the drone: live telemetry (position, battery, GPS, flight state), UAVcast-Pro system status, and remote service control. Ground station destinations that Fleet Manager creates through stream bindings show up on [Ground Control Stations](./ground-stations/index.mdx) with a cloud icon.
+What Fleet Manager gets from the drone: live telemetry (position, battery, GPS, flight state), UAVcast-Pro system status, and remote service control. All of this travels over the drone's own encrypted connection to Fleet Manager, with no VPN.
 
-To join the drone to your organization's VPN later, use the **Fleet Manager** tab on [Virtual Private Network](./connectivity/vpn.mdx).
+To fly the paired drone from a ground station such as MavCraft, QGroundControl or Mission Planner, see [Connect a ground station to Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Unpair
 

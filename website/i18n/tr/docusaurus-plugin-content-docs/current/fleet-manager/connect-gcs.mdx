@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Yer kontrol istasyonunu bağlayın {/* #connect-a-ground-station */}
 
-Yer kontrol istasyonu (GCS), pilotun QGroundControl, Mission Planner veya benzeri bir yazılımı çalıştırdığı dizüstü bilgisayar veya PC'dir. Bir drone'un videosunu ve telemetrisini Fleet Manager üzerinden almak için yer kontrol istasyonu, kuruluşunuzun özel VPN'ine katılır. Bundan sonra hangi drone'ların ona yayın yapacağını [akış bağlamaları](./network/stream-bindings.mdx) ile siz belirlersiniz.
+Yer kontrol istasyonu (GCS), pilotun QGroundControl, Mission Planner veya benzeri bir yazılımı çalıştırdığı dizüstü bilgisayar veya PC'dir. Bir drone'un videosunu ve telemetrisini Fleet Manager üzerinden almak için yer kontrol istasyonu, kuruluşunuzun özel VPN'ine katılır. Bundan sonra hangi drone'ların ona yayın yapacağını [akış bağlamaları](./connect-gcs.mdx) ile siz belirlersiniz.
 
 Her yer kontrol istasyonu için bu işlem yaklaşık beş dakika sürer.
 
 ## Başlamadan önce {/* #before-you-begin */}
 
 - **Owner veya Admin rolü.** Viewer'lar **Network** sayfasını görebilir, ancak kimlik doğrulama anahtarını veya bağlantı komutunu göremez, VPN'i etkinleştiremez ve cihazları yapılandıramaz. Şu mesajı görürler: *Ask an Owner or Admin of this organization to connect a new device to the VPN.*
-- Kuruluş için **VPN etkin olmalı.** **Network** sayfası **Enable VPN Network** gösteriyorsa önce onu seçin. Bkz. [Ağ ve VPN](./network/index.mdx).
+- Kuruluş için **VPN etkin olmalı.** **Network** sayfası **Enable VPN Network** gösteriyorsa önce onu seçin. Bkz. [Ağ ve VPN](./connect-gcs.mdx).
 - Tailscale'i kurmak ve bir komut çalıştırmak için yer kontrol istasyonu bilgisayarında **Admin hakları**.
 - En az bir drone, [eşleştirilmiş](./pair-uav.mdx) ve VPN'e katılmış olmalı.
 
@@ -76,7 +76,7 @@ Cihazın işlem menüsündeki (**⋯** düğmesi) **Rename** seçeneğini kullan
 
 </Steps>
 
-Tek bir yer kontrol istasyonunda birden çok drone dahil daha fazla ayrıntı için bkz. [Akış bağlamaları](./network/stream-bindings.mdx) ve [Birden çok yer kontrol istasyonuna yayın](../guides/multiple-ground-stations.mdx).
+Tek bir yer kontrol istasyonunda birden çok drone dahil daha fazla ayrıntı için bkz. [Akış bağlamaları](./connect-gcs.mdx) ve [Birden çok yer kontrol istasyonuna yayın](../guides/multiple-ground-stations.mdx).
 
 ## Kimlik doğrulama anahtarı {/* #the-auth-key */}
 

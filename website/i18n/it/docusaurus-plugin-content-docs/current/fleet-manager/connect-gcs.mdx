@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Collega una stazione di controllo a terra {/* #connect-a-ground-station */}
 
-Una stazione di controllo a terra (GCS) è il laptop o il PC su cui il pilota usa QGroundControl, Mission Planner o software simili. Per ricevere video e telemetria di un drone tramite Fleet Manager, la stazione di controllo a terra entra nella VPN privata della tua organizzazione. Dopodiché decidi quali droni trasmettono verso di essa tramite le [associazioni dei flussi](./network/stream-bindings.mdx).
+Una stazione di controllo a terra (GCS) è il laptop o il PC su cui il pilota usa QGroundControl, Mission Planner o software simili. Per ricevere video e telemetria di un drone tramite Fleet Manager, la stazione di controllo a terra entra nella VPN privata della tua organizzazione. Dopodiché decidi quali droni trasmettono verso di essa tramite le [associazioni dei flussi](./connect-gcs.mdx).
 
 L'operazione richiede circa cinque minuti per ogni stazione di controllo a terra.
 
 ## Prima di iniziare {/* #before-you-begin */}
 
 - **Ruolo Owner o Admin.** I Viewer possono vedere la pagina **Network**, ma non la chiave di autenticazione né il comando di connessione, e non possono attivare la VPN né configurare i dispositivi. Vedono *Ask an Owner or Admin of this organization to connect a new device to the VPN.*
-- **VPN attiva** per l'organizzazione. Se **Network** mostra **Enable VPN Network**, selezionalo prima. Vedi [Rete e VPN](./network/index.mdx).
+- **VPN attiva** per l'organizzazione. Se **Network** mostra **Enable VPN Network**, selezionalo prima. Vedi [Rete e VPN](./connect-gcs.mdx).
 - **Diritti di amministratore sul computer** della stazione di controllo a terra, per installare Tailscale ed eseguire un comando.
 - Almeno un drone [accoppiato](./pair-uav.mdx) e collegato alla VPN.
 
@@ -76,7 +76,7 @@ Usa **Rename** nel menu azioni del dispositivo (il pulsante **⋯**) per dargli 
 
 </Steps>
 
-Maggiori dettagli, incluso come gestire più droni su una stessa stazione di controllo a terra: [Associazioni dei flussi](./network/stream-bindings.mdx) e [Trasmissione verso più stazioni di controllo a terra](../guides/multiple-ground-stations.mdx).
+Maggiori dettagli, incluso come gestire più droni su una stessa stazione di controllo a terra: [Associazioni dei flussi](./connect-gcs.mdx) e [Trasmissione verso più stazioni di controllo a terra](../guides/multiple-ground-stations.mdx).
 
 ## La chiave di autenticazione {/* #the-auth-key */}
 

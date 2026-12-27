@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Connecter une station sol
 
-Une station sol (GCS) est l’ordinateur portable ou le PC sur lequel un pilote lance QGroundControl, Mission Planner ou un logiciel similaire. Pour recevoir la vidéo et la télémétrie d’un drone via Fleet Manager, la station sol rejoint le VPN privé de votre organisation. Ensuite, vous choisissez les drones qui diffusent vers elle grâce aux [affectations de flux](./network/stream-bindings.mdx).
+Une station sol (GCS) est l’ordinateur portable ou le PC sur lequel un pilote lance QGroundControl, Mission Planner ou un logiciel similaire. Pour recevoir la vidéo et la télémétrie d’un drone via Fleet Manager, la station sol rejoint le VPN privé de votre organisation. Ensuite, vous choisissez les drones qui diffusent vers elle grâce aux [affectations de flux](./connect-gcs.mdx).
 
 Cela prend environ cinq minutes par station sol.
 
 ## Avant de commencer {#before-you-begin}
 
 - **Rôle de propriétaire ou d’administrateur.** Les observateurs voient la page **Réseau**, mais pas la clé d’authentification ni la commande de connexion, et ne peuvent ni activer le VPN ni configurer les appareils. Ils voient *Demandez à un propriétaire ou à un administrateur de cette organisation de connecter un nouvel appareil au VPN.*
-- **VPN activé** pour l’organisation. Si **Réseau** affiche **Activer le réseau VPN**, sélectionnez-le d’abord. Voir [Réseau et VPN](./network/index.mdx).
+- **VPN activé** pour l’organisation. Si **Réseau** affiche **Activer le réseau VPN**, sélectionnez-le d’abord. Voir [Réseau et VPN](./connect-gcs.mdx).
 - **Droits d’administrateur sur l’ordinateur de la station sol**, pour installer Tailscale et exécuter une commande.
 - Au moins un drone [appairé](./pair-uav.mdx) et rattaché au VPN.
 
@@ -76,7 +76,7 @@ Utilisez **Renommer** dans le menu d’actions de l’appareil (le bouton **⋯*
 
 </Steps>
 
-Plus de détails, y compris pour plusieurs drones sur une même station sol : [Affectations de flux](./network/stream-bindings.mdx) et [Diffuser vers plusieurs stations sol](../guides/multiple-ground-stations.mdx).
+Plus de détails, y compris pour plusieurs drones sur une même station sol : [Affectations de flux](./connect-gcs.mdx) et [Diffuser vers plusieurs stations sol](../guides/multiple-ground-stations.mdx).
 
 ## La clé d’authentification {#the-auth-key}
 

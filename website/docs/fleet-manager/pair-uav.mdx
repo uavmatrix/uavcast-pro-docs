@@ -77,7 +77,7 @@ A line ending in `succeeded!` means the port is open. Anything else points to a 
 
 ## Send video and telemetry to a ground station
 
-Pairing doesn't start any streams. To fly from QGroundControl or Mission Planner, [connect a ground station](./connect-gcs.mdx) to the VPN and add a [stream binding](./network/stream-bindings.mdx). Fleet Manager gives each binding its own block of ports (video, room for camera 2 and audio, and telemetry), so several drones can stream to one ground station at once. The first drone uses the defaults, 5600 and 14550; read the others from the binding's **Ports** column.
+Pairing doesn't start any streams, and Fleet Manager already shows the drone on the live map with telemetry and no extra setup. To fly it from separate ground control software on your own computer, see [Connect a ground station](./connect-gcs.mdx): MavCraft connects over the drone's direct link, and QGroundControl or Mission Planner over the drone's own VPN.
 
 ## If pairing fails
 
@@ -95,4 +95,4 @@ More causes and checks: [Pairing code invalid or expired](../troubleshooting/pai
 
 ## Pairing the same drone again
 
-Pairing a drone again into the **same** organization keeps its name, telemetry history and stream bindings and only renews its certificate. You need this after you select **Disconnect from Fleet** in UAVcast-Pro, or when Fleet Manager shows **Re-pair required**. See [Re-pair a drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Pairing a drone again into the **same** organization keeps its name and telemetry history and only renews its certificate. You need this after you select **Disconnect from Fleet** in UAVcast-Pro, or when Fleet Manager shows **Re-pair required**. See [Re-pair a drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

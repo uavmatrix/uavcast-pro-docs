@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager is the cloud dashboard that goes with it. Pair a drone r
 ```
 
 - **On the drone**: UAVcast-Pro owns the flight controller's serial port and forwards MAVLink to every ground station you add. The camera server encodes H.264 and sends RTP over UDP to the same ground stations. Nothing listens for incoming telemetry connections unless you add it.
-- **Between drone and ground**: on a local network the ground station's own IP is enough. Over 4G the drone has no public address, so you put both ends on a VPN. The [Fleet Manager VPN](../uavcast-pro/connectivity/vpn.mdx), included with every license, does this for you; UAVcast-Pro can also join your own Tailscale or ZeroTier network.
+- **Between drone and ground**: on a local network the ground station's own IP is enough. Over 4G the drone has no public address, so you put both ends on a [VPN](../uavcast-pro/connectivity/vpn.mdx) — your own Tailscale or ZeroTier network.
 - **In the cloud**: when paired, the drone keeps an outbound, certificate-authenticated MQTT connection to Fleet Manager. See [Pair a drone with Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## What you can do with it
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager is the cloud dashboard that goes with it. Pair a drone r
 | Video | Raspberry Pi CSI and USB cameras, two cameras with RC switching or dual stream, audio, custom GStreamer pipelines | [Camera & video](../uavcast-pro/camera/index.mdx) |
 | Recording | Records each flight's video and telemetry on the drone, with a flight review player | [Recordings](../uavcast-pro/camera/recordings.mdx) |
 | Flight map | Live map, cockpit HUD, arm/disarm, RTL and loiter, mission planner, MAVLink inspector, log analysis | [Flight map](../uavcast-pro/flight-map/index.mdx) |
-| Connectivity | 4G/LTE modems with automatic APN, the Fleet Manager VPN or your own Tailscale or ZeroTier network, dynamic DNS, Wi-Fi vs modem priority | [Connectivity](/uavcast-pro/connectivity/) |
+| Connectivity | 4G/LTE modems with automatic APN, your own Tailscale or ZeroTier VPN, dynamic DNS, Wi-Fi vs modem priority | [Connectivity](/uavcast-pro/connectivity/) |
 | RTK | NTRIP client that sends RTCM3 corrections to the flight controller | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Custom data | Bridge sensors and scripts into MAVLink and chart them | [Injectors](../uavcast-pro/flight-controller/injectors.mdx), [Data Streams](../uavcast-pro/data-streams.mdx) |
 

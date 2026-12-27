@@ -1,7 +1,7 @@
 ---
 title: Fleet Manager roles and permissions (Owner, Admin, Viewer)
 sidebar_label: Roles and permissions
-description: "The exact permission matrix for Fleet Manager's Owner, Admin and Viewer roles: pairing, flight commands, terminal, missions, VPN and team."
+description: "The exact permission matrix for Fleet Manager's Owner, Admin and Viewer roles: pairing, flight commands, terminal, missions and team."
 sidebar_position: 2
 ---
 
@@ -12,7 +12,7 @@ Fleet Manager has three roles, set per organization. A person can be an Admin in
 | Role | In short |
 |---|---|
 | **Owner** | Everything an Admin can do, plus deleting the organization and transferring ownership. Exactly one per organization: the person who created it, or whoever ownership was transferred to. |
-| **Admin** | Runs the fleet: pairs and removes drones, sends commands, opens the terminal, plans and uploads missions, manages the VPN and stream bindings, and manages the team. |
+| **Admin** | Runs the fleet: pairs and removes drones, sends commands, opens the terminal, plans and uploads missions, and manages the team. |
 | **Viewer** | Read-only. Sees the dashboard, fleet, live map, flight history, missions, network and team, but can't change or command anything. |
 
 New members are invited as Admin or Viewer. The Owner role only changes hands through [Transfer Ownership](./index.mdx#transfer-ownership).
@@ -42,13 +42,6 @@ The matrix comes from the permission rules Fleet Manager enforces on the server,
 | View saved missions | ✓ | ✓ | ✓ |
 | Create, edit and delete missions | ✓ | ✓ | – |
 | **Upload to Drone** | ✓ | ✓ | – |
-| **Network and VPN** | | | |
-| See the Network page, devices and stream bindings | ✓ | ✓ | ✓ |
-| See the VPN auth key and the **GCS Connection Command** | ✓ | ✓ | – |
-| Enable VPN, generate auth keys, **Push to Drone** | ✓ | ✓ | – |
-| Rename, change type of, or remove VPN devices | ✓ | ✓ | – |
-| Add, pause or remove stream bindings | ✓ | ✓ | – |
-| Delete the VPN network | ✓ | ✓ | – |
 | **Team** | | | |
 | See members and roles | ✓ | ✓ | ✓ |
 | Invite members (as Admin or Viewer) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ An Admin can invite new Admins, demote another Admin to Viewer and remove other 
 :::
 
 :::info What Viewers see
-Viewers get the same pages, without the controls. The UAV control panel shows a Viewer the live status and logs, but no flight mode, mission or arm buttons and no Terminal tab. On **Network**, Viewers don't see the VPN auth key: *Only Owners and Admins can see the VPN auth key.* Fleet Manager also checks every command on the server, so a Viewer can't send one by other means.
+Viewers get the same pages, without the controls. The UAV control panel shows a Viewer the live status and logs, but no flight mode, mission or arm buttons and no Terminal tab. Fleet Manager also checks every command on the server, so a Viewer can't send one by other means.
 :::
 
 ## Choosing roles for a business fleet

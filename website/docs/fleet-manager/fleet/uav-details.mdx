@@ -19,7 +19,7 @@ Live data, pushed to the browser as it arrives.
 
 <Screenshot id="fleet-manager/drone-detail" alt="UAV details Overview tab with UAVcast Application card and MAVLink / Flight Controller card" caption="Overview tab of an armed VTOL in AUTO: UAVcast Application card with CPU Temp, CPU, Memory and Disk, and the MAVLink / Flight Controller card with battery, GPS, altitude and heading." />
 
-**UAVcast Application** describes the companion computer: connection state (**Connected**, **Waiting for data...** or **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, **CPU**, **Memory** and **Disk** usage, the UAVcast-Pro services and their state, and the drone's network addresses (LAN and VPN). It also has the buttons to [open UAVcast-Pro remotely](./remote-uavcast.mdx): **Open via Proxy** and, when the drone is on the VPN, **Open via VPN**.
+**UAVcast Application** describes the companion computer: connection state (**Connected**, **Waiting for data...** or **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, **CPU**, **Memory** and **Disk** usage, the UAVcast-Pro services and their state, and the drone's network addresses (LAN and VPN). It also has the button to [open UAVcast-Pro remotely](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Flight Controller** shows what the flight controller reports: **ARMED** or **DISARMED**, **FAILSAFE** and **GCS FAILSAFE** flags, **Battery**, **GPS** (satellites and fix), **Altitude** and **Heading**.
 
@@ -27,9 +27,9 @@ Live data, pushed to the browser as it arrives.
 A Raspberry Pi that runs hot slows down, and video is the first thing to suffer. If **CPU Temp** climbs during a flight, see [Undervoltage and throttling](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Connected Ground Stations
+### Open in MavCraft
 
-Below the cards, **Connected Ground Stations** lists the ground stations that receive this drone's streams, with **Video** and **Telemetry** switches and **Pause** / **Resume**. **Add GCS** (Owners and Admins) binds another ground station to this drone. It creates the same stream binding as **Network → Stream Bindings**, with the next free ports on that ground station, and sends the new destination to the drone. See [Stream bindings](../network/stream-bindings.mdx).
+Below the cards, an **Open in MavCraft** card shows the drone's **Connect ID** for its direct link. Copy it to fly the drone from [MavCraft](../../mavcraft/index.mdx) with no VPN. For QGroundControl or Mission Planner, see [Connect a ground station](../connect-gcs.mdx).
 
 ## Terminal
 

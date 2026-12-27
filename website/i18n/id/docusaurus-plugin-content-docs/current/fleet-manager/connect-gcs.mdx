@@ -7,14 +7,14 @@ sidebar_position: 4
 
 # Hubungkan stasiun darat
 
-Stasiun darat (GCS) adalah laptop atau PC tempat pilot menjalankan QGroundControl, Mission Planner, atau perangkat lunak serupa. Agar bisa menerima video dan telemetri drone lewat Fleet Manager, stasiun darat bergabung ke VPN pribadi organisasi Anda. Setelah itu, Anda memutuskan drone mana yang di-stream ke stasiun darat tersebut lewat [binding stream](./network/stream-bindings.mdx).
+Stasiun darat (GCS) adalah laptop atau PC tempat pilot menjalankan QGroundControl, Mission Planner, atau perangkat lunak serupa. Agar bisa menerima video dan telemetri drone lewat Fleet Manager, stasiun darat bergabung ke VPN pribadi organisasi Anda. Setelah itu, Anda memutuskan drone mana yang di-stream ke stasiun darat tersebut lewat [binding stream](./connect-gcs.mdx).
 
 Proses ini memakan waktu sekitar lima menit untuk setiap stasiun darat.
 
 ## Sebelum memulai {#before-you-begin}
 
 - **Peran Pemilik atau Admin.** Pengamat dapat melihat halaman **Jaringan**, tetapi tidak dapat melihat kunci autentikasi atau perintah koneksi, dan tidak dapat mengaktifkan VPN atau mengonfigurasi perangkat. Mereka melihat *Minta Pemilik atau Admin organisasi ini untuk menghubungkan perangkat baru ke VPN.*
-- **VPN diaktifkan** untuk organisasi. Jika **Jaringan** menampilkan **Aktifkan jaringan VPN**, pilih tombol itu dulu. Lihat [Jaringan dan VPN](./network/index.mdx).
+- **VPN diaktifkan** untuk organisasi. Jika **Jaringan** menampilkan **Aktifkan jaringan VPN**, pilih tombol itu dulu. Lihat [Jaringan dan VPN](./connect-gcs.mdx).
 - **Hak admin di komputer stasiun darat** untuk memasang Tailscale dan menjalankan satu perintah.
 - Minimal satu drone sudah [dipasangkan](./pair-uav.mdx) dan bergabung ke VPN.
 
@@ -76,7 +76,7 @@ Gunakan **Ganti nama** di menu aksi perangkat (tombol **⋯**) untuk memberi nam
 
 </Steps>
 
-Penjelasan lebih lengkap, termasuk banyak drone di satu stasiun darat: [Binding stream](./network/stream-bindings.mdx) dan [Stream ke beberapa stasiun darat](../guides/multiple-ground-stations.mdx).
+Penjelasan lebih lengkap, termasuk banyak drone di satu stasiun darat: [Binding stream](./connect-gcs.mdx) dan [Stream ke beberapa stasiun darat](../guides/multiple-ground-stations.mdx).
 
 ## Kunci autentikasi {#the-auth-key}
 
