@@ -1,7 +1,7 @@
 ---
 title: Aggiungi il tuo primo drone a Fleet Manager
 sidebar_label: Aggiungi il tuo primo drone
-description: Accoppia un drone UAVcast-Pro alla tua organizzazione Fleet Manager con il codice di accoppiamento a 8 cifre, scegli l'accesso VPN e visualizzalo in tempo reale sulla mappa della flotta.
+description: Accoppia un drone UAVcast-Pro alla tua organizzazione Fleet Manager con il codice di accoppiamento a 8 cifre e visualizzalo in tempo reale sulla mappa della flotta.
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Lavori con due schede del browser: l'interfaccia web di UAVcast-Pro del drone e 
    <Screenshot id="fleet-manager/pair-device--code" alt="Procedura guidata Connect a drone sul passaggio Pairing Code con un codice a 8 cifre inserito" caption="Fleet → Connect a drone, passaggio Pairing Code, con la barra di avanzamento che mostra Organization completato." />
 
 5. **Conferma il dispositivo.**
-   Controlla i dettagli inviati da UAVcast-Pro: **Name**, **Hostname**, **OS**, **Architecture** e **UAVcast Version**. Assicurati che corrispondano al drone che hai davanti, poi seleziona **Complete Pairing**. Se la tua organizzazione ha la VPN attiva, il pulsante dice **Continue** e il passaggio successivo è la VPN.
+   Controlla i dettagli inviati da UAVcast-Pro: **Name**, **Hostname**, **OS**, **Architecture** e **UAVcast Version**. Assicurati che corrispondano al drone che hai davanti, poi seleziona **Complete Pairing**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Passaggio Confirm Device con nome, hostname, OS, architettura e versione di UAVcast" caption="Passaggio Confirm Device: verifica che nome, hostname, OS, architettura e UAVcast Version corrispondano al drone che hai davanti." />
 
-6. **Scegli l'accesso VPN (solo se la VPN è attiva).**
-   Il passaggio **VPN Connection** appare quando l'organizzazione ha la [VPN attiva](./network/index.mdx). Con la VPN attiva, le stazioni di terra della rete della tua organizzazione ricevono direttamente il video e la telemetria di questo drone, tramite 4G, Wi-Fi o satellite, senza port forwarding.
-
-   - **Enable VPN for this UAV** è selezionata per impostazione predefinita. UAVcast-Pro si unisce alla VPN della tua organizzazione subito dopo l'accoppiamento.
-   - Se il drone è già su una rete Tailscale, Fleet Manager mostra **Existing VPN Connection Detected** con il server e l'IP di quella rete. La casella cambia in **Replace existing VPN with Fleet Manager network** e non è selezionata. Selezionala solo se vuoi che il drone lasci la rete attuale.
-
-   Seleziona **Complete Pairing**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Passaggio VPN Connection con la casella Enable VPN for this UAV selezionata" caption="Passaggio VPN Connection, con i tre vantaggi elencati e Enable VPN for this UAV selezionata." />
-
-   :::warning Sostituire una VPN può interrompere la sessione SSH
-   Se sostituisci una connessione Tailscale esistente e la tua sessione SSH o del browser verso il drone passa da quella connessione, la sessione si interrompe. Connettiti al drone tramite la rete locale prima di continuare, oppure usa in seguito il suo nuovo indirizzo VPN.
-   :::
-
-7. **Assegna un nome al drone.**
+6. **Assegna un nome al drone.**
    Compare **Pairing Complete!** con un campo **UAV Name**. Digita un nome riconoscibile dal tuo team sulla mappa, come il numero di registrazione del velivolo oppure Survey-14, e seleziona **Save**. Il nome si sincronizza con UAVcast-Pro quando il drone è online. Seleziona **View UAV** per aprire la sua pagina.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Schermata Pairing Complete con il campo UAV Name e il pulsante View UAV" caption="Pairing Complete! con il campo UAV Name compilato con un numero di registrazione." />
 
 </Steps>
 
-Nel frattempo UAVcast-Pro, che controlla ogni 5 secondi, riceve il certificato del drone e le impostazioni di connessione (e la chiave VPN, se hai scelto la VPN). La sua pagina Fleet Management passa a **Connected**.
+Nel frattempo UAVcast-Pro, che controlla ogni 5 secondi, riceve il certificato del drone e le impostazioni di connessione. La sua pagina Fleet Management passa a **Connected**.
 
 ## Verifica la connessione {/* #check-the-connection */}
 

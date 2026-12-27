@@ -1,7 +1,7 @@
 ---
 title: "Lägg till din första drönare i Fleet Manager"
 sidebar_label: "Lägg till din första drönare"
-description: "Parkoppla en UAVcast-Pro-drönare med din Fleet Manager-organisation med den 8-siffriga parkopplingskoden, välj VPN-åtkomst och se den live på flottkartan."
+description: "Parkoppla en UAVcast-Pro-drönare med din Fleet Manager-organisation med den 8-siffriga parkopplingskoden och se den live på flottkartan."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Du arbetar i två webbläsarflikar: drönarens webbgränssnitt för UAVcast-Pro 
    <Screenshot id="fleet-manager/pair-device--code" alt="Guiden Parkoppla drönare på steget Parkopplingskod med en 8-siffrig kod inmatad" caption="Flotta → Parkoppla enhet, steget Parkopplingskod, med förloppsindikatorn som visar att Organisation är klart." />
 
 5. **Bekräfta enheten.**
-   Kontrollera uppgifterna som UAVcast-Pro skickade: **Namn**, **Värdnamn**, **OS**, **Arkitektur** och **UAVcast-version**. Se till att de stämmer med drönaren framför dig och välj sedan **Slutför parkoppling**. Om din organisation har VPN aktiverat står det **Fortsätt** på knappen och nästa steg är VPN.
+   Kontrollera uppgifterna som UAVcast-Pro skickade: **Namn**, **Värdnamn**, **OS**, **Arkitektur** och **UAVcast-version**. Se till att de stämmer med drönaren framför dig och välj sedan **Slutför parkoppling**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Steget Bekräfta enhet med namn, värdnamn, OS, arkitektur och UAVcast-version" caption="Steget Bekräfta enhet: kontrollera att namn, värdnamn, OS, arkitektur och UAVcast-version stämmer med drönaren framför dig." />
 
-6. **Välj VPN-åtkomst (endast om VPN är aktiverat).**
-   Steget **VPN-anslutning** visas när organisationen har [VPN aktiverat](./network/index.mdx). Med VPN på tar markstationer i organisationens nätverk emot den här drönarens video och telemetri direkt, över 4G, Wi-Fi eller satellit, utan portvidarebefordran.
-
-   - **Aktivera VPN för den här drönaren** är ikryssad som standard. UAVcast-Pro ansluter till organisationens VPN direkt efter parkopplingen.
-   - Om drönaren redan finns i ett Tailscale-nätverk visar Fleet Manager **Befintlig VPN-anslutning upptäckt** med det nätverkets server och IP. Rutan ändras till **Ersätt befintligt VPN med Fleet Managers nätverk** och är inte ikryssad. Kryssa i den bara om du vill att drönaren ska lämna sitt nuvarande nätverk.
-
-   Välj **Slutför parkoppling**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Steget VPN-anslutning med kryssrutan Aktivera VPN för den här drönaren ikryssad" caption="Steget VPN-anslutning, med de tre fördelarna listade och Aktivera VPN för den här drönaren ikryssad." />
-
-   :::warning Att ersätta ett VPN kan bryta din SSH-session
-   Om du ersätter en befintlig Tailscale-anslutning och din nuvarande SSH- eller webbläsarsession mot drönaren går över den, bryts sessionen. Anslut till drönaren via det lokala nätverket innan du fortsätter, eller använd dess nya VPN-adress efteråt.
-   :::
-
-7. **Ge drönaren ett namn.**
+6. **Ge drönaren ett namn.**
    **Parkopplingen är klar!** visas med ett fält **Drönarens namn**. Skriv ett namn som ditt team känner igen på kartan, till exempel drönarens registreringsnummer eller ”Survey-14”, och välj **Spara**. Namnet synkas till UAVcast-Pro när drönaren är online. Välj **Visa drönare** för att öppna dess sida.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Skärmen Parkopplingen är klar! med fältet Drönarens namn och knappen Visa drönare" caption="Parkopplingen är klar! med fältet Drönarens namn redigerat till ett registreringsnummer." />
 
 </Steps>
 
-Under tiden tar UAVcast-Pro, som kontrollerar var femte sekund, emot drönarens certifikat och anslutningsinställningar (och VPN-nyckeln om du valde VPN). Sidan Flotthantering växlar till **Ansluten**.
+Under tiden tar UAVcast-Pro, som kontrollerar var femte sekund, emot drönarens certifikat och anslutningsinställningar. Sidan Flotthantering växlar till **Ansluten**.
 
 ## Kontrollera anslutningen {#check-the-connection}
 

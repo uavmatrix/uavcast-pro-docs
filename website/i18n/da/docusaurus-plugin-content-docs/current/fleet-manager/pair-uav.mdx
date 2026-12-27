@@ -1,7 +1,7 @@
 ---
 title: "Tilføj din første drone til Fleet Manager"
 sidebar_label: "Tilføj din første drone"
-description: "Par en UAVcast-Pro-drone med din Fleet Manager-organisation ved hjælp af den 8-cifrede parringskode, vælg VPN-adgang og se dronen live på flådekortet."
+description: "Par en UAVcast-Pro-drone med din Fleet Manager-organisation ved hjælp af den 8-cifrede parringskode og se dronen live på flådekortet."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Du arbejder i to browserfaner: dronens webgrænseflade for UAVcast-Pro og Fleet 
    <Screenshot id="fleet-manager/pair-device--code" alt="Guiden Par UAV på trinnet Parringskode med en indtastet 8-cifret kode" caption="Flåde → Par enhed, trinnet Parringskode, med fremskridtslinjen der viser Organisation gennemført." />
 
 5. **Bekræft enheden.**
-   Kontrollér de oplysninger, UAVcast-Pro har sendt: **Navn**, **Værtsnavn**, **OS**, **Arkitektur** og **UAVcast-version**. Sørg for, at de passer til den drone, du har foran dig, og vælg derefter **Fuldfør parring**. Hvis organisationen har VPN aktiveret, står der **Fortsæt** på knappen, og næste trin er VPN.
+   Kontrollér de oplysninger, UAVcast-Pro har sendt: **Navn**, **Værtsnavn**, **OS**, **Arkitektur** og **UAVcast-version**. Sørg for, at de passer til den drone, du har foran dig, og vælg derefter **Fuldfør parring**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Trinnet Bekræft enhed med navn, værtsnavn, OS, arkitektur og UAVcast-version" caption="Trinnet Bekræft enhed: kontrollér, at navn, værtsnavn, OS, arkitektur og UAVcast-version passer til den drone, du har foran dig." />
 
-6. **Vælg VPN-adgang (kun hvis VPN er aktiveret).**
-   Trinnet **VPN-forbindelse** vises, når organisationen har [VPN aktiveret](./network/index.mdx). Med VPN slået til modtager jordstationer på dit organisationsnetværk denne drones video og telemetri direkte, over 4G, Wi-Fi eller satellit, uden portvideresendelse.
-
-   - **Aktivér VPN for denne UAV** er markeret som standard. UAVcast-Pro forbinder sig til din organisations VPN lige efter parringen.
-   - Hvis dronen allerede er på et Tailscale-netværk, viser Fleet Manager **Eksisterende VPN-forbindelse fundet** med netværkets server og IP. Feltet skifter til **Erstat eksisterende VPN med Fleet Manager-netværket** og er ikke markeret. Markér det kun, hvis du vil have dronen til at forlade sit nuværende netværk.
-
-   Vælg **Fuldfør parring**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Trinnet VPN-forbindelse med afkrydsningsfeltet Aktivér VPN for denne UAV markeret" caption="Trinnet VPN-forbindelse med de tre fordele listet, og Aktivér VPN for denne UAV markeret." />
-
-   :::warning Hvis du erstatter VPN’en, kan din SSH-session blive afbrudt
-   Hvis du erstatter en eksisterende Tailscale-forbindelse, og din nuværende SSH- eller browsersession til dronen kører over den, bliver sessionen afbrudt. Forbind til dronen over det lokale netværk, før du fortsætter, eller brug dens nye VPN-adresse bagefter.
-   :::
-
-7. **Giv dronen et navn.**
+6. **Giv dronen et navn.**
    **Parringen er fuldført!** vises med et felt til **UAV-navn**. Skriv et navn, dit team kan genkende på kortet, for eksempel flyets halenummer eller "Survey-14", og vælg **Gem**. Navnet synkroniseres til UAVcast-Pro, når dronen er online. Vælg **Vis UAV** for at åbne dens side.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Skærmen Parringen er fuldført! med feltet UAV-navn og knappen Vis UAV" caption="Parringen er fuldført! med feltet UAV-navn redigeret til et halenummer." />
 
 </Steps>
 
-Samtidig henter UAVcast-Pro, der spørger igen hvert 5. sekund, dronens certifikat og forbindelsesindstillinger (og VPN-nøglen, hvis du valgte VPN). Dens side for flådestyring skifter til **Forbundet**.
+Samtidig henter UAVcast-Pro, der spørger igen hvert 5. sekund, dronens certifikat og forbindelsesindstillinger. Dens side for flådestyring skifter til **Forbundet**.
 
 ## Tjek forbindelsen {#check-the-connection}
 

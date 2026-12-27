@@ -1,7 +1,7 @@
 ---
 title: Dodaj pierwszego drona do Fleet Manager
 sidebar_label: Dodaj pierwszego drona
-description: Sparuj drona z UAVcast-Pro z organizacją w Fleet Manager za pomocą 8-cyfrowego kodu parowania, wybierz dostęp do VPN i zobacz drona na żywo na mapie floty.
+description: Sparuj drona z UAVcast-Pro z organizacją w Fleet Manager za pomocą 8-cyfrowego kodu parowania i zobacz drona na żywo na mapie floty.
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Pracujesz w dwóch kartach przeglądarki: w interfejsie webowym UAVcast-Pro na d
    <Screenshot id="fleet-manager/pair-device--code" alt="Kreator Connect a drone na kroku Pairing Code z wpisanym 8-cyfrowym kodem" caption="Fleet → Connect a drone, krok Pairing Code, z paskiem postępu pokazującym ukończony krok Organization." />
 
 5. **Potwierdź urządzenie.**
-   Sprawdź dane, które wysłało UAVcast-Pro: **Name**, **Hostname**, **OS**, **Architecture** oraz **UAVcast Version**. Upewnij się, że odpowiadają dronowi, który masz przed sobą, a następnie wybierz **Complete Pairing**. Jeśli w organizacji włączony jest VPN, przycisk brzmi **Continue**, a kolejnym krokiem jest VPN.
+   Sprawdź dane, które wysłało UAVcast-Pro: **Name**, **Hostname**, **OS**, **Architecture** oraz **UAVcast Version**. Upewnij się, że odpowiadają dronowi, który masz przed sobą, a następnie wybierz **Complete Pairing**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Krok Confirm Device z nazwą, hostname, systemem operacyjnym, architekturą i wersją UAVcast" caption="Krok Confirm Device: sprawdź, czy name, hostname, OS, architecture i UAVcast Version odpowiadają dronowi przed tobą." />
 
-6. **Wybierz dostęp do VPN (tylko gdy VPN jest włączony).**
-   Krok **VPN Connection** pojawia się, gdy w organizacji [włączono VPN](./network/index.mdx). Przy włączonym VPN stacje naziemne w sieci twojej organizacji odbierają wideo i telemetrię tego drona bezpośrednio, przez 4G, Wi-Fi lub satelitę, bez przekierowywania portów.
-
-   - **Enable VPN for this UAV** jest domyślnie zaznaczone. UAVcast-Pro dołącza do VPN twojej organizacji zaraz po sparowaniu.
-   - Jeśli dron jest już w sieci Tailscale, Fleet Manager pokaże **Existing VPN Connection Detected** z serwerem i adresem IP tej sieci. Pole zmieni się na **Replace existing VPN with Fleet Manager network** i nie będzie zaznaczone. Zaznacz je tylko wtedy, gdy chcesz, aby dron opuścił dotychczasową sieć.
-
-   Wybierz **Complete Pairing**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Krok VPN Connection z zaznaczonym polem Enable VPN for this UAV" caption="Krok VPN Connection z trzema wymienionymi korzyściami i zaznaczonym polem Enable VPN for this UAV." />
-
-   :::warning Zamiana VPN może przerwać sesję SSH
-   Jeśli zamienisz istniejące połączenie Tailscale, a twoja bieżąca sesja SSH lub przeglądarkowa do drona działa przez nie, sesja zostanie przerwana. Połącz się z dronem przez sieć lokalną, zanim przejdziesz dalej, albo użyj jego nowego adresu VPN później.
-   :::
-
-7. **Nazwij drona.**
+6. **Nazwij drona.**
    Pojawi się komunikat **Pairing Complete!** z polem **UAV Name**. Wpisz nazwę, którą zespół rozpozna na mapie, na przykład numer rejestracyjny statku lub „Survey-14”, i wybierz **Save**. Nazwa zsynchronizuje się z UAVcast-Pro, gdy dron będzie online. Wybierz **View UAV**, aby otworzyć jego stronę.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Ekran Pairing Complete z polem UAV Name i przyciskiem View UAV" caption="Pairing Complete! z polem UAV Name zmienionym na numer rejestracyjny." />
 
 </Steps>
 
-W międzyczasie UAVcast-Pro, który sprawdza stan co 5 sekund, odbiera certyfikat drona i ustawienia połączenia (oraz klucz VPN, jeśli wybrałeś VPN). Jego strona Fleet Management przełącza się na **Connected**.
+W międzyczasie UAVcast-Pro, który sprawdza stan co 5 sekund, odbiera certyfikat drona i ustawienia połączenia. Jego strona Fleet Management przełącza się na **Connected**.
 
 ## Sprawdź połączenie {/* #check-the-connection */}
 

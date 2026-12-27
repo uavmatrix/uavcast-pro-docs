@@ -1,7 +1,7 @@
 ---
 title: Uw eerste drone toevoegen aan Fleet Manager
 sidebar_label: Uw eerste drone toevoegen
-description: Koppel een UAVcast-Pro-drone aan uw Fleet Manager-organisatie met de koppelcode van 8 cijfers, kies VPN-toegang en bekijk de drone live op de Fleet Map.
+description: Koppel een UAVcast-Pro-drone aan uw Fleet Manager-organisatie met de koppelcode van 8 cijfers en bekijk de drone live op de Fleet Map.
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ U werkt met twee browsertabbladen: de webinterface van UAVcast-Pro op de drone e
    <Screenshot id="fleet-manager/pair-device--code" alt="Wizard Connect a drone op de stap Pairing Code met een ingevoerde code van 8 cijfers" caption="Fleet → Connect a drone, stap Pairing Code, met de voortgangsbalk die Organization als voltooid toont." />
 
 5. **Bevestig het apparaat.**
-   Controleer de gegevens die UAVcast-Pro heeft verzonden: **Name**, **Hostname**, **OS**, **Architecture** en **UAVcast Version**. Controleer of ze overeenkomen met de drone voor u en selecteer daarna **Complete Pairing**. Heeft uw organisatie VPN ingeschakeld, dan staat er op de knop **Continue** en is de volgende stap VPN.
+   Controleer de gegevens die UAVcast-Pro heeft verzonden: **Name**, **Hostname**, **OS**, **Architecture** en **UAVcast Version**. Controleer of ze overeenkomen met de drone voor u en selecteer daarna **Complete Pairing**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Stap Confirm Device met naam, hostname, besturingssysteem, architectuur en UAVcast-versie" caption="Stap Confirm Device: controleer of de naam, hostname, OS, architectuur en UAVcast Version overeenkomen met de drone voor u." />
 
-6. **Kies VPN-toegang (alleen als VPN is ingeschakeld).**
-   De stap **VPN Connection** verschijnt wanneer de organisatie [VPN heeft ingeschakeld](./network/index.mdx). Met VPN ontvangen grondstations in het netwerk van uw organisatie video en telemetrie van deze drone rechtstreeks, via 4G, Wi-Fi of satelliet, zonder port forwarding.
-
-   - **Enable VPN for this UAV** is standaard aangevinkt. UAVcast-Pro neemt direct na het koppelen deel aan het VPN van uw organisatie.
-   - Staat de drone al op een Tailscale-netwerk, dan toont Fleet Manager **Existing VPN Connection Detected** met de server en het IP-adres van dat netwerk. Het vak verandert in **Replace existing VPN with Fleet Manager network** en is niet aangevinkt. Vink dit alleen aan als de drone het huidige netwerk moet verlaten.
-
-   Selecteer **Complete Pairing**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Stap VPN Connection met het selectievakje Enable VPN for this UAV aangevinkt" caption="Stap VPN Connection, met de drie vermelde voordelen en Enable VPN for this UAV aangevinkt." />
-
-   :::warning Een VPN vervangen kan uw SSH-sessie verbreken
-   Vervangt u een bestaande Tailscale-verbinding en loopt uw huidige SSH- of browsersessie naar de drone daarover, dan wordt die sessie verbroken. Verbind eerst via het lokale netwerk met de drone voordat u verdergaat, of gebruik daarna het nieuwe VPN-adres.
-   :::
-
-7. **Geef de drone een naam.**
+6. **Geef de drone een naam.**
    **Pairing Complete!** verschijnt met een veld **UAV Name**. Typ een naam die uw team op de kaart herkent, zoals het staartnummer van het airframe of "Survey-14", en selecteer **Save**. De naam wordt gesynchroniseerd naar UAVcast-Pro zodra de drone online is. Selecteer **View UAV** om de pagina ervan te openen.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Scherm Pairing Complete met het veld UAV Name en de knop View UAV" caption="Pairing Complete! met het veld UAV Name, bewerkt naar een staartnummer." />
 
 </Steps>
 
-Ondertussen ontvangt UAVcast-Pro, dat elke 5 seconden terugkijkt, het certificaat en de verbindingsinstellingen van de drone (en de VPN-sleutel, als u VPN hebt gekozen). De pagina Fleet Management van UAVcast-Pro wisselt naar **Connected**.
+Ondertussen ontvangt UAVcast-Pro, dat elke 5 seconden terugkijkt, het certificaat en de verbindingsinstellingen van de drone. De pagina Fleet Management van UAVcast-Pro wisselt naar **Connected**.
 
 ## De verbinding controleren {/* #check-the-connection */}
 

@@ -92,7 +92,21 @@ for (const shot of SHOTS) {
 			await ctx.route("**/api/tiles/openaip/**", (r) => r.fulfill({ contentType: "image/png", body: BLANK_PNG }));
 			const page = await ctx.newPage();
 			await page.goto(BASE + shot.path, { timeout: 120_000 });
-			await page.addStyleTag({ content: CLEAN_CSS + (shot.toasts ? "" : HIDE_TOASTS_CSS) + (shot.css ?? "") });
+			// `next dev` (turbopack) can force a full page reload right after load,
+			// once it finishes compiling the route on demand, which destroys the
+			// execution context under us. (networkidle never fires here: the
+			// authenticated page holds a websocket open.) Give the reload a moment,
+			// then add the style tag, tolerating one more reload if it still races.
+			await page.waitForTimeout(2500);
+			for (let s = 0; ; s++) {
+				try {
+					await page.addStyleTag({ content: CLEAN_CSS + (shot.toasts ? "" : HIDE_TOASTS_CSS) + (shot.css ?? "") });
+					break;
+				} catch (styleErr) {
+					if (s >= 3) throw styleErr;
+					await page.waitForTimeout(1500);
+				}
+			}
 			await settle(page, { tiles: shot.tiles, extraMs: 1200 });
 			await shot.action?.(page, theme);
 			if (shot.tiles) await waitTiles(page);

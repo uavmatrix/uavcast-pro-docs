@@ -1,7 +1,7 @@
 ---
 title: Add your first drone to Fleet Manager
 sidebar_label: Add your first drone
-description: Pair a UAVcast-Pro drone with your Fleet Manager organization using the 8-digit pairing code, choose VPN access and see it live on the fleet map.
+description: Pair a UAVcast-Pro drone with your Fleet Manager organization using the 8-digit pairing code and see it live on the fleet map.
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ You work in two browser tabs: the drone's UAVcast-Pro web interface, and Fleet M
    <Screenshot id="fleet-manager/pair-device--code" alt="Connect a drone wizard on the Pairing Code step with an 8-digit code entered" caption="Fleet → Connect a drone, Pairing Code step, with the progress bar showing Organization completed." />
 
 5. **Confirm the device.**
-   Check the details UAVcast-Pro sent: **Name**, **Hostname**, **OS**, **Architecture** and **UAVcast Version**. Make sure they match the drone in front of you, then select **Complete Pairing**. If your organization has VPN enabled, the button says **Continue** and the next step is VPN.
+   Check the details UAVcast-Pro sent: **Name**, **Hostname**, **OS**, **Architecture** and **UAVcast Version**. Make sure they match the drone in front of you, then select **Complete Pairing**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Confirm Device step listing name, hostname, OS, architecture and UAVcast version" caption="Confirm Device step: check that the name, hostname, OS, architecture and UAVcast Version match the drone in front of you." />
 
-6. **Choose VPN access (only if VPN is enabled).**
-   The **VPN Connection** step appears when the organization has [VPN enabled](./network/index.mdx). With VPN on, ground stations on your organization's network receive this drone's video and telemetry directly, over 4G, Wi-Fi or satellite, without port forwarding.
-
-   - **Enable VPN for this UAV** is ticked by default. UAVcast-Pro joins your organization's VPN right after pairing.
-   - If the drone is already on a Tailscale network, Fleet Manager shows **Existing VPN Connection Detected** with that network's server and IP. The box changes to **Replace existing VPN with Fleet Manager network** and is not ticked. Tick it only if you want the drone to leave its current network.
-
-   Select **Complete Pairing**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="VPN Connection step with the Enable VPN for this UAV checkbox ticked" caption="VPN Connection step, with the three benefits listed and Enable VPN for this UAV ticked." />
-
-   :::warning Replacing a VPN can drop your SSH session
-   If you replace an existing Tailscale connection and your current SSH or browser session to the drone runs over it, that session drops. Connect to the drone over the local network before you continue, or use its new VPN address afterwards.
-   :::
-
-7. **Name the drone.**
+6. **Name the drone.**
    **Pairing Complete!** appears with a **UAV Name** field. Type a name your team will recognize on the map, such as the airframe's tail number or "Survey-14", and select **Save**. The name syncs to UAVcast-Pro when the drone is online. Select **View UAV** to open its page.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Pairing Complete screen with UAV Name field and View UAV button" caption="Pairing Complete! with the UAV Name field edited to a tail number." />
 
 </Steps>
 
-Meanwhile UAVcast-Pro, which checks back every 5 seconds, receives the drone's certificate and connection settings (and the VPN key, if you chose VPN). Its Fleet Management page switches to **Connected**.
+Meanwhile UAVcast-Pro, which checks back every 5 seconds, receives the drone's certificate and connection settings. Its Fleet Management page switches to **Connected**.
 
 ## Check the connection
 

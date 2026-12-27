@@ -1,7 +1,7 @@
 ---
 title: "Tambah dron pertama anda ke Fleet Manager"
 sidebar_label: "Tambah dron pertama anda"
-description: "Pasangkan dron UAVcast-Pro dengan organisasi Fleet Manager menggunakan kod pemasangan 8 digit, pilih akses VPN dan lihat dron secara langsung pada peta armada."
+description: "Pasangkan dron UAVcast-Pro dengan organisasi Fleet Manager menggunakan kod pemasangan 8 digit dan lihat dron secara langsung pada peta armada."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Anda bekerja dalam dua tab pelayar: antara muka web UAVcast-Pro pada dron, dan F
    <Screenshot id="fleet-manager/pair-device--code" alt="Wizard Pasangkan UAV pada langkah Kod pemasangan dengan kod 8 digit dimasukkan" caption="Armada → Pasangkan peranti, langkah Kod pemasangan, dengan bar kemajuan menunjukkan Organisasi selesai." />
 
 5. **Sahkan peranti.**
-   Semak butiran yang UAVcast-Pro hantar: **Nama**, **Nama hos**, **OS**, **Seni bina** dan **Versi UAVcast**. Pastikan ia sepadan dengan dron di depan anda, kemudian pilih **Selesaikan pemasangan**. Jika organisasi anda mendayakan VPN, butang itu berbunyi **Teruskan** dan langkah seterusnya ialah VPN.
+   Semak butiran yang UAVcast-Pro hantar: **Nama**, **Nama hos**, **OS**, **Seni bina** dan **Versi UAVcast**. Pastikan ia sepadan dengan dron di depan anda, kemudian pilih **Selesaikan pemasangan**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Langkah Sahkan peranti menyenaraikan nama, nama hos, OS, seni bina dan versi UAVcast" caption="Langkah Sahkan peranti: semak bahawa nama, nama hos, OS, seni bina dan Versi UAVcast sepadan dengan dron di depan anda." />
 
-6. **Pilih akses VPN (hanya jika VPN didayakan).**
-   Langkah **Sambungan VPN** muncul apabila organisasi mendayakan [VPN](./network/index.mdx). Dengan VPN dihidupkan, stesen darat dalam rangkaian organisasi anda menerima video dan telemetri dron ini secara terus, melalui 4G, Wi-Fi atau satelit, tanpa port forwarding.
-
-   - **Dayakan VPN untuk UAV ini** ditandakan secara lalai. UAVcast-Pro menyertai VPN organisasi anda sejurus selepas pemasangan.
-   - Jika dron sudah berada dalam rangkaian Tailscale, Fleet Manager memaparkan **Sambungan VPN sedia ada dikesan** dengan pelayan dan IP rangkaian itu. Kotak itu bertukar kepada **Gantikan VPN sedia ada dengan rangkaian Fleet Manager** dan tidak ditandakan. Tandakannya hanya jika anda mahu dron keluar daripada rangkaian semasanya.
-
-   Pilih **Selesaikan pemasangan**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Langkah Sambungan VPN dengan kotak Dayakan VPN untuk UAV ini ditandakan" caption="Langkah Sambungan VPN, dengan tiga faedah disenaraikan dan Dayakan VPN untuk UAV ini ditandakan." />
-
-   :::warning Menggantikan VPN boleh memutuskan sesi SSH anda
-   Jika anda menggantikan sambungan Tailscale sedia ada dan sesi SSH atau pelayar semasa anda ke dron berjalan melalui sambungan itu, sesi tersebut akan terputus. Sambung ke dron melalui rangkaian tempatan sebelum anda meneruskan, atau gunakan alamat VPN barunya selepas itu.
-   :::
-
-7. **Namakan dron.**
+6. **Namakan dron.**
    **Pemasangan selesai!** muncul dengan medan **Nama UAV**. Taip nama yang pasukan anda kenali pada peta, seperti nombor ekor pesawat atau "Tinjauan-14", dan pilih **Simpan**. Nama itu disegerakkan ke UAVcast-Pro apabila dron dalam talian. Pilih **Lihat UAV** untuk membuka halamannya.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Skrin Pemasangan selesai dengan medan Nama UAV dan butang Lihat UAV" caption="Pemasangan selesai! dengan medan Nama UAV diedit kepada nombor ekor." />
 
 </Steps>
 
-Sementara itu, UAVcast-Pro, yang menyemak semula setiap 5 saat, menerima sijil dron dan tetapan sambungannya (dan kunci VPN, jika anda memilih VPN). Halaman Pengurusan armada beralih kepada **Bersambung**.
+Sementara itu, UAVcast-Pro, yang menyemak semula setiap 5 saat, menerima sijil dron dan tetapan sambungannya. Halaman Pengurusan armada beralih kepada **Bersambung**.
 
 ## Semak sambungan {#check-the-connection}
 

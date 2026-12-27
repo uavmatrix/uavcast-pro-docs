@@ -1,7 +1,7 @@
 ---
 title: "Thêm drone đầu tiên vào Fleet Manager"
 sidebar_label: "Thêm drone đầu tiên"
-description: "Ghép nối drone UAVcast-Pro vào tổ chức Fleet Manager bằng mã ghép nối 8 chữ số, chọn quyền truy cập VPN và xem drone trực tiếp trên bản đồ đội bay."
+description: "Ghép nối drone UAVcast-Pro vào tổ chức Fleet Manager bằng mã ghép nối 8 chữ số và xem drone trực tiếp trên bản đồ đội bay."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Bạn làm việc trên hai thẻ trình duyệt: giao diện web UAVcast-Pro c�
    <Screenshot id="fleet-manager/pair-device--code" alt="Trình hướng dẫn Ghép nối UAV ở bước Mã ghép nối với mã 8 chữ số đã nhập" caption="Đội bay → Ghép nối thiết bị, bước Mã ghép nối, với thanh tiến trình cho thấy bước Tổ chức đã hoàn thành." />
 
 5. **Xác nhận thiết bị.**
-   Kiểm tra các thông tin mà UAVcast-Pro đã gửi: **Tên**, **Tên máy**, **Hệ điều hành**, **Kiến trúc** và **Phiên bản UAVcast**. Đảm bảo chúng khớp với drone trước mặt bạn, rồi chọn **Hoàn tất ghép nối**. Nếu tổ chức bạn đã bật VPN, nút sẽ hiển thị **Tiếp tục** và bước tiếp theo là VPN.
+   Kiểm tra các thông tin mà UAVcast-Pro đã gửi: **Tên**, **Tên máy**, **Hệ điều hành**, **Kiến trúc** và **Phiên bản UAVcast**. Đảm bảo chúng khớp với drone trước mặt bạn, rồi chọn **Hoàn tất ghép nối**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Bước Xác nhận thiết bị hiển thị tên, tên máy, hệ điều hành, kiến trúc và phiên bản UAVcast" caption="Bước Xác nhận thiết bị: kiểm tra tên, tên máy, hệ điều hành, kiến trúc và Phiên bản UAVcast khớp với drone trước mặt bạn." />
 
-6. **Chọn quyền truy cập VPN (chỉ khi đã bật VPN).**
-   Bước **Kết nối VPN** xuất hiện khi tổ chức đã [bật VPN](./network/index.mdx). Khi VPN bật, các trạm mặt đất trong mạng của tổ chức bạn nhận video và telemetry của drone này trực tiếp, qua 4G, Wi-Fi hoặc vệ tinh, mà không cần chuyển tiếp cổng.
-
-   - **Bật VPN cho UAV này** được đánh dấu mặc định. UAVcast-Pro tham gia VPN của tổ chức bạn ngay sau khi ghép nối.
-   - Nếu drone đã ở trong mạng Tailscale, Fleet Manager hiển thị **Phát hiện kết nối VPN sẵn có** cùng máy chủ và IP của mạng đó. Ô đánh dấu chuyển thành **Thay VPN hiện có bằng mạng Fleet Manager** và không được đánh dấu. Chỉ đánh dấu nếu bạn muốn drone rời khỏi mạng hiện tại.
-
-   Chọn **Hoàn tất ghép nối**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Bước Kết nối VPN với ô Bật VPN cho UAV này được đánh dấu" caption="Bước Kết nối VPN, với ba lợi ích được liệt kê và ô Bật VPN cho UAV này được đánh dấu." />
-
-   :::warning Thay VPN có thể làm ngắt phiên SSH
-   Nếu bạn thay kết nối Tailscale hiện có, và phiên SSH hoặc trình duyệt của bạn tới drone đang chạy qua kết nối đó, phiên này sẽ bị ngắt. Hãy kết nối tới drone qua mạng nội bộ trước khi tiếp tục, hoặc dùng địa chỉ VPN mới của nó sau đó.
-   :::
-
-7. **Đặt tên cho drone.**
+6. **Đặt tên cho drone.**
    **Đã ghép nối xong!** xuất hiện cùng ô **Tên UAV**. Nhập một tên mà nhóm bạn nhận ra trên bản đồ, chẳng hạn số hiệu đuôi của khung bay hoặc “Survey-14”, rồi chọn **Lưu**. Tên sẽ được đồng bộ sang UAVcast-Pro khi drone trực tuyến. Chọn **Xem UAV** để mở trang của drone.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Màn hình Đã ghép nối xong với ô Tên UAV và nút Xem UAV" caption="Đã ghép nối xong! với ô Tên UAV đã được sửa thành một số hiệu đuôi." />
 
 </Steps>
 
-Trong lúc đó, UAVcast-Pro, kiểm tra lại mỗi 5 giây, nhận chứng chỉ và thiết lập kết nối của drone (và khóa VPN, nếu bạn đã chọn VPN). Trang Quản lý đội bay của nó chuyển sang **Đã kết nối**.
+Trong lúc đó, UAVcast-Pro, kiểm tra lại mỗi 5 giây, nhận chứng chỉ và thiết lập kết nối của drone. Trang Quản lý đội bay của nó chuyển sang **Đã kết nối**.
 
 ## Kiểm tra kết nối {#check-the-connection}
 

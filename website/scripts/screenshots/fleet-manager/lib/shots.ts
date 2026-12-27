@@ -149,19 +149,28 @@ export function buildShots({ seed, sql }: Ctx): Shot[] {
 		}
 		await sql(`UPDATE "PairingCode" SET "expiresAt" = now() - interval '20 minutes' WHERE code = $1`, [seed.pairing.expired]);
 	};
-	const pairTo = async (page: Page, step: "org" | "code" | "confirm" | "vpn" | "complete", code = seed.pairing.ok) => {
-		await page.getByRole("combobox").first().click();
-		await page.getByRole("option", { name: "Nordwind Aerial Services" }).click();
-		if (step === "org") return;
-		await page.getByRole("button", { name: "Continue" }).click();
+	// Tailscale is retired, so pairing has no VPN consent step: Confirm Device now
+	// leads straight to the Complete step via a Complete Pairing button.
+	//
+	// The wizard opens on the Organization step only when the signed-in user is an
+	// owner/admin of more than one organization; with a single organization it
+	// auto-advances straight to the Pairing Code step. Handle both: pick the org
+	// if the selector is shown, otherwise go straight on.
+	const pairTo = async (page: Page, step: "code" | "confirm" | "complete", code = seed.pairing.ok) => {
+		// Gate on the wizard's own step heading, not a bare combobox role (the
+		// sidebar has one too). Only pick an org when the Organization step is
+		// actually shown; with a single organization the wizard auto-advances.
+		if (await page.getByText("Select Organization").first().isVisible().catch(() => false)) {
+			await page.getByRole("combobox").first().click();
+			await page.getByRole("option", { name: "Nordwind Aerial Services" }).click();
+			await page.getByRole("button", { name: "Continue" }).click();
+		}
+		await page.getByPlaceholder("Enter 8-digit code").waitFor();
 		await page.getByPlaceholder("Enter 8-digit code").fill(code);
 		if (step === "code") return;
 		await page.getByRole("button", { name: "Continue" }).click();
 		await page.getByText("Confirm Device").first().waitFor();
 		if (step === "confirm") return;
-		await page.getByRole("button", { name: "Continue" }).click();
-		await page.getByText("VPN Connection").first().waitFor();
-		if (step === "vpn") return;
 		await page.getByRole("button", { name: "Complete Pairing" }).click();
 		await page.getByText("UAV Name").first().waitFor({ timeout: 20_000 });
 		const name = page.locator("#drone-name");
@@ -641,10 +650,8 @@ export function buildShots({ seed, sql }: Ctx): Shot[] {
 		{ id: "fleet-manager/status", description: "System Status: all systems operational, with past incidents.", path: "/status" },
 
 		// ------------------------------------------------------------ pairing wizard
-		{ id: "fleet-manager/pair-device--organization", description: "Connect a drone, Organization step.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "org") },
 		{ id: "fleet-manager/pair-device--code", description: "Connect a drone, Pairing Code step with an 8-digit code entered.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "code") },
 		{ id: "fleet-manager/pair-device--confirm", description: "Connect a drone, Confirm Device step: name, hostname, OS, architecture, UAVcast version.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "confirm") },
-		{ id: "fleet-manager/pair-device--vpn", description: "Connect a drone, VPN Connection step with Enable VPN for this UAV ticked.", path: "/fleet/pairing", before: pairingReset, action: (p) => pairTo(p, "vpn") },
 		{ id: "fleet-manager/pair-device--complete", description: "Pairing Complete with the UAV Name being edited.", path: "/fleet/pairing", before: pairingReset, after: pairingReset, action: (p) => pairTo(p, "complete") },
 		{
 			id: "fleet-manager/pair-device--code-expired",
@@ -666,7 +673,7 @@ export function buildShots({ seed, sql }: Ctx): Shot[] {
 			before: pairingReset,
 			after: pairingReset,
 			action: async (p) => {
-				await pairTo(p, "vpn", seed.pairing.foreign);
+				await pairTo(p, "confirm", seed.pairing.foreign);
 				await p.getByRole("button", { name: "Complete Pairing" }).click();
 				await p.getByText("License is not owned by any member of this organization").waitFor();
 				await p.waitForTimeout(300);

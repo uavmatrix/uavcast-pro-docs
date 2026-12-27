@@ -1,7 +1,7 @@
 ---
 title: Добавление первого дрона в Fleet Manager
 sidebar_label: Добавление первого дрона
-description: Сопрягите дрон UAVcast-Pro с организацией Fleet Manager с помощью 8-значного кода сопряжения, выберите доступ к VPN и увидите дрон на Fleet Map.
+description: Сопрягите дрон UAVcast-Pro с организацией Fleet Manager с помощью 8-значного кода сопряжения и увидите дрон на Fleet Map.
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ sidebar_position: 3
    <Screenshot id="fleet-manager/pair-device--code" alt="Мастер Connect a drone на шаге Pairing Code с введённым 8-значным кодом" caption="Fleet Manager, Connect a drone, шаг Pairing Code. На индикаторе выполнения отмечен шаг Organization." />
 
 5. **Подтвердите устройство.**
-   Проверьте данные, которые отправил UAVcast-Pro: **Name**, **Hostname**, **OS**, **Architecture** и **UAVcast Version**. Убедитесь, что они совпадают с дроном перед вами, и нажмите **Complete Pairing**. Если в вашей организации включён VPN, кнопка называется **Continue**, а следующий шаг — VPN.
+   Проверьте данные, которые отправил UAVcast-Pro: **Name**, **Hostname**, **OS**, **Architecture** и **UAVcast Version**. Убедитесь, что они совпадают с дроном перед вами, и нажмите **Complete Pairing**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Шаг Confirm Device со списком имени, имени хоста, ОС, архитектуры и версии UAVcast" caption="Шаг Confirm Device: проверьте, что имя, имя хоста, ОС, архитектура и UAVcast Version совпадают с дроном перед вами." />
 
-6. **Выберите доступ к VPN (только если VPN включён).**
-   Шаг **VPN Connection** появляется, если в организации [включён VPN](./network/index.mdx). При включённом VPN наземные станции в сети вашей организации получают видео и телеметрию этого дрона напрямую, через 4G, Wi-Fi или спутник, без проброса портов.
-
-   - Флажок **Enable VPN for this UAV** по умолчанию установлен. UAVcast-Pro подключается к VPN вашей организации сразу после сопряжения.
-   - Если дрон уже находится в сети Tailscale, Fleet Manager покажет **Existing VPN Connection Detected** с сервером и IP-адресом этой сети. Блок изменится на **Replace existing VPN with Fleet Manager network** и будет снят. Установите флажок, только если хотите, чтобы дрон покинул текущую сеть.
-
-   Нажмите **Complete Pairing**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Шаг VPN Connection с установленным флажком Enable VPN for this UAV" caption="Шаг VPN Connection: перечислены три преимущества, флажок Enable VPN for this UAV установлен."  />
-
-   :::warning Замена VPN может прервать ваш сеанс SSH
-   Если вы заменяете существующее подключение Tailscale, а текущий сеанс SSH или браузера к дрону идёт через него, сеанс разорвётся. Подключитесь к дрону через локальную сеть, прежде чем продолжить, или используйте его новый адрес VPN позже.
-   :::
-
-7. **Назовите дрон.**
+6. **Назовите дрон.**
    Появится экран **Pairing Complete!** с полем **UAV Name**. Введите название, которое ваша команда узнает на карте, например бортовой номер летательного аппарата или «Survey-14», и нажмите **Save**. Название синхронизируется с UAVcast-Pro, когда дрон будет в сети. Нажмите **View UAV**, чтобы открыть его страницу.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Экран Pairing Complete с полем UAV Name и кнопкой View UAV" caption="Pairing Complete!: в поле UAV Name введён бортовой номер." />
 
 </Steps>
 
-Между тем UAVcast-Pro, который проверяет статус каждые 5 секунд, получает сертификат дрона и параметры подключения (а также ключ VPN, если вы выбрали VPN). Его страница Fleet Management переключается в состояние **Connected**.
+Между тем UAVcast-Pro, который проверяет статус каждые 5 секунд, получает сертификат дрона и параметры подключения. Его страница Fleet Management переключается в состояние **Connected**.
 
 ## Проверка подключения {/* #check-the-connection */}
 

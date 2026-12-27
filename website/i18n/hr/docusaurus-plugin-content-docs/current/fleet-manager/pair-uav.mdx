@@ -1,7 +1,7 @@
 ---
 title: "Dodavanje prvog drona u aplikaciju Fleet Manager"
 sidebar_label: "Dodavanje prvog drona"
-description: "Uparite dron s UAVcast-Pro i svojom organizacijom u aplikaciji Fleet Manager 8-znamenkastim kodom, odaberite pristup VPN-u i vidite dron uživo na karti flote."
+description: "Uparite dron s UAVcast-Pro i svojom organizacijom u aplikaciji Fleet Manager 8-znamenkastim kodom i vidite dron uživo na karti flote."
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ Radite u dvije kartice preglednika: web sučelje UAVcast-Pro na dronu i aplikaci
    <Screenshot id="fleet-manager/pair-device--code" alt="Čarobnjak Upari dron na koraku Kod za uparivanje s unesenim 8-znamenkastim kodom" caption="Flota → Upari uređaj, korak Kod za uparivanje, s trakom napretka koja pokazuje da je Organizacija završena." />
 
 5. **Potvrdite uređaj.**
-   Provjerite podatke koje je poslao UAVcast-Pro: **Naziv**, **Naziv hosta**, **OS**, **Arhitektura** i **Verzija UAVcasta**. Provjerite odgovaraju li dronu ispred vas, zatim odaberite **Dovrši uparivanje**. Ako je u vašoj organizaciji uključen VPN, gumb glasi **Nastavi** i sljedeći korak je VPN.
+   Provjerite podatke koje je poslao UAVcast-Pro: **Naziv**, **Naziv hosta**, **OS**, **Arhitektura** i **Verzija UAVcasta**. Provjerite odgovaraju li dronu ispred vas, zatim odaberite **Dovrši uparivanje**.
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Korak Potvrdite uređaj s popisom naziva, naziva hosta, OS-a, arhitekture i verzije UAVcasta" caption="Korak Potvrdite uređaj: provjerite da se naziv, naziv hosta, arhitektura i Verzija UAVcasta podudaraju s dronom ispred vas." />
 
-6. **Odaberite pristup VPN-u (samo ako je VPN uključen).**
-   Korak **VPN veza** pojavljuje se kad organizacija ima [uključen VPN](./network/index.mdx). S uključenim VPN-om zemaljske stanice na mreži vaše organizacije primaju video i telemetriju ovog drona izravno, preko 4G-a, Wi-Fi-ja ili satelita, bez prosljeđivanja portova.
-
-   - **Uključi VPN za ovaj dron** je označeno prema zadanim postavkama. UAVcast-Pro se pridružuje VPN-u vaše organizacije odmah nakon uparivanja.
-   - Ako je dron već na Tailscale mreži, Fleet Manager prikazuje **Otkrivena je postojeća VPN veza** s poslužiteljem i IP adresom te mreže. Okvir se mijenja u **Zamijeni postojeći VPN mrežom Fleet Managera** i nije označen. Označite ga samo ako želite da dron napusti trenutačnu mrežu.
-
-   Odaberite **Dovrši uparivanje**.
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="Korak VPN veza s označenom opcijom Uključi VPN za ovaj dron" caption="Korak VPN veza s tri navedene prednosti i označenom opcijom Uključi VPN za ovaj dron." />
-
-   :::warning Zamjena VPN-a može prekinuti SSH sesiju
-   Ako zamijenite postojeću Tailscale vezu, a vaša trenutačna SSH ili web sesija prema dronu ide preko nje, sesija će prekinuti. Prije nego nastavite spojite se na dron preko lokalne mreže ili poslije koristite njegovu novu VPN adresu.
-   :::
-
-7. **Imenujte dron.**
+6. **Imenujte dron.**
    Pojavljuje se **Uparivanje je dovršeno!** s poljem **Naziv drona**. Upišite naziv koji će vaš tim prepoznati na karti, na primjer registracijsku oznaku letjelice ili „Survey-14”, zatim odaberite **Spremi**. Naziv se sinkronizira s UAVcast-Pro kad je dron na mreži. Odaberite **Prikaži dron** da otvorite njegovu stranicu.
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Ekran Uparivanje je dovršeno s poljem Naziv drona i gumbom Prikaži dron" caption="Uparivanje je dovršeno! s poljem Naziv drona uređenim u registracijsku oznaku." />
 
 </Steps>
 
-Za to vrijeme UAVcast-Pro, koji provjerava svakih 5 sekundi, dobiva certifikat drona i postavke veze (te VPN ključ, ako ste odabrali VPN). Njegova stranica Upravljanje flotom prelazi na **Povezano**.
+Za to vrijeme UAVcast-Pro, koji provjerava svakih 5 sekundi, dobiva certifikat drona i postavke veze. Njegova stranica Upravljanje flotom prelazi na **Povezano**.
 
 ## Provjera veze {#check-the-connection}
 

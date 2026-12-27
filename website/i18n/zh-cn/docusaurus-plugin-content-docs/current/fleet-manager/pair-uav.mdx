@@ -1,7 +1,7 @@
 ---
 title: 将第一台无人机添加到 Fleet Manager
 sidebar_label: 添加第一台无人机
-description: 使用 8 位配对码将运行 UAVcast-Pro 的无人机与您的 Fleet Manager 组织配对，选择 VPN 访问方式，并在机队地图上实时查看该无人机。
+description: 使用 8 位配对码将运行 UAVcast-Pro 的无人机与您的 Fleet Manager 组织配对，并在机队地图上实时查看该无人机。
 sidebar_position: 3
 ---
 
@@ -44,32 +44,18 @@ sidebar_position: 3
    <Screenshot id="fleet-manager/pair-device--code" alt="Connect a drone 向导的 Pairing Code 步骤，已输入 8 位配对码" caption="Fleet → Connect a drone 的 Pairing Code 步骤，进度条显示 Organization 已完成。" />
 
 5. **确认设备。**
-   核对 UAVcast-Pro 发送的详细信息：**Name**、**Hostname**、**OS**、**Architecture** 和 **UAVcast Version**。确保这些信息与您面前的无人机一致，然后选择 **Complete Pairing**。如果您的组织已启用 VPN，按钮将显示 **Continue**，下一步为 VPN 设置。
+   核对 UAVcast-Pro 发送的详细信息：**Name**、**Hostname**、**OS**、**Architecture** 和 **UAVcast Version**。确保这些信息与您面前的无人机一致，然后选择 **Complete Pairing**。
 
    <Screenshot id="fleet-manager/pair-device--confirm" alt="Confirm Device 步骤，列出名称、主机名、操作系统、架构和 UAVcast 版本" caption="Confirm Device 步骤：请核对名称、主机名、OS、架构和 UAVcast Version 是否与您面前的无人机一致。" />
 
-6. **选择 VPN 访问（仅在启用 VPN 时）。**
-   当组织[已启用 VPN](./network/index.mdx)时，会出现 **VPN Connection** 步骤。启用 VPN 后，组织网络中的地面站可以直接通过 4G、Wi-Fi 或卫星接收该无人机的视频和遥测数据，无需端口转发。
-
-   - **Enable VPN for this UAV** 默认勾选。UAVcast-Pro 会在配对完成后立即加入您组织的 VPN。
-   - 如果该无人机已位于 Tailscale 网络中，Fleet Manager 会显示 **Existing VPN Connection Detected** 以及该网络的服务器和 IP。该提示框将变为 **Replace existing VPN with Fleet Manager network**，且默认未勾选。仅当您希望无人机退出当前网络时才勾选。
-
-   选择 **Complete Pairing**。
-
-   <Screenshot id="fleet-manager/pair-device--vpn" alt="VPN Connection 步骤，已勾选 Enable VPN for this UAV 复选框" caption="VPN Connection 步骤，列出三项优势，并已勾选 Enable VPN for this UAV。" />
-
-   :::warning 替换 VPN 可能会断开 SSH 会话
-   如果您替换现有的 Tailscale 连接，而当前通过该连接访问无人机的 SSH 或浏览器会话会随之断开。请在继续操作前通过本地网络连接无人机，或之后使用其新的 VPN 地址。
-   :::
-
-7. **为无人机命名。**
+6. **为无人机命名。**
    随后会出现 **Pairing Complete!** 页面及 **UAV Name** 字段。输入团队成员在地图上能够识别的名称，例如机身尾号或 "Survey-14"，然后选择 **Save**。无人机上线后，名称会同步到 UAVcast-Pro。选择 **View UAV** 可打开其页面。
 
    <Screenshot id="fleet-manager/pair-device--complete" alt="Pairing Complete 页面，包含 UAV Name 字段和 View UAV 按钮" caption="Pairing Complete! 页面，UAV Name 字段已修改为机身尾号。" />
 
 </Steps>
 
-与此同时，UAVcast-Pro 每 5 秒检查一次，会接收无人机的证书和连接设置（如果您选择了 VPN，还会接收 VPN 密钥）。其 Fleet Management 页面随即切换为 **Connected**。
+与此同时，UAVcast-Pro 每 5 秒检查一次，会接收无人机的证书和连接设置。其 Fleet Management 页面随即切换为 **Connected**。
 
 ## 检查连接 {/* #check-the-connection */}
 
