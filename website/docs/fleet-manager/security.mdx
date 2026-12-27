@@ -1,7 +1,7 @@
 ---
 title: Fleet Manager security, encryption and data retention
 sidebar_label: Security and data retention
-description: How Fleet Manager secures drones with per-drone TLS certificates, isolates organizations on private WireGuard VPNs, enforces roles and stores data.
+description: How Fleet Manager secures drones with per-drone TLS certificates, enforces roles per organization and stores data.
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ This page is for the people who have to sign off on Fleet Manager: security offi
 - **Per-drone client certificates.** At pairing, Fleet Manager issues each drone its own TLS client certificate. The drone uses it to connect to Fleet Manager's MQTT broker on port **8883**, the broker's only public listener. There is no shared password.
 - **Each drone can only use its own topics.** The certificate's identity is the drone's device ID, and the broker only lets a drone publish and subscribe under its own topics. One compromised drone can't read or command another.
 - **Outbound only.** Drones connect out to Fleet Manager. You don't open inbound ports on the drone or its network.
-- **Short pairing window.** Pairing codes are 8 random digits, valid 5 minutes and usable once. Code checks are rate-limited (10 checks and 5 pairing attempts per user per minute). The drone's certificate and VPN key are only handed out until the drone first connects, and never later than 15 minutes after the code expires.
+- **Short pairing window.** Pairing codes are 8 random digits, valid 5 minutes and usable once. Code checks are rate-limited (10 checks and 5 pairing attempts per user per minute). The drone's certificate is only handed out until the drone first connects, and never later than 15 minutes after the code expires.
 - **Certificate upgrades.** When Fleet Manager tightens the certificate scheme, older drones are flagged **Re-pair required** instead of being silently trusted.
 
-## Private VPN per organization
+## Reaching drones from a ground station
 
-- Each organization gets its own network on Fleet Manager's VPN server (`vpn-connect.uavmatrix.com`), a self-hosted Tailscale-compatible control server. Traffic between devices is end-to-end encrypted with WireGuard. Devices of one organization can't see another organization's devices: the VPN server enforces a separate access rule for each organization. If Fleet Manager can't confirm that isolation, it hides the auth key (*VPN isolation could not be verified, so the auth key is hidden.*) instead of handing out a key.
-- Joining needs an auth key that only Owners and Admins can create. Keys expire after 90 days. Drones receive the key automatically during pairing or **Push to Drone**, and only with an Owner's or Admin's consent.
-- Removing a device in **Network** removes it from the VPN server.
+- Fleet Manager no longer runs its own VPN. A ground station reaches a drone over the drone's direct link or the drone's own VPN. See [Connect a ground station](./connect-gcs.mdx).
+- The direct link is approved per drone on the drone itself, in UAVcast-Pro, so one organization's ground station never reaches another organization's drone.
 
 ## Access control
 
@@ -42,11 +41,9 @@ This page is for the people who have to sign off on Fleet Manager: security offi
 | Missions | Until deleted, or the organization is deleted |
 | Support tickets and their screenshots | Kept for support |
 
-Fleet Manager doesn't store video. Video and MAVLink to ground stations travel over the VPN between your devices, and Fleet Manager doesn't record them.
+Fleet Manager doesn't store video. Video and MAVLink to ground stations travel directly between your devices, over the drone's direct link or your own VPN, and Fleet Manager doesn't record them.
 
 The terminal and the remote UAVcast-Pro proxy pass through Fleet Manager's encrypted connection to the drone; their content isn't stored.
-
-VPN traffic goes directly between your devices when the networks allow it. When they don't (for example behind strict NAT or a mobile carrier), it falls back to Tailscale's public relay (DERP) servers. The traffic stays end-to-end encrypted with WireGuard either way; UAVmatrix doesn't run a relay.
 
 ## Third parties
 

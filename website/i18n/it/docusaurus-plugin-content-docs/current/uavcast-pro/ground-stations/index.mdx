@@ -34,7 +34,7 @@ Nonostante l'etichetta **IP o Host di Destinazione**, UAVcast-Pro accetta solo u
 | Dove si trova la stazione di terra | Usa |
 |---|---|
 | Stessa rete Wi-Fi o Ethernet del drone | L'indirizzo LAN della stazione di terra, per esempio `192.168.1.20`. |
-| Ovunque, via 4G/LTE | L'indirizzo **VPN** della stazione di terra (ZeroTier, Tailscale o Fleet Manager). Vedi [VPN](../connectivity/vpn.mdx). |
+| Ovunque, via 4G/LTE | L'indirizzo **VPN** della stazione di terra (la tua rete ZeroTier o Tailscale). Vedi [VPN](../connectivity/vpn.mdx). |
 | Più computer | Una destinazione per computer. |
 
 ## Impostazioni della destinazione {/* #destination-settings */}
@@ -86,9 +86,9 @@ Aggiungi una destinazione per computer. Se due stazioni di terra girano sullo **
 
 Usa **Read Only** per gli osservatori, gli operatori del carico utile o un secondo schermo: vedono tutto ma non possono comandare il velivolo.
 
-## Destinazioni da Fleet Manager {/* #destinations-from-fleet-manager */}
+## Approva un collegamento diretto da Fleet Manager {/* #destinations-from-fleet-manager */}
 
-Quando il drone è accoppiato con Fleet Manager e crei lì un'associazione del flusso (stream binding), Fleet Manager aggiunge la destinazione per te. Queste schede mostrano un'icona a nuvola (*Gestito da Fleet Manager*). Modificale in Fleet Manager invece che qui. Vedi [Accoppiamento con Fleet Manager](../fleet-pairing.mdx).
+Quando il drone è accoppiato con Fleet Manager, puoi permettere a una stazione di terra MavCraft di raggiungerlo tramite il collegamento diretto del drone. Una richiesta in attesa compare in questa pagina sotto **Direct link**: seleziona **Allow** e conferma il codice a 6 cifre per approvarla. Vedi [Collega una stazione di controllo a terra a Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Verifica che i dati arrivino {/* #check-that-data-is-flowing */}
 

@@ -34,7 +34,7 @@ sidebar_label: "送信先"
 | 地上局の場所 | 使うアドレス |
 |---|---|
 | ドローンと同じ Wi-Fi または Ethernet のネットワーク | 地上局の LAN アドレス（例: `192.168.1.20`） |
-| どこからでも、4G/LTE 経由 | 地上局の **VPN** アドレス（ZeroTier、Tailscale、Fleet Manager のいずれか）。[VPN](../connectivity/vpn.mdx) を参照してください。 |
+| どこからでも、4G/LTE 経由 | 地上局の **VPN** アドレス（ご自身の ZeroTier または Tailscale ネットワーク）。[VPN](../connectivity/vpn.mdx) を参照してください。 |
 | 複数のコンピューター | コンピューターごとに 1 つの送信先。 |
 
 ## 送信先の設定 {#destination-settings}
@@ -86,9 +86,9 @@ sidebar_label: "送信先"
 
 観測者、ペイロードの担当者、2 台目の画面には **読み取り専用** を使ってください。すべて見られますが、機体にコマンドは送れません。
 
-## Fleet Manager からの送信先 {#destinations-from-fleet-manager}
+## Fleet Manager からの直接リンクを承認する {#destinations-from-fleet-manager}
 
-ドローンが Fleet Manager とペアリングされていて、そこでストリームバインディングを作成すると、Fleet Manager が送信先を自動で追加します。これらのカードには、クラウドのアイコンが表示されます（*Fleet Manager で管理中*）。変更は、ここではなく Fleet Manager で行ってください。[Fleet Manager とペアリングする](../fleet-pairing.mdx)を参照してください。
+ドローンが Fleet Manager とペアリングされている場合、MavCraft の地上局がドローンの直接リンク経由で接続できます。承認待ちの要求が、このページの **Direct link** の下に表示されます。**Allow** を選び、6 桁のコードを確認して承認してください。詳しくは [Fleet Manager に地上局を接続する](../../fleet-manager/connect-gcs.mdx) を参照してください。
 
 ## データが届いているかを確認する {#check-that-data-is-flowing}
 

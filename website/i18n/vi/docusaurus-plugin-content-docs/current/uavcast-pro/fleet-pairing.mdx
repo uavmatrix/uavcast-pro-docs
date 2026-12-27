@@ -24,7 +24,7 @@ Ghép nối kết nối một drone chạy UAVcast-Pro với tổ chức của b
 2. Chọn **Kết nối tới Fleet Manager**. Drone xin một mã từ Fleet Manager và hiển thị **Mã ghép cặp** với bộ đếm **Hết hạn sau**, và *Đang chờ Manager xác nhận ghép cặp...*.
 3. Ở một tab khác, đăng nhập tại [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) và vào **Đội bay → Ghép nối thiết bị**.
 4. Nhập mã từ drone và xác nhận thông tin thiết bị (tên máy chủ, kiến trúc, phiên bản UAVcast-Pro) khớp với drone trước mặt bạn.
-5. Hoàn tất các bước trong Fleet Manager (chọn VPN và đặt tên).
+5. Hoàn tất các bước trong Fleet Manager và xác nhận.
 6. Quay lại drone, trang chuyển sang **Kết nối Fleet** với trạng thái **Đã kết nối**.
 
 </Steps>
@@ -35,7 +35,7 @@ Ghép nối kết nối một drone chạy UAVcast-Pro với tổ chức của b
 Nếu mã hết hạn trước khi bạn nhập, hãy chọn lại **Kết nối tới Fleet Manager** để lấy mã mới.
 :::
 
-Phần Fleet Manager, bao gồm tổ chức, VPN và những việc cần làm với drone sau khi đã vào đội bay, được trình bày trong [Thêm drone đầu tiên vào Fleet Manager](../fleet-manager/pair-uav.mdx).
+Phần Fleet Manager, bao gồm tổ chức và những việc cần làm với drone sau khi đã vào đội bay, được trình bày trong [Thêm drone đầu tiên vào Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## Sau khi ghép nối {#after-pairing}
 
@@ -49,9 +49,9 @@ Thẻ **Kết nối Fleet** hiển thị:
 | **URL Manager** | Phiên bản Fleet Manager mà drone đã ghép nối. |
 | **Kết nối lần cuối** | Lần cuối drone kết nối được tới Fleet Manager. |
 
-Fleet Manager nhận từ drone: telemetry trực tiếp (vị trí, pin, GPS, trạng thái bay), trạng thái hệ thống UAVcast-Pro và điều khiển dịch vụ từ xa. Các đích trạm mặt đất mà Fleet Manager tạo qua ràng buộc luồng sẽ hiện trên [Trạm mặt đất](./ground-stations/index.mdx) kèm biểu tượng đám mây.
+Fleet Manager nhận từ drone: telemetry trực tiếp (vị trí, pin, GPS, trạng thái bay), trạng thái hệ thống UAVcast-Pro và điều khiển dịch vụ từ xa. Tất cả đều đi qua kết nối mã hóa riêng của drone tới Fleet Manager, không cần VPN.
 
-Để đưa drone vào VPN của tổ chức sau này, dùng tab **Fleet Manager** trên trang [VPN](./connectivity/vpn.mdx).
+Để bay drone đã ghép nối từ trạm mặt đất như MavCraft, QGroundControl hoặc Mission Planner, xem [Kết nối trạm mặt đất với Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Hủy ghép nối {#unpair}
 

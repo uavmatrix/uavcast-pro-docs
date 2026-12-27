@@ -21,7 +21,7 @@ Hücresel bir modemin bağlandığı operatörün ağ geçidinin adı. **Erişim
 
 ### Doğrulama anahtarı {/* #auth-key */}
 
-Bir cihazı tarayıcı kullanmadan tailnet'e giriş yaptıran bir Tailscale anahtarı. Fleet Manager, yer kontrol istasyonlarını organizasyonun VPN'ine eklemek için doğrulama anahtarlarını kullanır.
+Bir cihazı tarayıcı kullanmadan tailnet'e giriş yaptıran bir Tailscale anahtarı. UAVcast-Pro, drone'u Tailscale ağınıza eklemek için bunu kullanabilir.
 
 ### Bit hızı {/* #bitrate */}
 
@@ -119,10 +119,6 @@ UAVcast-Pro'nun video ve telemetri için kullandığı taşıma katmanı. Hızl�
 
 Bir seri portun hangi protokolü kullanacağını (2 = MAVLink2) ve hızını belirleyen ArduPilot parametreleri.
 
-### Akış bağlama (stream binding) {/* #stream-binding */}
-
-Fleet Manager'da, bir drone'un video ve telemetrisini kendi portları üzerinden tek bir yer kontrol istasyonuna gönderen bağlantı.
-
 ### sysid / compid {/* #sysid--compid */}
 
 MAVLink sistem kimliği (hangi araç) ve bileşen kimliği (aracın hangi parçası). Uçuş kontrolcüsü genellikle sysid 1, compid 1'dir.
@@ -133,11 +129,11 @@ MAVLink sistem kimliği (hangi araç) ve bileşen kimliği (aracın hangi parça
 
 ### Tailscale {/* #tailscale */}
 
-WireGuard tabanlı bir VPN. UAVcast-Pro, kendi tailnet'inize veya Fleet Manager organizasyon ağına katılabilir.
+WireGuard tabanlı bir VPN. UAVcast-Pro, kendi tailnet'inize katılabilir.
 
 ### UAVnet {/* #uavnet */}
 
-UAVmatrix'in uavnet.uavmatrix.com adresinde barındırdığı ZeroTier ağ denetleyicisi. Fleet Manager VPN'i lehine kullanımdan kaldırılıyor; mevcut kullanıcılar Fleet Manager'a geçmelidir.
+UAVmatrix'in uavnet.uavmatrix.com adresinde barındırdığı ZeroTier ağ denetleyicisi. Kullanımdan kaldırılıyor; kendi Tailscale veya ZeroTier ağınıza geçin.
 
 ### VRS (sanal referans istasyonu) {/* #vrs-virtual-reference-station */}
 

@@ -1,7 +1,7 @@
 ---
 title: "VPN verbonden, maar de drone is niet bereikbaar"
 sidebar_label: VPN bereikt de drone niet
-description: "Fleet Manager VPN, Tailscale of ZeroTier zegt verbonden, maar u kunt de drone niet pingen? Controleer de autorisatie, het netwerk of tailnet, het internet en het IP van het grondstation."
+description: "Tailscale of ZeroTier zegt verbonden, maar u kunt de drone niet pingen? Controleer de autorisatie, het netwerk of tailnet, het internet en het IP van het grondstation."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Zowel de drone als uw laptop melden dat ze op de VPN zitten, maar `ping` naar he
 
 </Steps>
 
-Op een privé-ZeroTier-netwerk moet elk apparaat dat toetreedt (drone, laptop, tablet) één keer in de controller worden geautoriseerd voordat het een adres krijgt. (UAVnet-netwerken zijn ook privé; UAVnet wordt uitgefaseerd, dus schakel over naar de Fleet Manager VPN.)
+Op een privé-ZeroTier-netwerk moet elk apparaat dat toetreedt (drone, laptop, tablet) één keer in de controller worden geautoriseerd voordat het een adres krijgt. (UAVnet-netwerken zijn ook privé; UAVnet wordt uitgefaseerd, dus schakel over naar uw eigen Tailscale- of ZeroTier-netwerk.)
 
 **Tailscale:** de drone toont **Verbonden** met een **IPv4 Adres** (100.x.y.z) wanneer hij erin zit. Toont hij **Niet Verbonden**, gebruik dan **Web Login → Login-URL genereren**, of het tabblad **Authenticatiesleutel** met een sleutel uit uw Tailscale-beheerconsole.
 
@@ -40,10 +40,8 @@ Beide kanten moeten op hetzelfde ZeroTier-netwerk of hetzelfde tailnet zitten.
 
 - **ZeroTier**: sluit de laptop aan op hetzelfde Network ID en autoriseer ook de laptop in uw controller. Op Windows controleert u het ZeroTier-pictogram in de systeemvak; op Linux voert u `sudo zerotier-cli listnetworks` uit. De status moet `OK` zijn.
 - **Tailscale**: een Tailscale-client zit op één tailnet tegelijk. Voer op de laptop `tailscale status` uit. De drone moet in de lijst staan. Zo niet, dan is de laptop aangemeld bij een ander account of tailnet.
-- **Fleet Manager VPN**: als de drone met Fleet Manager en VPN is gekoppeld, zit hij op het netwerk van uw organisatie, niet op uw persoonlijke Tailscale. Verbind de laptop met het commando dat Fleet Manager onder **Network** geeft (`tailscale up --login-server=… --authkey=…`) en voer dat **uit op de laptop, nooit op de drone**. Zie [Grondstation verbinden](../fleet-manager/connect-gcs.mdx).
-
-:::warning Koppelen kan de VPN van de drone vervangen
-Wanneer u een drone in Fleet Manager koppelt met **Replace existing VPN with Fleet Manager network**, verlaat de drone zijn huidige Tailscale-netwerk en sluit hij zich aan op het netwerk van de organisatie. Laptops op het oude tailnet kunnen hem dan niet meer bereiken.
+:::note Een gekoppelde drone vanaf een grondstation vliegen?
+Fleet Manager draait niet langer een eigen VPN. Om een gekoppelde drone te bereiken vanuit MavCraft, QGroundControl of Mission Planner, zie [Een grondstation verbinden met Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Controle 3: Verlopen Tailscale-sleutel {/* #check-3 */}
@@ -66,4 +64,4 @@ Als `ping <drone-vpn-ip>` werkt:
 
 [Download de logboeken](./collect-logs.mdx) met **VPN Beheer** geselecteerd en stuur ze naar **support@uavmatrix.com**, samen met de uitvoer van `zerotier-cli listnetworks` of `tailscale status` van zowel de drone als de laptop.
 
-Gerelateerd: [VPN-instellingen](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager-netwerk](../fleet-manager/network/index.mdx)
+Gerelateerd: [VPN-instellingen](../uavcast-pro/connectivity/vpn.mdx) · [Een grondstation verbinden met Fleet Manager](../fleet-manager/connect-gcs.mdx)

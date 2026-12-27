@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager on siihen kuuluva pilvikojelauta. Kun paritat UAVcast-Pr
 ```
 
 - **Dronella**: UAVcast-Pro hallitsee lentokontrollerin sarjaporttia ja välittää MAVLinkin jokaiselle lisäämällesi maa-asemalle. Kameran palvelin koodaa H.264:n ja lähettää sen RTP-muodossa UDP:llä samoille maa-asemille. Mikään ei kuuntele saapuvia telemetriayhteyksiä, ellet lisää sellaista.
-- **Dronen ja maan välillä**: paikallisverkossa maa-aseman oma IP-osoite riittää. 4G-yhteydellä dronella ei ole julkista osoitetta, joten laitat molemmat päät VPN:ään. [Fleet Manager VPN](../uavcast-pro/connectivity/vpn.mdx), joka kuuluu jokaiseen lisenssiin, hoitaa tämän puolestasi. UAVcast-Pro voi myös liittyä omaan Tailscale- tai ZeroTier-verkkoosi.
+- **Dronen ja maan välillä**: paikallisverkossa maa-aseman oma IP-osoite riittää. 4G-yhteydellä dronella ei ole julkista osoitetta, joten laitat molemmat päät [VPN:ään](../uavcast-pro/connectivity/vpn.mdx) — omaan Tailscale- tai ZeroTier-verkkoosi.
 - **Pilvessä**: paritettuna drone pitää yllä ulospäin suuntautuvaa, varmennettua MQTT-yhteyttä Fleet Manageriin. Katso [Parita drone Fleet Manageriin](../uavcast-pro/fleet-pairing.mdx).
 
 ## Mitä kaikkea voit tehdä {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager on siihen kuuluva pilvikojelauta. Kun paritat UAVcast-Pr
 | Video | Raspberry Pi:n CSI- ja USB-kamerat, kaksi kameraa RC-vaihdolla tai kaksoisvirralla, ääni, mukautetut GStreamer-putket | [Kamera ja video](../uavcast-pro/camera/index.mdx) |
 | Tallennus | Tallentaa jokaisen lennon videon ja telemetrian dronelle, ja mukana on lennon tarkastelun toistin | [Tallenteet](../uavcast-pro/camera/recordings.mdx) |
 | Lentokartta | Live-kartta, ohjaamon HUD, armaus ja disarmaus, RTL ja Loiter, tehtävien suunnittelu, MAVLink-tarkastelu, lokien analyysi | [Lentokartta](../uavcast-pro/flight-map/index.mdx) |
-| Yhteydet | 4G/LTE-modeemit automaattisella APN:llä, Fleet Managerin VPN tai oma Tailscale- tai ZeroTier-verkko, dynaaminen DNS, Wi-Fi- ja modeemin prioriteetti | [Yhteydet](/uavcast-pro/connectivity/) |
+| Yhteydet | 4G/LTE-modeemit automaattisella APN:llä, oma Tailscale- tai ZeroTier-VPN, dynaaminen DNS, Wi-Fi- ja modeemin prioriteetti | [Yhteydet](/uavcast-pro/connectivity/) |
 | RTK | NTRIP-asiakas, joka lähettää RTCM3-korjaukset lentokontrollerille | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Omat tiedot | Yhdistää anturit ja skriptit MAVLinkiin ja piirtää niistä kaaviot | [Injektorit](../uavcast-pro/flight-controller/injectors.mdx), [Datavirrat](../uavcast-pro/data-streams.mdx) |
 

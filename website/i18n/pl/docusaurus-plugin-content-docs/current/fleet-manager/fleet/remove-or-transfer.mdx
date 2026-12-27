@@ -11,7 +11,7 @@ Dron należy do jednej organizacji naraz. Ta strona dotyczy trzech czynności wy
 
 ## Ponowne parowanie drona {/* #re-pair-a-drone */}
 
-Ponowne parowanie odnawia certyfikat połączenia drona. Dron zachowuje swój wpis w Fleet Manager: nazwa, historia telemetrii, zapisane loty i powiązania strumieni pozostają bez zmian.
+Ponowne parowanie odnawia certyfikat połączenia drona. Dron zachowuje swój wpis w Fleet Manager: nazwa, historia telemetrii i zapisane loty pozostają bez zmian.
 
 Potrzebujesz tego, gdy:
 
@@ -41,7 +41,7 @@ Użyj tego, gdy dron jest wycofywany, sprzedany lub przenoszony do innej organiz
 
 </Steps>
 
-Jeśli dron jest online, Fleet Manager najpierw każe UAVcast-Pro odłączyć się (unpair) i czeka do 5 sekund na odpowiedź. UAVcast-Pro pokazuje wtedy ponownie **Connect to Fleet Manager** i opuszcza VPN organizacji.
+Jeśli dron jest online, Fleet Manager najpierw każe UAVcast-Pro odłączyć się (unpair) i czeka do 5 sekund na odpowiedź. UAVcast-Pro pokazuje wtedy ponownie **Connect to Fleet Manager**.
 
 Jeśli dron jest offline lub nie odpowiada, **UAVcast Not Responding** pyta, czy kontynuować. **Delete Anyway** usuwa go tylko z Fleet Manager. Następnie, gdy ponownie będziesz mógł dotrzeć do drona, sam wybierz **Disconnect from Fleet** w UAVcast-Pro. Do tego czasu dron nadal uważa się za sparowany.
 
@@ -53,8 +53,7 @@ Jeśli dron jest offline lub nie odpowiada, **UAVcast Not Responding** pyta, czy
 |---|---|
 | Wpis drona i jego nazwa | Wpisy w **Recent Activity** |
 | Cała zapisana telemetria i historia lotów, w tym zapisane loty | Zapisane misje (należą do organizacji) |
-| Historia poleceń i powiązania strumieni | Licencja UAVcast-Pro, która pozostaje aktywowana na dronie |
-| Urządzenie VPN drona | |
+| Historia poleceń | Licencja UAVcast-Pro, która pozostaje aktywowana na dronie |
 
 :::warning Tego nie można cofnąć
 Przed usunięciem drona nie ma eksportu historii lotów. Jeśli potrzebujesz danych, najpierw odtwórz lub zapisz to, czego potrzebujesz, z [Historii lotów](../map/flight-history.mdx).
@@ -84,6 +83,6 @@ Fleet Manager identyfikuje drona po ID urządzenia, które UAVcast-Pro oblicza z
 
 1. Usuń stary dron w Fleet Manager (albo zachowaj go, dopóki nie potrzebujesz jego historii).
 2. Zainstaluj UAVcast-Pro na nowym komputerze i aktywuj licencję. Zobacz [Aktywacja licencji](../../get-started/license-activation.mdx).
-3. Sparuj go jako nowego drona i odtwórz jego powiązania strumieni.
+3. Sparuj go jako nowego drona.
 
 </Steps>

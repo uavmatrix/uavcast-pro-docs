@@ -1,7 +1,7 @@
 ---
 title: "VPN 已连接但无法访问无人机"
 sidebar_label: VPN 无法访问无人机
-description: "Fleet Manager VPN、Tailscale 或 ZeroTier 显示已连接，但无法 ping 通无人机？请检查授权、网络或 tailnet、互联网以及地面站 IP。"
+description: "Tailscale 或 ZeroTier 显示已连接，但无法 ping 通无人机？请检查授权、网络或 tailnet、互联网以及地面站 IP。"
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ sidebar_position: 11
 
 </Steps>
 
-在私有 ZeroTier 网络中，每台加入的设备（无人机、笔记本电脑、平板电脑）都必须先在控制器中获得一次授权，然后才能获得地址。（UAVnet 网络同样是私有的；UAVnet 即将停用，请迁移至 Fleet Manager VPN。）
+在私有 ZeroTier 网络中，每台加入的设备（无人机、笔记本电脑、平板电脑）都必须先在控制器中获得一次授权，然后才能获得地址。（UAVnet 网络同样是私有的；UAVnet 即将停用，请迁移至您自己的 Tailscale 或 ZeroTier 网络。）
 
 **Tailscale：** 无人机接入后会显示 **已连接**，并带有 **IPv4 地址**（100.x.y.z）。如果显示 **未连接**，请使用 **网页登录 → 生成登录 URL**，或在 **认证密钥** 选项卡中使用 Tailscale 管理控制台中的密钥。
 
@@ -40,10 +40,9 @@ sidebar_position: 11
 
 - **ZeroTier**：在笔记本电脑上加入相同的 Network ID，并在您的控制器中同样授权笔记本电脑。在 Windows 上，检查 ZeroTier 托盘图标；在 Linux 上运行 `sudo zerotier-cli listnetworks`。状态必须为 `OK`。
 - **Tailscale**：Tailscale 客户端一次只能加入一个 tailnet。在笔记本电脑上运行 `tailscale status`。列表中必须包含无人机。如果没有，说明笔记本电脑登录的是其他账户或 tailnet。
-- **Fleet Manager VPN**：如果无人机已通过 Fleet Manager 和 VPN 配对，它就位于您组织的网络中，而不是您个人的 Tailscale 中。请在笔记本电脑上运行 Fleet Manager 在 **Network** 下提供的命令（`tailscale up --login-server=… --authkey=…`）。该命令只应在笔记本电脑上运行，切勿在无人机上运行。请参阅 [将地面站连接到 Fleet Manager](../fleet-manager/connect-gcs.mdx)。
 
-:::warning 配对可能会替换无人机的 VPN
-在 Fleet Manager 中配对无人机时，如果选择了 **Replace existing VPN with Fleet Manager network**，无人机将离开其当前的 Tailscale 网络，并加入组织的网络。位于旧 tailnet 上的笔记本电脑将无法再访问它。
+:::note 从地面站飞行已配对的无人机？
+Fleet Manager 已不再运行自有的 VPN。若要从 MavCraft、QGroundControl 或 Mission Planner 连接已配对的无人机，请参阅[将地面控制站连接到 Fleet Manager](../fleet-manager/connect-gcs.mdx)。
 :::
 
 ## 检查 3：Tailscale 密钥已过期 {/* #check-3 */}
@@ -66,4 +65,4 @@ VPN 通过无人机自身的互联网连接运行。如果调制解调器没有�
 
 选中 **VPN Manager** 后，[下载日志](./collect-logs.mdx)，并发送至 **support@uavmatrix.com**，同时附上无人机和笔记本电脑上 `zerotier-cli listnetworks` 或 `tailscale status` 的输出。
 
-相关链接：[VPN 设置](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager 网络](../fleet-manager/network/index.mdx)
+相关链接：[VPN 设置](../uavcast-pro/connectivity/vpn.mdx) · [将地面控制站连接到 Fleet Manager](../fleet-manager/connect-gcs.mdx)

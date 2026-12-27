@@ -1,6 +1,6 @@
 ---
 title: Fleet Manager - software de gestión de flotas de drones
-description: UAVmatrix Fleet Manager muestra cada dron UAVcast-Pro en un único mapa en vivo, con control remoto, misiones, VPN para transmitir a estaciones de control en tierra y roles de equipo.
+description: UAVmatrix Fleet Manager muestra cada dron UAVcast-Pro en un único mapa en vivo, con control remoto, misiones, conexiones con estaciones de control en tierra y roles de equipo.
 sidebar_position: 1
 ---
 
@@ -16,7 +16,7 @@ UAVmatrix Fleet Manager es una aplicación web en [fleet-manager.uavmatrix.com](
   <Card href="/fleet-manager/pair-uav/" title="Añade tu primer dron" description="Vincula un dron UAVcast-Pro con un código de 8 dígitos en unos dos minutos." />
   <Card href="/fleet-manager/map/" title="Sigue la flota en vivo" description="Cada dron en un solo mapa, con anillos de estado, una estela de 5 minutos y modo de seguimiento." />
   <Card href="/fleet-manager/fleet/remote-control/" title="Controla drones a distancia" description="Modos de vuelo, armar y desarmar, misiones y calibración de prevuelo desde el navegador." />
-  <Card href="/fleet-manager/network/stream-bindings/" title="Transmite a estaciones de control en tierra" description="Envía video y MAVLink de muchos drones a QGroundControl o Mission Planner por VPN." />
+  <Card href="/fleet-manager/connect-gcs/" title="Conectar una estación de control en tierra" description="Vuela desde MavCraft por el enlace directo del dron, o desde QGroundControl o Mission Planner por tu propia VPN." />
   <Card href="/fleet-manager/team/" title="Invita a tu equipo" description="Roles Owner, Admin y Viewer por organización." />
   <Card href="/fleet-manager/missions/" title="Planifica misiones" description="Dibuja puntos de ruta, guarda misiones para la organización y súbelas a cualquier dron." />
 </CardGrid>
@@ -27,17 +27,17 @@ Fleet Manager nunca se comunica directamente con el controlador de vuelo. Eso lo
 
 1. **Emparejamiento.** UAVcast-Pro pide a Fleet Manager un código de emparejamiento. Tú escribes el código en Fleet Manager. Luego, Fleet Manager entrega al dron su propio certificado de cliente.
 2. **Canal de control.** El dron se conecta al broker MQTT de Fleet Manager sobre TLS, en el puerto **8883**, autenticado con ese certificado. La telemetría, los latidos (heartbeats), los comandos, las sesiones de terminal y el acceso remoto a la interfaz web de UAVcast-Pro viajan por esta conexión. Funciona a través de NAT y de redes celulares porque el dron siempre se conecta hacia afuera.
-3. **Canal de datos (opcional).** El video y MAVLink hacia una estación de control en tierra viajan de punto a punto por la VPN privada de tu organización, una red WireGuard que gestiona Fleet Manager. Sin VPN, Fleet Manager sigue mostrando y controlando el dron, pero no enruta los streams.
+3. **Software de control en tierra (opcional).** Para volar también el dron desde software en tu propia computadora, MavCraft se conecta por el enlace directo del dron, y QGroundControl o Mission Planner por la VPN propia del dron. Fleet Manager no necesita nada de esto para mostrar y controlar el dron. Consulta [Conectar una estación de control en tierra](./connect-gcs.mdx).
 
 ## Conceptos {/* #concepts */}
 
 | Término | Qué significa en Fleet Manager |
 |---|---|
-| **Organization** | Tu empresa o equipo. Los drones, las misiones, la red VPN y los miembros pertenecen a una organización. Cada usuario puede ser propietario de una organización y miembro de cualquier número de otras. |
+| **Organization** | Tu empresa o equipo. Los drones, las misiones y los miembros pertenecen a una organización. Cada usuario puede ser propietario de una organización y miembro de cualquier número de otras. |
 | **UAV** | Un dron (o rover, bote u otro vehículo) que ejecuta UAVcast-Pro, vinculado a una organización a la vez. Fleet Manager lo identifica con un ID de dispositivo que UAVcast-Pro deriva del número de serie de la CPU y del disco de arranque de la computadora de a bordo, así que conserva su identidad tras los reinicios y los cambios de red. |
 | **Pairing** | Vincular un UAV con una organización mediante un código de 8 dígitos que muestra UAVcast-Pro. El código es válido durante 5 minutos. |
-| **Ground station (GCS)** | Una laptop o PC que ejecuta QGroundControl, Mission Planner o similar, unida a la VPN de tu organización para poder recibir streams. |
-| **Stream binding** | Una regla que dice "envía el video y la telemetría de este UAV a esa estación de control en tierra". Cada vinculación obtiene sus propios puertos UDP, así que una misma estación puede recibir muchos drones a la vez. |
+| **Ground station (GCS)** | Una laptop o PC que ejecuta MavCraft, QGroundControl, Mission Planner o similar y recibe el video y la telemetría de un dron. Consulta [Conectar una estación de control en tierra](./connect-gcs.mdx). |
+| **Connect ID** | El código que identifica el enlace directo de un dron. Pégalo en MavCraft para volar el dron sin VPN. |
 | **Roles** | **Owner**, **Admin** o **Viewer**, asignados por organización. Los Viewers pueden observar; los Admins y el Owner pueden vincular, controlar y configurar. Consulta [Roles y permisos](./team/roles-and-permissions.mdx). |
 | **Licenses and seats** | Cada UAV vinculado necesita una licencia activa de UAVcast-Pro que pertenezca a un miembro de la organización. Los miembros del equipo no consumen plazas. Consulta [Licencias](./licenses.mdx). |
 | **Status and alerts** | Avisos de en línea, fuera de línea, sin MAVLink y de GPS en el mapa y en la lista de flota, además de anuncios del sistema. Consulta [Indicadores de estado y notificaciones](./alerts-and-status.mdx). |

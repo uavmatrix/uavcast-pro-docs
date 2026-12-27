@@ -1,7 +1,7 @@
 ---
 title: "Fleet Manager-roller: ejer, administrator og læser"
 sidebar_label: "Roller og rettigheder"
-description: "Den præcise rettighedsmatrix for Fleet Managers roller Ejer, Administrator og Læser: parring, flykommandoer, terminal, missioner, VPN og team."
+description: "Den præcise rettighedsmatrix for Fleet Managers roller Ejer, Administrator og Læser: parring, flykommandoer, terminal, missioner og team."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager har tre roller, der sættes pr. organisation. En person kan være 
 | Rolle | Kort fortalt |
 |---|---|
 | **Ejer** | Alt, en administrator kan, plus sletning af organisationen og overdragelse af ejerskabet. Præcis én pr. organisation: personen, der oprettede den, eller den person, ejerskabet er overdraget til. |
-| **Administrator** | Driver flåden: parrer og fjerner droner, sender kommandoer, åbner terminalen, planlægger og uploader missioner, administrerer VPN og stream-bindinger og administrerer teamet. |
-| **Læser** | Kun læseadgang. Ser dashboardet, flåden, livekortet, flyvehistorikken, missionerne, netværket og teamet, men kan ikke ændre eller styre noget. |
+| **Administrator** | Driver flåden: parrer og fjerner droner, sender kommandoer, åbner terminalen, planlægger og uploader missioner, og administrerer teamet. |
+| **Læser** | Kun læseadgang. Ser dashboardet, flåden, livekortet, flyvehistorikken, missionerne, jordstationerne og teamet, men kan ikke ændre eller styre noget. |
 
 Nye medlemmer inviteres som administrator eller læser. Ejerrollen skifter kun hænder via [Overdrag ejerskab](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ Matrixen bygger på de rettighedsregler, Fleet Manager håndhæver på serveren,
 | Se gemte missioner | ✓ | ✓ | ✓ |
 | Opret, rediger og slet missioner | ✓ | ✓ | – |
 | **Upload til drone** | ✓ | ✓ | – |
-| **Netværk og VPN** | | | |
-| Se netværkssiden, enheder og stream-bindinger | ✓ | ✓ | ✓ |
-| Se VPN-godkendelsesnøglen og **GCS-forbindelseskommandoen** | ✓ | ✓ | – |
-| Aktivér VPN, generer godkendelsesnøgler, **Send til drone** | ✓ | ✓ | – |
-| Omdøb, skift type på eller fjern VPN-enheder | ✓ | ✓ | – |
-| Tilføj, sæt på pause eller fjern stream-bindinger | ✓ | ✓ | – |
-| Slet VPN-netværket | ✓ | ✓ | – |
 | **Team** | | | |
 | Se medlemmer og roller | ✓ | ✓ | ✓ |
 | Inviter medlemmer (som administrator eller læser) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ En administrator kan invitere nye administratorer, nedgradere en anden administr
 :::
 
 :::info Hvad læsere ser
-Læsere får de samme sider uden styringselementerne. UAV-kontrolpanelet viser læseren live-status og logs, men ingen knapper til flyvetilstand, mission eller arm og ingen fanen Terminal. På **Netværk** ser læsere ikke VPN-godkendelsesnøglen: *Kun ejere og administratorer kan se VPN-godkendelsesnøglen.* Fleet Manager kontrollerer også hver kommando på serveren, så en læser ikke kan sende en kommando på anden vis.
+Læsere får de samme sider uden styringselementerne. UAV-kontrolpanelet viser læseren live-status og logs, men ingen knapper til flyvetilstand, mission eller arm og ingen fanen Terminal. Fleet Manager kontrollerer også hver kommando på serveren, så en læser ikke kan sende en kommando på anden vis.
 :::
 
 ## Valg af roller til en erhvervsflåde {#choosing-roles-for-a-business-fleet}

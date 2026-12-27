@@ -1,13 +1,15 @@
 ---
-title: "Lento näköetäisyyden ulkopuolelle 4G:llä Fleet Managerin VPN:llä"
+title: "Lento näköetäisyyden ulkopuolelle 4G:llä"
 sidebar_label: "Lento näköetäisyyden ulkopuolelle"
-description: "Lennä dronea 4G/LTE:n yli UAVcast-Prolla, matkapuhelinmodeemilla ja Fleet Managerin VPN:llä. Telemetria ja live-video QGroundControlissa tai Mission Plannerissa."
+description: "Lennä dronea 4G/LTE:n yli UAVcast-Prolla, matkapuhelinmodeemilla ja omalla Tailscale- tai ZeroTier-VPN:llä. Telemetria ja live-video QGroundControlissa tai Mission Plannerissa."
 sidebar_position: 2
 ---
 
-# Lento näköetäisyyden ulkopuolelle 4G:llä Fleet Managerin VPN:llä
+# Lento näköetäisyyden ulkopuolelle 4G:llä
 
-Tämä opas vie dronen testipöydältä lentoon matkapuhelinverkon yli: telemetria ja live-video QGroundControlissa tai Mission Plannerissa siellä, missä kummassakin päässä on kuuluvuutta. Se käyttää [Fleet Managerin](../fleet-manager/index.mdx) mukana tulevaa VPN:ää, joka kuuluu UAVcast-Pro-lisenssiin. Kumpikaan pää ei siis tarvitse julkista IP-osoitetta eikä porttiohjausta.
+Tämä opas vie dronen testipöydältä lentoon matkapuhelinverkon yli: telemetria ja live-video QGroundControlissa tai Mission Plannerissa siellä, missä kummassakin päässä on kuuluvuutta. 4G:llä dronella ei ole julkista osoitetta, johon kannettava pääsisi käsiksi, joten drone ja kannettava liittyvät samaan VPN:ään – omaan Tailscale-tailnetiisi tai ZeroTier-verkkoosi – eikä kumpikaan pää tarvitse julkista IP-osoitetta eikä porttiohjausta.
+
+[Fleet Manager](../fleet-manager/index.mdx) näyttää ja ohjaa dronea ilman VPN:ää lainkaan; tämä opas on silloin, kun haluat lisäksi oman maa-aseman.
 
 **Aika:** noin tunti. **Tarvitset:**
 
@@ -15,8 +17,8 @@ Tämä opas vie dronen testipöydältä lentoon matkapuhelinverkon yli: telemetr
 - MAVLink-lentokontrollerin (ArduPilot tai PX4), USB-datakaapelin tai TELEM-kytkennät.
 - USB-4G/LTE-modeemin ja datakäyttöisen SIM-kortin. Poista SIM-kortin PIN-koodi ensin puhelimesta, se säästää vaivaa.
 - Kameran, jos haluat videota.
-- Kannettavan tietokoneen, jossa on QGroundControl tai Mission Planner, ja [Tailscale-asiakasohjelman](https://tailscale.com/download).
-- [Fleet Manager -organisaation](../fleet-manager/set-up-organization.mdx), jossa olet omistaja tai ylläpitäjä.
+- Kannettavan tietokoneen, jossa on QGroundControl tai Mission Planner, sekä [Tailscale-asiakasohjelman](https://tailscale.com/download) tai ZeroTierin.
+- Oman Tailscale-tailnetin tai ZeroTier-verkon, ja tilin, jolla voit kirjata laitteita sisään.
 
 :::warning Säännöt lentämiseen näkölinjan ulkopuolella
 Lentäminen näkölinjan ulkopuolella (BVLOS) vaatii useimmissa maissa luvan. UAVcast-Pro tuo sinulle yhteyden. Toiminnallinen hyväksyntä, riskiarvio ja failsafe-toiminnot ovat sinun vastuullasi.
@@ -25,17 +27,13 @@ Lentäminen näkölinjan ulkopuolella (BVLOS) vaatii useimmissa maissa luvan. UA
 ## Näin osat liittyvät toisiinsa {#how-it-fits-together}
 
 ```text
-Lentokontrolleri ──USB/UART── UAVcast-Pro ──4G──► internet ──► kannettava
+Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
                                     │                               │
-                                    └──── Fleet Manager VPN ────────┘
-                  telemetria ja video striimikytkennän porteissa
+                                    └──── your VPN (Tailscale/ZeroTier) ────┘
+                           telemetry and video to the laptop's VPN address
 ```
 
 Drone lähettää MAVLink-viestit ja H.264-videon kannettavasi VPN-osoitteeseen. VPN tekee kannettavasta tavoitettavan 4G:n yli, aivan kuin molemmat olisivat samassa lähiverkossa.
-
-:::tip Haluatko käyttää omaa VPN:ää?
-Voit käyttää Fleet Managerin sijaan omaa ZeroTier-verkkoa tai Tailscale-tailnetia: katso [VPN](../uavcast-pro/connectivity/vpn.mdx) ja [Yhteys dronelle 4G:n yli Tailscalella](./remote-access-tailscale.mdx). Vaiheet 1, 2 sekä 7–9 pysyvät samoina.
-:::
 
 ## 1. Yhdistä lentokontrolleri {#1-connect-the-flight-controller}
 
@@ -61,48 +59,40 @@ Voit käyttää Fleet Managerin sijaan omaa ZeroTier-verkkoa tai Tailscale-tailn
 
 Lisätiedot: [4G/LTE-USB-modeemin asetukset](../uavcast-pro/connectivity/cellular-modem.mdx). Jos modeemi yhdistyy, mutta mikään ei lataudu: [Modeemi yhdistetty, mutta ei internetiä](../troubleshooting/modem-no-internet.mdx).
 
-## 3. Ota VPN käyttöön Fleet Managerissa {#3-turn-on-the-vpn-in-fleet-manager}
-
-Avaa Fleet Managerissa **Verkko**. Jos siinä näkyy **Ota VPN-verkko käyttöön**, valitse se. Tämä luo organisaatiosi yksityisen verkon. Katso [Verkko ja VPN](../fleet-manager/network/index.mdx).
-
-## 4. Paritä drone ja liitä se VPN:ään {#4-pair-the-drone-and-put-it-on-the-vpn}
+## 3. Laita drone VPN:ään {#3-put-the-drone-on-a-vpn}
 
 <Steps>
 
-1. Siirry UAVcast-Prossa kohtaan **Hallinta → Laivastonhallinta** ja valitse **Yhdistä Fleet Manageriin**. Merkitse ylös 8-numeroinen koodi.
-2. Siirry Fleet Managerissa kohtaan **Parvi → Parita laite**, syötä koodi ja vahvista laite.
-3. Pidä **VPN-yhteys**-vaiheessa **Ota VPN käyttöön tälle dronelle** rastitettuna ja valitse **Viimeistele paritus**.
-4. Drone näkyy kohdassa **Verkko → Yhdistetyt laitteet** tyypillä **UAV** ja `100.x.y.z`-osoitteella.
+1. Avaa UAVcast-Prossa **Virtuaalinen yksityisverkko** ja aseta **Ota VPN käyttöön** arvoon **Kyllä**.
+2. Valitse **Palvelut**-kohdasta **Tailscale** tai **ZeroTier** ja kirjaa drone sisään: Tailscalella käytä **Web-kirjautuminen → Luo kirjautumislinkki** -toimintoa tai välilehteä **Todennusavain**; ZeroTierillä syötä **Verkkotunnus** ja hyväksy drone ZeroTier-ohjaimessasi.
+3. Odota, että **VPN-tiedot** näyttää tilan **Yhdistetty** ja osoitteen `100.x.y.z` (Tailscale) tai `10.x` (ZeroTier).
 
 </Steps>
 
-Koko ohje: [Lisää ensimmäinen drone Fleet Manageriin](../fleet-manager/pair-uav.mdx).
+Lisätiedot: [Tavoita drone 4G:n yli VPN:llä](../uavcast-pro/connectivity/vpn.mdx) ja [Etäyhteys Tailscalella](./remote-access-tailscale.mdx).
 
-## 5. Liitä kannettava VPN:ään {#5-put-the-laptop-on-the-vpn}
+## 4. Laita kannettava samaan VPN:ään {#4-put-the-laptop-on-the-same-vpn}
 
 <Steps>
 
-1. Asenna Tailscale kannettavaan. Tailscale-tiliä ei tarvita, koska Fleet Manager käyttää omaa VPN-palvelintaan.
-2. Kopioi Fleet Managerissa kohdasta **Verkko → Laitteet** osion **Yhdistä laite** alta **GCS:n yhdistämiskomento** ja aja se kannettavalla järjestelmänvalvojana (macOS:ssä ja Linuxissa `sudo`-komennolla).
-3. Kannettava ilmestyy kohtaan **Yhdistetyt laitteet**. Valitse sarakkeen **Tyyppi** kohdalta **Määritä**, valitse **Maa-asema (GCS)** ja valitse **Viimeistele määritys**.
-4. Testaa: aja kannettavalta `ping <drone VPN IP>`. Dronen verkkokäyttöliittymän voit nyt avata osoitteesta `http://<drone VPN IP>/`.
+1. Asenna Tailscale- tai ZeroTier-asiakasohjelma kannettavalle ja liity samaan tailnetiin tai verkkoon.
+2. Selvitä kannettavan VPN-osoite: `tailscale ip` (tai Tailscale-sovellus) tai ZeroTier-sovittimen osoite.
+3. Testaa: aja kannettavalta `ping <drone VPN IP>`. Dronen verkkokäyttöliittymän voit nyt avata osoitteesta `http://<drone VPN IP>/`.
 
 </Steps>
 
-Lisätiedot ja kuvakaappaukset: [Yhdistä maa-asema Fleet Managerin VPN-verkkoon](../fleet-manager/connect-gcs.mdx).
-
-## 6. Lähetä telemetria ja video kannettavalle {#6-send-telemetry-and-video-to-the-laptop}
+## 5. Lähetä telemetria ja video kannettavalle {#5-send-telemetry-and-video-to-the-laptop}
 
 <Steps>
 
-1. Siirry Fleet Managerissa kohtaan **Verkko → Striimikytkennät** ja valitse **Lisää kytkentä**.
-2. Valitse drone ja kannettava ja valitse **Luo kytkentä**. Fleet Manager lähettää kohteen dronelle, ja se näkyy dronen **Maa-asemat**-sivulla pilvi-kuvakkeen kanssa.
-3. Lue kytkennän portit sarakkeesta **Portit**: videoportti ja telemetriaportti. Kannettavalla ensimmäisen dronen oletusportit ovat `5600` ja `14550`.
+1. Avaa UAVcast-Prossa **Ground Control Stations** ja valitse **Lisää kohde**.
+2. Kirjoita kenttään **Kohteen IP tai isäntä** kannettavasi **VPN**-osoite, ei sen Wi-Fi-osoite.
+3. Aseta telemetria- ja videoportit. Oletukset ovat `14550` ja `5600`. Kytke **Ota telemetria käyttöön** ja **Ota video käyttöön** päälle.
 4. Salli kannettavan palomuurissa saapuva UDP-liikenne näissä porteissa (komennot: [Ei videota QGroundControlissa tai Mission Plannerissa, tarkistus 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
 
 </Steps>
 
-## 7. Käynnistä kamera {#7-start-the-camera}
+## 6. Käynnistä kamera {#6-start-the-camera}
 
 <Steps>
 
@@ -112,12 +102,12 @@ Lisätiedot ja kuvakaappaukset: [Yhdistä maa-asema Fleet Managerin VPN-verkkoon
 
 </Steps>
 
-## 8. Avaa maa-asema {#8-open-the-ground-station}
+## 7. Avaa maa-asema {#7-open-the-ground-station}
 
-- **QGroundControl** yhdistää UDP-porttiin 14550 itsestään. Videota varten aseta videoasetuksissa **Lähde**-kohdaksi **UDP h.264 Video Stream** ja käytä kytkennän videoporttia.
-- **Mission Planner**: valitse **UDP**, paina **Yhdistä**, syötä kytkennän telemetriaportti. Videota varten aseta GStreamer-lähde kuten [Mission Plannerin ohjeessa](../uavcast-pro/ground-stations/mission-planner.mdx) kerrotaan.
+- **QGroundControl** yhdistää UDP-porttiin 14550 itsestään. Videota varten aseta videoasetuksissa **Source** arvoon **UDP h.264 Video Stream** kohteen videoporttiin.
+- **Mission Planner**: valitse **UDP**, paina **Yhdistä**, syötä kohteen telemetriaportti. Videota varten aseta GStreamer-lähde kuten [Mission Plannerin ohjeessa](../uavcast-pro/ground-stations/mission-planner.mdx) kerrotaan.
 
-## 9. Testaa 4G-yhteys ennen lentoa {#9-test-on-4g-before-you-fly}
+## 8. Testaa 4G-yhteys ennen lentoa {#8-test-on-4g-before-you-fly}
 
 <Steps>
 
@@ -133,11 +123,11 @@ Ota käyttöön **Tallenna automaattisesti, kun drone on Armattu** kohdassa **Ka
 :::
 
 :::note UAVnet lopetetaan
-UAVnet, UAVmatrixin isännöimä ZeroTier-kontrolleri, lopetetaan, ja sen tilalle tulee Fleet Manager. Jos dronesi käyttävät nyt UAVnet-verkkoa, siirrä ne Fleet Managerin VPN:ään yllä kuvatulla tavalla.
+UAVnet, UAVmatrixin isännöimä ZeroTier-kontrolleri, lopetetaan. Jos dronesi käyttävät nyt UAVnet-verkkoa, siirrä ne omaan Tailscale- tai ZeroTier-verkkoosi yllä kuvatulla tavalla.
 :::
 
 ## Seuraavaksi {#next-steps}
 
 - [Videon ja telemetrian striimaus useisiin maa-asemiin](./multiple-ground-stations.mdx)
-- [RTK-GPS 4G:n yli NTRIP-palvelimen kautta](./rtk-ntrip-caster.mdx)
+- [RTK-korjaukset NTRIP-palvelimelta](./rtk-ntrip-caster.mdx)
 - Hallitsetko useaa dronea? [Dronelaivaston käyttöönotto Fleet Managerilla](./fleet-onboarding.mdx)

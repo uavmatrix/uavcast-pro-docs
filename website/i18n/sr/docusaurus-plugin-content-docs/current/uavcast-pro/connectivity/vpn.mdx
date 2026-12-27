@@ -1,6 +1,6 @@
 ---
-title: "Pristup dronu preko 4G-a uz VPN: Fleet Manager, Tailscale, ZeroTier"
-description: "Stavite dron i zemaljsku stanicu u istu privatnu mrežu preko Fleet Manager VPN-a ili sopstvene Tailscale ili ZeroTier mreže, da telemetrija i video rade preko 4G/LTE-a."
+title: "Pristup dronu preko 4G-a uz VPN: Tailscale ili ZeroTier"
+description: "Stavite dron i zemaljsku stanicu u istu privatnu mrežu preko sopstvene Tailscale ili ZeroTier mreže, da telemetrija i video rade preko 4G/LTE-a."
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
@@ -9,43 +9,32 @@ sidebar_label: "VPN"
 
 Preko 4G/LTE-a dron dobija adresu od mobilnog operatera do koje zemaljska stanica ne može da dođe. VPN to rešava: dron i zemaljska stanica ulaze u istu privatnu mrežu i dobijaju fiksne adrese u njoj, gde god da su i kakvu god mrežu koriste. Otvorite **Virtuelna privatna mreža** u bočnoj traci.
 
-Najbrži način je **Fleet Manager VPN**, koji je uključen u vašu UAVcast-Pro licencu. Ako već koristite sopstveni Tailscale tailnet ili ZeroTier mrežu, UAVcast-Pro može da se pridruži njoj.
+UAVcast-Pro povezuje dron sa vašim sopstvenim **Tailscale** tailnetom ili **ZeroTier** mrežom. Izaberite onu koju već koristite ili onu koju vašem timu najlakše podesiti.
 
-<Screenshot id="uavcast-pro/private-network" alt="Stranica Virtuelna privatna mreža sa uključenim VPN-om, izabranim Tailscale, karticom Fleet Manager i podacima o VPN-u sa stanjem Nije povezano" caption="Virtuelna privatna mreža sa izabranim Tailscale na dronu koji još nije upariven niti prijavljen." />
+<Screenshot id="uavcast-pro/private-network" alt="Stranica Virtuelna privatna mreža sa uključenim VPN-om, izabranim Tailscale i podacima o VPN-u sa stanjem Nije povezano" caption="Virtuelna privatna mreža sa izabranim Tailscale na dronu koji još nije prijavljen." />
+
+:::note Fleet Manager više ne vodi sopstveni VPN
+Fleet Manager prikazuje vaše dronove na živoj mapi i upravlja njima preko šifrovane veze svakog drona, bez VPN-a koji treba podešavati. VPN na ovoj stranici služi samo za slanje telemetrije i videa direktno na zemaljsku stanicu, kao što su QGroundControl ili Mission Planner. Da biste leteli upariven dron iz zemaljske stanice, pogledajte [Povezivanje zemaljske stanice sa Fleet Manager-om](../../fleet-manager/connect-gcs.mdx).
+:::
 
 ## Koji VPN izabrati? {#which-one-should-i-use}
 
-| | Fleet Manager VPN | Tailscale | ZeroTier |
-|---|---|---|---|
-| Nalog | Vaša organizacija u Fleet Manageru (uključeno u licencu) | Vaš sopstveni Tailscale nalog | Vaša sopstvena ZeroTier mreža (održavate je sami) |
-| Podešavanje na dronu | Jedan klik tokom uparivanja ili posle njega | Prijava preko veb-linka ili ključem za autentifikaciju | Nalepite ID mreže |
-| Zemaljske stanice | Pridružuju se sa stranice **Mreža** u Fleet Manageru, a tokovi se podešavaju preko povezivanja tokova | Pridružite se svom tailnetu | Pridružite se svojoj mreži |
-| Najbolje za | Većinu operatera i svaku flotu | Timove koji već koriste Tailscale | Timove koji već koriste ZeroTier |
+| | Tailscale | ZeroTier |
+|---|---|---|
+| Nalog | Vaš sopstveni Tailscale nalog | Vaša sopstvena ZeroTier mreža (održavate je sami) |
+| Podešavanje na dronu | Prijava preko veb-linka ili ključem za autentifikaciju | Nalepite ID mreže |
+| Zemaljske stanice | Pridružuju se vašem tailnetu | Pridružuju se vašoj mreži |
+| Najbolje za | Timove koji već koriste Tailscale | Timove koji već koriste ZeroTier |
 
 Dron preko ove stranice može biti na samo jednom VPN-u u isto vreme.
 
 :::note UAVnet se ukida
-UAVnet, UAVmatrix-ov hostovani ZeroTier kontroler na uavnet.uavmatrix.com, ukida se u korist Fleet Managera. Ako vaši dronovi koriste UAVnet mrežu, premestite ih na Fleet Manager VPN. Dugme **Otvori UAVNet kontroler** na ovoj stranici otvara UAVnet.
+UAVnet, UAVmatrix-ov hostovani ZeroTier kontroler na uavnet.uavmatrix.com, ukida se. Ako vaši dronovi koriste UAVnet mrežu, premestite ih na sopstvenu Tailscale ili ZeroTier mrežu. Dugme **Otvori UAVNet kontroler** na ovoj stranici otvara UAVnet.
 :::
-
-## Fleet Manager VPN {#fleet-manager-vpn}
-
-Fleet Manager VPN je privatna mreža vaše organizacije, koju održava Fleet Manager preko Tailscale klijenta. Nalog na Tailscale-u vam ne treba.
-
-<Steps>
-
-1. U Fleet Manageru otvorite **Mreža** i izaberite **Uključi VPN mrežu** ako još nije uključena. Pogledajte [Mreža i VPN](../../fleet-manager/network/index.mdx).
-2. [Uparite dron](../fleet-pairing.mdx) i ostavite štiklirano **Uključi VPN za ovaj dron** u čarobnjaku za uparivanje. Dron koji je već upariven pridružuje se sa kartice **Fleet Manager** na ovoj stranici (pogledajte niže), ili preko dugmeta **Pošalji na dron** na stranici **Mreža** u Fleet Manageru.
-3. Dodajte svaku zemaljsku stanicu na mrežu sa stranice **Mreža** u Fleet Manageru: [Povežite zemaljsku stanicu](../../fleet-manager/connect-gcs.mdx).
-4. Tokove šaljite na nju preko [povezivanja tokova](../../fleet-manager/network/stream-bindings.mdx). Fleet Manager sam dodaje odredište na stranicu [Zemaljske stanice](../ground-stations/index.mdx) na dronu.
-
-</Steps>
-
-Korak po korak podešavanje leta preko 4G-a opisano je u [Letenje van vizuelnog dometa preko 4G-a](../../guides/bvlos-4g.mdx).
 
 ## Tailscale {#tailscale}
 
-Koristite ovo za sopstveni tailnet ili za Fleet Manager VPN na dronu koji je već upariven. UAVcast-Pro instalira Tailscale. Način na koji se dron prijavljuje izaberite na jednoj od tri kartice.
+UAVcast-Pro instalira Tailscale. Način na koji se dron prijavljuje izaberite na jednoj od dve kartice.
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="Prijava preko veba" default>
@@ -73,22 +62,11 @@ Koristite ovo za sopstveni tailnet ili za Fleet Manager VPN na dronu koji je ve�
 Ovo koristite za dronove kod kojih nemate pri ruci pregledač ili kada podešavate više dronova na isti način.
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-Ako je dron [upariven sa Fleet Managerom](../fleet-pairing.mdx) i organizacija ima uključen VPN, izaberite **Poveži se na Fleet Manager VPN**. Povezivanje može da potraje do 30 sekundi. Status tada prikazuje **Povezano sa Fleet Managerom**.
-
-Još nije upariven? Kartica kaže **Nije upareno sa Fleet Managerom** i vodi do **Idi na uparivanje sa Fleet Managerom**.
-
-</TabItem>
 </Tabs>
 
-Instalirajte Tailscale na zemaljskoj stanici, prijavite se na isti tailnet i upotrebite njenu Tailscale IP adresu (`100.x.y.z`) kao odredište na stranici Zemaljske stanice.
+Instalirajte Tailscale na zemaljskoj stanici, prijavite se na isti tailnet i upotrebite njenu Tailscale IP adresu (`100.x.y.z`) kao odredište na stranici Ground Control Stations.
 
 Kada je povezano, **Isključi interfejs** gasi Tailscale interfejs bez odjavljivanja, **Uključi interfejs** ga vraća, a **Odjavi se** uklanja uređaj iz tailneta.
-
-:::warning Fleet Manager VPN zamenjuje vašu sopstvenu Tailscale prijavu
-Fleet Manager VPN radi preko Tailscale-a, sa sopstvenim serverom za prijavu Fleet Managera. Povezivanje na njega odjavljuje dron sa vašeg sopstvenog tailneta. Ako vaša SSH sesija ide preko tog tailneta, ona će pasti. Ovo uradite iz lokalne mreže.
-:::
 
 ## ZeroTier {#zerotier}
 
@@ -118,7 +96,7 @@ Koristite ovo ako održavate sopstvenu ZeroTier mrežu, na primer u ZeroTier Cen
 
 </Steps>
 
-Na [Zemaljskim stanicama](../ground-stations/index.mdx) postavite **Odredišna IP adresa ili host** na ZeroTier IP adresu zemaljske stanice. Telemetrija i video sada idu kroz VPN.
+Na [Ground Control Stations](../ground-stations/index.mdx) postavite **Odredišna IP adresa ili host** na ZeroTier IP adresu zemaljske stanice. Telemetrija i video sada idu kroz VPN.
 
 :::tip Prelazak između Wi-Fi-ja i 4G-a
 ZeroTier i Tailscale prate najbolju dostupnu mrežu. Možete početi na Wi-Fi-ju na terenu, a veza prelazi na modem kada Wi-Fi ode van dometa, bez promene nijedne adrese.

@@ -1,6 +1,6 @@
 ---
-title: "Nå din drone over 4G med en VPN: Fleet Manager, Tailscale, ZeroTier"
-description: "Sæt din drone og jordstation på et privat netværk med Fleet Manager VPN eller dit eget Tailscale- eller ZeroTier-netværk, så telemetri og video virker over 4G/LTE."
+title: "Nå din drone over 4G med en VPN: Tailscale eller ZeroTier"
+description: "Sæt din drone og jordstation på et privat netværk med dit eget Tailscale- eller ZeroTier-netværk, så telemetri og video virker over 4G/LTE."
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
@@ -9,43 +9,32 @@ sidebar_label: "VPN"
 
 Over 4G/LTE får din drone en adresse fra mobiloperatøren, som din jordstation ikke kan nå. En VPN løser det: Dronen og jordstationen går ind i det samme private netværk og får faste adresser på det, uanset hvor de er, og hvilket netværk de bruger. Åbn **Virtuelt privat netværk** i sidepanelet.
 
-Den hurtigste vej er **Fleet Manager VPN**, som er inkluderet i din UAVcast-Pro-licens. Kører du allerede dit eget Tailscale-tailnet eller ZeroTier-netværk, kan UAVcast-Pro i stedet forbinde til det.
+UAVcast-Pro forbinder dronen til dit eget **Tailscale**-tailnet eller **ZeroTier**-netværk. Vælg det, du allerede bruger, eller det, der er nemmest at opsætte for dit team.
 
-<Screenshot id="uavcast-pro/private-network" alt="Siden Virtuelt privat netværk med VPN aktiveret, Tailscale valgt, fanen Fleet Manager, og VPN-oplysninger der viser Ikke forbundet" caption="Virtuelt privat netværk med Tailscale valgt på en drone, der endnu ikke er parret eller logget ind." />
+<Screenshot id="uavcast-pro/private-network" alt="Siden Virtuelt privat netværk med VPN aktiveret, Tailscale valgt, og VPN-oplysninger der viser Ikke forbundet" caption="Virtuelt privat netværk med Tailscale valgt på en drone, der endnu ikke er logget ind." />
+
+:::note Fleet Manager kører ikke længere sin egen VPN
+Fleet Manager viser dine droner på det live kort og styrer dem over hver drones egen krypterede forbindelse, uden noget VPN at opsætte. En VPN på denne side er kun til at sende telemetri og video direkte til en jordstation som QGroundControl eller Mission Planner. For at flyve en parret drone fra en jordstation, se [Forbind en jordstation til Fleet Manager](../../fleet-manager/connect-gcs.mdx).
+:::
 
 ## Hvilken skal jeg bruge? {#which-one-should-i-use}
 
-| | Fleet Manager VPN | Tailscale | ZeroTier |
-|---|---|---|---|
-| Konto | Din Fleet Manager-organisation (inkluderet i din licens) | Din egen Tailscale-konto | Dit eget ZeroTier-netværk (selvadministreret) |
-| Opsætning på dronen | Et klik under eller efter parring | Log ind med et browserlink eller en auth-nøgle | Indsæt et netværks-ID |
-| Jordstationer | Tilsluttes fra Fleet Managers side **Netværk**, streams sat op med stream-bindinger | Tilslut dit tailnet | Tilslut dit netværk |
-| Bedst til | De fleste operatører og alle flåder | Teams, der allerede bruger Tailscale | Teams, der allerede bruger ZeroTier |
+| | Tailscale | ZeroTier |
+|---|---|---|
+| Konto | Din egen Tailscale-konto | Dit eget ZeroTier-netværk (selvadministreret) |
+| Opsætning på dronen | Log ind med et browserlink eller en auth-nøgle | Indsæt et netværks-ID |
+| Jordstationer | Tilslut dit tailnet | Tilslut dit netværk |
+| Bedst til | Teams, der allerede bruger Tailscale | Teams, der allerede bruger ZeroTier |
 
 Dronen kan kun være på ét VPN ad gangen via denne side.
 
 :::note UAVnet udfases
-UAVnet, den hostede ZeroTier-controller fra UAVmatrix på uavnet.uavmatrix.com, udfases til fordel for Fleet Manager. Bruger dine droner et UAVnet-netværk, skal du flytte dem til Fleet Manager VPN. Knappen **Åbn UAVNet-controller** på denne side åbner UAVnet.
+UAVnet, den hostede ZeroTier-controller fra UAVmatrix på uavnet.uavmatrix.com, udfases. Bruger dine droner et UAVnet-netværk, skal du flytte dem til dit eget Tailscale- eller ZeroTier-netværk. Knappen **Åbn UAVNet-controller** på denne side åbner UAVnet.
 :::
-
-## Fleet Manager VPN {#fleet-manager-vpn}
-
-Fleet Manager VPN er din organisations private netværk, som Fleet Manager kører på Tailscale-klienten. Du behøver ikke en Tailscale-konto.
-
-<Steps>
-
-1. I Fleet Manager åbner du **Netværk** og vælger **Aktivér VPN-netværk**, hvis det ikke er slået til endnu. Se [Netværk og VPN](../../fleet-manager/network/index.mdx).
-2. [Par dronen](../fleet-pairing.mdx), og lad **Aktivér VPN for denne UAV** være markeret i parringsguiden. En drone, der allerede er parret, forbinder via fanen **Fleet Manager** på denne side (se nedenfor), eller med **Send til drone** på Fleet Managers side **Netværk**.
-3. Tilslut hver jordstation til netværket fra Fleet Managers side **Netværk**: [Tilslut en jordstation](../../fleet-manager/connect-gcs.mdx).
-4. Send streams til den med en [stream-binding](../../fleet-manager/network/stream-bindings.mdx). Fleet Manager tilføjer destinationen på dronens [Jordstationer](../ground-stations/index.mdx)-side for dig.
-
-</Steps>
-
-En trin-for-trin-opsætning til flyvning over 4G findes i [Flyv uden for synsvidde over 4G](../../guides/bvlos-4g.mdx).
 
 ## Tailscale {#tailscale}
 
-Brug dette til dit eget tailnet, eller til Fleet Manager VPN på en drone, der allerede er parret. UAVcast-Pro installerer Tailscale. Vælg, hvordan dronen logger ind, på en af de tre faner.
+UAVcast-Pro installerer Tailscale. Vælg, hvordan dronen logger ind, på en af de to faner.
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="Weblogin" default>
@@ -73,22 +62,11 @@ Brug dette til dit eget tailnet, eller til Fleet Manager VPN på en drone, der a
 Brug dette til droner uden en browser ved hånden, eller når du opsætter mange droner ens.
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-Hvis dronen er [parret med Fleet Manager](../fleet-pairing.mdx), og din organisation har VPN slået til, vælger du **Forbind til Fleet Manager VPN**. Forbindelsen kan tage op til 30 sekunder. Status viser derefter **Forbundet til Fleet Manager**.
-
-Ikke parret endnu? Fanen siger **Ikke parret med Fleet Manager** og linker til **Gå til parring med Fleet Manager**.
-
-</TabItem>
 </Tabs>
 
-Installér Tailscale på jordstationen, log ind på det samme tailnet, og brug dens Tailscale-IP (`100.x.y.z`) som destination på Jordstationer.
+Installér Tailscale på jordstationen, log ind på det samme tailnet, og brug dens Tailscale-IP (`100.x.y.z`) som destination på Ground Control Stations.
 
 Når den er forbundet, slår **Slå grænseflade fra** Tailscale-grænsefladen fra uden at logge ud, **Slå grænseflade til** bringer den tilbage, og **Log ud** fjerner enheden fra tailnet.
-
-:::warning Fleet Manager VPN erstatter dit eget Tailscale-login
-Fleet Manager VPN kører på Tailscale med Fleet Managers egen login-server. Når du forbinder til det, logger dronen ud af dit eget tailnet. Kører din SSH-session over det tailnet, bliver den afbrudt. Gør det fra det lokale netværk.
-:::
 
 ## ZeroTier {#zerotier}
 
@@ -118,7 +96,7 @@ Brug dette, hvis du kører dit eget ZeroTier-netværk, for eksempel i ZeroTier C
 
 </Steps>
 
-På [Jordstationer](../ground-stations/index.mdx) sætter du **Destinations-IP eller vært** til jordstationens **ZeroTier**-IP. Telemetri og video går nu gennem VPN’et.
+På [Ground Control Stations](../ground-stations/index.mdx) sætter du **Destinations-IP eller vært** til jordstationens **ZeroTier**-IP. Telemetri og video går nu gennem VPN’et.
 
 :::tip Skift mellem Wi-Fi og 4G
 ZeroTier og Tailscale følger det bedste tilgængelige netværk. Du kan starte på Wi-Fi ude på marken, og forbindelsen flytter sig til modemmet, når Wi-Fi går uden for rækkevidde, uden at nogen adresse ændres.

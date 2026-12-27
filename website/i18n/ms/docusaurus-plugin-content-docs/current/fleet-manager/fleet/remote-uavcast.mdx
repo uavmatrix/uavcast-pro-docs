@@ -1,18 +1,13 @@
 ---
 title: "Buka antara muka web UAVcast-Pro dron dari jauh"
 sidebar_label: "Buka UAVcast-Pro dari jauh"
-description: "Capai tetapan UAVcast-Pro dron dari mana-mana melalui Fleet Manager, sama ada melalui proksi terbina dalam tanpa VPN atau terus melalui VPN organisasi anda."
+description: "Capai tetapan UAVcast-Pro dron dari mana-mana melalui proksi terbina dalam Fleet Manager, tanpa VPN dan tanpa pemajuan port."
 sidebar_position: 4
 ---
 
 # Buka UAVcast-Pro dari jauh
 
-Anda boleh menukar tetapan UAVcast-Pro dron (kamera, modem, stesen darat dan sebagainya) tanpa berada pada rangkaian yang sama dengan dron. Pada [halaman UAV](./uav-details.mdx), kad **Aplikasi UAVcast** mempunyai dua butang:
-
-| Butang | Cara sambungan | Guna untuk |
-|---|---|---|
-| **Buka melalui proksi** | Melalui sambungan disulitkan Fleet Manager ke dron. Berfungsi untuk mana-mana dron dalam talian, tidak perlu VPN. | Perubahan konfigurasi dan pengurusan asas. |
-| **Buka melalui VPN** | Membuka `http://<drone VPN address>` secara terus. Dipaparkan hanya apabila dron berada pada VPN organisasi anda, dan komputer anda juga mesti berada pada VPN itu. | Semua fungsi, termasuk peta penerbangan langsung dan telemetri. |
+Anda boleh menukar tetapan UAVcast-Pro dron (kamera, modem, stesen darat dan sebagainya) tanpa berada pada rangkaian yang sama dengan dron. Pada [halaman UAV](./uav-details.mdx), kad **Aplikasi UAVcast** mempunyai butang **Open via Proxy**, yang mencapai dron melalui sambungan disulitkan Fleet Manager — mana-mana dron dalam talian, tanpa VPN. Gunakannya untuk perubahan konfigurasi dan pengurusan asas.
 
 Proksi hanya untuk Pemilik dan Admin. Fleet Manager menolak akses kepada Pemerhati dengan mesej **Akses ditolak. Hanya pentadbir boleh mengakses UAVcast dari jauh.**
 
@@ -39,7 +34,3 @@ Setiap permintaan mempunyai 30 saat untuk selesai. Pada pautan yang perlahan, ha
 :::warning Berhati-hati dengan tetapan rangkaian melalui proksi
 Proksi berjalan melalui sambungan internet dron itu sendiri. Jika anda menukar modem, keutamaan rangkaian atau tetapan VPN dan dron kehilangan internet, proksi turut hilang, jadi anda perlukan akses setempat untuk membetulkannya.
 :::
-
-## Buka melalui VPN {#open-via-vpn}
-
-Sertai komputer anda ke VPN organisasi dengan cara yang sama seperti stesen darat (lihat [Sambungkan stesen darat](../connect-gcs.mdx)). Kemudian **Buka melalui VPN** membuka antara muka dron secara terus, dengan semua ciri langsung. Ia pilihan yang lebih baik untuk apa-apa selain menukar tetapan.

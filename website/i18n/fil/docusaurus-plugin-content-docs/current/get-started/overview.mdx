@@ -25,7 +25,7 @@ Ang UAVmatrix Fleet Manager ang cloud dashboard na kasama nito. Kapag i-na-pair 
 ```
 
 - **Sa drone**: Hawak ng UAVcast-Pro ang serial port ng flight controller at ipinapasa ang MAVLink sa bawat ground station na idinadagdag mo. Ine-encode ng camera server ang H.264 at ipinapadala ang RTP sa UDP sa parehong mga ground station. Walang nakikinig sa papasok na koneksyon ng telemetry maliban kung idagdag mo ito.
-- **Sa pagitan ng drone at ground**: sa local network, sapat na ang sariling IP ng ground station. Sa 4G, walang public address ang drone, kaya ilalagay mo ang magkabilang dulo sa isang VPN. Ginagawa ito para sa iyo ng [Fleet Manager VPN](../uavcast-pro/connectivity/vpn.mdx), na kasama sa bawat license. Puwede ring sumali ang UAVcast-Pro sa sarili mong Tailscale o ZeroTier network.
+- **Sa pagitan ng drone at ground**: sa local network, sapat na ang sariling IP ng ground station. Sa 4G, walang public address ang drone, kaya ilalagay mo ang magkabilang dulo sa isang [VPN](../uavcast-pro/connectivity/vpn.mdx) — sarili mong Tailscale o ZeroTier network.
 - **Sa cloud**: kapag naka-pair, pinananatili ng drone ang isang outbound na MQTT connection sa Fleet Manager na may certificate authentication. Tingnan ang [I-pair ang drone sa Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## Ano ang magagawa mo rito {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ Ang UAVmatrix Fleet Manager ang cloud dashboard na kasama nito. Kapag i-na-pair 
 | Video | Raspberry Pi CSI at USB camera, dalawang camera na may RC switching o dual stream, audio, at custom GStreamer pipeline | [Camera at video](../uavcast-pro/camera/index.mdx) |
 | Recording | Nire-record ang video at telemetry ng bawat lipad sa drone, kasama ang flight review player | [Mga recording](../uavcast-pro/camera/recordings.mdx) |
 | Mapa ng lipad | Live map, cockpit HUD, arm/disarm, RTL at loiter, mission planner, MAVLink inspector, pagsusuri ng log | [Mapa ng lipad](../uavcast-pro/flight-map/index.mdx) |
-| Koneksyon at network | 4G/LTE modem na may automatic APN, ang Fleet Manager VPN o sarili mong Tailscale o ZeroTier network, dynamic DNS, Wi-Fi vs modem priority | [Connectivity](/uavcast-pro/connectivity/) |
+| Koneksyon at network | 4G/LTE modem na may automatic APN, sarili mong Tailscale o ZeroTier VPN, dynamic DNS, Wi-Fi vs modem priority | [Connectivity](/uavcast-pro/connectivity/) |
 | RTK | NTRIP client na nagpapadala ng RTCM3 corrections sa flight controller | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Custom data | I-bridge ang mga sensor at script papunta sa MAVLink at i-chart ang mga ito | [Mga injector](../uavcast-pro/flight-controller/injectors.mdx), [Mga data stream](../uavcast-pro/data-streams.mdx) |
 

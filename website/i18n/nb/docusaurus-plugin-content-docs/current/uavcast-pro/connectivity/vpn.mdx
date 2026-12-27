@@ -1,6 +1,6 @@
 ---
-title: "Nå dronen over 4G med et VPN: Fleet Manager, Tailscale, ZeroTier"
-description: "Legg dronen og bakkestasjonen på ett privat nettverk med Fleet Manager VPN, eller ditt eget Tailscale- eller ZeroTier-nettverk, slik at telemetri og video fungerer over 4G/LTE."
+title: "Nå dronen over 4G med et VPN: Tailscale eller ZeroTier"
+description: "Legg dronen og bakkestasjonen på ett privat nettverk med ditt eget Tailscale- eller ZeroTier-nettverk, slik at telemetri og video fungerer over 4G/LTE."
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
@@ -9,43 +9,32 @@ sidebar_label: "VPN"
 
 Over 4G/LTE får dronen en adresse fra mobiloperatøren som bakkestasjonen ikke kan nå. Et VPN løser det: dronen og bakkestasjonen blir med i samme private nettverk og får faste adresser der, uansett hvor de er og hvilket nettverk de bruker. Åpne **Virtuelt privat nettverk** i sidepanelet.
 
-Raskeste vei er **Fleet Manager VPN**, som følger med UAVcast-Pro-lisensen din. Har du allerede et eget Tailscale-tailnet eller ZeroTier-nettverk, kan UAVcast-Pro bli med i det i stedet.
+UAVcast-Pro kobler dronen til ditt eget **Tailscale**-tailnet eller **ZeroTier**-nettverk. Velg det du allerede bruker, eller det som er enklest å sette opp for teamet ditt.
 
-<Screenshot id="uavcast-pro/private-network" alt="Siden Virtuelt privat nettverk med VPN aktivert, Tailscale valgt, fanen Fleet Manager og VPN-informasjon som viser Ikke tilkoblet" caption="Virtuelt privat nettverk med Tailscale valgt på en drone som ikke er paret eller logget inn ennå." />
+<Screenshot id="uavcast-pro/private-network" alt="Siden Virtuelt privat nettverk med VPN aktivert, Tailscale valgt og VPN-informasjon som viser Ikke tilkoblet" caption="Virtuelt privat nettverk med Tailscale valgt på en drone som ikke er logget inn ennå." />
+
+:::note Fleet Manager kjører ikke lenger sin egen VPN
+Fleet Manager viser dronene dine på det live kartet og styrer dem over hver drones egen krypterte forbindelse, uten at det er noe VPN å sette opp. Et VPN på denne siden er bare til for å sende telemetri og video direkte til en bakkestasjon, for eksempel QGroundControl eller Mission Planner. For å fly en paret drone fra en bakkestasjon, se [Koble en bakkestasjon til Fleet Manager](../../fleet-manager/connect-gcs.mdx).
+:::
 
 ## Hvilken bør jeg bruke? {#which-one-should-i-use}
 
-| | Fleet Manager VPN | Tailscale | ZeroTier |
-|---|---|---|---|
-| Konto | Din Fleet Manager-organisasjon (følger med lisensen din) | Din egen Tailscale-konto | Ditt eget ZeroTier-nettverk (selvadministrert) |
-| Oppsett på dronen | Ett klikk under eller etter paring | Logg inn med en nettleserlenke eller en autentiseringsnøkkel | Lim inn en nettverks-ID |
-| Bakkestasjoner | Koblet til fra Fleet Managers side **Nettverk**, med strømmer satt opp med strømbindinger | Bli med i tailnettet ditt | Bli med i nettverket ditt |
-| Passer best for | Operatører flest, og alle flåter | Team som allerede bruker Tailscale | Team som allerede bruker ZeroTier |
+| | Tailscale | ZeroTier |
+|---|---|---|
+| Konto | Din egen Tailscale-konto | Ditt eget ZeroTier-nettverk (selvadministrert) |
+| Oppsett på dronen | Logg inn med en nettleserlenke eller en autentiseringsnøkkel | Lim inn en nettverks-ID |
+| Bakkestasjoner | Bli med i tailnettet ditt | Bli med i nettverket ditt |
+| Passer best for | Team som allerede bruker Tailscale | Team som allerede bruker ZeroTier |
 
 Dronen kan være på ett VPN om gangen via denne siden.
 
 :::note UAVnet fases ut
-UAVnet, UAVmatrix sin hostede ZeroTier-kontroller på uavnet.uavmatrix.com, avvikles til fordel for Fleet Manager. Hvis dronene dine bruker et UAVnet-nettverk, flytt dem til Fleet Manager VPN. Knappen **Åpne UAVNet-kontrolleren** på denne siden åpner UAVnet.
+UAVnet, UAVmatrix sin hostede ZeroTier-kontroller på uavnet.uavmatrix.com, avvikles. Hvis dronene dine bruker et UAVnet-nettverk, flytt dem til ditt eget Tailscale- eller ZeroTier-nettverk. Knappen **Åpne UAVNet-kontrolleren** på denne siden åpner UAVnet.
 :::
-
-## Fleet Manager VPN {#fleet-manager-vpn}
-
-Fleet Manager VPN er organisasjonens private nettverk, drevet av Fleet Manager gjennom Tailscale-klienten. Du trenger ingen Tailscale-konto.
-
-<Steps>
-
-1. I Fleet Manager åpner du **Nettverk** og velger **Aktiver VPN-nettverk** hvis det ikke er på ennå. Se [Nettverk og VPN](../../fleet-manager/network/index.mdx).
-2. [Par dronen](../fleet-pairing.mdx) og behold **Aktiver VPN for denne dronen** avkrysset i paringsveiviseren. En drone som allerede er paret, kobler seg til fra fanen **Fleet Manager** på denne siden (se nedenfor), eller med **Send til drone** på **Nettverk**-siden i Fleet Manager.
-3. Legg hver bakkestasjon til nettverket fra **Nettverk**-siden i Fleet Manager: [Koble til en bakkestasjon](../../fleet-manager/connect-gcs.mdx).
-4. Send strømmer dit med en [strømbinding](../../fleet-manager/network/stream-bindings.mdx). Fleet Manager legger til målet på [Bakkestasjoner](../ground-stations/index.mdx)-siden på dronen for deg.
-
-</Steps>
-
-Et trinn-for-trinn-oppsett for flyging over 4G finnes i [Fly utenfor synsrekkevidde over 4G](../../guides/bvlos-4g.mdx).
 
 ## Tailscale {#tailscale}
 
-Bruk dette for ditt eget tailnet, eller for Fleet Manager VPN på en drone som allerede er paret. UAVcast-Pro installerer Tailscale. Velg hvordan dronen logger inn på en av de tre fanene.
+UAVcast-Pro installerer Tailscale. Velg hvordan dronen logger inn på en av de to fanene.
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="Web-innlogging" default>
@@ -73,22 +62,11 @@ Bruk dette for ditt eget tailnet, eller for Fleet Manager VPN på en drone som a
 Bruk dette for droner der du ikke har en nettleser for hånden, eller når du setter opp mange droner på samme måte.
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-Hvis dronen er [paret med Fleet Manager](../fleet-pairing.mdx) og organisasjonen din har VPN aktivert, velger du **Koble til Fleet Manager VPN**. Tilkoblingen kan ta opptil 30 sekunder. Statusen viser deretter **Tilkoblet Fleet Manager**.
-
-Ikke paret ennå? Fanen viser **Ikke koblet sammen med Fleet Manager** og lenker til **Gå til sammenkobling med Fleet Manager**.
-
-</TabItem>
 </Tabs>
 
-Installer Tailscale på bakkestasjonen, logg inn på samme tailnet, og bruk Tailscale-IP-en (`100.x.y.z`) som mål under **Bakkestasjoner**.
+Installer Tailscale på bakkestasjonen, logg inn på samme tailnet, og bruk Tailscale-IP-en (`100.x.y.z`) som mål under **Ground Control Stations**.
 
 Når den er tilkoblet, tar **Slå av grensesnitt** Tailscale-grensesnittet ned uten å logge ut, **Slå på grensesnitt** bringer det tilbake, og **Logg ut** fjerner enheten fra tailnettet.
-
-:::warning Fleet Manager VPN erstatter din egen Tailscale-innlogging
-Fleet Manager VPN kjører på Tailscale med Fleet Managers egen innloggingsserver. Når du kobler til, logges dronen ut av ditt eget tailnet. Hvis SSH-økten din går over det tailnettet, brytes den. Gjør dette fra det lokale nettverket.
-:::
 
 ## ZeroTier {#zerotier}
 
@@ -118,7 +96,7 @@ Bruk dette hvis du kjører ditt eget ZeroTier-nettverk, for eksempel i ZeroTier 
 
 </Steps>
 
-Under [Bakkestasjoner](../ground-stations/index.mdx) setter du **Mål-IP eller vert** til bakkestasjonens ZeroTier-IP. Telemetri og video går nå gjennom VPN-et.
+Under [Ground Control Stations](../ground-stations/index.mdx) setter du **Mål-IP eller vert** til bakkestasjonens ZeroTier-IP. Telemetri og video går nå gjennom VPN-et.
 
 :::tip Bytte mellom Wi-Fi og 4G
 ZeroTier og Tailscale følger det beste tilgjengelige nettverket. Du kan starte på Wi-Fi på flyfeltet, og forbindelsen går over til modemet når Wi-Fi blir utenfor rekkevidde, uten at noen adresse endres.

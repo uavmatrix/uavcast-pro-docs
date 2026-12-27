@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Konfiguracja organizacji {/* #set-up-your-organization */}
 
-Wszystko w Fleet Manager należy do organizacji: drony, misje, sieć VPN, powiązania strumieni i członkowie zespołu. Utwórz organizację, zanim sparujesz pierwszego drona.
+Wszystko w Fleet Manager należy do organizacji: drony, misje i członkowie zespołu. Utwórz organizację, zanim sparujesz pierwszego drona.
 
 ## Logowanie {/* #sign-in */}
 
@@ -31,7 +31,7 @@ Dane profilu (imię, e-mail, hasło) zarządzane są w twoim koncie UAVmatrix, a
 
 <Steps>
 
-1. Otwórz przełącznik organizacji u góry paska bocznego i wybierz **Create organization**. Jeśli nie masz jeszcze organizacji, strony takie jak **Fleet** i **Network** pokażą **No Organization Yet** z przyciskiem **Create Organization**.
+1. Otwórz przełącznik organizacji u góry paska bocznego i wybierz **Create organization**. Jeśli nie masz jeszcze organizacji, strony takie jak **Fleet** i **Connect GCS** pokażą **No Organization Yet** z przyciskiem **Create Organization**.
 2. Wpisz **Organization Name** (od 2 do 50 znaków), na przykład nazwę firmy lub „Survey Operations North”. Jeśli chcesz, dodaj **Description (optional)**.
 3. Wybierz **Create**.
 
@@ -39,7 +39,7 @@ Dane profilu (imię, e-mail, hasło) zarządzane są w twoim koncie UAVmatrix, a
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Okno Create Organization z polami Organization Name i Description" caption="Okno Create Organization wypełnione nazwą firmy, na przykład Nordic Aerial Survey AS." />
 
-Zostajesz **Owner** organizacji. Fleet Manager tworzy też w tle prywatną sieć VPN dla organizacji. Jest ona wyłączona, dopóki nie [włączysz VPN](./network/index.mdx).
+Zostajesz **Owner** organizacji.
 
 :::note Jedna organizacja na właściciela
 Każdy użytkownik może utworzyć (i posiadać) jedną organizację. Jeśli spróbujesz utworzyć drugą, Fleet Manager odpowie **You already own an organization**. Nadal możesz być Admin lub Viewer w dowolnej liczbie innych organizacji, na przykład u klienta lub partnera.
@@ -47,7 +47,7 @@ Każdy użytkownik może utworzyć (i posiadać) jedną organizację. Jeśli spr
 
 ## Przełączanie między organizacjami {/* #switch-between-organizations */}
 
-Jeśli należysz do więcej niż jednej organizacji, przełącznik u góry paska bocznego wyświetla je w sekcji **Organizations**. Wybrana organizacja decyduje o tym, co pokazują **Fleet**, **Fleet Map**, **Missions**, **Network** oraz panel. Fleet Manager zapamiętuje twój wybór w tej przeglądarce.
+Jeśli należysz do więcej niż jednej organizacji, przełącznik u góry paska bocznego wyświetla je w sekcji **Organizations**. Wybrana organizacja decyduje o tym, co pokazują **Fleet**, **Fleet Map**, **Missions**, **Connect GCS** oraz panel. Fleet Manager zapamiętuje twój wybór w tej przeglądarce.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Otwarty przełącznik organizacji w pasku bocznym, z listą dwóch organizacji" caption="Otwarty przełącznik organizacji z listą Nordwind Aerial Services i Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Jeśli należysz do więcej niż jednej organizacji, przełącznik u góry paska
 Przejdź do **Settings → Organizations**. Karta zawiera organizacje, w których jesteś Owner lub Admin.
 
 - **Zmiana nazwy lub opisu:** Owner lub Admin. Edytuj **Name** lub **Description** i wybierz **Save Changes**.
-- **Usunięcie:** tylko Owner. Wybierz **Delete Organization** i potwierdź. Usuwa to wszystkie drony, ich historię telemetrii, misje, powiązania strumieni i członkostwa w zespole. Nie można tego cofnąć.
+- **Usunięcie:** tylko Owner. Wybierz **Delete Organization** i potwierdź. Usuwa to wszystkie drony, ich historię telemetrii, misje i członkostwa w zespole. Nie można tego cofnąć.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Karta Organizations w Settings z nazwą, opisem i przyciskiem Delete Organization" caption="Settings → Organizations dla Owner, z przyciskami Save Changes i Delete Organization." />
 

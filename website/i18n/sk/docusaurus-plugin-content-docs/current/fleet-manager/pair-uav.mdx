@@ -77,7 +77,7 @@ Riadok končiaci na `succeeded!` znamená, že port je otvorený. Čokoľvek in�
 
 ## Odoslanie videa a telemetrie do pozemnej stanice {#send-video-and-telemetry-to-a-ground-station}
 
-Párovanie nespúšťa žiadne streamy. Ak chcete lietať z QGroundControl alebo Mission Planner, [pripojte pozemnú stanicu](./connect-gcs.mdx) k VPN a pridajte [priradenie streamu](./network/stream-bindings.mdx). Fleet Manager dá každému priradeniu vlastný blok portov (video, miesto pre kameru 2 a zvuk, a telemetriu), takže do jednej pozemnej stanice môže streamovať viac dronov naraz. Prvý dron používa predvolené 5600 a 14550; ostatné porty prečítajte v stĺpci **Porty** priradenia.
+Párovanie nespúšťa žiadne streamy a Fleet Manager dron zobrazí na živej mape s telemetriou bez akéhokoľvek ďalšieho nastavovania. Ak chcete lietať zo softvéru pozemnej stanice na vlastnom počítači, pozrite si [Pripojenie pozemnej stanice](./connect-gcs.mdx): MavCraft sa pripojí cez direct link dronu a QGroundControl alebo Mission Planner cez vlastnú VPN dronu.
 
 ## Ak párovanie zlyhá {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Párovanie nespúšťa žiadne streamy. Ak chcete lietať z QGroundControl alebo
 
 ## Opätovné spárovanie toho istého dronu {#pairing-the-same-drone-again}
 
-Opätovné spárovanie dronu do **tej istej** organizácie zachová jeho názov, históriu telemetrie a priradenia streamov a len obnoví certifikát. Potrebujete ho po výbere **Odpojiť od flotily** v UAVcast-Pro alebo keď Fleet Manager zobrazí **Treba znova spárovať**. Pozri [Opätovné spárovanie dronu](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Opätovné spárovanie dronu do **tej istej** organizácie zachová jeho názov a históriu telemetrie a len obnoví certifikát. Potrebujete ho po výbere **Odpojiť od flotily** v UAVcast-Pro alebo keď Fleet Manager zobrazí **Treba znova spárovať**. Pozri [Opätovné spárovanie dronu](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

@@ -21,7 +21,7 @@ Autopilot-firmware med öppen källkod för multikoptrar, flygplan, VTOL, markfa
 
 ### Autentiseringsnyckel {#auth-key}
 
-En Tailscale-nyckel som loggar in en enhet i ett tailnet utan webbläsare. Fleet Manager använder autentiseringsnycklar för att placera markstationer på organisationens VPN.
+En Tailscale-nyckel som loggar in en enhet i ett tailnet utan webbläsare. UAVcast-Pro kan använda en för att ansluta en drönare till ditt Tailscale-nätverk.
 
 ### Bitrate {#bitrate}
 
@@ -119,10 +119,6 @@ Transportprotokollet som UAVcast-Pro använder för video och telemetri: snabbt 
 
 ArduPilot-parametrar som anger vilket protokoll en seriell port talar (2 = MAVLink2) och hur snabbt.
 
-### Strömbindning {#stream-binding}
-
-I Fleet Manager en länk som skickar en drönares video och telemetri till en markstation på egna portar.
-
 ### sysid / compid {#sysid--compid}
 
 MAVLink-system-ID (vilken farkost) och komponent-ID (vilken del av den). Flygkontrollen har oftast sysid 1, compid 1.
@@ -133,11 +129,11 @@ Ett privat Tailscale-nätverk.
 
 ### Tailscale {#tailscale}
 
-Ett VPN baserat på WireGuard. UAVcast-Pro kan ansluta till ditt tailnet eller till Fleet Manager-organisationens nätverk.
+Ett VPN baserat på WireGuard. UAVcast-Pro kan ansluta till ditt tailnet.
 
 ### UAVnet {#uavnet}
 
-Den hostade ZeroTier-nätverkskontrollen från UAVmatrix på uavnet.uavmatrix.com. Den avvecklas till förmån för Fleet Manager-VPN:et. Befintliga användare bör flytta till Fleet Manager.
+Den hostade ZeroTier-nätverkskontrollen från UAVmatrix på uavnet.uavmatrix.com. Den avvecklas. Flytta till ditt eget Tailscale- eller ZeroTier-nätverk.
 
 ### VRS (virtuell referensstation) {#vrs-virtual-reference-station}
 

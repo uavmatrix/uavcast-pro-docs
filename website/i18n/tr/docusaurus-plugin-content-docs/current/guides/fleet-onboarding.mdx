@@ -1,13 +1,13 @@
 ---
 title: "Fleet Manager ile bir drone filosunu sisteme alma"
 sidebar_label: Bir filoyu sisteme alma
-description: "Lisansları planlayın, ardından 20+ UAVcast-Pro drone'unu adlandırıp eşleştirerek UAVmatrix Fleet Manager'a bağlayın; ekip rolleri, organizasyon VPN'i ve stream binding'ler ile."
+description: "Lisansları planlayın, ardından 20+ UAVcast-Pro drone'unu adlandırıp eşleştirerek UAVmatrix Fleet Manager'a bağlayın; ekip rolleri ve yer kontrol istasyonlarıyla."
 sidebar_position: 9
 ---
 
 # Fleet Manager ile bir drone filosunu sisteme alma {/* #onboard-a-fleet-of-drones-with-fleet-manager */}
 
-Bu kılavuz, örneğin 20 drone'luk bir filoyu tek seferde [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) sistemine almayı anlatır: lisanslar, adlandırma, eşleştirme, organizasyon VPN'i ve yer kontrol istasyonlarının drone'lara bağlanması. Her drone'un zaten uçuş kontrolcüsü bağlı ve internet erişimi olan bir UAVcast-Pro çalıştırdığı varsayılır.
+Bu kılavuz, örneğin 20 drone'luk bir filoyu tek seferde [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) sistemine almayı anlatır: lisanslar, adlandırma, eşleştirme ve yer kontrol istasyonlarının bağlanması. Her drone'un zaten uçuş kontrolcüsü bağlı ve internet erişimi olan bir UAVcast-Pro çalıştırdığı varsayılır.
 
 ## 1. Lisansları planlayın {/* #1-plan-the-licenses */}
 
@@ -44,8 +44,7 @@ Her drone için tekrarlayın. Yan yana iki tarayıcı penceresiyle (drone'un UAV
 2. Fleet Manager'da **Fleet → Connect a drone** bölümüne gidin.
 3. **Select Organization**, ardından **Enter Pairing Code** seçin.
 4. **Confirm Device**: adı, ana bilgisayar adını, mimariyi ve UAVcast sürümünü kontrol edin; böylece eşleştirdiğinizi düşündüğünüz drone'u gerçekten eşleştirirsiniz.
-5. **VPN Connection**: yer kontrol istasyonlarının drone'a organizasyonun VPN'i üzerinden ulaşmasını istiyorsanız **Enable VPN for this UAV** seçeneğini işaretleyin. Drone zaten Tailscale kullanıyorsa, **Replace existing VPN with Fleet Manager network** seçeneği onu organizasyonun ağına taşır.
-6. **Complete Pairing** seçin. UAVcast-Pro'da **Fleet Connection** durumu **Connected** olur.
+5. **Complete Pairing** seçin. UAVcast-Pro'da **Fleet Connection** durumu **Connected** olur.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Hatalar ve anlamları: [Eşleştirme kodu geçersiz veya süresi dolmuş](../tro
 
 ## 6. Yer kontrol istasyonlarını bağlayın {/* #6-connect-the-ground-stations */}
 
-<Steps>
+Fleet Manager, her drone'u canlı haritada telemetri ve kontrolle gösterir; VPN yoktur ve kurulum gerekmez. Bir drone'u bir operatörün bilgisayarındaki yer kontrol yazılımıyla uçurmak için:
 
-1. **Network** bölümüne gidin; organizasyonun VPN'i henüz açık değilse **Enable VPN Network** düğmesine basın.
-2. **Connect a Device** düğmesine basın, **Ground Control Station (GCS)** seçeneğini belirleyin ve **GCS Connection Command** komutunu kopyalayın. Tailscale kurulu olan **yer kontrol istasyonu dizüstü bilgisayarında** bir terminalde çalıştırın. UAVcast-Pro'ya yapıştırmayın.
-3. Dizüstü bilgisayar bağlandığında **Ground Stations** altında görünür.
-4. **Stream Bindings** altında **Add Stream Binding** düğmesine basın ve her drone'u onu alması gereken yer kontrol istasyonuna bağlayın. Fleet Manager hedefi drone'a gönderdiği için drone çevrimiçi olmalıdır.
-5. Her bağlama, o yer kontrol istasyonunda kendi port bloğunu alır: ilk drone varsayılan 5600 (video) ve 14550 (telemetri) portlarını kullanır, her ek drone bir sonraki boş bloğu alır. Yer kontrol istasyonu yazılımını her bağlamada gösterilen portlarla ayarlayın.
+- **MavCraft:** Fleet Manager'da **Connect GCS** sayfasındaki drone'un **Connect ID** değerini kopyalayıp MavCraft'a yapıştırın. Operatör, drone üzerinde UAVcast-Pro'da **Yer Kontrol İstasyonları → Direct link** altından bağlantıyı onaylar. VPN yok, port yönlendirme yok.
+- **QGroundControl veya Mission Planner:** UAVcast-Pro'da drone'un kendi Tailscale veya ZeroTier VPN'ini kurun, dizüstü bilgisayarı aynı ağa alın ve drone'un **Yer Kontrol İstasyonları** sayfasına kendi portlarıyla bir hedef olarak ekleyin.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Birden çok drone'u otomatik atanmış portlarla tek bir yer kontrol istasyonuna bağlayan stream binding'ler içeren Fleet Manager Network sayfası" caption="Network → Stream Bindings: her bağlama yer kontrol istasyonunu ve video ile telemetri portlarını gösterir." />
-
-Ayrıntılar: [Bir yer kontrol istasyonu bağlama](../fleet-manager/connect-gcs.mdx) ve [Stream bindings](../fleet-manager/network/stream-bindings.mdx).
-
-:::note Çift akış ve ses
-Her bağlama, yer kontrol istasyonunda kendi port bloğunu alır; bu blokta drone'un ikinci kamerası ve sesi için video portundan sonra yer ayrılır. Böylece birkaç drone aynı yer kontrol istasyonunu paylaşabilir.
-:::
+Ayrıntılar: [Yer kontrol istasyonunu bağlayın](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Günlük kullanım {/* #7-day-to-day */}
 

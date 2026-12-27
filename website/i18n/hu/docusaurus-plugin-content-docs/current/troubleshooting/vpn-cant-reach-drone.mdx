@@ -1,7 +1,7 @@
 ---
 title: "A VPN csatlakozik, de nem éri el a drónt"
 sidebar_label: "A VPN nem éri el a drónt"
-description: "A Fleet Manager VPN, a Tailscale vagy a ZeroTier csatlakozva mutatja, de a drón nem pingelhető? Ellenőrizze a jóváhagyást, a hálózatot vagy a tailnetet, az internetet és a GCS IP-címét."
+description: "A Tailscale vagy a ZeroTier csatlakozva mutatja, de a drón nem pingelhető? Ellenőrizze a jóváhagyást, a hálózatot vagy a tailnetet, az internetet és a GCS IP-címét."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ A drón és a laptop is azt jelzi, hogy a VPN-en van, de a drón VPN-címére k�
 
 </Steps>
 
-Privát ZeroTier-hálózaton minden csatlakozó eszközt (drón, laptop, tablet) egyszer jóvá kell hagyni a vezérlőben, mielőtt címet kap. (Az UAVnet-hálózatok szintén privátok; az UAVnet-et éppen kivezetik, ezért térjen át a Fleet Manager VPN-re.)
+Privát ZeroTier-hálózaton minden csatlakozó eszközt (drón, laptop, tablet) egyszer jóvá kell hagyni a vezérlőben, mielőtt címet kap. (Az UAVnet-hálózatok szintén privátok; az UAVnet-et éppen kivezetik, ezért térjen át a saját Tailscale- vagy ZeroTier-hálózatára.)
 
 **Tailscale:** ha a drón bent van, a **Csatlakozva** állapot és egy **IPv4-cím** (100.x.y.z) jelenik meg. Ha a **Nincs kapcsolat** áll, használja a **Webes bejelentkezés → Bejelentkezési URL létrehozása** lehetőséget, vagy a **Hitelesítési kulcs** fület a Tailscale-adminisztrációs konzolból származó kulccsal.
 
@@ -40,10 +40,8 @@ Mindkét végpontnak ugyanazon a ZeroTier-hálózaton vagy ugyanazon a tailneten
 
 - **ZeroTier**: a laptopon csatlakozzon ugyanahhoz a **Hálózatazonosítóhoz**, és a laptopot is hagyja jóvá a vezérlőben. Windowson a ZeroTier tálcaikonját nézze meg; Linuxon futtassa az `sudo zerotier-cli listnetworks` parancsot. Az állapotnak `OK`-nak kell lennie.
 - **Tailscale**: a Tailscale-kliens egyszerre csak egy tailneten lehet. A laptopon futtassa a `tailscale status` parancsot. A drónnak szerepelnie kell a listában. Ha nem, a laptop másik fiókba vagy tailnetbe van bejelentkezve.
-- **Fleet Manager VPN**: ha a drónt Fleet Managerrel és VPN-nel párosították, az a szervezet hálózatán van, nem a személyes Tailscale-hálózatán. Csatlakoztassa a laptopot a Fleet Manager **Hálózat** alatt megadott paranccsal (`tailscale up --login-server=… --authkey=…`), és **a laptopon futtassa, a drónon soha**. Lásd: [Földi állomás csatlakoztatása](../fleet-manager/connect-gcs.mdx).
-
-:::warning A párosítás lecserélheti a drón VPN-jét
-Ha a drónt a Fleet Managerben úgy párosítja, hogy be van kapcsolva az **A meglévő VPN lecserélése a Fleet Manager hálózatára** beállítás, a drón kilép a jelenlegi Tailscale-hálózatából, és a szervezet hálózatához csatlakozik. A régi tailnetben lévő laptopok már nem érik el.
+:::note Párosított drónt repül földi állomásról?
+A Fleet Manager már nem működtet saját VPN-t. A MavCraftból, a QGroundControlból vagy a Mission Plannerből párosított drónhoz való csatlakozáshoz lásd: [Földi állomás csatlakoztatása a Fleet Managerhez](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## 3. ellenőrzés: Lejárt Tailscale-kulcs {/* #check-3 */}
@@ -66,4 +64,4 @@ Ha a `ping <drone-vpn-ip>` működik:
 
 [Töltse le a naplókat](./collect-logs.mdx) úgy, hogy a **VPN-kezelő** legyen kiválasztva, és küldje el a **support@uavmatrix.com** címre a `zerotier-cli listnetworks` vagy a `tailscale status` kimenetével együtt, mind a drónról, mind a laptopról.
 
-Kapcsolódó: [VPN-beállítások](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager-hálózat](../fleet-manager/network/index.mdx)
+Kapcsolódó: [VPN-beállítások](../uavcast-pro/connectivity/vpn.mdx) · [Földi állomás csatlakoztatása a Fleet Managerhez](../fleet-manager/connect-gcs.mdx)

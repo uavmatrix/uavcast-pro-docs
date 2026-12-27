@@ -24,7 +24,7 @@ UAVcast-Pro **menghantar** telemetri dan video ke setiap stesen darat. Stesen da
 Sejak v6.5.0 penghala telemetri tidak mendengar pada TCP 5760. Stesen darat bersambung melalui UDP ke destinasi yang anda tambahkan.
 :::
 
-**Dengan pengikatan strim Fleet Manager**, drone pertama yang diikat kepada stesen darat menggunakan 5600/14550, dan setiap drone tambahan mendapat blok port sendiri: satu port video dengan ruang untuk kamera 2 dan audio selepasnya, serta satu port telemetri. Baca port pada setiap ikatan.
+Apabila beberapa drone strim ke satu stesen darat, berikan setiap satu port sendiri dalam UAVcast-Pro: satu port video dengan ruang untuk kamera 2 dan audio selepasnya, serta satu port telemetri. Drone pertama menggunakan 5600/14550.
 
 ## Drone: perkhidmatan yang anda sambungkan {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Drone membuka sambungan ini sendiri. Rangkaian yang hanya membenarkan trafik web
 | `install.uavmatrix.com` | 443 | HTTPS | Pemasang dan kemas kini |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Pemasangan Fleet Manager |
 | Broker Fleet Manager | **8883** | MQTT melalui TLS (sijil klien) | Status, telemetri dan arahan Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Pelayan log masuk VPN Fleet Manager |
 | Pengagih NTRIP anda | 2101 (atau mengikut tetapan) | TCP, TLS pilihan | Pembetulan RTCM |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (dan 443 sebagai gantian) | UDP | Terowong VPN |
 | Pembekal DNS anda | 443 | HTTPS | Kemas kini DNS dinamik |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Tambahkan lebih banyak port jika anda menggunakan port telemetri atau video lain, atau beberapa drone melalui pengikatan strim Fleet Manager.
+Tambahkan lebih banyak port jika anda menggunakan port telemetri atau video lain, atau beberapa drone ke satu stesen darat.

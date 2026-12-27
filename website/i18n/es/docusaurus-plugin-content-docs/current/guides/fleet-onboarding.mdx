@@ -1,13 +1,13 @@
 ---
 title: "Incorpora una flota de drones con Fleet Manager"
 sidebar_label: Incorporar una flota
-description: "Planifica las licencias y luego nombra, empareja y conecta más de 20 drones UAVcast-Pro a UAVmatrix Fleet Manager, con roles de equipo, la VPN de la organización y las vinculaciones de stream."
+description: "Planifica las licencias y luego nombra, empareja y conecta más de 20 drones UAVcast-Pro a UAVmatrix Fleet Manager, con roles de equipo y estaciones de control en tierra."
 sidebar_position: 9
 ---
 
 # Incorpora una flota de drones con Fleet Manager {/* #onboard-a-fleet-of-drones-with-fleet-manager */}
 
-Esta guía explica cómo incorporar una flota de, por ejemplo, 20 drones a [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) de una sola vez: licencias, nombres, emparejamiento, la VPN de la organización y la conexión de las estaciones de control en tierra con los drones. Supone que cada dron ya ejecuta UAVcast-Pro con su controlador de vuelo conectado y acceso a internet.
+Esta guía explica cómo incorporar una flota de, por ejemplo, 20 drones a [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) de una sola vez: licencias, nombres, emparejamiento y la conexión de las estaciones de control en tierra. Supone que cada dron ya ejecuta UAVcast-Pro con su controlador de vuelo conectado y acceso a internet.
 
 ## 1. Planifica las licencias {/* #1-plan-the-licenses */}
 
@@ -44,8 +44,7 @@ Repite el proceso con cada dron. Con dos ventanas del navegador una al lado de l
 2. En Fleet Manager, ve a **Fleet → Connect a drone**.
 3. Selecciona **Select Organization** y luego **Enter Pairing Code**.
 4. **Confirm Device**: revisa el nombre, el nombre de host, la arquitectura y la versión de UAVcast, para emparejar el dron que crees estar emparejando.
-5. **VPN Connection**: marca **Enable VPN for this UAV** si las estaciones de control en tierra deben llegar al dron a través de la VPN de la organización. Si el dron ya usa Tailscale, **Replace existing VPN with Fleet Manager network** lo mueve a la red de la organización.
-6. Selecciona **Complete Pairing**. En UAVcast-Pro, **Fleet Connection** cambia a **Connected**.
+5. Selecciona **Complete Pairing**. En UAVcast-Pro, **Fleet Connection** cambia a **Connected**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Abre **Fleet**. Cada dron debe aparecer como en línea. En **Fleet Map**, cada d
 
 ## 6. Conecta las estaciones de control en tierra {/* #6-connect-the-ground-stations */}
 
-<Steps>
+Fleet Manager en sí muestra cada dron en el mapa en vivo con telemetría y control, sin VPN y sin nada que configurar. Para volar un dron desde software de control en tierra en la computadora de un operador:
 
-1. Ve a **Network** y presiona **Enable VPN Network** si la VPN de la organización aún no está activa.
-2. Presiona **Connect a Device**, elige **Ground Control Station (GCS)** y copia el **GCS Connection Command**. Ejecútalo en una terminal **en la laptop de la estación de control en tierra**, con Tailscale instalado. No lo pegues en UAVcast-Pro.
-3. La laptop aparece en **Ground Stations** una vez conectada.
-4. En **Stream Bindings**, presiona **Add Stream Binding** y vincula cada dron con la estación de control en tierra que debe recibirlo. El dron debe estar en línea, porque Fleet Manager le envía el destino.
-5. Cada vinculación obtiene su propio bloque de puertos en esa estación de control en tierra: el primer dron usa los predeterminados, 5600 (video) y 14550 (telemetría), y cada dron adicional recibe el siguiente bloque libre. Configura el software de la estación de control en tierra con los puertos que se muestran en cada vinculación.
+- **MavCraft:** copia el **Connect ID** del dron desde **Connect GCS** en Fleet Manager y pégalo en MavCraft. El operador aprueba la conexión en el dron, en UAVcast-Pro, en **Ground Control Stations → Direct link**. Sin VPN y sin reenvío de puertos.
+- **QGroundControl o Mission Planner:** configura la VPN propia de Tailscale o ZeroTier del dron en UAVcast-Pro, pon la laptop en la misma red y añádela como destino en la página **Ground Control Stations** del dron, con sus propios puertos.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Página Network de Fleet Manager con vinculaciones de stream que conectan varios drones a una estación de control en tierra con puertos asignados automáticamente" caption="Network → Stream Bindings: cada vinculación muestra su estación de control en tierra y sus puertos de video y telemetría." />
-
-Detalles: [Conecta una estación de control en tierra](../fleet-manager/connect-gcs.mdx) y [Vinculaciones de stream](../fleet-manager/network/stream-bindings.mdx).
-
-:::note Dual stream y audio
-Cada vinculación obtiene su propio bloque de puertos en la estación de control en tierra, con espacio para la segunda cámara del dron y el audio después de su puerto de video, de modo que varios drones pueden compartir una misma estación de control en tierra.
-:::
+Detalles: [Conecta una estación de control en tierra](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Uso diario {/* #7-day-to-day */}
 

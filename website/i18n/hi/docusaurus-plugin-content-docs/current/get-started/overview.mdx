@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager इसका क्लाउड डैशबोर्ड
 ```
 
 - **ड्रोन पर**: UAVcast-Pro फ़्लाइट कंट्रोलर के सीरियल पोर्ट को संभालता है और हर जोड़े गए ग्राउंड स्टेशन तक MAVLink भेजता है। कैमरा सर्वर H.264 एन्कोड करता है और उन्हीं ग्राउंड स्टेशनों को UDP पर RTP भेजता है। जब तक आप कुछ जोड़ते नहीं, कोई भी बाहर से आने वाले टेलीमेट्री कनेक्शन नहीं सुनता।
-- **ड्रोन और ज़मीन के बीच**: लोकल नेटवर्क पर ग्राउंड स्टेशन का अपना IP काफ़ी है। 4G पर ड्रोन का कोई सार्वजनिक पता नहीं होता, इसलिए दोनों सिरों को VPN पर डालना पड़ता है। [Fleet Manager VPN](../uavcast-pro/connectivity/vpn.mdx), जो हर लाइसेंस में शामिल है, यह आपके लिए करता है; UAVcast-Pro आपके अपने Tailscale या ZeroTier नेटवर्क से भी जुड़ सकता है।
+- **ड्रोन और ज़मीन के बीच**: लोकल नेटवर्क पर ग्राउंड स्टेशन का अपना IP काफ़ी है। 4G पर ड्रोन का कोई सार्वजनिक पता नहीं होता, इसलिए दोनों सिरों को [VPN](../uavcast-pro/connectivity/vpn.mdx) पर डालना पड़ता है — आपका अपना Tailscale या ZeroTier नेटवर्क।
 - **क्लाउड में**: पेयर होने पर ड्रोन Fleet Manager से एक आउटबाउंड, सर्टिफ़िकेट से प्रमाणित MQTT कनेक्शन बनाए रखता है। देखें [ड्रोन को Fleet Manager से पेयर करना](../uavcast-pro/fleet-pairing.mdx)।
 
 ## इससे आप क्या कर सकते हैं {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager इसका क्लाउड डैशबोर्ड
 | वीडियो | Raspberry Pi CSI और USB कैमरे, RC स्विचिंग या डुअल स्ट्रीम वाले दो कैमरे, ऑडियो, कस्टम GStreamer पाइपलाइन | [कैमरा और वीडियो](../uavcast-pro/camera/index.mdx) |
 | रिकॉर्डिंग | हर उड़ान का वीडियो और टेलीमेट्री ड्रोन पर रिकॉर्ड करता है, फ़्लाइट रिव्यू प्लेयर के साथ | [रिकॉर्डिंग](../uavcast-pro/camera/recordings.mdx) |
 | फ़्लाइट मैप | लाइव मैप, कॉकपिट HUD, ARM/DISARM, RTL और लूइटर, मिशन प्लानर, MAVLink इंस्पेक्टर, लॉग विश्लेषण | [फ़्लाइट मैप](../uavcast-pro/flight-map/index.mdx) |
-| कनेक्टिविटी | ऑटोमैटिक APN वाले 4G/LTE मॉडेम, Fleet Manager VPN या आपका अपना Tailscale या ZeroTier नेटवर्क, डायनामिक DNS, Wi-Fi बनाम मॉडेम प्राथमिकता | [कनेक्टिविटी](/uavcast-pro/connectivity/) |
+| कनेक्टिविटी | ऑटोमैटिक APN वाले 4G/LTE मॉडेम, आपका अपना Tailscale या ZeroTier VPN, डायनामिक DNS, Wi-Fi बनाम मॉडेम प्राथमिकता | [कनेक्टिविटी](/uavcast-pro/connectivity/) |
 | RTK | NTRIP क्लाइंट, जो फ़्लाइट कंट्रोलर को RTCM3 सुधार भेजता है | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | कस्टम डेटा | अपने सेंसर और स्क्रिप्ट को MAVLink में जोड़कर उनका चार्ट बनाएँ | [इंजेक्टर](../uavcast-pro/flight-controller/injectors.mdx), [डेटा स्ट्रीम](../uavcast-pro/data-streams.mdx) |
 

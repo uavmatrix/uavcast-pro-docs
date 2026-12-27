@@ -63,7 +63,7 @@ Jos kuva jäätyy tai sotkeutuu harmaaksi pakettihäviön jälkeen, laske ensin 
 
 **Live-esikatselu** toistaa virran selaimessa sisäänrakennetun mediapalvelimen kautta (WebRTC portissa **8889**). Se on verkosta riippuen muutaman sadan millisekunnin jäljessä UDP-virrasta, jonka maa-asemasi saa. Katso video kokoruudulla uuteen välilehteen avaavalla painikkeella. Selaimet käynnistävät esikatselun mykistettynä. Poista mykistys soittimesta, jos käytät [ääntä](./audio.mdx).
 
-Esikatselu vaatii, että selain yhdistää suoraan dronen porttiin 8889. Se toimii lähiverkossa ja VPN:n yli, mutta ei Fleet Managerin **Avaa välityspalvelimella** -toiminnon kautta, joka välittää vain verkkokäyttöliittymän. Käytä esikatseluun **Avaa VPN:llä** -toimintoa.
+Esikatselu vaatii, että selain yhdistää suoraan dronen porttiin 8889. Se toimii lähiverkossa ja VPN:n yli, mutta ei Fleet Managerin **Open via Proxy** -toiminnon kautta, joka välittää vain verkkokäyttöliittymän. Internetin yli näet esikatselun tavoittamalla dronen sen omalla VPN-osoitteella (Tailscale tai ZeroTier).
 
 ## Virran lähettäminen {#how-the-stream-is-sent}
 

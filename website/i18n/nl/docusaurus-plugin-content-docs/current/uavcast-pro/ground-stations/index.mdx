@@ -34,7 +34,7 @@ Ondanks het label **Bestemmings-IP of Host** accepteert UAVcast-Pro alleen een I
 | Waar het grondstation zich bevindt | Gebruik |
 |---|---|
 | Zelfde Wi-Fi- of Ethernet-netwerk als de drone | Het LAN-adres van het grondstation, bijvoorbeeld `192.168.1.20`. |
-| Overal, via 4G/LTE | Het **VPN**-adres van het grondstation (ZeroTier, Tailscale of Fleet Manager). Zie [VPN](../connectivity/vpn.mdx). |
+| Overal, via 4G/LTE | Het **VPN**-adres van het grondstation (uw eigen ZeroTier- of Tailscale-netwerk). Zie [VPN](../connectivity/vpn.mdx). |
 | Meerdere computers | Één bestemming per computer. |
 
 ## Instellingen van de bestemming {/* #destination-settings */}
@@ -86,9 +86,9 @@ Voeg één bestemming per computer toe. Als twee grondstations op dezelfde compu
 
 Gebruik **Read Only** voor waarnemers, payloadoperators of een tweede scherm: zij zien alles maar kunnen het voertuig niet besturen.
 
-## Bestemmingen van Fleet Manager {/* #destinations-from-fleet-manager */}
+## Goedkeuren van een directe link vanuit Fleet Manager {/* #destinations-from-fleet-manager */}
 
-Wanneer de drone is gekoppeld aan Fleet Manager en u daar een streamkoppeling aanmaakt, voegt Fleet Manager de bestemming voor u toe. Deze kaarten tonen een wolkpictogram (*Managed by Fleet Manager*). Wijzig ze in Fleet Manager in plaats van hier. Zie [Koppelen met Fleet Manager](../fleet-pairing.mdx).
+Wanneer de drone is gekoppeld aan Fleet Manager, kan een MavCraft-grondstation de directe link van de drone gebruiken. Een wachtend verzoek verschijnt op deze pagina onder **Direct link**: selecteer **Allow** en bevestig de code van 6 cijfers om het goed te keuren. Zie [Een grondstation verbinden met Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Controleren of gegevens binnenkomen {/* #check-that-data-is-flowing */}
 

@@ -21,7 +21,7 @@ Firmware autopilot mã nguồn mở cho multicopter, máy bay, VTOL, rover và t
 
 ### Khóa xác thực {#auth-key}
 
-Khóa Tailscale giúp đăng nhập thiết bị vào tailnet mà không cần trình duyệt. Fleet Manager dùng khóa xác thực để đưa trạm mặt đất vào VPN của tổ chức.
+Khóa Tailscale giúp đăng nhập thiết bị vào tailnet mà không cần trình duyệt. UAVcast-Pro có thể dùng một khóa để đưa drone vào mạng Tailscale của bạn.
 
 ### Tốc độ bit {#bitrate}
 
@@ -119,10 +119,6 @@ Giao thức truyền tải UAVcast-Pro dùng cho video và telemetry: nhanh, kh�
 
 Tham số ArduPilot quy định cổng serial dùng giao thức nào (2 = MAVLink2) và chạy với tốc độ bao nhiêu.
 
-### Liên kết luồng {#stream-binding}
-
-Trong Fleet Manager, một liên kết gửi video và telemetry của một drone tới một trạm mặt đất trên các cổng riêng của nó.
-
 ### sysid / compid {#sysid--compid}
 
 ID hệ thống MAVLink (phương tiện nào) và ID thành phần (bộ phận nào của phương tiện). Bộ điều khiển bay thường có sysid 1, compid 1.
@@ -133,11 +129,11 @@ Mạng Tailscale riêng.
 
 ### Tailscale {#tailscale}
 
-VPN dựa trên WireGuard. UAVcast-Pro có thể tham gia tailnet của bạn, hoặc mạng của tổ chức Fleet Manager.
+VPN dựa trên WireGuard. UAVcast-Pro có thể tham gia tailnet của bạn.
 
 ### UAVnet {#uavnet}
 
-Bộ điều khiển mạng ZeroTier do UAVmatrix lưu trữ tại uavnet.uavmatrix.com. Dịch vụ này đang được ngừng, thay bằng VPN của Fleet Manager; người dùng hiện tại nên chuyển sang Fleet Manager.
+Bộ điều khiển mạng ZeroTier do UAVmatrix lưu trữ tại uavnet.uavmatrix.com. Dịch vụ này đang được ngừng; người dùng hiện tại nên chuyển sang mạng Tailscale hoặc ZeroTier riêng của mình.
 
 ### VRS (trạm tham chiếu ảo) {#vrs-virtual-reference-station}
 

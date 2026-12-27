@@ -34,7 +34,7 @@ Kentän nimestä **Kohteen IP tai isäntä** huolimatta UAVcast-Pro hyväksyy va
 | Missä maa-asema on | Käytä |
 |---|---|
 | Samassa Wi-Fi- tai Ethernet-verkossa kuin drone | Maa-aseman lähiverkko-osoite, esimerkiksi `192.168.1.20`. |
-| Missä tahansa 4G/LTE:n yli | Maa-aseman **VPN**-osoite (ZeroTier, Tailscale tai Fleet Manager). Katso [VPN](../connectivity/vpn.mdx). |
+| Missä tahansa 4G/LTE:n yli | Maa-aseman **VPN**-osoite (oma ZeroTier- tai Tailscale-verkkosi). Katso [VPN](../connectivity/vpn.mdx). |
 | Useita tietokoneita | Yksi kohde per tietokone. |
 
 ## Kohteen asetukset {#destination-settings}
@@ -86,9 +86,9 @@ Lisää yksi kohde per tietokone. Jos kaksi maa-asemaa toimii **samalla** tietok
 
 Käytä **Vain luku** -asetusta tarkkailijoille, hyötykuorman operaattoreille tai toiselle näytölle: he näkevät kaiken, mutta eivät voi ohjata ilma-alusta.
 
-## Fleet Managerin kohteet {#destinations-from-fleet-manager}
+## Hyväksy suora yhteys Fleet Managerista {#destinations-from-fleet-manager}
 
-Kun drone on paritettu Fleet Manageriin ja luot siellä striimikytkennän, Fleet Manager lisää kohteen puolestasi. Näissä korteissa on pilvikuvake (*Fleet Managerin hallinnassa*). Muuta niitä Fleet Managerissa, älä täällä. Katso [Paritus Fleet Manageriin](../fleet-pairing.mdx).
+Kun drone on paritettu Fleet Manageriin, MavCraft-maa-asema voi tavoittaa sen dronen suoran yhteyden kautta. Odottava pyyntö näkyy tällä sivulla kohdassa **Direct link**: valitse **Allow** ja vahvista 6-numeroinen koodi. Katso [Yhdistä maa-asema Fleet Manageriin](../../fleet-manager/connect-gcs.mdx).
 
 ## Tarkista, että data kulkee {#check-that-data-is-flowing}
 

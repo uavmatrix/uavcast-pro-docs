@@ -20,9 +20,8 @@ Bắt đầu từ những gì bạn thấy. Mỗi dòng đều có liên kết t
 | Drone **NGOẠI TUYẾN** | Không có internet, cổng 8883 bị chặn, hoặc UAVcast-Pro không chạy | [Drone ngoại tuyến trong Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Cần ghép nối lại** | Chứng chỉ kết nối cũ | [Ghép nối lại drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **NO MAVLINK** trên bản đồ | UAVcast-Pro không có dữ liệu từ bộ điều khiển bay | [Không có heartbeat MAVLink](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Liên kết luồng bị lỗi: **Không gửi được cấu hình đến drone - drone có thể đang ngoại tuyến** | Drone ngoại tuyến hoặc không xác nhận trong 15 giây | [Không lưu được liên kết luồng](#binding-wont-save) |
-| Liên kết đã có, nhưng trạm mặt đất không có telemetry hoặc video | Tường lửa, sai cổng, hoặc luồng đã bị tắt | [Không có luồng tại trạm mặt đất](#no-stream-at-the-ground-station) |
-| Trạm mặt đất đã vào VPN nhưng không truy cập được drone | Loại thiết bị, drone không có trong VPN, hoặc UDP bị chặn | [Đã kết nối VPN nhưng không truy cập được drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Không có telemetry hoặc video tại trạm mặt đất | Tường lửa, sai cổng, hoặc luồng đã bị tắt | [Không có luồng tại trạm mặt đất](#no-stream-at-the-ground-station) |
+| Trạm mặt đất trên VPN không truy cập được drone | Drone không có trong VPN, sai địa chỉ, hoặc UDP bị chặn | [Đã kết nối VPN nhưng không truy cập được drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Lệnh không chạy, **Cần nâng cấp UAVcast** | Drone ngoại tuyến, vai trò Người xem, hoặc UAVcast-Pro cũ | [Lệnh thất bại](#commands-fail) |
 | **Yêu cầu đã hết thời gian chờ. Có thể không truy cập được UAVcast.** khi mở UAVcast-Pro từ xa | Kết nối chậm qua proxy | [Proxy chậm hoặc không đầy đủ](#proxy-is-slow-or-incomplete) |
 | Email lời mời không bao giờ đến | Bộ lọc thư rác, hoặc địa chỉ sai | [Không nhận được lời mời](#invitation-not-received) |
@@ -46,18 +45,14 @@ Bắt đầu từ những gì bạn thấy. Mỗi dòng đều có liên kết t
 
 Drone có 15 phút sau khi mã hết hạn để tải chứng chỉ. Sau thời gian đó, hãy ghép nối lại.
 
-## Không lưu được liên kết luồng {#binding-wont-save}
-
-Fleet Manager chỉ lưu liên kết sau khi drone xác nhận. Kiểm tra drone hiển thị **TRỰC TUYẾN**, rồi thử lại. Nếu drone đang trực tuyến nhưng liên kết vẫn lỗi, drone có thể chưa có trong VPN: kiểm tra **Mạng → Thiết bị đã kết nối** với loại **UAV**, hoặc dùng **Đẩy lên drone**.
-
 ## Không có luồng tại trạm mặt đất {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. Trong **Mạng → Liên kết luồng**, kiểm tra **Video** và **Telemetry** đã được bật và ghi lại các **Cổng**.
-2. Kiểm tra phần mềm trạm mặt đất có lắng nghe đúng các cổng đó không. Chỉ drone đầu tiên trên một laptop dùng 5600 / 14550; mỗi drone tiếp theo có cổng riêng.
+1. Trong UAVcast-Pro trên drone, mở **Ground Control Stations** và kiểm tra đích của trạm mặt đất đã bật **Video** và **Telemetry**, rồi ghi lại các cổng.
+2. Kiểm tra phần mềm trạm mặt đất có lắng nghe đúng các cổng đó không. Mặc định là 5600 cho video và 14550 cho telemetry; một drone thứ hai trên cùng laptop cần cổng riêng.
 3. Cho phép UDP đi vào trên các cổng đó trong tường lửa của laptop. Trên Windows, cho phép QGroundControl hoặc Mission Planner trên mạng **Private** và **Public**.
-4. Chạy `tailscale status` trên laptop và kiểm tra drone có trong danh sách.
+4. Nếu bạn kết nối qua VPN riêng, chạy `tailscale status` (hoặc kiểm tra ZeroTier) trên laptop và xác nhận drone có trong danh sách.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Chi tiết hơn: [Không có telemetry trong trạm mặt đất](../troubleshoo
 
 ## Proxy chậm hoặc không đầy đủ {#proxy-is-slow-or-incomplete}
 
-**Mở qua Proxy** chuyển từng yêu cầu trang qua kết nối của drone, mỗi yêu cầu tối đa 30 giây, và không mang các tính năng trực tiếp (WebSocket). Khi kết nối di động yếu, hãy chờ trang tải xong, hoặc tham gia VPN rồi dùng **Mở qua VPN**. Xem [Mở UAVcast-Pro từ xa](./fleet/remote-uavcast.mdx).
+**Open via Proxy** chuyển từng yêu cầu trang qua kết nối của drone, mỗi yêu cầu tối đa 30 giây, và không mang các tính năng trực tiếp (WebSocket). Khi kết nối di động yếu, hãy chờ trang tải xong. Xem [Mở UAVcast-Pro từ xa](./fleet/remote-uavcast.mdx).
 
 ## Không nhận được lời mời {#invitation-not-received}
 

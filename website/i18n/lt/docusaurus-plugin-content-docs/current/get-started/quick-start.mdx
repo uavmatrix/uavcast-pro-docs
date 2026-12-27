@@ -111,20 +111,19 @@ Dabar turite telemetriją ir vaizdą vietiniame tinkle. Suvestinės eilutėje **
 
 ## 6. Skrydis per 4G/LTE {#6-fly-over-4glte}
 
-Mobiliojo ryšio tinkle dronas neturi adreso, kurį nešiojamasis kompiuteris galėtų pasiekti, todėl abu prisijungia prie to paties VPN. Fleet Manager VPN įeina į jūsų licenciją.
+Mobiliojo ryšio tinkle dronas neturi adreso, kurį nešiojamasis kompiuteris galėtų pasiekti, todėl dronas ir nešiojamasis kompiuteris prisijungia prie to paties VPN – jūsų pačių Tailscale ar ZeroTier tinklo.
 
 <Steps>
 
 1. Įjunkite modemą. Skiltyje **Modemas** nustatykite **Modemo tipas** į **HiLink** arba **Tradicinis (PPP)**. Lauką **Prieigos taško pavadinimas** palikite tuščią: UAVcast-Pro pats suranda APN. Žr. [Mobiliojo ryšio modemas](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Prisijunkite prie [Fleet Manager](https://fleet-manager.uavmatrix.com), atidarykite **Tinklas** ir pasirinkite **Įjungti VPN tinklą**, jei dar neįjungta.
-3. Susiekite droną: UAVcast-Pro eikite į **Valdymas → Parko valdymas → Prisijungti prie Fleet Manager**, tada Fleet Manager skiltyje **Parkas → Susieti įrenginį** įveskite susiejimo kodą. Palikite **Įjungti VPN šiam dronui** pažymėtą.
-4. Prijunkite nešiojamąjį kompiuterį prie VPN: įdiekite Tailscale, paleiskite komandą iš Fleet Manager puslapio **Tinklas**, kurią rasite skiltyje **GCS prisijungimo komanda**, tada pažymėkite nešiojamąjį kompiuterį kaip **Antžeminė valdymo stotis (GCS)**.
-5. Skiltyje **Tinklas → Srautų priskyrimai** pridėkite priskyrimą nuo drono iki nešiojamojo kompiuterio. Fleet Manager paskirties vietą perduoda dronui, o stulpelis **Prievadai** parodo, kuriuos prievadus klausyti.
-6. Skiltyje **Tinklai** pasirinkite **Modemo prioritetas (lauko režimas)**, kad, nukritus Wi-Fi, duomenys eitų per modemą.
+2. UAVcast-Pro programoje įjunkite **VPN** ir prijunkite droną prie savo Tailscale ar ZeroTier tinklo. Žr. [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Prijunkite nešiojamąjį kompiuterį prie to paties VPN ir užsirašykite jo VPN adresą.
+4. Skiltyje **Ground Control Stations** pridėkite paskirties vietą su nešiojamojo kompiuterio VPN adresu bei telemetrijos ir vaizdo prievadais.
+5. Skiltyje **Tinklai** pasirinkite **Modemo prioritetas (lauko režimas)**, kad, nukritus Wi-Fi, duomenys eitų per modemą.
 
 </Steps>
 
-Išsamus vadovas: [Skrydis už vizualinio matymo ribų per 4G](../guides/bvlos-4g.mdx). Jau turite savo Tailscale ar ZeroTier tinklą? Vietoj to prijunkite droną ir nešiojamąjį kompiuterį prie jo ir kaip paskirties vietą naudokite nešiojamojo kompiuterio VPN IP adresą. Žr. [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Išsamus vadovas: [Skrydis už vizualinio matymo ribų per 4G](../guides/bvlos-4g.mdx).
 
 :::danger Prieš skrydį per LTE nustatykite GCS failsafe
 Mobiliojo ryšio ryšiai nutrūksta. Įsitikinkite, kad skrydžio valdiklyje sukonfigūruotas GCS failsafe (`FS_GCS_ENABLE` ArduPilot, `NAV_DLL_ACT` PX4). Viršutinėje juostoje rodoma **GCS failsafe įjungtas** arba **GCS failsafe išjungtas**.

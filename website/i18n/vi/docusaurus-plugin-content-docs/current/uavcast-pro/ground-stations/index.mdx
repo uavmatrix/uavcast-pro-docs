@@ -34,7 +34,7 @@ Mặc dù nhãn là **IP hoặc máy chủ đích**, UAVcast-Pro chỉ chấp nh
 | Trạm mặt đất đang ở đâu | Dùng |
 |---|---|
 | Cùng mạng Wi-Fi hoặc Ethernet với drone | Địa chỉ LAN của trạm mặt đất, ví dụ `192.168.1.20`. |
-| Ở bất cứ đâu, qua 4G/LTE | Địa chỉ **VPN** của trạm mặt đất (ZeroTier, Tailscale hoặc Fleet Manager). Xem [VPN](../connectivity/vpn.mdx). |
+| Ở bất cứ đâu, qua 4G/LTE | Địa chỉ **VPN** của trạm mặt đất (mạng ZeroTier hoặc Tailscale riêng của bạn). Xem [VPN](../connectivity/vpn.mdx). |
 | Nhiều máy tính | Một đích cho mỗi máy tính. |
 
 ## Cài đặt đích {#destination-settings}
@@ -86,9 +86,9 @@ Thêm một đích cho mỗi máy tính. Nếu hai trạm mặt đất chạy tr
 
 Dùng **Chỉ đọc** cho người quan sát, người vận hành tải trọng hoặc màn hình thứ hai: họ thấy mọi thứ nhưng không thể điều khiển phương tiện.
 
-## Đích từ Fleet Manager {#destinations-from-fleet-manager}
+## Phê duyệt liên kết trực tiếp từ Fleet Manager {#destinations-from-fleet-manager}
 
-Khi drone đã ghép nối với Fleet Manager và bạn tạo một liên kết luồng ở đó, Fleet Manager sẽ tự thêm đích cho bạn. Các thẻ này hiển thị biểu tượng đám mây (*Được quản lý bởi Fleet Manager*). Hãy thay đổi chúng trong Fleet Manager thay vì ở đây. Xem [Ghép nối với Fleet Manager](../fleet-pairing.mdx).
+Khi drone đã ghép nối với Fleet Manager, bạn có thể cho phép trạm mặt đất MavCraft kết nối tới drone qua liên kết trực tiếp (Direct link) của drone. Yêu cầu đang chờ sẽ hiện trên trang này trong mục **Direct link**: chọn **Allow** và xác nhận mã 6 chữ số để phê duyệt. Xem [Kết nối trạm mặt đất với Fleet Manager](../../fleet-manager/connect-gcs.mdx)..
 
 ## Kiểm tra dữ liệu có đang chảy không {#check-that-data-is-flowing}
 

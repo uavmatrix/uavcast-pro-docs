@@ -11,7 +11,7 @@ Bir drone aynı anda yalnızca bir kuruluşa aittir. Bu sayfa, mevcut bir drone 
 
 ## Drone'u yeniden eşleştirin {/* #re-pair-a-drone */}
 
-Yeniden eşleştirme, drone'un bağlantı sertifikasını yeniler. Drone, Fleet Manager'daki kaydını korur: ad, telemetri geçmişi, kaydedilmiş uçuşlar ve akış bağlamaları olduğu gibi kalır.
+Yeniden eşleştirme, drone'un bağlantı sertifikasını yeniler. Drone, Fleet Manager'daki kaydını korur: ad, telemetri geçmişi ve kaydedilmiş uçuşlar olduğu gibi kalır.
 
 Şu durumlarda gerekir:
 
@@ -41,7 +41,7 @@ Bir drone emekliye ayrıldığında, satıldığında veya başka bir kuruluşa 
 
 </Steps>
 
-Drone çevrimiçiyse Fleet Manager önce UAVcast-Pro'ya eşleştirmeyi kaldırmasını söyler ve en fazla 5 saniye yanıt bekler. Ardından UAVcast-Pro yeniden **Connect to Fleet Manager** gösterir ve kuruluşun VPN'inden ayrılır.
+Drone çevrimiçiyse Fleet Manager önce UAVcast-Pro'ya eşleştirmeyi kaldırmasını söyler ve en fazla 5 saniye yanıt bekler. Ardından UAVcast-Pro yeniden **Connect to Fleet Manager** gösterir.
 
 Drone çevrimdışıysa veya yanıt vermiyorsa **UAVcast Not Responding** devam edip etmeyeceğinizi sorar. **Delete Anyway** drone'u yalnızca Fleet Manager'dan kaldırır. Daha sonra drone'a ulaşabildiğinizde UAVcast-Pro'da **Disconnect from Fleet** seçeneğini kendiniz seçin. O zamana kadar drone hâlâ eşleştirili olduğunu düşünür.
 
@@ -53,8 +53,7 @@ Drone çevrimdışıysa veya yanıt vermiyorsa **UAVcast Not Responding** devam 
 |---|---|
 | Drone kaydı ve adı | **Recent Activity** içindeki kayıtlar |
 | Kaydedilmiş uçuşlar dahil tüm saklanan telemetri ve uçuş geçmişi | Kaydedilmiş görevler (kuruluşa aittir) |
-| Komut geçmişi ve akış bağlamaları | UAVcast-Pro lisansı; drone üzerinde etkin kalır |
-| Drone'un VPN cihazı | |
+| Komut geçmişi | UAVcast-Pro lisansı; drone üzerinde etkin kalır |
 
 :::warning Bu işlem geri alınamaz
 Drone'u kaldırmadan önce uçuş geçmişini dışa aktaran bir seçenek yoktur. Veriye ihtiyacınız varsa önce [Uçuş geçmişi](../map/flight-history.mdx) bölümünden ihtiyacınız olanı yeniden oynatın veya kaydedin.
@@ -84,6 +83,6 @@ Fleet Manager, bir drone'u; UAVcast-Pro'nun eşlik eden bilgisayarın CPU seri n
 
 1. Fleet Manager'da eski drone'u kaldırın (ya da geçmişine artık ihtiyacınız kalmayana kadar tutun).
 2. UAVcast-Pro'yu yeni bilgisayara kurun ve lisansı etkinleştirin. Bkz. [Lisansınızı etkinleştirin](../../get-started/license-activation.mdx).
-3. Yeni bir drone olarak eşleştirin ve akış bağlamalarını yeniden oluşturun.
+3. Yeni bir drone olarak eşleştirin.
 
 </Steps>

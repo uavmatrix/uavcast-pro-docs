@@ -1,7 +1,7 @@
 ---
 title: Ruoli e permessi di Fleet Manager (Owner, Admin, Viewer)
 sidebar_label: Ruoli e permessi
-description: "La matrice dei permessi esatta per i ruoli Owner, Admin e Viewer di Fleet Manager: accoppiamento, comandi di volo, terminale, missioni, VPN e team."
+description: "La matrice dei permessi esatta per i ruoli Owner, Admin e Viewer di Fleet Manager: accoppiamento, comandi di volo, terminale, missioni e team."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager ha tre ruoli, impostati per organizzazione. Una persona può esser
 | Ruolo | In breve |
 |---|---|
 | **Owner** | Tutto ciò che può fare un Admin, più l'eliminazione dell'organizzazione e il trasferimento della proprietà. Ce n'è esattamente uno per organizzazione: la persona che l'ha creata, oppure quella a cui è stata trasferita la proprietà. |
-| **Admin** | Gestisce la flotta: accoppia e rimuove droni, invia comandi, apre il terminale, pianifica e carica missioni, gestisce la VPN e le associazioni dei flussi, e gestisce il team. |
-| **Viewer** | Sola lettura. Vede la dashboard, la flotta, la mappa in tempo reale, la cronologia dei voli, le missioni, la rete e il team, ma non può modificare né comandare nulla. |
+| **Admin** | Gestisce la flotta: accoppia e rimuove droni, invia comandi, apre il terminale, pianifica e carica missioni, e gestisce il team. |
+| **Viewer** | Sola lettura. Vede la dashboard, la flotta, la mappa in tempo reale, la cronologia dei voli, le missioni, le stazioni di terra e il team, ma non può modificare né comandare nulla. |
 
 I nuovi membri vengono invitati come Admin o Viewer. Il ruolo Owner passa di mano solo tramite il [trasferimento della proprietà](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ La matrice deriva dalle regole dei permessi che Fleet Manager applica sul server
 | Visualizzare le missioni salvate | ✓ | ✓ | ✓ |
 | Creare, modificare ed eliminare missioni | ✓ | ✓ | – |
 | **Upload to Drone** | ✓ | ✓ | – |
-| **Rete e VPN** | | | |
-| Vedere la pagina Network, i dispositivi e le associazioni dei flussi | ✓ | ✓ | ✓ |
-| Vedere la chiave di autenticazione VPN e il **GCS Connection Command** | ✓ | ✓ | – |
-| Attivare la VPN, generare chiavi di autenticazione, **Push to Drone** | ✓ | ✓ | – |
-| Rinominare, cambiare tipo di, o rimuovere dispositivi VPN | ✓ | ✓ | – |
-| Aggiungere, mettere in pausa o rimuovere associazioni dei flussi | ✓ | ✓ | – |
-| Eliminare la rete VPN | ✓ | ✓ | – |
 | **Team** | | | |
 | Vedere membri e ruoli | ✓ | ✓ | ✓ |
 | Invitare membri (come Admin o Viewer) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Un Admin può invitare nuovi Admin, retrocedere un altro Admin a Viewer e rimuov
 :::
 
 :::info Cosa vedono i Viewer
-I Viewer ottengono le stesse pagine, senza i controlli. Il pannello di controllo UAV mostra al Viewer lo stato in tempo reale e i log, ma nessun pulsante di modalità di volo, missione o armamento e nessuna scheda Terminal. In **Network**, i Viewer non vedono la chiave di autenticazione VPN: *Only Owners and Admins can see the VPN auth key.* Fleet Manager verifica inoltre ogni comando sul server, quindi un Viewer non può inviarne uno in nessun altro modo.
+I Viewer ottengono le stesse pagine, senza i controlli. Il pannello di controllo UAV mostra al Viewer lo stato in tempo reale e i log, ma nessun pulsante di modalità di volo, missione o armamento e nessuna scheda Terminal. Fleet Manager verifica inoltre ogni comando sul server, quindi un Viewer non può inviarne uno in nessun altro modo.
 :::
 
 ## Scegliere i ruoli per una flotta aziendale {/* #choosing-roles-for-a-business-fleet */}

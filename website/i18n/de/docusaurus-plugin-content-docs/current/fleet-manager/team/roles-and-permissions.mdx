@@ -1,7 +1,7 @@
 ---
 title: "Rollen und Berechtigungen im Fleet Manager (Eigentümer, Admin, Betrachter)"
 sidebar_label: "Rollen und Berechtigungen"
-description: "Die genaue Berechtigungsmatrix für die Rollen Eigentümer, Admin und Betrachter im Fleet Manager: Kopplung, Flugbefehle, Terminal, Missionen, VPN und Team."
+description: "Die genaue Berechtigungsmatrix für die Rollen Eigentümer, Admin und Betrachter im Fleet Manager: Kopplung, Flugbefehle, Terminal, Missionen und Team."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Der Fleet Manager kennt drei Rollen, die je Organisation festgelegt werden. Eine
 | Rolle | Kurz gesagt |
 |---|---|
 | **Eigentümer** | Alles, was ein Admin darf, dazu das Löschen der Organisation und die Übertragung der Eigentümerschaft. Genau einer pro Organisation: die Person, die sie angelegt hat, oder diejenige, auf die die Eigentümerschaft übertragen wurde. |
-| **Admin** | Betreibt die Flotte: koppelt und entfernt Drohnen, sendet Befehle, öffnet das Terminal, plant Missionen und lädt sie hoch, verwaltet das VPN und die Stream-Bindungen sowie das Team. |
-| **Betrachter** | Nur Lesezugriff. Sieht Dashboard, Flotte, Live-Karte, Flugverlauf, Missionen, Netzwerk und Team, kann aber nichts ändern oder befehlen. |
+| **Admin** | Betreibt die Flotte: koppelt und entfernt Drohnen, sendet Befehle, öffnet das Terminal, plant Missionen und lädt sie hoch und verwaltet das Team. |
+| **Betrachter** | Nur Lesezugriff. Sieht Dashboard, Flotte, Live-Karte, Flugverlauf, Missionen, Bodenstationen und Team, kann aber nichts ändern oder befehlen. |
 
 Neue Mitglieder werden als Admin oder Betrachter eingeladen. Die Rolle des Eigentümers wechselt nur über [Eigentümerschaft übertragen](./index.mdx#transfer-ownership) den Inhaber.
 
@@ -42,13 +42,6 @@ Die Matrix ergibt sich aus den Berechtigungsregeln, die der Fleet Manager auf de
 | Gespeicherte Missionen ansehen | ✓ | ✓ | ✓ |
 | Missionen anlegen, bearbeiten und löschen | ✓ | ✓ | – |
 | **Auf Drohne hochladen** | ✓ | ✓ | – |
-| **Netzwerk und VPN** | | | |
-| Seite Netzwerk, Geräte und Stream-Bindungen ansehen | ✓ | ✓ | ✓ |
-| VPN-Auth-Schlüssel und den **GCS-Verbindungsbefehl** sehen | ✓ | ✓ | – |
-| VPN aktivieren, Auth-Schlüssel erzeugen, **An Drohne senden** | ✓ | ✓ | – |
-| VPN-Geräte umbenennen, ihren Typ ändern oder entfernen | ✓ | ✓ | – |
-| Stream-Bindungen hinzufügen, pausieren oder entfernen | ✓ | ✓ | – |
-| VPN-Netzwerk löschen | ✓ | ✓ | – |
 | **Team** | | | |
 | Mitglieder und Rollen ansehen | ✓ | ✓ | ✓ |
 | Mitglieder einladen (als Admin oder Betrachter) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Ein Admin kann neue Admins einladen, einen anderen Admin zum Betrachter herabstu
 :::
 
 :::info Was Betrachter sehen
-Betrachter sehen dieselben Seiten ohne die Bedienelemente. Das Steuerpult zeigt einem Betrachter den Live-Status und die Protokolle, aber keine Schaltflächen für Flugmodus, Missionen oder Scharfschalten und keinen Reiter Terminal. Auf **Netzwerk** sehen Betrachter den VPN-Auth-Schlüssel nicht: *Nur Eigentümer und Admins können den VPN-Auth-Schlüssel sehen.* Außerdem prüft der Fleet Manager jeden Befehl auf dem Server, sodass ein Betrachter auch auf anderem Weg keinen Befehl senden kann.
+Betrachter sehen dieselben Seiten ohne die Bedienelemente. Das Steuerpult zeigt einem Betrachter den Live-Status und die Protokolle, aber keine Schaltflächen für Flugmodus, Missionen oder Scharfschalten und keinen Reiter Terminal. Außerdem prüft der Fleet Manager jeden Befehl auf dem Server, sodass ein Betrachter auch auf anderem Weg keinen Befehl senden kann.
 :::
 
 ## Rollen für eine Firmenflotte wählen {#choosing-roles-for-a-business-fleet}

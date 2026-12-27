@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager は、UAVcast-Pro と組み合わせて使うクラウ�
 ```
 
 - **ドローン上**：UAVcast-Pro は、フライトコントローラーのシリアルポートを占有し、MAVLink を追加したすべてのグラウンドステーションへ転送します。カメラサーバーは H.264 をエンコードし、同じグラウンドステーションへ UDP で RTP として送ります。追加しない限り、テレメトリの接続を待ち受けるものはありません。
-- **ドローンとグラウンドの間**：ローカルネットワークなら、グラウンドステーションの IP アドレスだけで十分です。4G 経由では、ドローンにグローバル IP アドレスがないため、両端を VPN に参加させます。[Fleet Manager の VPN](../uavcast-pro/connectivity/vpn.mdx)は、すべてのライセンスに含まれており、この設定を自動で行います。UAVcast-Pro は、お使いの Tailscale や ZeroTier ネットワークに参加することもできます。
+- **ドローンとグラウンドの間**：ローカルネットワークなら、グラウンドステーションの IP アドレスだけで十分です。4G 経由では、ドローンにグローバル IP アドレスがないため、両端を [VPN](../uavcast-pro/connectivity/vpn.mdx) に参加させます。お使いの Tailscale または ZeroTier ネットワークを使います。
 - **クラウド上**：ペアリングすると、ドローンは証明書で認証された MQTT 接続を、外向きに Fleet Manager へ維持します。[Fleet Manager とドローンのペアリング](../uavcast-pro/fleet-pairing.mdx)を参照してください。
 
 ## できること {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager は、UAVcast-Pro と組み合わせて使うクラウ�
 | 映像 | Raspberry Pi の CSI カメラと USB カメラに対応します。RC 切り替えまたはデュアル配信で 2 台のカメラを使えます。音声やカスタム GStreamer パイプラインにも対応しています。 | [カメラと映像](../uavcast-pro/camera/index.mdx) |
 | 録画 | 飛行ごとの映像とテレメトリをドローン上に記録します。フライトレビュー用のプレーヤーも備えています。 | [録画](../uavcast-pro/camera/recordings.mdx) |
 | 飛行マップ | ライブマップ、コックピット HUD、アーム／ディスアーム、RTL とロイター、ミッション計画、MAVLink インスペクター、ログ分析。 | [飛行マップ](../uavcast-pro/flight-map/index.mdx) |
-| 接続 | APN を自動で設定する 4G/LTE モデム、Fleet Manager の VPN または独自の Tailscale や ZeroTier ネットワーク、ダイナミック DNS、Wi-Fi とモデムの優先順位。 | [接続](/uavcast-pro/connectivity/) |
+| 接続 | APN を自動で設定する 4G/LTE モデム、独自の Tailscale や ZeroTier の VPN、ダイナミック DNS、Wi-Fi とモデムの優先順位。 | [接続](/uavcast-pro/connectivity/) |
 | RTK | RTCM3 補正データをフライトコントローラーへ送る NTRIP クライアント。 | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | カスタムデータ | センサーやスクリプトの値を MAVLink に取り込み、グラフで表示します。 | [インジェクター](../uavcast-pro/flight-controller/injectors.mdx)、[データストリーム](../uavcast-pro/data-streams.mdx) |
 

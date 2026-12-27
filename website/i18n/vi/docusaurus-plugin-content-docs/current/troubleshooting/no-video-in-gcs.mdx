@@ -58,10 +58,10 @@ UAVcast-Pro chỉ gửi video tới các đích có bật video. Telemetry và v
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Cổng video 5600 và công tắc Bật video đã bật" caption="Trạm mặt đất: một đích có Bật video đang bật và Cổng video 5600." />
 
 :::warning Bay qua 4G? Dùng IP VPN
-Qua kết nối di động, drone không thể tới địa chỉ nội bộ của laptop (như `192.168.1.20`). Hãy dùng địa chỉ mà laptop có trên VPN (VPN Fleet Manager, Tailscale hoặc ZeroTier). Trên Windows, chạy `ipconfig` và tìm adapter Tailscale hoặc ZeroTier.
+Qua kết nối di động, drone không thể tới địa chỉ nội bộ của laptop (như `192.168.1.20`). Hãy dùng địa chỉ mà laptop có trên VPN (Tailscale hoặc ZeroTier riêng của bạn). Trên Windows, chạy `ipconfig` và tìm adapter Tailscale hoặc ZeroTier.
 :::
 
-Dùng Fleet Manager? Đích được tạo tự động khi bạn thêm một stream binding, và mỗi drone bổ sung trên cùng trạm mặt đất sẽ có cổng riêng. Hãy kiểm tra cổng video hiển thị trên binding, không phải 5600. Xem [Stream bindings](../fleet-manager/network/stream-bindings.mdx).
+Đang điều khiển drone đã ghép nối với Fleet Manager từ trạm mặt đất? Xem [Kết nối trạm mặt đất với Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Kiểm tra 3: Cho phép UDP 5600 qua tường lửa {/* #check-3 */}
 

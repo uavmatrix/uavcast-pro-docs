@@ -50,7 +50,7 @@ UAVcast-Pro 會以 UDP 將 MAVLink 傳送到您設定的位址與連接埠。地
 
 ## 檢查 3：透過 4G 時使用 VPN 位址 {/* #check-3 */}
 
-透過 4G 時，無人機無法連到像 `192.168.1.20` 這樣的本地位址。請將您電腦的 VPN 位址（Fleet Manager VPN、Tailscale 或 ZeroTier）填入**目標IP或主機**。
+透過 4G 時，無人機無法連到像 `192.168.1.20` 這樣的本地位址。請將您電腦的 VPN 位址（您自己的 Tailscale 或 ZeroTier 網路）填入**目標IP或主機**。
 
 請從電腦 ping 無人機的 VPN 位址。若 ping 失敗，問題出在 VPN：請參閱 [VPN 已連線但無法連到無人機](./vpn-cant-reach-drone.mdx)。
 

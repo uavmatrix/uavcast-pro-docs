@@ -77,7 +77,7 @@ Ang linyang nagtatapos sa `succeeded!` ay nangangahulugang bukas ang port. Ang a
 
 ## Magpadala ng video at telemetry sa ground station {#send-video-and-telemetry-to-a-ground-station}
 
-Hindi nagsisimula ng anumang stream ang pagpa-pair. Para lumipad mula sa QGroundControl o Mission Planner, [ikonekta ang ground station](./connect-gcs.mdx) sa VPN at magdagdag ng [stream binding](./network/stream-bindings.mdx). Binibigyan ng Fleet Manager ang bawat binding ng sarili nitong hanay ng port (video, puwang para sa camera 2 at audio, at telemetry), kaya sabay-sabay na makakapag-stream ang ilang drone papunta sa iisang ground station. Ang unang drone ay gumagamit ng mga default na 5600 at 14550. Basahin ang iba mula sa column na **Mga port** ng binding.
+Hindi nagsisimula ng anumang stream ang pagpa-pair, at ipinapakita na ng Fleet Manager ang drone sa live na mapa kasama ang telemetry, nang walang dagdag na setup. Para lumipad ito mula sa hiwalay na ground control software sa sarili mong computer, tingnan ang [Ikonekta ang ground station](./connect-gcs.mdx): kumokonekta ang MavCraft sa direct link ng drone, at ang QGroundControl o Mission Planner sa sariling VPN ng drone.
 
 ## Kung pumalya ang pagpa-pair {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Mas maraming sanhi at pagsusuri: [Di-wastong o expired na pairing code](../troub
 
 ## Ipa-pair ulit ang parehong drone {#pairing-the-same-drone-again}
 
-Kapag ipina-pair mo ulit ang drone sa **parehong** organisasyon, napapanatili ang pangalan, kasaysayan ng telemetry at stream binding nito, at nire-renew lang ang certificate nito. Kailangan ito pagkatapos mong piliin ang **Idiskonekta sa Fleet** sa UAVcast-Pro, o kapag nagpakita ang Fleet Manager ng **Kailangang i-pair muli**. Tingnan ang [I-pair muli ang drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Kapag ipina-pair mo ulit ang drone sa **parehong** organisasyon, napapanatili ang pangalan at kasaysayan ng telemetry nito, at nire-renew lang ang certificate nito. Kailangan ito pagkatapos mong piliin ang **Idiskonekta sa Fleet** sa UAVcast-Pro, o kapag nagpakita ang Fleet Manager ng **Kailangang i-pair muli**. Tingnan ang [I-pair muli ang drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

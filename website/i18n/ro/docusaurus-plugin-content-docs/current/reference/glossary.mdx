@@ -21,7 +21,7 @@ Firmware de pilot automat open-source pentru multicoptere, avioane, VTOL, rovere
 
 ### Cheie de autentificare {#auth-key}
 
-O cheie Tailscale care autentifică un dispozitiv într-un tailnet fără browser. Fleet Manager folosește cheile de autentificare ca să pună stațiile la sol pe VPN-ul organizației.
+O cheie Tailscale care autentifică un dispozitiv într-un tailnet fără browser. UAVcast-Pro poate folosi una ca să alăture drona la rețeaua dvs. Tailscale.
 
 ### Rata de biți {#bitrate}
 
@@ -119,10 +119,6 @@ Transportul pe care UAVcast-Pro îl folosește pentru video și telemetrie: rapi
 
 Parametri ArduPilot care stabilesc ce vorbește un port serial (2 = MAVLink2) și cu ce viteză.
 
-### Atribuire de flux {#stream-binding}
-
-În Fleet Manager, o legătură care trimite video-ul și telemetria unei drone către o stație la sol, pe porturile ei proprii.
-
 ### sysid / compid {#sysid--compid}
 
 ID-ul de sistem MAVLink (ce vehicul) și ID-ul de componentă (ce parte din el). Controlerul de zbor are de obicei sysid 1, compid 1.
@@ -133,11 +129,11 @@ O rețea privată Tailscale.
 
 ### Tailscale {#tailscale}
 
-Un VPN bazat pe WireGuard. UAVcast-Pro se poate alătura tailnet-ului dvs. sau rețelei organizației Fleet Manager.
+Un VPN bazat pe WireGuard. UAVcast-Pro se poate alătura tailnet-ului dvs.
 
 ### UAVnet {#uavnet}
 
-Controlerul de rețea ZeroTier găzduit de UAVmatrix, la uavnet.uavmatrix.com. Este scos treptat din uz în favoarea VPN-ului Fleet Manager; utilizatorii existenți trebuie să treacă la Fleet Manager.
+Controlerul de rețea ZeroTier găzduit de UAVmatrix, la uavnet.uavmatrix.com. Este scos treptat din uz; utilizatorii existenți trebuie să treacă la propria rețea Tailscale sau ZeroTier.
 
 ### VRS (stație de referință virtuală) {#vrs-virtual-reference-station}
 

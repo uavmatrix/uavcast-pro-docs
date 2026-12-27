@@ -167,6 +167,7 @@ export const targets = {
     '/mavcraft/plugins/',
     '/mavcraft/',
   ],
+  fmConnectGcs: ['/fleet-manager/connect-gcs/', '/fleet-manager/'],
   search: ['/search/'],
 } as const satisfies Record<string, readonly string[]>;
 
@@ -264,6 +265,10 @@ const otherRedirects: Record<string, TargetKey> = {
   // Agent control moved into the Plugins folder (mavcraft/plugins/agent-control).
   '/mavcraft/agent-control/': 'mavcraftAgentControl',
   '/docs/mavcraft/agent-control/': 'mavcraftAgentControl',
+  // The Fleet Manager VPN was retired; the Network and Stream Bindings pages
+  // are gone. Ground stations now connect per the Connect a ground station page.
+  '/fleet-manager/network/': 'fmConnectGcs',
+  '/fleet-manager/network/stream-bindings/': 'fmConnectGcs',
 };
 
 export type RedirectRule = {from: string; to: TargetKey};

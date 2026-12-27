@@ -24,7 +24,7 @@ UAVcast-Pro **invia** telemetria e video a ogni stazione di terra. La stazione d
 Dalla v6.5.0 il router della telemetria non è più in ascolto sulla porta TCP 5760. Le stazioni di terra si connettono via UDP alle destinazioni che aggiungi.
 :::
 
-**Con le associazioni del flusso (stream binding) di Fleet Manager**, il primo drone associato a una stazione di terra usa 5600/14550, e ogni drone aggiuntivo ottiene un proprio blocco di porte: una porta video con spazio per la telecamera 2 e l'audio subito dopo, e una porta di telemetria. Leggi le porte di ogni associazione.
+Quando più droni trasmettono a una stazione di terra, assegna a ciascuno le proprie porte in UAVcast-Pro: una porta video con spazio per la telecamera 2 e l'audio subito dopo, e una porta di telemetria. Il primo drone usa 5600/14550.
 
 ## Drone: servizi a cui ti connetti {/* #drone-services-you-connect-to */}
 
@@ -52,7 +52,6 @@ Il drone apre autonomamente queste connessioni. Le reti che consentono solo traf
 | `install.uavmatrix.com` | 443 | HTTPS | Installer e aggiornamenti |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Accoppiamento con Fleet Manager |
 | Broker di Fleet Manager | **8883** | MQTT su TLS (certificati client) | Stato, telemetria e comandi di Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Server di login VPN di Fleet Manager |
 | Il tuo caster NTRIP | 2101 (o come impostato) | TCP, TLS opzionale | Correzioni RTCM |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (e 443 come riserva) | UDP | Tunnel VPN |
 | Il tuo provider DNS | 443 | HTTPS | Aggiornamenti del DNS dinamico |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Aggiungi altre porte se usi altre porte di telemetria o video, oppure più droni tramite le associazioni del flusso (stream binding) di Fleet Manager.
+Aggiungi altre porte se usi altre porte di telemetria o video, oppure più droni verso una stessa stazione di terra.

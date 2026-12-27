@@ -1,13 +1,13 @@
 ---
 title: "Uvođenje flote dronova u Fleet Manager"
 sidebar_label: Uvođenje flote
-description: "Isplanirajte licence, pa imenujte, uparite i povežite 20+ dronova sa UAVcast-Pro u UAVmatrix Fleet Manager, uz uloge tima, VPN organizacije i dodele strimova."
+description: "Isplanirajte licence, pa imenujte, uparite i povežite 20+ dronova sa UAVcast-Pro u UAVmatrix Fleet Manager, uz uloge tima i zemaljske stanice."
 sidebar_position: 9
 ---
 
 # Uvođenje flote dronova u Fleet Manager
 
-Ovaj vodič prolazi kroz to kako odjednom dovesti flotu, recimo, 20 dronova u [UAVmatrix Fleet Manager](../fleet-manager/index.mdx): licence, imenovanje, uparivanje, VPN organizacije i povezivanje zemaljskih stanica sa dronovima. Pretpostavlja da svaki dron već radi sa UAVcast-Pro, da mu je kontroler leta povezan i da ima pristup internetu.
+Ovaj vodič prolazi kroz to kako odjednom dovesti flotu, recimo, 20 dronova u [UAVmatrix Fleet Manager](../fleet-manager/index.mdx): licence, imenovanje, uparivanje i povezivanje zemaljskih stanica sa dronovima. Pretpostavlja da svaki dron već radi sa UAVcast-Pro, da mu je kontroler leta povezan i da ima pristup internetu.
 
 ## 1. Isplanirajte licence {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Ponovite za svaki dron. Sa dva prozora pregledača jedan pored drugog (UAVcast-P
 2. U Fleet Manager-u idite na **Flota → Upari uređaj**.
 3. **Izaberite organizaciju**, zatim **Unesite kod za uparivanje**.
 4. **Potvrdite uređaj**: proverite ime, ime hosta, arhitekturu i verziju UAVcast-a, da biste uparili upravo onaj dron koji mislite.
-5. **VPN veza**: štiklirajte **Uključi VPN za ovaj dron** ako zemaljske stanice treba da dođu do drona preko VPN-a organizacije. Ako dron već koristi Tailscale, opcija **Zameni postojeći VPN mrežom Fleet Manager-a** prebacuje ga na mrežu organizacije.
-6. **Završite uparivanje**. U UAVcast-Pro **Veza sa flotom** prelazi na **Povezano**.
+5. **Završite uparivanje**. U UAVcast-Pro **Veza sa flotom** prelazi na **Povezano**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Otvorite **Flota**. Svaki dron treba da bude na listi kao Na mreži. Na **Mapa f
 
 ## 6. Povežite zemaljske stanice {#6-connect-the-ground-stations}
 
-<Steps>
+Fleet Manager sam prikazuje svaki dron na živoj mapi sa telemetrijom i kontrolom, bez VPN-a i bez ikakvog podešavanja. Da biste dron leteli iz softvera za zemaljsku kontrolu na računaru operatera:
 
-1. Idite na **Mreža** i pritisnite **Uključi VPN mrežu** ako VPN organizacije još nije uključen.
-2. Pritisnite **Poveži uređaj**, izaberite **Zemaljska kontrolna stanica (GCS)** i kopirajte **Komanda za povezivanje GCS-a**. Pokrenite je u terminalu **na laptopu zemaljske stanice**, sa instaliranim Tailscale-om. Nemojte je lepiti u UAVcast-Pro.
-3. Laptop se pojavljuje pod **Zemaljske stanice** kad se poveže.
-4. Pod **Dodele strimova** pritisnite **Dodaj dodelu strima** i povežite svaki dron sa zemaljskom stanicom koja treba da ga primi. Dron mora biti na mreži, jer Fleet Manager šalje odredište na njega.
-5. Svaka dodela dobija sopstveni blok portova na toj zemaljskoj stanici: prvi dron koristi podrazumevane, 5600 (video) i 14550 (telemetrija), a svaki sledeći dobija sledeći slobodan blok. Podesite softver zemaljske stanice sa portovima prikazanim na svakoj dodeli.
+- **MavCraft:** kopirajte **Connect ID** drona sa stranice **Connect GCS** u Fleet Manager-u i nalepite ga u MavCraft. Operater odobrava vezu na dronu, u UAVcast-Pro pod **Ground Control Stations → Direct link**. Bez VPN-a i bez prosleđivanja portova.
+- **QGroundControl ili Mission Planner:** podesite sopstveni Tailscale ili ZeroTier VPN drona u UAVcast-Pro, priključite laptop na istu mrežu i dodajte ga kao odredište na stranici **Ground Control Stations** drona, sa sopstvenim portovima.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Stranica Mreža u Fleet Manager-u sa dodelama strimova koje povezuju više dronova sa jednom zemaljskom stanicom i portovima koje sistem sam dodeljuje" caption="Mreža → Dodele strimova: svaka dodela prikazuje zemaljsku stanicu i njene video i telemetrijske portove." />
-
-Detalji: [Povežite zemaljsku stanicu](../fleet-manager/connect-gcs.mdx) i [Dodele strimova](../fleet-manager/network/stream-bindings.mdx).
-
-:::note Dvostruki prenos i zvuk
-Svaka dodela dobija sopstveni blok portova na zemaljskoj stanici, sa prostorom za drugu kameru drona i zvuk posle njegovog video porta, tako da više dronova može da deli jednu zemaljsku stanicu.
-:::
+Detalji: [Povežite zemaljsku stanicu](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Svakodnevni rad {#7-day-to-day}
 

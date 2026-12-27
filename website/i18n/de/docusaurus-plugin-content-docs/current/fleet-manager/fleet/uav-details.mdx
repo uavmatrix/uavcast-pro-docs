@@ -19,7 +19,7 @@ Live-Daten, die der Browser sofort anzeigt, sobald sie eintreffen.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Reiter Übersicht der UAV-Details mit der Karte UAVcast-Anwendung und der Karte MAVLink / Flugcontroller" caption="Reiter Übersicht einer scharfen VTOL im Modus AUTO: Karte UAVcast-Anwendung mit CPU-Temp., CPU, Arbeitsspeicher und Speicher, dazu die Karte MAVLink / Flugcontroller mit Akku, GPS, Höhe und Kurs." />
 
-Die **UAVcast-Anwendung** beschreibt den Begleitcomputer: den Verbindungszustand (**Verbunden**, **Warten auf Daten...** oder **Verbindung wird hergestellt...**), **Hostname**, **Laufzeit**, **CPU-Temp.**, **CPU**, die Auslastung von **Arbeitsspeicher** und **Speicher**, die UAVcast-Pro-Dienste und ihren Zustand sowie die Netzwerkadressen der Drohne (LAN und VPN). Außerdem hat die Karte die Schaltflächen, um [UAVcast-Pro aus der Ferne zu öffnen](./remote-uavcast.mdx): **Über Proxy öffnen** und, wenn die Drohne im VPN ist, **Über VPN öffnen**.
+Die **UAVcast-Anwendung** beschreibt den Begleitcomputer: den Verbindungszustand (**Verbunden**, **Warten auf Daten...** oder **Verbindung wird hergestellt...**), **Hostname**, **Laufzeit**, **CPU-Temp.**, **CPU**, die Auslastung von **Arbeitsspeicher** und **Speicher**, die UAVcast-Pro-Dienste und ihren Zustand sowie die Netzwerkadressen der Drohne (LAN und VPN). Außerdem hat die Karte die Schaltfläche, um [UAVcast-Pro aus der Ferne zu öffnen](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Flugcontroller** zeigt, was der Flugcontroller meldet: **SCHARF** oder **ENTWAFFNET**, die Markierungen **FAILSAFE** und **GCS-Failsafe**, **Akku**, **GPS** (Satelliten und Fix), **Höhe** und **Kurs**.
 
@@ -27,9 +27,9 @@ Die **UAVcast-Anwendung** beschreibt den Begleitcomputer: den Verbindungszustand
 Ein Raspberry Pi, der heiß läuft, wird langsamer, und das Video leidet zuerst. Steigt **CPU-Temp.** während eines Flugs, lesen Sie [Unterspannung und Drosselung](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Verbundene Bodenstationen {#connected-ground-stations}
+### Open in MavCraft {#open-in-mavcraft}
 
-Unterhalb der Karten listet **Verbundene Bodenstationen** die Bodenstationen, die die Streams dieser Drohne empfangen, mit den Schaltern **Video** und **Telemetrie** sowie **Pause** / **Fortsetzen**. **GCS hinzufügen** (nur Eigentümer und Admins) bindet eine weitere Bodenstation an diese Drohne. Dabei wird dieselbe Stream-Bindung angelegt wie unter **Netzwerk → Stream-Bindungen**, mit den nächsten freien Ports auf dieser Bodenstation, und das neue Ziel wird an die Drohne gesendet. Siehe [Stream-Bindungen](../network/stream-bindings.mdx).
+Unterhalb der Karten zeigt eine Karte **Open in MavCraft** die **Connect ID** der Drohne für ihren direkten Link. Kopieren Sie sie, um die Drohne ohne VPN aus [MavCraft](../../mavcraft/index.mdx) zu fliegen. Für QGroundControl oder Mission Planner siehe [Bodenstation verbinden](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

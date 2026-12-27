@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Opsæt din organisation
 
-Alt i Fleet Manager hører til en organisation: droner, missioner, VPN-netværket, stream-bindinger og teammedlemmer. Opret en, før du parrer din første drone.
+Alt i Fleet Manager hører til en organisation: droner, missioner og teammedlemmer. Opret en, før du parrer din første drone.
 
 ## Log ind {#sign-in}
 
@@ -31,7 +31,7 @@ Profiloplysninger (navn, e-mail og adgangskode) administreres i din UAVmatrix-ko
 
 <Steps>
 
-1. Åbn organisationsskifteren øverst i sidepanelet, og vælg **Opret organisation**. Har du endnu ingen organisation, viser sider som **Flåde** og **Netværk** også **Ingen organisation endnu** med en knap **Opret organisation**.
+1. Åbn organisationsskifteren øverst i sidepanelet, og vælg **Opret organisation**. Har du endnu ingen organisation, viser sider som **Flåde** og **Connect GCS** også **Ingen organisation endnu** med en knap **Opret organisation**.
 2. Skriv et **Organisationens navn** (2 til 50 tegn), for eksempel dit firmanavn eller "Survey Operations Nord". Tilføj en **Beskrivelse (valgfrit)**, hvis du vil.
 3. Vælg **Opret**.
 
@@ -39,7 +39,7 @@ Profiloplysninger (navn, e-mail og adgangskode) administreres i din UAVmatrix-ko
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Dialogen Opret organisation med felterne Organisationens navn og Beskrivelse" caption="Dialogen Opret organisation, udfyldt med et firmanavn som Nordic Aerial Survey AS." />
 
-Du bliver organisationens **Ejer**. Fleet Manager opretter også et privat VPN-netværk for organisationen i baggrunden. Det forbliver slukket, indtil du [aktiverer VPN](./network/index.mdx).
+Du bliver organisationens **Ejer**.
 
 :::note Én organisation pr. ejer
 Hver bruger kan oprette (eje) én organisation. Forsøger du at oprette en anden, svarer Fleet Manager **Du ejer allerede en organisation**. Du kan stadig være Admin eller Læser i et vilkårligt antal andre organisationer, for eksempel en kundes eller partners.
@@ -47,7 +47,7 @@ Hver bruger kan oprette (eje) én organisation. Forsøger du at oprette en anden
 
 ## Skift mellem organisationer {#switch-between-organizations}
 
-Hører du til mere end én organisation, lister skifteren øverst i sidepanelet dem under **Organisationer**. Den organisation, du vælger, bestemmer, hvad **Flåde**, **Flådekort**, **Missioner**, **Netværk** og dashboardet viser. Fleet Manager husker dit valg i denne browser.
+Hører du til mere end én organisation, lister skifteren øverst i sidepanelet dem under **Organisationer**. Den organisation, du vælger, bestemmer, hvad **Flåde**, **Flådekort**, **Missioner**, **Connect GCS** og dashboardet viser. Fleet Manager husker dit valg i denne browser.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Organisationsskifteren åben i sidepanelet med to organisationer" caption="Organisationsskifteren er åben og lister to organisationer: Nordwind Aerial Services og Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Hører du til mere end én organisation, lister skifteren øverst i sidepanelet 
 Gå til **Indstillinger → Organisationer**. Fanen lister de organisationer, hvor du er Ejer eller Admin.
 
 - **Omdøb eller ændr beskrivelsen:** Ejer eller Admin. Rediger **Navn** eller **Beskrivelse**, og vælg **Gem ændringer**.
-- **Slet:** kun Ejer. Vælg **Slet organisation** og bekræft. Det fjerner alle droner, deres telemetrihistorik, missioner, stream-bindinger og medlemskaber, og det kan ikke fortrydes.
+- **Slet:** kun Ejer. Vælg **Slet organisation** og bekræft. Det fjerner alle droner, deres telemetrihistorik, missioner og medlemskaber, og det kan ikke fortrydes.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Indstillinger, fanen Organisationer med navn, beskrivelse og knappen Slet organisation" caption="Indstillinger → Organisationer for ejeren, med Gem ændringer og Slet organisation." />
 

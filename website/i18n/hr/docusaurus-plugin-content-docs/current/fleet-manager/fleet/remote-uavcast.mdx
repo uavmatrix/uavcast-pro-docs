@@ -1,18 +1,13 @@
 ---
 title: "Otvaranje web sučelja UAVcast-Pro na daljinu"
 sidebar_label: "Otvaranje UAVcast-Pro na daljinu"
-description: "Pristupite postavkama UAVcast-Pro na dronu s bilo kojeg mjesta, preko proxyja aplikacije Fleet Manager bez VPN-a ili izravno preko VPN-a vaše organizacije."
+description: "Pristupite postavkama UAVcast-Pro na dronu s bilo kojeg mjesta, preko proxyja aplikacije Fleet Manager, bez VPN-a i bez prosljeđivanja portova."
 sidebar_position: 4
 ---
 
 # Otvaranje UAVcast-Pro na daljinu
 
-Postavke UAVcast-Pro na dronu (kameru, modem, zemaljske stanice i sl.) možete mijenjati bez spajanja na istu mrežu kao dron. Na [stranici drona](./uav-details.mdx) kartica **Aplikacija UAVcast** ima dva gumba:
-
-| Gumb | Kako se spaja | Za što služi |
-|---|---|---|
-| **Otvori preko proxyja** | Preko šifrirane veze aplikacije Fleet Manager do drona. Radi za svaki dron na mreži, bez VPN-a. | Promjene postavki i osnovno upravljanje. |
-| **Otvori preko VPN-a** | Izravno otvara `http://<drone VPN address>`. Prikazuje se samo kad je dron na VPN-u vaše organizacije, a i vaše računalo mora biti na tom VPN-u. | Sve, uključujući kartu leta uživo i telemetriju. |
+Postavke UAVcast-Pro na dronu (kameru, modem, zemaljske stanice i sl.) možete mijenjati bez spajanja na istu mrežu kao dron. Na [stranici drona](./uav-details.mdx) kartica **Aplikacija UAVcast** ima gumb **Otvori preko proxyja**, koji do drona dolazi preko šifrirane veze aplikacije Fleet Manager, za svaki dron na mreži, bez VPN-a. Koristite ga za promjene postavki i osnovno upravljanje.
 
 Proxy je namijenjen vlasnicima i administratorima. Fleet Manager ga odbija za promatrače uz poruku **Pristup odbijen. Na daljinu UAVcastu mogu pristupiti samo administratori.**
 
@@ -39,7 +34,3 @@ Svaki zahtjev ima 30 sekundi da se dovrši. Na sporoj vezi velike stranice mogu 
 :::warning Budite oprezni s mrežnim postavkama preko proxyja
 Proxy radi preko vlastite internetske veze drona. Ako promijenite postavke modema, prioriteta mreže ili VPN-a i dron izgubi internet, proxy nestaje s njim i za popravak će vam trebati lokalni pristup.
 :::
-
-## Otvaranje preko VPN-a {#open-via-vpn}
-
-Računalo spojite na VPN organizacije na isti način kao zemaljsku stanicu (vidi [Spajanje zemaljske stanice](../connect-gcs.mdx)). Zatim **Otvori preko VPN-a** izravno otvara sučelje drona sa svim značajkama uživo. Bolji je izbor za sve što ide dalje od promjene postavke.

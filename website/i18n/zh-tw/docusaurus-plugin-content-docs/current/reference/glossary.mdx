@@ -21,7 +21,7 @@ sidebar_position: 6
 
 ### 認證金鑰（Auth key） {/* #auth-key */}
 
-一種 Tailscale 金鑰，可在不使用瀏覽器的情況下，讓裝置登入 tailnet。Fleet Manager 利用認證金鑰，將地面站加入組織的 VPN。
+一種 Tailscale 金鑰，可在不使用瀏覽器的情況下，讓裝置登入 tailnet。UAVcast-Pro 可用它將無人機加入您的 Tailscale 網路。
 
 ### 位元率（Bitrate） {/* #bitrate */}
 
@@ -119,10 +119,6 @@ UAVcast-Pro 用於視訊與遙測的傳輸方式：速度快，且不重傳，�
 
 ArduPilot 參數，用來設定序列埠所使用的通訊協定（2 = MAVLink2）以及傳輸速率。
 
-### 串流綁定 {/* #stream-binding */}
-
-在 Fleet Manager 中，將某台無人機的視訊與遙測資料，透過其專屬連接埠傳送至某一台地面站的連結。
-
 ### sysid／compid {/* #sysid--compid */}
 
 MAVLink 的系統 ID（哪一台飛行器）與元件 ID（飛行器的哪個部分）。飛行控制器通常為 sysid 1、compid 1。
@@ -133,11 +129,11 @@ MAVLink 的系統 ID（哪一台飛行器）與元件 ID（飛行器的哪個部
 
 ### Tailscale {/* #tailscale */}
 
-以 WireGuard 為基礎的 VPN。UAVcast-Pro 可加入您的 tailnet，或加入 Fleet Manager 組織網路。
+以 WireGuard 為基礎的 VPN。UAVcast-Pro 可加入您的 tailnet。
 
 ### UAVnet {/* #uavnet */}
 
-UAVmatrix 託管的 ZeroTier 網路控制器，位於 uavnet.uavmatrix.com。此服務即將停止，改由 Fleet Manager VPN 取代；現有使用者應改用 Fleet Manager。
+UAVmatrix 託管的 ZeroTier 網路控制器，位於 uavnet.uavmatrix.com。此服務即將停止；請改用您自己的 Tailscale 或 ZeroTier 網路。
 
 ### VRS（虛擬參考站） {/* #vrs-virtual-reference-station */}
 

@@ -34,7 +34,7 @@ Mimo etykiety **IP lub Host Docelowy** UAVcast-Pro akceptuje wyłącznie adres I
 | Gdzie jest stacja naziemna | Użyj |
 |---|---|
 | Ta sama sieć Wi-Fi lub Ethernet co dron | Adres LAN stacji naziemnej, na przykład `192.168.1.20`. |
-| Gdziekolwiek, przez 4G/LTE | Adres **VPN** stacji naziemnej (ZeroTier, Tailscale lub Fleet Manager). Zobacz [VPN](../connectivity/vpn.mdx). |
+| Gdziekolwiek, przez 4G/LTE | Adres **VPN** stacji naziemnej (własna sieć ZeroTier lub Tailscale). Zobacz [VPN](../connectivity/vpn.mdx). |
 | Kilka komputerów | Jedno miejsce docelowe na komputer. |
 
 ## Ustawienia miejsca docelowego {/* #destination-settings */}
@@ -86,9 +86,9 @@ Dodaj jedno miejsce docelowe na komputer. Jeśli dwie stacje naziemne działają
 
 Użyj **Read Only** dla obserwatorów, operatorów ładunku lub drugiego ekranu: widzą wszystko, ale nie mogą sterować pojazdem.
 
-## Miejsca docelowe z Fleet Manager {/* #destinations-from-fleet-manager */}
+## Zatwierdź bezpośredni link z Fleet Manager {/* #destinations-from-fleet-manager */}
 
-Gdy dron jest sparowany z Fleet Manager i utworzysz tam powiązanie strumienia, Fleet Manager doda miejsce docelowe za ciebie. Te karty pokazują ikonę chmury (*Managed by Fleet Manager*). Zmieniaj je w Fleet Manager, a nie tutaj. Zobacz [Parowanie z Fleet Manager](../fleet-pairing.mdx).
+Gdy dron jest sparowany z Fleet Manager, możesz pozwolić stacji naziemnej MavCraft połączyć się z nim przez bezpośredni link drona. Oczekująca prośba pojawia się na tej stronie w sekcji **Direct link**: wybierz **Allow** i potwierdź 6-cyfrowy kod, aby ją zatwierdzić. Zobacz [Podłącz stację naziemną do Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Sprawdzanie przepływu danych {/* #check-that-data-is-flowing */}
 

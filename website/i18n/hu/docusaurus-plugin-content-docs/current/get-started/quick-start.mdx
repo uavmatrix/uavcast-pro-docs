@@ -111,20 +111,19 @@ Most már van telemetriája és videója a helyi hálózaton. A műszerfal **Fö
 
 ## 6. Repülés 4G/LTE-n {#6-fly-over-4glte}
 
-Mobilhálózaton a drónnak nincs olyan címe, amelyet a laptop elérne, ezért mindkettő ugyanahhoz a VPN-hez csatlakozik. A Fleet Manager VPN a licenccel jár.
+Mobilhálózaton a drónnak nincs olyan címe, amelyet a laptop elérne, ezért a drón és a laptop ugyanahhoz a VPN-hez csatlakozik: a saját Tailscale- vagy ZeroTier-hálózathoz.
 
 <Steps>
 
 1. Csatlakoztassa a modemet. A **Modem** oldalon állítsa a **Modem típusa** értékét **HiLink** vagy **Hagyományos (PPP)** értékre. A **Hozzáférési pontnév** mezőt hagyja üresen: az UAVcast-Pro megtalálja az APN-t. Lásd: [Mobilmodem](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Jelentkezzen be a [Fleet Managerbe](https://fleet-manager.uavmatrix.com), nyissa meg a **Hálózat** oldalt, és ha még nincs bekapcsolva, válassza a **VPN-hálózat engedélyezése** gombot.
-3. Párosítsa a drónt. Az UAVcast-Pro szoftverben válassza a **Kezelés → Flottakezelés → Csatlakozás a Fleet Managerhez** menüpontot, majd a Fleet Managerben a **Flotta → Eszköz párosítása** menüpontban adja meg a kódot. Hagyja bejelölve a **VPN engedélyezése ennél az UAV-nál** lehetőséget.
-4. Csatlakoztassa a laptopot a VPN-hez: telepítse a Tailscale-t, futtassa a Fleet Manager **Hálózat** oldalán megjelenő **GCS csatlakozási parancsot**, majd jelölje meg a laptopot **Földi irányítóállomás (GCS)** eszközként.
-5. A **Hálózat → Adatfolyam-hozzárendelések** oldalon adjon hozzá egy hozzárendelést a drónról a laptopra. A Fleet Manager elküldi a célt a drónnak, a **Portok** oszlop pedig megmutatja, melyik porton kell figyelnie.
-6. A **Hálózatok** oldalon válassza a **Modem elsőbbsége (kültéri mód)** lehetőséget, hogy a forgalom a modemen menjen, amikor a Wi-Fi kiesik.
+2. Az UAVcast-Pro szoftverben kapcsolja be a **VPN**-t, és jelentkeztesse be a drónt a saját Tailscale- vagy ZeroTier-hálózatába. Lásd: [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Csatlakoztassa a laptopot ugyanarra a VPN-re, és jegyezze fel a VPN-címét.
+4. A **Ground Control Stations** oldalon adjon hozzá egy célt a laptop VPN-címével, valamint a telemetria- és a videóportokkal.
+5. A **Hálózatok** oldalon válassza a **Modem elsőbbsége (kültéri mód)** lehetőséget, hogy a forgalom a modemen menjen, amikor a Wi-Fi kiesik.
 
 </Steps>
 
-Teljes útmutató: [Repülés a látótávolságon túl 4G-n](../guides/bvlos-4g.mdx). Már van saját Tailscale- vagy ZeroTier-hálózata? Ehelyett csatlakoztassa hozzá a drónt és a laptopot, és a laptop VPN-IP-címét adja meg célként. Lásd: [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Teljes útmutató: [Repülés a látótávolságon túl 4G-n](../guides/bvlos-4g.mdx).
 
 :::danger Állítson be GCS failsafe-et LTE-n való repülés előtt
 A mobilkapcsolatok szakadhatnak. Győződjön meg róla, hogy a repülésvezérlőn be van állítva a GCS failsafe (`FS_GCS_ENABLE` ArduPilotnál, `NAV_DLL_ACT` PX4-nél). A felső sávban a **GCS failsafe bekapcsolva** vagy a **GCS failsafe kikapcsolva** felirat látszik.

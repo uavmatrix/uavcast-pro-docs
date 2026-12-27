@@ -1,93 +1,58 @@
 ---
-title: "Földi állomás csatlakoztatása a Fleet Manager VPN-jéhez"
+title: "Földi állomás csatlakoztatása a Fleet Managerhez"
 sidebar_label: "Földi állomás csatlakoztatása"
-description: "Csatlakoztassa a QGroundControl vagy Mission Planner laptopot a szervezet VPN-jéhez egyetlen Tailscale-paranccsal, és kezdjen el drónvideót és telemetriát fogadni."
+description: "A párosítás után a Fleet Manager VPN nélkül, előzetes beállítás nélkül is megjeleníti a drónt. Repüljön vele MavCraftból a drón közvetlen kapcsolatán, vagy QGroundControlból és Mission Plannerből a drón saját VPN-jén."
 sidebar_position: 4
 ---
 
 # Földi állomás csatlakoztatása
 
-A földi állomás (GCS) az a laptop vagy számítógép, amelyen a pilóta a QGroundControlt, a Mission Plannert vagy hasonló szoftvert futtatja. Ahhoz, hogy a drón videóját és telemetriáját a Fleet Manageren keresztül fogadja, a földi állomás csatlakozik a szervezet privát VPN-jéhez. Ezután az [adatfolyam-hozzárendelésekkel](./network/stream-bindings.mdx) döntheti el, mely drónok küldjenek adatfolyamot neki.
+Miután a drón [párosítva](./pair-uav.mdx) van, a Fleet Manager már megjeleníti az élő térképen, továbbítja a telemetriáját, és lehetővé teszi a vezérlését, VPN és előzetes beállítás nélkül. Ez a kapcsolat a drón saját, titkosított kapcsolatán fut, ezért a legtöbb csapatnak **itt nincs más teendője**: a Fleet Manager a böngészőben működő földi állomás.
 
-Egy földi állomás csatlakoztatása körülbelül öt percet vesz igénybe.
+Az oldal további része csak akkor kell, ha a drónt a saját számítógépén futó, külön földi irányítószoftverből is repülni szeretné.
 
-## Mielőtt elkezdi {#before-you-begin}
-
-- **Tulajdonos vagy admin szerepkör.** A Megfigyelők látják a **Hálózat** oldalt, de nem látják a hitelesítési kulcsot és a csatlakozási parancsot, nem engedélyezhetnek VPN-t, és nem állíthatnak be eszközöket. Számukra ez jelenik meg: *Kérje meg a szervezet egyik tulajdonosát vagy adminisztrátorát, hogy csatlakoztasson új eszközt a VPN-hez.*
-- **A VPN engedélyezve van** a szervezetnél. Ha a **Hálózat** oldalon a **VPN-hálózat engedélyezése** gomb látszik, előbb ezt válassza ki. Lásd: [Hálózat és VPN](./network/index.mdx).
-- **Rendszergazdai jogosultság a földi állomás** számítógépén, a Tailscale telepítéséhez és egy parancs futtatásához.
-- Legalább egy drón [párosítva](./pair-uav.mdx), és csatlakoztatva a VPN-hez.
-
-:::note A Fleet Manager saját VPN-szervert üzemeltet
-A szervezet hálózata a Tailscale kliensét használja, de a Fleet Manager saját vezérlőszerverét, nem egy tailscale.com-fiókot. Nincs szükség Tailscale-regisztrációra. Ha a számítógép már másik Tailscale-hálózaton van, az alábbi parancs átviszi a szervezet hálózatára.
+:::note A Fleet Manager VPN megszűnt
+A Fleet Manager már nem működtet privát VPN-t a szervezetének. A drónok a saját, titkosított kapcsolatukon keresztül érik el a Fleet Managert, a földi állomás pedig vagy a drón közvetlen kapcsolatán (Direct link), vagy a drón saját VPN-jén keresztül csatlakozik, az alábbiak szerint. Az UAVcast-Pro szoftverben beállított saját Tailscale- vagy ZeroTier-hálózat továbbra is működik.
 :::
 
-## A földi állomás csatlakoztatása a VPN-hez {#join-the-ground-station-to-the-vpn}
+## Repülés MavCraftból {#fly-from-mavcraft}
+
+A [MavCraft](../mavcraft/index.mdx) az UAVmatrix földi irányítóalkalmazása Windowsra, macOS-re és Linuxra. Közvetlenül a drón **Direct link** kapcsolatán csatlakozik a drónhoz: nincs szükség VPN-re, porttovábbításra, és a routeren sincs mit megnyitni.
 
 <Steps>
 
-1. **Telepítse a Tailscale-t** a földi állomáson a [tailscale.com/download](https://tailscale.com/download) oldalról (Windows, macOS vagy Linux).
+1. **Másolja ki a drón Connect ID-ját.**
+   A Fleet Managerben nyissa meg az oldalsávban a **Connect GCS** menüpontot. Minden drónjánál látszik a **Connect ID**, az a kód, amely a drón közvetlen kapcsolatát azonosítja. Másolja ki a repülni kívánt drón Connect ID-ját.
 
-2. **Másolja ki a csatlakozási parancsot.**
-   A Fleet Managerben nyissa meg a **Hálózat** oldalt, maradjon az **Eszközök** fülön, és keresse meg az **Eszköz csatlakoztatása** részt. A **GCS csatlakozási parancs** alatt másolja ki a parancsot. Ez így néz ki:
+2. **Adja hozzá a kapcsolatot a MavCraftban.**
+   A MavCraftban adjon hozzá egy kapcsolatot, és illessze be a Connect ID-t. (Ha a Fleet Managerben megnyitja a drón **Open in MavCraft** kártyáját, a Connect ID automatikusan kitöltődik.)
 
-   ```bash title="GCS csatlakozási parancs"
-   tailscale up --authkey=<your-org-key> --login-server=https://vpn-connect.uavmatrix.com
-   ```
-
-   <Screenshot id="fleet-manager/network--connect-device" alt="Eszköz csatlakoztatása kártya a csak GCS-számítógépre vonatkozó figyelmeztetéssel és a tailscale up paranccsal" caption="Hálózat → Eszközök → Eszköz csatlakoztatása, a csak GCS-számítógépre vonatkozó figyelmeztetéssel és a parancs melletti másolás gombbal (a hitelesítési kulcs elmosva)." />
-
-   :::danger Csak a földi állomáson
-   Ne illessze be ezt a parancsot az UAVcast-Pro szoftverbe, és ne futtassa a drónon. A drónok a párosítás során, vagy az ugyanezen az oldalon található **Küldés a drónra** gombbal csatlakoznak a VPN-hez.
-   :::
-
-3. **Futtassa a parancsot rendszergazdaként.**
-   - Windows: nyissa meg a **Terminál** vagy a **PowerShell** alkalmazást a **Futtatás rendszergazdaként** lehetőséggel, és illessze be a parancsot.
-   - macOS és Linux: illessze be egy terminálba, a parancs elé írva a `sudo` szót.
-
-   Ha a parancs hiba nélkül lefut, a számítógép már a hálózaton van. A `tailscale status` parancs kilistázza a drónokat és a többi eszközt, amelyeket lát.
-
-4. **Keresse meg a számítógépet a Csatlakoztatott eszközök között.**
-   Visszatérve a Fleet Managerbe, a számítógép a **Csatlakoztatott eszközök** között jelenik meg a gépnevével és a `100.x.y.z` címmel. Ha néhány másodpercen belül nem látszik, válassza a **Szinkronizálás** gombot. Az új eszköz típusa **Ismeretlen**, és egy sáv jelzi, hány eszközt kell még beállítani.
-
-5. **Jelölje meg földi állomásként.**
-   A **Típus** oszlopban válassza a **Beállítás** lehetőséget. Jelölje ki a **Földi irányítóállomás (GCS)** lehetőséget, majd válassza a **Folytatás** gombot, végül a **Beállítás befejezése** gombot.
-
-   <Screenshot id="fleet-manager/network--setup-wizard" alt="Eszközbeállító varázsló: Milyen típusú eszköz ez? A földi irányítóállomás van kiválasztva" caption="Beállítás párbeszédpanel: Milyen típusú eszköz ez? A Földi irányítóállomás (GCS) van kiválasztva egy ops-laptop-03 nevű laptopnál." />
+3. **Hagyja jóvá a földi állomást a drónon.**
+   Nyissa meg az UAVcast-Pro szoftvert, lépjen a **Ground Control Stations** oldalra, és a **Direct link** alatt a várakozó földi állomásnál válassza az **Allow** gombot. Erősítse meg a MavCraftban megjelenő 6 számjegyű kódot.
 
 </Steps>
 
-A számítógép mostantól a **GCS** jelvényt kapja, és megjelenik a **Földi állomás** listában, amikor adatfolyam-hozzárendelést ad hozzá.
+A MavCraft ezután a direct linken keresztül kapja a drón videóját és telemetriáját. Minden földi állomást drónonként hagy jóvá, így egy kezelő sem érheti el egy másik üzemeltető drónját.
 
-:::tip A földi állomásokat személy vagy beosztás szerint nevezze el
-Az eszköz műveletmenüjében (a **⋯** gomb) használja az **Átnevezés** lehetőséget, és adjon neki olyan nevet, mint „Terepi laptop – Észak csapat”. Nagy flottában sokkal könnyebb átlátni a hozzárendelési listákat.
-:::
+## Repülés QGroundControlból vagy Mission Plannerből {#fly-from-qgroundcontrol-or-mission-planner}
 
-## Drón fogadásának megkezdése {#start-receiving-a-drone}
+A QGroundControl és a Mission Planner nem a direct linken, hanem egy privát hálózaton keresztül éri el a drónt. A Fleet Manager ezt a hálózatot már nem biztosítja, ezért a drón **saját VPN-jét** használja:
 
 <Steps>
 
-1. Nyissa meg a **Hálózat → Adatfolyam-hozzárendelések** menüpontot, és válassza a **Hozzárendelés hozzáadása** lehetőséget.
-2. Válassza ki a **Drónt** és a **Földi állomást**, majd a **Hozzárendelés létrehozása** gombot. A drónnak online állapotban kell lennie.
-3. Olvassa le a portokat a **Portok** oszlopból, például `5600 / 14550`.
-4. A földi irányítószoftverben figyeljen ezekre a portokra:
-   - **QGroundControl:** a 14550-es UDP-porton érkező telemetria automatikusan csatlakozik. A videóhoz nyissa meg az **Application Settings → Video** menüt (régebbi verziókban a **General** alatt), állítsa a **Source** beállítást **UDP h.264 Video Stream** értékre, az UDP-portot pedig a hozzárendelés videoportjára (az újabb verziókban az **UDP URL** `0.0.0.0:<port>`). További drónokhoz minden hozzárendelés telemetriaportjára adjon UDP-kapcsolatot az **Application Settings** menüben, a **Comm Links** alatt.
-   - **Mission Planner:** a kapcsolódási legördülő listában válassza az **UDP** lehetőséget, majd a **Connect** gombot, és adja meg a telemetriaportot.
+1. **Kapcsoljon be VPN-t az UAVcast-Pro szoftverben.**
+   A drónon nyissa meg az UAVcast-Pro szoftvert, és a VPN-beállításoknál engedélyezze a **Tailscale**-t vagy a **ZeroTier**-t. Lásd: [Drón elérése 4G-n VPN-nel](../uavcast-pro/connectivity/vpn.mdx).
+
+2. **Csatlakoztassa a földi állomást ugyanarra a hálózatra.**
+   Csatlakoztassa a QGroundControlt vagy a Mission Plannert futtató laptopot ugyanarra a Tailscale-tailnetre vagy ZeroTier-hálózatra, hogy privát címet kapjon a drónnal együtt.
+
+3. **Küldje ide az adatfolyamokat.**
+   Az UAVcast-Pro szoftverben nyissa meg a **Ground Control Stations** oldalt, és adja hozzá a laptop VPN-címét célként a telemetria- és videóportjaival. Lásd: [Telemetria és videó küldése a földi állomásra](../uavcast-pro/ground-stations/index.mdx).
+
+4. **Csatlakoztassa a földi irányítószoftvert.**
+   - **QGroundControl:** a 14550-es UDP-porton érkező telemetria automatikusan csatlakozik. A videóhoz nyissa meg az **Application Settings → Video** menüt, állítsa a **Source** értékét **UDP h.264 Video Stream** értékre, az UDP-portot pedig állítsa be az UAVcast-Pro szoftverben beállított portra.
+   - **Mission Planner:** a kapcsolódási legördülő listában válassza az **UDP**-t, nyomja meg a **Connect** gombot, és adja meg a telemetriaportot.
 
 </Steps>
 
-Részletek, többek között arról, hogyan fogadjon több drónt egy földi állomáson: [Adatfolyam-hozzárendelések](./network/stream-bindings.mdx) és [Adatfolyam több földi állomásra](../guides/multiple-ground-stations.mdx).
-
-## A hitelesítési kulcs {#the-auth-key}
-
-A parancs a szervezet hálózatához tartozó, újrafelhasználható kulcsot tartalmaz. 90 napig érvényes, és tetszőleges számú földi állomáson használható. A tulajdonosok és az adminisztrátorok a frissítés gombot választhatják ki az **Eszköz csatlakoztatása** kártyán, ha új kulcsot szeretnének létrehozni. A már csatlakozott földi állomások kapcsolata megmarad. Ha a kártyán a **Nincs elérhető érvényes hitelesítési kulcs. Eszközök csatlakoztatásához hozzon létre új kulcsot.** üzenet látszik, a kulcs lejárt. Hozzon létre újat.
-
-## Földi állomás eltávolítása {#remove-a-ground-station}
-
-A **Hálózat → Eszközök** oldalon nyissa meg az eszköz műveletmenüjét, és válassza az **Eszköz eltávolítása** lehetőséget. Ez kiveszi a VPN-ből, és törli a hozzá tartozó adatfolyam-hozzárendeléseket. Ha később újra csatlakoztatni szeretné, futtassa újra a csatlakozási parancsot.
-
-## Hibaelhárítás {#troubleshooting}
-
-- **A parancs hibát ad vagy időtúllépés történik:** ellenőrizze, hogy a számítógép eléri-e a `https://vpn-connect.uavmatrix.com` címet, és hogy a kulcs nem járt-e le.
-- **A földi állomás csatlakozott, de nincs telemetria vagy videó:** ellenőrizze, hogy van-e hozzárendelés, hogy a **Videó** és a **Telemetria** be van-e kapcsolva, és hogy a földi irányítószoftver figyel-e a hozzárendelés portjain. A Windows tűzfala gyakran blokkolja az újonnan telepített alkalmazások bejövő UDP-forgalmát. Lásd: [Nincs telemetria a földi irányítóállomáson](../troubleshooting/no-telemetry-in-gcs.mdx) és [Nincs videó a földi irányítóállomáson](../troubleshooting/no-video-in-gcs.mdx).
-- **Nem érhető el a drón a VPN-en keresztül:** lásd: [A VPN csatlakozott, de a drón nem érhető el](../troubleshooting/vpn-cant-reach-drone.mdx).
+Több drón egy laptopra, és a portok kiosztása: lásd [MAVLink és videó továbbítása több földi állomásra](../guides/multiple-ground-stations.mdx).

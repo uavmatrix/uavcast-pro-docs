@@ -1,18 +1,13 @@
 ---
 title: "Buksan nang remote ang web interface ng UAVcast-Pro ng drone"
 sidebar_label: "Buksan ang UAVcast-Pro nang remote"
-description: "Abutin ang mga setting ng UAVcast-Pro ng drone mula saan man sa pamamagitan ng Fleet Manager, alinman sa built-in na proxy nang walang VPN o direkta sa VPN ng organisasyon mo."
+description: "Abutin ang mga setting ng UAVcast-Pro ng drone mula saan man sa pamamagitan ng built-in na proxy ng Fleet Manager, nang walang VPN at walang port forwarding."
 sidebar_position: 4
 ---
 
 # Buksan nang remote ang UAVcast-Pro
 
-Puwede mong baguhin ang mga setting ng UAVcast-Pro ng drone (camera, modem, ground station at iba pa) kahit wala ka sa parehong network ng drone. Sa [pahina ng UAV](./uav-details.mdx), may dalawang button ang card na **UAVcast Application**:
-
-| Button | Paano kumokonekta | Gamitin para sa |
-|---|---|---|
-| **Buksan sa proxy** | Sa pamamagitan ng naka-encrypt na koneksyon ng Fleet Manager papunta sa drone. Gumagana sa anumang online na drone, hindi kailangan ng VPN. | Mga pagbabago sa configuration at pangunahing pamamahala. |
-| **Buksan sa VPN** | Direktang binubuksan ang `http://<drone VPN address>`. Lumalabas lang kapag nasa VPN ng organisasyon mo ang drone, at dapat ding nasa VPN na iyon ang computer mo. | Lahat, kasama ang live na flight map at telemetry. |
+Puwede mong baguhin ang mga setting ng UAVcast-Pro ng drone (camera, modem, ground station at iba pa) kahit wala ka sa parehong network ng drone. Sa [pahina ng UAV](./uav-details.mdx), may button ang card na **UAVcast Application**: **Buksan sa proxy**. Dumadaan ito sa naka-encrypt na koneksyon ng Fleet Manager papunta sa drone, kaya gumagana ito sa anumang online na drone at walang kailangang VPN. Gamitin ito para sa mga pagbabago sa configuration at pangunahing pamamahala.
 
 Para sa Owner at Admin ang proxy. Tinatanggihan ito ng Fleet Manager para sa mga Viewer, na may mensaheng **Tinanggihan ang access. Admin lang ang puwedeng mag-access ng UAVcast nang remote.**
 
@@ -39,7 +34,3 @@ May 30 segundo ang bawat request para matapos. Sa mabagal na link, maaaring mag-
 :::warning Mag-ingat sa mga setting ng network sa pamamagitan ng proxy
 Tumatakbo ang proxy sa sariling internet connection ng drone. Kapag binago mo ang modem, network priority o VPN setting at nawalan ng internet ang drone, nawawala rin ang proxy, at kakailanganin mo ng lokal na access para ayusin ito.
 :::
-
-## Buksan sa VPN {#open-via-vpn}
-
-Ikonekta ang computer mo sa VPN ng organisasyon sa parehong paraan ng ground station (tingnan ang [Ikonekta ang ground station](../connect-gcs.mdx)). Pagkatapos, direktang binubuksan ng **Buksan sa VPN** ang interface ng drone, kasama ang lahat ng live na feature. Mas mainam ito para sa anumang lampas sa pagbabago ng isang setting.

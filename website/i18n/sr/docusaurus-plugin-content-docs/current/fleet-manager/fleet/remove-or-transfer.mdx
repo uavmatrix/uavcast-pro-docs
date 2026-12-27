@@ -11,7 +11,7 @@ Dron pripada jednoj organizaciji u jednom trenutku. Ova stranica obuhvata tri ra
 
 ## Ponovno uparivanje drona {#re-pair-a-drone}
 
-Ponovno uparivanje obnavlja sertifikat veze drona. Dron u aplikaciji Fleet Manager zadržava svoj zapis: ime, istoriju telemetrije, sačuvane letove i dodele strimova ostaju kakvi su bili.
+Ponovno uparivanje obnavlja sertifikat veze drona. Dron u aplikaciji Fleet Manager zadržava svoj zapis: ime, istoriju telemetrije i sačuvane letove ostaju kakvi su bili.
 
 Potrebno vam je kada:
 
@@ -41,7 +41,7 @@ Koristite ovo kada je dron povučen iz upotrebe, prodat ili prelazi u drugu orga
 
 </Steps>
 
-Ako je dron na mreži, Fleet Manager prvo traži od UAVcast-Pro da poništi uparivanje i čeka do 5 sekundi na odgovor. Zatim UAVcast-Pro ponovo prikazuje **Poveži se sa Fleet Manager-om** i napušta VPN organizacije.
+Ako je dron na mreži, Fleet Manager prvo traži od UAVcast-Pro da poništi uparivanje i čeka do 5 sekundi na odgovor. Zatim UAVcast-Pro ponovo prikazuje **Poveži se sa Fleet Manager-om**.
 
 Ako je dron van mreže ili ne odgovara, **UAVcast ne odgovara** pita da li želite da nastavite. **Ipak izbriši** uklanja dron samo iz aplikacije Fleet Manager. Zatim, sledeći put kada možete da dođete do drona, sami izaberite **Prekini vezu sa flotom** u UAVcast-Pro. Do tada dron i dalje misli da je uparen.
 
@@ -53,8 +53,7 @@ Ako je dron van mreže ili ne odgovara, **UAVcast ne odgovara** pita da li želi
 |---|---|
 | Zapis drona i njegovo ime | Stavke u **Nedavne aktivnosti** |
 | Sva sačuvana telemetrija i istorija letova, uključujući sačuvane letove | Sačuvane misije (pripadaju organizaciji) |
-| Istorija komandi i dodele strimova | Licenca UAVcast-Pro, koja ostaje aktivirana na dronu |
-| VPN uređaj drona | |
+| Istorija komandi | Licenca UAVcast-Pro, koja ostaje aktivirana na dronu |
 
 :::warning Ovo se ne može poništiti
 Pre uklanjanja drona ne postoji izvoz istorije letova. Ako su vam podaci potrebni, prvo reprodukujte ili snimite ono što vam treba sa stranice [Istorija letova](../map/flight-history.mdx).
@@ -84,6 +83,6 @@ Fleet Manager prepoznaje dron po ID-ju uređaja koji UAVcast-Pro računa iz seri
 
 1. Uklonite stari dron u aplikaciji Fleet Manager (ili ga zadržite dok vam ne bude potrebna njegova istorija).
 2. Instalirajte UAVcast-Pro na novi računar i aktivirajte licencu. Pogledajte [Aktivacija licence](../../get-started/license-activation.mdx).
-3. Uparite ga kao nov dron i ponovo napravite dodele strimova.
+3. Uparite ga kao nov dron.
 
 </Steps>

@@ -1,6 +1,6 @@
 ---
-title: "Über 4G mit VPN auf Ihre Drohne zugreifen: Fleet Manager, Tailscale, ZeroTier"
-description: "Bringen Sie Drohne und Bodenstation in ein gemeinsames privates Netz, mit dem Fleet-Manager-VPN oder Ihrem eigenen Tailscale- oder ZeroTier-Netz, damit Telemetrie und Video über 4G/LTE funktionieren."
+title: "Über 4G mit VPN auf Ihre Drohne zugreifen: Tailscale oder ZeroTier"
+description: "Bringen Sie Drohne und Bodenstation in ein gemeinsames privates Netz, mit Ihrem eigenen Tailscale- oder ZeroTier-Netz, damit Telemetrie und Video über 4G/LTE funktionieren."
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
@@ -9,43 +9,32 @@ sidebar_label: "VPN"
 
 Über 4G/LTE bekommt Ihre Drohne vom Mobilfunkbetreiber eine Adresse, die Ihre Bodenstation nicht erreicht. Ein VPN löst das: Drohne und Bodenstation treten demselben privaten Netz bei und erhalten darin feste Adressen, egal wo sie sich befinden und welches Netz sie nutzen. Öffnen Sie in der Seitenleiste **Virtuelles privates Netzwerk**.
 
-Am schnellsten geht es mit dem **Fleet-Manager-VPN**, das in Ihrer UAVcast-Pro-Lizenz enthalten ist. Betreiben Sie bereits ein eigenes Tailscale-Tailnet oder ein ZeroTier-Netz, kann UAVcast-Pro stattdessen diesem beitreten.
+UAVcast-Pro bringt die Drohne in Ihr eigenes **Tailscale**-Tailnet oder Ihr **ZeroTier**-Netz. Wählen Sie das, das Sie bereits nutzen, oder das, das sich für Ihr Team am einfachsten einrichten lässt.
 
-<Screenshot id="uavcast-pro/private-network" alt="Seite Virtuelles privates Netzwerk mit aktiviertem VPN, ausgewähltem Tailscale, dem Reiter Fleet Manager und VPN-Informationen mit Nicht verbunden" caption="Virtuelles privates Netzwerk mit ausgewähltem Tailscale auf einer Drohne, die noch nicht gekoppelt oder angemeldet ist." />
+<Screenshot id="uavcast-pro/private-network" alt="Seite Virtuelles privates Netzwerk mit aktiviertem VPN, ausgewähltem Tailscale und VPN-Informationen mit Nicht verbunden" caption="Virtuelles privates Netzwerk mit ausgewähltem Tailscale auf einer Drohne, die noch nicht angemeldet ist." />
+
+:::note Fleet Manager betreibt kein eigenes VPN mehr
+Fleet Manager zeigt Ihre Drohnen auf der Live-Karte und steuert sie über die eigene verschlüsselte Verbindung jeder Drohne, ohne dass ein VPN eingerichtet werden muss. Ein VPN auf dieser Seite dient nur dazu, Telemetrie und Video direkt an eine Bodenstation wie QGroundControl oder Mission Planner zu senden. Um eine gekoppelte Drohne von einer Bodenstation aus zu fliegen, siehe [Bodenstation mit Fleet Manager verbinden](../../fleet-manager/connect-gcs.mdx).
+:::
 
 ## Welches sollte ich nehmen? {#which-one-should-i-use}
 
-| | Fleet-Manager-VPN | Tailscale | ZeroTier |
-|---|---|---|---|
-| Konto | Ihre Organisation in Fleet Manager (in Ihrer Lizenz enthalten) | Ihr eigenes Tailscale-Konto | Ihr eigenes ZeroTier-Netz (selbst verwaltet) |
-| Einrichtung auf der Drohne | Ein Klick bei oder nach der Kopplung | Anmelden über einen Browserlink oder einen Auth-Key | Netzwerk-ID einfügen |
-| Bodenstationen | Hinzugefügt auf der Seite **Netzwerk** in Fleet Manager, Streams über Stream-Bindings eingerichtet | Ihrem Tailnet beitreten | Ihrem Netz beitreten |
-| Geeignet für | Die meisten Betreiber und jede Flotte | Teams, die Tailscale bereits nutzen | Teams, die ZeroTier bereits nutzen |
+| | Tailscale | ZeroTier |
+|---|---|---|
+| Konto | Ihr eigenes Tailscale-Konto | Ihr eigenes ZeroTier-Netz (selbst verwaltet) |
+| Einrichtung auf der Drohne | Anmelden über einen Browserlink oder einen Auth-Key | Netzwerk-ID einfügen |
+| Bodenstationen | Ihrem Tailnet beitreten | Ihrem Netz beitreten |
+| Geeignet für | Teams, die Tailscale bereits nutzen | Teams, die ZeroTier bereits nutzen |
 
 Die Drohne kann über diese Seite jeweils nur in einem VPN sein.
 
 :::note UAVnet wird eingestellt
-UAVnet, der gehostete ZeroTier-Controller von UAVmatrix unter uavnet.uavmatrix.com, wird zugunsten von Fleet Manager eingestellt. Nutzen Ihre Drohnen ein UAVnet-Netz, wechseln Sie sie auf das Fleet-Manager-VPN. Die Schaltfläche **UAVNet-Controller öffnen** auf dieser Seite öffnet UAVnet.
+UAVnet, der gehostete ZeroTier-Controller von UAVmatrix unter uavnet.uavmatrix.com, wird eingestellt. Nutzen Ihre Drohnen ein UAVnet-Netz, wechseln Sie sie auf Ihr eigenes Tailscale- oder ZeroTier-Netz. Die Schaltfläche **UAVNet-Controller öffnen** auf dieser Seite öffnet UAVnet.
 :::
-
-## Fleet-Manager-VPN {#fleet-manager-vpn}
-
-Das Fleet-Manager-VPN ist das private Netz Ihrer Organisation. Fleet Manager betreibt es über den Tailscale-Client. Sie brauchen kein Tailscale-Konto.
-
-<Steps>
-
-1. Öffnen Sie in Fleet Manager die Seite **Netzwerk** und wählen Sie **VPN-Netzwerk aktivieren**, falls es noch nicht aktiv ist. Siehe [Netzwerk und VPN](../../fleet-manager/network/index.mdx).
-2. [Koppeln Sie die Drohne](../fleet-pairing.mdx) und lassen Sie **VPN für dieses UAV aktivieren** im Kopplungsassistenten angehakt. Eine bereits gekoppelte Drohne tritt über den Reiter **Fleet Manager** auf dieser Seite bei (siehe unten) oder mit **An Drohne senden** auf der Seite **Netzwerk** in Fleet Manager.
-3. Nehmen Sie jede Bodenstation über die Seite **Netzwerk** in Fleet Manager ins Netz auf: [Bodenstation verbinden](../../fleet-manager/connect-gcs.mdx).
-4. Senden Sie Streams mit einem [Stream-Binding](../../fleet-manager/network/stream-bindings.mdx) dorthin. Fleet Manager trägt das Ziel für Sie auf der Seite [Bodenstationen](../ground-stations/index.mdx) der Drohne ein.
-
-</Steps>
-
-Eine Schritt-für-Schritt-Anleitung für den Flug über 4G finden Sie unter [Flug außerhalb der Sichtweite über 4G](../../guides/bvlos-4g.mdx).
 
 ## Tailscale {#tailscale}
 
-Verwenden Sie das für Ihr eigenes Tailnet oder für das Fleet-Manager-VPN auf einer bereits gekoppelten Drohne. UAVcast-Pro installiert Tailscale. Wählen Sie auf einem der drei Reiter, wie sich die Drohne anmeldet.
+UAVcast-Pro installiert Tailscale. Wählen Sie auf einem der beiden Reiter, wie sich die Drohne anmeldet.
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="Web-Anmeldung" default>
@@ -73,22 +62,11 @@ Verwenden Sie das für Ihr eigenes Tailnet oder für das Fleet-Manager-VPN auf e
 Nutzen Sie das, wenn kein Browser zur Hand ist, oder wenn Sie viele Drohnen gleich einrichten wollen.
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-Ist die Drohne [mit Fleet Manager gekoppelt](../fleet-pairing.mdx) und hat Ihre Organisation das VPN aktiviert, wählen Sie **Mit dem VPN von Fleet Manager verbinden**. Die Verbindung kann bis zu 30 Sekunden dauern. Der Status zeigt dann **Mit Fleet Manager verbunden**.
-
-Noch nicht gekoppelt? Der Reiter zeigt **Nicht mit Fleet Manager gekoppelt** und verlinkt auf **Zur Kopplung mit Fleet Manager**.
-
-</TabItem>
 </Tabs>
 
-Installieren Sie Tailscale auf der Bodenstation, melden Sie sich im selben Tailnet an und verwenden Sie deren Tailscale-IP (`100.x.y.z`) als Ziel unter Bodenstationen.
+Installieren Sie Tailscale auf der Bodenstation, melden Sie sich im selben Tailnet an und verwenden Sie deren Tailscale-IP (`100.x.y.z`) als Ziel unter **Ground Control Stations**.
 
 Im verbundenen Zustand deaktiviert **Schnittstelle deaktivieren** die Tailscale-Schnittstelle, ohne sich abzumelden. **Schnittstelle aktivieren** schaltet sie wieder ein, und **Abmelden** entfernt das Gerät aus dem Tailnet.
-
-:::warning Das Fleet-Manager-VPN ersetzt Ihre eigene Tailscale-Anmeldung
-Das Fleet-Manager-VPN läuft auf Tailscale mit dem eigenen Anmeldeserver von Fleet Manager. Die Verbindung damit meldet die Drohne von Ihrem eigenen Tailnet ab. Läuft Ihre SSH-Sitzung über dieses Tailnet, bricht sie ab. Führen Sie das aus dem lokalen Netz aus.
-:::
 
 ## ZeroTier {#zerotier}
 
@@ -118,7 +96,7 @@ Nutzen Sie das, wenn Sie ein eigenes ZeroTier-Netz betreiben, zum Beispiel in Ze
 
 </Steps>
 
-Setzen Sie auf [Bodenstationen](../ground-stations/index.mdx) **Ziel-IP oder Host** auf die **ZeroTier**-IP der Bodenstation. Telemetrie und Video laufen jetzt über das VPN.
+Setzen Sie unter [Ground Control Stations](../ground-stations/index.mdx) **Ziel-IP oder Host** auf die **ZeroTier**-IP der Bodenstation. Telemetrie und Video laufen jetzt über das VPN.
 
 :::tip Zwischen WLAN und 4G wechseln
 ZeroTier und Tailscale folgen dem besten verfügbaren Netz. Sie können am Startplatz im WLAN starten, und die Verbindung wechselt zum Modem, sobald das WLAN außer Reichweite ist, ohne dass sich eine Adresse ändert.

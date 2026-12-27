@@ -1,13 +1,15 @@
 ---
-title: "Repülés látótávolságon túl 4G-n a Fleet Manager VPN-nel"
+title: "Repülés látótávolságon túl 4G-n"
 sidebar_label: "Repülés látótávolságon túl 4G-n"
-description: "Drón repülése 4G/LTE-n az UAVcast-Pro, egy mobilmodem és a Fleet Manager VPN segítségével, telemetriával és élő videóval QGroundControlban vagy Mission Plannerben."
+description: "Drón repülése 4G/LTE-n az UAVcast-Pro, egy mobilmodem és a saját Tailscale- vagy ZeroTier-VPN segítségével, telemetriával és élő videóval QGroundControlban vagy Mission Plannerben."
 sidebar_position: 2
 ---
 
 # Repülés látótávolságon túl 4G-n
 
-Ez az útmutató a drónt a műhelyasztaltól a mobilhálózaton át történő repülésig viszi: telemetria és élő videó QGroundControlban vagy Mission Plannerben, ahol mindkét végén van mobilhálózati lefedettség. A [Fleet Manager](../fleet-manager/index.mdx) VPN-jét használja, amely az UAVcast-Pro licencével jár, így egyik oldalnak sincs szüksége nyilvános IP-címre vagy porttovábbításra.
+Ez az útmutató a drónt a műhelyasztaltól a mobilhálózaton át történő repülésig viszi: telemetria és élő videó QGroundControlban vagy Mission Plannerben, ahol mindkét végén van mobilhálózati lefedettség. 4G-n a drónnak nincs olyan nyilvános címe, amelyet a laptop elérne, ezért a drón és a laptop ugyanahhoz a VPN-hez csatlakozik – a saját Tailscale-tailnetjéhez vagy ZeroTier-hálózatához –, és egyik oldalnak sincs szüksége nyilvános IP-címre vagy porttovábbításra.
+
+A [Fleet Manager](../fleet-manager/index.mdx) VPN nélkül is megjeleníti és vezérli a drónt; ez az útmutató akkor kell, ha emellett saját földi állomást is szeretne használni.
 
 **Időigény:** körülbelül egy óra. **Amire szüksége lesz:**
 
@@ -15,8 +17,8 @@ Ez az útmutató a drónt a műhelyasztaltól a mobilhálózaton át történő 
 - MAVLink-kompatibilis repülésvezérlő (ArduPilot vagy PX4), USB-adatkábel vagy TELEM-bekötés.
 - USB-s 4G/LTE modem és adathozzáférésű SIM-kártya. Először telefonon tiltsa le a SIM-kártya PIN-kódját, így elkerülheti a bajt.
 - Kamera, ha videót is szeretne továbbítani.
-- Laptop QGroundControllal vagy Mission Plannerrel, valamint a [Tailscale-kliens](https://tailscale.com/download).
-- Egy [Fleet Manager-szervezet](../fleet-manager/set-up-organization.mdx), amelyben tulajdonosi vagy admin szerepköre van.
+- Laptop QGroundControllal vagy Mission Plannerrel, valamint a [Tailscale-kliens](https://tailscale.com/download) vagy a ZeroTier.
+- Saját Tailscale-tailnet vagy ZeroTier-hálózat, olyan fiókkal, amellyel eszközöket tud bejelentkeztetni.
 
 :::warning Szabályok a látótávolságon kívüli (BVLOS) repüléshez
 A látótávolságon kívüli (BVLOS) repüléshez a legtöbb országban engedély szükséges. Az UAVcast-Pro a kapcsolatot biztosítja; a működési engedély, a kockázatelemzés és a failsafe-beállítások a pilóta felelőssége.
@@ -25,17 +27,13 @@ A látótávolságon kívüli (BVLOS) repüléshez a legtöbb országban engedé
 ## Hogyan működik együtt {#how-it-fits-together}
 
 ```text
-Repülésvezérlő ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
+Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
                                     │                               │
-                                    └──── Fleet Manager VPN ────────┘
-                  telemetria és videó az adatfolyam-hozzárendelés portjain
+                                    └──── your VPN (Tailscale/ZeroTier) ────┘
+                           telemetry and video to the laptop's VPN address
 ```
 
 A drón a MAVLink-üzeneteket és a H.264 videót a laptop VPN-címére küldi. A VPN úgy teszi elérhetővé a laptopot 4G-n, mintha mindkettő ugyanazon a helyi hálózaton lenne.
-
-:::tip Saját VPN-t használna inkább?
-A Fleet Manager helyett használhat saját ZeroTier-hálózatot vagy Tailscale-tailnetet is: lásd a [VPN](../uavcast-pro/connectivity/vpn.mdx) és a [Távoli elérés a Tailscale-lel](./remote-access-tailscale.mdx) oldalakat. Az alábbi 1., 2. és 7–9. lépés változatlan marad.
-:::
 
 ## 1. A repülésvezérlő csatlakoztatása {#1-connect-the-flight-controller}
 
@@ -61,48 +59,40 @@ A Fleet Manager helyett használhat saját ZeroTier-hálózatot vagy Tailscale-t
 
 Részletek: [Mobilmodem](../uavcast-pro/connectivity/cellular-modem.mdx). Ha a modem csatlakozik, de semmi nem tölt be: [Modem csatlakozik, nincs internet](../troubleshooting/modem-no-internet.mdx).
 
-## 3. A VPN bekapcsolása a Fleet Managerben {#3-turn-on-the-vpn-in-fleet-manager}
-
-A Fleet Managerben nyissa meg a **Hálózat** menüt. Ha megjelenik a **VPN-hálózat engedélyezése** lehetőség, válassza ki. Ez létrehozza a szervezet privát hálózatát. Lásd: [Hálózat és VPN](../fleet-manager/network/index.mdx).
-
-## 4. A drón párosítása és a VPN-re kötése {#4-pair-the-drone-and-put-it-on-the-vpn}
+## 3. A drón VPN-re kötése {#3-put-the-drone-on-a-vpn}
 
 <Steps>
 
-1. Az UAVcast-Pro szoftverben lépjen a **Kezelés → Flottakezelés** menübe, és válassza a **Csatlakozás a Fleet Managerhez** lehetőséget. Jegyezze fel a 8 jegyű kódot.
-2. A Fleet Managerben lépjen a **Flotta → Eszköz párosítása** menübe, adja meg a kódot, és erősítse meg az eszközt.
-3. A **VPN-kapcsolat** lépésben hagyja bejelölve a **VPN engedélyezése ennél az UAV-nál** jelölőnégyzetet, és válassza a **Párosítás befejezése** gombot.
-4. A drón a **Hálózat → Csatlakoztatott eszközök** alatt jelenik meg, **UAV** típussal és `100.x.y.z` címmel.
+1. Az UAVcast-Pro szoftverben nyissa meg a **VPN** beállításait, és állítsa a **VPN engedélyezése** mezőt **Igen** értékre.
+2. Válassza a **Tailscale**-t vagy a **ZeroTier**-t, és jelentkeztesse be a drónt: Tailscale esetén használja a **Webes bejelentkezés → Bejelentkezési URL létrehozása** lehetőséget vagy a **Hitelesítési kulcs** mezőt; ZeroTier esetén adja meg a **Hálózatazonosító** mezőt, és engedélyezze a drónt a ZeroTier-vezérlőjében.
+3. Várja meg, amíg a **VPN-információ** **Csatlakozva** állapotot mutat, és `100.x.y.z` (Tailscale) vagy `10.x` (ZeroTier) címet.
 
 </Steps>
 
-Részletes leírás: [Az első UAV párosítása](../fleet-manager/pair-uav.mdx).
+Részletek: [Drón elérése 4G-n VPN-nel](../uavcast-pro/connectivity/vpn.mdx) és [Távoli elérés a Tailscale-lel](./remote-access-tailscale.mdx).
 
-## 5. A laptop VPN-re kötése {#5-put-the-laptop-on-the-vpn}
+## 4. A laptop ugyanarra a VPN-re kötése {#4-put-the-laptop-on-the-same-vpn}
 
 <Steps>
 
-1. Telepítse a Tailscale-t a laptopra. Tailscale-fiókra nincs szükség, mert a Fleet Manager saját VPN-szervert működtet.
-2. A Fleet Managerben a **Hálózat → Eszközök** oldalon az **Eszköz csatlakoztatása** alatt másolja ki a **GCS csatlakozási parancs** feliratú parancsot, és futtassa a laptopon rendszergazdaként (macOS-en és Linuxon `sudo`-val).
-3. A laptop megjelenik a **Csatlakoztatott eszközök** között. A **Típus** oszlopban válassza a **Beállítás** lehetőséget, jelölje ki a **Földi irányítóállomás (GCS)** lehetőséget, és válassza a **Beállítás befejezése** gombot.
-4. Teszt: a laptopról futtassa a `ping <drone VPN IP>` parancsot. Ezután megnyithatja a drón webes felületét a `http://<drone VPN IP>/` címen.
+1. Telepítse a Tailscale vagy a ZeroTier kliensét a laptopra, és csatlakozzon ugyanahhoz a tailnethez vagy hálózathoz.
+2. Jegyezze fel a laptop VPN-címét: a `tailscale ip` paranccsal (vagy a Tailscale alkalmazásból), illetve a ZeroTier-adapter címével.
+3. Teszt: a laptopról futtassa a `ping <drone VPN IP>` parancsot. Ezután megnyithatja a drón webes felületét a `http://<drone VPN IP>/` címen.
 
 </Steps>
 
-Részletek és képernyőképek: [Földi állomás csatlakoztatása](../fleet-manager/connect-gcs.mdx).
-
-## 6. Telemetria és videó küldése a laptopra {#6-send-telemetry-and-video-to-the-laptop}
+## 5. Telemetria és videó küldése a laptopra {#5-send-telemetry-and-video-to-the-laptop}
 
 <Steps>
 
-1. A Fleet Managerben lépjen a **Hálózat → Adatfolyam-hozzárendelések** menübe, és válassza a **Hozzárendelés hozzáadása** lehetőséget.
-2. Válassza ki a drónt és a laptopot, majd a **Hozzárendelés létrehozása** gombot. A Fleet Manager elküldi a célt a drónnak; az a drón **Földi állomások** oldalán jelenik meg, felhő ikonnal.
-3. Olvassa le a hozzárendelés videó- és telemetriaportjait a **Portok** oszlopból. Az első drónnál egy laptopon ezek az alapértelmezett `5600` és `14550`.
+1. Az UAVcast-Pro szoftverben nyissa meg a **Ground Control Stations** oldalt, és válassza a **Cél hozzáadása** lehetőséget.
+2. A **Cél IP-címe vagy gépneve** mezőbe a laptop **VPN**-címét írja be, ne a Wi-Fi-címét.
+3. Állítsa be a telemetria- és a videóportot. Az alapértelmezett értékek `14550` és `5600`. Kapcsolja be a **Telemetria** és a **Videó** kapcsolót.
 4. A laptopon engedélyezze a bejövő UDP-forgalmat ezeken a portokon a tűzfalban (a parancsok: [Nincs videó, 3. ellenőrzés](../troubleshooting/no-video-in-gcs.mdx#check-3)).
 
 </Steps>
 
-## 7. A kamera indítása {#7-start-the-camera}
+## 6. A kamera indítása {#6-start-the-camera}
 
 <Steps>
 
@@ -112,12 +102,12 @@ Részletek és képernyőképek: [Földi állomás csatlakoztatása](../fleet-ma
 
 </Steps>
 
-## 8. A földi állomás megnyitása {#8-open-the-ground-station}
+## 7. A földi állomás megnyitása {#7-open-the-ground-station}
 
-- A **QGroundControl** magától csatlakozik az UDP 14550-es porthoz. Videóhoz a videóbeállításoknál állítsa be a **Source** mezőt **UDP h.264 Video Stream** értékre a hozzárendelés videoportján.
-- **Mission Planner**: válassza a **UDP**-t, nyomja meg a **Connect** gombot, és adja meg a hozzárendelés telemetriaportját. Videóhoz állítsa be a GStreamer-forrást, ahogy a [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx) oldalon le van írva.
+- A **QGroundControl** magától csatlakozik az UDP 14550-es porthoz. Videóhoz a videóbeállításoknál állítsa be a **Source** mezőt **UDP h.264 Video Stream** értékre a cél videoportján.
+- **Mission Planner**: válassza a **UDP**-t, nyomja meg a **Connect** gombot, és adja meg a cél telemetriaportját. Videóhoz állítsa be a GStreamer-forrást, ahogy a [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx) oldalon le van írva.
 
-## 9. 4G-s tesztelés repülés előtt {#9-test-on-4g-before-you-fly}
+## 8. 4G-s tesztelés repülés előtt {#8-test-on-4g-before-you-fly}
 
 <Steps>
 
@@ -133,7 +123,7 @@ A **Kamera → Felvételek → Beállítások** menüben kapcsolja be az **Autom
 :::
 
 :::note A UAVnet megszűnik
-A UAVnet, az UAVmatrix üzemeltetett ZeroTier-vezérlője a Fleet Manager javára megszűnik. Ha a drónjai ma UAVnet-hálózatot használnak, a fentiek szerint költöztesse őket a Fleet Manager VPN-jére.
+A UAVnet, az UAVmatrix üzemeltetett ZeroTier-vezérlője, megszűnik. Ha a drónjai ma UAVnet-hálózatot használnak, a fentiek szerint költöztesse őket a saját Tailscale- vagy ZeroTier-hálózatukra.
 :::
 
 ## Következő lépések {#next-steps}

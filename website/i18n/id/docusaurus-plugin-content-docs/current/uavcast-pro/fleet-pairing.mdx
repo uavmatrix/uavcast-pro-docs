@@ -24,7 +24,7 @@ Pemasangan menghubungkan drone yang menjalankan UAVcast-Pro ke organisasi Anda d
 2. Pilih **Hubungkan ke Fleet Manager**. Drone meminta kode ke Fleet Manager dan menampilkan **Kode Pairing** dengan hitung mundur **Kedaluwarsa dalam**, lalu *Menunggu Manager mengonfirmasi pairing...*.
 3. Di tab lain, masuk di [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) dan buka **Armada → Pasangkan perangkat**.
 4. Masukkan kode dari drone dan pastikan detail perangkat (nama host, arsitektur, versi UAVcast-Pro) sesuai dengan drone di depan Anda.
-5. Selesaikan langkah di Fleet Manager (pilihan VPN dan nama).
+5. Selesaikan langkah di Fleet Manager dan konfirmasi.
 6. Kembali ke drone, halaman beralih ke **Koneksi Fleet** dengan status **Terhubung**.
 
 </Steps>
@@ -35,7 +35,7 @@ Pemasangan menghubungkan drone yang menjalankan UAVcast-Pro ke organisasi Anda d
 Jika kode habis sebelum Anda memasukkannya, pilih **Hubungkan ke Fleet Manager** lagi untuk mendapatkan kode baru.
 :::
 
-Sisi Fleet Manager, termasuk organisasi, VPN, dan apa yang harus dilakukan dengan drone setelah masuk ke armada, dibahas di [Tambahkan drone pertama Anda ke Fleet Manager](../fleet-manager/pair-uav.mdx).
+Sisi Fleet Manager, termasuk organisasi dan apa yang harus dilakukan dengan drone setelah masuk ke armada, dibahas di [Tambahkan drone pertama Anda ke Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## Setelah pemasangan {#after-pairing}
 
@@ -49,9 +49,9 @@ Kartu **Koneksi Fleet** menampilkan:
 | **URL Manager** | Instans Fleet Manager tempat drone dipasangkan. |
 | **Terakhir Terhubung** | Kapan drone terakhir terhubung ke Fleet Manager. |
 
-Fleet Manager menerima dari drone: telemetri langsung (posisi, baterai, GPS, status penerbangan), status sistem UAVcast-Pro, dan kontrol layanan jarak jauh. Tujuan stasiun darat yang dibuat Fleet Manager melalui stream binding akan muncul di [Stasiun kontrol darat](./ground-stations/index.mdx) dengan ikon cloud.
+Fleet Manager menerima dari drone: telemetri langsung (posisi, baterai, GPS, status penerbangan), status sistem UAVcast-Pro, dan kontrol layanan jarak jauh. Semua ini melewati koneksi terenkripsi drone sendiri ke Fleet Manager, tanpa VPN.
 
-Untuk menambahkan drone ke VPN organisasi Anda nanti, gunakan tab **Fleet Manager** di [Jaringan privat virtual (VPN)](./connectivity/vpn.mdx).
+Untuk menerbangkan drone yang sudah dipasangkan dari stasiun darat seperti MavCraft, QGroundControl, atau Mission Planner, lihat [Hubungkan stasiun darat ke Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Lepas pasangan {#unpair}
 

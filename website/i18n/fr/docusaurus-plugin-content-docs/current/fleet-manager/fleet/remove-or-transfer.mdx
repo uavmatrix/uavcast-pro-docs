@@ -11,7 +11,7 @@ Un drone appartient à une seule organisation à la fois. Cette page couvre les 
 
 ## Réappairer un drone {#re-pair-a-drone}
 
-Le réappairage renouvelle le certificat de connexion du drone. Le drone conserve sa fiche dans Fleet Manager : nom, historique de télémétrie, vols enregistrés et affectations de flux restent inchangés.
+Le réappairage renouvelle le certificat de connexion du drone. Le drone conserve sa fiche dans Fleet Manager : nom, historique de télémétrie et vols enregistrés restent inchangés.
 
 Vous en avez besoin dans les cas suivants :
 
@@ -41,7 +41,7 @@ Procédez ainsi lorsqu’un drone est mis hors service, vendu ou transféré ver
 
 </Steps>
 
-Si le drone est en ligne, Fleet Manager demande d’abord à UAVcast-Pro de se désappairer et attend jusqu’à 5 secondes une réponse. UAVcast-Pro affiche alors de nouveau **Connexion à Fleet Manager** et quitte le VPN de l’organisation.
+Si le drone est en ligne, Fleet Manager demande d’abord à UAVcast-Pro de se désappairer et attend jusqu’à 5 secondes une réponse. UAVcast-Pro affiche alors de nouveau **Connexion à Fleet Manager**.
 
 Si le drone est hors ligne ou ne répond pas, **UAVcast ne répond pas** vous demande si vous voulez continuer. **Supprimer quand même** le retire seulement de Fleet Manager. Ensuite, la prochaine fois que vous pourrez joindre le drone, sélectionnez vous-même **Se déconnecter de la flotte** dans UAVcast-Pro. Jusque-là, le drone se croit toujours appairé.
 
@@ -53,8 +53,7 @@ Si le drone est hors ligne ou ne répond pas, **UAVcast ne répond pas** vous de
 |---|---|
 | La fiche du drone et son nom | Les entrées de **Activité récente** |
 | Toute la télémétrie et tout l’historique de vol enregistrés, y compris les vols enregistrés | Les missions enregistrées (elles appartiennent à l’organisation) |
-| L’historique des commandes et les affectations de flux | La licence UAVcast-Pro, qui reste activée sur le drone |
-| L’appareil VPN du drone | |
+| L’historique des commandes | La licence UAVcast-Pro, qui reste activée sur le drone |
 
 :::warning Cette action est irréversible
 Il n’existe aucune exportation de l’historique de vol avant de retirer un drone. Si vous avez besoin de ces données, rejouez le vol ou enregistrez-le depuis l’[historique des vols](../map/flight-history.mdx) avant de continuer.
@@ -84,6 +83,6 @@ Fleet Manager identifie un drone grâce à un ID d’appareil que UAVcast-Pro ca
 
 1. Retirez l’ancien drone dans Fleet Manager (ou conservez-le tant que vous avez besoin de son historique).
 2. Installez UAVcast-Pro sur le nouvel ordinateur et activez la licence. Voir [Activer votre licence](../../get-started/license-activation.mdx).
-3. Appairez-le comme nouveau drone et recréez ses affectations de flux.
+3. Appairez-le comme nouveau drone.
 
 </Steps>

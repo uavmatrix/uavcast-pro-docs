@@ -24,7 +24,7 @@ UAVcast-Pro **sends** telemetry and video to each ground station. The ground sta
 Since v6.5.0 the telemetry router does not listen on TCP 5760. Ground stations connect over UDP to the destinations you add.
 :::
 
-**With Fleet Manager stream bindings**, the first drone bound to a ground station uses 5600/14550, and each additional drone gets its own block of ports: a video port with room for camera 2 and audio after it, and a telemetry port. Read the ports on each binding.
+When several drones stream to one ground station, give each its own ports in UAVcast-Pro: a video port with room for camera 2 and audio after it, and a telemetry port. The first drone uses 5600/14550.
 
 ## Drone: services you connect to
 
@@ -52,7 +52,6 @@ The drone opens these connections itself. Networks that only allow web traffic w
 | `install.uavmatrix.com` | 443 | HTTPS | Installer and updates |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Fleet Manager pairing |
 | Fleet Manager broker | **8883** | MQTT over TLS (client certificates) | Fleet Manager status, telemetry and commands |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Fleet Manager VPN login server |
 | Your NTRIP caster | 2101 (or as set) | TCP, optional TLS | RTCM corrections |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (and 443 fallback) | UDP | VPN tunnels |
 | Your DNS provider | 443 | HTTPS | Dynamic DNS updates |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Add more ports if you use other telemetry or video ports, or several drones through Fleet Manager stream bindings.
+Add more ports if you use other telemetry or video ports, or several drones to one ground station.

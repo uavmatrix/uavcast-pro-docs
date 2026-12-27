@@ -1,13 +1,15 @@
 ---
-title: "Außerhalb der Sichtweite über 4G fliegen mit dem Fleet-Manager-VPN"
+title: "Außerhalb der Sichtweite über 4G fliegen"
 sidebar_label: "Außerhalb der Sichtweite über 4G fliegen"
-description: "Fliegen Sie eine Drohne über 4G/LTE mit UAVcast-Pro, einem Mobilfunkmodem und dem Fleet-Manager-VPN, mit Telemetrie und Live-Video in QGroundControl oder Mission Planner."
+description: "Fliegen Sie eine Drohne über 4G/LTE mit UAVcast-Pro, einem Mobilfunkmodem und Ihrem eigenen Tailscale- oder ZeroTier-VPN, mit Telemetrie und Live-Video in QGroundControl oder Mission Planner."
 sidebar_position: 2
 ---
 
 # Außerhalb der Sichtweite über 4G fliegen
 
-Diese Anleitung bringt eine Drohne von der Werkbank in einen Flug über das Mobilfunknetz: Telemetrie und Live-Video in QGroundControl oder Mission Planner, überall dort, wo beide Seiten Mobilfunkabdeckung haben. Sie nutzt das VPN, das im [Fleet Manager](../fleet-manager/index.mdx) enthalten ist und zu Ihrer UAVcast-Pro-Lizenz gehört. So braucht keine Seite eine öffentliche IP-Adresse oder Portweiterleitung.
+Diese Anleitung bringt eine Drohne von der Werkbank in einen Flug über das Mobilfunknetz: Telemetrie und Live-Video in QGroundControl oder Mission Planner, überall dort, wo beide Seiten Mobilfunkabdeckung haben. Über 4G hat die Drohne keine öffentliche Adresse, die Ihr Laptop erreichen kann. Deshalb treten Drohne und Laptop demselben VPN bei – Ihrem eigenen Tailscale-Tailnet oder ZeroTier-Netz. So braucht keine Seite eine öffentliche IP-Adresse oder Portweiterleitung.
+
+[Fleet Manager](../fleet-manager/index.mdx) zeigt und steuert die Drohne ganz ohne VPN; diese Anleitung ist für den Fall gedacht, dass Sie zusätzlich eine eigene Bodenstation nutzen möchten.
 
 **Dauer:** etwa eine Stunde. **Sie brauchen:**
 
@@ -15,8 +17,8 @@ Diese Anleitung bringt eine Drohne von der Werkbank in einen Flug über das Mobi
 - Einen MAVLink-Flugcontroller (ArduPilot oder PX4), ein USB-Datenkabel oder eine TELEM-Verkabelung.
 - Ein USB-4G/LTE-Modem und eine Daten-SIM. Deaktivieren Sie vorher die SIM-PIN in einem Telefon, das erspart Ärger.
 - Eine Kamera, wenn Sie Video möchten.
-- Einen Laptop mit QGroundControl oder Mission Planner und den [Tailscale-Client](https://tailscale.com/download).
-- Eine [Organisation in Fleet Manager](../fleet-manager/set-up-organization.mdx), in der Sie Eigentümer oder Admin sind.
+- Einen Laptop mit QGroundControl oder Mission Planner und den [Tailscale-Client](https://tailscale.com/download) oder ZeroTier.
+- Ein eigenes Tailscale-Tailnet oder ZeroTier-Netz, mit einem Konto, mit dem Sie Geräte anmelden können.
 
 :::warning Regeln für Flüge außerhalb der Sichtweite
 Flüge außerhalb der Sichtweite (BVLOS) brauchen in den meisten Ländern eine Genehmigung. UAVcast-Pro stellt Ihnen die Datenverbindung bereit; die betriebliche Genehmigung, die Risikobewertung und die Failsafes liegen in Ihrer Verantwortung.
@@ -27,15 +29,11 @@ Flüge außerhalb der Sichtweite (BVLOS) brauchen in den meisten Ländern eine G
 ```text
 Flugcontroller ──USB/UART── UAVcast-Pro ──4G──► Internet ──► Laptop
                                     │                               │
-                                    └──── Fleet-Manager-VPN ────────┘
-                  Telemetrie und Video auf den Ports der Stream-Bindung
+                                    └──── Ihr VPN (Tailscale/ZeroTier) ────┘
+                           Telemetrie und Video an die VPN-Adresse des Laptops
 ```
 
 Die Drohne sendet MAVLink und H.264-Video an die VPN-Adresse Ihres Laptops. Das VPN macht den Laptop über 4G erreichbar, als wären beide im selben lokalen Netzwerk.
-
-:::tip Lieber ein eigenes VPN betreiben?
-Statt Fleet Manager können Sie ein eigenes ZeroTier-Netzwerk oder Tailscale-Tailnet nutzen: siehe [VPN](../uavcast-pro/connectivity/vpn.mdx) und [Fernzugriff mit Tailscale](./remote-access-tailscale.mdx). Die Schritte 1, 2 sowie 7 bis 9 unten bleiben gleich.
-:::
 
 ## 1. Den Flugcontroller anschließen {#1-connect-the-flight-controller}
 
@@ -61,48 +59,40 @@ Statt Fleet Manager können Sie ein eigenes ZeroTier-Netzwerk oder Tailscale-Tai
 
 Details: [Mobilfunkmodem](../uavcast-pro/connectivity/cellular-modem.mdx). Verbindet sich das Modem, lädt aber nichts: [Modem verbindet sich, hat aber kein Internet](../troubleshooting/modem-no-internet.mdx).
 
-## 3. Das VPN in Fleet Manager einschalten {#3-turn-on-the-vpn-in-fleet-manager}
-
-Öffnen Sie in Fleet Manager **Netzwerk**. Wird dort **VPN-Netzwerk aktivieren** angezeigt, wählen Sie es aus. So entsteht das private Netzwerk Ihrer Organisation. Siehe [Netzwerk und VPN](../fleet-manager/network/index.mdx).
-
-## 4. Drohne koppeln und ins VPN bringen {#4-pair-the-drone-and-put-it-on-the-vpn}
+## 3. Die Drohne in ein VPN bringen {#3-put-the-drone-on-a-vpn}
 
 <Steps>
 
-1. Gehen Sie in UAVcast-Pro zu **Verwaltung → Flottenverwaltung** und wählen Sie **Mit Fleet Manager verbinden**. Notieren Sie den 8-stelligen Code.
-2. Gehen Sie in Fleet Manager zu **Flotte → Gerät koppeln**, geben Sie den Code ein und bestätigen Sie das Gerät.
-3. Lassen Sie im Schritt **VPN-Verbindung** die Option **VPN für dieses UAV aktivieren** angehakt und wählen Sie **Kopplung abschließen**.
-4. Die Drohne erscheint unter **Netzwerk → Verbundene Geräte** mit dem Typ **UAV** und der Adresse `100.x.y.z`.
+1. Öffnen Sie in UAVcast-Pro die Einstellungen für das **VPN** und stellen Sie **VPN aktivieren** auf **Ja**.
+2. Wählen Sie **Tailscale** oder **ZeroTier** und melden Sie die Drohne an: bei Tailscale **Web Login → Generate Login URL** oder einen **Auth Key**; bei ZeroTier geben Sie Ihre **Network ID** ein und autorisieren die Drohne in Ihrem ZeroTier-Controller.
+3. Warten Sie, bis **VPN-Informationen** **Verbunden** mit einer Adresse `100.x.y.z` (Tailscale) oder `10.x` (ZeroTier) anzeigt.
 
 </Steps>
 
-Die vollständige Anleitung finden Sie unter [Erste UAV koppeln](../fleet-manager/pair-uav.mdx).
+Details: [Über 4G mit VPN auf Ihre Drohne zugreifen](../uavcast-pro/connectivity/vpn.mdx) und [Fernzugriff mit Tailscale](./remote-access-tailscale.mdx).
 
-## 5. Den Laptop ins VPN bringen {#5-put-the-laptop-on-the-vpn}
+## 4. Den Laptop ins selbe VPN bringen {#4-put-the-laptop-on-the-same-vpn}
 
 <Steps>
 
-1. Installieren Sie Tailscale auf dem Laptop. Sie brauchen kein Tailscale-Konto, denn Fleet Manager betreibt einen eigenen VPN-Server.
-2. Kopieren Sie in Fleet Manager unter **Netzwerk → Geräte** im Bereich **Gerät verbinden** den **GCS-Verbindungsbefehl** und führen Sie ihn auf dem Laptop als Administrator aus (`sudo` unter macOS und Linux).
-3. Der Laptop erscheint unter **Verbundene Geräte**. Wählen Sie in der Spalte **Typ** die Option **Konfigurieren**, wählen Sie **Bodenkontrollstation (GCS)** und dann **Einrichtung abschließen**.
-4. Testen Sie vom Laptop aus mit `ping <drone VPN IP>`. Danach können Sie die Weboberfläche der Drohne unter `http://<drone VPN IP>/` öffnen.
+1. Installieren Sie den Tailscale- oder ZeroTier-Client auf dem Laptop und treten Sie demselben Tailnet oder Netz bei.
+2. Notieren Sie die VPN-Adresse des Laptops: `tailscale ip` (oder die Tailscale-App) bzw. die Adresse des ZeroTier-Adapters.
+3. Testen Sie vom Laptop aus mit `ping <drone VPN IP>`. Danach können Sie die Weboberfläche der Drohne unter `http://<drone VPN IP>/` öffnen.
 
 </Steps>
 
-Details und Screenshots: [Bodenstation verbinden](../fleet-manager/connect-gcs.mdx).
-
-## 6. Telemetrie und Video an den Laptop senden {#6-send-telemetry-and-video-to-the-laptop}
+## 5. Telemetrie und Video an den Laptop senden {#5-send-telemetry-and-video-to-the-laptop}
 
 <Steps>
 
-1. Öffnen Sie in Fleet Manager **Netzwerk → Stream-Bindungen** und wählen Sie **Bindung hinzufügen**.
-2. Wählen Sie die Drohne und den Laptop aus und wählen Sie dann **Bindung erstellen**. Fleet Manager sendet das Ziel an die Drohne; es erscheint dort auf der Seite **Bodenstationen** mit einem Wolkensymbol.
-3. Lesen Sie die Video- und Telemetrie-Ports der Bindung in der Spalte **Ports** ab. Für die erste Drohne auf einem Laptop sind es die Standardwerte `5600` und `14550`.
+1. Öffnen Sie in UAVcast-Pro **Ground Control Stations** und wählen Sie **Ziel hinzufügen**.
+2. Geben Sie unter **Ziel-IP oder Host** die **VPN**-Adresse des Laptops ein, nicht seine WLAN-Adresse.
+3. Stellen Sie die Telemetrie- und Video-Ports ein. Die Standardwerte sind `14550` und `5600`. Schalten Sie **Telemetrie** und **Video** ein.
 4. Erlauben Sie auf dem Laptop eingehenden UDP-Verkehr auf diesen Ports in der Firewall (Befehle unter [Kein Video, Prüfung 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
 
 </Steps>
 
-## 7. Kamera starten {#7-start-the-camera}
+## 6. Kamera starten {#6-start-the-camera}
 
 <Steps>
 
@@ -112,12 +102,12 @@ Details und Screenshots: [Bodenstation verbinden](../fleet-manager/connect-gcs.m
 
 </Steps>
 
-## 8. Bodenstation öffnen {#8-open-the-ground-station}
+## 7. Bodenstation öffnen {#7-open-the-ground-station}
 
-- **QGroundControl** verbindet sich selbstständig mit UDP 14550. Für das Video stellen Sie in den Videoeinstellungen unter **Source** den Eintrag **UDP h.264 Video Stream** ein und tragen den Videoport der Bindung ein.
-- **Mission Planner**: Wählen Sie **UDP**, drücken Sie **Connect** und tragen Sie den Telemetrie-Port der Bindung ein. Für das Video stellen Sie die GStreamer-Quelle so ein, wie auf der Seite [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx) beschrieben.
+- **QGroundControl** verbindet sich selbstständig mit UDP 14550. Für das Video stellen Sie in den Videoeinstellungen unter **Source** den Eintrag **UDP h.264 Video Stream** ein und tragen den Videoport des Ziels ein.
+- **Mission Planner**: Wählen Sie **UDP**, drücken Sie **Connect** und tragen Sie den Telemetrie-Port des Ziels ein. Für das Video stellen Sie die GStreamer-Quelle so ein, wie auf der Seite [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx) beschrieben.
 
-## 9. Vor dem Flug über 4G testen {#9-test-on-4g-before-you-fly}
+## 8. Vor dem Flug über 4G testen {#8-test-on-4g-before-you-fly}
 
 <Steps>
 
@@ -133,11 +123,11 @@ Aktivieren Sie unter **Kamera → Aufnahmen → Einstellungen** die Option **Bei
 :::
 
 :::note UAVnet wird eingestellt
-UAVnet, der gehostete ZeroTier-Controller von UAVmatrix, wird zugunsten von Fleet Manager eingestellt. Nutzen Ihre Drohnen heute ein UAVnet-Netzwerk, wechseln Sie sie wie oben beschrieben auf das VPN von Fleet Manager.
+UAVnet, der gehostete ZeroTier-Controller von UAVmatrix, wird eingestellt. Nutzen Ihre Drohnen heute ein UAVnet-Netzwerk, wechseln Sie sie wie oben beschrieben auf Ihr eigenes Tailscale- oder ZeroTier-Netz.
 :::
 
 ## Nächste Schritte {#next-steps}
 
-- [Stream an mehrere Bodenstationen](./multiple-ground-stations.mdx)
+- [MAVLink und Video an mehrere Bodenstationen senden](./multiple-ground-stations.mdx)
 - [RTK-Korrekturen von einem NTRIP-Caster hinzufügen](./rtk-ntrip-caster.mdx)
 - Mehrere Drohnen verwalten? [Flotte mit Fleet Manager einrichten](./fleet-onboarding.mdx)

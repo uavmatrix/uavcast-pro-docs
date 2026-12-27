@@ -24,7 +24,7 @@ Susiejimas prijungia droną su UAVcast-Pro prie jūsų organizacijos [UAVmatrix 
 2. Pasirinkite **Prisijungti prie Fleet Manager**. Dronas paprašo Fleet Manager kodo ir parodo **Susiejimo kodas** su laiko skaičiavimu **Baigiasi po**, tada *Laukiama, kol Manager patvirtins susiejimą...*.
 3. Kitoje kortelėje prisijunkite prie [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) ir eikite į **Parkas → Susieti įrenginį**.
 4. Įveskite kodą iš drono ir patvirtinkite įrenginio duomenis (serverio pavadinimą, architektūrą, UAVcast-Pro versiją), kad jie sutaptų su droną, kuris yra prieš jus.
-5. Baikite žingsnius Fleet Manager (VPN pasirinkimas ir pavadinimas).
+5. Baikite žingsnius Fleet Manager ir patvirtinkite.
 6. Grįžę prie drono, puslapis persijungia į **Parko ryšys** su būsena **Prisijungta**.
 
 </Steps>
@@ -35,7 +35,7 @@ Susiejimas prijungia droną su UAVcast-Pro prie jūsų organizacijos [UAVmatrix 
 Jei jis baigiasi, kol jį įvedate, dar kartą pasirinkite **Prisijungti prie Fleet Manager**, kad gautumėte naują kodą.
 :::
 
-Fleet Manager pusė, įskaitant organizacijas, VPN ir tai, ką daryti su droną, kai jis jau parke, aprašyta [Pirmojo drono pridėjimas prie Fleet Manager](../fleet-manager/pair-uav.mdx).
+Fleet Manager pusė, įskaitant organizacijas ir tai, ką daryti su droną, kai jis jau parke, aprašyta [Pirmojo drono pridėjimas prie Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## Po susiejimo {#after-pairing}
 
@@ -49,9 +49,7 @@ Kortelėje **Parko ryšys** rodoma:
 | **Manager URL** | Fleet Manager egzempliorius, su kuriuo dronas susietas. |
 | **Paskutinis prisijungimas** | Kada dronas paskutinį kartą pasiekė Fleet Manager. |
 
-Fleet Manager iš drono gauna gyvą telemetriją (padėtį, akumuliatorių, GPS, skrydžio būseną), UAVcast-Pro sistemos būseną ir nuotolinį paslaugų valdymą. Antžeminės stoties paskirties vietos, kurias Fleet Manager sukuria per srautų susiejimus, rodomos puslapyje [Antžeminės valdymo stotys](./ground-stations/index.mdx) su debesies piktograma.
-
-Vėliau droną prie savo organizacijos VPN galite prijungti skirtuke **Fleet Manager** puslapyje [Virtualus privatus tinklas](./connectivity/vpn.mdx).
+Fleet Manager iš drono gauna gyvą telemetriją (padėtį, akumuliatorių, GPS, skrydžio būseną), UAVcast-Pro sistemos būseną ir nuotolinį paslaugų valdymą. Visa tai keliauja šifruotu paties drono ryšiu su Fleet Manager, be VPN. Norėdami skraidinti susietą droną iš antžeminės stoties, žr. [Antžeminės stoties prijungimas](../fleet-manager/connect-gcs.mdx).
 
 ## Atsiejimas {#unpair}
 

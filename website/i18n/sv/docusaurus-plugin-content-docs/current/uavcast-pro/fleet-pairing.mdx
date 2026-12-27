@@ -24,7 +24,7 @@ Parkoppling ansluter en drönare med UAVcast-Pro till din organisation i [UAVmat
 2. Välj **Anslut till Fleet Manager**. Drönaren begär en kod från Fleet Manager och visar en **Parkopplingskod** med nedräkningen **Går ut om**, och sedan *Väntar på att Manager ska bekräfta parkopplingen...*.
 3. I en annan flik loggar du in på [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) och går till **Flotta → Parkoppla enhet**.
 4. Ange koden från drönaren och kontrollera att enhetsuppgifterna (värdnamn, arkitektur, UAVcast-Pro-version) stämmer med drönaren framför dig.
-5. Slutför stegen i Fleet Manager (val av VPN och namn).
+5. Slutför stegen i Fleet Manager och bekräfta.
 6. Tillbaka på drönaren byter sidan till **Fleet-anslutning** med status **Ansluten**.
 
 </Steps>
@@ -35,7 +35,7 @@ Parkoppling ansluter en drönare med UAVcast-Pro till din organisation i [UAVmat
 Om den går ut innan du anger den väljer du **Anslut till Fleet Manager** igen för en ny kod.
 :::
 
-Fleet Manager-delen, med organisationer, VPN och vad du gör med drönaren när den väl är i flottan, beskrivs i [Lägg till din första drönare i Fleet Manager](../fleet-manager/pair-uav.mdx).
+Fleet Manager-delen, med organisationer och vad du gör med drönaren när den väl är i flottan, beskrivs i [Lägg till din första drönare i Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## Efter parkopplingen {#after-pairing}
 
@@ -49,9 +49,9 @@ Kortet **Fleet-anslutning** visar:
 | **Manager-URL** | Fleet Manager-instansen som drönaren är parkopplad med. |
 | **Senast ansluten** | När drönaren senast nådde Fleet Manager. |
 
-Fleet Manager får från drönaren: live-telemetri (position, batteri, GPS, flygtillstånd), systemstatus för UAVcast-Pro och fjärrstyrning av tjänster. Mål för markstationer som Fleet Manager skapar via strömbindningar visas under [Markstationer](./ground-stations/index.mdx) med en molnikon.
+Fleet Manager får från drönaren: live-telemetri (position, batteri, GPS, flygtillstånd), systemstatus för UAVcast-Pro och fjärrstyrning av tjänster. Allt detta går över drönarens egna krypterade anslutning till Fleet Manager, utan VPN.
 
-Om du senare vill ansluta drönaren till din organisations VPN använder du fliken **Fleet Manager** under [VPN](./connectivity/vpn.mdx).
+För att flyga den parkopplade drönaren från en markstation, som MavCraft, QGroundControl eller Mission Planner, se [Anslut en markstation till Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Koppla bort {#unpair}
 

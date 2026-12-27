@@ -1,22 +1,24 @@
 ---
-title: "Letenje izvan vidnog dometa preko 4G-a s Fleet Manager VPN-om"
-sidebar_label: "Letenje izvan vidnog dometa"
-description: "Letite dronom preko 4G/LTE-a uz UAVcast-Pro, mobilni modem i Fleet Manager VPN, s telemetrijom i videom uživo u aplikaciji QGroundControl ili Mission Planner."
+title: "Letenje izvan vidnog dometa preko 4G-a"
+sidebar_label: "Letenje izvan vidnog dometa preko 4G-a"
+description: "Letite dronom preko 4G/LTE-a uz UAVcast-Pro, mobilni modem i vlastiti Tailscale ili ZeroTier VPN, s telemetrijom i videom uživo u QGroundControl-u ili Mission Planneru."
 sidebar_position: 2
 ---
 
 # Letenje izvan vidnog dometa preko 4G-a
 
-Ovaj vodič vodi dron od radnog stola do leta preko mobilne mreže: telemetrija i video uživo u aplikaciji QGroundControl ili Mission Planner, gdje god oba kraja imaju mobilnu pokrivenost. Koristi se VPN-om koji dolazi uz [Fleet Manager](../fleet-manager/index.mdx), a on je uključen u vašu UAVcast-Pro licencu, pa ni jedna strana ne treba javnu IP adresu ni prosljeđivanje portova.
+Ovaj vodič vodi dron od radnog stola do leta preko mobilne mreže: telemetrija i video uživo u QGroundControl-u ili Mission Planneru, gdje god oba kraja imaju pokrivenost. Preko 4G-a dron nema javnu adresu do koje prijenosno računalo može doći, pa se i dron i prijenosnik pridružuju istom VPN-u, vlastitom Tailscale tailnetu ili ZeroTier mreži, i nijedna strana ne treba javnu IP adresu ni prosljeđivanje portova.
+
+[Fleet Manager](../fleet-manager/index.mdx) prikazuje i upravlja dronom bez ikakvog VPN-a; ovaj vodič služi kad uz to želite i vlastitu zemaljsku stanicu.
 
 **Trajanje:** oko sat vremena. **Trebat će vam:**
 
 - Pomoćno računalo (Raspberry Pi 4 ili 5 ili neka druga [podržana ploča](../reference/supported-hardware.mdx)) na kojem su [instaliran](../get-started/installation.mdx) UAVcast-Pro i [aktivirana licenca](../get-started/license-activation.mdx).
-- MAVLink kontroler leta (ArduPilot ili PX4), USB podatkovni kabel ili ožičenje za TELEM port.
+- MAVLink kontroler leta (ArduPilot ili PX4), USB podatkovni kabel ili ožičenje TELEM porta.
 - USB 4G/LTE modem i podatkovnu SIM karticu. Na telefonu prvo isključite PIN na SIM kartici, to vam puno olakšava posao.
 - Kameru, ako želite video.
-- Prijenosno računalo s aplikacijom QGroundControl ili Mission Planner te [Tailscale klijent](https://tailscale.com/download).
-- [Organizacija u aplikaciji Fleet Manager](../fleet-manager/set-up-organization.mdx) u kojoj ste vlasnik ili administrator.
+- Prijenosno računalo s QGroundControl-om ili Mission Plannerom te [Tailscale klijent](https://tailscale.com/download) ili ZeroTier.
+- Vlastiti Tailscale tailnet ili ZeroTier mrežu, s računom na koji se možete prijaviti s uređajima.
 
 :::warning Pravila za letenje izvan vidne linije
 Letenje izvan vidne linije (BVLOS) u većini zemalja zahtijeva odobrenje. UAVcast-Pro daje vam vezu; operativno odobrenje, procjena rizika i failsafe mehanizmi su vaša odgovornost.
@@ -25,19 +27,15 @@ Letenje izvan vidne linije (BVLOS) u većini zemalja zahtijeva odobrenje. UAVcas
 ## Kako sve funkcionira zajedno {#how-it-fits-together}
 
 ```text
-Kontroler leta    ──USB/UART── UAVcast-Pro ──4G──► internet ──► prijenosnik
+Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
                                     │                               │
-                                    └──── Fleet Manager VPN ────────┘
-                  telemetrija i video na portovima dodjele streama
+                                    └──── your VPN (Tailscale/ZeroTier) ────┘
+                           telemetry and video to the laptop's VPN address
 ```
 
-Dron šalje MAVLink i H.264 video na VPN adresu vašeg prijenosnika. VPN čini prijenosnik dostupnim preko 4G-a kao da su oboje na istoj lokalnoj mreži.
+Dron šalje MAVLink i H.264 video na VPN adresu vašeg prijenosnika. VPN čini prijenosnik dostupnim preko 4G-a kao da su oba na istoj lokalnoj mreži.
 
-:::tip Želite koristiti vlastiti VPN?
-Umjesto Fleet Manager VPN-a možete koristiti vlastitu ZeroTier mrežu ili Tailscale tailnet: pogledajte [VPN](../uavcast-pro/connectivity/vpn.mdx) i [Daljinski pristup uz Tailscale](./remote-access-tailscale.mdx). Koraci 1, 2 i 7 do 9 u nastavku ostaju isti.
-:::
-
-## Povezivanje kontrolera leta {#1-connect-the-flight-controller}
+## 1. Povežite kontroler leta {#1-connect-the-flight-controller}
 
 <Steps>
 
@@ -47,7 +45,7 @@ Umjesto Fleet Manager VPN-a možete koristiti vlastitu ZeroTier mrežu ili Tails
 
 </Steps>
 
-## Postavljanje modema {#2-set-up-the-modem}
+## 2. Postavite modem {#2-set-up-the-modem}
 
 <Steps>
 
@@ -61,48 +59,40 @@ Umjesto Fleet Manager VPN-a možete koristiti vlastitu ZeroTier mrežu ili Tails
 
 Detalji: [Mobilni modem](../uavcast-pro/connectivity/cellular-modem.mdx). Ako se modem spoji, ali ništa ne učitava: [Modem je spojen, ali nema interneta](../troubleshooting/modem-no-internet.mdx).
 
-## Uključivanje VPN-a u aplikaciji Fleet Manager {#3-turn-on-the-vpn-in-fleet-manager}
-
-U aplikaciji Fleet Manager otvorite **Mreža**. Ako se pojavi gumb **Uključite VPN mrežu**, odaberite ga. Time se stvara privatna mreža vaše organizacije. Pogledajte [Mreža i VPN](../fleet-manager/network/index.mdx).
-
-## Uparivanje drona i stavljanje na VPN {#4-pair-the-drone-and-put-it-on-the-vpn}
+## 3. Stavite dron na VPN {#3-put-the-drone-on-a-vpn}
 
 <Steps>
 
-1. U UAVcast-Pro idite na **Upravljanje → Upravljanje flotom** i odaberite **Povežite se s Fleet Managerom**. Zapišite 8-znamenkasti kod.
-2. U aplikaciji Fleet Manager idite na **Flota → Upari uređaj**, unesite kod i potvrdite uređaj.
-3. Na koraku **VPN veza** ostavite označeno **Uključi VPN za ovaj dron** i odaberite **Dovrši uparivanje**.
-4. Dron se pojavljuje pod **Mreža → Spojeni uređaji** s tipom **UAV** i adresom `100.x.y.z`.
+1. U UAVcast-Pro otvorite postavke **VPN** i postavite **Omogući VPN** na **Da**.
+2. Odaberite **Tailscale** ili **ZeroTier** i prijavite dron: za Tailscale koristite **Prijava putem weba → Generiraj URL za prijavu** ili **Auth ključ**; za ZeroTier unesite svoj **ID mreže** i odobrite dron u svom ZeroTier kontroleru.
+3. Pričekajte da se pod **Podaci o VPN-u** pojavi **Povezano** s adresom `100.x.y.z` (Tailscale) ili `10.x` (ZeroTier).
 
 </Steps>
 
-Cijeli postupak: [Uparivanje prvog UAV-a s aplikacijom Fleet Manager](../fleet-manager/pair-uav.mdx).
+Detalji: [Dohvat drona preko 4G-a uz VPN](../uavcast-pro/connectivity/vpn.mdx) i [Daljinski pristup uz Tailscale](./remote-access-tailscale.mdx).
 
-## Spajanje prijenosnika na VPN {#5-put-the-laptop-on-the-vpn}
+## 4. Stavite prijenosnik na isti VPN {#4-put-the-laptop-on-the-same-vpn}
 
 <Steps>
 
-1. Instalirajte Tailscale na prijenosnik. Ne treba vam Tailscale račun: Fleet Manager ima vlastiti VPN poslužitelj.
-2. U aplikaciji Fleet Manager, na **Mreža → Uređaji**, kopirajte **Naredba za spajanje GCS-a** pod **Spoji uređaj** i pokrenite je na prijenosniku kao administrator (`sudo` na macOS-u i Linuxu).
-3. Prijenosnik se pojavljuje pod **Spojeni uređaji**. U stupcu **Vrsta** odaberite **Konfiguriraj**, odaberite **Zemaljska kontrolna stanica (GCS)** i odaberite **Dovrši postavljanje**.
-4. Provjera: pokrenite `ping <drone VPN IP>` na prijenosniku. Sada možete otvoriti web sučelje drona na `http://<drone VPN IP>/`.
+1. Instalirajte Tailscale ili ZeroTier klijent na prijenosnik i pridružite se istom tailnetu ili mreži.
+2. Zabilježite VPN adresu prijenosnika: `tailscale ip` (ili aplikacija Tailscale), odnosno adresu ZeroTier adaptera.
+3. Provjera: na prijenosniku pokrenite `ping <drone VPN IP>`. Sada možete otvoriti web sučelje drona na `http://<drone VPN IP>/`.
 
 </Steps>
 
-Detalji i snimke zaslona: [Spajanje zemaljske stanice](../fleet-manager/connect-gcs.mdx).
-
-## Slanje telemetrije i videa na prijenosnik {#6-send-telemetry-and-video-to-the-laptop}
+## 5. Pošaljite telemetriju i video na prijenosnik {#5-send-telemetry-and-video-to-the-laptop}
 
 <Steps>
 
-1. U aplikaciji Fleet Manager idite na **Mreža → Dodjele streamova** i odaberite **Dodaj dodjelu**.
-2. Odaberite dron i prijenosnik, zatim odaberite **Stvori dodjelu**. Fleet Manager šalje odredište dronu; ono se pojavljuje na stranici drona **Zemaljske stanice** s ikonom oblaka.
-3. Vrata za video i telemetriju pročitajte u stupcu **Portovi** kod dodjele. Za prvi dron na prijenosniku to su zadani `5600` i `14550`.
-4. Na prijenosniku dopustite dolazni UDP na tim portovima u vatrozidu (naredbe su u [Nema videa, provjera 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
+1. U UAVcast-Pro otvorite **Ground Control Stations** i odaberite **Dodaj odredište**.
+2. U polje **Odredišni IP ili host** unesite **VPN** adresu prijenosnika, a ne njegovu Wi-Fi adresu.
+3. Postavite portove za telemetriju i video. Zadani su `14550` i `5600`. Uključite **Telemetrija** i **Video**.
+4. Na prijenosniku dopustite dolazni UDP na tim portovima u vatrozidu (naredbe u [Nema videa, provjera 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
 
 </Steps>
 
-## Pokretanje kamere {#7-start-the-camera}
+## 6. Pokrenite kameru {#6-start-the-camera}
 
 <Steps>
 
@@ -112,12 +102,12 @@ Detalji i snimke zaslona: [Spajanje zemaljske stanice](../fleet-manager/connect-
 
 </Steps>
 
-## Otvaranje zemaljske stanice {#8-open-the-ground-station}
+## 7. Otvorite zemaljsku stanicu {#7-open-the-ground-station}
 
-- **QGroundControl** se sam spaja na UDP 14550. Za video u postavkama videa postavite **Source** na **UDP h.264 Video Stream** s video portom dodjele.
-- **Mission Planner**: odaberite **UDP**, pritisnite **Connect** i unesite telemetrijski port dodjele. Za video postavite GStreamer izvor kako je opisano na stranici [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
+- **QGroundControl** se sam spaja na UDP 14550. Za video postavite **Source** na **UDP h.264 Video Stream** na video portu odredišta u postavkama videa.
+- **Mission Planner**: odaberite **UDP**, pritisnite **Connect** i unesite telemetrijski port odredišta. Za video postavite GStreamer izvor kako je opisano na stranici [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
 
-## Testiranje na 4G-u prije leta {#9-test-on-4g-before-you-fly}
+## 8. Testirajte na 4G-u prije leta {#8-test-on-4g-before-you-fly}
 
 <Steps>
 
@@ -133,11 +123,11 @@ Uključite **Automatski snimaj kad je armirano** pod **Kamera → Snimke → Pos
 :::
 
 :::note UAVnet se ukida
-UAVnet, ZeroTier kontroler koji hostira UAVmatrix, ukida se u korist aplikacije Fleet Manager. Ako vaši dronovi danas koriste UAVnet mrežu, prebacite ih na Fleet Manager VPN kako je opisano gore.
+UAVnet, ZeroTier kontroler koji hostira UAVmatrix, ukida se. Ako vaši dronovi danas koriste UAVnet mrežu, prebacite ih na vlastitu Tailscale ili ZeroTier mrežu kako je opisano gore.
 :::
 
 ## Sljedeći koraci {#next-steps}
 
 - [Slanje telemetrije i videa na više zemaljskih stanica](./multiple-ground-stations.mdx)
 - [Dodavanje RTK korekcija iz NTRIP poslužitelja](./rtk-ntrip-caster.mdx)
-- Upravljate li većim brojem dronova? [Uvođenje flote dronova u aplikaciju Fleet Manager](./fleet-onboarding.mdx)
+- Upravljate li većim brojem dronova? [Uvođenje flote u Fleet Manager](./fleet-onboarding.mdx)

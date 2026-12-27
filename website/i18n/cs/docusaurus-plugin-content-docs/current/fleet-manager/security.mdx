@@ -1,7 +1,7 @@
 ---
 title: "Zabezpečení, šifrování a uchovávání dat aplikace Fleet Manager"
 sidebar_label: "Zabezpečení a uchovávání dat"
-description: "Jak aplikace Fleet Manager zabezpečuje drony certifikáty TLS pro každý dron, izoluje organizace na soukromých sítích WireGuard, vynucuje role a ukládá data."
+description: "Jak aplikace Fleet Manager zabezpečuje drony certifikáty TLS pro každý dron, vynucuje role pro každou organizaci a ukládá data."
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Tato stránka je určena lidem, kteří musí aplikaci Fleet Manager schválit: 
 - **Klientské certifikáty pro každý dron.** Při párování vydá Fleet Manager každému dronu vlastní klientský certifikát TLS. Dron ho používá k připojení k MQTT brokeru aplikace Fleet Manager na portu **8883**, což je jediný veřejný listener brokeru. Žádné sdílené heslo neexistuje.
 - **Každý dron smí používat jen svá vlastní témata.** Identitou certifikátu je ID zařízení dronu a broker dovolí dronu publikovat a odebírat jen pod jeho vlastními tématy. Jeden napadený dron nemůže číst ani ovládat jiný.
 - **Jen odchozí spojení.** Drony se připojují ven k aplikaci Fleet Manager. Na dronu ani v jeho síti neotevíráte příchozí porty.
-- **Krátké okno pro párování.** Párovací kódy mají 8 náhodných číslic, platí 5 minut a dají se použít jen jednou. Kontroly kódů mají omezenou rychlost (10 kontrol a 5 pokusů o párování na uživatele za minutu). Certifikát dronu a klíč VPN se vydají jen do chvíle, kdy se dron poprvé připojí, a nejpozději 15 minut po vypršení kódu.
+- **Krátké okno pro párování.** Párovací kódy mají 8 náhodných číslic, platí 5 minut a dají se použít jen jednou. Kontroly kódů mají omezenou rychlost (10 kontrol a 5 pokusů o párování na uživatele za minutu). Certifikát dronu se vydá jen do chvíle, kdy se dron poprvé připojí, a nejpozději 15 minut po vypršení kódu.
 - **Aktualizace certifikátů.** Když Fleet Manager zpřísní schéma certifikátů, starší drony se označí **Nutné nové párování** a nebudou tiše považovány za důvěryhodné.
 
-## Soukromá VPN pro každou organizaci {#private-vpn-per-organization}
+## Dosah ke dronům z pozemní stanice {#reaching-drones-from-a-ground-station}
 
-- Každá organizace dostane vlastní síť na VPN serveru aplikace Fleet Manager (`vpn-connect.uavmatrix.com`), vlastním řídicím serveru kompatibilním s Tailscale. Provoz mezi zařízeními je šifrovaný od konce ke konci pomocí WireGuard. Zařízení jedné organizace nevidí zařízení jiné organizace: VPN server pro každou organizaci vynucuje zvláštní přístupové pravidlo. Pokud aplikace Fleet Manager nedokáže tuto izolaci potvrdit, ověřovací klíč skryje (*Izolaci VPN nelze ověřit, proto je ověřovací klíč skrytý.*) a klíč nevydá.
-- Připojení vyžaduje ověřovací klíč, který mohou vytvořit jen vlastníci a správci. Klíče vyprší po 90 dnech. Drony dostanou klíč automaticky při párování nebo přes **Odeslat do dronu**, a to jen se souhlasem vlastníka nebo správce.
-- Odebráním zařízení na stránce **Síť** ho odstraníte z VPN serveru.
+- Fleet Manager už nemá vlastní VPN. Pozemní stanice se dostane k dronu přes přímé spojení dronu nebo přes vlastní VPN dronu. Viz [Připojení pozemní stanice](./connect-gcs.mdx).
+- Přímé spojení se schvaluje pro každý dron zvlášť, přímo na dronu v UAVcast-Pro, takže pozemní stanice jedné organizace nikdy nedosáhne na drony jiné organizace.
 
 ## Řízení přístupu {#access-control}
 
@@ -42,11 +41,9 @@ Tato stránka je určena lidem, kteří musí aplikaci Fleet Manager schválit: 
 | Mise | Dokud se nesmažou, nebo dokud se nesmaže organizace |
 | Tikety podpory a jejich snímky obrazovky | Uchovávají se pro podporu |
 
-Fleet Manager neukládá video. Video a MAVLink na pozemní stanice putují přes VPN mezi vašimi zařízeními a Fleet Manager je nenahrává.
+Fleet Manager neukládá video. Video a MAVLink na pozemní stanice putují přímo mezi vašimi zařízeními, přes přímé spojení dronu nebo vlastní VPN, a Fleet Manager je nenahrává.
 
 Terminál a vzdálený proxy přístup k UAVcast-Pro procházejí šifrovaným spojením aplikace Fleet Manager k dronu; jejich obsah se neukládá.
-
-Provoz VPN jde přímo mezi vašimi zařízeními, když to sítě dovolí. Když ne (například za přísným NAT nebo u mobilního operátora), přejde na veřejné reléové servery Tailscale (DERP). Provoz zůstane v každém případě šifrovaný od konce ke konci pomocí WireGuard; UAVmatrix žádné relé neprovozuje.
 
 ## Třetí strany {#third-parties}
 

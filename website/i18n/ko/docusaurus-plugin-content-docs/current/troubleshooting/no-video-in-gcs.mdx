@@ -58,10 +58,10 @@ UAVcast-Pro는 영상 옵션이 켜진 대상에만 영상을 보냅니다. 텔�
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="영상 포트 5600과 영상 사용 스위치가 켜진 상태" caption="지상국: 영상 사용이 켜져 있고 영상 포트가 5600인 대상." />
 
 :::warning 4G로 비행하나요? VPN IP를 쓰세요
-셀룰러 연결에서는 드론이 노트북의 로컬 주소(예: `192.168.1.20`)에 닿지 못합니다. 노트북이 VPN(Fleet Manager VPN, Tailscale 또는 ZeroTier)에서 가진 주소를 쓰세요. Windows에서는 `ipconfig`를 실행하고 Tailscale이나 ZeroTier 어댑터를 찾으세요.
+셀룰러 연결에서는 드론이 노트북의 로컬 주소(예: `192.168.1.20`)에 닿지 못합니다. 노트북이 VPN(자체 Tailscale 또는 ZeroTier 네트워크)에서 가진 주소를 쓰세요. Windows에서는 `ipconfig`를 실행하고 Tailscale이나 ZeroTier 어댑터를 찾으세요.
 :::
 
-Fleet Manager를 사용하나요? 스트림 바인딩을 추가하면 대상이 자동으로 만들어지며, 같은 지상국에 연결된 드론마다 포트가 따로 할당됩니다. 5600이 아니라 바인딩에 표시된 영상 포트를 확인하세요. [스트림 바인딩](../fleet-manager/network/stream-bindings.mdx)을 참고하세요.
+페어링된 드론을 지상국에서 비행하시나요? [Fleet Manager에 지상국 연결하기](../fleet-manager/connect-gcs.mdx)를 참고하세요.
 
 ## 점검 3: 방화벽에서 UDP 5600 허용하기 {/* #check-3 */}
 

@@ -24,7 +24,7 @@ UAVcast-Pro **gửi** telemetry và video tới từng trạm mặt đất. Tr�
 Từ v6.5.0, bộ định tuyến telemetry không lắng nghe trên TCP 5760. Trạm mặt đất kết nối qua UDP tới các đích bạn thêm vào.
 :::
 
-**Với liên kết luồng của Fleet Manager**, drone đầu tiên được liên kết với một trạm mặt đất dùng 5600/14550, còn mỗi drone bổ sung được cấp một khối cổng riêng: một cổng video, kèm chỗ trống cho camera 2 và âm thanh ngay sau đó, và một cổng telemetry. Hãy đọc các cổng trên từng liên kết.
+Khi nhiều drone phát tới cùng một trạm mặt đất, hãy cấp cho mỗi drone một khối cổng riêng trong UAVcast-Pro: một cổng video, kèm chỗ trống cho camera 2 và âm thanh ngay sau đó, và một cổng telemetry. Drone đầu tiên dùng 5600/14550.
 
 ## Drone: các dịch vụ bạn kết nối tới {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Drone tự mở các kết nối này. Mạng chỉ cho phép lưu lượng web 
 | `install.uavmatrix.com` | 443 | HTTPS | Trình cài đặt và cập nhật |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Ghép nối Fleet Manager |
 | Broker Fleet Manager | **8883** | MQTT qua TLS (chứng chỉ máy khách) | Trạng thái, telemetry và lệnh của Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Máy chủ đăng nhập VPN của Fleet Manager |
 | Máy chủ NTRIP của bạn | 2101 (hoặc theo cài đặt) | TCP, TLS tùy chọn | Hiệu chỉnh RTCM |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (và 443 dự phòng) | UDP | Đường hầm VPN |
 | Nhà cung cấp DNS của bạn | 443 | HTTPS | Cập nhật DNS động |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Thêm cổng nếu bạn dùng cổng telemetry hoặc video khác, hoặc nhiều drone qua liên kết luồng của Fleet Manager.
+Thêm cổng nếu bạn dùng cổng telemetry hoặc video khác, hoặc nhiều drone tới cùng một trạm mặt đất.

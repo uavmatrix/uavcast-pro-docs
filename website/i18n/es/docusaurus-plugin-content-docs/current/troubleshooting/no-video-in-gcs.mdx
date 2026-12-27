@@ -58,10 +58,10 @@ UAVcast-Pro solo envía video a los destinos donde el video está activado. La t
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Puerto de Video 5600 y el interruptor Habilitar Video activado" caption="Control en Tierra: un destino con Habilitar Video activado y Puerto de Video 5600." />
 
 :::warning ¿Volando por 4G? Usa la IP de la VPN
-Sobre un enlace celular, el dron no puede alcanzar la dirección local de tu portátil (como `192.168.1.20`). Usa la dirección que tu portátil tiene en la VPN (VPN de Fleet Manager, Tailscale o ZeroTier). En Windows, ejecuta `ipconfig` y busca el adaptador de Tailscale o ZeroTier.
+Sobre un enlace celular, el dron no puede alcanzar la dirección local de tu portátil (como `192.168.1.20`). Usa la dirección que tu portátil tiene en la VPN (tu propia red de Tailscale o ZeroTier). En Windows, ejecuta `ipconfig` y busca el adaptador de Tailscale o ZeroTier.
 :::
 
-¿Usas Fleet Manager? Los destinos se crean por ti cuando agregas una vinculación de stream, y cada dron adicional en la misma estación de control recibe sus propios puertos. Revisa el puerto de video que aparece en la vinculación, no el 5600. Consulta [Vinculaciones de stream](../fleet-manager/network/stream-bindings.mdx).
+¿Vuelas un dron emparejado desde una estación de control? Consulta [Conectar una estación de control en tierra a Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Comprobación 3: Permite el UDP 5600 en el firewall {/* #check-3 */}
 

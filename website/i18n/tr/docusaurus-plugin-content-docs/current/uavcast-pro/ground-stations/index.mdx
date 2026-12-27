@@ -34,7 +34,7 @@ Her alan Enter'a bastığınızda veya alandan çıktığınızda kaydedilir. Ka
 | Yer kontrol istasyonunun konumu | Kullanılacak adres |
 |---|---|
 | Dronla aynı Wi-Fi veya Ethernet ağında | Yer kontrol istasyonunun LAN adresi, örneğin `192.168.1.20`. |
-| Herhangi bir yerde, 4G/LTE üzerinden | Yer kontrol istasyonunun **VPN** adresi (ZeroTier, Tailscale veya Fleet Manager). Bkz. [VPN](../connectivity/vpn.mdx). |
+| Herhangi bir yerde, 4G/LTE üzerinden | Yer kontrol istasyonunun **VPN** adresi (kendi ZeroTier veya Tailscale ağınız). Bkz. [VPN](../connectivity/vpn.mdx). |
 | Birden fazla bilgisayar | Bilgisayar başına bir hedef. |
 
 ## Hedef ayarları {/* #destination-settings */}
@@ -86,9 +86,9 @@ Bilgisayar başına bir hedef ekleyin. İki yer kontrol istasyonu **aynı** bilg
 
 Gözlemciler, yük operatörleri veya ikinci bir ekran için **Read Only** kullanın: her şeyi görürler ama araca komut veremezler.
 
-## Fleet Manager'dan gelen hedefler {/* #destinations-from-fleet-manager */}
+## Fleet Manager'dan doğrudan bağlantıyı onaylayın {/* #destinations-from-fleet-manager */}
 
-Dron Fleet Manager ile eşleştirildiğinde ve orada bir akış bağlama oluşturduğunuzda Fleet Manager hedefi sizin için ekler. Bu kartlar bulut simgesi gösterir (*Managed by Fleet Manager*). Bunları burada değil, Fleet Manager'da değiştirin. Bkz. [Fleet Manager ile eşleştirme](../fleet-pairing.mdx).
+Drone Fleet Manager ile eşleştirildiğinde, bir MavCraft yer kontrol istasyonunun drone'un doğrudan bağlantısı üzerinden ulaşmasına izin verebilirsiniz. Bekleyen istek bu sayfada **Direct link** altında görünür: onaylamak için **Allow** seçin ve 6 haneli kodu doğrulayın. Bkz. [Yer kontrol istasyonunu Fleet Manager'a bağlayın](../../fleet-manager/connect-gcs.mdx).
 
 ## Verinin aktığını kontrol edin {/* #check-that-data-is-flowing */}
 

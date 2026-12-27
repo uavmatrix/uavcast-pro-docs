@@ -77,7 +77,7 @@ nc -vz fleet-manager.uavmatrix.com 8883
 
 ## 地上局への映像とテレメトリの送信 {#send-video-and-telemetry-to-a-ground-station}
 
-ペアリングでは、ストリームは開始されません。QGroundControl や Mission Planner で飛行するには、まず [地上局を接続する](./connect-gcs.mdx) の手順で地上局を VPN に参加させ、[ストリームバインディング](./network/stream-bindings.mdx) を追加します。Fleet Manager は、バインディングごとに専用のポート群を割り当てます（映像、2 台目のカメラと音声の余裕、テレメトリ）。そのため、複数のドローンが 1 台の地上局に同時に配信できます。最初のドローンは既定の 5600 と 14550 を使います。ほかのドローンのポートは、バインディングの **ポート** 列で確認してください。
+ペアリングではストリームは開始されず、Fleet Manager はペアリングしたドローンをテレメトリとともにライブマップにすでに表示します。追加の設定は不要です。ご自身のコンピューターの別の地上管制ソフトウェアで飛ばすには、[地上局を接続する](./connect-gcs.mdx) を参照してください。MavCraft は直接リンク経由で、QGroundControl と Mission Planner はドローン自身の VPN 経由で接続します。
 
 ## ペアリングに失敗したとき {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ nc -vz fleet-manager.uavmatrix.com 8883
 
 ## 同じドローンの再ペアリング {#pairing-the-same-drone-again}
 
-同じ組織に再度ペアリングすると、ドローンの名前、テレメトリ履歴、ストリームバインディングは保たれ、証明書だけが更新されます。UAVcast-Pro で **Fleet から切断** を選択した後や、Fleet Manager に **再ペアリングが必要** と表示された場合に必要です。[ドローンの再ペアリング](./fleet/remove-or-transfer.mdx#re-pair-a-drone) を参照してください。
+同じ組織に再度ペアリングすると、ドローンの名前とテレメトリ履歴は保たれ、証明書だけが更新されます。UAVcast-Pro で **Fleet から切断** を選択した後や、Fleet Manager に **再ペアリングが必要** と表示された場合に必要です。[ドローンの再ペアリング](./fleet/remove-or-transfer.mdx#re-pair-a-drone) を参照してください。

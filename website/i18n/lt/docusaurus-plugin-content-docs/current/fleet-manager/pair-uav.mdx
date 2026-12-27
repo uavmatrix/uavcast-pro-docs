@@ -77,7 +77,7 @@ Eilutė, baigianti `succeeded!`, reiškia, kad prievadas atviras. Visa kita rodo
 
 ## Siųskite vaizdą ir telemetriją į antžeminę stotį {#send-video-and-telemetry-to-a-ground-station}
 
-Susiejimas nepradeda jokių srautų. Norėdami skristi iš QGroundControl ar Mission Planner, [prijunkite antžeminę stotį](./connect-gcs.mdx) prie VPN ir pridėkite [srautų priskyrimą](./network/stream-bindings.mdx). Fleet Manager kiekvienam priskyrimui skiria savo prievadų bloką (vaizdui, vietai antrai kamerai, garsui ir telemetrijai), todėl viena antžeminė stotis gali priimti kelis dronus vienu metu. Pirmas dronas naudoja numatytuosius prievadus 5600 ir 14550. Kitų prievadus perskaitykite iš priskyrimo stulpelio **Prievadai**.
+Susiejimas nepradeda jokių srautų, o Fleet Manager jau rodo droną gyvame žemėlapyje su telemetrija ir be jokio papildomo nustatymo. Norėdami skristi droną iš atskiros programinės įrangos savo kompiuteryje, žr. [Prijunkite antžeminę stotį](./connect-gcs.mdx): MavCraft jungiasi per tiesioginį drono ryšį, o QGroundControl ar Mission Planner – per paties drono VPN.
 
 ## Jei susiejimas nepavyksta {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Daugiau priežasčių ir patikrinimų: [Susiejimo kodas netinkamas arba nebegali
 
 ## Susiekite tą patį droną iš naujo {#pairing-the-same-drone-again}
 
-Susiejus droną iš naujo į **tą pačią** organizaciją, išlieka jo pavadinimas, telemetrijos istorija ir srautų priskyrimai, atnaujinamas tik jo sertifikatas. Tai reikia atlikti, kai UAVcast-Pro pasirenkate **Atjungti nuo parko** arba kai Fleet Manager rodo **Reikia susieti iš naujo**. Žr. [Susiekite droną iš naujo](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Susiejus droną iš naujo į **tą pačią** organizaciją, išlieka jo pavadinimas ir telemetrijos istorija, atnaujinamas tik jo sertifikatas. Tai reikia atlikti, kai UAVcast-Pro pasirenkate **Atjungti nuo parko** arba kai Fleet Manager rodo **Reikia susieti iš naujo**. Žr. [Susiekite droną iš naujo](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

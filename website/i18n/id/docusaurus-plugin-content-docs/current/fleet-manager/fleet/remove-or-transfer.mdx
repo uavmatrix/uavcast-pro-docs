@@ -11,7 +11,7 @@ Satu drone hanya termasuk di satu organisasi dalam satu waktu. Halaman ini memba
 
 ## Pasangkan ulang drone {#re-pair-a-drone}
 
-Memasangkan ulang memperbarui sertifikat koneksi drone. Drone tetap memiliki catatannya di Fleet Manager: nama, riwayat telemetri, penerbangan tersimpan, dan binding stream tetap seperti semula.
+Memasangkan ulang memperbarui sertifikat koneksi drone. Drone tetap memiliki catatannya di Fleet Manager: nama, riwayat telemetri, penerbangan tersimpan tetap seperti semula.
 
 Anda memerlukannya saat:
 
@@ -41,7 +41,7 @@ Gunakan ini saat drone dipensiunkan, dijual, atau akan pindah ke organisasi lain
 
 </Steps>
 
-Jika drone daring, Fleet Manager lebih dulu meminta UAVcast-Pro untuk melepas pasangan dan menunggu jawaban hingga 5 detik. UAVcast-Pro kemudian kembali menampilkan **Hubungkan ke Fleet Manager** dan keluar dari VPN organisasi.
+Jika drone daring, Fleet Manager lebih dulu meminta UAVcast-Pro untuk melepas pasangan dan menunggu jawaban hingga 5 detik. UAVcast-Pro kemudian kembali menampilkan **Hubungkan ke Fleet Manager**.
 
 Jika drone luring atau tidak menjawab, **UAVcast tidak merespons** menanyakan apakah akan dilanjutkan. **Tetap hapus** hanya menghapusnya dari Fleet Manager. Lalu, saat berikutnya Anda bisa menjangkau drone, pilih sendiri **Putuskan dari Fleet** di UAVcast-Pro. Sampai saat itu, drone masih mengira dirinya sudah dipasangkan.
 
@@ -53,8 +53,7 @@ Jika drone luring atau tidak menjawab, **UAVcast tidak merespons** menanyakan ap
 |---|---|
 | Catatan drone dan namanya | Entri di **Aktivitas terbaru** |
 | Semua telemetri dan riwayat penerbangan yang tersimpan, termasuk penerbangan tersimpan | Misi tersimpan (misi itu milik organisasi) |
-| Riwayat perintah dan binding stream | Lisensi UAVcast-Pro, yang tetap aktif di drone |
-| Perangkat VPN drone | |
+| Riwayat perintah | Lisensi UAVcast-Pro, yang tetap aktif di drone |
 
 :::warning Tindakan ini tidak dapat dibatalkan
 Tidak ada ekspor riwayat penerbangan sebelum Anda menghapus drone. Jika Anda memerlukan datanya, putar ulang atau rekam dulu apa yang Anda butuhkan dari [Riwayat penerbangan](../map/flight-history.mdx).
@@ -84,6 +83,6 @@ Fleet Manager mengenali drone dengan ID perangkat yang dihitung UAVcast-Pro dari
 
 1. Hapus drone lama di Fleet Manager (atau simpan sampai Anda tidak lagi memerlukan riwayatnya).
 2. Instal UAVcast-Pro di komputer baru dan aktifkan lisensinya. Lihat [Aktifkan lisensi Anda](../../get-started/license-activation.mdx).
-3. Pasangkan sebagai drone baru dan buat ulang binding stream-nya.
+3. Pasangkan sebagai drone baru.
 
 </Steps>

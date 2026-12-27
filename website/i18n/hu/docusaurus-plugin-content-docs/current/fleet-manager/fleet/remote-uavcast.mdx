@@ -1,18 +1,13 @@
 ---
 title: "Drón UAVcast-Pro webes felületének távoli megnyitása"
 sidebar_label: "UAVcast-Pro távoli megnyitása"
-description: "Érje el a drón UAVcast-Pro beállításait bárhonnan a Fleet Managerben: a beépített proxyn át VPN nélkül, vagy közvetlenül a szervezet VPN-jén."
+description: "Érje el a drón UAVcast-Pro beállításait bárhonnan a Fleet Managerben a beépített proxyn át, VPN és porttovábbítás nélkül."
 sidebar_position: 4
 ---
 
 # UAVcast-Pro távoli megnyitása
 
-A drón UAVcast-Pro beállításait (kamera, modem, földi állomások stb.) úgy is módosíthatja, hogy nincs a drónnal azonos hálózaton. Az [UAV oldalán](./uav-details.mdx) az **UAVcast alkalmazás** kártyán két gomb található:
-
-| Gomb | Kapcsolódás módja | Mire való |
-|---|---|---|
-| **Megnyitás proxyn át** | A Fleet Manager titkosított kapcsolatán keresztül a drónig. Bármely online drónnál működik, VPN nem szükséges. | Beállítások módosítása és alapvető kezelés. |
-| **Megnyitás VPN-en át** | Közvetlenül megnyitja a `http://<drone VPN address>` címet. Csak akkor látható, ha a drón a szervezet VPN-jén van, és a számítógépének is ezen a VPN-en kell lennie. | Mindent, beleértve az élő repülési térképet és a telemetriát. |
+A drón UAVcast-Pro beállításait (kamera, modem, földi állomások stb.) úgy is módosíthatja, hogy nincs a drónnal azonos hálózaton. Az [UAV oldalán](./uav-details.mdx) az **UAVcast alkalmazás** kártyán az **Open via Proxy** gomb található, amely a Fleet Manager titkosított kapcsolatán keresztül éri el a drónt. Bármely online drónnál működik, VPN nem szükséges. Beállítások módosítására és alapvető kezelésre használja.
 
 A proxy a tulajdonosok és adminok számára érhető el. A Fleet Manager a megfigyelők elől elzárja, ezzel az üzenettel: **Hozzáférés megtagadva. Az UAVcast távolról csak adminisztrátorok érhetik el.**
 
@@ -39,7 +34,3 @@ Minden kérésnek 30 másodperce van a befejezésre. Lassú kapcsolaton a nagy o
 :::warning Legyen óvatos a hálózati beállításokkal a proxyn keresztül
 A proxy a drón saját internetkapcsolatán fut. Ha módosítja a modemet, a hálózati prioritást vagy a VPN-beállításokat, és a drón elveszíti az internetet, a proxy vele együtt kiesik, és a javításhoz helyi hozzáférés kell.
 :::
-
-## Megnyitás VPN-en át {#open-via-vpn}
-
-Csatlakoztassa a számítógépét a szervezet VPN-jéhez ugyanúgy, mint egy földi állomást (lásd: [Földi állomás csatlakoztatása](../connect-gcs.mdx)). Ezután a **Megnyitás VPN-en át** gomb közvetlenül megnyitja a drón felületét, minden élő funkcióval. Minden olyan feladathoz ez a jobb választás, amely a beállítások módosításánál többet igényel.

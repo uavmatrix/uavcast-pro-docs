@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Organisation einrichten
 
-Alles in Fleet Manager gehört zu einer Organisation: Drohnen, Missionen, das VPN-Netzwerk, Stream-Bindungen und Teammitglieder. Erstellen Sie eine, bevor Sie Ihre erste Drohne koppeln.
+Alles in Fleet Manager gehört zu einer Organisation: Drohnen, Missionen und Teammitglieder. Erstellen Sie eine, bevor Sie Ihre erste Drohne koppeln.
 
 ## Anmelden {#sign-in}
 
@@ -31,7 +31,7 @@ Profildaten (Name, E-Mail-Adresse, Passwort) verwalten Sie in Ihrem UAVmatrix-Ko
 
 <Steps>
 
-1. Öffnen Sie den Organisationswechsler oben in der Seitenleiste und wählen Sie **Organisation erstellen**. Haben Sie noch keine Organisation, zeigen Seiten wie **Flotte** und **Netzwerk** außerdem **Noch keine Organisation** mit einer Schaltfläche **Organisation erstellen**.
+1. Öffnen Sie den Organisationswechsler oben in der Seitenleiste und wählen Sie **Organisation erstellen**. Haben Sie noch keine Organisation, zeigen Seiten wie **Flotte** und **Connect GCS** außerdem **Noch keine Organisation** mit einer Schaltfläche **Organisation erstellen**.
 2. Geben Sie einen **Name der Organisation** (2 bis 50 Zeichen) ein, zum Beispiel Ihren Firmennamen oder „Survey Operations Nord“. Optional fügen Sie eine **Beschreibung (optional)** hinzu.
 3. Wählen Sie **Erstellen**.
 
@@ -39,7 +39,7 @@ Profildaten (Name, E-Mail-Adresse, Passwort) verwalten Sie in Ihrem UAVmatrix-Ko
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Dialog Organisation erstellen mit den Feldern Name der Organisation und Beschreibung" caption="Dialog Organisation erstellen, ausgefüllt mit einem Firmennamen wie Nordic Aerial Survey AS." />
 
-Sie werden **Eigentümer** der Organisation. Fleet Manager richtet im Hintergrund außerdem ein privates VPN-Netzwerk für die Organisation ein. Es bleibt aus, bis Sie das [VPN aktivieren](./network/index.mdx).
+Sie werden **Eigentümer** der Organisation.
 
 :::note Eine Organisation pro Eigentümer
 Jeder Benutzer kann eine Organisation erstellen und besitzen. Versuchen Sie, eine zweite zu erstellen, antwortet Fleet Manager mit **Sie besitzen bereits eine Organisation**. Sie können aber in beliebig vielen anderen Organisationen Admin oder Betrachter sein, zum Beispiel bei einem Kunden oder Partner.
@@ -47,7 +47,7 @@ Jeder Benutzer kann eine Organisation erstellen und besitzen. Versuchen Sie, ein
 
 ## Zwischen Organisationen wechseln {#switch-between-organizations}
 
-Gehören Sie zu mehr als einer Organisation, listet der Wechsler oben in der Seitenleiste sie unter **Organisationen** auf. Ihre Wahl bestimmt, was **Flotte**, **Flottenkarte**, **Missionen**, **Netzwerk** und das Dashboard zeigen. Fleet Manager merkt sich Ihre Wahl in diesem Browser.
+Gehören Sie zu mehr als einer Organisation, listet der Wechsler oben in der Seitenleiste sie unter **Organisationen** auf. Ihre Wahl bestimmt, was **Flotte**, **Flottenkarte**, **Missionen**, **Connect GCS** und das Dashboard zeigen. Fleet Manager merkt sich Ihre Wahl in diesem Browser.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Geöffneter Organisationswechsler in der Seitenleiste mit zwei Organisationen" caption="Geöffneter Organisationswechsler mit den Organisationen Nordwind Aerial Services und Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Gehören Sie zu mehr als einer Organisation, listet der Wechsler oben in der Sei
 Gehen Sie zu **Einstellungen → Organisationen**. Der Tab listet die Organisationen auf, in denen Sie Eigentümer oder Admin sind.
 
 - **Umbenennen oder Beschreibung ändern:** Eigentümer oder Admin. Bearbeiten Sie **Name** oder **Beschreibung** und wählen Sie **Änderungen speichern**.
-- **Löschen:** nur Eigentümer. Wählen Sie **Organisation löschen** und bestätigen Sie. Damit werden alle Drohnen, deren Telemetrieverlauf, Missionen, Stream-Bindungen und Teammitgliedschaften entfernt. Das lässt sich nicht rückgängig machen.
+- **Löschen:** nur Eigentümer. Wählen Sie **Organisation löschen** und bestätigen Sie. Damit werden alle Drohnen, deren Telemetrieverlauf, Missionen und Teammitgliedschaften entfernt. Das lässt sich nicht rückgängig machen.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Tab Organisationen in den Einstellungen mit Name, Beschreibung und Schaltfläche Organisation löschen" caption="Einstellungen → Organisationen für den Eigentümer, mit Änderungen speichern und Organisation löschen." />
 

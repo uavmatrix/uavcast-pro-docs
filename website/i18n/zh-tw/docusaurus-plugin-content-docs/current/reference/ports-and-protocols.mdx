@@ -24,7 +24,7 @@ UAVcast-Pro 會將遙測與視訊**傳送**至每一台地面站。地面站只�
 自 v6.5.0 起，遙測路由器不再監聽 TCP 5760。地面站會透過 UDP 連線至您新增的目標位址。
 :::
 
-**使用 Fleet Manager 串流綁定時**，綁定到同一台地面站的第一台無人機使用 5600／14550，之後每台無人機各自取得一組連接埠：一個視訊連接埠，其後保留攝影機 2 與音訊的空間，以及一個遙測連接埠。請閱讀每個綁定上的連接埠資訊。
+當多架無人機串流到同一台地面站時，請在 UAVcast-Pro 中為每架無人機設定各自的連接埠：一個視訊連接埠，其後保留攝影機 2 與音訊的空間，以及一個遙測連接埠。第一架無人機使用 5600／14550。
 
 ## 無人機：您要連線的服務 {/* #drone-services-you-connect-to */}
 
@@ -52,7 +52,6 @@ UAVcast-Pro 會將遙測與視訊**傳送**至每一台地面站。地面站只�
 | `install.uavmatrix.com` | 443 | HTTPS | 安裝程式與更新 |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Fleet Manager 配對 |
 | Fleet Manager 代理伺服器 | **8883** | 以 TLS 加密的 MQTT（用戶端憑證） | Fleet Manager 狀態、遙測與指令 |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Fleet Manager VPN 登入伺服器 |
 | 您的 NTRIP Caster | 2101（或依設定） | TCP，可選用 TLS | RTCM 校正資料 |
 | ZeroTier／Tailscale | ZeroTier 9993、Tailscale 41641（以及 443 備援） | UDP | VPN 通道 |
 | 您的 DNS 服務商 | 443 | HTTPS | 動態DNS 更新 |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-如果您使用其他遙測或視訊連接埠，或透過 Fleet Manager 串流綁定使用多台無人機，請新增更多連接埠規則。
+如果您使用其他遙測或視訊連接埠，或讓多台無人機串流到同一台地面站，請新增更多連接埠規則。

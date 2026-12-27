@@ -37,19 +37,19 @@ Có. Drone kết nối ra ngoài tới Fleet Manager qua TCP 8883, nên vẫn ho
 
 ### Tôi có cần VPN không? {#do-i-need-the-vpn}
 
-Chỉ cần khi bạn muốn gửi video và telemetry từ drone tới trạm mặt đất qua Fleet Manager. Bản đồ, telemetry, lệnh điều khiển, nhiệm vụ, terminal và truy cập từ xa tới UAVcast-Pro đều hoạt động mà không cần VPN. Xem [Mạng và VPN](./network/index.mdx).
+Không. Fleet Manager không còn chạy VPN riêng nữa. Fleet Manager hiển thị, lập bản đồ và điều khiển drone qua kết nối mã hóa riêng của drone, không cần thiết lập gì. Để bay từ MavCraft, hãy kết nối qua liên kết trực tiếp (Direct link) của drone, không cần VPN. Chỉ QGroundControl và Mission Planner cần mạng tới drone, và khi đó bạn dùng VPN Tailscale hoặc ZeroTier riêng của drone. Xem [Kết nối trạm mặt đất](./connect-gcs.mdx).
 
 ### Một trạm mặt đất có nhận được nhiều drone không? {#can-one-ground-station-receive-several-drones}
 
-Có. Mỗi [liên kết luồng](./network/stream-bindings.mdx) có một nhóm cổng riêng trên trạm mặt đất đó, đủ chỗ cho camera thứ hai và âm thanh. Drone đầu tiên dùng 5600 / 14550.
+Có. Trong MavCraft, hãy kết nối từng drone bằng Connect ID của nó. Với QGroundControl hoặc Mission Planner qua VPN riêng của bạn, hãy thêm một đích trong UAVcast-Pro cho mỗi drone, mỗi đích có các cổng riêng. Xem [Phát MAVLink và video tới nhiều trạm mặt đất](../guides/multiple-ground-stations.mdx).
 
-### Tôi có thể tiếp tục dùng mạng ZeroTier hoặc Tailscale riêng không? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### Tôi có thể dùng mạng ZeroTier hoặc Tailscale riêng của mình không? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
 
-Có, nếu bạn không cần liên kết luồng của Fleet Manager. Bạn có thể từ chối VPN khi ghép nối. Nếu bạn đồng ý, drone đang ở mạng Tailscale sẽ được chuyển sang mạng của tổ chức bạn. Drone trên ZeroTier sẽ giữ mạng ZeroTier của nó và tham gia mạng của tổ chức song song; ZeroTier chỉ bị rời khi bạn hủy ghép nối drone.
+Có. Thiết lập Tailscale hoặc ZeroTier trong UAVcast-Pro, và Fleet Manager sẽ không can thiệp vào mạng đó. Việc ghép nối không còn bước VPN, và Fleet Manager không còn chạy VPN riêng, nên mạng riêng của bạn chính là cách để QGroundControl hoặc Mission Planner kết nối tới drone.
 
 ### Có hoạt động với ArduPilot và PX4 không? {#does-it-work-with-ardupilot-and-px4}
 
-Fleet Manager hoạt động với mọi bộ điều khiển bay MAVLink mà UAVcast-Pro giao tiếp được, ArduPilot hoặc PX4: bản đồ trực tiếp, telemetry, trạng thái, terminal và liên kết luồng đều giống nhau. Các điều khiển chế độ bay dùng chế độ của ArduPilot cho Copter, Plane, Rover và Sub, còn danh sách lệnh nhiệm vụ theo cách đặt tên của ArduPilot, nên với PX4, hãy đổi chế độ và lập kế hoạch nhiệm vụ từ trạm mặt đất.
+Fleet Manager hoạt động với mọi bộ điều khiển bay MAVLink mà UAVcast-Pro giao tiếp được, ArduPilot hoặc PX4: bản đồ trực tiếp, telemetry, trạng thái và terminal đều giống nhau. Các điều khiển chế độ bay dùng chế độ của ArduPilot cho Copter, Plane, Rover và Sub, còn danh sách lệnh nhiệm vụ theo cách đặt tên của ArduPilot, nên với PX4, hãy đổi chế độ và lập kế hoạch nhiệm vụ từ trạm mặt đất.
 
 ### Tôi có thể chỉ dùng Fleet Manager để bay drone không? {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ Có [Chế độ xem gọn](./lite-view.mdx) dành cho điện thoại, chạy t
 
 ### Dữ liệu của tôi có an toàn không? {#is-my-data-safe}
 
-Mỗi drone có chứng chỉ TLS máy khách riêng, mỗi tổ chức có VPN mã hóa riêng, và vai trò được áp dụng trên máy chủ. Xem [Bảo mật và quyền riêng tư](./security.mdx).
+Mỗi drone có chứng chỉ TLS máy khách riêng, kết nối với Fleet Manager qua kết nối mã hóa riêng của nó, và vai trò được áp dụng trên máy chủ. Xem [Bảo mật và quyền riêng tư](./security.mdx).

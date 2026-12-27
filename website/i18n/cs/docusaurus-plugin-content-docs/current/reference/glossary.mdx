@@ -21,7 +21,7 @@ Open-source firmware autopilota pro multikoptéry, letadla, VTOL, rovery a lodě
 
 ### Autorizační klíč {#auth-key}
 
-Klíč Tailscale, který přihlásí zařízení do tailnetu bez prohlížeče. Fleet Manager používá autorizační klíče k tomu, aby připojil pozemní stanice do VPN organizace.
+Klíč Tailscale, který přihlásí zařízení do tailnetu bez prohlížeče. UAVcast-Pro ho může použít k připojení dronu do vaší sítě Tailscale.
 
 ### Datový tok {#bitrate}
 
@@ -119,10 +119,6 @@ Přenosový protokol, který UAVcast-Pro používá pro video a telemetrii. Je r
 
 Parametry ArduPilotu, které určují, jakým protokolem sériový port mluví (2 = MAVLink2), a jakou rychlostí.
 
-### Přiřazení streamu {#stream-binding}
-
-Ve Fleet Manager spojení, které posílá video a telemetrii jednoho dronu na jednu pozemní stanici na jejích vlastních portech.
-
 ### sysid / compid {#sysid--compid}
 
 ID systému MAVLink (které vozidlo) a ID komponenty (která jeho část). Řídicí jednotka má obvykle sysid 1, compid 1.
@@ -133,11 +129,11 @@ Soukromá síť Tailscale.
 
 ### Tailscale {#tailscale}
 
-VPN založená na WireGuardu. UAVcast-Pro se může připojit k vašemu tailnetu nebo k síti organizace Fleet Manager.
+VPN založená na WireGuardu. UAVcast-Pro se může připojit k vašemu tailnetu.
 
 ### UAVnet {#uavnet}
 
-Hostovaný řadič sítě ZeroTier od UAVmatrix na adrese uavnet.uavmatrix.com. Ruší se ve prospěch VPN Fleet Manager. Stávající uživatelé by měli přejít na Fleet Manager.
+Hostovaný řadič sítě ZeroTier od UAVmatrix na adrese uavnet.uavmatrix.com. Ruší se. Přejděte na vlastní síť Tailscale nebo ZeroTier.
 
 ### VRS (virtuální referenční stanice) {#vrs-virtual-reference-station}
 

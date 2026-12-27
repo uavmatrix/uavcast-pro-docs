@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Podešavanje organizacije
 
-Sve u aplikaciji Fleet Manager pripada organizaciji: dronovima, misijama, VPN mreži, dodelama strimova i članovima tima. Napravite organizaciju pre nego što uparite prvi dron.
+Sve u aplikaciji Fleet Manager pripada organizaciji: dronovima, misijama i članovima tima. Napravite organizaciju pre nego što uparite prvi dron.
 
 ## Prijava {#sign-in}
 
@@ -31,7 +31,7 @@ Podaci profila (ime, e-adresa, lozinka) upravljaju se u vašem UAVmatrix nalogu,
 
 <Steps>
 
-1. Otvorite biračku organizacije na vrhu bočne trake i izaberite **Napravi organizaciju**. Ako još nemate organizaciju, stranice poput **Flota** i **Mreža** prikazuju i **Još nemate organizaciju** sa dugmetom **Napravi organizaciju**.
+1. Otvorite biračku organizacije na vrhu bočne trake i izaberite **Napravi organizaciju**. Ako još nemate organizaciju, stranice poput **Flota** i **Connect GCS** prikazuju i **Još nemate organizaciju** sa dugmetom **Napravi organizaciju**.
 2. Unesite **Ime organizacije** (od 2 do 50 znakova), na primer naziv vaše kompanije ili „Survey Operations North“. Dodajte **Opis (opciono)** ako želite.
 3. Izaberite **Napravi**.
 
@@ -39,7 +39,7 @@ Podaci profila (ime, e-adresa, lozinka) upravljaju se u vašem UAVmatrix nalogu,
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Dijalog Napravi organizaciju sa poljima Ime organizacije i Opis" caption="Dijalog Napravi organizaciju, popunjen nazivom kompanije, na primer Nordic Aerial Survey AS." />
 
-Postajete **Vlasnik** organizacije. Fleet Manager u pozadini pravi i privatnu VPN mrežu za organizaciju. Ona ostaje isključena dok [ne uključite VPN](./network/index.mdx).
+Postajete **Vlasnik** organizacije.
 
 :::note Jedna organizacija po vlasniku
 Svaki korisnik može da napravi (poseduje) jednu organizaciju. Ako pokušate drugu, Fleet Manager odgovara **Već posedujete organizaciju**. I dalje možete biti administrator ili posmatrač u bilo kom broju drugih organizacija, na primer kod kupca ili partnera.
@@ -47,7 +47,7 @@ Svaki korisnik može da napravi (poseduje) jednu organizaciju. Ako pokušate dru
 
 ## Prebacivanje između organizacija {#switch-between-organizations}
 
-Ako pripadate većem broju organizacija, biračka na vrhu bočne trake ih navodi pod **Organizacije**. Organizacija koju izaberete određuje šta prikazuju **Flota**, **Mapa flote**, **Misije**, **Mreža** i kontrolna tabla. Fleet Manager pamti vaš izbor u ovom pregledaču.
+Ako pripadate većem broju organizacija, biračka na vrhu bočne trake ih navodi pod **Organizacije**. Organizacija koju izaberete određuje šta prikazuju **Flota**, **Mapa flote**, **Misije**, **Connect GCS** i kontrolna tabla. Fleet Manager pamti vaš izbor u ovom pregledaču.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Biračka organizacija otvorena u bočnoj traci, sa listom dve organizacije" caption="Biračka organizacija otvorena, sa dve organizacije: Nordwind Aerial Services i Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Ako pripadate većem broju organizacija, biračka na vrhu bočne trake ih navodi
 Idite na **Podešavanja → Organizacije**. Kartica navodi organizacije u kojima ste vlasnik ili administrator.
 
 - **Preimenovanje ili promena opisa:** vlasnik ili administrator. Izmenite **Ime** ili **Opis** i izaberite **Sačuvaj izmene**.
-- **Brisanje:** samo vlasnik. Izaberite **Izbriši organizaciju** i potvrdite. Time se brišu svi dronovi, njihova istorija telemetrije, misije, dodele strimova i članstva u timu, i to se ne može poništiti.
+- **Brisanje:** samo vlasnik. Izaberite **Izbriši organizaciju** i potvrdite. Time se brišu svi dronovi, njihova istorija telemetrije, misije i članstva u timu, i to se ne može poništiti.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Kartica Organizacije u podešavanjima sa imenom, opisom i dugmetom Izbriši organizaciju" caption="Podešavanja → Organizacije za vlasnika, sa dugmadima Sačuvaj izmene i Izbriši organizaciju." />
 

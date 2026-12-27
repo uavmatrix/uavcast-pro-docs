@@ -11,7 +11,7 @@ sidebar_position: 5
 
 ## 重新配对无人机 {/* #re-pair-a-drone */}
 
-重新配对会更新无人机的连接证书。无人机在 Fleet Manager 中的记录会保留：名称、遥测历史、已保存的飞行记录和流绑定都不会改变。
+重新配对会更新无人机的连接证书。无人机在 Fleet Manager 中的记录会保留：名称、遥测历史和已保存的飞行记录都不会改变。
 
 在以下情况下需要重新配对：
 
@@ -41,7 +41,7 @@ sidebar_position: 5
 
 </Steps>
 
-如果无人机在线，Fleet Manager 会先通知 UAVcast-Pro 取消配对，并最多等待 5 秒以获取响应。随后，UAVcast-Pro 会再次显示 **Connect to Fleet Manager**，并退出组织的 VPN。
+如果无人机在线，Fleet Manager 会先通知 UAVcast-Pro 取消配对，并最多等待 5 秒以获取响应。随后，UAVcast-Pro 会再次显示 **Connect to Fleet Manager**。
 
 如果无人机离线或未响应，**UAVcast Not Responding** 会询问是否继续。选择 **Delete Anyway** 只会将其从 Fleet Manager 中移除。之后，当您能够连接到该无人机时，请在 UAVcast-Pro 中自行选择 **Disconnect from Fleet**。在此之前，无人机仍会认为自己处于配对状态。
 
@@ -53,8 +53,7 @@ sidebar_position: 5
 |---|---|
 | 无人机记录及其名称 | **Recent Activity** 中的记录 |
 | 所有已存储的遥测和飞行历史，包括已保存的飞行记录 | 已保存的任务（它们属于组织） |
-| 命令历史和流绑定 | UAVcast-Pro 许可证，它仍保持在无人机上的激活状态 |
-| 无人机的 VPN 设备 | |
+| 命令历史 | UAVcast-Pro 许可证，它仍保持在无人机上的激活状态 |
 
 :::warning 此操作无法撤销
 移除无人机之前无法导出飞行历史。如果您需要这些数据，请先通过[飞行历史](../map/flight-history.mdx)回放或记录所需内容。
@@ -84,6 +83,6 @@ Fleet Manager 通过设备 ID 识别无人机，该 ID 由 UAVcast-Pro 根据伴
 
 1. 在 Fleet Manager 中移除旧的无人机（或在不再需要其历史记录之前保留它）。
 2. 在新计算机上安装 UAVcast-Pro 并激活许可证。参见[激活您的许可证](../../get-started/license-activation.mdx)。
-3. 将其作为新无人机进行配对，并重新创建其流绑定。
+3. 将其作为新无人机进行配对。
 
 </Steps>

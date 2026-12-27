@@ -11,7 +11,7 @@ Mỗi drone chỉ thuộc một tổ chức tại một thời điểm. Trang n�
 
 ## Ghép nối lại drone {#re-pair-a-drone}
 
-Ghép nối lại sẽ làm mới chứng chỉ kết nối của drone. Drone vẫn giữ hồ sơ trong Fleet Manager: tên, lịch sử telemetry, các chuyến bay đã lưu và liên kết luồng được giữ nguyên.
+Ghép nối lại sẽ làm mới chứng chỉ kết nối của drone. Drone vẫn giữ hồ sơ trong Fleet Manager: tên, lịch sử telemetry và các chuyến bay đã lưu được giữ nguyên.
 
 Bạn cần làm việc này khi:
 
@@ -41,7 +41,7 @@ Dùng mục này khi drone đã ngừng sử dụng, được bán hoặc chuy�
 
 </Steps>
 
-Nếu drone trực tuyến, Fleet Manager trước tiên yêu cầu UAVcast-Pro hủy ghép nối và chờ tối đa 5 giây để nhận phản hồi. Sau đó UAVcast-Pro hiển thị lại **Kết nối tới Fleet Manager** và rời VPN của tổ chức.
+Nếu drone trực tuyến, Fleet Manager trước tiên yêu cầu UAVcast-Pro hủy ghép nối và chờ tối đa 5 giây để nhận phản hồi. Sau đó UAVcast-Pro hiển thị lại **Kết nối tới Fleet Manager**.
 
 Nếu drone ngoại tuyến hoặc không phản hồi, **UAVcast không phản hồi** sẽ hỏi bạn có muốn tiếp tục không. **Vẫn xóa** chỉ xóa drone khỏi Fleet Manager. Sau đó, lần tới khi bạn truy cập được drone, hãy tự chọn **Ngắt kết nối khỏi Fleet** trong UAVcast-Pro. Cho đến khi đó, drone vẫn tưởng mình đang được ghép nối.
 
@@ -53,8 +53,7 @@ Nếu drone ngoại tuyến hoặc không phản hồi, **UAVcast không phản 
 |---|---|
 | Hồ sơ drone và tên của drone | Các mục trong **Hoạt động gần đây** |
 | Toàn bộ telemetry và lịch sử bay đã lưu, kể cả các chuyến bay đã lưu | Nhiệm vụ đã lưu (chúng thuộc về tổ chức) |
-| Lịch sử lệnh và liên kết luồng | Giấy phép UAVcast-Pro, vẫn được kích hoạt trên drone |
-| Thiết bị VPN của drone | |
+| Lịch sử lệnh | Giấy phép UAVcast-Pro, vẫn được kích hoạt trên drone |
 
 :::warning Không thể hoàn tác
 Không có cách xuất lịch sử bay trước khi xóa drone. Nếu bạn cần dữ liệu, hãy phát lại hoặc ghi lại phần cần thiết từ [Lịch sử bay](../map/flight-history.mdx) trước.
@@ -84,6 +83,6 @@ Fleet Manager nhận diện drone bằng mã thiết bị do UAVcast-Pro tính t
 
 1. Xóa drone cũ trong Fleet Manager (hoặc giữ lại cho đến khi bạn không cần lịch sử của nó nữa).
 2. Cài UAVcast-Pro trên máy tính mới và kích hoạt giấy phép. Xem [Kích hoạt giấy phép](../../get-started/license-activation.mdx).
-3. Ghép nối nó như một drone mới và tạo lại các liên kết luồng.
+3. Ghép nối nó như một drone mới.
 
 </Steps>

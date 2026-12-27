@@ -1,18 +1,13 @@
 ---
 title: Abrir la interfaz web de UAVcast-Pro de un dron de forma remota
 sidebar_label: Abrir UAVcast-Pro de forma remota
-description: Accede a la configuración de UAVcast-Pro de un dron desde cualquier lugar a través de Fleet Manager, ya sea mediante el proxy integrado sin VPN o directamente por la VPN de tu organización.
+description: Accede a la configuración de UAVcast-Pro de un dron desde cualquier lugar a través del proxy integrado de Fleet Manager, sin VPN y sin reenvío de puertos.
 sidebar_position: 4
 ---
 
 # Abrir UAVcast-Pro de forma remota {/* #open-uavcast-pro-remotely */}
 
-Puedes cambiar la configuración de UAVcast-Pro de un dron (cámara, módem, estaciones de control en tierra, etc.) sin estar en la misma red que el dron. En la [página del dron](./uav-details.mdx), la tarjeta **UAVcast Application** tiene dos botones:
-
-| Botón | Cómo se conecta | Úsalo para |
-|---|---|---|
-| **Open via Proxy** | A través de la conexión cifrada de Fleet Manager con el dron. Funciona con cualquier dron en línea, sin VPN. | Cambios de configuración y gestión básica. |
-| **Open via VPN** | Abre `http://<drone VPN address>` directamente. Solo se muestra cuando el dron está en la VPN de tu organización, y tu computadora también debe estar en esa VPN. | Todo, incluido el mapa de vuelo en vivo y la telemetría. |
+Puedes cambiar la configuración de UAVcast-Pro de un dron (cámara, módem, estaciones de control en tierra, etc.) sin estar en la misma red que el dron. En la [página del dron](./uav-details.mdx), la tarjeta **UAVcast Application** tiene un botón **Open via Proxy**, que llega al dron a través de la conexión cifrada de Fleet Manager: cualquier dron en línea, sin VPN. Úsalo para cambios de configuración y gestión básica.
 
 El proxy es para Owners y Admins. Fleet Manager lo rechaza a los Viewers con **Access denied. Only administrators can access UAVcast remotely.**
 
@@ -39,7 +34,3 @@ Cada solicitud tiene 30 segundos para completarse. En un enlace lento, las pági
 :::warning Ten cuidado con la configuración de red a través del proxy
 El proxy funciona sobre la propia conexión de internet del dron. Si cambias el módem, la prioridad de red o la configuración de la VPN y el dron pierde internet, el proxy también deja de funcionar, y necesitarás acceso local para repararlo.
 :::
-
-## Abrir mediante VPN {/* #open-via-vpn */}
-
-Conecta tu computadora a la VPN de la organización de la misma forma que una estación de control en tierra (consulta [Conectar una estación de control en tierra](../connect-gcs.mdx)). Después, **Open via VPN** abre la interfaz del dron directamente, con todas las funciones en vivo. Es la mejor opción para cualquier cosa más allá de cambiar un ajuste.

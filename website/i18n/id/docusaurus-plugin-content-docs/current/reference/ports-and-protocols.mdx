@@ -24,7 +24,7 @@ UAVcast-Pro **mengirim** telemetri dan video ke setiap stasiun darat. Stasiun da
 Sejak v6.5.0, router telemetri tidak lagi mendengarkan TCP 5760. Stasiun darat terhubung lewat UDP ke tujuan yang Anda tambahkan.
 :::
 
-**Dengan binding stream Fleet Manager**, drone pertama yang dihubungkan ke stasiun darat memakai 5600/14550, dan setiap drone tambahan mendapat blok port sendiri: satu port video dengan ruang untuk kamera 2 dan audio di belakangnya, serta satu port telemetri. Baca port pada setiap binding.
+Saat beberapa drone mengirim stream ke satu stasiun darat, beri setiap drone port sendiri di UAVcast-Pro: satu port video dengan ruang untuk kamera 2 dan audio di belakangnya, serta satu port telemetri. Drone pertama memakai 5600/14550.
 
 ## Drone: layanan yang Anda hubungi {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Drone membuka koneksi ini sendiri. Jaringan yang hanya mengizinkan trafik web ak
 | `install.uavmatrix.com` | 443 | HTTPS | Installer dan pembaruan |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Pemasangan Fleet Manager |
 | Broker Fleet Manager | **8883** | MQTT melalui TLS (sertifikat klien) | Status, telemetri, dan perintah Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Server login VPN Fleet Manager |
 | Caster NTRIP Anda | 2101 (atau sesuai pengaturan) | TCP, TLS opsional | Koreksi RTCM |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (dan 443 sebagai cadangan) | UDP | Terowongan VPN |
 | Penyedia DNS Anda | 443 | HTTPS | Pembaruan DNS dinamis |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Tambahkan port lain jika Anda memakai port telemetri atau video yang berbeda, atau beberapa drone lewat binding stream Fleet Manager.
+Tambahkan port lain jika Anda memakai port telemetri atau video yang berbeda, atau beberapa drone ke satu stasiun darat.

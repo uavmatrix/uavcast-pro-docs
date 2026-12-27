@@ -1,7 +1,7 @@
 ---
 title: "Securitatea, criptarea și păstrarea datelor în Fleet Manager"
 sidebar_label: "Securitate și păstrarea datelor"
-description: "Cum protejează Fleet Manager dronele cu certificate TLS pentru fiecare dronă, izolează organizațiile în VPN-uri WireGuard private, aplică rolurile și stochează datele."
+description: "Cum protejează Fleet Manager dronele cu certificate TLS pentru fiecare dronă, aplică rolurile pe organizație și stochează datele."
 sidebar_position: 16
 ---
 
@@ -14,14 +14,13 @@ Această pagină este pentru cei care trebuie să aprobe Fleet Manager: responsa
 - **Certificate de client pentru fiecare dronă.** La asociere, Fleet Manager emite fiecărei drone propriul certificat TLS de client. Drona îl folosește ca să se conecteze la brokerul MQTT al Fleet Manager, pe portul **8883**, singurul punct public de ascultare al brokerului. Nu există o parolă comună.
 - **Fiecare dronă poate folosi doar propriile teme.** Identitatea din certificat este ID-ul dispozitivului dronei, iar brokerul îi permite unei drone să publice și să se aboneze doar la propriile teme. O dronă compromisă nu poate citi sau comanda alta.
 - **Doar conexiuni de ieșire.** Dronele se conectează spre Fleet Manager. Nu deschideți porturi de intrare pe dronă sau în rețeaua ei.
-- **Fereastră scurtă de asociere.** Codurile de asociere sunt 8 cifre aleatoare, valabile 5 minute și folosibile o singură dată. Verificările codurilor sunt limitate în timp (10 verificări și 5 încercări de asociere per utilizator pe minut). Certificatul dronei și cheia VPN sunt livrate doar până când drona se conectează prima dată, și niciodată mai târziu de 15 minute după expirarea codului.
+- **Fereastră scurtă de asociere.** Codurile de asociere sunt 8 cifre aleatoare, valabile 5 minute și folosibile o singură dată. Verificările codurilor sunt limitate în timp (10 verificări și 5 încercări de asociere per utilizator pe minut). Certificatul dronei este livrat doar până când drona se conectează prima dată, și niciodată mai târziu de 15 minute după expirarea codului.
 - **Actualizări ale certificatelor.** Când Fleet Manager întărește schema de certificate, dronele mai vechi primesc marcajul **Reasociere necesară**, în loc să fie acceptate automat.
 
-## VPN privat pentru fiecare organizație {#private-vpn-per-organization}
+## Accesarea dronelor dintr-o stație de sol {#private-vpn-per-organization}
 
-- Fiecare organizație primește propria rețea pe serverul VPN al Fleet Manager (`vpn-connect.uavmatrix.com`), un server de control compatibil cu Tailscale, găzduit propriu. Traficul dintre dispozitive este criptat de la un capăt la altul cu WireGuard. Dispozitivele unei organizații nu pot vedea dispozitivele altei organizații: serverul VPN aplică o regulă separată de acces pentru fiecare organizație. Dacă Fleet Manager nu poate confirma această izolare, ascunde cheia de autentificare (*Izolarea VPN nu a putut fi verificată, deci cheia de autentificare este ascunsă.*), în loc să elibereze o cheie.
-- Alăturarea necesită o cheie de autentificare pe care o pot crea doar Proprietarii și Administratorii. Cheile expiră după 90 de zile. Dronele primesc cheia automat la asociere sau cu **Trimite pe dronă**, și doar cu acordul unui Proprietar sau Administrator.
-- Eliminarea unui dispozitiv din **Rețea** îl scoate de pe serverul VPN.
+- Fleet Manager nu mai rulează propriul VPN. O stație de sol ajunge la o dronă prin legătura directă a dronei sau prin propriul VPN al dronei. Consultați [Conectarea unei stații de sol](./connect-gcs.mdx).
+- Legătura directă este aprobată pe fiecare dronă, chiar pe dronă, în UAVcast-Pro, astfel că stația de sol a unei organizații nu ajunge niciodată la drona alteia.
 
 ## Controlul accesului {#access-control}
 
@@ -42,11 +41,9 @@ Această pagină este pentru cei care trebuie să aprobe Fleet Manager: responsa
 | Misiuni | Până la ștergere sau până la ștergerea organizației |
 | Tichetele de suport și capturile de ecran | Păstrate pentru suport |
 
-Fleet Manager nu stochează video. Video și MAVLink către stațiile de sol circulă prin VPN între dispozitive, iar Fleet Manager nu le înregistrează.
+Fleet Manager nu stochează video. Video și MAVLink către stațiile de sol circulă direct între dispozitivele dumneavoastră, prin legătura directă a dronei sau propriul VPN, iar Fleet Manager nu le înregistrează.
 
 Terminalul și proxy-ul de la distanță către UAVcast-Pro trec prin conexiunea criptată a Fleet Manager către dronă; conținutul lor nu este stocat.
-
-Traficul VPN merge direct între dispozitive când rețelele permit. Când nu permit (de exemplu în spatele unui NAT strict sau al unui operator mobil), trece pe serverele publice de releu (DERP) ale Tailscale. Traficul rămâne criptat de la un capăt la altul cu WireGuard în ambele cazuri; UAVmatrix nu administrează un releu.
 
 ## Terți {#third-parties}
 

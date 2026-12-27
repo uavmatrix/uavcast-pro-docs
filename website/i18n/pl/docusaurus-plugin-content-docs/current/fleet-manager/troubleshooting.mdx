@@ -20,9 +20,8 @@ Zacznij od tego, co widzisz. Każdy wiersz prowadzi do rozwiązania, poniżej lu
 | Dron **OFFLINE** | Brak internetu, zablokowany port 8883 lub UAVcast-Pro nie działa | [Dron offline w Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Re-pair required** | Stary certyfikat połączenia | [Ponowne parowanie drona](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **NO MAVLINK** na mapie | UAVcast-Pro nie otrzymuje danych z kontrolera lotu | [Brak heartbeat MAVLink](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Powiązanie się nie udaje: **Failed to send configuration to drone - it may be offline** | Dron offline lub nie potwierdził w ciągu 15 s | [Powiązanie nie zapisuje się](#binding-wont-save) |
-| Powiązanie istnieje, brak telemetrii lub wideo w stacji naziemnej | Zapora, zły port lub wyłączony strumień | [Brak strumienia w stacji naziemnej](#no-stream-at-the-ground-station) |
-| Stacja naziemna dołączyła do VPN, ale nie może połączyć się z dronem | Typ urządzenia, dron poza VPN lub zablokowany UDP | [VPN połączony, ale brak dostępu do drona](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Brak telemetrii lub wideo w stacji naziemnej | Zapora, zły port lub wyłączony strumień | [Brak strumienia w stacji naziemnej](#no-stream-at-the-ground-station) |
+| Stacja naziemna w VPN nie może połączyć się z dronem | Dron poza VPN, zły adres lub zablokowany UDP | [VPN połączony, ale brak dostępu do drona](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Polecenia nie działają, **UAVcast Upgrade Required** | Dron offline, rola Viewer lub stara wersja UAVcast-Pro | [Polecenia nie działają](#commands-fail) |
 | **Request timed out. UAVcast may be unreachable.** przy zdalnym otwieraniu UAVcast-Pro | Wolne łącze przez proxy | [Proxy jest wolne lub niepełne](#proxy-is-slow-or-incomplete) |
 | E-mail z zaproszeniem nigdy nie dotarł | Filtr spamu lub błędny adres | [Zaproszenie nie dotarło](#invitation-not-received) |
@@ -46,18 +45,14 @@ Zacznij od tego, co widzisz. Każdy wiersz prowadzi do rozwiązania, poniżej lu
 
 Dron ma 15 minut od wygaśnięcia kodu na pobranie certyfikatu. Po tym czasie sparuj go ponownie.
 
-## Powiązanie nie zapisuje się {/* #binding-wont-save */}
-
-Fleet Manager zapisuje powiązanie dopiero po potwierdzeniu go przez drona. Sprawdź, czy dron pokazuje **ONLINE**, i spróbuj ponownie. Jeśli dron jest online, ale powiązania nadal się nie udają, dron może nie być w VPN: sprawdź **Network → Connected Devices**, czy jest tam z typem **UAV**, lub użyj **Push to Drone**.
-
 ## Brak strumienia w stacji naziemnej {/* #no-stream-at-the-ground-station */}
 
 <Steps>
 
-1. W **Network → Stream Bindings** sprawdź, czy **Video** i **Telemetry** są włączone, i zanotuj **Ports**.
-2. Sprawdź, czy oprogramowanie stacji naziemnej nasłuchuje na dokładnie tych portach. Tylko pierwszy dron na laptopie używa 5600 / 14550; każdy kolejny ma własne porty.
+1. W UAVcast-Pro na dronie otwórz **Ground Control Stations** i sprawdź, czy miejsce docelowe stacji naziemnej ma włączone **Video** i **Telemetry**, i zanotuj jego porty.
+2. Sprawdź, czy oprogramowanie stacji naziemnej nasłuchuje na dokładnie tych portach. Domyślnie wideo to 5600, a telemetria 14550; drugi dron na tym samym laptopie potrzebuje własnych portów.
 3. Zezwól na przychodzący UDP na tych portach w zaporze laptopa. W Windows zezwól QGroundControl lub Mission Planner w sieciach **Private** i **Public**.
-4. Uruchom `tailscale status` na laptopie i sprawdź, czy dron jest na liście.
+4. Jeśli łączysz się przez własny VPN, uruchom `tailscale status` (lub sprawdź ZeroTier) na laptopie i upewnij się, że dron jest na liście.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Więcej szczegółów: [Brak telemetrii w stacji naziemnej](../troubleshooting/n
 
 ## Proxy jest wolne lub niepełne {/* #proxy-is-slow-or-incomplete */}
 
-**Open via Proxy** przekazuje każde żądanie strony przez łącze drona, z limitem 30 sekund na żądanie, i nie obsługuje funkcji na żywo (WebSocket). Przy słabym łączu komórkowym poczekaj, aż strona w pełni się załaduje, albo dołącz do VPN i użyj **Open via VPN**. Zobacz [Zdalne otwieranie UAVcast-Pro](./fleet/remote-uavcast.mdx).
+**Open via Proxy** przekazuje każde żądanie strony przez łącze drona, z limitem 30 sekund na żądanie, i nie obsługuje funkcji na żywo (WebSocket). Przy słabym łączu komórkowym poczekaj, aż strona w pełni się załaduje. Zobacz [Zdalne otwieranie UAVcast-Pro](./fleet/remote-uavcast.mdx).
 
 ## Zaproszenie nie dotarło {/* #invitation-not-received */}
 

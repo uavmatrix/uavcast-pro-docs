@@ -1,51 +1,40 @@
 ---
-title: "Capai dron anda melalui 4G dengan VPN: Fleet Manager, Tailscale, ZeroTier"
-description: "Letakkan dron dan stesen darat anda pada satu rangkaian persendirian dengan VPN Fleet Manager, atau rangkaian Tailscale atau ZeroTier anda sendiri, supaya telemetri dan video berfungsi melalui 4G/LTE."
+title: "Capai dron anda melalui 4G dengan VPN: Tailscale atau ZeroTier"
+description: "Letakkan dron dan stesen darat anda pada satu rangkaian persendirian dengan Tailscale atau ZeroTier anda sendiri, supaya telemetri dan video berfungsi melalui 4G/LTE."
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
 
 # VPN
 
-Melalui 4G/LTE dron anda mendapat alamat daripada pengendali mudah alih yang tidak boleh dicapai oleh stesen darat anda. VPN menyelesaikannya: dron dan stesen darat menyertai rangkaian persendirian yang sama dan mendapat alamat tetap di dalamnya, di mana sahaja mereka berada dan apa jua rangkaian yang mereka guna. Buka **Rangkaian Persendirian Maya** di bar sisi.
+Melalui 4G/LTE dron anda mendapat alamat daripada pengendali mudah alih yang tidak boleh dicapai oleh stesen darat anda. VPN menyelesaikannya: dron dan stesen darat menyertai rangkaian persendirian yang sama dan mendapat alamat tetap di dalamnya, di mana sahaja mereka berada dan apa jua rangkaian yang mereka guna. Buka **Rangkaian Persendirian Maya** dalam bar sisi.
 
-Cara paling pantas ialah **VPN Fleet Manager**, yang disertakan dengan lesen UAVcast-Pro anda. Jika anda sudah menjalankan tailnet Tailscale atau rangkaian ZeroTier sendiri, UAVcast-Pro boleh menyertainya.
+UAVcast-Pro menyertai dron ke tailnet **Tailscale** atau rangkaian **ZeroTier** anda sendiri. Pilih yang sudah anda gunakan, atau yang paling mudah disediakan untuk pasukan anda.
 
-<Screenshot id="uavcast-pro/private-network" alt="Halaman Rangkaian Persendirian Maya dengan VPN didayakan, Tailscale dipilih, tab Fleet Manager, dan Maklumat VPN menunjukkan Tidak Bersambung" caption="Rangkaian Persendirian Maya dengan Tailscale dipilih pada dron yang belum dipasangkan atau log masuk." />
+<Screenshot id="uavcast-pro/private-network" alt="Halaman Rangkaian Persendirian Maya dengan VPN didayakan, Tailscale dipilih, dan Maklumat VPN menunjukkan Tidak Bersambung" caption="Rangkaian Persendirian Maya dengan Tailscale dipilih pada dron yang belum log masuk." />
+
+:::note Fleet Manager tidak lagi menjalankan VPN sendiri
+Fleet Manager memaparkan dron anda pada peta langsung dan mengawalnya melalui sambungan tersulit setiap dron, tanpa VPN untuk disediakan. VPN pada halaman ini hanya untuk menghantar telemetri dan video terus ke stesen darat seperti QGroundControl atau Mission Planner. Untuk menerbangkan dron yang sudah dipasangkan dari stesen darat, lihat [Sambungkan stesen darat ke Fleet Manager](../../fleet-manager/connect-gcs.mdx).
+:::
 
 ## Yang mana patut saya guna? {#which-one-should-i-use}
 
-| | VPN Fleet Manager | Tailscale | ZeroTier |
-|---|---|---|---|
-| Akaun | Organisasi Fleet Manager anda (disertakan dengan lesen anda) | Akaun Tailscale anda sendiri | Rangkaian ZeroTier anda sendiri (diurus sendiri) |
-| Sediakan pada dron | Satu klik semasa atau selepas pemasangan | Log masuk dengan pautan pelayar atau kunci pengesahan | Tampal ID rangkaian |
-| Stesen darat | Disertai dari halaman **Rangkaian** Fleet Manager, dengan strim ditetapkan melalui pengikatan strim | Sertai tailnet anda | Sertai rangkaian anda |
-| Paling sesuai untuk | Kebanyakan pengendali, dan setiap armada | Pasukan yang sudah menggunakan Tailscale | Pasukan yang sudah menggunakan ZeroTier |
+| | Tailscale | ZeroTier |
+|---|---|---|
+| Akaun | Akaun Tailscale anda sendiri | Rangkaian ZeroTier anda sendiri (diurus sendiri) |
+| Sediakan pada dron | Log masuk dengan pautan pelayar atau kunci pengesahan | Tampal ID rangkaian |
+| Stesen darat | Sertai tailnet anda | Sertai rangkaian anda |
+| Paling sesuai untuk | Pasukan yang sudah menggunakan Tailscale | Pasukan yang sudah menggunakan ZeroTier |
 
 Dron boleh berada pada satu VPN dalam satu masa melalui halaman ini.
 
 :::note UAVnet sedang dihentikan
-UAVnet, pengawal ZeroTier yang dihoskan oleh UAVmatrix di uavnet.uavmatrix.com, sedang dihentikan dan digantikan dengan Fleet Manager. Jika dron anda menggunakan rangkaian UAVnet, pindahkannya ke VPN Fleet Manager. Butang **Buka Pengawal UAVNet** pada halaman ini membuka UAVnet.
+UAVnet, pengawal ZeroTier yang dihoskan oleh UAVmatrix di uavnet.uavmatrix.com, sedang dihentikan. Jika dron anda menggunakan rangkaian UAVnet, pindahkannya ke rangkaian Tailscale atau ZeroTier anda sendiri. Butang **Buka Pengawal UAVNet** pada halaman ini membuka UAVnet.
 :::
-
-## VPN Fleet Manager {#fleet-manager-vpn}
-
-VPN Fleet Manager ialah rangkaian persendirian organisasi anda, dijalankan oleh Fleet Manager pada klien Tailscale. Anda tidak perlukan akaun Tailscale.
-
-<Steps>
-
-1. Dalam Fleet Manager, buka **Rangkaian** dan pilih **Dayakan rangkaian VPN** jika ia belum dihidupkan. Lihat [Rangkaian dan VPN](../../fleet-manager/network/index.mdx).
-2. [Pasangkan dron](../fleet-pairing.mdx) dan kekalkan **Dayakan VPN untuk UAV ini** ditandakan dalam wizard pemasangan. Dron yang sudah dipasangkan menyertai dari tab **Fleet Manager** pada halaman ini (lihat di bawah), atau dengan **Hantar ke dron** pada halaman **Rangkaian** Fleet Manager.
-3. Letakkan setiap stesen darat pada rangkaian dari halaman **Rangkaian** Fleet Manager: [Sambungkan stesen darat](../../fleet-manager/connect-gcs.mdx).
-4. Hantar strim kepadanya dengan [pengikatan strim](../../fleet-manager/network/stream-bindings.mdx). Fleet Manager menambah destinasi pada halaman [Stesen Darat](../ground-stations/index.mdx) dron untuk anda.
-
-</Steps>
-
-Contoh persediaan penerbangan langkah demi langkah melalui 4G ada dalam [Terbang melampaui jarak visual melalui 4G](../../guides/bvlos-4g.mdx).
 
 ## Tailscale {#tailscale}
 
-Gunakan ini untuk tailnet anda sendiri, atau untuk VPN Fleet Manager pada dron yang sudah dipasangkan. UAVcast-Pro memasang Tailscale. Pilih cara dron log masuk pada salah satu daripada tiga tab.
+UAVcast-Pro memasang Tailscale. Pilih cara dron log masuk pada salah satu daripada dua tab.
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="Log Masuk Web" default>
@@ -65,7 +54,7 @@ Gunakan ini untuk tailnet anda sendiri, atau untuk VPN Fleet Manager pada dron y
 <Steps>
 
 1. Dalam [konsol pentadbir Tailscale](https://login.tailscale.com/admin/settings/keys), jana kunci pengesahan. Jadikannya pra-diluluskan; jadikannya boleh digunakan semula jika anda menyediakan beberapa dron.
-2. Dalam UAVcast-Pro, pilih **Tailscale**, buka **Kunci Pengesahan**, tampal kunci itu (`tskey-auth-…`) dan jika mahu, tetapkan **Nama hos (Pilihan)**.
+2. Dalam UAVcast-Pro, pilih **Tailscale**, buka **Kunci Pengesahan**, tampal kunci (`tskey-auth-…`) dan jika mahu, tetapkan **Nama hos (Pilihan)**.
 3. Pilih **Sambung dengan Kunci Pengesahan**.
 
 </Steps>
@@ -73,22 +62,11 @@ Gunakan ini untuk tailnet anda sendiri, atau untuk VPN Fleet Manager pada dron y
 Gunakan ini untuk dron yang tiada pelayar di tangan, atau untuk menyediakan banyak dron dengan cara yang sama.
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-Jika dron sudah [dipasangkan dengan Fleet Manager](../fleet-pairing.mdx) dan organisasi anda mempunyai VPN didayakan, pilih **Sambung ke VPN Fleet Manager**. Penyambungan boleh mengambil masa sehingga 30 saat. Status kemudian memaparkan **Disambungkan ke Fleet Manager**.
-
-Belum dipasangkan lagi? Tab memaparkan **Tidak Dipasangkan dengan Fleet Manager** dan memautkan ke **Pergi ke Pemasangan Fleet Manager**.
-
-</TabItem>
 </Tabs>
 
-Pasang Tailscale pada stesen darat, log masuk ke tailnet yang sama, dan gunakan alamat IP Tailscale-nya (`100.x.y.z`) sebagai destinasi pada Stesen Darat.
+Pasang Tailscale pada stesen darat, log masuk ke tailnet yang sama, dan gunakan alamat IP Tailscale-nya (`100.x.y.z`) sebagai destinasi pada **Ground Control Stations**.
 
 Apabila disambungkan, **Matikan Antara Muka** mematikan antara muka Tailscale tanpa log keluar, **Hidupkan Antara Muka** menghidupkannya semula, dan **Log keluar** mengeluarkan peranti daripada tailnet.
-
-:::warning VPN Fleet Manager menggantikan log masuk Tailscale anda sendiri
-VPN Fleet Manager berjalan di atas Tailscale dengan pelayan log masuk Fleet Manager sendiri. Menyambung kepadanya akan melog keluarkan dron dari tailnet anda sendiri. Jika sesi SSH anda berjalan melalui tailnet itu, ia akan terputus. Lakukan ini dari rangkaian tempatan.
-:::
 
 ## ZeroTier {#zerotier}
 
@@ -118,7 +96,7 @@ Gunakan ini jika anda menjalankan rangkaian ZeroTier sendiri, contohnya dalam Ze
 
 </Steps>
 
-Pada [Stesen Darat](../ground-stations/index.mdx), tetapkan **IP atau Hos Destinasi** kepada IP **ZeroTier** stesen darat. Telemetri dan video kini melalui VPN.
+Pada [Ground Control Stations](../ground-stations/index.mdx), tetapkan **Destination IP or Host** kepada IP **ZeroTier** stesen darat. Telemetri dan video kini melalui VPN.
 
 :::tip Beralih antara Wi-Fi dan 4G
 ZeroTier dan Tailscale mengikut rangkaian terbaik yang ada. Anda boleh mula pada Wi-Fi di lapangan dan pautan itu beralih ke modem apabila Wi-Fi hilang jarak, tanpa menukar sebarang alamat.

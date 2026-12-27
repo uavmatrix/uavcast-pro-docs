@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale on WireGuardiin perustuva VPN. Jos tiimisi käyttää sitä jo, se on nopein tapa tavoittaa drone 4G:n yli: drone ja kannettava liittyvät samaan tailnetiin ja puhuvat keskenään `100.x.y.z`-osoitteillaan.
 
-Eikö sinulla ole tailnetia? Lisenssiin kuuluva Fleet Managerin VPN tekee saman ilman Tailscale-tiliä. Katso [Lento näköetäisyyden ulkopuolelle 4G:llä Fleet Managerin VPN:llä](./bvlos-4g.mdx) ja [Dronelaivaston käyttöönotto Fleet Managerilla](./fleet-onboarding.mdx).
+Eikö sinulla ole tailnetia? UAVcast-Pro voi liittyä omaan ZeroTier-verkkoosi sen sijaan. Katso [Tavoita drone 4G:n yli VPN:llä](../uavcast-pro/connectivity/vpn.mdx).
 
 **Tarvitset:** UAVcast-Pro-ohjelmiston dronella, jolla on internetyhteys (Wi-Fi tai modeemi), Tailscale-tilin ja Tailscale-asiakasohjelman kannettavalle.
 
@@ -26,7 +26,7 @@ Eikö sinulla ole tailnetia? Lisenssiin kuuluva Fleet Managerin VPN tekee saman 
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Virtuaalinen yksityisverkko -sivu, jossa Ota VPN käyttöön on Kyllä, Palvelut on Tailscale ja välilehdet Fleet Manager, Web-kirjautuminen ja Todennusavain. VPN-tiedoissa lukee Ei yhdistetty" caption="Virtuaalinen yksityisverkko, kun Palvelut on Tailscale ja drone ei ole vielä kirjautunut (Ei yhdistetty). Kirjautumisen jälkeen VPN-tiedot näyttävät yhteyden tiedot." />
+<Screenshot id="uavcast-pro/private-network" alt="Virtuaalinen yksityisverkko -sivu, jossa Ota VPN käyttöön on Kyllä, Palvelut on Tailscale ja välilehdet Web-kirjautuminen ja Todennusavain. VPN-tiedoissa lukee Ei yhdistetty" caption="Virtuaalinen yksityisverkko, kun Palvelut on Tailscale ja drone ei ole vielä kirjautunut (Ei yhdistetty). Kirjautumisen jälkeen VPN-tiedot näyttävät yhteyden tiedot." />
 
 :::tip Estä avaimen vanheneminen dronelta
 Tailscale-laitteiden avaimet vanhenevat, ja drone, jonka avain on vanhentunut, putoaa tailnetista, kunnes joku kirjaa sen taas sisään. Kenttä **Vanhenee** näyttää, milloin. Poista käytöstä avaimen vanheneminen käyttöön ottamillesi drooneille Tailscalen hallintakonsolissa.
@@ -63,4 +63,3 @@ Avaa QGroundControl tai Mission Planner. Telemetria saapuu UDP-porttiin 14550 ja
 
 - Drone ei vastaa pingiin: [VPN on yhdistetty, mutta drone ei tavoitettavissa](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping toimii, mutta telemetriaa ei tule: [Ei telemetriaa QGroundControlissa tai Mission Plannerissa](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Jos drone parityy myöhemmin Fleet Manageriin ja valitset **Korvaa nykyinen VPN Fleet Managerin verkolla**, se poistuu tailnetistasi ja liittyy organisaation verkkoon.

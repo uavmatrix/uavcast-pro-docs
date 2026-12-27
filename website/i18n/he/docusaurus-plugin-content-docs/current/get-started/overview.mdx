@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager הוא לוח הבקרה בענן שמגיע איתה. �
 ```
 
 - **ברחפן**: UAVcast-Pro מחזיקה בפורט הטורי של בקר הטיסה ומעבירה MAVLink לכל תחנת קרקע שתוסיפו. שרת המצלמה מקודד H.264 ושולח RTP ב-UDP לאותן תחנות. שום דבר לא מאזין לחיבורי טלמטריה נכנסים, אלא אם תוסיפו כזה.
-- **בין הרחפן לקרקע**: ברשת מקומית מספיקה כתובת ה-IP של תחנת הקרקע. ב-4G לרחפן אין כתובת ציבורית, לכן שמים את שני הקצוות ב-VPN. [ה-VPN של Fleet Manager](../uavcast-pro/connectivity/vpn.mdx), הכלול בכל רישיון, עושה זאת בשבילכם. UAVcast-Pro יכולה גם להצטרף לרשת Tailscale או ZeroTier שלכם.
+- **בין הרחפן לקרקע**: ברשת מקומית מספיקה כתובת ה-IP של תחנת הקרקע. ב-4G לרחפן אין כתובת ציבורית, לכן שמים את שני הקצוות ב-[VPN](../uavcast-pro/connectivity/vpn.mdx) — רשת Tailscale או ZeroTier משלכם.
 - **בענן**: כשהרחפן מזווג, הוא שומר חיבור MQTT יוצא עם אימות תעודה ל-Fleet Manager. ראו [זיווג רחפן עם Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## יכולות {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager הוא לוח הבקרה בענן שמגיע איתה. �
 | וידאו | מצלמות CSI ו-USB של Raspberry Pi, שתי מצלמות עם מעבר לפי ערוץ RC או זרם כפול, שמע, צינורות GStreamer מותאמים אישית | [מצלמה ווידאו](../uavcast-pro/camera/index.mdx) |
 | הקלטה | מקליטה על הרחפן את הווידאו והטלמטריה של כל טיסה, עם נגן לסקירת טיסה | [הקלטות](../uavcast-pro/camera/recordings.mdx) |
 | מפת טיסה | מפה חיה, קוקפיט HUD, חימוש וביטול חימוש, RTL והמתנה, מתכנן משימות, בודק MAVLink, ניתוח יומני טיסה | [מפת טיסה](../uavcast-pro/flight-map/index.mdx) |
-| קישוריות | מודמי 4G/LTE עם APN אוטומטי, ה-VPN של Fleet Manager או רשת Tailscale או ZeroTier משלכם, DNS דינמי, עדיפות Wi-Fi מול מודם | [קישוריות](/uavcast-pro/connectivity/) |
+| קישוריות | מודמי 4G/LTE עם APN אוטומטי, VPN של Tailscale או ZeroTier משלכם, DNS דינמי, עדיפות Wi-Fi מול מודם | [קישוריות](/uavcast-pro/connectivity/) |
 | RTK | לקוח NTRIP ששולח תיקוני RTCM3 לבקר הטיסה | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | נתונים מותאמים | חיבור חיישנים וסקריפטים ל-MAVLink והצגתם בגרפים | [מזינים](../uavcast-pro/flight-controller/injectors.mdx), [זרמי נתונים](../uavcast-pro/data-streams.mdx) |
 

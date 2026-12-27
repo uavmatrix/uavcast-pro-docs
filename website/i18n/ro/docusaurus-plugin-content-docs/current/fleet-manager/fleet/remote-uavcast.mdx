@@ -1,18 +1,13 @@
 ---
 title: "Deschiderea interfeței web UAVcast-Pro de la distanță"
 sidebar_label: "Deschidere UAVcast-Pro de la distanță"
-description: "Accesați setările UAVcast-Pro ale unei drone de oriunde, prin Fleet Manager: fie prin proxy-ul integrat, fără VPN, fie direct prin VPN-ul organizației."
+description: "Accesați setările UAVcast-Pro ale unei drone de oriunde, prin Fleet Manager: prin proxy-ul integrat al Fleet Manager, fără VPN și fără redirecționare de porturi."
 sidebar_position: 4
 ---
 
 # Deschiderea UAVcast-Pro de la distanță
 
-Puteți modifica setările UAVcast-Pro ale unei drone (cameră, modem, stații la sol și altele) fără să fiți în aceeași rețea cu drona. Pe [pagina dronei](./uav-details.mdx), cardul **Aplicația UAVcast** are două butoane:
-
-| Buton | Cum se conectează | Pentru ce se folosește |
-|---|---|---|
-| **Deschide prin proxy** | Prin conexiunea criptată a Fleet Manager cu drona. Funcționează pentru orice dronă online, fără VPN. | Modificări de configurare și administrare de bază. |
-| **Deschide prin VPN** | Deschide direct `http://<drone VPN address>`. Apare doar când drona este în VPN-ul organizației, iar computerul trebuie să fie și el în acel VPN. | Orice, inclusiv harta de zbor în timp real și telemetria. |
+Puteți modifica setările UAVcast-Pro ale unei drone (cameră, modem, stații la sol și altele) fără să fiți în aceeași rețea cu drona. Pe [pagina dronei](./uav-details.mdx), cardul **Aplicația UAVcast** are un buton **Open via Proxy**, care ajunge la dronă prin conexiunea criptată a Fleet Manager: funcționează pentru orice dronă online, fără VPN. Folosiți-l pentru modificări de configurare și administrare de bază.
 
 Proxy-ul este pentru proprietari și administratori. Fleet Manager îl refuză observatorilor, cu mesajul **Acces interzis. Doar administratorii pot accesa UAVcast de la distanță.**
 
@@ -39,7 +34,3 @@ Fiecare cerere are 30 de secunde la dispoziție. Pe o legătură lentă, paginil
 :::warning Atenție la setările de rețea prin proxy
 Proxy-ul funcționează prin propria conexiune la internet a dronei. Dacă modificați modemul, prioritatea rețelei sau setările VPN și drona pierde accesul la internet, proxy-ul se pierde odată cu ea și veți avea nevoie de acces local ca să reparați situația.
 :::
-
-## Deschiderea prin VPN {#open-via-vpn}
-
-Conectați computerul la VPN-ul organizației în același mod ca o stație la sol (vezi [Conectarea unei stații la sol](../connect-gcs.mdx)). Apoi, **Deschide prin VPN** deschide direct interfața dronei, cu toate funcțiile în timp real. Este alegerea mai bună pentru orice, în afară de modificarea unei setări simple.

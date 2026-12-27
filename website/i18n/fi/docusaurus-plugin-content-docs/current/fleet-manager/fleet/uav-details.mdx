@@ -19,7 +19,7 @@ Reaaliaikaiset tiedot, jotka siirtyvät selaimeen heti kun ne saapuvat.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Dronen tiedot, Yleiskatsaus-välilehti: UAVcast-sovelluksen kortti ja MAVLink / lentokontrolleri -kortti" caption="Yleiskatsaus-välilehti armatulle VTOL-koneelle AUTO-tilassa: UAVcast-sovelluksen kortti, jossa CPU-lämpö, CPU, Muisti ja Levy, sekä MAVLink / lentokontrolleri -kortti, jossa akku, GPS, korkeus ja suunta." />
 
-**UAVcast-sovellus** kuvaa aputietokonetta: yhteyden tilan (**Yhdistetty**, **Odotetaan tietoja...** tai **Yhdistetään...**), **Isäntänimi**, **Käyttöaika**, **CPU-lämpö**, **CPU**, muistin ja levyn käyttöasteet (**Muisti** ja **Levy**), UAVcast-Pro-palvelut ja niiden tilan sekä dronen verkko-osoitteet (LAN ja VPN). Siinä on myös painikkeet, joilla voi [avata UAVcast-Pron etänä](./remote-uavcast.mdx): **Avaa välityspalvelimella** ja, kun drone on VPN:ssä, **Avaa VPN:llä**.
+**UAVcast-sovellus** kuvaa aputietokonetta: yhteyden tilan (**Yhdistetty**, **Odotetaan tietoja...** tai **Yhdistetään...**), **Isäntänimi**, **Käyttöaika**, **CPU-lämpö**, **CPU**, muistin ja levyn käyttöasteet (**Muisti** ja **Levy**), UAVcast-Pro-palvelut ja niiden tilan sekä dronen verkko-osoitteet (LAN ja VPN). Siinä on myös painikkeet, joilla voi [avata UAVcast-Pron etänä](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / lentokontrolleri** näyttää, mitä lentokontrolleri ilmoittaa: **ARMATTU** tai **DISARMATTU**, liput **FAILSAFE** ja **GCS-failsafe**, **Akku**, **GPS** (satelliitit ja paikannus), **Korkeus** ja **Suunta**.
 
@@ -27,9 +27,9 @@ Reaaliaikaiset tiedot, jotka siirtyvät selaimeen heti kun ne saapuvat.
 Kuuma Raspberry Pi hidastuu, ja video kärsii ensimmäisenä. Jos **CPU-lämpö** nousee lennon aikana, katso [Alijännite ja kuristus](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Yhdistetyt maa-asemat {#connected-ground-stations}
+### Open in MavCraft {#connected-ground-stations}
 
-Korttien alla **Yhdistetyt maa-asemat** luettelee maa-asemat, jotka vastaanottavat dronen striimit. Mukana ovat kytkimet **Video** ja **Telemetria** sekä painikkeet **Tauko** / **Jatka**. **Lisää GCS** (omistajat ja ylläpitäjät) kytkee dronelle toisen maa-aseman. Se luo saman striimikytkennän kuin **Verkko → Striimikytkennät**, käyttäen kyseisen maa-aseman seuraavia vapaita portteja, ja lähettää uuden kohteen dronelle. Katso [Striimikytkennät](../network/stream-bindings.mdx).
+Korttien alla **Open in MavCraft** -kortti näyttää dronen **Connect ID:n** suoraa yhteyttä varten. Kopioi se, jotta voit lentää dronea [MavCraftilla](../../mavcraft/index.mdx) ilman VPN:ää. QGroundControlille tai Mission Plannerille katso [Yhdistä maa-asema](../connect-gcs.mdx).
 
 ## Pääte {#terminal}
 

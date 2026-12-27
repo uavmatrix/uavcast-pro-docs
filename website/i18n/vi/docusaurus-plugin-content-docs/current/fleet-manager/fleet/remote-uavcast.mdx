@@ -1,18 +1,13 @@
 ---
 title: "Mở giao diện web UAVcast-Pro của drone từ xa"
 sidebar_label: "Mở UAVcast-Pro từ xa"
-description: "Truy cập cài đặt UAVcast-Pro của drone từ bất kỳ đâu qua Fleet Manager, bằng proxy có sẵn không cần VPN hoặc trực tiếp qua VPN của tổ chức."
+description: "Truy cập cài đặt UAVcast-Pro của drone từ bất kỳ đâu qua proxy có sẵn của Fleet Manager, không cần VPN và không cần chuyển tiếp cổng."
 sidebar_position: 4
 ---
 
 # Mở UAVcast-Pro từ xa
 
-Bạn có thể thay đổi cài đặt UAVcast-Pro của drone (camera, modem, trạm mặt đất và các mục khác) mà không cần ở cùng mạng với drone. Trên [trang UAV](./uav-details.mdx), thẻ **Ứng dụng UAVcast** có hai nút:
-
-| Nút | Cách kết nối | Dùng cho |
-|---|---|---|
-| **Mở qua Proxy** | Qua kết nối mã hóa của Fleet Manager tới drone. Hoạt động với mọi drone trực tuyến, không cần VPN. | Thay đổi cấu hình và quản lý cơ bản. |
-| **Mở qua VPN** | Mở trực tiếp `http://<drone VPN address>`. Chỉ hiện khi drone nằm trong VPN của tổ chức bạn, và máy tính của bạn cũng phải kết nối VPN đó. | Mọi việc, kể cả bản đồ bay và telemetry trực tiếp. |
+Bạn có thể thay đổi cài đặt UAVcast-Pro của drone (camera, modem, trạm mặt đất và các mục khác) mà không cần ở cùng mạng với drone. Trên [trang UAV](./uav-details.mdx), thẻ **Ứng dụng UAVcast** có nút **Open via Proxy**, nút này kết nối tới drone qua kết nối mã hóa của Fleet Manager: hoạt động với mọi drone trực tuyến, không cần VPN. Dùng cho thay đổi cấu hình và quản lý cơ bản.
 
 Proxy chỉ dành cho Owner và Admin. Fleet Manager từ chối Viewer và hiển thị **Không có quyền truy cập. Chỉ quản trị viên mới có thể truy cập UAVcast từ xa.**
 
@@ -39,7 +34,3 @@ Mỗi yêu cầu có 30 giây để hoàn tất. Với đường truyền chậm
 :::warning Cẩn thận khi đổi cài đặt mạng qua proxy
 Proxy chạy qua kết nối internet riêng của drone. Nếu bạn đổi cài đặt modem, ưu tiên mạng hoặc VPN và drone mất internet, proxy cũng sẽ mất theo, và bạn sẽ cần truy cập trực tiếp tại chỗ để khắc phục.
 :::
-
-## Mở qua VPN {#open-via-vpn}
-
-Kết nối máy tính của bạn vào VPN của tổ chức giống như khi kết nối một trạm mặt đất (xem [Kết nối trạm mặt đất](../connect-gcs.mdx)). Sau đó **Mở qua VPN** sẽ mở giao diện của drone trực tiếp, với đầy đủ các tính năng trực tiếp. Đây là lựa chọn tốt hơn cho mọi việc ngoài thay đổi một cài đặt.

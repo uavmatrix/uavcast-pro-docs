@@ -34,7 +34,7 @@ Sa kabila ng label na **Destination IP o Host**, IPv4 address lang ang tinatangg
 | Nasaan ang ground station | Gamitin |
 |---|---|
 | Parehong Wi-Fi o Ethernet network ng drone | LAN address ng ground station, halimbawa `192.168.1.20`. |
-| Saan man, sa 4G/LTE | **VPN** address ng ground station (ZeroTier, Tailscale o Fleet Manager). Tingnan ang [VPN](../connectivity/vpn.mdx). |
+| Saan man, sa 4G/LTE | **VPN** address ng ground station (sarili mong ZeroTier o Tailscale network). Tingnan ang [VPN](../connectivity/vpn.mdx). |
 | Maraming computer | Isang destination bawat computer. |
 
 ## Mga setting ng destination {#destination-settings}
@@ -86,9 +86,9 @@ Magdagdag ng isang destination bawat computer. Kung dalawang ground station ang 
 
 Gamitin ang **Read Only** para sa mga observer, payload operator o pangalawang screen: nakikita nila ang lahat pero hindi nila maaaring i-command ang sasakyan.
 
-## Mga destination mula sa Fleet Manager {#destinations-from-fleet-manager}
+## Aprubahan ang direct link mula sa Fleet Manager {#approve-a-direct-link-from-fleet-manager}
 
-Kapag naka-pair ang drone sa Fleet Manager at gumawa ka ng stream binding doon, idinadagdag ng Fleet Manager ang destination para sa iyo. Ipinapakita ng mga card na ito ang cloud icon (*Pinamamahalaan ng Fleet Manager*). Baguhin ang mga ito sa Fleet Manager sa halip na dito. Tingnan ang [Pag-pair sa Fleet Manager](../fleet-pairing.mdx).
+Kapag naka-pair ang drone sa Fleet Manager, puwedeng kumonekta sa drone ang isang MavCraft ground station sa pamamagitan ng direct link ng drone. Lalabas dito sa page na ito ang kahilingang naghihintay sa ilalim ng **Direct link**: piliin ang **Allow** at kumpirmahin ang 6-digit na code para aprubahan ito. Tingnan ang [Ikonekta ang ground station sa Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## Tiyaking may dumadaloy na data {#check-that-data-is-flowing}
 

@@ -20,9 +20,8 @@ Gördüklerinizden başlayın. Her satır, ya aşağıdaki ya da ortak [sorun gi
 | Drone **OFFLINE** | İnternet yok, 8883 portu engelli veya UAVcast-Pro çalışmıyor | [Fleet Manager'da drone çevrimdışı](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Re-pair required** | Eski bağlantı sertifikası | [Drone'u yeniden eşleştirme](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | Haritada **NO MAVLINK** | UAVcast-Pro, uçuş kontrolcüsünden veri almıyor | [MAVLink heartbeat yok](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Bağlama başarısız: **Failed to send configuration to drone - it may be offline** | Drone çevrimdışı veya 15 saniye içinde onaylamadı | [Bağlama kaydedilemiyor](#binding-wont-save) |
-| Bağlama var, yer kontrol istasyonunda telemetri veya video yok | Güvenlik duvarı, yanlış port veya akış kapalı | [Yer kontrol istasyonunda akış yok](#no-stream-at-the-ground-station) |
-| Yer kontrol istasyonu VPN'e katıldı ancak drone'a ulaşamıyor | Cihaz türü, drone VPN'de değil veya UDP engelli | [VPN bağlı ancak drone'a ulaşılamıyor](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Yer kontrol istasyonunda telemetri veya video yok | Güvenlik duvarı, yanlış port veya akış kapalı | [Yer kontrol istasyonunda akış yok](#no-stream-at-the-ground-station) |
+| Yer kontrol istasyonu VPN'de ancak drone'a ulaşamıyor | Drone VPN'de değil, adres yanlış veya UDP engelli | [VPN bağlı ancak drone'a ulaşılamıyor](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Komutlar çalışmıyor, **UAVcast Upgrade Required** | Drone çevrimdışı, Viewer rolü veya eski UAVcast-Pro | [Komutlar başarısız oluyor](#commands-fail) |
 | UAVcast-Pro'yu uzaktan açarken **Request timed out. UAVcast may be unreachable.** | Proxy üzerinden yavaş bağlantı | [Proxy yavaş veya eksik](#proxy-is-slow-or-incomplete) |
 | Davet e-postası hiç gelmedi | Spam filtresi veya yanlış adres | [Davet alınmadı](#invitation-not-received) |
@@ -46,18 +45,14 @@ Gördüklerinizden başlayın. Her satır, ya aşağıdaki ya da ortak [sorun gi
 
 Drone'un sertifikasını almak için kodun süresi dolduktan sonra 15 dakikası vardır. Bu süreden sonra yeniden eşleştirin.
 
-## Bağlama kaydedilemiyor {/* #binding-wont-save */}
-
-Fleet Manager, bir bağlamayı yalnızca drone onayladıktan sonra kaydeder. Drone'un **ONLINE** gösterdiğini kontrol edin, ardından yeniden deneyin. Drone çevrimiçi olmasına rağmen bağlamalar hâlâ başarısız oluyorsa drone VPN'de olmayabilir: **Network → Connected Devices** altında türü **UAV** olan cihazı kontrol edin veya **Push to Drone** kullanın.
-
 ## Yer kontrol istasyonunda akış yok {/* #no-stream-at-the-ground-station */}
 
 <Steps>
 
-1. **Network → Stream Bindings** sayfasında **Video** ve **Telemetry** anahtarlarının açık olduğunu kontrol edin ve **Ports** değerlerini not alın.
-2. Yer kontrol istasyonu yazılımının tam olarak bu portları dinlediğini kontrol edin. Bir dizüstü bilgisayarda yalnızca ilk drone 5600 / 14550 portlarını kullanır; diğer her drone'un kendi portları vardır.
+1. Drone'da UAVcast-Pro içinde **Ground Control Stations** sayfasını açın ve yer kontrol istasyonunun hedefinde **Video** ve **Telemetry** anahtarlarının açık olduğunu kontrol edin; portlarını not alın.
+2. Yer kontrol istasyonu yazılımının tam olarak bu portları dinlediğini kontrol edin. Varsayılan değerler video için 5600, telemetri için 14550'dir; aynı dizüstü bilgisayardaki ikinci bir drone kendi portlarına ihtiyaç duyar.
 3. Dizüstü bilgisayarın güvenlik duvarında bu portlar için gelen UDP trafiğine izin verin. Windows'ta QGroundControl veya Mission Planner'a **Private** ve **Public** ağlarda izin verin.
-4. Dizüstü bilgisayarda `tailscale status` komutunu çalıştırın ve drone'un listelendiğini kontrol edin.
+4. Kendi VPN'iniz üzerinden bağlanıyorsanız, dizüstü bilgisayarda `tailscale status` komutunu çalıştırın (veya ZeroTier'ı kontrol edin) ve drone'un listelendiğini doğrulayın.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Daha fazla ayrıntı: [Yer kontrol istasyonunda telemetri yok](../troubleshootin
 
 ## Proxy yavaş veya eksik {/* #proxy-is-slow-or-incomplete */}
 
-**Open via Proxy**, her sayfa isteğini drone'un bağlantısı üzerinden iletir; istek başına 30 saniye tanınır ve canlı (WebSocket) özellikleri taşımaz. Zayıf bir hücresel bağlantıda sayfanın yüklenmesini bekleyin veya VPN'e katılıp **Open via VPN** seçeneğini kullanın. Bkz. [UAVcast-Pro'yu uzaktan açma](./fleet/remote-uavcast.mdx).
+**Open via Proxy**, her sayfa isteğini drone'un bağlantısı üzerinden iletir; istek başına 30 saniye tanınır ve canlı (WebSocket) özellikleri taşımaz. Zayıf bir hücresel bağlantıda sayfanın yüklenmesini bekleyin. Bkz. [UAVcast-Pro'yu uzaktan açma](./fleet/remote-uavcast.mdx).
 
 ## Davet alınmadı {/* #invitation-not-received */}
 

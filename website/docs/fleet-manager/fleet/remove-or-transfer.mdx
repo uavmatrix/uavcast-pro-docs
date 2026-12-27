@@ -11,7 +11,7 @@ A drone belongs to one organization at a time. This page covers the three things
 
 ## Re-pair a drone
 
-Re-pairing renews the drone's connection certificate. The drone keeps its record in Fleet Manager: name, telemetry history, saved flights and stream bindings stay as they are.
+Re-pairing renews the drone's connection certificate. The drone keeps its record in Fleet Manager: name, telemetry history and saved flights stay as they are.
 
 You need it when:
 
@@ -41,7 +41,7 @@ Use this when a drone is retired, sold or moving to another organization. Owners
 
 </Steps>
 
-If the drone is online, Fleet Manager first tells UAVcast-Pro to unpair and waits up to 5 seconds for an answer. UAVcast-Pro then shows **Connect to Fleet Manager** again and leaves the organization's VPN.
+If the drone is online, Fleet Manager first tells UAVcast-Pro to unpair and waits up to 5 seconds for an answer. UAVcast-Pro then shows **Connect to Fleet Manager** again.
 
 If the drone is offline or doesn't answer, **UAVcast Not Responding** asks whether to continue. **Delete Anyway** removes it from Fleet Manager only. Then, next time you can reach the drone, select **Disconnect from Fleet** in UAVcast-Pro yourself. Until then it still thinks it is paired.
 
@@ -53,8 +53,7 @@ If the drone is offline or doesn't answer, **UAVcast Not Responding** asks wheth
 |---|---|
 | The drone record and its name | Entries in **Recent Activity** |
 | All stored telemetry and flight history, including saved flights | Saved missions (they belong to the organization) |
-| Command history and stream bindings | The UAVcast-Pro license, which stays activated on the drone |
-| The drone's VPN device | |
+| Command history | The UAVcast-Pro license, which stays activated on the drone |
 
 :::warning This can't be undone
 There is no export of flight history before you remove a drone. If you need the data, replay or record what you need from [Flight history](../map/flight-history.mdx) first.
@@ -84,6 +83,6 @@ Fleet Manager identifies a drone by a device ID that UAVcast-Pro computes from t
 
 1. Remove the old drone in Fleet Manager (or keep it until you no longer need its history).
 2. Install UAVcast-Pro on the new computer and activate the license. See [Activate your license](../../get-started/license-activation.mdx).
-3. Pair it as a new drone and recreate its stream bindings.
+3. Pair it as a new drone.
 
 </Steps>

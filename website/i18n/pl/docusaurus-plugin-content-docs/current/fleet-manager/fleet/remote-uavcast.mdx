@@ -1,18 +1,13 @@
 ---
 title: Otwórz interfejs webowy UAVcast-Pro drona zdalnie
 sidebar_label: Otwórz UAVcast-Pro zdalnie
-description: Dotrzyj do ustawień UAVcast-Pro drona skądkolwiek przez Fleet Manager, za pomocą wbudowanego proxy bez VPN lub bezpośrednio przez VPN organizacji.
+description: Dotrzyj do ustawień UAVcast-Pro drona skądkolwiek przez wbudowane proxy Fleet Manager, bez VPN i bez przekierowania portów.
 sidebar_position: 4
 ---
 
 # Otwórz UAVcast-Pro zdalnie {/* #open-uavcast-pro-remotely */}
 
-Możesz zmieniać ustawienia UAVcast-Pro drona (kamera, modem, stacje naziemne itd.) bez bycia w tej samej sieci co dron. Na [stronie UAV](./uav-details.mdx) karta **UAVcast Application** ma dwa przyciski:
-
-| Przycisk | Sposób połączenia | Do czego służy |
-|---|---|---|
-| **Open via Proxy** | Przez szyfrowane połączenie Fleet Manager z dronem. Działa dla każdego drona online, bez VPN. | Zmiany konfiguracji i podstawowe zarządzanie. |
-| **Open via VPN** | Otwiera bezpośrednio `http://<adres VPN drona>`. Widoczny tylko wtedy, gdy dron jest w VPN twojej organizacji, a twój komputer też musi być w tym VPN. | Wszystko, w tym mapa lotu na żywo i telemetria. |
+Możesz zmieniać ustawienia UAVcast-Pro drona (kamera, modem, stacje naziemne itd.) bez bycia w tej samej sieci co dron. Na [stronie UAV](./uav-details.mdx) karta **UAVcast Application** ma przycisk **Open via Proxy**, który łączy się z dronem przez szyfrowane połączenie Fleet Manager — z dowolnym dronem online, bez VPN. Używaj go do zmian konfiguracji i podstawowego zarządzania.
 
 Proxy jest dla Owner i Admin. Fleet Manager odmawia go Viewerom komunikatem **Access denied. Only administrators can access UAVcast remotely.**
 
@@ -39,7 +34,3 @@ Każde żądanie ma 30 sekund na zakończenie. Przy wolnym łączu duże strony 
 :::warning Ostrożnie z ustawieniami sieci przez proxy
 Proxy działa przez własne łącze internetowe drona. Jeśli zmienisz ustawienia modemu, priorytetu sieci lub VPN i dron straci internet, proxy też przestanie działać, a naprawa będzie wymagała dostępu lokalnego.
 :::
-
-## Otwórz przez VPN {/* #open-via-vpn */}
-
-Dołącz swój komputer do VPN organizacji tak samo jak stację naziemną (zobacz [Podłącz stację naziemną](../connect-gcs.mdx)). Wtedy **Open via VPN** otwiera interfejs drona bezpośrednio, ze wszystkimi funkcjami na żywo. To lepszy wybór do wszystkiego poza zmianą pojedynczego ustawienia.

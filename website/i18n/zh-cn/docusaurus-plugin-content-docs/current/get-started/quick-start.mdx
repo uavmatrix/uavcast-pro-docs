@@ -111,20 +111,19 @@ udpsrc port=5600 caps="application/x-rtp, media=video, clock-rate=90000, encodin
 
 ## 6. 通过 4G/LTE 飞行 {/* #6-fly-over-4glte */}
 
-通过蜂窝网络连接时，无人机没有笔记本电脑可以访问的地址，因此两者都需要加入同一个 VPN。Fleet Manager VPN 包含在许可证中。
+通过蜂窝网络连接时，无人机没有笔记本电脑可以访问的地址，因此无人机和笔记本电脑需要加入同一个 VPN：即您自己的 Tailscale 或 ZeroTier 网络。
 
 <Steps>
 
 1. 插入调制解调器。在**调制解调器**页面中，将**调制解调器类型**设为 **HiLink** 或 **传统（PPP）**。将**接入点名称**（APN）留空：UAVcast-Pro 会自动查找 APN。参见[蜂窝调制解调器](../uavcast-pro/connectivity/cellular-modem.mdx)。
-2. 登录 [Fleet Manager](https://fleet-manager.uavmatrix.com)，打开 **Network**，如尚未启用，请选择 **Enable VPN Network**。
-3. 配对无人机：在 UAVcast-Pro 中进入**管理 → Fleet Management → Connect to Fleet Manager**，然后在 Fleet Manager 的 **Fleet → Connect a drone** 中输入配对码。保持勾选 **Enable VPN for this UAV**。
-4. 将笔记本电脑接入 VPN：安装 Tailscale，并运行 Fleet Manager **Network** 页面中的 **GCS Connection Command**，然后将笔记本电脑标记为 **Ground Control Station (GCS)**。
-5. 在 **Network → Stream Bindings** 中，添加一条从无人机到笔记本电脑的流绑定。Fleet Manager 会将目标地址发送给无人机，**Ports** 列会显示需要监听的端口。
-6. 在**网络**页面中选择**调制解调器优先（户外模式）**，使 Wi-Fi 断开时流量通过调制解调器传输。
+2. 在 UAVcast-Pro 中打开 **VPN**，并将无人机登录到您自己的 Tailscale 或 ZeroTier 网络。参见 [VPN](../uavcast-pro/connectivity/vpn.mdx)。
+3. 将笔记本电脑加入同一个 VPN，并记下其 VPN 地址。
+4. 在 **Ground Control Stations** 中添加一个目的地，填入笔记本电脑的 VPN 地址以及遥测和视频端口。
+5. 在**网络**页面中选择**调制解调器优先（户外模式）**，使 Wi-Fi 断开时流量通过调制解调器传输。
 
 </Steps>
 
-完整教程：[通过 4G 进行超视距飞行](../guides/bvlos-4g.mdx)。如果您已经运行了自己的 Tailscale 或 ZeroTier 网络，也可以改为将无人机和笔记本电脑加入该网络，并使用笔记本电脑的 VPN IP 作为目标地址：参见 [VPN](../uavcast-pro/connectivity/vpn.mdx)。
+完整教程：[通过 4G 进行超视距飞行](../guides/bvlos-4g.mdx)。
 
 :::danger 通过 LTE 飞行前请设置地面站故障保护
 蜂窝链路可能会断开。请确保飞控已配置地面站故障保护（ArduPilot 上为 `FS_GCS_ENABLE`，PX4 上为 `NAV_DLL_ACT`）。顶部栏会显示**地面站故障保护已启用**或**地面站故障保护已禁用**。

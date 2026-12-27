@@ -1,7 +1,7 @@
 ---
 title: Fleet Manager rolleri ve izinleri (Owner, Admin, Viewer)
 sidebar_label: Roller ve izinler
-description: "Fleet Manager'ın Owner, Admin ve Viewer rolleri için tam izin matrisi: eşleştirme, uçuş komutları, terminal, görevler, VPN ve ekip."
+description: "Fleet Manager'ın Owner, Admin ve Viewer rolleri için tam izin matrisi: eşleştirme, uçuş komutları, terminal, görevler ve ekip."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager'da organizasyon bazında ayarlanan üç rol vardır. Bir kişi bir
 | Rol | Kısaca |
 |---|---|
 | **Owner** | Admin'in yapabildiği her şey, ayrıca organizasyonu silme ve sahipliği devretme. Her organizasyonda tam olarak bir tane bulunur: organizasyonu oluşturan kişi veya sahipliği devredilen kişi. |
-| **Admin** | Filoyu yönetir: drone'ları eşleştirir ve kaldırır, komut gönderir, terminali açar, görevleri planlar ve yükler, VPN'i ve akış bağlamalarını yönetir ve ekibi yönetir. |
-| **Viewer** | Salt okunur. Dashboard, filo, canlı harita, uçuş geçmişi, görevler, ağ ve ekibi görür, ancak hiçbir şeyi değiştiremez veya komut veremez. |
+| **Admin** | Filoyu yönetir: drone'ları eşleştirir ve kaldırır, komut gönderir, terminali açar, görevleri planlar ve yükler ve ekibi yönetir. |
+| **Viewer** | Salt okunur. Dashboard, filo, canlı harita, uçuş geçmişi, görevler, yer kontrol istasyonlarını ve ekibi görür, ancak hiçbir şeyi değiştiremez veya komut veremez. |
 
 Yeni üyeler Admin veya Viewer olarak davet edilir. Owner rolü yalnızca [Transfer Ownership](./index.mdx#transfer-ownership) yoluyla el değiştirir.
 
@@ -42,13 +42,6 @@ Bu matris, Fleet Manager'ın sunucuda uyguladığı izin kurallarından oluşur;
 | Kaydedilmiş görevleri görüntüleme | ✓ | ✓ | ✓ |
 | Görev oluşturma, düzenleme ve silme | ✓ | ✓ | – |
 | **Upload to Drone** | ✓ | ✓ | – |
-| **Ağ ve VPN** | | | |
-| Network sayfasını, cihazları ve akış bağlamalarını görme | ✓ | ✓ | ✓ |
-| VPN auth key ve **GCS Connection Command** görme | ✓ | ✓ | – |
-| VPN'i etkinleştirme, auth key üretme, **Push to Drone** | ✓ | ✓ | – |
-| VPN cihazlarını yeniden adlandırma, türünü değiştirme veya kaldırma | ✓ | ✓ | – |
-| Akış bağlamaları ekleme, duraklatma veya kaldırma | ✓ | ✓ | – |
-| VPN ağını silme | ✓ | ✓ | – |
 | **Ekip** | | | |
 | Üyeleri ve rolleri görme | ✓ | ✓ | ✓ |
 | Üye davet etme (Admin veya Viewer olarak) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Bir Admin, yeni Admin'leri davet edebilir, başka bir Admin'i Viewer'a düşüre
 :::
 
 :::info Viewer'lar neleri görür
-Viewer'lar aynı sayfaları, kontrolleri olmadan görür. UAV kontrol paneli bir Viewer'a canlı durumu ve günlükleri gösterir; ancak uçuş modu, görev veya arm düğmeleri ve Terminal sekmesi gösterilmez. **Network** sayfasında Viewer'lar VPN auth key'i görmez: *Only Owners and Admins can see the VPN auth key.* Fleet Manager ayrıca her komutu sunucuda denetler; bu nedenle bir Viewer başka bir yolla da komut gönderemez.
+Viewer'lar aynı sayfaları, kontrolleri olmadan görür. UAV kontrol paneli bir Viewer'a canlı durumu ve günlükleri gösterir; ancak uçuş modu, görev veya arm düğmeleri ve Terminal sekmesi gösterilmez. Fleet Manager ayrıca her komutu sunucuda denetler; bu nedenle bir Viewer başka bir yolla da komut gönderemez.
 :::
 
 ## Ticari bir filo için rol seçimi {/* #choosing-roles-for-a-business-fleet */}

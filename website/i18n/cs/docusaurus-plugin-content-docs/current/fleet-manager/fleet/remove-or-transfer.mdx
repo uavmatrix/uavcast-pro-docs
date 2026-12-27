@@ -11,7 +11,7 @@ Dron patří vždy jedné organizaci. Tato stránka popisuje tři věci, které 
 
 ## Opětovné spárování dronu {#re-pair-a-drone}
 
-Opětovné spárování obnoví certifikát připojení dronu. Dron si ve Fleet Manageru ponechá svůj záznam: jméno, historii telemetrie, uložené lety a přiřazení streamů zůstanou beze změny.
+Opětovné spárování obnoví certifikát připojení dronu. Dron si ve Fleet Manageru ponechá svůj záznam: jméno, historii telemetrie a uložené lety zůstanou beze změny.
 
 Potřebujete ho, když:
 
@@ -41,7 +41,7 @@ Použijte, když dron vyřazujete, prodáváte nebo přesouváte do jiné organi
 
 </Steps>
 
-Pokud je dron online, Fleet Manager nejprve řekne UAVcast-Pro, aby zrušil párování, a až 5 sekund čeká na odpověď. UAVcast-Pro potom znovu zobrazí **Připojit k Fleet Manager** a opustí VPN organizace.
+Pokud je dron online, Fleet Manager nejprve řekne UAVcast-Pro, aby zrušil párování, a až 5 sekund čeká na odpověď. UAVcast-Pro potom znovu zobrazí **Připojit k Fleet Manager**.
 
 Pokud je dron offline nebo neodpovídá, nabídne **UAVcast neodpovídá**, zda pokračovat. **Přesto smazat** ho odebere jen z Fleet Manageru. Až se k dronu příště dostanete, vyberte v UAVcast-Pro sami **Odpojit od Fleet**. Dokud to neuděláte, dron si bude myslet, že je spárovaný.
 
@@ -53,8 +53,7 @@ Pokud je dron offline nebo neodpovídá, nabídne **UAVcast neodpovídá**, zda 
 |---|---|
 | Záznam dronu a jeho název | Záznamy v **Nedávná aktivita** |
 | Veškerá uložená telemetrie a historie letů, včetně uložených letů | Uložené mise (patří organizaci) |
-| Historie příkazů a přiřazení streamů | Licence UAVcast-Pro, která na dronu zůstane aktivovaná |
-| VPN zařízení dronu | |
+| Historie příkazů | Licence UAVcast-Pro, která na dronu zůstane aktivovaná |
 
 :::warning Tuto akci nelze vrátit zpět
 Před odebráním dronu neexistuje žádný export jeho historie letů. Pokud ji potřebujete, nejprve ji přehrajte nebo si uložte data, která chcete mít, z [Historie letů](../map/flight-history.mdx).
@@ -84,6 +83,6 @@ Fleet Manager pozná dron podle ID zařízení, které UAVcast-Pro vypočítá z
 
 1. Starý dron ve Fleet Manageru odeberte, nebo ho ponechte, dokud už nepotřebujete jeho historii.
 2. Nainstalujte UAVcast-Pro na nový počítač a aktivujte licenci. Viz [Aktivace licence](../../get-started/license-activation.mdx).
-3. Spárujte ho jako nový dron a znovu vytvořte jeho přiřazení streamů.
+3. Spárujte ho jako nový dron.
 
 </Steps>

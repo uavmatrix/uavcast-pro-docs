@@ -77,7 +77,7 @@ Baris yang berakhir dengan `succeeded!` berarti port terbuka. Hasil lain menunju
 
 ## Kirim video dan telemetri ke stasiun darat {#send-video-and-telemetry-to-a-ground-station}
 
-Pemasangan tidak memulai stream apa pun. Untuk terbang dari QGroundControl atau Mission Planner, [hubungkan stasiun darat](./connect-gcs.mdx) ke VPN dan tambahkan [binding stream](./network/stream-bindings.mdx). Fleet Manager memberi setiap binding blok port sendiri (video, ruang untuk kamera kedua dan audio, serta telemetri), sehingga beberapa drone bisa mengirim stream ke satu stasiun darat sekaligus. Drone pertama memakai default, 5600 dan 14550. Baca port drone lainnya dari kolom **Port** pada binding.
+Pemasangan tidak memulai stream apa pun, dan Fleet Manager sudah menampilkan drone di peta langsung dengan telemetri tanpa pengaturan tambahan. Untuk menerbangkannya dari perangkat lunak kontrol darat terpisah di komputer Anda, lihat [Hubungkan stasiun darat](./connect-gcs.mdx): MavCraft terhubung lewat tautan langsung drone, dan QGroundControl atau Mission Planner lewat VPN milik drone itu sendiri.
 
 ## Jika pemasangan gagal {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Penyebab dan pemeriksaan lainnya: [Kode pemasangan tidak valid atau kedaluwarsa]
 
 ## Memasangkan ulang drone yang sama {#pairing-the-same-drone-again}
 
-Memasangkan ulang drone ke organisasi yang **sama** menjaga namanya, riwayat telemetrinya, dan binding stream-nya, dan hanya memperbarui sertifikatnya. Anda memerlukannya setelah memilih **Putuskan dari Fleet** di UAVcast-Pro, atau saat Fleet Manager menampilkan **Perlu pasang ulang**. Lihat [Pasang ulang drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Memasangkan ulang drone ke organisasi yang **sama** menjaga namanya dan riwayat telemetrinya, dan hanya memperbarui sertifikatnya. Anda memerlukannya setelah memilih **Putuskan dari Fleet** di UAVcast-Pro, atau saat Fleet Manager menampilkan **Perlu pasang ulang**. Lihat [Pasang ulang drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

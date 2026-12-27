@@ -1,7 +1,7 @@
 ---
 title: "Role a oprávnění ve Fleet Manageru (Vlastník, Správce, Pozorovatel)"
 sidebar_label: "Role a oprávnění"
-description: "Přesná matice oprávnění rolí Vlastník, Správce a Pozorovatel ve Fleet Manageru: párování, letové příkazy, terminál, mise, VPN a tým."
+description: "Přesná matice oprávnění rolí Vlastník, Správce a Pozorovatel ve Fleet Manageru: párování, letové příkazy, terminál, mise a tým."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager má tři role, nastavené pro každou organizaci. Člověk může 
 | Role | Stručně |
 |---|---|
 | **Vlastník** | Vše, co smí správce, plus smazání organizace a převod vlastnictví. Přesně jeden na organizaci: osoba, která ji založila, nebo ten, komu bylo vlastnictví převedeno. |
-| **Správce** | Řídí flotilu: páruje a odebírá drony, posílá příkazy, otevírá terminál, plánuje a nahrává mise, spravuje VPN a přiřazení streamů a řídí tým. |
-| **Pozorovatel** | Jen čtení. Vidí přehled, flotilu, živou mapu, historii letů, mise, síť a tým, ale nic nemění a nezadává příkazy. |
+| **Správce** | Řídí flotilu: páruje a odebírá drony, posílá příkazy, otevírá terminál, plánuje a nahrává mise a řídí tým. |
+| **Pozorovatel** | Jen čtení. Vidí přehled, flotilu, živou mapu, historii letů, mise, pozemní stanice a tým, ale nic nemění a nezadává příkazy. |
 
 Nové členy se zvou jako správci nebo pozorovatelé. Roli vlastníka lze předat jen funkcí [Převést vlastnictví](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ Matice vychází z pravidel oprávnění, která Fleet Manager vynucuje na serve
 | Zobrazení uložených misí | ✓ | ✓ | ✓ |
 | Vytváření, úprava a mazání misí | ✓ | ✓ | – |
 | **Nahrát do dronu** | ✓ | ✓ | – |
-| **Síť a VPN** | | | |
-| Zobrazení stránky Síť, zařízení a přiřazení streamů | ✓ | ✓ | ✓ |
-| Zobrazení ověřovacího klíče VPN a **Příkaz pro připojení GCS** | ✓ | ✓ | – |
-| Zapnutí VPN, generování ověřovacích klíčů, **Odeslat do dronu** | ✓ | ✓ | – |
-| Přejmenování, změna typu nebo odebrání zařízení VPN | ✓ | ✓ | – |
-| Přidání, pozastavení nebo odebrání přiřazení streamů | ✓ | ✓ | – |
-| Smazání sítě VPN | ✓ | ✓ | – |
 | **Tým** | | | |
 | Zobrazení členů a rolí | ✓ | ✓ | ✓ |
 | Pozvání členů (jako správce nebo pozorovatel) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Správce může pozvat nové správce, degradovat jiného správce na pozorovate
 :::
 
 :::info Co vidí pozorovatelé
-Pozorovatelé vidí stejné stránky bez ovládacích prvků. Ovládací panel dronu ukazuje pozorovateli živý stav a logy, ale žádná tlačítka pro letový režim, misi nebo armování a žádnou záložku Terminál. Na stránce **Síť** pozorovatelé nevidí ověřovací klíč VPN: *Ověřovací klíč VPN vidí pouze vlastníci a správci.* Fleet Manager navíc kontroluje každý příkaz na serveru, takže pozorovatel žádný příkaz nepošle ani jinou cestou.
+Pozorovatelé vidí stejné stránky bez ovládacích prvků. Ovládací panel dronu ukazuje pozorovateli živý stav a logy, ale žádná tlačítka pro letový režim, misi nebo armování a žádnou záložku Terminál. Fleet Manager navíc kontroluje každý příkaz na serveru, takže pozorovatel žádný příkaz nepošle ani jinou cestou.
 :::
 
 ## Výběr rolí pro firemní flotilu {#choosing-roles-for-a-business-fleet}

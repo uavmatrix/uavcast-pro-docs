@@ -11,7 +11,7 @@ O dronă aparține unei singure organizații la un moment dat. Această pagină 
 
 ## Reasocierea unei drone {#re-pair-a-drone}
 
-Reasocierea reînnoiește certificatul de conexiune al dronei. Drona își păstrează înregistrarea din Fleet Manager: numele, istoricul de telemetrie, zborurile salvate și atribuirile de fluxuri rămân neschimbate.
+Reasocierea reînnoiește certificatul de conexiune al dronei. Drona își păstrează înregistrarea din Fleet Manager: numele, istoricul de telemetrie și zborurile salvate rămân neschimbate.
 
 Aveți nevoie de ea atunci când:
 
@@ -41,7 +41,7 @@ Folosiți această procedură când o dronă este scoasă din uz, vândută sau 
 
 </Steps>
 
-Dacă drona este online, Fleet Manager îi cere mai întâi UAVcast-Pro să se dezasocieze și așteaptă până la 5 secunde un răspuns. Apoi UAVcast-Pro afișează din nou **Conectează-te la Fleet Manager** și părăsește VPN-ul organizației.
+Dacă drona este online, Fleet Manager îi cere mai întâi UAVcast-Pro să se dezasocieze și așteaptă până la 5 secunde un răspuns. Apoi UAVcast-Pro afișează din nou **Conectează-te la Fleet Manager**.
 
 Dacă drona este offline sau nu răspunde, **UAVcast nu răspunde** întreabă dacă doriți să continuați. **Șterge oricum** elimină drona doar din Fleet Manager. Apoi, data viitoare când puteți ajunge la dronă, selectați **Deconectează-te de la Fleet** în UAVcast-Pro. Până atunci, drona tot se consideră asociată.
 
@@ -53,8 +53,7 @@ Dacă drona este offline sau nu răspunde, **UAVcast nu răspunde** întreabă d
 |---|---|
 | Înregistrarea dronei și numele ei | Intrările din **Activitate recentă** |
 | Toată telemetria stocată și istoricul zborurilor, inclusiv zborurile salvate | Misiunile salvate (aparțin organizației) |
-| Istoricul comenzilor și atribuirile de fluxuri | Licența UAVcast-Pro, care rămâne activată pe dronă |
-| Dispozitivul VPN al dronei | |
+| Istoricul comenzilor | Licența UAVcast-Pro, care rămâne activată pe dronă |
 
 :::warning Această acțiune nu poate fi anulată
 Nu există un export al istoricului zborurilor înainte de eliminarea unei drone. Dacă aveți nevoie de date, redați sau înregistrați ce vă trebuie din [Istoricul zborurilor](../map/flight-history.mdx) mai întâi.
@@ -84,6 +83,6 @@ Fleet Manager recunoaște o dronă după un ID de dispozitiv pe care UAVcast-Pro
 
 1. Eliminați vechea dronă din Fleet Manager (sau păstrați-o până nu mai aveți nevoie de istoricul ei).
 2. Instalați UAVcast-Pro pe noul calculator și activați licența. Vezi [Activarea licenței](../../get-started/license-activation.mdx).
-3. Asociați-o ca dronă nouă și recreați atribuirile de fluxuri.
+3. Asociați-o ca dronă nouă.
 
 </Steps>

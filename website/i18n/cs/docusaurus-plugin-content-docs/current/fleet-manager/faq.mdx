@@ -35,21 +35,21 @@ Z dronu. V UAVcast-Pro otevřete **Správa flotily → Připojit k Fleet Manager
 
 Ano. Dron se připojuje směrem ven k aplikaci Fleet Manager na TCP 8883, takže funguje i za NAT operátora bez veřejné IP adresy. Operátor nesmí port 8883 blokovat.
 
-### Potřebuji VPN? {#do-i-need-the-vpn}
+### Potřebuji VPN? {#do-i-need-a-vpn}
 
-Jen pro odesílání videa a telemetrie z dronů na pozemní stanice přes Fleet Manager. Mapa, telemetrie, příkazy, mise, terminál a vzdálený přístup k UAVcast-Pro fungují bez ní. Viz [Síť a VPN](./network/index.mdx).
+Ne. Fleet Manager už nemá vlastní VPN. Drony zobrazuje, mapuje a ovládá přes jejich šifrované spojení, bez jakéhokoli nastavení. Pro létání z MavCraftu se připojte přes přímé spojení dronu, které VPN nevyžaduje. Jen QGroundControl a Mission Planner potřebují síť k dronu, a pro ně použijete vlastní VPN dronu Tailscale nebo ZeroTier. Viz [Připojení pozemní stanice](./connect-gcs.mdx).
 
 ### Může jedna pozemní stanice přijímat více dronů? {#can-one-ground-station-receive-several-drones}
 
-Ano. Každé [přiřazení streamu](./network/stream-bindings.mdx) dostane na dané pozemní stanici vlastní blok portů, s místem pro druhou kameru a zvuk. První dron používá 5600 / 14550.
+Ano. V MavCraftu připojte každý dron pomocí jeho Connect ID. Pro QGroundControl nebo Mission Planner přes vlastní VPN přidejte v UAVcast-Pro cíl pro každý dron, každý s vlastními porty. Viz [Streamování na více pozemních stanic](../guides/multiple-ground-stations.mdx).
 
-### Můžu dál používat vlastní síť ZeroTier nebo Tailscale? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### Můžu používat vlastní síť ZeroTier nebo Tailscale? {#can-i-use-my-own-zerotier-or-tailscale-network}
 
-Ano, pokud nepotřebujete přiřazení streamů aplikace Fleet Manager. Při párování můžete VPN odmítnout. Pokud ji přijmete, dron, který je už v síti Tailscale, se přesune do sítě vaší organizace. Dron v síti ZeroTier si ponechá svou síť ZeroTier a připojí se k síti organizace vedle ní. ZeroTier se opustí až ve chvíli, kdy dron odpárujete.
+Ano. Nastavte Tailscale nebo ZeroTier v UAVcast-Pro a Fleet Manager je nechá být. Párování už nemá krok VPN a Fleet Manager už nemá vlastní VPN, takže vaše vlastní síť je způsob, jak se QGroundControl nebo Mission Planner dostanou k dronu.
 
 ### Funguje to s ArduPilot a PX4? {#does-it-work-with-ardupilot-and-px4}
 
-Fleet Manager funguje s každou řídicí jednotkou MAVLink, se kterou UAVcast-Pro komunikuje, ať je to ArduPilot nebo PX4. Živá mapa, telemetrie, stav, terminál a přiřazení streamů jsou stejné. Ovládací prvky letových režimů používají režimy ArduPilotu pro Copter, Plane, Rover a Sub a seznam příkazů mise odpovídá názvosloví ArduPilotu. U PX4 proto režimy měňte a mise plánujte z pozemní stanice.
+Fleet Manager funguje s každou řídicí jednotkou MAVLink, se kterou UAVcast-Pro komunikuje, ať je to ArduPilot nebo PX4. Živá mapa, telemetrie, stav a terminál jsou stejné. Ovládací prvky letových režimů používají režimy ArduPilotu pro Copter, Plane, Rover a Sub a seznam příkazů mise odpovídá názvosloví ArduPilotu. U PX4 proto režimy měňte a mise plánujte z pozemní stanice.
 
 ### Můžu dron řídit jen z aplikace Fleet Manager? {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ V prohlížeči je k dispozici [odlehčené zobrazení](./lite-view.mdx) vhodné
 
 ### Jsou moje data v bezpečí? {#is-my-data-safe}
 
-Každý dron má vlastní klientský certifikát TLS, každá organizace má vlastní šifrovanou VPN a role jsou vynucovány na serveru. Viz [Zabezpečení a soukromí](./security.mdx).
+Každý dron má vlastní klientský certifikát TLS, připojuje se k Fleet Manageru vlastním šifrovaným spojením a role jsou vynucovány na serveru. Viz [Zabezpečení a soukromí](./security.mdx).

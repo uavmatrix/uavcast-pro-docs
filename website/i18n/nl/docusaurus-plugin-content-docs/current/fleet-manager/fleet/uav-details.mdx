@@ -19,7 +19,7 @@ Live gegevens, naar de browser gepusht zodra ze binnenkomen.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Overview-tabblad van UAV-details met de kaart UAVcast Application en de kaart MAVLink / Flight Controller" caption="Overview-tabblad van een gearmde VTOL in AUTO: de kaart UAVcast Application met CPU Temp, CPU, Memory en Disk, en de kaart MAVLink / Flight Controller met batterij, GPS, hoogte en koers." />
 
-**UAVcast Application** beschrijft de companion computer: de verbindingsstatus (**Connected**, **Waiting for data...** of **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, **CPU**, **Memory**- en **Disk**-gebruik, de UAVcast-Pro-services en hun status, en de netwerkadressen van de drone (LAN en VPN). De kaart heeft ook de knoppen om [UAVcast-Pro op afstand te openen](./remote-uavcast.mdx): **Open via Proxy** en, wanneer de drone op de VPN zit, **Open via VPN**.
+**UAVcast Application** beschrijft de companion computer: de verbindingsstatus (**Connected**, **Waiting for data...** of **Connecting...**), **Hostname**, **Uptime**, **CPU Temp**, **CPU**, **Memory**- en **Disk**-gebruik, de UAVcast-Pro-services en hun status, en de netwerkadressen van de drone (LAN en VPN). De kaart heeft ook de knop om [UAVcast-Pro op afstand te openen](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / Flight Controller** toont wat de vluchtcontroller meldt: **ARMED** of **DISARMED**, de vlaggen **FAILSAFE** en **GCS FAILSAFE**, **Battery**, **GPS** (satellieten en fix), **Altitude** en **Heading**.
 
@@ -27,9 +27,9 @@ Live gegevens, naar de browser gepusht zodra ze binnenkomen.
 Een Raspberry Pi die heet draait, vertraagt, en video heeft daar het eerst last van. Als **CPU Temp** tijdens een vlucht stijgt, zie [Onderspanning en throttling](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Verbonden grondstations {/* #connected-ground-stations */}
+### Open in MavCraft {/* #connected-ground-stations */}
 
-Onder de kaarten toont **Connected Ground Stations** de grondstations die de streams van deze drone ontvangen, met de schakelaars **Video** en **Telemetry** en de knoppen **Pause** / **Resume**. **Add GCS** (voor Owners en Admins) koppelt een ander grondstation aan deze drone. Dit maakt dezelfde streamkoppeling als **Network → Stream Bindings**, met de volgende vrije poorten op dat grondstation, en stuurt de nieuwe bestemming naar de drone. Zie [Streamkoppelingen](../network/stream-bindings.mdx).
+Onder de kaarten toont een kaart **Open in MavCraft** het **Connect ID** van de drone voor zijn directe link. Kopieer het om de drone via [MavCraft](../../mavcraft/index.mdx) te vliegen, zonder VPN. Voor QGroundControl of Mission Planner, zie [Een grondstation verbinden](../connect-gcs.mdx).
 
 ## Terminal {/* #terminal */}
 

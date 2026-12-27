@@ -77,7 +77,7 @@ Baris yang berakhir dengan `succeeded!` bermakna port itu terbuka. Apa-apa keput
 
 ## Hantar video dan telemetri ke stesen darat {#send-video-and-telemetry-to-a-ground-station}
 
-Pemasangan tidak memulakan sebarang strim. Untuk menerbangkan dari QGroundControl atau Mission Planner, [sambungkan stesen darat](./connect-gcs.mdx) ke VPN dan tambah [pengikatan strim](./network/stream-bindings.mdx). Fleet Manager memberi setiap pengikatan blok port sendiri (video, ruang untuk kamera 2 dan audio, serta telemetri), jadi beberapa dron boleh strim ke satu stesen darat serentak. Dron pertama menggunakan lalai, iaitu 5600 dan 14550; baca port bagi dron lain daripada lajur **Port** pengikatan.
+Pemasangan tidak memulakan sebarang strim, dan Fleet Manager sudah memaparkan dron pada peta langsung dengan telemetri tanpa persediaan tambahan. Untuk menerbangkannya dari perisian kawalan darat berasingan di komputer anda sendiri, lihat [Sambungkan stesen darat](./connect-gcs.mdx): MavCraft menyambung melalui pautan terus dron, dan QGroundControl atau Mission Planner melalui VPN dron itu sendiri.
 
 ## Jika pemasangan gagal {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Punca dan semakan lain: [Kod pemasangan tidak sah atau tamat tempoh](../troubles
 
 ## Pasangkan semula dron yang sama {#pairing-the-same-drone-again}
 
-Memasangkan semula dron ke organisasi yang **sama** mengekalkan namanya, sejarah telemetrinya dan pengikatan strimnya, dan hanya memperbaharui sijilnya. Anda perlu ini selepas memilih **Putuskan dari Fleet** dalam UAVcast-Pro, atau apabila Fleet Manager memaparkan **Perlu dipasangkan semula**. Lihat [Pasangkan semula dron](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Memasangkan semula dron ke organisasi yang **sama** mengekalkan namanya, sejarah telemetrinya, dan hanya memperbaharui sijilnya. Anda perlu ini selepas memilih **Putuskan dari Fleet** dalam UAVcast-Pro, atau apabila Fleet Manager memaparkan **Perlu dipasangkan semula**. Lihat [Pasangkan semula dron](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

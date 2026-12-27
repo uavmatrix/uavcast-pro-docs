@@ -1,13 +1,13 @@
 ---
 title: "Siapkan armada drone dengan Fleet Manager"
 sidebar_label: "Siapkan armada"
-description: "Rencanakan lisensi, lalu beri nama, pasangkan, dan hubungkan 20+ drone UAVcast-Pro ke UAVmatrix Fleet Manager, dengan peran tim, VPN organisasi, dan binding stream."
+description: "Rencanakan lisensi, lalu beri nama, pasangkan, dan hubungkan 20+ drone UAVcast-Pro ke UAVmatrix Fleet Manager, dengan peran tim dan stasiun darat."
 sidebar_position: 9
 ---
 
 # Siapkan armada drone dengan Fleet Manager
 
-Panduan ini menjelaskan cara memasukkan armada, misalnya 20 drone, ke [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) sekaligus: lisensi, penamaan, pemasangan, VPN organisasi, dan menghubungkan stasiun darat ke drone. Panduan ini mengasumsikan setiap drone sudah menjalankan UAVcast-Pro dengan flight controller tersambung dan akses internet.
+Panduan ini menjelaskan cara memasukkan armada, misalnya 20 drone, ke [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) sekaligus: lisensi, penamaan, pemasangan, dan menghubungkan stasiun darat ke drone. Panduan ini mengasumsikan setiap drone sudah menjalankan UAVcast-Pro dengan flight controller tersambung dan akses internet.
 
 ## 1. Rencanakan lisensinya {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Ulangi untuk setiap drone. Dengan dua jendela browser berdampingan (UAVcast-Pro 
 2. Di Fleet Manager, buka **Armada → Pasangkan perangkat**.
 3. **Pilih organisasi**, lalu **Masukkan kode pemasangan**.
 4. **Konfirmasi perangkat**: periksa nama, host name, arsitektur, dan versi UAVcast, supaya Anda memasangkan drone yang memang Anda maksud.
-5. **Koneksi VPN**: centang **Aktifkan VPN untuk UAV ini** jika stasiun darat harus menjangkau drone lewat VPN organisasi. Jika drone sudah memakai Tailscale, **Ganti VPN yang ada dengan jaringan Fleet Manager** memindahkannya ke jaringan organisasi.
-6. **Selesaikan pemasangan**. Di UAVcast-Pro, **Koneksi Fleet** berubah menjadi **Terhubung**.
+5. **Selesaikan pemasangan**. Di UAVcast-Pro, **Koneksi Fleet** berubah menjadi **Terhubung**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Buka **Armada**. Setiap drone seharusnya tercantum sebagai daring. Di **Peta arm
 
 ## 6. Hubungkan stasiun darat {#6-connect-the-ground-stations}
 
-<Steps>
+Fleet Manager sendiri sudah menampilkan setiap drone di peta langsung dengan telemetri dan kontrol, tanpa VPN dan tanpa pengaturan apa pun. Untuk menerbangkan drone dari perangkat lunak kontrol darat di komputer operator:
 
-1. Buka **Jaringan** dan tekan **Aktifkan jaringan VPN** jika VPN organisasi belum aktif.
-2. Tekan **Hubungkan perangkat**, pilih **Stasiun kendali darat (GCS)** dan salin **Perintah koneksi GCS**. Jalankan di terminal **pada laptop stasiun darat**, dengan Tailscale sudah terpasang. Jangan tempelkan ke UAVcast-Pro.
-3. Laptop muncul di bawah **Stasiun Darat** setelah terhubung.
-4. Di bawah **Binding stream**, tekan **Tambah binding stream** dan hubungkan setiap drone ke stasiun darat yang harus menerimanya. Drone harus daring, karena Fleet Manager mengirim tujuan ke drone.
-5. Setiap binding mendapat blok port sendiri di stasiun darat itu: drone pertama memakai bawaan, 5600 (video) dan 14550 (telemetri), dan setiap drone berikutnya mendapat blok bebas berikutnya. Atur perangkat lunak stasiun darat dengan port yang ditampilkan pada setiap binding.
+- **MavCraft:** salin **Connect ID** drone dari **Connect GCS** di Fleet Manager dan tempelkan ke MavCraft. Operator menyetujui koneksi di drone, di UAVcast-Pro pada **Ground Control Stations → Direct link**. Tanpa VPN, tanpa port forwarding.
+- **QGroundControl atau Mission Planner:** atur VPN Tailscale atau ZeroTier milik drone di UAVcast-Pro, hubungkan laptop ke jaringan yang sama, dan tambahkan sebagai tujuan di halaman **Ground Control Stations** drone dengan port sendiri.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Halaman Jaringan Fleet Manager dengan binding stream yang menghubungkan beberapa drone ke satu stasiun darat dengan port yang ditetapkan otomatis" caption="Jaringan → Binding stream: setiap binding menampilkan stasiun darat, serta port video dan telemetrinya." />
-
-Detail: [Hubungkan stasiun darat](../fleet-manager/connect-gcs.mdx) dan [Binding stream](../fleet-manager/network/stream-bindings.mdx).
-
-:::note Dual stream dan audio
-Setiap binding mendapat blok port sendiri di stasiun darat, dengan ruang untuk kamera kedua drone dan audio setelah port videonya, sehingga beberapa drone bisa memakai satu stasiun darat.
-:::
+Detail: [Hubungkan stasiun darat](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Penggunaan sehari-hari {#7-day-to-day}
 

@@ -1,7 +1,7 @@
 ---
 title: "Vai trò và quyền hạn trong Fleet Manager (Owner, Admin, Viewer)"
 sidebar_label: "Vai trò và quyền hạn"
-description: "Bảng quyền đầy đủ cho các vai trò Owner, Admin và Viewer trong Fleet Manager: ghép nối, lệnh bay, terminal, nhiệm vụ, VPN và nhóm."
+description: "Bảng quyền đầy đủ cho các vai trò Owner, Admin và Viewer trong Fleet Manager: ghép nối, lệnh bay, terminal, nhiệm vụ và nhóm."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager có ba vai trò, được đặt riêng cho từng tổ chức. M�
 | Vai trò | Tóm tắt |
 |---|---|
 | **Owner** | Làm được mọi việc của Admin, cộng thêm xóa tổ chức và chuyển quyền sở hữu. Mỗi tổ chức chỉ có đúng một Owner: người đã tạo tổ chức, hoặc người được chuyển quyền sở hữu. |
-| **Admin** | Điều hành đội bay: ghép nối và xóa drone, gửi lệnh, mở terminal, lập và tải lên nhiệm vụ, quản lý VPN và liên kết luồng, và quản lý nhóm. |
-| **Viewer** | Chỉ xem. Thấy bảng điều khiển, đội bay, bản đồ trực tiếp, lịch sử bay, nhiệm vụ, mạng và nhóm, nhưng không thể thay đổi hay ra lệnh gì. |
+| **Admin** | Điều hành đội bay: ghép nối và xóa drone, gửi lệnh, mở terminal, lập và tải lên nhiệm vụ, và quản lý nhóm. |
+| **Viewer** | Chỉ xem. Thấy bảng điều khiển, đội bay, bản đồ trực tiếp, lịch sử bay, nhiệm vụ, trạm mặt đất và nhóm, nhưng không thể thay đổi hay ra lệnh gì. |
 
 Thành viên mới được mời với vai trò Admin hoặc Viewer. Vai trò Owner chỉ đổi chủ thông qua [Chuyển quyền sở hữu](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ Ma trận này lấy từ các quy tắc phân quyền mà Fleet Manager áp d�
 | Xem nhiệm vụ đã lưu | ✓ | ✓ | ✓ |
 | Tạo, sửa và xóa nhiệm vụ | ✓ | ✓ | – |
 | **Tải lên drone** | ✓ | ✓ | – |
-| **Mạng và VPN** | | | |
-| Xem trang Mạng, thiết bị và liên kết luồng | ✓ | ✓ | ✓ |
-| Xem khóa xác thực VPN và **Lệnh kết nối GCS** | ✓ | ✓ | – |
-| Bật VPN, tạo khóa xác thực, **Đẩy lên drone** | ✓ | ✓ | – |
-| Đổi tên, đổi loại hoặc xóa thiết bị VPN | ✓ | ✓ | – |
-| Thêm, tạm dừng hoặc xóa liên kết luồng | ✓ | ✓ | – |
-| Xóa mạng VPN | ✓ | ✓ | – |
 | **Nhóm** | | | |
 | Xem thành viên và vai trò | ✓ | ✓ | ✓ |
 | Mời thành viên (với vai trò Admin hoặc Viewer) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Admin có thể mời Admin mới, hạ một Admin khác xuống Viewer và xó
 :::
 
 :::info Viewer thấy gì
-Viewer thấy các trang giống như vậy, nhưng không có các điều khiển. Bảng điều khiển UAV hiển thị cho Viewer trạng thái trực tiếp và nhật ký, nhưng không có nút chế độ bay, nhiệm vụ hay arm và không có tab Terminal. Ở **Mạng**, Viewer không thấy khóa xác thực VPN: *Chỉ Chủ sở hữu và Quản trị viên mới xem được khóa xác thực VPN.* Fleet Manager cũng kiểm tra mọi lệnh trên máy chủ, nên Viewer không thể gửi lệnh bằng cách nào khác.
+Viewer thấy các trang giống như vậy, nhưng không có các điều khiển. Bảng điều khiển UAV hiển thị cho Viewer trạng thái trực tiếp và nhật ký, nhưng không có nút chế độ bay, nhiệm vụ hay arm và không có tab Terminal. Fleet Manager cũng kiểm tra mọi lệnh trên máy chủ, nên Viewer không thể gửi lệnh bằng cách nào khác.
 :::
 
 ## Chọn vai trò cho đội bay doanh nghiệp {#choosing-roles-for-a-business-fleet}

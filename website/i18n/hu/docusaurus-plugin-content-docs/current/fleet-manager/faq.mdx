@@ -35,21 +35,21 @@ A drónról. Az UAVcast-Pro szoftverben nyissa meg a **Flottakezelés → Csatla
 
 Igen. A drón kifelé csatlakozik a Fleet Managerhez a TCP 8883-as porton, így nyilvános IP-cím nélkül, a mobilszolgáltatói NAT mögött is működik. A mobilszolgáltató nem blokkolhatja a 8883-as portot.
 
-### Szükségem van a VPN-re? {#do-i-need-the-vpn}
+### Szükségem van VPN-re? {#do-i-need-the-vpn}
 
-Csak akkor, ha videót és telemetriát szeretne küldeni a drónoktól a földi állomásokra a Fleet Manageren keresztül. A térkép, a telemetria, a parancsok, a missziók, a terminál és az UAVcast-Pro szoftver távoli elérése VPN nélkül is működik. Lásd: [Hálózat és VPN](./network/index.mdx).
+Nem. A Fleet Manager már nem működtet saját VPN-t. A drónokat a saját, titkosított kapcsolatukon keresztül jeleníti meg a térképen, és vezérli őket, előzetes beállítás nélkül. MavCraftból a drón közvetlen kapcsolatán (Direct link) keresztül lehet repülni, ehhez nincs szükség VPN-re. Csak a QGroundControlnak és a Mission Plannernek kell hálózati kapcsolat a drónhoz, ehhez a drón saját Tailscale- vagy ZeroTier-VPN-jét használja. Lásd: [Földi állomás csatlakoztatása](./connect-gcs.mdx).
 
 ### Egy földi állomás fogadhat több drónt is? {#can-one-ground-station-receive-several-drones}
 
-Igen. Minden [adatfolyam-hozzárendelés](./network/stream-bindings.mdx) a földi állomáson saját portblokkot kap, és a második kamerának és a hangnak is jut hely. Az első drón az 5600 / 14550 portokat használja.
+Igen. MavCraftban minden drónt a Connect ID-jával csatlakoztasson. QGroundControl vagy Mission Planner esetén a saját VPN-jén keresztül az UAVcast-Pro szoftverben minden drónhoz adjon hozzá célállomást, mindegyiknek saját portokkal. Lásd: [MAVLink és videó továbbítása több földi állomásra](../guides/multiple-ground-stations.mdx).
 
-### Használhatom továbbra is a saját ZeroTier- vagy Tailscale-hálózatomat? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### Használhatom a saját ZeroTier- vagy Tailscale-hálózatomat? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
 
-Igen, ha nincs szüksége a Fleet Manager adatfolyam-hozzárendeléseire. A párosításnál elutasíthatja a VPN-t. Ha elfogadja, a Tailscale-hálózaton lévő drón átkerül a szervezet hálózatára. A ZeroTier-hálózaton lévő drón megtartja a ZeroTier-hálózatát, és a szervezet hálózatához mellette csatlakozik. A ZeroTier-hálózatból csak akkor lép ki, ha megszünteti a drón párosítását.
+Igen. Állítsa be a Tailscale- vagy ZeroTier-hálózatot az UAVcast-Pro szoftverben, a Fleet Manager pedig nem nyúl hozzá. A párosításnak már nincs VPN-lépése, és a Fleet Manager már nem működtet saját VPN-t, ezért a saját hálózata az, amelyen a QGroundControl vagy a Mission Planner eléri a drónt.
 
 ### Működik ArduPilot és PX4 rendszerrel? {#does-it-work-with-ardupilot-and-px4}
 
-A Fleet Manager bármely MAVLink-repülésvezérlővel működik, amellyel az UAVcast-Pro kommunikál, legyen az ArduPilot vagy PX4. Az élő térkép, a telemetria, az állapot, a terminál és az adatfolyam-hozzárendelések ugyanúgy működnek. A repülési módok vezérléséhez az ArduPilot módjait használja a Copter, a Plane, a Rover és a Sub típusokhoz, a misszióparancsok listája pedig az ArduPilot elnevezéseit követi. Ezért PX4 esetén a repülési módokat és a missziókat a földi állomáson módosítsa, illetve tervezze meg.
+A Fleet Manager bármely MAVLink-repülésvezérlővel működik, amellyel az UAVcast-Pro kommunikál, legyen az ArduPilot vagy PX4. Az élő térkép, a telemetria, az állapot és a terminál ugyanúgy működnek. A repülési módok vezérléséhez az ArduPilot módjait használja a Copter, a Plane, a Rover és a Sub típusokhoz, a misszióparancsok listája pedig az ArduPilot elnevezéseit követi. Ezért PX4 esetén a repülési módokat és a missziókat a földi állomáson módosítsa, illetve tervezze meg.
 
 ### Repülhetek drónnal csak a Fleet Managerből? {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ Van egy telefonra optimalizált [Egyszerű nézet](./lite-view.mdx) a böngész�
 
 ### Biztonságban vannak az adataim? {#is-my-data-safe}
 
-Minden drónnak saját TLS-kliens-tanúsítványa van, minden szervezetnek saját, titkosított VPN-je van, a szerepköröket pedig a szerver kényszeríti ki. Lásd: [Biztonság és adatvédelem](./security.mdx).
+Minden drónnak saját TLS-kliens-tanúsítványa van, a drón a saját, titkosított kapcsolatán keresztül kommunikál a Fleet Managerrel, a szerepköröket pedig a szerver kényszeríti ki. Lásd: [Biztonság és adatvédelem](./security.mdx).

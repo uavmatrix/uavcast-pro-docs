@@ -1,7 +1,7 @@
 ---
 title: "VPN に接続されているのに、ドローンに届かない"
 sidebar_label: VPN でドローンに届かない
-description: "Fleet Manager の VPN、Tailscale、ZeroTier は接続済みと表示されるのに、ドローンに ping が通らない？ 承認、ネットワークや tailnet、インターネット、グラウンドステーションの IP を確認します。"
+description: "Tailscale や ZeroTier は接続済みと表示されるのに、ドローンに ping が通らない？ 承認、ネットワークや tailnet、インターネット、グラウンドステーションの IP を確認します。"
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ sidebar_position: 11
 
 </Steps>
 
-プライベートの ZeroTier ネットワークでは、参加するすべてのデバイス（ドローン、ノートパソコン、タブレット）を、アドレスを得る前にコントローラーで 1 回承認する必要があります。（UAVnet のネットワークもプライベートです。UAVnet は提供を終了するため、Fleet Manager の VPN に移行してください。）
+プライベートの ZeroTier ネットワークでは、参加するすべてのデバイス（ドローン、ノートパソコン、タブレット）を、アドレスを得る前にコントローラーで 1 回承認する必要があります。（UAVnet のネットワークもプライベートです。UAVnet は提供を終了するため、ご自身の Tailscale または ZeroTier ネットワークに移行してください。）
 
 **Tailscale：** ドローンが参加すると、**Connected** と **IPv4 Address**（100.x.y.z）が表示されます。**Not Connected** と表示される場合は、**Web Login → Generate Login URL** を使うか、Tailscale の管理コンソールで発行したキーを **Auth Key** のタブに入力してください。
 
@@ -40,10 +40,8 @@ sidebar_position: 11
 
 - **ZeroTier**：ノートパソコンでも同じ Network ID に参加し、コントローラーでもノートパソコンを承認してください。Windows では ZeroTier のトレイアイコンを確認し、Linux では `sudo zerotier-cli listnetworks` を実行します。ステータスは `OK` である必要があります。
 - **Tailscale**：Tailscale のクライアントは、一度に 1 つの tailnet にしか参加できません。ノートパソコンで `tailscale status` を実行してください。ドローンが一覧に表示されている必要があります。表示されない場合は、ノートパソコンが別のアカウントまたは tailnet にサインインしています。
-- **Fleet Manager の VPN**：ドローンが Fleet Manager でペアリングされ VPN を使っている場合、ドローンは個人の Tailscale ではなく、組織のネットワークに参加しています。**Network** の下に Fleet Manager が表示するコマンド（`tailscale up --login-server=… --authkey=…`）で、ノートパソコンを接続してください。このコマンドは**ノートパソコンで実行し、ドローンでは実行しないでください**。[グラウンドステーションを接続する](../fleet-manager/connect-gcs.mdx) をご覧ください。
-
-:::warning ペアリングでドローンの VPN が置き換わることがある
-Fleet Manager でドローンをペアリングするときに **Replace existing VPN with Fleet Manager network** を選ぶと、ドローンは現在の Tailscale のネットワークから離れ、組織のネットワークに参加します。古い tailnet にあるノートパソコンは、もうドローンに届かなくなります。
+:::note Fleet Manager でペアリング済みのドローンをグラウンドステーションから飛ばしていますか？
+Fleet Manager は独自の VPN を運用しなくなりました。MavCraft、QGroundControl、Mission Planner からペアリング済みのドローンに接続する方法は、[Fleet Manager に地上局を接続する](../fleet-manager/connect-gcs.mdx) をご覧ください。
 :::
 
 ## 確認 3：期限切れの Tailscale キー {/* #check-3 */}
@@ -66,4 +64,4 @@ VPN は、ドローン自身のインターネット接続を通って動きま�
 
 **VPN Manager** を選んで[ログをダウンロード](./collect-logs.mdx)し、ドローンとノートパソコンの両方で `zerotier-cli listnetworks` または `tailscale status` を実行した出力を添えて、**support@uavmatrix.com** に送ってください。
 
-関連：[VPN 設定](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager のネットワーク](../fleet-manager/network/index.mdx)
+関連：[VPN 設定](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager に地上局を接続する](../fleet-manager/connect-gcs.mdx)

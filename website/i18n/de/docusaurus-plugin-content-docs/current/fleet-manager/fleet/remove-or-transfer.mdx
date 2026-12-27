@@ -11,7 +11,7 @@ Eine Drohne gehört jeweils zu einer Organisation. Diese Seite behandelt die dre
 
 ## Drohne erneut koppeln {#re-pair-a-drone}
 
-Beim erneuten Koppeln wird das Verbindungszertifikat der Drohne erneuert. Die Drohne behält ihren Eintrag im Fleet Manager: Name, Telemetrieverlauf, gespeicherte Flüge und Stream-Bindungen bleiben erhalten.
+Beim erneuten Koppeln wird das Verbindungszertifikat der Drohne erneuert. Die Drohne behält ihren Eintrag im Fleet Manager: Name, Telemetrieverlauf und gespeicherte Flüge bleiben erhalten.
 
 Sie brauchen es, wenn:
 
@@ -41,7 +41,7 @@ Das nutzen Sie, wenn eine Drohne ausgemustert, verkauft wird oder in eine andere
 
 </Steps>
 
-Ist die Drohne online, teilt der Fleet Manager UAVcast-Pro zuerst mit, die Kopplung aufzuheben, und wartet bis zu 5 Sekunden auf eine Antwort. Danach zeigt UAVcast-Pro wieder **Mit Fleet Manager verbinden** an und verlässt das VPN der Organisation.
+Ist die Drohne online, teilt der Fleet Manager UAVcast-Pro zuerst mit, die Kopplung aufzuheben, und wartet bis zu 5 Sekunden auf eine Antwort. Danach zeigt UAVcast-Pro wieder **Mit Fleet Manager verbinden** an.
 
 Ist die Drohne offline oder antwortet sie nicht, fragt **UAVcast antwortet nicht**, ob Sie fortfahren möchten. **Trotzdem löschen** entfernt sie nur aus dem Fleet Manager. Wählen Sie danach selbst in UAVcast-Pro **Von Fleet trennen**, sobald Sie die Drohne wieder erreichen. Bis dahin hält sie sich noch für gekoppelt.
 
@@ -53,8 +53,7 @@ Ist die Drohne offline oder antwortet sie nicht, fragt **UAVcast antwortet nicht
 |---|---|
 | Der Eintrag der Drohne und ihr Name | Einträge unter **Letzte Aktivitäten** |
 | Sämtliche gespeicherte Telemetrie und der gesamte Flugverlauf, einschließlich gespeicherter Flüge | Gespeicherte Missionen (sie gehören zur Organisation) |
-| Befehlsverlauf und Stream-Bindungen | Die UAVcast-Pro-Lizenz, sie bleibt auf der Drohne aktiviert |
-| Das VPN-Gerät der Drohne | |
+| Befehlsverlauf | Die UAVcast-Pro-Lizenz, sie bleibt auf der Drohne aktiviert |
 
 :::warning Das lässt sich nicht rückgängig machen
 Vor dem Entfernen einer Drohne gibt es keinen Export des Flugverlaufs. Wenn Sie die Daten brauchen, sehen Sie sich vorher im [Flugverlauf](../map/flight-history.mdx) an, was Sie benötigen, und sichern Sie es.
@@ -84,6 +83,6 @@ Der Fleet Manager erkennt eine Drohne an einer Geräte-ID, die UAVcast-Pro aus d
 
 1. Entfernen Sie die alte Drohne im Fleet Manager (oder behalten Sie sie, solange Sie ihren Verlauf noch brauchen).
 2. Installieren Sie UAVcast-Pro auf dem neuen Computer und aktivieren Sie die Lizenz. Siehe [Lizenz aktivieren](../../get-started/license-activation.mdx).
-3. Koppeln Sie ihn als neue Drohne und legen Sie ihre Stream-Bindungen neu an.
+3. Koppeln Sie ihn als neue Drohne.
 
 </Steps>

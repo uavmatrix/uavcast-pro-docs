@@ -35,21 +35,21 @@ Dronelta. Avaa UAVcast-Prossa **Parven hallinta → Yhdistä Fleet Manageriin**.
 
 Kyllä. Drone yhdistää Fleet Manageriin ulospäin TCP-portissa 8883, joten se toimii operaattorin NAT-verkon takana ilman julkista IP-osoitetta. Operaattori ei saa estää porttia 8883.
 
-### Tarvitsenko VPN:n? {#do-i-need-the-vpn}
+### Tarvitsenko VPN:ää? {#do-i-need-the-vpn}
 
-Vain, jos haluat lähettää videon ja telemetrian dronelta maa-asemille Fleet Managerin kautta. Kartta, telemetria, komennot, lentosuunnitelmat, pääte ja etäyhteys UAVcast-Proon toimivat kaikki ilman sitä. Katso [Verkko ja VPN](./network/index.mdx).
+Ei. Fleet Manager ei enää pyöritä omaa VPN:ää. Se näyttää dronen kartalla, seuraa sen telemetriaa ja ohjaa sitä dronen omaa salattua yhteyttä pitkin, eikä mitään tarvitse määrittää. Lentääksesi MavCraftilla yhdistät dronen suoran yhteyden kautta, joka ei myöskään tarvitse VPN:ää. Vain QGroundControl ja Mission Planner tarvitsevat verkkoyhteyden dronelle, ja siihen käytät dronen omaa Tailscale- tai ZeroTier-VPN:ää. Katso [Yhdistä maa-asema](./connect-gcs.mdx).
 
 ### Voiko yksi maa-asema vastaanottaa useita dronia? {#can-one-ground-station-receive-several-drones}
 
-Kyllä. Jokainen [striimikytkentä](./network/stream-bindings.mdx) saa omat porttinsa maa-asemalta, ja niihin mahtuu toinen kamera sekä ääni. Ensimmäinen drone käyttää portteja 5600 / 14550.
+Kyllä. MavCraftissa yhdistät jokaisen dronen sen Connect ID:llä. QGroundControlille tai Mission Plannerille oman VPN:si yli lisäät UAVcast-Prossa kohteen jokaiselle dronelle, ja kullakin on omat portit. Katso [Yhdistä maa-asema](./connect-gcs.mdx).
 
-### Voinko jatkaa oman ZeroTier- tai Tailscale-verkon käyttöä? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### Voinko käyttää omaa ZeroTier- tai Tailscale-verkkoa? {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
 
-Kyllä, jos et tarvitse Fleet Managerin striimikytkentöjä. Voit kieltäytyä VPN:stä paritettaessa. Jos hyväksyt, drone, joka on jo Tailscale-verkossa, siirretään organisaatiosi verkkoon. ZeroTier-verkossa oleva drone säilyttää ZeroTier-verkkonsa ja liittyy organisaation verkkoon sen rinnalle. ZeroTier-yhteys katkaistaan vain, kun poistat dronen parituksen.
+Kyllä. Ota Tailscale tai ZeroTier käyttöön UAVcast-Prossa, eikä Fleet Manager koske siihen. Paritukseen ei enää kuulu VPN-vaihetta, eikä Fleet Manager pyöritä omaa VPN:ää, joten oma verkkosi on se tapa, jolla QGroundControl tai Mission Planner tavoittaa dronen.
 
 ### Toimiiko se ArduPilotin ja PX4:n kanssa? {#does-it-work-with-ardupilot-and-px4}
 
-Fleet Manager toimii kaikkien MAVLink-lentokontrollerien kanssa, joihin UAVcast-Pro puhuu, ArduPilotin tai PX4:n. Elävä kartta, telemetria, tila, pääte ja striimikytkennät ovat samat. Lentotilojen säätimet käyttävät Copterin, Planen, Roverin ja Subin ArduPilot-tiloja, ja lentosuunnitelmien komentolista noudattaa ArduPilotin nimityksiä. Siksi PX4:llä vaihdat tilat ja suunnittelet lentosuunnitelmat maa-aseman kautta.
+Fleet Manager toimii kaikkien MAVLink-lentokontrollerien kanssa, joihin UAVcast-Pro puhuu, ArduPilotin tai PX4:n. Elävä kartta, telemetria, tila ja pääte ovat samat. Lentotilojen säätimet käyttävät Copterin, Planen, Roverin ja Subin ArduPilot-tiloja, ja lentosuunnitelmien komentolista noudattaa ArduPilotin nimityksiä. Siksi PX4:llä vaihdat tilat ja suunnittelet lentosuunnitelmat maa-aseman kautta.
 
 ### Voinko lentää dronea pelkällä Fleet Managerilla? {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ Selaimessa on puhelimelle sopiva [kevyt näkymä](./lite-view.mdx).
 
 ### Ovatko tietoni turvassa? {#is-my-data-safe}
 
-Jokaisella dronella on oma TLS-asiakasvarmenteensa, jokaisella organisaatiolla on oma salattu VPN:nsä, ja roolit valvotaan palvelimella. Katso [Tietoturva ja yksityisyys](./security.mdx).
+Jokaisella dronella on oma TLS-asiakasvarmenteensa, se yhdistää Fleet Manageriin omaa salattua yhteyttään pitkin, ja roolit valvotaan palvelimella. Katso [Tietoturva ja yksityisyys](./security.mdx).

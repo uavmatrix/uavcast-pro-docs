@@ -1,13 +1,15 @@
 ---
-title: "טיסה מעבר לקו הראייה ב-4G עם ה-VPN של Fleet Manager"
+title: "טיסה מעבר לקו הראייה ב-4G"
 sidebar_label: "טיסה מעבר לקו הראייה ב-4G"
-description: "טיסה עם רחפן ברשת 4G/LTE בעזרת UAVcast-Pro, מודם סלולרי וה-VPN של Fleet Manager, עם טלמטריה ווידאו חי ב-QGroundControl או ב-Mission Planner."
+description: "טיסה עם רחפן ברשת 4G/LTE בעזרת UAVcast-Pro, מודם סלולרי ו-VPN משלכם (Tailscale או ZeroTier), עם טלמטריה וווידאו חי ב-QGroundControl או ב-Mission Planner."
 sidebar_position: 2
 ---
 
 # טיסה מעבר לקו הראייה ב-4G
 
-המדריך הזה לוקח אתכם משולחן העבודה ועד לטיסה ברשת הסלולרית: טלמטריה ווידאו חי ב-QGroundControl או ב-Mission Planner, בכל מקום שיש קליטה משני הצדדים. המדריך משתמש ב-VPN שמגיע עם [Fleet Manager](../fleet-manager/index.mdx) ושכלול ברישיון UAVcast-Pro שלכם, כך שאף צד לא צריך כתובת IP ציבורית או הפניית פורטים.
+המדריך הזה לוקח אתכם משולחן העבודה ועד לטיסה ברשת הסלולרית: טלמטריה וווידאו חי ב-QGroundControl או ב-Mission Planner, בכל מקום שיש קליטה משני הצדדים. מעל 4G לרחפן אין כתובת ציבורית שהמחשב הנייד שלכם יכול להגיע אליה, לכן הרחפן והמחשב הנייד מצטרפים לאותו VPN — ה-tailnet של Tailscale או רשת ZeroTier משלכם — ואף צד לא צריך כתובת IP ציבורית או הפניית פורטים.
+
+[Fleet Manager](../fleet-manager/index.mdx) מציג ומפעיל את הרחפן בלי VPN בכלל; המדריך הזה מיועד למקרה שאתם רוצים גם תחנת קרקע משלכם מעליו.
 
 **משך:** בערך שעה. **נדרש:**
 
@@ -15,8 +17,8 @@ sidebar_position: 2
 - בקר טיסה עם MAVLink (ArduPilot או PX4), וכבל נתונים USB או חיווט TELEM.
 - מודם USB 4G/LTE וכרטיס SIM לחבילת נתונים. בטלפון, כבו קודם את קוד ה-PIN של ה-SIM, זה חוסך צרות.
 - מצלמה, אם אתם רוצים וידאו.
-- מחשב נייד עם QGroundControl או Mission Planner, ו[לקוח Tailscale](https://tailscale.com/download).
-- [ארגון ב-Fleet Manager](../fleet-manager/set-up-organization.mdx) שבו אתם בעלים או מנהל.
+- מחשב נייד עם QGroundControl או Mission Planner, ו[לקוח Tailscale](https://tailscale.com/download) או ZeroTier.
+- tailnet של Tailscale או רשת ZeroTier משלכם, עם חשבון שמאפשר להכניס מכשירים.
 
 :::warning כללים לטיסה מעבר לקו הראייה הישיר
 טיסה מעבר לקו הראייה הישיר (BVLOS) דורשת אישור ברוב המדינות. UAVcast-Pro נותן לכם את הקישור; האישור התפעולי, הערכת הסיכונים וה-failsafe הם באחריותכם.
@@ -27,15 +29,11 @@ sidebar_position: 2
 ```text
 Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
                                     │                               │
-                                    └──── Fleet Manager VPN ────────┘
-                  telemetry and video on the ports of the stream binding
+                                    └──── your VPN (Tailscale/ZeroTier) ────┘
+                           telemetry and video to the laptop's VPN address
 ```
 
 הרחפן שולח MAVLink וווידאו H.264 אל כתובת ה-VPN של המחשב הנייד שלכם. ה-VPN הופך את המחשב הנייד לנגיש דרך 4G, כאילו שניהם נמצאים באותה רשת מקומית.
-
-:::tip מעדיפים להפעיל VPN משלכם?
-אפשר להשתמש ברשת ZeroTier משלכם או ב-tailnet של Tailscale במקום Fleet Manager: ראו [VPN](../uavcast-pro/connectivity/vpn.mdx) ו[גישה מרחוק עם Tailscale](./remote-access-tailscale.mdx). השלבים 1, 2 ו-7 עד 9 שלהלן נשארים אותו דבר.
-:::
 
 ## 1. חיבור בקר הטיסה {#1-connect-the-flight-controller}
 
@@ -61,48 +59,40 @@ Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet �
 
 פרטים נוספים: [מודם סלולרי](../uavcast-pro/connectivity/cellular-modem.mdx). אם המודם מתחבר אבל שום דבר לא נטען: [המודם מחובר, אין אינטרנט](../troubleshooting/modem-no-internet.mdx).
 
-## 3. הפעלת ה-VPN ב-Fleet Manager {#3-turn-on-the-vpn-in-fleet-manager}
-
-ב-Fleet Manager, פתחו את **רשת**. אם מופיעה **הפעלת רשת VPN**, בחרו בה. פעולה זו יוצרת את הרשת הפרטית של הארגון שלכם. ראו [רשת ו-VPN](../fleet-manager/network/index.mdx).
-
-## 4. זיווג הרחפן והעברתו ל-VPN {#4-pair-the-drone-and-put-it-on-the-vpn}
+## 3. העברת הרחפן ל-VPN {#3-put-the-drone-on-a-vpn}
 
 <Steps>
 
-1. ב-UAVcast-Pro, היכנסו אל **ניהול ← ניהול צי** ובחרו ב-**התחבר ל-Fleet Manager**. רשמו את הקוד בן 8 הספרות.
-2. ב-Fleet Manager, היכנסו אל **צי ← זווג מכשיר**, הזינו את הקוד ואשרו את המכשיר.
-3. בשלב **חיבור VPN**, השאירו את **הפעל VPN לרחפן הזה** מסומן ובחרו ב-**השלם זיווג**.
-4. הרחפן מופיע תחת **רשת ← מכשירים מחוברים** עם הסוג UAV וכתובת מהצורה `100.x.y.z`.
+1. ב-UAVcast-Pro פתחו את הגדרות **VPN** והגדירו את **הפעל VPN** ל-**כן**.
+2. בחרו ב-**Tailscale** או ב-**ZeroTier** והתחברו מהרחפן: ל-Tailscale השתמשו ב-**כניסה דרך הדפדפן ← צור כתובת כניסה** או ב-**מפתח אימות**; ל-ZeroTier הזינו את **מזהה הרשת** שלכם ואשרו את הרחפן בבקר ה-ZeroTier שלכם.
+3. המתינו עד ש-**מידע על VPN** יציג **מחובר** עם כתובת `100.x.y.z` (Tailscale) או `10.x` (ZeroTier).
 
 </Steps>
 
-מדריך מלא: [זיווג הרחפן הראשון ל-Fleet Manager](../fleet-manager/pair-uav.mdx).
+פרטים: [גישה לרחפן דרך 4G עם VPN](../uavcast-pro/connectivity/vpn.mdx) ו[גישה מרחוק עם Tailscale](./remote-access-tailscale.mdx).
 
-## 5. חיבור המחשב הנייד ל-VPN {#5-put-the-laptop-on-the-vpn}
+## 4. חיבור המחשב הנייד לאותו VPN {#4-put-the-laptop-on-the-same-vpn}
 
 <Steps>
 
-1. התקינו את Tailscale במחשב הנייד. אינכם צריכים חשבון Tailscale: Fleet Manager מפעיל שרת VPN משלו.
-2. ב-Fleet Manager, בעמוד **רשת ← מכשירים**, העתיקו את **פקודת חיבור GCS** שתחת **חיבור מכשיר** והריצו אותה במחשב הנייד כמנהל מערכת (`sudo` ב-macOS וב-Linux).
-3. המחשב הנייד מופיע ב-**מכשירים מחוברים**. בעמודה **סוג**, בחרו ב-**הגדר**, בחרו ב-**תחנת בקרה קרקעית (GCS)** ובחרו ב-**סיים הגדרה**.
-4. בדיקה: הריצו `ping <drone VPN IP>` מהמחשב הנייד. עכשיו אפשר לפתוח את ממשק הווב של הרחפן בכתובת `http://<drone VPN IP>/`.
+1. התקינו את לקוח Tailscale או ZeroTier במחשב הנייד, והצטרפו לאותו tailnet או לאותה רשת.
+2. רשמו את כתובת ה-VPN של המחשב הנייד: `tailscale ip` (או אפליקציית Tailscale), או כתובת מתאם ZeroTier.
+3. בדיקה: הריצו `ping <drone VPN IP>` מהמחשב הנייד. עכשיו אפשר לפתוח את ממשק הווב של הרחפן בכתובת `http://<drone VPN IP>/`.
 
 </Steps>
 
-פרטים ותמונות מסך: [חיבור תחנת קרקע](../fleet-manager/connect-gcs.mdx).
-
-## 6. שליחת טלמטריה ווידאו למחשב הנייד {#6-send-telemetry-and-video-to-the-laptop}
+## 5. שליחת טלמטריה וווידאו למחשב הנייד {#5-send-telemetry-and-video-to-the-laptop}
 
 <Steps>
 
-1. ב-Fleet Manager, היכנסו אל **רשת ← שיוכי שידור** ובחרו ב-**הוסף שיוך**.
-2. בחרו את הרחפן ואת המחשב הנייד, ואז בחרו ב-**צור שיוך**. Fleet Manager שולח את היעד לרחפן; הוא מופיע בעמוד **תחנות קרקע** של הרחפן עם סמל ענן.
-3. קראו את פורטי הווידאו והטלמטריה של השיוך בעמודה **יציאות**. עבור הרחפן הראשון במחשב הנייד אלה ערכי ברירת המחדל, `5600` ו-`14550`.
-4. במחשב הנייד, אפשרו UDP נכנס בפורטים האלה בחומת האש (הפקודות מופיעות ב-[אין וידאו, בדיקה 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
+1. ב-UAVcast-Pro פתחו את **Ground Control Stations** ולחצו על **הוסף יעד**.
+2. ב-**IP או מארח יעד**, הזינו את כתובת ה-**VPN** של המחשב הנייד, לא את כתובת ה-Wi-Fi שלו.
+3. הגדירו את פורטי הטלמטריה והווידאו. ברירות המחדל הן `14550` ו-`5600`. הפעילו את **טלמטריה** ו**וידאו**.
+4. במחשב הנייד, אפשרו UDP נכנס על הפורטים האלה בחומת האש (הפקודות מופיעות ב-[אין וידאו, בדיקה 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
 
 </Steps>
 
-## 7. הפעלת המצלמה {#7-start-the-camera}
+## 6. הפעלת המצלמה {#6-start-the-camera}
 
 <Steps>
 
@@ -112,12 +102,12 @@ Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet �
 
 </Steps>
 
-## 8. פתיחת תחנת הקרקע {#8-open-the-ground-station}
+## 7. פתיחת תחנת הקרקע {#7-open-the-ground-station}
 
-- **QGroundControl** מתחבר לבדו ל-UDP 14550. לווידאו, הגדירו את **Source** ל-**UDP h.264 Video Stream** בפורט הווידאו של השיוך, בהגדרות הווידאו.
-- **Mission Planner**: בחרו ב-**UDP**, לחצו על **Connect** והזינו את פורט הטלמטריה של השיוך. לווידאו, הגדירו את מקור ה-GStreamer כמתואר בעמוד [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
+- **QGroundControl** מתחבר לבדו ל-UDP 14550. לווידאו, הגדירו את **Source** ל-**UDP h.264 Video Stream** בפורט הווידאו של היעד, בהגדרות הווידאו.
+- **Mission Planner**: בחרו ב-**UDP**, לחצו על **Connect** והזינו את פורט הטלמטריה של היעד. לווידאו, הגדירו את מקור ה-GStreamer כמתואר בעמוד [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
 
-## 9. בדיקה ב-4G לפני הטיסה {#9-test-on-4g-before-you-fly}
+## 8. בדיקה ב-4G לפני הטיסה {#8-test-on-4g-before-you-fly}
 
 <Steps>
 
@@ -132,8 +122,8 @@ Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet �
 הפעילו את **הקלט אוטומטית כשהרחפן מחומש** תחת **מצלמה ← הקלטות ← הגדרות**. תקבלו את הווידאו ואת יומן הטלמטריה של כל טיסה לניתוח מאוחר יותר: [הקלטת טיסות וניתוחן](./recording-flight-review.mdx).
 :::
 
-:::note UAVnet יוצא משימוש
-UAVnet, בקר ה-ZeroTier המאוחסן של UAVmatrix, נסגר לטובת Fleet Manager. אם הרחפנים שלכם משתמשים היום ברשת UAVnet, העבירו אותם ל-VPN של Fleet Manager כמתואר למעלה.
+:::note UAVnet מופסק
+UAVnet, בקר ה-ZeroTier המתארח של UAVmatrix, מופסק. אם הרחפנים שלכם משתמשים היום ברשת UAVnet, העבירו אותם לרשת Tailscale או ZeroTier משלכם, כמתואר למעלה.
 :::
 
 ## הצעדים הבאים {#next-steps}

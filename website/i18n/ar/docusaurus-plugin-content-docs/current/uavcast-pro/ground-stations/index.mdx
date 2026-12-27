@@ -34,7 +34,7 @@ sidebar_label: "الوجهات"
 | مكان محطة التحكم الأرضية | استخدم |
 |---|---|
 | على شبكة الواي فاي أو Ethernet نفسها التي يوجد فيها الدرون | عنوان الشبكة المحلية لمحطة التحكم الأرضية، مثل `192.168.1.20`. |
-| في أي مكان، عبر 4G/LTE | عنوان **VPN** لمحطة التحكم الأرضية (ZeroTier أو Tailscale أو Fleet Manager). انظر [VPN](../connectivity/vpn.mdx). |
+| في أي مكان، عبر 4G/LTE | عنوان **VPN** لمحطة التحكم الأرضية (شبكة ZeroTier أو Tailscale الخاصة بك). انظر [VPN](../connectivity/vpn.mdx). |
 | عدة حواسيب | وجهة واحدة لكل حاسوب. |
 
 ## إعدادات الوجهة {#destination-settings}
@@ -86,9 +86,9 @@ sidebar_label: "الوجهات"
 
 استخدم **للقراءة فقط** للمراقبين أو مشغّلي الحمولة أو الشاشة الثانية: يرون كل شيء لكن لا يستطيعون التحكم في المركبة.
 
-## الوجهات من Fleet Manager {#destinations-from-fleet-manager}
+## الموافقة على الرابط المباشر من Fleet Manager {#approve-a-direct-link-from-fleet-manager}
 
-عندما يكون الدرون مقترنًا بـ Fleet Manager وتنشئ هناك ربط تدفق، يضيف Fleet Manager الوجهة نيابةً عنك. تظهر هذه البطاقات بأيقونة سحابة (*يُدار بواسطة Fleet Manager*). غيّرها في Fleet Manager لا هنا. انظر [الاقتران مع Fleet Manager](../fleet-pairing.mdx).
+عندما يكون الدرون مقترنًا بـ Fleet Manager، يمكن لمحطة أرضية تعمل بـ MavCraft أن تصل إليه عبر الرابط المباشر للدرون. يظهر الطلب المنتظر في هذه الصفحة تحت **Direct link**: اختر **Allow** وأكّد الرمز المكوّن من 6 أرقام للموافقة عليه. راجع [ربط محطة أرضية بـ Fleet Manager](../../fleet-manager/connect-gcs.mdx).
 
 ## تحقق من تدفق البيانات {#check-that-data-is-flowing}
 

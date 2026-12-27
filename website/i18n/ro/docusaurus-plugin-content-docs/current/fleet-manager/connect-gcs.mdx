@@ -1,93 +1,58 @@
 ---
-title: "Conectarea unei stații de sol la VPN-ul Fleet Manager"
+title: "Conectarea unei stații de sol la Fleet Manager"
 sidebar_label: "Conectarea stației de sol"
-description: "Alăturați un laptop cu QGroundControl sau Mission Planner la VPN-ul organizației printr-o singură comandă Tailscale și începeți să primiți video și telemetria dronei."
+description: "După asociere, Fleet Manager afișează drona fără VPN și fără nimic de configurat. Zburați din MavCraft prin legătura directă a dronei sau din QGroundControl ori Mission Planner prin propriul VPN al dronei."
 sidebar_position: 4
 ---
 
 # Conectarea unei stații de sol
 
-Stația de sol (GCS) este laptopul sau PC-ul pe care pilotul rulează QGroundControl, Mission Planner sau un program similar. Pentru a primi video și telemetria unei drone prin Fleet Manager, stația de sol se alătură VPN-ului privat al organizației. După aceea decideți ce drone transmit spre ea, prin [atribuiri de fluxuri](./network/stream-bindings.mdx).
+Odată ce o dronă este [asociată](./pair-uav.mdx), Fleet Manager o afișează deja pe harta în timp real, îi transmite telemetria și vă permite să o controlați — fără VPN și fără nimic de configurat. Această conexiune trece prin propria legătură criptată a dronei, așa că, pentru majoritatea echipelor, **nu mai trebuie făcut nimic aici**: Fleet Manager este stația dvs. de sol, în browser.
 
-Procesul durează aproximativ cinci minute pentru fiecare stație de sol.
+Restul paginii vă interesează doar dacă vreți să zburați drona și dintr-un software de control la sol separat, de pe propriul calculator.
 
-## Înainte de a începe {#before-you-begin}
-
-- **Rolul de Proprietar sau Administrator.** Observatorii pot vedea pagina **Rețea**, dar nu și cheia de autentificare sau comanda de conectare, și nu pot activa VPN-ul sau configura dispozitivele. Ei văd *Cereți unui Proprietar sau Administrator al acestei organizații să conecteze un dispozitiv nou la VPN.*
-- **VPN activat** pentru organizație. Dacă pagina **Rețea** afișează **Activează rețeaua VPN**, selectați-o mai întâi. Consultați [Rețea și VPN](./network/index.mdx).
-- **Drepturi de administrator pe calculatorul stației de sol**, pentru a instala Tailscale și a rula o comandă.
-- Cel puțin o dronă [asociată](./pair-uav.mdx) și alăturată la VPN.
-
-:::note Fleet Manager are propriul server VPN
-Rețeaua organizației folosește clientul Tailscale, dar serverul de control al Fleet Manager, nu un cont tailscale.com. Nu trebuie să vă înregistrați la Tailscale. Dacă calculatorul este deja într-o altă rețea Tailscale, comanda de mai jos îl mută în rețeaua organizației.
+:::note VPN-ul Fleet Manager a fost retras
+Fleet Manager nu mai rulează un VPN privat pentru organizația dvs. Dronele ajung la Fleet Manager prin propria lor conexiune criptată, iar o stație de sol se conectează fie prin legătura directă a dronei, fie prin propriul VPN al dronei, ca mai jos. VPN-ul Tailscale sau ZeroTier al dronei, configurat în UAVcast-Pro, funcționează în continuare.
 :::
 
-## Alăturarea stației de sol la VPN {#join-the-ground-station-to-the-vpn}
+## Zborul din MavCraft
+
+[MavCraft](../mavcraft/index.mdx) este aplicația UAVmatrix de control la sol pentru Windows, macOS și Linux. Se conectează direct la dronă prin **Direct link** — fără VPN, fără redirecționare de porturi și fără nimic de deschis pe router.
 
 <Steps>
 
-1. **Instalați Tailscale** pe stația de sol de la [tailscale.com/download](https://tailscale.com/download) (Windows, macOS sau Linux).
+1. **Copiați Connect ID-ul dronei.**
+   În Fleet Manager, deschideți **Connect GCS** din bara laterală. Fiecare dintre dronele dvs. afișează un **Connect ID**, codul care identifică legătura sa directă. Copiați Connect ID-ul dronei pe care vreți să o zburați.
 
-2. **Copiați comanda de conectare.**
-   În Fleet Manager, deschideți **Rețea**, rămâneți pe fila **Dispozitive** și găsiți **Conectează un dispozitiv**. Sub **Comandă de conectare GCS**, copiați comanda. Arată așa:
+2. **Adăugați conexiunea în MavCraft.**
+   În MavCraft, adăugați o conexiune și lipiți Connect ID-ul. (Deschiderea cardului **Open in MavCraft** al unei drone din Fleet Manager completează Connect ID-ul automat.)
 
-   ```bash title="Comandă de conectare GCS"
-   tailscale up --authkey=<your-org-key> --login-server=https://vpn-connect.uavmatrix.com
-   ```
-
-   <Screenshot id="fleet-manager/network--connect-device" alt="Cardul Conectează un dispozitiv cu avertismentul Doar calculator GCS și comanda tailscale up" caption="Rețea → Dispozitive → Conectează un dispozitiv, cu avertismentul Doar calculator GCS și butonul de copiere de lângă comandă (cheia de autentificare este estompată)." />
-
-   :::danger Doar pentru stația de sol
-   Nu lipiți această comandă în UAVcast-Pro și nu o rulați pe dronă. Dronele se alătură VPN-ului la asociere sau cu **Trimite pe dronă** din aceeași pagină.
-   :::
-
-3. **Rulați comanda ca administrator.**
-   - Windows: deschideți **Terminal** sau **PowerShell** cu **Executare ca administrator** și lipiți comanda.
-   - macOS și Linux: lipiți comanda într-un terminal, în fața căreia adăugați `sudo`.
-
-   Când comanda se încheie fără eroare, calculatorul este în rețea. `tailscale status` listează dronele și celelalte dispozitive pe care le vede.
-
-4. **Găsiți calculatorul la Dispozitive conectate.**
-   Înapoi în Fleet Manager, calculatorul apare la **Dispozitive conectate**, cu numele gazdei și o adresă `100.x.y.z`. Selectați **Sincronizează** dacă nu apare în câteva secunde. Un dispozitiv nou are tipul **Necunoscut**, iar un banner arată câte dispozitive trebuie configurate.
-
-5. **Marcați-l ca stație de sol.**
-   În coloana **Tip**, selectați **Configurează**. Alegeți **Stație de control la sol (GCS)**, selectați **Continuă**, apoi **Finalizează configurarea**.
-
-   <Screenshot id="fleet-manager/network--setup-wizard" alt="Asistentul de configurare a dispozitivului care întreabă ce tip de dispozitiv este, cu Stație de control la sol selectată" caption="Dialogul Configurează: Ce tip de dispozitiv este acesta? cu Stație de control la sol (GCS) selectat pentru un laptop numit ops-laptop-03." />
+3. **Aprobați stația de sol pe dronă.**
+   Deschideți UAVcast-Pro, mergeți la **Ground Control Stations** și, sub **Direct link**, selectați **Allow** pentru stația de sol care așteaptă. Confirmați codul din 6 cifre pe care îl afișează MavCraft.
 
 </Steps>
 
-Calculatorul are acum insigna **GCS** și apare în lista **Stație de sol** atunci când adăugați o atribuire de flux.
+MavCraft primește acum video și telemetria dronei prin legătura directă. Fiecare stație de sol este aprobată pe fiecare dronă, astfel că o persoană nu ajunge niciodată la drona unui alt operator.
 
-:::tip Denumiți stațiile de sol după persoană sau după poziție
-Folosiți **Redenumește** din meniul de acțiuni al dispozitivului (butonul **⋯**) ca să-i dați un nume precum „Laptop teren - Echipa Nord”. Listele de atribuiri sunt mult mai ușor de citit într-o flotă mare.
-:::
+## Zborul din QGroundControl sau Mission Planner
 
-## Primirea unei drone {#start-receiving-a-drone}
+QGroundControl și Mission Planner ajung la o dronă printr-o rețea privată, nu prin legătura directă. Fleet Manager nu mai oferă această rețea, deci folosiți **propriul VPN** al dronei:
 
 <Steps>
 
-1. Accesați **Rețea → Atribuiri de fluxuri** și selectați **Adaugă atribuire**.
-2. Alegeți **Dronă** și **Stație de sol**, apoi selectați **Creează atribuirea**. Drona trebuie să fie online.
-3. Citiți porturile din coloana **Porturi**, de exemplu `5600 / 14550`.
-4. În software-ul stației de control la sol, ascultați pe aceste porturi:
-   - **QGroundControl:** telemetria pe UDP 14550 se conectează automat. Pentru video, deschideți **Application Settings → Video** (sub **General** în versiunile mai vechi), setați **Source** la **UDP h.264 Video Stream** și portul UDP la portul video al atribuirii (**UDP URL** `0.0.0.0:<port>` în versiunile actuale). Pentru alte drone, adăugați o legătură UDP pe portul de telemetrie al fiecărei atribuiri, la **Application Settings → Comm Links**.
+1. **Porniți un VPN în UAVcast-Pro.**
+   Pe dronă, deschideți UAVcast-Pro și activați **Tailscale** sau **ZeroTier** în setările VPN. Vedeți [Ajungeți la drona prin 4G cu un VPN](../uavcast-pro/connectivity/vpn.mdx).
+
+2. **Puneți stația de sol în aceeași rețea.**
+   Alăturați laptopul cu QGroundControl sau Mission Planner aceluiași tailnet Tailscale sau aceleiași rețele ZeroTier, ca să aibă o adresă privată comună cu drona.
+
+3. **Trimiteți fluxurile către ea.**
+   În UAVcast-Pro, deschideți **Ground Control Stations** și adăugați adresa VPN a laptopului ca destinație, cu porturile lui de telemetrie și video. Vedeți [Trimiterea telemetriei și a video-ului dronei la stația la sol](../uavcast-pro/ground-stations/index.mdx).
+
+4. **Conectați software-ul de control la sol.**
+   - **QGroundControl:** telemetria pe UDP 14550 se conectează automat. Pentru video, deschideți **Application Settings → Video**, setați **Source** la **UDP h.264 Video Stream** și portul UDP la cel setat în UAVcast-Pro.
    - **Mission Planner:** alegeți **UDP** din lista de conexiune, selectați **Connect** și introduceți portul de telemetrie.
 
 </Steps>
 
-Mai multe detalii, inclusiv mai multe drone pe o stație de sol: [Atribuiri de fluxuri](./network/stream-bindings.mdx) și [Transmiterea către mai multe stații de sol](../guides/multiple-ground-stations.mdx).
-
-## Cheia de autentificare {#the-auth-key}
-
-Comanda conține o cheie reutilizabilă pentru rețeaua organizației. Este valabilă 90 de zile și poate fi folosită pe oricâte stații de sol. Proprietarii și administratorii pot selecta butonul de reîmprospătare din **Conectează un dispozitiv** pentru a crea o cheie nouă. Stațiile de sol care s-au alăturat deja rămân conectate. Dacă cardul afișează **Nu există o cheie de autentificare validă. Generați o cheie nouă pentru a conecta dispozitive.**, cheia a expirat. Creați una nouă.
-
-## Eliminarea unei stații de sol {#remove-a-ground-station}
-
-La **Rețea → Dispozitive**, deschideți meniul de acțiuni al dispozitivului și selectați **Elimină dispozitivul**. Astfel stația este scoasă din VPN, iar atribuirile ei de fluxuri sunt șterse. Pentru a o conecta din nou mai târziu, rulați din nou comanda de conectare.
-
-## Depanare {#troubleshooting}
-
-- **Comanda eșuează sau expiră:** verificați că din calculator se poate ajunge la `https://vpn-connect.uavmatrix.com` și că cheia nu a expirat.
-- **Stația de sol este conectată, dar nu există telemetrie sau video:** verificați că există o atribuire, că **Video** și **Telemetrie** sunt pornite și că programul stației de sol ascultă pe porturile atribuirii. Firewall-ul Windows blochează adesea UDP-ul de intrare pentru o aplicație nouă. Consultați [Telemetria nu ajunge în stația de sol](../troubleshooting/no-telemetry-in-gcs.mdx) și [Nu există video în stația de sol](../troubleshooting/no-video-in-gcs.mdx).
-- **Nu ajungeți la drona prin VPN:** consultați [VPN-ul este conectat, dar nu ajungeți la drone](../troubleshooting/vpn-cant-reach-drone.mdx).
+Pentru mai multe drone pe un singur laptop și pentru aranjarea porturilor, vedeți [Transmiterea către mai multe stații la sol](../guides/multiple-ground-stations.mdx).

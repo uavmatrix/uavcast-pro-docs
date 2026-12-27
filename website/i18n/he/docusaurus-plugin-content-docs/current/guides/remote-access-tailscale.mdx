@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale הוא VPN שמבוסס על WireGuard. אם הצוות שלכם כבר משתמש בו, זו הדרך המהירה ביותר להגיע לרחפן ב-4G: הרחפן והמחשב הנייד מצטרפים לאותו tailnet ומדברים זה עם זה בכתובות `100.x.y.z` שלהם.
 
-אין לכם tailnet? ה-VPN של Fleet Manager, שמגיע עם הרישיון שלכם, עושה את אותו דבר בלי חשבון Tailscale: ראו [טיסה מעבר לקו הראייה ב-4G](./bvlos-4g.mdx) ו[הטמעת צי](./fleet-onboarding.mdx).
+אין לכם tailnet? UAVcast-Pro יכול להצטרף לרשת ZeroTier משלכם במקום: ראו [גישה לרחפן דרך 4G עם VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **נדרש:** UAVcast-Pro עם אינטרנט ברחפן (Wi-Fi או מודם), חשבון Tailscale, ולקוח Tailscale במחשב הנייד.
 
@@ -26,7 +26,7 @@ Tailscale הוא VPN שמבוסס על WireGuard. אם הצוות שלכם כב�
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="עמוד רשת פרטית וירטואלית עם הפעל VPN על כן, שירותים על Tailscale, הלשוניות Fleet Manager, כניסה דרך הדפדפן ומפתח אימות, ומידע VPN שמציג לא מחובר" caption="עמוד רשת פרטית וירטואלית עם שירותים מוגדר ל-Tailscale, לפני שהרחפן מחובר (לא מחובר). אחרי הכניסה, מידע VPN מציג את פרטי החיבור." />
+<Screenshot id="uavcast-pro/private-network" alt="עמוד רשת פרטית וירטואלית עם הפעל VPN על כן, שירותים על Tailscale, הלשוניות כניסה דרך הדפדפן ומפתח אימות, ומידע VPN שמציג לא מחובר" caption="עמוד רשת פרטית וירטואלית עם שירותים מוגדר ל-Tailscale, לפני שהרחפן מחובר (לא מחובר). אחרי הכניסה, מידע VPN מציג את פרטי החיבור." />
 
 :::tip כבו את פקיעת המפתח לרחפנים
 מפתחות התקן של Tailscale פוקעים, ורחפן עם מפתח שפג נופל מה-tailnet עד שמישהו מתחבר אליו שוב. השדה **פג בתאריך** מראה מתי. בלוח הניהול של Tailscale, כבו את פקיעת המפתח לרחפנים שאתם פורסים.
@@ -63,4 +63,3 @@ ping <drone tailscale ip>
 
 - לא מצליחים לעשות ping לרחפן: [VPN מחובר אבל לא מצליחים להגיע לרחפן](../troubleshooting/vpn-cant-reach-drone.mdx)
 - ה-ping עובד, אבל אין טלמטריה: [אין טלמטריה בתחנת הקרקע](../troubleshooting/no-telemetry-in-gcs.mdx)
-- אם הרחפן יזווג מאוחר יותר ל-Fleet Manager ותבחרו ב-**החלף את ה-VPN הקיים ברשת Fleet Manager**, הוא יעזוב את ה-tailnet שלכם וייכנס לרשת של הארגון.

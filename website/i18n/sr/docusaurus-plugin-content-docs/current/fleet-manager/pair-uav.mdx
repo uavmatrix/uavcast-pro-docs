@@ -77,7 +77,7 @@ Red koji se završava sa `succeeded!` znači da je port otvoren. Sve ostalo ukaz
 
 ## Pošaljite video i telemetriju zemaljskoj stanici {#send-video-and-telemetry-to-a-ground-station}
 
-Uparivanje ne pokreće nijedan strim. Da letite iz QGroundControl ili Mission Planner, [povežite zemaljsku stanicu](./connect-gcs.mdx) na VPN i dodajte [dodelu strima](./network/stream-bindings.mdx). Fleet Manager daje svakoj dodeli sopstveni blok portova (video, mesto za kameru 2 i zvuk, i telemetriju), pa više dronova može da strimuje na jednu zemaljsku stanicu istovremeno. Prvi dron koristi podrazumevane 5600 i 14550, a ostale portove pročitajte u koloni **Portovi** dodele.
+Uparivanje ne pokreće nijedan strim, a Fleet Manager već prikazuje dron na živoj mapi sa telemetrijom i bez dodatnog podešavanja. Da biste ga leteli iz zasebnog softvera za zemaljsku kontrolu na sopstvenom računaru, pogledajte [Povežite zemaljsku stanicu](./connect-gcs.mdx): MavCraft se povezuje preko direktne veze drona, a QGroundControl ili Mission Planner preko VPN-a samog drona.
 
 ## Ako uparivanje ne uspe {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Više uzroka i provera: [Kod za uparivanje nije važeći ili je istekao](../trou
 
 ## Ponovno uparivanje istog drona {#pairing-the-same-drone-again}
 
-Ponovno uparivanje drona u **istu** organizaciju čuva njegovo ime, istoriju telemetrije i dodele strimova i samo obnavlja sertifikat. Potrebno je kada izaberete **Prekini vezu sa flotom** u UAVcast-Pro ili kada Fleet Manager prikaže **Potrebno ponovno uparivanje**. Pogledajte [Ponovo upariti dron](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Ponovno uparivanje drona u **istu** organizaciju čuva njegovo ime i istoriju telemetrije i samo obnavlja sertifikat. Potrebno je kada izaberete **Prekini vezu sa flotom** u UAVcast-Pro ili kada Fleet Manager prikaže **Potrebno ponovno uparivanje**. Pogledajte [Ponovo upariti dron](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

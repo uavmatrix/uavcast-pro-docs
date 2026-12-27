@@ -63,7 +63,7 @@ El indicador **Carga del sistema** muestra cuánto trabaja el codificador. En un
 
 **Vista Previa en Vivo** reproduce el stream en el navegador a través del servidor de medios integrado (WebRTC en el puerto **8889**). Va unos cientos de milisegundos por detrás del stream UDP que recibe tu estación de control en tierra, según la red. Usa el botón de abrir en una pestaña nueva para verlo a pantalla completa. Los navegadores inician la vista previa silenciada; activa el sonido en el reproductor si usas [audio](./audio.mdx).
 
-La vista previa necesita que el navegador llegue directamente al puerto 8889 del dron. Funciona en la LAN y por VPN, pero no a través de **Open via Proxy** de Fleet Manager, que solo transporta la interfaz web. Usa **Open via VPN** para la vista previa.
+La vista previa necesita que el navegador llegue directamente al puerto 8889 del dron. Funciona en la LAN y por VPN, pero no a través de **Open via Proxy** de Fleet Manager, que solo transporta la interfaz web. Por internet, llega al dron por su propia dirección VPN (Tailscale o ZeroTier) para ver la vista previa.
 
 ## Cómo se envía el stream {/* #how-the-stream-is-sent */}
 

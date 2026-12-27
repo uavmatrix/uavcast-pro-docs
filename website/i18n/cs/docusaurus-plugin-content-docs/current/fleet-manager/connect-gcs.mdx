@@ -1,93 +1,58 @@
 ---
-title: "Připojení pozemní stanice k VPN aplikace Fleet Manager"
+title: "Připojení pozemní stanice k aplikaci Fleet Manager"
 sidebar_label: "Připojení pozemní stanice"
-description: "Připojte notebook s QGroundControl nebo Mission Planner k VPN vaší organizace jedním příkazem Tailscale a začněte přijímat video a telemetrii dronu."
+description: "Po spárování zobrazí Fleet Manager váš dron bez VPN a bez jakéhokoli nastavení. Létejte z MavCraftu přes přímé spojení dronu, nebo z QGroundControl či Mission Planner přes vlastní VPN dronu."
 sidebar_position: 4
 ---
 
 # Připojení pozemní stanice
 
-Pozemní stanice (GCS) je notebook nebo počítač, na kterém pilot spouští QGroundControl, Mission Planner nebo podobný program. Aby přes aplikaci Fleet Manager přijímala video a telemetrii dronu, připojí se k soukromé VPN vaší organizace. Potom rozhodnete, které drony na ni budou streamovat, pomocí [přiřazení streamů](./network/stream-bindings.mdx).
+Jakmile je dron [spárovaný](./pair-uav.mdx), Fleet Manager ho už zobrazuje na živé mapě, přenáší jeho telemetrii a umožňuje ho ovládat – bez VPN a bez jakéhokoli nastavení. Toto spojení běží přes šifrované spojení samotného dronu, takže pro většinu týmů **zde není nic dalšího na práci**: Fleet Manager je vaše pozemní stanice v prohlížeči.
 
-Připojení jedné pozemní stanice zabere asi pět minut.
+Zbytek této stránky potřebujete jen tehdy, pokud chcete dron létat i z odděleného pozemního řídicího softwaru na vlastním počítači.
 
-## Než začnete {#before-you-begin}
-
-- **Role Vlastník nebo Správce.** Pozorovatelé vidí stránku **Síť**, ale ověřovací klíč ani příkaz pro připojení neuvidí a nemohou zapnout VPN ani nastavovat zařízení. Zobrazí se jim *Požádejte vlastníka nebo správce této organizace, aby k VPN připojil nové zařízení.*
-- **Zapnutá VPN** pro organizaci. Pokud stránka **Síť** zobrazuje **Zapnout síť VPN**, nejdřív ji vyberte. Viz [Síť a VPN](./network/index.mdx).
-- **Administrátorská oprávnění** na počítači pozemní stanice, abyste mohli nainstalovat Tailscale a spustit jeden příkaz.
-- Alespoň jeden dron [spárovaný](./pair-uav.mdx) a připojený k VPN.
-
-:::note Fleet Manager provozuje vlastní VPN server
-Síť organizace používá klienta Tailscale, ale řídicí server aplikace Fleet Manager, ne účet na tailscale.com. Registrovat se u Tailscale nepotřebujete. Pokud je počítač už v jiné síti Tailscale, příkaz níže ho přesune do sítě vaší organizace.
+:::note VPN aplikace Fleet Manager byla vyřazena
+Fleet Manager už pro vaši organizaci neprovozuje soukromou VPN. Drony se dostanou k Fleet Manageru přes své vlastní šifrované spojení a pozemní stanice se připojí buď přes přímé spojení dronu, nebo přes vlastní VPN dronu, jak je popsáno níže. Vlastní síť Tailscale nebo ZeroTier dronu, nastavená v UAVcast-Pro, dál funguje.
 :::
 
-## Připojení pozemní stanice k VPN {#join-the-ground-station-to-the-vpn}
+## Létání z MavCraftu {#fly-from-mavcraft}
+
+[MavCraft](../mavcraft/index.mdx) je pozemní řídicí aplikace UAVmatrix pro Windows, macOS a Linux. Připojuje se přímo k dronu přes jeho **přímé spojení** – bez VPN, bez přesměrování portů a bez čehokoli, co byste museli otevírat na routeru.
 
 <Steps>
 
-1. **Nainstalujte Tailscale** na pozemní stanici z [tailscale.com/download](https://tailscale.com/download) (Windows, macOS nebo Linux).
+1. **Zkopírujte Connect ID dronu.**
+   Ve Fleet Manageru otevřete v postranním panelu **Connect GCS**. Každý váš dron zobrazuje **Connect ID**, kód, který identifikuje jeho přímé spojení. Zkopírujte Connect ID dronu, kterým chcete létat.
 
-2. **Zkopírujte příkaz pro připojení.**
-   V aplikaci Fleet Manager otevřete **Síť**, zůstaňte na záložce **Zařízení** a najděte **Připojit zařízení**. Pod **Příkaz pro připojení GCS** zkopírujte příkaz. Vypadá takto:
+2. **Přidejte spojení v MavCraftu.**
+   V MavCraftu přidejte spojení a vložte Connect ID. (Otevření karty **Open in MavCraft** u dronu ve Fleet Manageru Connect ID doplní za vás.)
 
-   ```bash title="Příkaz pro připojení GCS"
-   tailscale up --authkey=<your-org-key> --login-server=https://vpn-connect.uavmatrix.com
-   ```
-
-   <Screenshot id="fleet-manager/network--connect-device" alt="Karta Připojit zařízení s varováním pro počítač GCS a příkazem tailscale up" caption="Síť → Zařízení → Připojit zařízení, s varováním pro počítač GCS a tlačítkem pro kopírování vedle příkazu (ověřovací klíč je rozmazaný)." />
-
-   :::danger Jen pro pozemní stanici
-   Tento příkaz nevkládejte do UAVcast-Pro a nespouštějte ho na dronu. Drony se připojují k VPN při párování, nebo pomocí **Odeslat do dronu** na téže stránce.
-   :::
-
-3. **Spusťte příkaz jako správce.**
-   - Windows: otevřete **Terminál** nebo **PowerShell** pomocí **Spustit jako správce** a vložte příkaz.
-   - macOS a Linux: vložte příkaz do terminálu s předponou `sudo`.
-
-   Když příkaz doběhne bez chyby, je počítač v síti. `tailscale status` vypíše drony a další zařízení, která vidí.
-
-4. **Najděte počítač v seznamu Připojená zařízení.**
-   Zpátky v aplikaci Fleet Manager se počítač objeví v **Připojená zařízení** se svým názvem hostitele a adresou `100.x.y.z`. Pokud se do pár sekund neukáže, vyberte **Synchronizovat**. Nové zařízení má typ **Neznámý** a hlášení říká, kolik zařízení čeká na nastavení.
-
-5. **Označte ho jako pozemní stanici.**
-   Ve sloupci **Typ** vyberte **Nakonfigurovat**. Zvolte **Pozemní stanice (GCS)**, vyberte **Pokračovat** a potom **Dokončit nastavení**.
-
-   <Screenshot id="fleet-manager/network--setup-wizard" alt="Průvodce nastavením zařízení s otázkou, o jaký typ zařízení jde, a vybranou pozemní stanicí" caption="Dialog Nakonfigurovat: O jaký typ zařízení jde? S vybranou položkou Pozemní stanice (GCS) pro notebook s názvem ops-laptop-03." />
+3. **Schvalte pozemní stanici na dronu.**
+   Otevřete UAVcast-Pro, přejděte na **Pozemní stanice → Přímé spojení** a u čekající pozemní stanice vyberte **Povolit**. Potvrďte šestimístný kód, který zobrazí MavCraft.
 
 </Steps>
 
-Počítač teď má štítek **GCS** a při přidávání přiřazení streamu se zobrazí v seznamu **Pozemní stanice**.
+MavCraft pak přijímá video a telemetrii dronu přes přímé spojení. Každá pozemní stanice se schvaluje zvlášť pro každý dron, takže se jeden člověk nikdy nedostane k dronu jiného operátora.
 
-:::tip Pojmenujte pozemní stanice podle člověka nebo funkce
-V nabídce akcí zařízení (tlačítko **⋯**) použijte **Přejmenovat** a dejte mu název, například „Terénní notebook – tým Sever“. Seznamy přiřazení se ve velké flotile čtou mnohem lépe.
-:::
+## Létání z QGroundControl nebo Mission Planner {#fly-from-qgroundcontrol-or-mission-planner}
 
-## Začátek příjmu dronu {#start-receiving-a-drone}
+QGroundControl a Mission Planner se k dronu dostávají přes privátní síť, ne přes přímé spojení. Fleet Manager tuto síť už neposkytuje, takže použijte **vlastní VPN dronu**:
 
 <Steps>
 
-1. Přejděte na **Síť → Přiřazení streamů** a vyberte **Přidat přiřazení**.
-2. Vyberte **Dron** a **Pozemní stanici**, potom zvolte **Vytvořit přiřazení**. Dron musí být online.
-3. Porty si přečtěte ve sloupci **Porty**, například `5600 / 14550`.
-4. Ve svém programu pro řízení pozemní stanice nastavte poslech na tyto porty:
-   - **QGroundControl:** telemetrie na UDP 14550 se připojí automaticky. Pro video otevřete **Application Settings → Video** (v starších verzích pod **General**), nastavte **Source** na **UDP h.264 Video Stream** a jako port UDP zadejte video port přiřazení (v aktuálních verzích **UDP URL** `0.0.0.0:<port>`). Pro další drony přidejte UDP spojení na telemetrický port každého přiřazení v **Application Settings → Comm Links**.
+1. **Zapněte VPN v UAVcast-Pro.**
+   Na dronu otevřete UAVcast-Pro a v nastavení VPN zapněte **Tailscale** nebo **ZeroTier**. Viz [Dosah na dron přes 4G s VPN](../uavcast-pro/connectivity/vpn.mdx).
+
+2. **Připojte pozemní stanici do stejné sítě.**
+   Připojte notebook s QGroundControl nebo Mission Planner do stejné sítě Tailscale (tailnet) nebo ZeroTier, aby měl s dronem společnou privátní adresu.
+
+3. **Pošlete na ni streamy.**
+   V UAVcast-Pro otevřete **Pozemní stanice** a přidejte VPN adresu notebooku jako cíl s jeho porty pro telemetrii a video. Viz [Posílejte telemetrii a video z dronu do pozemní stanice](../uavcast-pro/ground-stations/index.mdx).
+
+4. **Připojte pozemní řídicí software.**
+   - **QGroundControl:** telemetrie na UDP 14550 se připojí automaticky. Pro video otevřete **Application Settings → Video**, nastavte **Source** na **UDP h.264 Video Stream** a jako port UDP zadejte port, který jste nastavili v UAVcast-Pro.
    - **Mission Planner:** v rozbalovacím seznamu pro připojení vyberte **UDP**, zvolte **Connect** a zadejte port telemetrie.
 
 </Steps>
 
-Více podrobností, včetně více dronů na jedné pozemní stanici: [Přiřazení streamů](./network/stream-bindings.mdx) a [Stream na více pozemních stanic](../guides/multiple-ground-stations.mdx).
-
-## Ověřovací klíč {#the-auth-key}
-
-Příkaz obsahuje opakovaně použitelný klíč pro síť vaší organizace. Platí 90 dní a dá se použít na libovolném počtu pozemních stanic. Vlastníci a správci mohou v **Připojit zařízení** vybrat tlačítko obnovení a vytvořit nový klíč. Pozemní stanice, které se už připojily, zůstanou připojené. Pokud karta hlásí **Není k dispozici žádný platný ověřovací klíč. Pro připojení zařízení vygenerujte nový.**, klíč vypršel. Vytvořte nový.
-
-## Odebrání pozemní stanice {#remove-a-ground-station}
-
-Na **Síť → Zařízení** otevřete nabídku akcí zařízení a vyberte **Odebrat zařízení**. Tím ho odeberete z VPN a smažete jeho přiřazení streamů. Chcete-li ho později znovu připojit, spusťte příkaz pro připojení znovu.
-
-## Řešení problémů {#troubleshooting}
-
-- **Příkaz selže nebo vyprší čas:** zkontrolujte, že počítač dosáhne na `https://vpn-connect.uavmatrix.com` a že klíč nevypršel.
-- **Pozemní stanice je připojená, ale nejdou telemetrie ani video:** zkontrolujte, že existuje přiřazení, že jsou zapnuté **Video** a **Telemetrie** a že program pozemní stanice naslouchá na portech přiřazení. Brána firewall Windows často blokuje příchozí UDP pro novou aplikaci. Viz [Žádná telemetrie v pozemní stanici](../troubleshooting/no-telemetry-in-gcs.mdx) a [Žádné video v pozemní stanici](../troubleshooting/no-video-in-gcs.mdx).
-- **Dron nejde přes VPN dosáhnout:** viz [VPN je připojená, ale k dronu se nelze dostat](../troubleshooting/vpn-cant-reach-drone.mdx).
+Pro více dronů na jednom notebooku a rozložení portů viz [Streamování na více pozemních stanic](../guides/multiple-ground-stations.mdx).

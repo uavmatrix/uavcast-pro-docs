@@ -21,7 +21,7 @@ sidebar_position: 6
 
 ### 认证密钥（Auth key） {/* #auth-key */}
 
-一种 Tailscale 密钥，可在无需浏览器的情况下将设备登录到 tailnet。Fleet Manager 使用认证密钥将地面站加入组织的 VPN。
+一种 Tailscale 密钥，可在无需浏览器的情况下将设备登录到 tailnet。UAVcast-Pro 可以使用它将无人机加入您的 Tailscale 网络。
 
 ### 比特率（Bitrate） {/* #bitrate */}
 
@@ -119,10 +119,6 @@ UAVcast-Pro 用于视频和遥测的传输方式：速度快、无重传，从�
 
 ArduPilot 参数，用于设置串口所使用的协议（2 = MAVLink2）及其波特率。
 
-### 流绑定（Stream binding） {/* #stream-binding */}
-
-在 Fleet Manager 中，将一架无人机的视频和遥测数据通过各自端口发送至某一地面站的链路。
-
 ### sysid / compid {/* #sysid--compid */}
 
 MAVLink 系统 ID（哪一台飞行器）和组件 ID（该飞行器的哪一个部件）。飞行控制器通常为 sysid 1、compid 1。
@@ -133,11 +129,11 @@ MAVLink 系统 ID（哪一台飞行器）和组件 ID（该飞行器的哪一个
 
 ### Tailscale {/* #tailscale */}
 
-基于 WireGuard 的 VPN。UAVcast-Pro 可以加入您的 tailnet，或 Fleet Manager 组织网络。
+基于 WireGuard 的 VPN。UAVcast-Pro 可以加入您的 tailnet。
 
 ### UAVnet {/* #uavnet */}
 
-UAVmatrix 托管的 ZeroTier 网络控制器，地址为 uavnet.uavmatrix.com。该服务即将停止，将由 Fleet Manager VPN 取代；现有用户应迁移至 Fleet Manager。
+UAVmatrix 托管的 ZeroTier 网络控制器，地址为 uavnet.uavmatrix.com。该服务即将停止；现有用户应迁移至您自己的 Tailscale 或 ZeroTier 网络。
 
 ### VRS（虚拟参考站） {/* #vrs-virtual-reference-station */}
 

@@ -24,7 +24,7 @@ UAVcast-Pro **trimite** telemetria și video-ul către fiecare stație la sol. S
 Din versiunea v6.5.0, routerul de telemetrie nu mai ascultă pe TCP 5760. Stațiile la sol se conectează prin UDP la destinațiile pe care le adăugați.
 :::
 
-**Cu atribuiri de flux Fleet Manager**, prima dronă legată de o stație la sol folosește 5600/14550, iar fiecare dronă în plus primește propriul bloc de porturi: un port video, cu loc pentru camera 2 și audio după el, și un port de telemetrie. Citiți porturile de pe fiecare atribuire.
+Când mai multe drone transmit către o stație la sol, dați fiecăreia propriile porturi în UAVcast-Pro: un port video, cu loc pentru camera 2 și audio după el, și un port de telemetrie. Prima dronă folosește 5600/14550.
 
 ## Dronă: servicii la care vă conectați {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Drona deschide singură aceste conexiuni. Rețelele care permit doar trafic web 
 | `install.uavmatrix.com` | 443 | HTTPS | Programul de instalare și actualizările |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Asocierea cu Fleet Manager |
 | Broker-ul Fleet Manager | **8883** | MQTT peste TLS (certificate de client) | Starea, telemetria și comenzile din Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Serverul de autentificare al VPN-ului Fleet Manager |
 | Casterul dvs. NTRIP | 2101 (sau cât este setat) | TCP, TLS opțional | Corecțiile RTCM |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (și 443 ca rezervă) | UDP | Tunelurile VPN |
 | Furnizorul dvs. DNS | 443 | HTTPS | Actualizările DNS dinamic |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Adăugați mai multe porturi dacă folosiți alte porturi de telemetrie sau video ori mai multe drone prin atribuiri de flux Fleet Manager.
+Adăugați mai multe porturi dacă folosiți alte porturi de telemetrie sau video ori mai multe drone către aceeași stație la sol.

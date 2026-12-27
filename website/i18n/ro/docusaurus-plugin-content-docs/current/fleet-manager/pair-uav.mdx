@@ -77,7 +77,7 @@ O linie care se termină cu `succeeded!` înseamnă că portul este deschis. Ori
 
 ## Trimiterea video și a telemetriei către o stație de sol {#send-video-and-telemetry-to-a-ground-station}
 
-Asocierea nu pornește fluxuri. Ca să zburați din QGroundControl sau Mission Planner, [conectați o stație de sol](./connect-gcs.mdx) la VPN și adăugați o [atribuire de flux](./network/stream-bindings.mdx). Fleet Manager dă fiecărei atribuiri propriul bloc de porturi (video, loc pentru camera 2 și audio, și telemetrie), astfel că mai multe drone pot transmite simultan către o singură stație de sol. Prima dronă folosește valorile implicite, 5600 și 14550; celelalte se citesc din coloana **Porturi** a atribuirii.
+Asocierea nu pornește fluxuri, iar Fleet Manager afișează deja drona pe harta în timp real, cu telemetria și fără configurare suplimentară. Ca să o zburați dintr-un software de control la sol separat, de pe propriul calculator, consultați [Conectarea unei stații de sol](./connect-gcs.mdx): MavCraft se conectează prin **Direct link**, iar QGroundControl sau Mission Planner prin propriul VPN al dronei.
 
 ## Dacă asocierea eșuează {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Mai multe cauze și verificări: [Codul de asociere nu este valid sau a expirat]
 
 ## Asocierea aceleiași drone din nou {#pairing-the-same-drone-again}
 
-Reasocierea unei drone în **aceeași** organizație îi păstrează numele, istoricul telemetriei și atribuirile de fluxuri și reînnoiește doar certificatul. Aveți nevoie de asta după ce selectați **Deconectează-te de la Fleet** în UAVcast-Pro sau când Fleet Manager afișează **Reasociere necesară**. Consultați [Reasocierea unei drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Reasocierea unei drone în **aceeași** organizație îi păstrează numele și istoricul telemetriei și reînnoiește doar certificatul. Aveți nevoie de asta după ce selectați **Deconectează-te de la Fleet** în UAVcast-Pro sau când Fleet Manager afișează **Reasociere necesară**. Consultați [Reasocierea unei drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

@@ -111,20 +111,19 @@ Vous avez maintenant la télémétrie et la vidéo sur votre réseau local. La l
 
 ## 6. Voler en 4G/LTE {#6-fly-over-4glte}
 
-Sur un réseau mobile, le drone n'a pas d'adresse que votre ordinateur peut atteindre : les deux rejoignent donc le même VPN. Le VPN Fleet Manager est inclus dans votre licence.
+Sur un réseau mobile, le drone n'a pas d'adresse que votre ordinateur peut atteindre : les deux rejoignent donc le même VPN, votre propre réseau Tailscale ou ZeroTier.
 
 <Steps>
 
 1. Branchez le modem. Dans **Modem**, réglez **Type de modem** sur **HiLink** ou **Traditionnel (PPP)**. Laissez **Nom du point d'accès (APN, facultatif)** vide : UAVcast-Pro trouve l'APN. Voir [Modem cellulaire](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Connectez-vous à [Fleet Manager](https://fleet-manager.uavmatrix.com), ouvrez **Réseau** et sélectionnez **Activer le réseau VPN** s'il n'est pas encore activé.
-3. Appairez le drone : dans UAVcast-Pro, allez dans **Gestion → Gestion de flotte → Connexion à Fleet Manager**, puis saisissez le code dans Fleet Manager, sous **Flotte → Appairer un appareil**. Gardez cochée l'option **Activer le VPN pour ce drone**.
-4. Connectez l'ordinateur au VPN : installez Tailscale et exécutez la **Commande de connexion GCS** depuis la page **Réseau** de Fleet Manager, puis marquez l'ordinateur comme **Station de contrôle au sol (GCS)**.
-5. Dans **Réseau → Affectations des flux**, ajoutez une affectation entre le drone et l'ordinateur. Fleet Manager envoie la destination au drone, et la colonne **Ports** indique les ports sur lesquels écouter.
-6. Dans **Réseaux**, sélectionnez **Priorité au modem (mode extérieur)** pour que le trafic passe par le modem lorsque le Wi-Fi tombe.
+2. Dans UAVcast-Pro, activez le **VPN** et connectez le drone à votre réseau Tailscale ou ZeroTier. Voir [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Connectez l'ordinateur au même VPN, et notez son adresse VPN.
+4. Dans **Stations sol**, ajoutez une destination avec l'adresse VPN de l'ordinateur et les ports de télémétrie et de vidéo.
+5. Dans **Réseaux**, sélectionnez **Priorité au modem (mode extérieur)** pour que le trafic passe par le modem lorsque le Wi-Fi tombe.
 
 </Steps>
 
-Procédure complète : [Voler hors vue directe en 4G](../guides/bvlos-4g.mdx). Vous avez déjà votre propre réseau Tailscale ou ZeroTier ? Connectez-y plutôt le drone et l'ordinateur, et utilisez l'adresse VPN de l'ordinateur comme destination : voir [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Procédure complète : [Voler hors vue directe en 4G](../guides/bvlos-4g.mdx).
 
 :::danger Régler un failsafe GCS avant de voler en 4G/LTE
 Les liaisons cellulaires se coupent. Vérifiez que le contrôleur de vol a un failsafe GCS configuré (`FS_GCS_ENABLE` sur ArduPilot, `NAV_DLL_ACT` sur PX4). La barre supérieure affiche **Failsafe GCS activé** ou **Failsafe GCS désactivé**.

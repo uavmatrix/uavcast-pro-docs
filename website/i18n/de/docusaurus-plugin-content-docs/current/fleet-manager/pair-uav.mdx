@@ -77,7 +77,7 @@ Eine Zeile, die mit `succeeded!` endet, bedeutet, dass der Port offen ist. Jede 
 
 ## Video und Telemetrie an eine Bodenstation senden {#send-video-and-telemetry-to-a-ground-station}
 
-Die Kopplung startet keine Streams. Um von QGroundControl oder Mission Planner aus zu fliegen, [verbinden Sie eine Bodenstation](./connect-gcs.mdx) mit dem VPN und legen eine [Stream-Bindung](./network/stream-bindings.mdx) an. Fleet Manager gibt jeder Bindung einen eigenen Block an Ports (Video, Platz für Kamera 2 und Audio sowie Telemetrie). So können mehrere Drohnen gleichzeitig an eine Bodenstation streamen. Die erste Drohne nutzt die Standardports 5600 und 14550. Die übrigen Ports lesen Sie in der Spalte **Ports** der Bindung ab.
+Die Kopplung startet keine Streams, und Fleet Manager zeigt die Drohne bereits mit Telemetrie auf der Live-Karte, ohne zusätzliche Einrichtung. Um sie aus einer separaten Bodenkontrollsoftware auf Ihrem eigenen Computer zu fliegen, siehe [Bodenstation verbinden](./connect-gcs.mdx): MavCraft verbindet sich über den direkten Link der Drohne, QGroundControl oder Mission Planner über das eigene VPN der Drohne.
 
 ## Wenn die Kopplung fehlschlägt {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Weitere Ursachen und Prüfungen: [Kopplungscode ungültig oder abgelaufen](../tr
 
 ## Dieselbe Drohne erneut koppeln {#pairing-the-same-drone-again}
 
-Koppeln Sie eine Drohne erneut in dieselbe Organisation, bleiben ihr Name, der Telemetrieverlauf und die Stream-Bindungen erhalten. Nur das Zertifikat wird erneuert. Das brauchen Sie, nachdem Sie in UAVcast-Pro **Von Fleet trennen** gewählt haben, oder wenn Fleet Manager **Erneut koppeln** anzeigt. Siehe [Drohne erneut koppeln](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Koppeln Sie eine Drohne erneut in dieselbe Organisation, bleiben ihr Name und der Telemetrieverlauf erhalten. Nur das Zertifikat wird erneuert. Das brauchen Sie, nachdem Sie in UAVcast-Pro **Von Fleet trennen** gewählt haben, oder wenn Fleet Manager **Erneut koppeln** anzeigt. Siehe [Drohne erneut koppeln](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

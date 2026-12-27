@@ -20,9 +20,8 @@ Start from what you see. Each row links to the fix, either below or on the share
 | Drone **OFFLINE** | No internet, port 8883 blocked, or UAVcast-Pro not running | [Drone offline in Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Re-pair required** | Old connection certificate | [Re-pair a drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **NO MAVLINK** on the map | UAVcast-Pro has no data from the flight controller | [No MAVLink heartbeat](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Binding fails: **Failed to send configuration to drone - it may be offline** | Drone offline or didn't confirm within 15 s | [Binding won't save](#binding-wont-save) |
-| Binding exists, no telemetry or video in the ground station | Firewall, wrong port, or stream switched off | [No stream at the ground station](#no-stream-at-the-ground-station) |
-| Ground station joined the VPN but can't reach the drone | Device type, drone not on VPN, or UDP blocked | [VPN connected but can't reach the drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| No telemetry or video at the ground station | Firewall, wrong port, or the stream is switched off | [No stream at the ground station](#no-stream-at-the-ground-station) |
+| Ground station on the VPN can't reach the drone | Drone not on the VPN, wrong address, or UDP blocked | [VPN connected but can't reach the drone](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Commands don't work, **UAVcast Upgrade Required** | Drone offline, Viewer role, or old UAVcast-Pro | [Commands fail](#commands-fail) |
 | **Request timed out. UAVcast may be unreachable.** when opening UAVcast-Pro remotely | Slow link through the proxy | [Proxy is slow or incomplete](#proxy-is-slow-or-incomplete) |
 | Invitation email never arrived | Spam filter, or wrong address | [Invitation not received](#invitation-not-received) |
@@ -46,18 +45,14 @@ Start from what you see. Each row links to the fix, either below or on the share
 
 The drone has 15 minutes after the code's expiry to fetch its certificate. After that, pair again.
 
-## Binding won't save
-
-Fleet Manager only saves a binding after the drone confirms it. Check that the drone shows **ONLINE**, then try again. If the drone is online but bindings still fail, the drone may not be on the VPN: check **Network → Connected Devices** for it with type **UAV**, or use **Push to Drone**.
-
 ## No stream at the ground station
 
 <Steps>
 
-1. On **Network → Stream Bindings**, check that **Video** and **Telemetry** are switched on and note the **Ports**.
-2. Check that the ground station software listens on exactly those ports. Only the first drone on a laptop uses 5600 / 14550; every further drone has its own ports.
+1. In UAVcast-Pro on the drone, open **Ground Control Stations** and check that the ground station's destination has **Video** and **Telemetry** switched on, and note its ports.
+2. Check that the ground station software listens on exactly those ports. The defaults are 5600 for video and 14550 for telemetry; a second drone on the same laptop needs its own ports.
 3. Allow inbound UDP on those ports in the laptop's firewall. On Windows, allow QGroundControl or Mission Planner on **Private** and **Public** networks.
-4. Run `tailscale status` on the laptop and check that the drone is listed.
+4. If you connect over your own VPN, run `tailscale status` (or check ZeroTier) on the laptop and confirm the drone is listed.
 
 </Steps>
 
@@ -72,7 +67,7 @@ More detail: [No telemetry in the ground station](../troubleshooting/no-telemetr
 
 ## Proxy is slow or incomplete
 
-**Open via Proxy** passes each page request over the drone's link, with 30 seconds per request, and doesn't carry live (WebSocket) features. On a weak cellular link, wait for the page to finish loading, or join the VPN and use **Open via VPN**. See [Open UAVcast-Pro remotely](./fleet/remote-uavcast.mdx).
+**Open via Proxy** passes each page request over the drone's link, with 30 seconds per request, and doesn't carry live (WebSocket) features. On a weak cellular link, wait for the page to finish loading. See [Open UAVcast-Pro remotely](./fleet/remote-uavcast.mdx).
 
 ## Invitation not received
 

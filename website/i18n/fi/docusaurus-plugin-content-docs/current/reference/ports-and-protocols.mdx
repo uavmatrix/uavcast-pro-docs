@@ -24,7 +24,7 @@ UAVcast-Pro **lähettää** telemetrian ja videon jokaiselle maa-asemalle. Maa-a
 Versiosta 6.5.0 alkaen telemetriareititin ei kuuntele TCP-porttia 5760. Maa-asemat yhdistävät UDP:llä lisäämiisi kohteisiin.
 :::
 
-**Kun käytät Fleet Managerin striimikytkentöjä**, ensimmäinen maa-asemaan kytketty drone käyttää portteja 5600/14550, ja jokainen lisädrone saa oman porttilohkonsa: videoportin, jonka perässä on tilaa kameralle 2 ja äänelle, sekä telemetriaportin. Lue portit jokaisesta kytkennästä.
+Kun useampi drone striimaa yhteen maa-asemaan, anna jokaiselle omat portit UAVcast-Prossa: videoportti, jonka perässä on tilaa kameralle 2 ja äänelle, sekä telemetriaportti. Ensimmäinen drone käyttää portteja 5600/14550.
 
 ## Drone: palvelut, joihin yhdistät {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Dronen avaa nämä yhteydet itse. Verkot, jotka sallivat vain web-liikenteen, es
 | `install.uavmatrix.com` | 443 | HTTPS | Asennusohjelma ja päivitykset |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Fleet Managerin paritus |
 | Fleet Managerin välittäjä | **8883** | MQTT TLS:n yli (asiakassertifikaatit) | Fleet Managerin tila, telemetria ja komennot |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Fleet Managerin VPN-kirjautumispalvelin |
 | Oma NTRIP-palvelin | 2101 (tai asetettu portti) | TCP, valinnainen TLS | RTCM-korjaukset |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (ja varaportti 443) | UDP | VPN-tunnelit |
 | Oma DNS-palveluntarjoaja | 443 | HTTPS | Dynaamisen DNS:n päivitykset |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Lisää portteja, jos käytät muita telemetria- tai videoportteja tai useita dronia Fleet Managerin striimikytkentöjen kautta.
+Lisää portteja, jos käytät muita telemetria- tai videoportteja tai useita dronia yhteen maa-asemaan.

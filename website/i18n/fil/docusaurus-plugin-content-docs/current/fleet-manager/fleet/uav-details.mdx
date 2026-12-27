@@ -19,7 +19,7 @@ Live na data, itinutulak sa browser habang dumarating.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Tab na Overview ng mga detalye ng UAV na may card na UAVcast Application at card na MAVLink / Flight Controller" caption="Tab na Overview ng isang armed na VTOL sa AUTO: card na UAVcast Application na may Temp ng CPU, CPU, Memory at Disk, at card na MAVLink / Flight Controller na may baterya, GPS, altitude at heading." />
 
-Inilalarawan ng **UAVcast Application** ang companion computer: estado ng koneksyon (**Konektado**, **Naghihintay ng data...** o **Kumokonekta...**), **Hostname**, **Uptime**, **Temp ng CPU**, **CPU**, paggamit ng **Memory** at **Disk**, ang mga serbisyo ng UAVcast-Pro at ang estado ng mga ito, at ang network address ng drone (LAN at VPN). May mga button din ito para [buksan nang remote ang UAVcast-Pro](./remote-uavcast.mdx): **Buksan sa proxy** at, kapag nasa VPN ang drone, **Buksan sa VPN**.
+Inilalarawan ng **UAVcast Application** ang companion computer: estado ng koneksyon (**Konektado**, **Naghihintay ng data...** o **Kumokonekta...**), **Hostname**, **Uptime**, **Temp ng CPU**, **CPU**, paggamit ng **Memory** at **Disk**, ang mga serbisyo ng UAVcast-Pro at ang estado ng mga ito, at ang network address ng drone (LAN at VPN). May button din ito para [buksan nang remote ang UAVcast-Pro](./remote-uavcast.mdx): **Buksan sa proxy**.
 
 **MAVLink / Flight Controller** ang nagpapakita ng iniulat ng flight controller: **NAKA-ARM** o **NAKA-DISARM**, mga flag na **FAILSAFE** at **GCS Failsafe**, **Baterya**, **GPS** (mga satellite at fix), **Altitude** at **Heading**.
 
@@ -27,9 +27,9 @@ Inilalarawan ng **UAVcast Application** ang companion computer: estado ng koneks
 Bumabagal ang Raspberry Pi na sobrang init, at ang video ang unang naaapektuhan. Kung tumataas ang **Temp ng CPU** habang lumilipad, tingnan ang [Undervoltage at throttling](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Mga konektadong ground station {#connected-ground-stations}
+### Open in MavCraft {#open-in-mavcraft}
 
-Sa ibaba ng mga card, inililista ng **Mga konektadong ground station** ang mga ground station na tumatanggap ng stream ng drone na ito, na may mga switch na **Video** at **Telemetry** at mga button na **I-pause** / **Ituloy**. Ang **Magdagdag ng GCS** (Owner at Admin) ay nagkakabit ng isa pang ground station sa drone na ito. Gumagawa ito ng parehong stream binding gaya ng sa **Network → Mga stream binding**, gamit ang susunod na libreng port sa ground station na iyon, at ipinapadala ang bagong destination sa drone. Tingnan ang [Mga stream binding](../network/stream-bindings.mdx).
+Sa ibaba ng mga card, may card na **Open in MavCraft** na nagpapakita ng **Connect ID** ng drone para sa direct link nito. Kopyahin ito para lumipad ng drone mula sa [MavCraft](../../mavcraft/index.mdx) nang walang VPN. Para sa QGroundControl o Mission Planner, tingnan ang [Ikonekta ang ground station](../connect-gcs.mdx).
 
 ## Terminal {#terminal}
 

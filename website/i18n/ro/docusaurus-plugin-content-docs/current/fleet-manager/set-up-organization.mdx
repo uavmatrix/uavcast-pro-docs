@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Configurarea organizației
 
-Totul în Fleet Manager aparține unei organizații: dronele, misiunile, rețeaua VPN, atribuirile de fluxuri și membrii echipei. Creați una înainte de a asocia prima dronă.
+Totul în Fleet Manager aparține unei organizații: dronele, misiunile și membrii echipei. Creați una înainte de a asocia prima dronă.
 
 ## Conectarea {#sign-in}
 
@@ -31,7 +31,7 @@ Datele de profil (nume, e-mail, parolă) se administrează în contul UAVmatrix,
 
 <Steps>
 
-1. Deschideți comutatorul de organizație din partea de sus a barei laterale și selectați **Creează organizația**. Dacă nu aveți încă o organizație, pagini precum **Flotă** și **Rețea** afișează și **Nicio organizație încă**, cu butonul **Creează organizația**.
+1. Deschideți comutatorul de organizație din partea de sus a barei laterale și selectați **Creează organizația**. Dacă nu aveți încă o organizație, pagini precum **Flotă** și **Connect GCS** afișează și **Nicio organizație încă**, cu butonul **Creează organizația**.
 2. Introduceți **Numele organizației** (între 2 și 50 de caractere), de exemplu numele companiei sau „Operațiuni de cartografiere Nord”. Adăugați o **Descriere (opțional)** dacă doriți.
 3. Selectați **Creează**.
 
@@ -39,7 +39,7 @@ Datele de profil (nume, e-mail, parolă) se administrează în contul UAVmatrix,
 
 <Screenshot id="fleet-manager/onboarding--create-organization" alt="Dialogul Creează organizația cu câmpurile Numele organizației și Descriere" caption="Dialogul Creează organizația, completat cu un nume de companie, cum ar fi Nordic Aerial Survey AS." />
 
-Veți deveni **Proprietarul** organizației. Fleet Manager creează și o rețea VPN privată pentru organizație, în fundal. Ea rămâne oprită până când [activați VPN-ul](./network/index.mdx).
+Veți deveni **Proprietarul** organizației.
 
 :::note O organizație per proprietar
 Fiecare utilizator poate crea (deține) o singură organizație. Dacă încercați să creați a doua, Fleet Manager răspunde **Dețineți deja o organizație**. Puteți fi în continuare Administrator sau Observator în oricâte alte organizații, de exemplu ale unui client sau ale unui partener.
@@ -47,7 +47,7 @@ Fiecare utilizator poate crea (deține) o singură organizație. Dacă încerca�
 
 ## Comutarea între organizații {#switch-between-organizations}
 
-Dacă faceți parte din mai multe organizații, comutatorul din partea de sus a barei laterale le listează sub **Organizații**. Organizația aleasă determină ce afișează **Flotă**, **Harta flotei**, **Misiuni**, **Rețea** și panoul de control. Fleet Manager reține alegerea în acest browser.
+Dacă faceți parte din mai multe organizații, comutatorul din partea de sus a barei laterale le listează sub **Organizații**. Organizația aleasă determină ce afișează **Flotă**, **Harta flotei**, **Misiuni**, **Connect GCS** și panoul de control. Fleet Manager reține alegerea în acest browser.
 
 <Screenshot id="fleet-manager/dashboard--organization-switcher" alt="Comutatorul de organizație din bara laterală deschis, cu două organizații listate" caption="Comutatorul de organizație deschis, cu Nordwind Aerial Services și Nordwind R&D Sandbox." />
 
@@ -56,7 +56,7 @@ Dacă faceți parte din mai multe organizații, comutatorul din partea de sus a 
 Accesați **Setări → Organizații**. Fila listează organizațiile în care sunteți Proprietar sau Administrator.
 
 - **Redenumire sau schimbarea descrierii:** Proprietar sau Administrator. Modificați **Nume** sau **Descriere** și selectați **Salvează modificările**.
-- **Ștergere:** doar Proprietarul. Selectați **Șterge organizația** și confirmați. Acest lucru elimină toate dronele, istoricul lor de telemetrie, misiunile, atribuirile de fluxuri și apartenențele la echipă, iar acțiunea nu poate fi anulată.
+- **Ștergere:** doar Proprietarul. Selectați **Șterge organizația** și confirmați. Acest lucru elimină toate dronele, istoricul lor de telemetrie, misiunile și apartenențele la echipă, iar acțiunea nu poate fi anulată.
 
 <Screenshot id="fleet-manager/settings--organizations" alt="Fila Organizații din Setări, cu câmpurile pentru nume și descriere și butonul Șterge organizația" caption="Setări → Organizații pentru Proprietar, cu Salvează modificările și Șterge organizația." />
 

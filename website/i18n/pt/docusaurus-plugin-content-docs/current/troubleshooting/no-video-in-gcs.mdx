@@ -58,10 +58,10 @@ O UAVcast-Pro só envia vídeo para destinos em que o vídeo está ativado. Tele
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Porta de Vídeo 5600 e a chave Ativar Vídeo ligada" caption="Estações de Controle Terrestre: um destino com Ativar Vídeo ligado e Porta de Vídeo 5600." />
 
 :::warning Voando pelo 4G? Use o IP da VPN
-Em um link celular, o drone não consegue alcançar o endereço local do seu notebook (como `192.168.1.20`). Use o endereço que o notebook tem na VPN (Fleet Manager VPN, Tailscale ou ZeroTier). No Windows, execute `ipconfig` e procure o adaptador Tailscale ou ZeroTier.
+Em um link celular, o drone não consegue alcançar o endereço local do seu notebook (como `192.168.1.20`). Use o endereço que o notebook tem na VPN (sua própria rede Tailscale ou ZeroTier). No Windows, execute `ipconfig` e procure o adaptador Tailscale ou ZeroTier.
 :::
 
-Usando o Fleet Manager? Os destinos são criados para você quando você adiciona uma vinculação de fluxo, e cada drone extra na mesma estação recebe suas próprias portas. Confira a porta de vídeo mostrada na vinculação, não a 5600. Veja [Vinculações de fluxo](../fleet-manager/network/stream-bindings.mdx).
+Voando com um drone pareado a partir de uma estação de controle terrestre? Veja [Conectar uma estação de controle terrestre ao Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Verificação 3: libere a UDP 5600 no firewall {/* #check-3 */}
 

@@ -1,13 +1,13 @@
 ---
 title: "Flotta bevezetése a Fleet Managerrel"
 sidebar_label: "Flotta bevezetése"
-description: "Tervezze meg a licenceket, majd nevezze el, párosítsa és csatlakoztassa a 20+ UAVcast-Pro drónt az UAVmatrix Fleet Managerhez, csapatszerepekkel, a szervezeti VPN-nel és adatfolyam-hozzárendelésekkel."
+description: "Tervezze meg a licenceket, majd nevezze el, párosítsa és csatlakoztassa a 20+ UAVcast-Pro drónt az UAVmatrix Fleet Managerhez, csapatszerepekkel és földi állomásokkal."
 sidebar_position: 9
 ---
 
 # Flotta bevezetése a Fleet Managerrel
 
-Ez az útmutató végigvezeti, hogyan vihet be egy mondjuk 20 drónból álló flottát az [UAVmatrix Fleet Managerbe](../fleet-manager/index.mdx) egy lépésben: licencek, elnevezés, párosítás, a szervezeti VPN, és a földi állomások drónokhoz kötése. Feltételezi, hogy minden drónon már fut az UAVcast-Pro, a repülésvezérlő csatlakoztatva van, és van internet-hozzáférés.
+Ez az útmutató végigvezeti, hogyan vihet be egy mondjuk 20 drónból álló flottát az [UAVmatrix Fleet Managerbe](../fleet-manager/index.mdx) egy lépésben: licencek, elnevezés, párosítás, és a földi állomások csatlakoztatása. Feltételezi, hogy minden drónon már fut az UAVcast-Pro, a repülésvezérlő csatlakoztatva van, és van internet-hozzáférés.
 
 ## 1. A licencek megtervezése {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Ismételje meg minden drónnal. Két böngészőablakkal egymás mellett (a dró
 2. A Fleet Managerben lépjen a **Flotta → Eszköz párosítása** menübe.
 3. Kattintson a **Szervezet kiválasztása** gombra, majd az **Adja meg a párosítási kódot** gombra.
 4. **Eszköz megerősítése**: ellenőrizze a nevet, a gépnevet, az architektúrát és az UAVcast-verziót, hogy a helyes drónt párosítsa.
-5. **VPN-kapcsolat**: jelölje be a **VPN engedélyezése ennél az UAV-nál** lehetőséget, ha a földi állomásoknak a szervezet VPN-jén keresztül kell elérniük a drónt. Ha a drón már Tailscale-t használ, az **A meglévő VPN lecserélése a Fleet Manager hálózatára** lehetőség a szervezet hálózatára helyezi át.
-6. **Párosítás befejezése**. Az UAVcast-Pro szoftverben a **Fleet-kapcsolat** értéke **Csatlakozva** lesz.
+5. **Párosítás befejezése**. Az UAVcast-Pro szoftverben a **Fleet-kapcsolat** értéke **Csatlakozva** lesz.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Nyissa meg a **Flotta** menüt. Minden drónnak az online drónok között kell 
 
 ## 6. A földi állomások csatlakoztatása {#6-connect-the-ground-stations}
 
-<Steps>
+A Fleet Manager maga is megjeleníti az összes drónt az élő térképen telemetriával és vezérléssel, VPN nélkül és előzetes beállítás nélkül. Ha a drónt az üzemeltető számítógépén futó földi irányítószoftverből szeretné repülni:
 
-1. Lépjen a **Hálózat** menübe, és nyomja meg a **VPN-hálózat engedélyezése** gombot, ha a szervezet VPN-je még nincs bekapcsolva.
-2. Nyomja meg az **Eszköz csatlakoztatása** gombot, válassza a **Földi irányítóállomás (GCS)** lehetőséget, és másolja ki a **GCS csatlakozási parancs** feliratú parancsot. Futtassa terminálban **a földi állomás laptopján**, ahol a Tailscale telepítve van. Ne illessze be az UAVcast-Pro szoftverbe.
-3. A laptop a csatlakozás után a **Földi állomások** alatt jelenik meg.
-4. Az **Adatfolyam-hozzárendelések** alatt nyomja meg az **Adatfolyam-hozzárendelés hozzáadása** gombot, és kösse minden drónt ahhoz a földi állomáshoz, amelyiknek az adatokat kell fogadnia. A drónnak online-nak kell lennie, mert a Fleet Manager oda küldi a célt.
-5. Minden hozzárendelés a földi állomáson saját portblokkot kap: az első drón az alapértelmezetteket használja, 5600 (videó) és 14550 (telemetria), minden további drón a következő szabad blokkot kapja. Állítsa be a földi állomás szoftverét a minden hozzárendelésnél látható portokkal.
+- **MavCraft:** másolja ki a drón **Connect ID**-ját a Fleet Managerben lévő **Connect GCS** oldalról, és illessze be a MavCraftba. Az üzemeltető a drónon, az UAVcast-Pro szoftverben a **Ground Control Stations → Direct link** menüben hagyja jóvá a kapcsolatot. Nincs VPN, nincs porttovábbítás.
+- **QGroundControl vagy Mission Planner:** állítsa be a drón saját Tailscale- vagy ZeroTier-VPN-jét az UAVcast-Pro szoftverben, csatlakoztassa a laptopot ugyanarra a hálózatra, és a drón **Ground Control Stations** oldalán adja hozzá célként saját portokkal.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="A Fleet Manager Hálózat oldala, az adatfolyam-hozzárendelésekkel, amelyek több drónt kötnek egy földi állomáshoz, automatikusan kiosztott portokkal" caption="Hálózat → Adatfolyam-hozzárendelések: minden hozzárendelés mutatja a földi állomását, valamint a videó- és telemetriaportjait." />
-
-Részletek: [Földi állomás csatlakoztatása](../fleet-manager/connect-gcs.mdx) és [Adatfolyam-hozzárendelések](../fleet-manager/network/stream-bindings.mdx).
-
-:::note Kettős adatfolyam és hang
-Minden hozzárendelés saját portblokkot kap a földi állomáson, a videóportja után helyet hagyva a drón második kamerájának és hangjának, így több drón is használhat egy földi állomást.
-:::
+Részletek: [Földi állomás csatlakoztatása](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Napi használat {#7-day-to-day}
 

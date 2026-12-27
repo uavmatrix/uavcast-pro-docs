@@ -1,7 +1,7 @@
 ---
 title: "VPN er tilkoblet, men du når ikke dronen"
 sidebar_label: "VPN når ikke dronen"
-description: "Fleet Manager-VPN, Tailscale eller ZeroTier sier tilkoblet, men du får ikke ping til dronen? Sjekk autorisasjon, nettverket eller tailnettet, internett og IP-adressen til bakkestasjonen."
+description: "Tailscale eller ZeroTier sier tilkoblet, men du får ikke ping til dronen? Sjekk autorisasjon, nettverket eller tailnettet, internett og IP-adressen til bakkestasjonen."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ Både dronen og den bærbare datamaskinen din sier at de er på VPN-en, men `pin
 
 </Steps>
 
-På et privat ZeroTier-nettverk må hver enhet som blir med (drone, bærbar, nettbrett) autoriseres én gang i kontrolleren, før den får en adresse. (UAVnet-nettverk er også private; UAVnet fases ut, så gå over til VPN-en i Fleet Manager.)
+På et privat ZeroTier-nettverk må hver enhet som blir med (drone, bærbar, nettbrett) autoriseres én gang i kontrolleren, før den får en adresse. (UAVnet-nettverk er også private; UAVnet fases ut, så gå over til ditt eget Tailscale- eller ZeroTier-nettverk.)
 
 **Tailscale:** dronen viser **Tilkoblet** med en **IPv4-adresse** (100.x.y.z) når den er koblet til. Hvis den sier **Ikke tilkoblet**, bruk **Web-innlogging → Lag innloggings-URL**, eller fanen **Autentiseringsnøkkel** med en nøkkel fra Tailscale-administrasjonskonsollen din.
 
@@ -40,10 +40,8 @@ Begge ender må være på samme ZeroTier-nettverk eller samme tailnet.
 
 - **ZeroTier**: Koble den bærbare datamaskinen til samme nettverks-ID, og autoriser den også i kontrolleren din. På Windows sjekker du ZeroTier-ikonet i systemstatusfeltet. På Linux kjører du `sudo zerotier-cli listnetworks`. Statusen må være `OK`.
 - **Tailscale**: En Tailscale-klient er på ett tailnet om gangen. Kjør `tailscale status` på den bærbare datamaskinen. Dronen må stå i listen. Hvis ikke, er den bærbare datamaskinen logget inn med en annen konto eller et annet tailnet.
-- **Fleet Manager VPN**: Hvis dronen ble paret med Fleet Manager og VPN, er den på organisasjonens nettverk, ikke din personlige Tailscale. Koble den bærbare datamaskinen til med kommandoen Fleet Manager gir under **Nettverk** (`tailscale up --login-server=… --authkey=…`), og kjør den **på den bærbare datamaskinen, aldri på dronen**. Se [Koble til en bakkestasjon](../fleet-manager/connect-gcs.mdx).
-
-:::warning Paring kan erstatte VPN-en til dronen
-Når du parer en drone i Fleet Manager med **Erstatt eksisterende VPN med Fleet Manager-nettverket**, forlater dronen det nåværende Tailscale-nettverket og blir med i organisasjonens nettverk. Bærbare datamaskiner på det gamle tailnettet kan ikke lenger nå den.
+:::note Flyr du en paret drone fra en bakkestasjon?
+Fleet Manager kjører ikke lenger sitt eget VPN. For å nå en paret drone fra MavCraft, QGroundControl eller Mission Planner, se [Koble bakkestasjonen til Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## Sjekk 3: Utløpt Tailscale-nøkkel {/* #check-3 */}
@@ -66,4 +64,4 @@ Hvis `ping <drone-vpn-ip>` fungerer:
 
 [Last ned loggene](./collect-logs.mdx) med **VPN-behandler** valgt, og send dem til **support@uavmatrix.com**, sammen med utdata fra `zerotier-cli listnetworks` eller `tailscale status` fra både dronen og den bærbare datamaskinen.
 
-Se også: [VPN-innstillinger](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager-nettverket](../fleet-manager/network/index.mdx)
+Se også: [VPN-innstillinger](../uavcast-pro/connectivity/vpn.mdx) · [Koble bakkestasjonen til Fleet Manager](../fleet-manager/connect-gcs.mdx)

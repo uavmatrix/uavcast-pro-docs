@@ -34,7 +34,7 @@ sidebar_label: "目標位址"
 | 地面站所在位置 | 使用 |
 |---|---|
 | 與無人機位於相同的 Wi-Fi 或乙太網路 | 地面站的區域網路位址，例如 `192.168.1.20`。 |
-| 任何地方（透過 4G/LTE） | 地面站的 **VPN** 位址（ZeroTier、Tailscale 或 Fleet Manager）。請參閱 [VPN](../connectivity/vpn.mdx)。 |
+| 任何地方（透過 4G/LTE） | 地面站的 **VPN** 位址（您自己的 ZeroTier 或 Tailscale 網路）。請參閱 [VPN](../connectivity/vpn.mdx)。 |
 | 多台電腦 | 每台電腦各設定一個目標。 |
 
 ## 目標設定 {/* #destination-settings */}
@@ -86,9 +86,9 @@ sidebar_label: "目標位址"
 
 觀察者、酬載操作員或第二個螢幕請使用 **Read Only**：他們可以看到所有內容，但無法對飛行器下達指令。
 
-## 來自 Fleet Manager 的目標 {/* #destinations-from-fleet-manager */}
+## 從 Fleet Manager 核准直接連線 {/* #destinations-from-fleet-manager */}
 
-當無人機與 Fleet Manager 配對，且您在該處建立串流綁定時，Fleet Manager 會為您新增目標。這些卡片會顯示雲端圖示（*Managed by Fleet Manager*）。請在 Fleet Manager 中變更它們，而非在此處變更。請參閱[與 Fleet Manager 配對](../fleet-pairing.mdx)。
+當無人機已與 Fleet Manager 配對時，MavCraft 地面站可透過無人機的 direct link 連到無人機。此頁面的 **Direct link** 下會出現等待中的要求：選擇 **Allow**，並確認 6 位數代碼即可核准。請參閱[連接地面站](../../fleet-manager/connect-gcs.mdx)。
 
 ## 檢查資料是否正在流動 {/* #check-that-data-is-flowing */}
 

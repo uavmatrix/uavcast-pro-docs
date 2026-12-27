@@ -58,10 +58,10 @@ UAVcast-Pro skickar bara video till mål där video är påslagen. Telemetri och
 <Screenshot id="uavcast-pro/ground-control--video-enabled" alt="Videoport 5600 och brytaren Aktivera video påslagen" caption="Markstationer: ett mål med Aktivera video på och Videoport 5600." />
 
 :::warning Flyger du över 4G? Använd VPN-adressen
-Över mobilnätet når inte drönaren din bärbara dators lokala adress (som `192.168.1.20`). Använd den adress din bärbara dator har på VPN:et (Fleet Manager VPN, Tailscale eller ZeroTier). Kör `ipconfig` på Windows och leta efter Tailscale- eller ZeroTier-adaptern.
+Över mobilnätet når inte drönaren din bärbara dators lokala adress (som `192.168.1.20`). Använd den adress din bärbara dator har på VPN:et (ditt eget Tailscale- eller ZeroTier-nätverk). Kör `ipconfig` på Windows och leta efter Tailscale- eller ZeroTier-adaptern.
 :::
 
-Använder du Fleet Manager? Mål skapas åt dig när du lägger till en strömbindning, och varje extra drönare på samma markstation får egna portar. Kontrollera videoporten som visas på bindningen, inte 5600. Se [Strömbindningar](../fleet-manager/network/stream-bindings.mdx).
+Flyger du en parkopplad drönare från en markstation? Se [Anslut en markstation till Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Tillåt UDP 5600 i brandväggen {/* #check-3 */}
 

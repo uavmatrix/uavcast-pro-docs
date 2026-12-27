@@ -37,19 +37,19 @@ Fleet Manager نفسه لا يحدد عددًا. كل درون يحتاج إلى
 
 ### هل أحتاج إلى VPN؟ {#do-i-need-the-vpn}
 
-فقط لإرسال الفيديو والقياس عن بُعد من الدرونات إلى المحطات الأرضية عبر Fleet Manager. الخريطة والقياس والأوامر والمهام والطرفية والوصول عن بُعد إلى UAVcast-Pro تعمل كلها من دونه. راجع [الشبكة وVPN](./network/index.mdx).
+لا. لم يعد Fleet Manager يشغّل VPN خاصًا به. يعرض الدرونات ويرسمها على الخريطة ويتحكم بها عبر اتصالها المشفّر، دون أي إعداد. للطيران من MavCraft، اتصل عبر الرابط المباشر للدرون، ولا يحتاج ذلك إلى VPN. أما QGroundControl وMission Planner فيحتاجان فقط إلى شبكة تصل إلى الدرون، وذلك عبر شبكة Tailscale أو ZeroTier الخاصة بالدرون. راجع [ربط محطة أرضية](./connect-gcs.mdx).
 
 ### هل تستطيع محطة أرضية واحدة استقبال عدة درونات؟ {#can-one-ground-station-receive-several-drones}
 
-نعم. كل [ارتباط بث](./network/stream-bindings.mdx) يحصل على مجموعة منافذ خاصة به في تلك المحطة، مع مساحة لكاميرا ثانية وللصوت. يستخدم الدرون الأول 5600 / 14550.
+نعم. في MavCraft، صِل كل درون بـ Connect ID الخاص به. أما QGroundControl أو Mission Planner عبر VPN الخاص بك، فأضف وجهة في UAVcast-Pro لكل درون، ولكل واحدة منافذها الخاصة. راجع [البث إلى عدة محطات أرضية](../guides/multiple-ground-stations.mdx).
 
-### هل أستطيع الاستمرار في استخدام شبكة ZeroTier أو Tailscale الخاصة بي؟ {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
+### هل أستطيع استخدام شبكة ZeroTier أو Tailscale الخاصة بي؟ {#can-i-keep-using-my-own-zerotier-or-tailscale-network}
 
-نعم، إذا لم تكن بحاجة إلى ارتباطات البث في Fleet Manager. يمكنك رفض VPN عند الاقتران. وإذا وافقت، فإن الدرون الموجود على شبكة Tailscale ينتقل إلى شبكة مؤسستك. أما الدرون الموجود على ZeroTier فيبقى على شبكة ZeroTier الخاصة به، ويلتحق بشبكة المؤسسة إلى جانبها، ولا تُترك ZeroTier إلا عندما تلغي اقتران الدرون.
+نعم. أعدّ Tailscale أو ZeroTier في UAVcast-Pro، ولن يتدخل Fleet Manager فيها. لم تعد عملية الاقتران تتضمن خطوة VPN، ولم يعد Fleet Manager يشغّل VPN خاصًا به، لذلك فشبكتك الخاصة هي الطريقة التي يصل بها QGroundControl أو Mission Planner إلى الدرون.
 
 ### هل يعمل مع ArduPilot وPX4؟ {#does-it-work-with-ardupilot-and-px4}
 
-يعمل Fleet Manager مع أي وحدة تحكم في الطيران تتحدث معها UAVcast-Pro عبر MAVLink، سواء ArduPilot أو PX4. الخريطة الحية والقياس والحالة والطرفية وارتباطات البث هي نفسها. تستخدم عناصر التحكم في أوضاع الطيران أوضاع ArduPilot للمركبات Copter وPlane وRover وSub، وتتبع قائمة أوامر المهام تسمية ArduPilot، لذلك على PX4 غيّر الأوضاع وخطط المهام من محطتك الأرضية.
+يعمل Fleet Manager مع أي وحدة تحكم في الطيران تتحدث معها UAVcast-Pro عبر MAVLink، سواء ArduPilot أو PX4. الخريطة الحية والقياس والحالة والطرفية هي نفسها. تستخدم عناصر التحكم في أوضاع الطيران أوضاع ArduPilot للمركبات Copter وPlane وRover وSub، وتتبع قائمة أوامر المهام تسمية ArduPilot، لذلك على PX4 غيّر الأوضاع وخطط المهام من محطتك الأرضية.
 
 ### هل أستطيع الطيران بالدرون من Fleet Manager وحده؟ {#can-i-fly-a-drone-from-fleet-manager-alone}
 
@@ -85,4 +85,4 @@ Fleet Manager نفسه لا يحدد عددًا. كل درون يحتاج إلى
 
 ### هل بياناتي آمنة؟ {#is-my-data-safe}
 
-لكل درون شهادة TLS عميل خاصة به، ولكل مؤسسة شبكة VPN مشفّرة خاصة بها، والأدوار تُفرض على الخادم. راجع [الأمان والخصوصية](./security.mdx).
+لكل درون شهادة TLS عميل خاصة به، ويتصل بـ Fleet Manager عبر اتصال مشفّر خاص به، والأدوار تُفرض على الخادم. راجع [الأمان والخصوصية](./security.mdx).

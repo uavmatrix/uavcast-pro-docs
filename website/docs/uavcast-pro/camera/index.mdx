@@ -63,7 +63,7 @@ The **System load** indicator shows how hard the encoder works. On a Raspberry P
 
 **Live Preview** plays the stream in the browser through the built-in media server (WebRTC on port **8889**). It's a few hundred milliseconds behind the UDP stream your ground station gets, depending on the network. Use the open-in-new-tab button to watch it full screen. Browsers start the preview muted; unmute it in the player if you use [audio](./audio.mdx).
 
-The preview needs the browser to reach port 8889 on the drone directly. It works on the LAN and over a VPN, but not through Fleet Manager's **Open via Proxy**, which only carries the web interface. Use **Open via VPN** for the preview.
+The preview needs the browser to reach port 8889 on the drone directly. It works on the LAN and over a VPN, but not through Fleet Manager's **Open via Proxy**, which only carries the web interface. Over the internet, reach the drone on its own VPN address (Tailscale or ZeroTier) to see the preview.
 
 ## How the stream is sent
 

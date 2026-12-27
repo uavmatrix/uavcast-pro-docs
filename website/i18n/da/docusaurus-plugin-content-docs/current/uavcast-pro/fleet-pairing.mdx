@@ -24,7 +24,7 @@ Parring forbinder en drone med UAVcast-Pro til din organisation i [UAVmatrix Fle
 2. Vælg **Forbind til Fleet Manager**. Dronen beder Fleet Manager om en kode og viser en **Parringskode** med en nedtælling **Udløber om**, og *Venter på, at Manager bekræfter parringen...*.
 3. Log ind på [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) i en anden fane, og gå til **Flåde → Par enhed**.
 4. Indtast koden fra dronen, og bekræft, at enhedsdetaljerne (værtsnavn, arkitektur, UAVcast-Pro-version) passer til dronen foran dig.
-5. Gennemfør trinene i Fleet Manager (valg af VPN og navn).
+5. Gennemfør trinene i Fleet Manager, og bekræft.
 6. Tilbage på dronen skifter siden til **Fleet-forbindelse** med status **Forbundet**.
 
 </Steps>
@@ -35,7 +35,7 @@ Parring forbinder en drone med UAVcast-Pro til din organisation i [UAVmatrix Fle
 Hvis den løber ud, før du indtaster den, skal du vælge **Forbind til Fleet Manager** igen for at få en ny kode.
 :::
 
-Fleet Manager-siden, herunder organisationer, VPN og hvad du gør med dronen, når den er i flåden, er beskrevet i [Tilføj din første drone til Fleet Manager](../fleet-manager/pair-uav.mdx).
+Fleet Manager-siden, herunder organisationer og hvad du gør med dronen, når den er i flåden, er beskrevet i [Tilføj din første drone til Fleet Manager](../fleet-manager/pair-uav.mdx).
 
 ## Efter parringen {#after-pairing}
 
@@ -49,9 +49,9 @@ Kortet **Fleet-forbindelse** viser:
 | **Manager-URL** | Den Fleet Manager-instans, dronen er parret med. |
 | **Sidst forbundet** | Hvornår dronen sidst nåede Fleet Manager. |
 
-Det Fleet Manager får fra dronen: live-telemetri (position, batteri, GPS, flyvetilstand), UAVcast-Pro-systemstatus og fjernstyring af tjenester. Jordstationsdestinationer, som Fleet Manager opretter via stream-bindinger, vises på [Jordstationer](./ground-stations/index.mdx) med et cloud-ikon.
+Det Fleet Manager får fra dronen: live-telemetri (position, batteri, GPS, flyvetilstand), UAVcast-Pro-systemstatus og fjernstyring af tjenester. Alt dette sendes over dronens egen krypterede forbindelse til Fleet Manager, uden VPN.
 
-For at føje dronen til din organisations VPN senere, brug fanen **Fleet Manager** under [Virtuelt privat netværk](./connectivity/vpn.mdx).
+For at flyve den parrede drone fra en jordstation, se [Forbind en jordstation til Fleet Manager](../fleet-manager/connect-gcs.mdx).
 
 ## Fjern parringen {#unpair}
 

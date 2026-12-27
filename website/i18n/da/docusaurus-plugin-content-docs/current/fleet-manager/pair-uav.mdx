@@ -77,7 +77,7 @@ En linje, der ender med `succeeded!`, betyder, at porten er åben. Alt andet peg
 
 ## Send video og telemetri til en jordstation {#send-video-and-telemetry-to-a-ground-station}
 
-Parring starter ikke nogen streams. For at flyve fra QGroundControl eller Mission Planner skal du [forbinde en jordstation](./connect-gcs.mdx) til VPN’en og tilføje en [stream-binding](./network/stream-bindings.mdx). Fleet Manager giver hver binding sit eget sæt porte (video, plads til kamera 2 og lyd samt telemetri), så flere droner kan streame til én jordstation på samme tid. Den første drone bruger standardportene, 5600 og 14550. Læs de øvrige fra bindingens kolonne **Porte**.
+Parring starter ikke nogen streams, og Fleet Manager viser allerede dronen på det live kort med telemetri og uden ekstra opsætning. For at flyve den fra separat jordstationssoftware på din egen computer, se [Forbind en jordstation](./connect-gcs.mdx): MavCraft forbinder over droneens direkte link, og QGroundControl eller Mission Planner over droneens egen VPN.
 
 ## Hvis parringen fejler {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Flere årsager og kontroller: [Parringskode ugyldig eller udløbet](../troublesh
 
 ## Par den samme drone igen {#pairing-the-same-drone-again}
 
-Når du parrer en drone igen til **samme** organisation, beholdes dens navn, telemetrihistorik og stream-bindinger, og kun certifikatet fornyes. Det har du brug for, efter du har valgt **Afbryd forbindelsen til Fleet** i UAVcast-Pro, eller når Fleet Manager viser **Ny parring påkrævet**. Se [Par en drone igen](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Når du parrer en drone igen til **samme** organisation, beholdes dens navn og telemetrihistorik, og kun certifikatet fornyes. Det har du brug for, efter du har valgt **Afbryd forbindelsen til Fleet** i UAVcast-Pro, eller når Fleet Manager viser **Ny parring påkrævet**. Se [Par en drone igen](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

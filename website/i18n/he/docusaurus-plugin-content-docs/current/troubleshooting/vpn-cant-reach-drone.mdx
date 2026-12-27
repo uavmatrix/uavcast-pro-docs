@@ -1,7 +1,7 @@
 ---
 title: "ה-VPN מחובר, אבל אין גישה לרחפן"
 sidebar_label: "ה-VPN לא מגיע לרחפן"
-description: "Fleet Manager VPN, Tailscale או ZeroTier מציגים מחובר, אבל אי אפשר לבצע ping לרחפן? בדקו הרשאה, רשת או tailnet, אינטרנט וכתובת IP של תחנת הקרקע."
+description: "Tailscale או ZeroTier מציגים מחובר, אבל אי אפשר לבצע ping לרחפן? בדקו הרשאה, רשת או tailnet, אינטרנט וכתובת IP של תחנת הקרקע."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ sidebar_position: 11
 
 </Steps>
 
-ברשת ZeroTier פרטית, כל מכשיר שמצטרף (רחפן, לפטופ, טאבלט) חייב להיות מאושר פעם אחת בבקר לפני שהוא מקבל כתובת. (גם רשתות UAVnet הן פרטיות; UAVnet עומדת לצאת משימוש, ולכן עברו ל-VPN של Fleet Manager.)
+ברשת ZeroTier פרטית, כל מכשיר שמצטרף (רחפן, לפטופ, טאבלט) חייב להיות מאושר פעם אחת בבקר לפני שהוא מקבל כתובת. (גם רשתות UAVnet הן פרטיות; UAVnet עומדת לצאת משימוש, ולכן עברו לרשת Tailscale או ZeroTier משלכם.)
 
 **Tailscale:** הרחפן מציג **מחובר** עם **כתובת IPv4** (100.x.y.z) כשהוא בפנים. אם כתוב **לא מחובר**, השתמשו ב-**כניסה דרך הדפדפן ← צור כתובת כניסה**, או בלשונית **מפתח אימות** עם מפתח מלוח הניהול של Tailscale.
 
@@ -40,10 +40,9 @@ sidebar_position: 11
 
 - **ZeroTier**: בלפטופ הצטרפו לאותו מזהה רשת, ואשרו גם את הלפטופ בבקר שלכם. ב-Windows בדקו את סמל ZeroTier במגש המערכת; ב-Linux הריצו `sudo zerotier-cli listnetworks`. הסטטוס חייב להיות `OK`.
 - **Tailscale**: לקוח Tailscale נמצא בכל רגע ב-tailnet אחד. בלפטופ הריצו `tailscale status`. הרחפן חייב להופיע ברשימה. אם לא, הלפטופ מחובר לחשבון או ל-tailnet אחר.
-- **Fleet Manager VPN**: אם הרחפן זווג ל-Fleet Manager עם VPN, הוא נמצא ברשת הארגון שלכם, לא ב-Tailscale האישי שלכם. חברו את הלפטופ עם הפקודה ש-Fleet Manager נותן תחת **רשת** (`tailscale up --login-server=… --authkey=…`), והריצו אותה **בלפטופ, אף פעם לא ברחפן**. ראו [חיבור תחנת קרקע](../fleet-manager/connect-gcs.mdx).
 
-:::warning זיווג יכול להחליף את ה-VPN של הרחפן
-כשמזווגים רחפן ב-Fleet Manager עם **החלף את ה-VPN הקיים ברשת Fleet Manager**, הרחפן עוזב את רשת ה-Tailscale הנוכחית שלו ומצטרף לרשת הארגון. לפטופים ב-tailnet הישן כבר לא יכולים להגיע אליו.
+:::note טסים רחפן מזווג מתחנת קרקע?
+Fleet Manager כבר לא מפעיל VPN משלו. כדי להגיע לרחפן מזווג מ-MavCraft, QGroundControl או Mission Planner, ראו [חיבור תחנת קרקע ל-Fleet Manager](../fleet-manager/connect-gcs.mdx).
 :::
 
 ## בדיקה 3: מפתח Tailscale שפג תוקפו {/* #check-3 */}
@@ -66,4 +65,4 @@ sidebar_position: 11
 
 [הורידו את היומנים](./collect-logs.mdx) כשנבחר **מנהל VPN** ושלחו אותם אל **support@uavmatrix.com**, יחד עם הפלט של `zerotier-cli listnetworks` או `tailscale status` מהרחפן ומהלפטופ.
 
-ראו גם: [הגדרות VPN](../uavcast-pro/connectivity/vpn.mdx) · [רשת Fleet Manager](../fleet-manager/network/index.mdx)
+ראו גם: [הגדרות VPN](../uavcast-pro/connectivity/vpn.mdx) · [חיבור תחנת קרקע ל-Fleet Manager](../fleet-manager/connect-gcs.mdx)

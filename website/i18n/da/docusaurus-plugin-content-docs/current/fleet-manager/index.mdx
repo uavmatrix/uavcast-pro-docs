@@ -1,6 +1,6 @@
 ---
 title: "Fleet Manager: software til droneflåder"
-description: "UAVmatrix Fleet Manager samler alle UAVcast-Pro-droner på ét live kort med fjernstyring, missioner, VPN-streaming til jordstationer og teamroller."
+description: "UAVmatrix Fleet Manager samler alle UAVcast-Pro-droner på ét live kort med fjernstyring, missioner, forbindelser til jordstationer og teamroller."
 sidebar_position: 1
 ---
 
@@ -16,7 +16,7 @@ UAVmatrix Fleet Manager er en webapp på [fleet-manager.uavmatrix.com](https://f
   <Card href="/fleet-manager/pair-uav/" title="Tilføj din første drone" description="Par en UAVcast-Pro-drone med en 8-cifret kode på cirka to minutter." />
   <Card href="/fleet-manager/map/" title="Følg flåden live" description="Alle droner på ét kort med statusringe, et 5-minutters spor og følgetilstand." />
   <Card href="/fleet-manager/fleet/remote-control/" title="Styr droner på afstand" description="Flyvetilstande, armering og afarmering, missioner og kalibrering før flyvning fra browseren." />
-  <Card href="/fleet-manager/network/stream-bindings/" title="Stream til jordstationer" description="Send video og MAVLink fra mange droner til QGroundControl eller Mission Planner over VPN." />
+  <Card href="/fleet-manager/connect-gcs/" title="Forbind en jordstation" description="Flyv fra MavCraft over droneens direkte link, eller fra QGroundControl eller Mission Planner over din egen VPN." />
   <Card href="/fleet-manager/team/" title="Inviter dit team" description="Rollerne Ejer, Admin og Læser pr. organisation." />
   <Card href="/fleet-manager/missions/" title="Planlæg missioner" description="Tegn waypoints, gem missioner for organisationen, og upload dem til en vilkårlig drone." />
 </CardGrid>
@@ -27,17 +27,17 @@ Fleet Manager taler aldrig direkte med flycontrolleren. Det gør UAVcast-Pro på
 
 1. **Parring.** UAVcast-Pro beder Fleet Manager om en parringskode. Du indtaster koden i Fleet Manager. Derefter giver Fleet Manager dronen sit eget klientcertifikat.
 2. **Styrekanal.** Dronen forbinder sig til Fleet Managers MQTT-broker over TLS på port **8883**, godkendt med det certifikat. Telemetri, heartbeats, kommandoer, terminalsessioner og fjernadgang til UAVcast-Pros webgrænseflade kører alle over denne forbindelse. Den virker gennem NAT og mobilnetværk, fordi dronen altid forbinder sig udad.
-3. **Datakanal (valgfri).** Video og MAVLink til en jordstation går peer-to-peer over din organisations private VPN, et WireGuard-netværk, som Fleet Manager kører. Uden VPN viser og styrer Fleet Manager stadig dronen, men den sender ikke streams videre.
+3. **Jordstationssoftware (valgfri).** For også at flyve dronen fra software på din egen computer forbinder MavCraft over droneens direkte link, og QGroundControl eller Mission Planner over droneens egen VPN. Fleet Manager har brug for ingen af disse for at vise og styre dronen. Se [Forbind en jordstation](./connect-gcs.mdx).
 
 ## Begreber {#concepts}
 
 | Begreb | Hvad det betyder i Fleet Manager |
 |---|---|
-| **Organisation** | Din virksomhed eller dit team. Droner, missioner, VPN-netværket og medlemmer hører alle til én organisation. Hver bruger kan eje én organisation og være medlem af et vilkårligt antal andre. |
+| **Organisation** | Din virksomhed eller dit team. Droner, missioner og medlemmer hører alle til én organisation. Hver bruger kan eje én organisation og være medlem af et vilkårligt antal andre. |
 | **UAV** | En drone (eller rover, båd eller andet køretøj) med UAVcast-Pro, parret til én organisation ad gangen. Fleet Manager identificerer den med et enheds-ID, som UAVcast-Pro udleder af companion-computerens CPU-serienummer og bootdisken. Derfor beholder den sin identitet ved genstart og netværksskift. |
 | **Parring** | Kobling af en UAV til en organisation med en 8-cifret kode, som UAVcast-Pro viser. Koden er gyldig i 5 minutter. |
-| **Jordstation (GCS)** | En laptop eller pc med QGroundControl, Mission Planner eller lignende, tilsluttet din organisations VPN, så den kan modtage streams. |
-| **Stream-binding** | En regel, der siger „send denne UAV’s video og telemetri til den jordstation“. Hver binding får sine egne UDP-porte, så én jordstation kan modtage mange droner på samme tid. |
+| **Jordstation (GCS)** | En laptop eller pc med MavCraft, QGroundControl, Mission Planner eller lignende, der modtager en drones video og telemetri. Se [Forbind en jordstation](./connect-gcs.mdx). |
+| **Connect ID** | Koden, der identificerer en drones direkte link. Indsæt den i MavCraft for at flyve dronen uden VPN. |
 | **Roller** | **Ejer**, **Admin** eller **Læser**, sat pr. organisation. Læsere kan se. Admins og ejeren kan parre, styre og konfigurere. Se [Roller og rettigheder](./team/roles-and-permissions.mdx). |
 | **Licenser og pladser** | Hver parret UAV kræver en aktiv UAVcast-Pro-licens, der ejes af et medlem af organisationen. Teammedlemmer bruger ikke pladser. Se [Licenser](./licenses.mdx). |
 | **Status og alarmer** | Online-, offline-, ingen MAVLink- og GPS-advarsler på kortet og i flådelisten, plus systemmeddelelser. Se [Statusindikatorer og notifikationer](./alerts-and-status.mdx). |

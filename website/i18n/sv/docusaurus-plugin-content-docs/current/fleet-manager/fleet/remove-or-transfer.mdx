@@ -11,7 +11,7 @@ En drönare tillhör en organisation i taget. Den här sidan tar upp de tre sake
 
 ## Parkoppla om en drönare {#re-pair-a-drone}
 
-Att parkoppla om förnyar drönarens anslutningscertifikat. Drönaren behåller sin post i Fleet Manager: namn, telemetrihistorik, sparade flygningar och strömbindningar finns kvar som de är.
+Att parkoppla om förnyar drönarens anslutningscertifikat. Drönaren behåller sin post i Fleet Manager: namn, telemetrihistorik och sparade flygningar finns kvar som de är.
 
 Du behöver det när:
 
@@ -41,7 +41,7 @@ Använd det här när en drönare tas ur bruk, säljs eller flyttas till en anna
 
 </Steps>
 
-Om drönaren är online säger Fleet Manager först åt UAVcast-Pro att ta bort parkopplingen och väntar i upp till 5 sekunder på ett svar. UAVcast-Pro visar sedan **Anslut till Fleet Manager** igen och lämnar organisationens VPN.
+Om drönaren är online säger Fleet Manager först åt UAVcast-Pro att ta bort parkopplingen och väntar i upp till 5 sekunder på ett svar. UAVcast-Pro visar sedan **Anslut till Fleet Manager** igen.
 
 Om drönaren är offline eller inte svarar frågar **UAVcast svarar inte** om du vill fortsätta. **Ta bort ändå** tar bort den enbart från Fleet Manager. Nästa gång du når drönaren väljer du sedan själv **Koppla från Fleet** i UAVcast-Pro. Tills dess tror den att den är parkopplad.
 
@@ -53,8 +53,7 @@ Om drönaren är offline eller inte svarar frågar **UAVcast svarar inte** om du
 |---|---|
 | Drönarposten och dess namn | Poster i **Senaste aktivitet** |
 | All lagrad telemetri och all flyghistorik, inklusive sparade flygningar | Sparade uppdrag (de tillhör organisationen) |
-| Kommandohistorik och strömbindningar | UAVcast-Pro-licensen, som förblir aktiverad på drönaren |
-| Drönarens VPN-enhet | |
+| Kommandohistorik | UAVcast-Pro-licensen, som förblir aktiverad på drönaren |
 
 :::warning Det här går inte att ångra
 Det finns ingen export av flyghistorik innan du tar bort en drönare. Om du behöver datan, spela upp eller spela in det du behöver från [Flyghistorik](../map/flight-history.mdx) först.
@@ -84,6 +83,6 @@ Fleet Manager identifierar en drönare med ett enhets-ID som UAVcast-Pro beräkn
 
 1. Ta bort den gamla drönaren i Fleet Manager (eller behåll den tills du inte längre behöver dess historik).
 2. Installera UAVcast-Pro på den nya datorn och aktivera licensen. Se [Aktivera din licens](../../get-started/license-activation.mdx).
-3. Parkoppla den som en ny drönare och skapa om dess strömbindningar.
+3. Parkoppla den som en ny drönare.
 
 </Steps>

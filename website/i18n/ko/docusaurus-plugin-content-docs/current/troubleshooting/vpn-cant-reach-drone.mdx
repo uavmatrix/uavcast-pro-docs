@@ -1,7 +1,7 @@
 ---
 title: "VPN은 연결됐지만 드론에 닿지 않을 때"
 sidebar_label: "VPN으로 드론에 닿지 않음"
-description: "Fleet Manager VPN, Tailscale, ZeroTier에 연결됨으로 나오는데 드론에 ping이 가지 않나요? 승인, 네트워크나 tailnet, 인터넷, 지상국 IP를 확인하세요."
+description: "Tailscale 또는 ZeroTier에 연결됨으로 나오는데 드론에 ping이 가지 않나요? 승인, 네트워크나 tailnet, 인터넷, 지상국 IP를 확인하세요."
 sidebar_position: 11
 ---
 
@@ -30,7 +30,7 @@ sidebar_position: 11
 
 </Steps>
 
-비공개 ZeroTier 네트워크에서는 참여하는 모든 장치(드론, 노트북, 태블릿)를 컨트롤러에서 한 번 승인해야 주소를 받을 수 있습니다. (UAVnet 네트워크도 비공개입니다. UAVnet은 종료될 예정이므로 Fleet Manager VPN으로 옮기세요.)
+비공개 ZeroTier 네트워크에서는 참여하는 모든 장치(드론, 노트북, 태블릿)를 컨트롤러에서 한 번 승인해야 주소를 받을 수 있습니다. (UAVnet 네트워크도 비공개입니다. UAVnet은 종료될 예정이므로 자체 Tailscale 또는 ZeroTier 네트워크로 옮기세요.)
 
 **Tailscale:** 드론이 참여하면 **연결됨**과 **IPv4 주소**(100.x.y.z)가 표시됩니다. **연결 안 됨**이라고 나오면 **웹 로그인 → 로그인 URL 생성**을 쓰거나, Tailscale 관리 콘솔에서 받은 키를 넣어 **인증 키** 탭을 쓰세요.
 
@@ -40,10 +40,9 @@ sidebar_position: 11
 
 - **ZeroTier**: 노트북에서도 같은 네트워크 ID에 참여하고, 컨트롤러에서 노트북도 승인하세요. Windows에서는 ZeroTier 트레이 아이콘을 확인하고, Linux에서는 `sudo zerotier-cli listnetworks`를 실행하세요. 상태가 `OK`여야 합니다.
 - **Tailscale**: Tailscale 클라이언트는 한 번에 한 tailnet에만 속합니다. 노트북에서 `tailscale status`를 실행하세요. 드론이 목록에 있어야 합니다. 없다면 노트북이 다른 계정이나 tailnet에 로그인된 것입니다.
-- **Fleet Manager VPN**: 드론이 Fleet Manager와 VPN으로 페어링되었다면, 개인 Tailscale이 아니라 조직의 네트워크에 있습니다. **네트워크** 아래에서 Fleet Manager가 제공하는 명령(`tailscale up --login-server=… --authkey=…`)으로 노트북을 연결하고, 이 명령은 **노트북에서** 실행하세요. 드론에서는 절대 실행하지 마세요. [지상국 연결하기](../fleet-manager/connect-gcs.mdx)를 참고하세요.
 
-:::warning 페어링하면 드론의 VPN이 바뀔 수 있음
-Fleet Manager에서 드론을 페어링할 때 **기존 VPN을 Fleet Manager 네트워크로 교체**를 선택하면, 드론은 현재 Tailscale 네트워크를 떠나 조직의 네트워크에 참여합니다. 이전 tailnet에 있는 노트북은 더 이상 드론에 닿을 수 없습니다.
+:::note 페어링된 드론을 지상국에서 비행하시나요?
+Fleet Manager는 더 이상 자체 VPN을 운영하지 않습니다. MavCraft, QGroundControl 또는 Mission Planner로 페어링된 드론에 접속하려면 [Fleet Manager에 지상국 연결하기](../fleet-manager/connect-gcs.mdx)를 참고하세요.
 :::
 
 ## 점검 3: 만료된 Tailscale 키 {/* #check-3 */}
@@ -66,4 +65,4 @@ VPN은 드론 자체의 인터넷 연결 위에서 동작합니다. 모뎀에 �
 
 **VPN 관리자**를 선택한 상태로 [로그를 내려받고](./collect-logs.mdx), 드론과 노트북 양쪽에서 실행한 `zerotier-cli listnetworks` 또는 `tailscale status`의 출력을 붙여서 **support@uavmatrix.com**으로 보내세요.
 
-관련 문서: [VPN 설정](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager 네트워크](../fleet-manager/network/index.mdx)
+관련 문서: [VPN 설정](../uavcast-pro/connectivity/vpn.mdx) · [Fleet Manager에 지상국 연결하기](../fleet-manager/connect-gcs.mdx)

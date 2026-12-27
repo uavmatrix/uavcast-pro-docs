@@ -24,7 +24,7 @@ Paritus yhdistää UAVcast-Prolla varustetun dronen organisaatioosi [UAVmatrix F
 2. Valitse **Yhdistä Fleet Manageriin**. Drone pyytää Fleet Managerilta koodia ja näyttää **Paritukoodin** sekä laskurin **Vanhenee**, minkä jälkeen näkyy *Odotetaan, että Manager vahvistaa parituksen...*.
 3. Kirjaudu toisessa välilehdessä osoitteeseen [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) ja avaa **Parvi → Parita laite**.
 4. Syötä dronen koodi ja varmista, että laitetiedot (isäntänimi, arkkitehtuuri, UAVcast-Pron versio) täsmäävät edessäsi olevaan droneen.
-5. Viimeistele vaiheet Fleet Managerissa (VPN-valinta ja nimi).
+5. Viimeistele vaiheet Fleet Managerissa ja vahvista.
 6. Palaa dronelle: sivu vaihtuu kortiksi **Fleet-yhteys** ja tilaksi **Yhdistetty**.
 
 </Steps>
@@ -35,7 +35,7 @@ Paritus yhdistää UAVcast-Prolla varustetun dronen organisaatioosi [UAVmatrix F
 Jos se vanhenee ennen kuin syötät sen, valitse uuden koodin saamiseksi uudelleen **Yhdistä Fleet Manageriin**.
 :::
 
-Fleet Managerin puoli, mukaan lukien organisaatiot, VPN ja se, mitä dronelle tehdään, kun se on laivastossa, on kuvattu sivulla [Lisää ensimmäinen drone Fleet Manageriin](../fleet-manager/pair-uav.mdx).
+Fleet Managerin puoli, mukaan lukien organisaatiot ja se, mitä dronelle tehdään, kun se on laivastossa, on kuvattu sivulla [Lisää ensimmäinen drone Fleet Manageriin](../fleet-manager/pair-uav.mdx).
 
 ## Parituksen jälkeen {#after-pairing}
 
@@ -49,9 +49,9 @@ Fleet Managerin puoli, mukaan lukien organisaatiot, VPN ja se, mitä dronelle te
 | **Managerin osoite** | Fleet Manager -instanssi, johon drone on paritettu. |
 | **Viimeksi yhdistetty** | Milloin drone viimeksi tavoitti Fleet Managerin. |
 
-Fleet Manager saa dronelta live-telemetrian (sijainti, akku, GPS, lennon tila), UAVcast-Pron järjestelmän tilan ja etäpalvelunohjauksen. Maa-asemakohteet, jotka Fleet Manager luo virtasidonnan kautta, näkyvät [Maa-asemat](./ground-stations/index.mdx)-sivulla pilvikuvakkeen kanssa.
+Fleet Manager saa dronelta live-telemetrian (sijainti, akku, GPS, lennon tila), UAVcast-Pron järjestelmän tilan ja etäpalvelunohjauksen. Kaikki tämä kulkee dronen oman salatun yhteyden kautta Fleet Manageriin ilman VPN:ää.
 
-Jos haluat liittää dronen organisaatiosi VPN:ään myöhemmin, käytä [VPN](./connectivity/vpn.mdx)-sivun välilehteä **Fleet Manager**.
+Jos haluat lentää paritettua dronea maa-asemalta, kuten MavCraftilla, QGroundControlilla tai Mission Plannerilla, katso [Yhdistä maa-asema Fleet Manageriin](../fleet-manager/connect-gcs.mdx).
 
 ## Parituksen purkaminen {#unpair}
 

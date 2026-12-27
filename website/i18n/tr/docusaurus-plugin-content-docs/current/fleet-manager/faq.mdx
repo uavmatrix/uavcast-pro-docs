@@ -35,21 +35,21 @@ Drone'dan gelir. UAVcast-Pro'da **Fleet Management → Connect to Fleet Manager*
 
 Evet. Drone, TCP 8883 üzerinden Fleet Manager'a dışa doğru bağlanır; bu nedenle genel IP adresi olmadan operatör NAT'ının arkasında da çalışır. Operatörün 8883 portunu engellememesi gerekir.
 
-### VPN'e ihtiyacım var mı? {/* #do-i-need-the-vpn */}
+### Bir VPN'e ihtiyacım var mı? {/* #do-i-need-the-vpn */}
 
-Yalnızca Fleet Manager üzerinden drone'lardan yer kontrol istasyonlarına video ve telemetri göndermek için. Harita, telemetri, komutlar, görevler, terminal ve UAVcast-Pro'ya uzaktan erişim VPN olmadan da çalışır. Bkz. [Ağ ve VPN](./network/index.mdx).
+Hayır. Fleet Manager artık kendi VPN'ini çalıştırmıyor. Drone'lar kendi şifreli bağlantıları üzerinden haritada görünür ve kontrol edilir; kurulum gerektirmez. MavCraft'tan uçmak için drone'un doğrudan bağlantısını kullanın; bu bağlantı VPN gerektirmez. Yalnızca QGroundControl ve Mission Planner'ın drone'a bir ağ üzerinden ulaşması gerekir; bunun için drone'un kendi Tailscale veya ZeroTier VPN'ini kullanın. Bkz. [Yer kontrol istasyonunu bağlayın](./connect-gcs.mdx).
 
 ### Bir yer kontrol istasyonu birden çok drone alabilir mi? {/* #can-one-ground-station-receive-several-drones */}
 
-Evet. Her [akış bağlaması](./network/stream-bindings.mdx) o yer kontrol istasyonunda kendi port bloğunu alır; ikinci bir kamera ve ses için de yer vardır. İlk drone 5600 / 14550 portlarını kullanır.
+Evet. MavCraft'ta her drone'u Connect ID'siyle bağlayın. QGroundControl veya Mission Planner'ı kendi VPN'iniz üzerinden kullanacaksanız, UAVcast-Pro'da her drone için ayrı bir hedef ekleyin; her birinin kendi portları olur. Bkz. [Birden çok yer kontrol istasyonuna yayın](../guides/multiple-ground-stations.mdx).
 
-### Kendi ZeroTier veya Tailscale ağımı kullanmaya devam edebilir miyim? {/* #can-i-keep-using-my-own-zerotier-or-tailscale-network */}
+### Kendi ZeroTier veya Tailscale ağımı kullanabilir miyim? {/* #can-i-keep-using-my-own-zerotier-or-tailscale-network */}
 
-Evet, Fleet Manager'ın akış bağlamalarına ihtiyacınız yoksa. Eşleştirme sırasında VPN'i reddedebilirsiniz. Kabul ederseniz, zaten bir Tailscale ağında olan bir drone kuruluşunuzun ağına taşınır. ZeroTier üzerindeki bir drone ZeroTier ağını korur ve kuruluşun ağına onunla birlikte katılır; ZeroTier yalnızca drone'un eşleştirmesini kaldırdığınızda bırakılır.
+Evet. UAVcast-Pro'da Tailscale veya ZeroTier'ı kurun; Fleet Manager ona dokunmaz. Eşleştirmede artık VPN adımı yok ve Fleet Manager kendi VPN'ini çalıştırmadığı için QGroundControl veya Mission Planner'ın drone'a ulaşmasının yolu kendi ağınızdır.
 
 ### ArduPilot ve PX4 ile çalışıyor mu? {/* #does-it-work-with-ardupilot-and-px4 */}
 
-Fleet Manager, UAVcast-Pro'nun konuştuğu her MAVLink uçuş kontrolcüsüyle çalışır; ArduPilot veya PX4 fark etmez. Canlı harita, telemetri, durum, terminal ve akış bağlamaları aynıdır. Uçuş modu kontrolleri Copter, Plane, Rover ve Sub için ArduPilot modlarını kullanır ve görev komut listesi ArduPilot adlandırmasını izler. Bu nedenle PX4'te modları değiştirmek ve görev planlamak için yer kontrol istasyonunuzu kullanın.
+Fleet Manager, UAVcast-Pro'nun konuştuğu her MAVLink uçuş kontrolcüsüyle çalışır; ArduPilot veya PX4 fark etmez. Canlı harita, telemetri, durum ve terminal aynıdır. Uçuş modu kontrolleri Copter, Plane, Rover ve Sub için ArduPilot modlarını kullanır ve görev komut listesi ArduPilot adlandırmasını izler. Bu nedenle PX4'te modları değiştirmek ve görev planlamak için yer kontrol istasyonunuzu kullanın.
 
 ### Fleet Manager'dan yalnızca bir drone uçurabilir miyim? {/* #can-i-fly-a-drone-from-fleet-manager-alone */}
 
@@ -85,4 +85,4 @@ Tarayıcıda telefona uygun bir [Lite görünüm](./lite-view.mdx) var.
 
 ### Verilerim güvende mi? {/* #is-my-data-safe */}
 
-Her drone kendi TLS istemci sertifikasına sahiptir, her kuruluşun kendi şifreli VPN'i vardır ve roller sunucu tarafında uygulanır. Bkz. [Güvenlik ve gizlilik](./security.mdx).
+Her drone kendi TLS istemci sertifikasına sahiptir, Fleet Manager ile kendi şifreli bağlantısı üzerinden konuşur ve roller sunucu tarafında uygulanır. Bkz. [Güvenlik ve gizlilik](./security.mdx).

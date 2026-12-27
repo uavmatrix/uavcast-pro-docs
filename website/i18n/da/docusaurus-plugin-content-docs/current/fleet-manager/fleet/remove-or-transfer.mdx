@@ -11,7 +11,7 @@ En drone hører til én organisation ad gangen. Denne side handler om de tre tin
 
 ## Par dronen igen {#re-pair-a-drone}
 
-Når du parrer igen, fornyes dronens forbindelsescertifikat. Dronen beholder sin post i Fleet Manager: navn, telemetrihistorik, gemte flyvninger og stream-bindinger bliver, som de er.
+Når du parrer igen, fornyes dronens forbindelsescertifikat. Dronen beholder sin post i Fleet Manager: navn, telemetrihistorik og gemte flyvninger bliver, som de er.
 
 Du har brug for det, når:
 
@@ -41,7 +41,7 @@ Brug det, når en drone er udtjent, solgt eller flyttes til en anden organisatio
 
 </Steps>
 
-Hvis dronen er online, beder Fleet Manager først UAVcast-Pro om at fjerne parringen og venter op til 5 sekunder på svar. Derefter viser UAVcast-Pro igen **Forbind til Fleet Manager** og forlader organisationens VPN.
+Hvis dronen er online, beder Fleet Manager først UAVcast-Pro om at fjerne parringen og venter op til 5 sekunder på svar. Derefter viser UAVcast-Pro igen **Forbind til Fleet Manager**.
 
 Hvis dronen er offline eller ikke svarer, spørger **UAVcast svarer ikke**, om du vil fortsætte. **Slet alligevel** fjerner den kun fra Fleet Manager. Næste gang du kan nå dronen, skal du selv vælge **Afbryd forbindelsen til Fleet** i UAVcast-Pro. Indtil da tror den stadig, at den er parret.
 
@@ -53,8 +53,7 @@ Hvis dronen er offline eller ikke svarer, spørger **UAVcast svarer ikke**, om d
 |---|---|
 | Dronens post og dens navn | Poster under **Seneste aktivitet** |
 | Al gemt telemetri og flyvehistorik, inklusive gemte flyvninger | Gemte missioner (de hører til organisationen) |
-| Kommandohistorik og stream-bindinger | UAVcast-Pro-licensen, som forbliver aktiveret på dronen |
-| Dronens VPN-enhed | |
+| Kommandohistorik | UAVcast-Pro-licensen, som forbliver aktiveret på dronen |
 
 :::warning Det kan ikke fortrydes
 Der findes ingen eksport af flyvehistorik, før du fjerner en drone. Har du brug for dataene, så afspil eller optag det, du skal bruge, fra [Flyvehistorik](../map/flight-history.mdx) først.
@@ -84,6 +83,6 @@ Fleet Manager genkender en drone på et enheds-ID, som UAVcast-Pro beregner ud f
 
 1. Fjern den gamle drone i Fleet Manager (eller behold den, indtil du ikke længere har brug for dens historik).
 2. Installér UAVcast-Pro på den nye computer, og aktivér licensen. Se [Aktivér din licens](../../get-started/license-activation.mdx).
-3. Par den som en ny drone, og opret stream-bindingerne igen.
+3. Par den som en ny drone.
 
 </Steps>

@@ -11,7 +11,7 @@ Drone kuuluu kerrallaan yhteen organisaatioon. Tämä sivu käsittelee kolmea to
 
 ## Dronen uudelleenparitus {#re-pair-a-drone}
 
-Uudelleenparitus uusii dronen yhteystodistuksen. Drone säilyttää tietonsa Fleet Managerissa: nimi, telemetriahistoria, tallennetut lennot ja striimikytkennät pysyvät ennallaan.
+Uudelleenparitus uusii dronen yhteystodistuksen. Drone säilyttää tietonsa Fleet Managerissa: nimi, telemetriahistoria ja tallennetut lennot pysyvät ennallaan.
 
 Tarvitset sitä, kun:
 
@@ -41,7 +41,7 @@ Käytä tätä, kun drone poistetaan käytöstä, myydään tai siirtyy toiseen 
 
 </Steps>
 
-Jos drone on online-tilassa, Fleet Manager pyytää ensin UAVcast-Prota purkamaan paritukset ja odottaa vastausta enintään 5 sekuntia. Sen jälkeen UAVcast-Pro näyttää taas **Yhdistä Fleet Manageriin** ja poistuu organisaation VPN:stä.
+Jos drone on online-tilassa, Fleet Manager pyytää ensin UAVcast-Prota purkamaan paritukset ja odottaa vastausta enintään 5 sekuntia. Sen jälkeen UAVcast-Pro näyttää taas **Yhdistä Fleet Manageriin**.
 
 Jos drone on offline-tilassa tai ei vastaa, **UAVcast ei vastaa** kysyy, jatketaanko. **Poista silti** poistaa sen vain Fleet Managerista. Valitse sitten seuraavalla kerralla, kun pääset dronelle, UAVcast-Prosta itse **Katkaise yhteys Fleetiin**. Siihen asti drone luulee yhä olevansa paritettu.
 
@@ -53,8 +53,7 @@ Jos drone on offline-tilassa tai ei vastaa, **UAVcast ei vastaa** kysyy, jatketa
 |---|---|
 | Dronen tietue ja sen nimi | Merkinnät kohdassa **Viimeaikaiset tapahtumat** |
 | Kaikki tallennettu telemetria ja lentohistoria, tallennetut lennot mukaan lukien | Tallennetut tehtävät (ne kuuluvat organisaatiolle) |
-| Komentohistoria ja striimikytkennät | UAVcast-Pro-lisenssi, joka pysyy aktivoituna dronella |
-| Dronen VPN-laite | |
+| Komentohistoria | UAVcast-Pro-lisenssi, joka pysyy aktivoituna dronella |
 
 :::warning Tätä ei voi peruuttaa
 Lentohistoriaa ei voi viedä ulos ennen dronen poistamista. Jos tarvitset tietoja, toista tai tallenna tarvitsemasi lennot ensin [Lentohistoriasta](../map/flight-history.mdx).
@@ -84,6 +83,6 @@ Fleet Manager tunnistaa dronen laitetunnuksen perusteella, jonka UAVcast-Pro las
 
 1. Poista vanha drone Fleet Managerissa (tai säilytä se, kunnes et enää tarvitse sen historiaa).
 2. Asenna UAVcast-Pro uudelle tietokoneelle ja aktivoi lisenssi. Katso [Lisenssin aktivointi](../../get-started/license-activation.mdx).
-3. Parita se uutena dronena ja luo striimikytkennät uudelleen.
+3. Parita se uutena dronena.
 
 </Steps>

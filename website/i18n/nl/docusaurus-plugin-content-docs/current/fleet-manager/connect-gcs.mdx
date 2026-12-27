@@ -1,93 +1,63 @@
 ---
-title: Een grondstation verbinden met de Fleet Manager-VPN
+title: Een grondstation verbinden met Fleet Manager
 sidebar_label: Een grondstation verbinden
-description: Sluit een QGroundControl- of Mission Planner-laptop aan op de VPN van uw organisatie met één Tailscale-opdracht en begin met het ontvangen van drone-video en telemetrie.
+description: Nadat u een drone hebt gekoppeld, toont Fleet Manager hem zonder VPN en zonder iets in te stellen. Vlieg hem vanuit MavCraft via de directe link van de drone, of vanuit QGroundControl of Mission Planner via de eigen VPN van de drone.
 sidebar_position: 4
 ---
 
 # Een grondstation verbinden {/* #connect-a-ground-station */}
 
-Een grondstation (GCS) is de laptop of pc waarop een piloot QGroundControl, Mission Planner of een vergelijkbare app gebruikt. Om video en telemetrie van een drone via Fleet Manager te ontvangen, sluit het grondstation aan op de privé-VPN van uw organisatie. Daarna bepaalt u met [streamkoppelingen](./network/stream-bindings.mdx) welke drones naar het grondstation streamen.
+Zodra een drone is [gekoppeld](./pair-uav.mdx), toont Fleet Manager hem al op de live kaart, streamt het zijn telemetrie en kunt u hem bedienen, zonder VPN en zonder iets in te stellen. Die verbinding loopt via de eigen versleutelde verbinding van de drone. Voor de meeste teams **is er hier verder niets te doen**: Fleet Manager is uw grondstation, in de browser.
 
-Dit duurt ongeveer vijf minuten per grondstation.
+Het rest van deze pagina is alleen nodig als u de drone ook wilt vliegen vanuit aparte grondsoftware op uw eigen computer.
 
-## Voordat u begint {/* #before-you-begin */}
-
-- **Rol Owner of Admin.** Viewers kunnen de pagina **Network** zien, maar niet de authenticatiesleutel of het verbindingscommando, en ze kunnen de VPN niet inschakelen of apparaten configureren. Zij zien de melding *Ask an Owner or Admin of this organization to connect a new device to the VPN.*
-- **VPN ingeschakeld** voor de organisatie. Als **Network** **Enable VPN Network** toont, selecteert u dat eerst. Zie [Netwerk en VPN](./network/index.mdx).
-- **Beheerdersrechten op de computer van het grondstation**, om Tailscale te installeren en één opdracht uit te voeren.
-- Ten minste één drone die [is gekoppeld](./pair-uav.mdx) en aan de VPN is toegevoegd.
-
-:::note Fleet Manager draait zijn eigen VPN-server
-Het netwerk van de organisatie gebruikt de Tailscale-client, maar de eigen controleserver van Fleet Manager, niet een tailscale.com-account. U hoeft zich niet aan te melden bij Tailscale. Als de computer al op een ander Tailscale-netwerk zit, verplaatst de onderstaande opdracht hem naar het netwerk van uw organisatie.
+:::note De VPN van Fleet Manager is uitgefaseerd
+Fleet Manager draait niet langer een privé-VPN voor uw organisatie. Drones bereiken Fleet Manager via hun eigen versleutelde verbinding, en een grondstation verbindt via de directe link van de drone of via de eigen VPN van de drone, zoals hieronder. Het eigen Tailscale- of ZeroTier-netwerk van een drone, ingesteld in UAVcast-Pro, werkt nog steeds.
 :::
 
-## Het grondstation aan de VPN toevoegen {/* #join-the-ground-station-to-the-vpn */}
+## Vliegen vanuit MavCraft {/* #fly-from-mavcraft */}
+
+[MavCraft](../mavcraft/index.mdx) is de grondcontrole-app van UAVmatrix voor Windows, macOS en Linux. Die verbindt rechtstreeks met een drone via de directe link van de drone: geen VPN, geen poortdoorsturing en niets open te zetten op uw router.
 
 <Steps>
 
-1. **Installeer Tailscale** op het grondstation via [tailscale.com/download](https://tailscale.com/download) (Windows, macOS of Linux).
+1. **Kopieer het Connect ID van de drone.**
+   Open in Fleet Manager **Connect GCS** in de zijbalk. Elk van uw drones toont een **Connect ID**, de code die de directe link identificeert. Kopieer het Connect ID van de drone die u wilt vliegen.
 
-2. **Kopieer het verbindingscommando.**
-   Open in Fleet Manager **Network**, blijf op het tabblad **Devices** en zoek **Connect a Device**. Kopieer onder **GCS Connection Command** het commando. Het ziet er zo uit:
+2. **Voeg de verbinding toe in MavCraft.**
+   Voeg in MavCraft een verbinding toe en plak het Connect ID. (Met de kaart **Open in MavCraft** van een drone in Fleet Manager vult u het Connect ID automatisch in.)
 
-   ```bash title="GCS Connection Command"
-   tailscale up --authkey=<your-org-key> --login-server=https://vpn-connect.uavmatrix.com
-   ```
-
-   <Screenshot id="fleet-manager/network--connect-device" alt="Kaart Connect a Device met de waarschuwing GCS Computer Only en het tailscale up-commando" caption="Network → Devices → Connect a Device, met de waarschuwing GCS Computer Only en de kopieerknop naast het commando (authenticatiesleutel onscherp)." />
-
-   :::danger Alleen voor het grondstation
-   Plak dit commando niet in UAVcast-Pro en voer het niet uit op de drone. Drones sluiten zich bij het koppelen of met **Push to Drone** op dezelfde pagina bij de VPN aan.
-   :::
-
-3. **Voer het commando uit als beheerder.**
-   - Windows: open **Terminal** of **PowerShell** met **Run as administrator** en plak het commando.
-   - macOS en Linux: plak het in een terminal, vooraf gegaan door `sudo`.
-
-   Wanneer het commando zonder fout eindigt, is de computer op het netwerk aangesloten. `tailscale status` toont de drones en andere apparaten die het kan zien.
-
-4. **Zoek de computer in Connected Devices.**
-   Terug in Fleet Manager verschijnt de computer onder **Connected Devices** met zijn hostnaam en een `100.x.y.z`-adres. Selecteer **Sync** als hij na enkele seconden niet verschijnt. Een nieuw apparaat heeft het type **Unknown**, en een banner geeft aan hoeveel apparaten configuratie nodig hebben.
-
-5. **Markeer het als grondstation.**
-   Selecteer in de kolom **Type** de optie **Configure**. Kies **Ground Control Station (GCS)**, selecteer **Continue** en vervolgens **Complete Setup**.
-
-   <Screenshot id="fleet-manager/network--setup-wizard" alt="Wizard voor apparaatconfiguratie met de vraag What type of device is this, met Ground Control Station geselecteerd" caption="Dialoogvenster Configure: What type of device is this? met Ground Control Station (GCS) geselecteerd voor een laptop met de naam ops-laptop-03." />
+3. **Keur het grondstation goed op de drone.**
+   Open UAVcast-Pro, ga naar **Grondcontrolestations** en selecteer onder **Direct link** bij het wachtende grondstation **Allow**. Bevestig de code van 6 cijfers die MavCraft toont.
 
 </Steps>
 
-De computer heeft nu de badge **GCS** en verschijnt in de lijst **Ground Station** wanneer u een streamkoppeling toevoegt.
+MavCraft ontvangt nu video en telemetrie van de drone via de directe link. Elk grondstation wordt per drone goedgekeurd, zodat niemand de drone van een andere operator bereikt.
 
-:::tip Geef grondstations een naam naar de persoon of functie
-Gebruik **Rename** in het actiemenu van het apparaat (de knop **⋯**) om het een naam te geven, zoals "Field laptop – Team North". Koppellijsten zijn in een grote vloot veel makkelijker te lezen.
-:::
+## Vliegen vanuit QGroundControl of Mission Planner {/* #fly-from-qgroundcontrol-or-mission-planner */}
 
-## Een drone gaan ontvangen {/* #start-receiving-a-drone */}
+QGroundControl en Mission Planner bereiken een drone via een privé-netwerk in plaats van de directe link. Fleet Manager biedt dat netwerk niet meer, dus gebruikt u de eigen VPN van de drone:
 
 <Steps>
 
-1. Ga naar **Network → Stream Bindings** en selecteer **Add Binding**.
-2. Kies de **Drone** en het **Ground Station** en selecteer vervolgens **Create Binding**. De drone moet online zijn.
-3. Lees de poorten af in de kolom **Ports**, bijvoorbeeld `5600 / 14550`.
-4. Laat uw grondcontrolesoftware luisteren op die poorten:
-   - **QGroundControl:** telemetrie op UDP 14550 wordt automatisch verbonden. Voor video opent u **Application Settings → Video** (onder **General** in oudere versies), stelt u **Source** in op **UDP h.264 Video Stream** en stelt u de UDP-poort in op de videopoort van de koppeling (**UDP URL** `0.0.0.0:<port>` in huidige versies). Voor extra drones voegt u onder **Application Settings → Comm Links** een UDP-link toe op de telemetriepoort van elke koppeling.
+1. **Schakel een VPN in via UAVcast-Pro.**
+   Open op de drone UAVcast-Pro en schakel **Tailscale** of **ZeroTier** in bij de VPN-instellingen. Zie [VPN-instellingen](../uavcast-pro/connectivity/vpn.mdx).
+
+2. **Zet het grondstation op hetzelfde netwerk.**
+   Voeg de laptop met QGroundControl of Mission Planner toe aan hetzelfde Tailscale-tailnet of ZeroTier-netwerk, zodat hij een privéadres deelt met de drone.
+
+3. **Stuur de streams ernaartoe.**
+   Open in UAVcast-Pro de pagina **Grondcontrolestations** en voeg het VPN-adres van de laptop toe als bestemming, met de telemetrie- en videopoorten. Zie [Grondstations en video](../uavcast-pro/ground-stations/index.mdx).
+
+4. **Verbind de grondcontrolesoftware.**
+   - **QGroundControl:** telemetrie op UDP 14550 verbindt automatisch. Voor video opent u **Application Settings → Video**, stelt u **Source** in op **UDP h.264 Video Stream** en stelt u de UDP-poort in op de poort die u in UAVcast-Pro hebt ingesteld.
    - **Mission Planner:** kies **UDP** in de keuzelijst voor de verbinding, selecteer **Connect** en voer de telemetriepoort in.
 
 </Steps>
 
-Meer details, inclusief meerdere drones op één grondstation: [Streamkoppelingen](./network/stream-bindings.mdx) en [Streamen naar meerdere grondstations](../guides/multiple-ground-stations.mdx).
-
-## De authenticatiesleutel {/* #the-auth-key */}
-
-Het commando bevat een herbruikbare sleutel voor het netwerk van uw organisatie. Die is 90 dagen geldig en kan op een willekeurig aantal grondstations worden gebruikt. Owners en Admins kunnen de vernieuwknop selecteren in **Connect a Device** om een nieuwe sleutel te maken. Grondstations die al zijn verbonden, blijven verbonden. Als de kaart **No valid auth key available. Generate a new key to connect devices.** toont, is de sleutel verlopen. Maak dan een nieuwe aan.
-
-## Een grondstation verwijderen {/* #remove-a-ground-station */}
-
-Open op **Network → Devices** het actiemenu van het apparaat en selecteer **Remove Device**. Dit verwijdert het uit de VPN en verwijdert de streamkoppelingen. Om het later opnieuw te verbinden, voert u het verbindingscommando opnieuw uit.
+Voor meerdere drones op één laptop en de poortindeling, zie [Streamen naar meerdere grondstations](../guides/multiple-ground-stations.mdx).
 
 ## Probleemoplossing {/* #troubleshooting */}
 
-- **Commando mislukt of time-out:** controleer of de computer `https://vpn-connect.uavmatrix.com` kan bereiken en of de sleutel niet is verlopen.
-- **Grondstation verbonden, maar geen telemetrie of video:** controleer of er een koppeling is, of **Video** en **Telemetry** zijn ingeschakeld en of de software van het grondstation luistert op de poorten van de koppeling. De Windows-firewall blokkeert vaak inkomend UDP voor een nieuwe app. Zie [Geen telemetrie in het grondstation](../troubleshooting/no-telemetry-in-gcs.mdx) en [Geen video in het grondstation](../troubleshooting/no-video-in-gcs.mdx).
+- **Grondstation verbonden, maar geen telemetrie of video:** controleer of de bestemming van het grondstation **Video** en **Telemetry** ingeschakeld heeft, en of de software van het grondstation luistert op de juiste poorten. De Windows-firewall blokkeert vaak inkomend UDP voor een nieuwe app. Zie [Geen telemetrie in het grondstation](../troubleshooting/no-telemetry-in-gcs.mdx) en [Geen video in het grondstation](../troubleshooting/no-video-in-gcs.mdx).
 - **Kan de drone niet bereiken via VPN:** zie [VPN verbonden, maar de drone is niet bereikbaar](../troubleshooting/vpn-cant-reach-drone.mdx).

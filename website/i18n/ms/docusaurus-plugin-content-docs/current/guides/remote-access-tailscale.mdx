@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale ialah VPN berasaskan WireGuard. Jika pasukan anda sudah menggunakannya, ia cara terpantas untuk mencapai dron melalui 4G: dron dan komputer riba anda menyertai tailnet yang sama dan berkomunikasi pada alamat `100.x.y.z` mereka.
 
-Tiada tailnet? VPN Fleet Manager, yang disertakan dengan lesen anda, melakukan perkara yang sama tanpa akaun Tailscale: lihat [Terbang di luar penglihatan visual melalui 4G](./bvlos-4g.mdx) dan [Sediakan armada](./fleet-onboarding.mdx).
+Tiada tailnet? UAVcast-Pro boleh menyertai rangkaian ZeroTier anda sendiri sebaliknya: lihat [Capai dron anda melalui 4G dengan VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Anda perlukan:** UAVcast-Pro dengan internet pada dron (Wi-Fi atau modem), akaun Tailscale, dan klien Tailscale pada komputer riba anda.
 
@@ -26,7 +26,7 @@ Tiada tailnet? VPN Fleet Manager, yang disertakan dengan lesen anda, melakukan p
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Halaman Rangkaian Persendirian Maya dengan Dayakan VPN Ya, Perkhidmatan Tailscale, tab Fleet Manager, Log Masuk Web dan Kunci Pengesahan, dan Maklumat VPN yang memaparkan Tidak Bersambung" caption="Rangkaian Persendirian Maya dengan Perkhidmatan ditetapkan kepada Tailscale, sebelum dron log masuk (Tidak Bersambung). Selepas log masuk, Maklumat VPN memaparkan butiran sambungan." />
+<Screenshot id="uavcast-pro/private-network" alt="Halaman Rangkaian Persendirian Maya dengan Dayakan VPN Ya, Perkhidmatan Tailscale, tab Log Masuk Web dan Kunci Pengesahan, dan Maklumat VPN yang memaparkan Tidak Bersambung" caption="Rangkaian Persendirian Maya dengan Perkhidmatan ditetapkan kepada Tailscale, sebelum dron log masuk (Tidak Bersambung). Selepas log masuk, Maklumat VPN memaparkan butiran sambungan." />
 
 :::tip Matikan tamat tempoh kunci untuk dron
 Kunci peranti Tailscale tamat tempoh, dan dron dengan kunci yang tamat tempoh keluar dari tailnet sehingga seseorang log masuknya semula. Medan **Tamat** menunjukkan bila. Dalam konsol admin Tailscale, nyahdayakan tamat tempoh kunci untuk dron yang anda gunakan.
@@ -63,4 +63,3 @@ Medan **Geganti** pada halaman **Rangkaian Persendirian Maya** menunjukkan sama 
 
 - Tidak dapat ping dron: [VPN bersambung tetapi tidak dapat mencapai dron](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping berfungsi, tiada telemetri: [Tiada telemetri dalam stesen darat](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Jika dron kemudian dipasangkan dengan Fleet Manager dan anda memilih **Gantikan VPN sedia ada dengan rangkaian Fleet Manager**, ia keluar dari tailnet anda dan menyertai rangkaian organisasi.

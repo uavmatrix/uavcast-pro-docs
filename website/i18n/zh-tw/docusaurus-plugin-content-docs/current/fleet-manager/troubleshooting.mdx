@@ -20,9 +20,8 @@ sidebar_position: 17
 | 無人機 **OFFLINE** | 無網際網路、8883 連接埠被封鎖，或 UAVcast-Pro 未執行 | [Fleet Manager 中無人機離線](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Re-pair required** | 舊的連線憑證 | [重新配對無人機](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | 地圖上顯示 **NO MAVLINK** | UAVcast-Pro 沒有來自飛行控制器的資料 | [沒有 MAVLink 心跳訊號](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| 串流綁定失敗：**Failed to send configuration to drone - it may be offline** | 無人機離線，或未在 15 秒內確認 | [串流綁定無法儲存](#binding-wont-save) |
-| 串流綁定已存在，但地面站沒有遙測或視訊 | 防火牆、連接埠錯誤，或串流已關閉 | [地面站沒有串流](#no-stream-at-the-ground-station) |
-| 地面站已加入 VPN，但無法連到無人機 | 裝置類型、無人機不在 VPN 上，或 UDP 被封鎖 | [VPN 已連線但無法連到無人機](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| 地面站沒有遙測或視訊 | 防火牆、連接埠錯誤，或串流已關閉 | [地面站沒有串流](#no-stream-at-the-ground-station) |
+| 地面站位於 VPN 上，但無法連到無人機 | 無人機不在 VPN 上、位址錯誤，或 UDP 被封鎖 | [VPN 已連線但無法連到無人機](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | 指令無法運作，顯示 **UAVcast Upgrade Required** | 無人機離線、Viewer 角色，或 UAVcast-Pro 版本過舊 | [指令失敗](#commands-fail) |
 | 遠端開啟 UAVcast-Pro 時顯示 **Request timed out. UAVcast may be unreachable.** | 經過代理的連線速度慢 | [代理速度慢或不完整](#proxy-is-slow-or-incomplete) |
 | 未收到邀請電子郵件 | 垃圾郵件過濾，或地址錯誤 | [未收到邀請](#invitation-not-received) |
@@ -46,18 +45,14 @@ sidebar_position: 17
 
 無人機在配對碼過期後有 15 分鐘可以取得其憑證。之後請重新配對。
 
-## 串流綁定無法儲存 {/* #binding-wont-save */}
-
-Fleet Manager 只會在無人機確認後才儲存串流綁定。請確認無人機顯示 **ONLINE**，然後再試一次。若無人機已上線但串流綁定仍然失敗，無人機可能不在 VPN 上：請在 **Network → Connected Devices** 中檢查其類型是否為 **UAV**，或使用 **Push to Drone**。
-
 ## 地面站沒有串流 {/* #no-stream-at-the-ground-station */}
 
 <Steps>
 
-1. 在 **Network → Stream Bindings** 中，確認 **Video** 與 **Telemetry** 已開啟，並記下 **Ports**。
-2. 確認地面站軟體正在監聽這些確切的連接埠。只有筆電上的第一架無人機使用 5600 / 14550；之後的每架無人機都有自己的連接埠。
+1. 在無人機的 UAVcast-Pro 中開啟 **Ground Control Stations**，確認該地面站的目的地已開啟 **Video** 與 **Telemetry**，並記下其連接埠。
+2. 確認地面站軟體正在監聽這些確切的連接埠。預設值為影像 5600、遙測 14550；同一台筆電上的第二架無人機需要自己的連接埠。
 3. 在筆電的防火牆中允許這些連接埠的入站 UDP。在 Windows 上，請在 **Private** 與 **Public** 網路中允許 QGroundControl 或 Mission Planner。
-4. 在筆電上執行 `tailscale status`，確認列表中有該無人機。
+4. 若您透過自己的 VPN 連線，請在筆電上執行 `tailscale status`（或檢查 ZeroTier），確認列表中有該無人機。
 
 </Steps>
 
@@ -72,7 +67,7 @@ Fleet Manager 只會在無人機確認後才儲存串流綁定。請確認無人
 
 ## 代理速度慢或不完整 {/* #proxy-is-slow-or-incomplete */}
 
-**Open via Proxy** 會透過無人機的連線傳遞每個頁面請求，每個請求的時限為 30 秒，且不支援即時（WebSocket）功能。若行動網路連線不佳，請等待頁面完全載入，或加入 VPN 並使用 **Open via VPN**。請參閱[遠端開啟 UAVcast-Pro](./fleet/remote-uavcast.mdx)。
+**Open via Proxy** 會透過無人機的連線傳遞每個頁面請求，每個請求的時限為 30 秒，且不支援即時（WebSocket）功能。若行動網路連線不佳，請等待頁面完全載入。請參閱[遠端開啟 UAVcast-Pro](./fleet/remote-uavcast.mdx)。
 
 ## 未收到邀請 {/* #invitation-not-received */}
 

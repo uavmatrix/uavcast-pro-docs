@@ -1,18 +1,13 @@
 ---
 title: "Åbn en drones UAVcast-Pro-webgrænseflade eksternt"
 sidebar_label: "Åbn UAVcast-Pro eksternt"
-description: "Nå en drones UAVcast-Pro-indstillinger fra hvor som helst via Fleet Manager, enten via den indbyggede proxy uden VPN eller direkte over organisationens VPN."
+description: "Nå en drones UAVcast-Pro-indstillinger fra hvor som helst via Fleet Managers indbyggede proxy, uden VPN og uden portvideresendelse."
 sidebar_position: 4
 ---
 
 # Åbn UAVcast-Pro eksternt
 
-Du kan ændre en drones UAVcast-Pro-indstillinger (kamera, modem, jordstationer og så videre) uden at være på det samme netværk som dronen. På [UAV-siden](./uav-details.mdx) har kortet **UAVcast-program** to knapper:
-
-| Knap | Sådan forbinder den | Brug den til |
-|---|---|---|
-| **Åbn via proxy** | Via Fleet Managers krypterede forbindelse til dronen. Virker for enhver online drone, og VPN er ikke nødvendig. | Ændringer af indstillinger og almindelig administration. |
-| **Åbn via VPN** | Åbner `http://<drone VPN address>` direkte. Vises kun, når dronen er på organisationens VPN, og din computer skal også være på VPN’et. | Alt, herunder det live flykort og telemetrien. |
+Du kan ændre en drones UAVcast-Pro-indstillinger (kamera, modem, jordstationer og så videre) uden at være på det samme netværk som dronen. På [UAV-siden](./uav-details.mdx) har kortet **UAVcast-program** en knap, **Open via Proxy**, som når dronen via Fleet Managers krypterede forbindelse – enhver online drone, ingen VPN nødvendig. Brug den til ændringer af indstillinger og almindelig administration.
 
 Proxyen er til ejere og administratorer. Fleet Manager afviser den for læsere med **Adgang nægtet. Kun administratorer kan få adgang til UAVcast eksternt.**
 
@@ -39,7 +34,3 @@ Hver forespørgsel har 30 sekunder til at blive færdig. På en langsom forbinde
 :::warning Vær forsigtig med netværksindstillinger via proxyen
 Proxyen kører over dronens egen internetforbindelse. Hvis du ændrer modem-, netværksprioritets- eller VPN-indstillinger, og dronen mister internettet, mister du også proxyen, og så skal du have lokal adgang for at rette fejlen.
 :::
-
-## Åbn via VPN {#open-via-vpn}
-
-Tilslut din computer til organisationens VPN på samme måde som en jordstation (se [Tilslut en jordstation](../connect-gcs.mdx)). Derefter åbner **Åbn via VPN** dronens grænseflade direkte med alle live-funktioner. Det er det bedre valg til alt ud over at ændre en indstilling.

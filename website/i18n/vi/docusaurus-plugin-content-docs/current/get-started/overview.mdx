@@ -25,7 +25,7 @@ UAVmatrix Fleet Manager là bảng điều khiển trên cloud đi kèm. Khi gh�
 ```
 
 - **Trên drone**: UAVcast-Pro dùng cổng serial của bộ điều khiển bay và chuyển tiếp MAVLink tới mọi trạm mặt đất bạn thêm vào. Máy chủ camera mã hóa H.264 và gửi RTP qua UDP tới chính các trạm mặt đất đó. Không có dịch vụ nào lắng nghe kết nối telemetry đến, trừ khi bạn bật thêm.
-- **Giữa drone và mặt đất**: trong mạng nội bộ, chỉ cần IP của trạm mặt đất là đủ. Qua 4G, drone không có địa chỉ công khai, nên bạn đưa cả hai đầu vào cùng một VPN. [VPN của Fleet Manager](../uavcast-pro/connectivity/vpn.mdx), có sẵn trong mọi giấy phép, làm việc này cho bạn. UAVcast-Pro cũng có thể tham gia mạng Tailscale hoặc ZeroTier riêng của bạn.
+- **Giữa drone và mặt đất**: trong mạng nội bộ, chỉ cần IP của trạm mặt đất là đủ. Qua 4G, drone không có địa chỉ công khai, nên bạn đưa cả hai đầu vào cùng một [VPN](../uavcast-pro/connectivity/vpn.mdx) — mạng Tailscale hoặc ZeroTier riêng của bạn.
 - **Trên cloud**: khi đã ghép nối, drone duy trì một kết nối MQTT đi ra, xác thực bằng chứng chỉ, tới Fleet Manager. Xem [Ghép nối drone với Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
 
 ## Bạn làm được gì với UAVcast-Pro {#what-you-can-do-with-it}
@@ -36,7 +36,7 @@ UAVmatrix Fleet Manager là bảng điều khiển trên cloud đi kèm. Khi gh�
 | Video | Camera CSI và USB trên Raspberry Pi, hai camera chuyển bằng kênh RC hoặc phát luồng kép, âm thanh, pipeline GStreamer tùy chỉnh | [Camera và video](../uavcast-pro/camera/index.mdx) |
 | Ghi hình | Ghi video và telemetry của mỗi chuyến bay ngay trên drone, kèm trình phát xem lại chuyến bay | [Bản ghi hình](../uavcast-pro/camera/recordings.mdx) |
 | Bản đồ bay | Bản đồ trực tiếp, HUD kiểu buồng lái, arm/disarm, RTL và loiter, trình lập nhiệm vụ, trình kiểm tra MAVLink, phân tích nhật ký | [Bản đồ bay](../uavcast-pro/flight-map/index.mdx) |
-| Kết nối mạng | Modem 4G/LTE với APN tự động, VPN của Fleet Manager hoặc mạng Tailscale/ZeroTier riêng, DNS động, ưu tiên Wi-Fi hay modem | [Kết nối mạng](/uavcast-pro/connectivity/) |
+| Kết nối mạng | Modem 4G/LTE với APN tự động, VPN Tailscale hoặc ZeroTier riêng, DNS động, ưu tiên Wi-Fi hay modem | [Kết nối mạng](/uavcast-pro/connectivity/) |
 | RTK | Máy khách NTRIP gửi hiệu chỉnh RTCM3 tới bộ điều khiển bay | [NTRIP / RTK](../uavcast-pro/flight-controller/ntrip-rtk.mdx) |
 | Dữ liệu tùy chỉnh | Đưa cảm biến và script của bạn vào MAVLink, rồi vẽ biểu đồ | [Injector](../uavcast-pro/flight-controller/injectors.mdx), [Luồng dữ liệu](../uavcast-pro/data-streams.mdx) |
 

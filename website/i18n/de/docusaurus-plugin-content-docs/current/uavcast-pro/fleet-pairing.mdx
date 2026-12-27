@@ -24,7 +24,7 @@ Die Kopplung verbindet eine Drohne mit UAVcast-Pro mit Ihrer Organisation im [UA
 2. Wählen Sie **Mit Fleet Manager verbinden**. Die Drohne fordert beim Fleet Manager einen Code an und zeigt einen **Kopplungscode** mit dem Countdown **Läuft ab in** sowie *Warten darauf, dass der Manager die Kopplung bestätigt ...*.
 3. Melden Sie sich in einem anderen Tab unter [fleet-manager.uavmatrix.com](https://fleet-manager.uavmatrix.com) an und gehen Sie zu **Flotte → Gerät koppeln**.
 4. Geben Sie den Code von der Drohne ein und prüfen Sie, ob die Gerätedaten (Hostname, Architektur, UAVcast-Pro-Version) zur Drohne vor Ihnen passen.
-5. Schließen Sie die Schritte im Fleet Manager ab (Auswahl des VPN und Name).
+5. Schließen Sie die Schritte im Fleet Manager ab und bestätigen Sie.
 6. Auf der Drohne wechselt die Seite zu **Flottenverbindung** mit dem Status **Verbunden**.
 
 </Steps>
@@ -35,7 +35,7 @@ Die Kopplung verbindet eine Drohne mit UAVcast-Pro mit Ihrer Organisation im [UA
 Läuft er ab, bevor Sie ihn eingeben, wählen Sie **Mit Fleet Manager verbinden** erneut für einen neuen Code.
 :::
 
-Die Seite im Fleet Manager, einschließlich Organisationen, VPN und dem Umgang mit der Drohne, sobald sie in der Flotte ist, beschreibt [Die erste Drohne zum Fleet Manager hinzufügen](../fleet-manager/pair-uav.mdx).
+Die Seite im Fleet Manager, einschließlich Organisationen und dem Umgang mit der Drohne, sobald sie in der Flotte ist, beschreibt [Die erste Drohne zum Fleet Manager hinzufügen](../fleet-manager/pair-uav.mdx).
 
 ## Nach der Kopplung {#after-pairing}
 
@@ -49,9 +49,9 @@ Die Karte **Flottenverbindung** zeigt:
 | **Manager-URL** | Die Fleet-Manager-Instanz, mit der die Drohne gekoppelt ist. |
 | **Zuletzt verbunden** | Wann die Drohne zuletzt den Fleet Manager erreicht hat. |
 
-Der Fleet Manager erhält von der Drohne Live-Telemetrie (Position, Akku, GPS, Flugzustand), den Systemstatus von UAVcast-Pro und die Fernsteuerung der Dienste. Bodenstations-Ziele, die der Fleet Manager über Stream-Bindungen anlegt, erscheinen unter [Bodenstationen](./ground-stations/index.mdx) mit einem Wolkensymbol.
+Der Fleet Manager erhält von der Drohne Live-Telemetrie (Position, Akku, GPS, Flugzustand), den Systemstatus von UAVcast-Pro und die Fernsteuerung der Dienste. All das läuft über die eigene verschlüsselte Verbindung der Drohne zum Fleet Manager, ohne VPN.
 
-Um die Drohne später ins VPN Ihrer Organisation aufzunehmen, nutzen Sie den Reiter **Fleet Manager** unter [Virtuelles privates Netzwerk](./connectivity/vpn.mdx).
+Um die gekoppelte Drohne von einer Bodenstation wie MavCraft, QGroundControl oder Mission Planner aus zu fliegen, siehe [Bodenstation mit Fleet Manager verbinden](../fleet-manager/connect-gcs.mdx).
 
 ## Entkoppeln {#unpair}
 

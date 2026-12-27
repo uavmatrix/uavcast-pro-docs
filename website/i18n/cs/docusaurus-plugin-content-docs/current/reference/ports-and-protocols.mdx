@@ -24,7 +24,7 @@ UAVcast-Pro **posílá** telemetrii a video na každou pozemní stanici. Pozemn�
 Od verze 6.5.0 telemetrický router nenaslouchá na TCP 5760. Pozemní stanice se připojují přes UDP k cílům, které přidáte.
 :::
 
-**Při přiřazení streamů ve Fleet Manager** používá první dron přiřazený k pozemní stanici porty 5600/14550 a každý další dron dostane vlastní blok portů: port videa s místem pro kameru 2 a zvuk za ním, a port telemetrie. Porty si přečtěte u každého přiřazení.
+Když k jedné pozemní stanici streamuje více dronů, dejte každému vlastní porty v UAVcast-Pro: port videa s místem pro kameru 2 a zvuk za ním a port telemetrie. První dron používá 5600/14550.
 
 ## Dron: služby, ke kterým se připojujete {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Dron tato spojení otevírá sám. Sítě, které povolují jen webový provoz, 
 | `install.uavmatrix.com` | 443 | HTTPS | Instalátor a aktualizace |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Párování s Fleet Manager |
 | Broker Fleet Manager | **8883** | MQTT přes TLS (klientské certifikáty) | Stav, telemetrie a příkazy Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Přihlašovací server VPN Fleet Manager |
 | Váš NTRIP caster | 2101 (nebo podle nastavení) | TCP, volitelně TLS | Korekce RTCM |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (a záložně 443) | UDP | Tunely VPN |
 | Váš poskytovatel DNS | 443 | HTTPS | Aktualizace dynamického DNS |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Přidejte další porty, pokud používáte jiné porty telemetrie nebo videa, nebo více dronů přes přiřazení streamů ve Fleet Manager.
+Přidejte další porty, pokud používáte jiné porty telemetrie nebo videa, nebo více dronů k jedné pozemní stanici.

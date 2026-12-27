@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale, WireGuard tabanlı bir VPN'dir. Ekibiniz zaten kullanıyorsa, 4G üzerinden bir drone'a ulaşmanın en hızlı yoludur: drone ve dizüstü bilgisayarınız aynı tailnet'e katılır ve birbirleriyle `100.x.y.z` adresleri üzerinden iletişim kurar.
 
-Bir tailnet'iniz yok mu? Lisansınıza dahil olan Fleet Manager VPN, Tailscale hesabı olmadan aynısını yapar: bkz. [4G üzerinden görüş mesafesi ötesinde uçuş](./bvlos-4g.mdx) ve [Bir filoyu sisteme alma](./fleet-onboarding.mdx).
+Tailnet kullanmıyor musunuz? UAVcast-Pro bunun yerine kendi ZeroTier ağınıza katılabilir: bkz. [4G üzerinden VPN ile drone'unuza ulaşın](../uavcast-pro/connectivity/vpn.mdx).
 
 **Gerekenler:** drone'da internet bağlantısı olan (Wi-Fi veya modem) UAVcast-Pro, bir Tailscale hesabı ve dizüstü bilgisayarınızda Tailscale istemcisi.
 
@@ -26,7 +26,7 @@ Bir tailnet'iniz yok mu? Lisansınıza dahil olan Fleet Manager VPN, Tailscale h
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Hizmetler Tailscale olarak ayarlanmış, Fleet Manager, Web Girişi ve Doğrulama Anahtarı sekmeleri bulunan ve VPN Bilgileri alanında Bağlı Değil görünen Sanal Özel Ağ sayfası" caption="Hizmetler Tailscale olarak ayarlıyken, drone giriş yapmadan önce (Bağlı Değil). Girişten sonra VPN Bilgileri bağlantı ayrıntılarını gösterir." />
+<Screenshot id="uavcast-pro/private-network" alt="Hizmetler Tailscale olarak ayarlanmış, Web Girişi ve Doğrulama Anahtarı sekmeleri bulunan ve VPN Bilgileri alanında Bağlı Değil görünen Sanal Özel Ağ sayfası" caption="Hizmetler Tailscale olarak ayarlıyken, drone giriş yapmadan önce (Bağlı Değil). Girişten sonra VPN Bilgileri bağlantı ayrıntılarını gösterir." />
 
 :::tip Drone'lar için anahtar süresini kapatın
 Tailscale cihaz anahtarlarının süresi dolar; süresi dolmuş anahtarı olan bir drone, biri tekrar giriş yapana kadar tailnet'ten düşer. **Expires** alanı süresinin ne zaman dolacağını gösterir. Tailscale yönetim konsolunda, kullandığınız drone'lar için anahtar süresini devre dışı bırakın.
@@ -63,4 +63,3 @@ QGroundControl veya Mission Planner'ı açın. Telemetri UDP 14550'de, video UDP
 
 - Drone'a ping atamıyorsanız: [VPN bağlı ama drone'a ulaşılamıyor](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping çalışıyor ama telemetri yok: [Yer kontrol istasyonunda telemetri yok](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Drone daha sonra Fleet Manager ile eşleştirilir ve **Replace existing VPN with Fleet Manager network** seçeneğini seçerseniz, drone tailnet'inizden ayrılır ve organizasyonun ağına katılır.

@@ -19,7 +19,7 @@ Gyvi duomenys, rodomi naršyklėje iš karto, kai gaunami.
 
 <Screenshot id="fleet-manager/drone-detail" alt="Drono duomenų skirtukas Apžvalga su kortele UAVcast programa ir kortele MAVLink / skrydžio valdiklis" caption="Apžvalgos skirtukas armuotam VTOL orlaiviui AUTO režime: kortelėje UAVcast programa rodomos CPU temp., CPU, Atmintis ir Diskas, o kortelėje MAVLink / skrydžio valdiklis rodomi akumuliatorius, GPS, aukštis ir kursas." />
 
-**UAVcast programa** aprašo borto kompiuterį: ryšio būseną (**Prisijungta**, **Laukiama duomenų...** arba **Jungiamasi...**), **Kompiuterio vardas**, **Veikimo laikas**, **CPU temp.**, **CPU**, **Atmintis** ir **Diskas** (naudojimas), UAVcast-Pro paslaugas ir jų būseną bei drono tinklo adresus (LAN ir VPN). Čia taip pat yra mygtukai [atidaryti UAVcast-Pro nuotoliniu būdu](./remote-uavcast.mdx): **Atidaryti per tarpinį serverį** ir, kai dronas yra VPN, **Atidaryti per VPN**.
+**UAVcast programa** aprašo borto kompiuterį: ryšio būseną (**Prisijungta**, **Laukiama duomenų...** arba **Jungiamasi...**), **Kompiuterio vardas**, **Veikimo laikas**, **CPU temp.**, **CPU**, **Atmintis** ir **Diskas** (naudojimas), UAVcast-Pro paslaugas ir jų būseną bei drono tinklo adresus (LAN ir VPN). Čia taip pat yra mygtukas [atidaryti UAVcast-Pro nuotoliniu būdu](./remote-uavcast.mdx): **Open via Proxy**.
 
 **MAVLink / skrydžio valdiklis** rodo, ką praneša skrydžio valdiklis: **ARMUOTA** arba **DISARMUOTA**, žymas **FAILSAFE** ir **GCS FAILSAFE**, **Akumuliatorius**, **GPS** (palydovai ir fiksacija), **Aukštis** ir **Kursas**.
 
@@ -27,9 +27,9 @@ Gyvi duomenys, rodomi naršyklėje iš karto, kai gaunami.
 Įkaitusi Raspberry Pi sulėtėja, o pirmasis nukenčia vaizdas. Jei per skrydį **CPU temp.** kyla, žr. [Per žema įtampa ir droseliavimas](../../troubleshooting/undervoltage-and-throttling.mdx).
 :::
 
-### Prijungtos antžeminės stotys {#connected-ground-stations}
+### Open in MavCraft {#open-in-mavcraft}
 
-Po kortelėmis **Prijungtos antžeminės stotys** rodomos antžeminės stotys, kurios priima šio drono srautus, su jungikliais **Vaizdas** ir **Telemetrija** bei mygtukais **Pauzė** / **Tęsti**. **Pridėti GCS** (savininkams ir administratoriams) prie šio drono priskiria kitą antžeminę stotį. Sukuriamas toks pat srautų priskyrimas kaip ir **Tinklas → Srautų priskyrimai**, su kitais laisvais tos antžeminės stoties prievadais, o naujas paskirties adresas siunčiamas dronui. Žr. [Srautų priskyrimai](../network/stream-bindings.mdx).
+Žemiau kortelių kortelėje **Open in MavCraft** rodomas drono **Connect ID** tiesioginiam ryšiui. Nukopijuokite jį, kad skraidintumėte droną iš [MavCraft](../../mavcraft/index.mdx) be VPN. QGroundControl ar Mission Planner atveju žr. [Antžeminės stoties prijungimas](../connect-gcs.mdx).
 
 ## Terminalas {#terminal}
 

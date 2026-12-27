@@ -34,7 +34,7 @@ A **Cél IP-címe vagy gépneve** címke ellenére az UAVcast-Pro csak IPv4-cím
 | A földi állomás helye | Mit használjon |
 |---|---|
 | Ugyanazon Wi-Fi vagy Ethernet-hálózaton, mint a drón | A földi állomás LAN-címét, például `192.168.1.20`. |
-| Bárhol, 4G/LTE-n | A földi állomás **VPN**-címét (ZeroTier, Tailscale vagy Fleet Manager). Lásd: [VPN](../connectivity/vpn.mdx). |
+| Bárhol, 4G/LTE-n | A földi állomás **VPN**-címét (a saját ZeroTier- vagy Tailscale-hálózat). Lásd: [VPN](../connectivity/vpn.mdx). |
 | Több számítógép | Számítógépenként egy cél. |
 
 ## Célbeállítások {#destination-settings}
@@ -86,9 +86,9 @@ Számítógépenként adjon hozzá egy célt. Ha két földi állomás fut **ugy
 
 Megfigyelőknek, hasznos teher kezelőinek vagy egy második képernyőnek használja a **Csak olvasható** beállítást: mindent látnak, de nem tudják vezérelni a járművet.
 
-## Célok a Fleet Managerből {#destinations-from-fleet-manager}
+## Közvetlen kapcsolat jóváhagyása a Fleet Managerből {#destinations-from-fleet-manager}
 
-Ha a drón párosítva van a Fleet Managerrel, és ott adatfolyam-kötést hoz létre, a Fleet Manager maga adja hozzá a célt. Ezeken a kártyákon felhőikon látszik (*A Fleet Manager kezeli*). Ezeket a Fleet Managerben módosítsa, ne itt. Lásd: [Párosítás a Fleet Managerrel](../fleet-pairing.mdx).
+Ha a drón párosítva van a Fleet Managerrel, a MavCraft földi állomás a drón közvetlen kapcsolatán (Direct link) is elérheti. A jóváhagyásra váró kérés ezen az oldalon jelenik meg a **Direct link** alatt: válassza az **Allow** gombot, majd erősítse meg a 6 számjegyű kódot. Lásd: [Földi állomás csatlakoztatása a Fleet Managerhez](../../fleet-manager/connect-gcs.mdx).
 
 ## Az adatforgalom ellenőrzése {#check-that-data-is-flowing}
 

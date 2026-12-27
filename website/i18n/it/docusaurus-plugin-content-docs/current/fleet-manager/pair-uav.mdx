@@ -77,7 +77,7 @@ Una riga che termina con `succeeded!` significa che la porta è aperta. Qualsias
 
 ## Invia video e telemetria a una stazione di terra {/* #send-video-and-telemetry-to-a-ground-station */}
 
-L'accoppiamento non avvia alcun flusso. Per volare da QGroundControl o Mission Planner, [collega una stazione di terra](./connect-gcs.mdx) alla VPN e aggiungi un'[associazione del flusso (stream binding)](./network/stream-bindings.mdx). Fleet Manager assegna a ogni associazione un proprio blocco di porte (video, spazio per la telecamera 2 e audio, e telemetria), così più droni possono trasmettere verso la stessa stazione di terra contemporaneamente. Il primo drone usa i valori predefiniti, 5600 e 14550; leggi quelli degli altri droni dalla colonna **Ports** dell'associazione.
+L'accoppiamento non avvia alcun flusso, e Fleet Manager mostra già il drone sulla mappa live con la telemetria, senza alcuna configurazione aggiuntiva. Per volarlo con un software di controllo a terra separato sul tuo computer, vedi [Collega una stazione di controllo a terra](./connect-gcs.mdx): MavCraft si collega tramite il collegamento diretto del drone, e QGroundControl o Mission Planner tramite la VPN del drone.
 
 ## Se l'accoppiamento non riesce {/* #if-pairing-fails */}
 
@@ -95,4 +95,4 @@ Altre cause e controlli: [Codice di accoppiamento non valido o scaduto](../troub
 
 ## Accoppiare di nuovo lo stesso drone {/* #pairing-the-same-drone-again */}
 
-Accoppiare di nuovo un drone nella **stessa** organizzazione mantiene il suo nome, la cronologia della telemetria e le associazioni dei flussi, e rinnova soltanto il suo certificato. Ti serve dopo aver selezionato **Disconnect from Fleet** in UAVcast-Pro, oppure quando Fleet Manager mostra **Re-pair required**. Vedi [Riaccoppia un drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Accoppiare di nuovo un drone nella **stessa** organizzazione mantiene il suo nome e la cronologia della telemetria, e rinnova soltanto il suo certificato. Ti serve dopo aver selezionato **Disconnect from Fleet** in UAVcast-Pro, oppure quando Fleet Manager mostra **Re-pair required**. Vedi [Riaccoppia un drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

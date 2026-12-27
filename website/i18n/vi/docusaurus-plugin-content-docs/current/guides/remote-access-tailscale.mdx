@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale là VPN dựa trên WireGuard. Nếu nhóm của bạn đã dùng nó, đây là cách nhanh nhất để kết nối tới drone qua 4G: drone và laptop cùng tham gia một tailnet và liên lạc với nhau qua địa chỉ `100.x.y.z`.
 
-Chưa có tailnet? VPN của Fleet Manager, được cấp kèm giấy phép, làm việc tương tự mà không cần tài khoản Tailscale: xem [Bay ngoài tầm nhìn qua 4G](./bvlos-4g.mdx) và [Đưa đội bay lên](./fleet-onboarding.mdx).
+Chưa có tailnet? UAVcast-Pro có thể tham gia mạng ZeroTier riêng của bạn thay thế: xem [Kết nối drone qua 4G bằng VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Bạn cần:** UAVcast-Pro với internet trên drone (Wi-Fi hoặc modem), một tài khoản Tailscale, và ứng dụng Tailscale trên laptop.
 
@@ -26,7 +26,7 @@ Chưa có tailnet? VPN của Fleet Manager, được cấp kèm giấy phép, l�
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Trang Mạng riêng ảo với Bật VPN là Có, Dịch vụ là Tailscale, các tab Fleet Manager, Đăng nhập web và Khóa xác thực, và Thông tin VPN hiện Chưa kết nối" caption="Mạng riêng ảo với Dịch vụ đặt thành Tailscale, trước khi drone đăng nhập (Chưa kết nối). Sau khi đăng nhập, Thông tin VPN hiện chi tiết kết nối." />
+<Screenshot id="uavcast-pro/private-network" alt="Trang Mạng riêng ảo với Bật VPN là Có, Dịch vụ là Tailscale, các tab Đăng nhập web và Khóa xác thực, và Thông tin VPN hiện Chưa kết nối" caption="Mạng riêng ảo với Dịch vụ đặt thành Tailscale, trước khi drone đăng nhập (Chưa kết nối). Sau khi đăng nhập, Thông tin VPN hiện chi tiết kết nối." />
 
 :::tip Tắt hết hạn khóa cho drone
 Khóa thiết bị Tailscale có thời hạn, và drone có khóa đã hết hạn sẽ rớt khỏi tailnet cho đến khi có người đăng nhập lại. Trường **Hết hạn** cho biết thời điểm đó. Trong bảng quản trị Tailscale, hãy tắt hết hạn khóa cho các drone bạn triển khai.
@@ -63,4 +63,3 @@ Trường **Relay** trên trang **Mạng riêng ảo (VPN)** cho biết dữ li�
 
 - Không ping được drone: [VPN đã kết nối nhưng không tới được drone](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping được nhưng không có telemetry: [Không có telemetry trong trạm mặt đất](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Nếu sau này drone được ghép nối với Fleet Manager và bạn chọn **Thay VPN hiện có bằng mạng Fleet Manager**, nó sẽ rời tailnet của bạn và tham gia mạng của tổ chức.

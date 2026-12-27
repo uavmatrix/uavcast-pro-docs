@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Tailscale adalah VPN berbasis WireGuard. Jika tim Anda sudah memakainya, ini cara tercepat untuk menjangkau drone lewat 4G: drone dan laptop Anda bergabung ke tailnet yang sama dan saling berkomunikasi lewat alamat `100.x.y.z`.
 
-Belum punya tailnet? VPN Fleet Manager, yang termasuk dalam lisensi Anda, melakukan hal yang sama tanpa akun Tailscale: lihat [Terbang di luar jarak pandang lewat 4G](./bvlos-4g.mdx) dan [Siapkan armada](./fleet-onboarding.mdx).
+Tidak menjalankan tailnet? UAVcast-Pro bisa bergabung ke jaringan ZeroTier Anda sendiri: lihat [Jangkau drone lewat 4G dengan VPN](../uavcast-pro/connectivity/vpn.mdx).
 
 **Yang Anda perlukan:** UAVcast-Pro dengan internet di drone (Wi-Fi atau modem), akun Tailscale, dan klien Tailscale di laptop Anda.
 
@@ -26,7 +26,7 @@ Belum punya tailnet? VPN Fleet Manager, yang termasuk dalam lisensi Anda, melaku
 
 </Steps>
 
-<Screenshot id="uavcast-pro/private-network" alt="Halaman Jaringan Pribadi Virtual dengan Aktifkan VPN Ya, Layanan Tailscale, tab Fleet Manager, Login web, dan Kunci autentikasi, serta Informasi VPN yang menampilkan Tidak terhubung" caption="Jaringan Pribadi Virtual dengan Layanan diatur ke Tailscale, sebelum drone masuk (Tidak terhubung). Setelah masuk, Informasi VPN menampilkan detail koneksi." />
+<Screenshot id="uavcast-pro/private-network" alt="Halaman Jaringan Pribadi Virtual dengan Aktifkan VPN Ya, Layanan Tailscale, tab Login web dan Kunci autentikasi, serta Informasi VPN yang menampilkan Tidak terhubung" caption="Jaringan Pribadi Virtual dengan Layanan diatur ke Tailscale, sebelum drone masuk (Tidak terhubung). Setelah masuk, Informasi VPN menampilkan detail koneksi." />
 
 :::tip Matikan kedaluwarsa kunci untuk drone
 Kunci perangkat Tailscale kedaluwarsa, dan drone dengan kunci yang kedaluwarsa akan keluar dari tailnet sampai ada yang memasukkannya lagi. Kolom **Berakhir** menunjukkan kapan. Di konsol admin Tailscale, nonaktifkan kedaluwarsa kunci untuk drone yang Anda pasang.
@@ -63,4 +63,3 @@ Kolom **Relay** di halaman **Jaringan Pribadi Virtual** menunjukkan apakah lalu 
 
 - Tidak bisa ping drone: [VPN terhubung tetapi drone tidak bisa dijangkau](../troubleshooting/vpn-cant-reach-drone.mdx)
 - Ping berhasil, tidak ada telemetri: [Tidak ada telemetri di stasiun darat](../troubleshooting/no-telemetry-in-gcs.mdx)
-- Jika drone kemudian dipasangkan dengan Fleet Manager dan Anda memilih **Ganti VPN yang ada dengan jaringan Fleet Manager**, drone keluar dari tailnet Anda dan bergabung ke jaringan organisasi.

@@ -24,7 +24,7 @@ Gamitin ang page na ito para mag-set up ng firewall sa ground station, sa networ
 Mula v6.5.0, hindi na nakikinig ang telemetry router sa TCP 5760. Kumokonekta ang mga ground station sa pamamagitan ng UDP sa mga destination na idinadagdag mo.
 :::
 
-**Kapag may Fleet Manager stream binding**, ang unang drone na naka-bind sa isang ground station ay gumagamit ng 5600/14550. Ang bawat karagdagang drone ay may sariling hanay ng port: isang video port na may puwang para sa camera 2 at audio pagkatapos nito, at isang telemetry port. Basahin ang mga port sa bawat binding.
+Kapag maraming drone ang nagsi-stream sa iisang ground station, bigyan ang bawat isa ng sariling port sa UAVcast-Pro: isang video port na may puwang para sa camera 2 at audio pagkatapos nito, at isang telemetry port. Ang unang drone ay gumagamit ng 5600/14550.
 
 ## Drone: mga service na ikinokonekta mo {#drone-services-you-connect-to}
 
@@ -52,7 +52,6 @@ Ang drone mismo ang nagbubukas ng mga koneksyong ito. Ang mga network na web tra
 | `install.uavmatrix.com` | 443 | HTTPS | Installer at mga update |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Pag-pair sa Fleet Manager |
 | Fleet Manager broker | **8883** | MQTT over TLS (mga client certificate) | Status, telemetry at mga command ng Fleet Manager |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Login server ng Fleet Manager VPN |
 | Ang NTRIP caster mo | 2101 (o ayon sa itinakda) | TCP, opsyonal na TLS | RTCM correction |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (at 443 bilang fallback) | UDP | VPN tunnel |
 | Ang DNS provider mo | 443 | HTTPS | Pag-update ng Dynamic DNS |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Magdagdag ng mas maraming port kung gumagamit ka ng ibang telemetry o video port, o ng maraming drone sa pamamagitan ng Fleet Manager stream binding.
+Magdagdag ng mas maraming port kung gumagamit ka ng ibang telemetry o video port, o ng maraming drone sa iisang ground station.

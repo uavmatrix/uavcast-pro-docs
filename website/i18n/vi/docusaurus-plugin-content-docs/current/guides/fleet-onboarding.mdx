@@ -1,13 +1,13 @@
 ---
 title: "Đưa đội bay drone lên Fleet Manager"
 sidebar_label: "Đưa đội bay lên"
-description: "Lập kế hoạch giấy phép, rồi đặt tên, ghép nối và kết nối hơn 20 drone UAVcast-Pro với UAVmatrix Fleet Manager, kèm vai trò nhóm, VPN của tổ chức và liên kết luồng."
+description: "Lập kế hoạch giấy phép, rồi đặt tên, ghép nối và kết nối hơn 20 drone UAVcast-Pro với UAVmatrix Fleet Manager, kèm vai trò nhóm và trạm mặt đất."
 sidebar_position: 9
 ---
 
 # Đưa đội bay drone lên Fleet Manager
 
-Hướng dẫn này đưa một đội bay, giả sử 20 drone, vào [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) trong một lượt: giấy phép, đặt tên, ghép nối, VPN của tổ chức, và kết nối trạm mặt đất với drone. Hướng dẫn giả định mỗi drone đã chạy UAVcast-Pro với bộ điều khiển bay đã kết nối và có truy cập internet.
+Hướng dẫn này đưa một đội bay, giả sử 20 drone, vào [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) trong một lượt: giấy phép, đặt tên, ghép nối, và kết nối trạm mặt đất với drone. Hướng dẫn giả định mỗi drone đã chạy UAVcast-Pro với bộ điều khiển bay đã kết nối và có truy cập internet.
 
 ## 1. Lập kế hoạch giấy phép {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Lặp lại cho từng drone. Với hai cửa sổ trình duyệt đặt cạnh 
 2. Trong Fleet Manager, vào **Đội bay → Ghép nối thiết bị**.
 3. Chọn **Chọn tổ chức**, rồi **Nhập mã ghép nối**.
 4. **Xác nhận thiết bị**: kiểm tra tên, tên máy chủ, kiến trúc và phiên bản UAVcast, để chắc chắn bạn đang ghép đúng drone mà bạn định ghép.
-5. **Kết nối VPN**: đánh dấu **Bật VPN cho UAV này** nếu các trạm mặt đất cần truy cập drone qua VPN của tổ chức. Nếu drone đã dùng Tailscale, **Thay VPN hiện có bằng mạng Fleet Manager** sẽ chuyển nó sang mạng của tổ chức.
-6. **Hoàn tất ghép nối**. Trong UAVcast-Pro, **Kết nối Fleet** sẽ đổi thành **Đã kết nối**.
+5. **Hoàn tất ghép nối**. Trong UAVcast-Pro, **Kết nối Fleet** sẽ đổi thành **Đã kết nối**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Mở **Đội bay**. Mọi drone đều phải được liệt kê là trực tu
 
 ## 6. Kết nối các trạm mặt đất {#6-connect-the-ground-stations}
 
-<Steps>
+Chính Fleet Manager đã hiển thị mọi drone trên bản đồ trực tiếp cùng telemetry và điều khiển, không cần VPN và không cần thiết lập gì. Để bay drone từ phần mềm điều khiển mặt đất trên máy tính của người vận hành:
 
-1. Vào **Mạng** và nhấn **Bật mạng VPN** nếu VPN của tổ chức chưa được bật.
-2. Nhấn **Kết nối thiết bị**, chọn **Trạm điều khiển mặt đất (GCS)** và sao chép **Lệnh kết nối GCS**. Chạy lệnh đó trong terminal **trên laptop của trạm mặt đất**, khi đã cài Tailscale. Đừng dán lệnh vào UAVcast-Pro.
-3. Laptop sẽ hiện trong **Trạm mặt đất** khi đã kết nối.
-4. Trong **Liên kết luồng**, nhấn **Thêm liên kết luồng** và liên kết từng drone với trạm mặt đất sẽ nhận video của nó. Drone phải đang trực tuyến, vì Fleet Manager đẩy địa chỉ đích tới drone.
-5. Mỗi liên kết có một khối cổng riêng trên trạm mặt đất đó: drone đầu tiên dùng mặc định, 5600 (video) và 14550 (telemetry), và mỗi drone tiếp theo nhận khối trống kế tiếp. Thiết lập phần mềm trạm mặt đất với các cổng hiển thị ở từng liên kết.
+- **MavCraft:** sao chép **Connect ID** của drone từ **Connect GCS** trong Fleet Manager và dán vào MavCraft. Người vận hành duyệt kết nối trên drone, trong UAVcast-Pro tại **Ground Control Stations → Direct link**. Không cần VPN, không cần chuyển tiếp cổng.
+- **QGroundControl hoặc Mission Planner:** thiết lập VPN Tailscale hoặc ZeroTier riêng của drone trong UAVcast-Pro, đưa laptop vào cùng mạng đó, rồi thêm laptop làm đích trên trang **Ground Control Stations** của drone với các cổng riêng.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Trang Mạng của Fleet Manager với các liên kết luồng nối nhiều drone vào một trạm mặt đất, cổng được gán tự động" caption="Mạng → Liên kết luồng: mỗi liên kết hiển thị trạm mặt đất và các cổng video, telemetry của nó." />
-
-Chi tiết: [Kết nối trạm mặt đất](../fleet-manager/connect-gcs.mdx) và [Liên kết luồng](../fleet-manager/network/stream-bindings.mdx).
-
-:::note Luồng kép và âm thanh
-Mỗi liên kết có một khối cổng riêng trên trạm mặt đất, có chỗ cho camera thứ hai và âm thanh của drone nằm sau cổng video, nhờ đó nhiều drone có thể dùng chung một trạm mặt đất.
-:::
+Chi tiết: [Kết nối trạm mặt đất](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Vận hành hằng ngày {#7-day-to-day}
 

@@ -1,18 +1,13 @@
 ---
 title: Bir drone'un UAVcast-Pro web arayüzünü uzaktan açın
 sidebar_label: UAVcast-Pro'yu uzaktan açın
-description: Fleet Manager üzerinden, yerleşik proxy ile VPN olmadan veya doğrudan kuruluşunuzun VPN'i üzerinden, bir drone'un UAVcast-Pro ayarlarına her yerden erişin.
+description: Fleet Manager'ın yerleşik proxy'si üzerinden, VPN ve port yönlendirme olmadan, bir drone'un UAVcast-Pro ayarlarına her yerden erişin.
 sidebar_position: 4
 ---
 
 # UAVcast-Pro'yu uzaktan açın {/* #open-uavcast-pro-remotely */}
 
-Drone ile aynı ağda olmadan bir drone'un UAVcast-Pro ayarlarını (kamera, modem, yer kontrol istasyonları vb.) değiştirebilirsiniz. [UAV sayfasındaki](./uav-details.mdx) **UAVcast Application** kartında iki düğme vardır:
-
-| Düğme | Bağlantı şekli | Kullanım amacı |
-|---|---|---|
-| **Open via Proxy** | Fleet Manager'ın drone'a olan şifreli bağlantısı üzerinden. Çevrimiçi her drone için çalışır, VPN gerekmez. | Yapılandırma değişiklikleri ve temel yönetim. |
-| **Open via VPN** | Doğrudan `http://<drone VPN adresi>` adresini açar. Yalnızca drone kuruluşunuzun VPN'indeyse gösterilir; bilgisayarınızın da bu VPN'de olması gerekir. | Canlı uçuş haritası ve telemetri dahil her şey. |
+Drone ile aynı ağda olmadan bir drone'un UAVcast-Pro ayarlarını (kamera, modem, yer kontrol istasyonları vb.) değiştirebilirsiniz. [UAV sayfasındaki](./uav-details.mdx) **UAVcast Application** kartında **Open via Proxy** düğmesi bulunur. Bu düğme, Fleet Manager'ın şifreli bağlantısı üzerinden drone'a ulaşır; çevrimiçi her drone için çalışır, VPN gerekmez. Yapılandırma değişiklikleri ve temel yönetim için kullanın.
 
 Proxy, Owner ve Admin kullanıcıları içindir. Fleet Manager, Viewer'lar için bunu reddeder: **Access denied. Only administrators can access UAVcast remotely.**
 
@@ -39,7 +34,3 @@ Her istek tamamlanması için 30 saniyeniz vardır. Yavaş bir bağlantıda büy
 :::warning Proxy üzerinden ağ ayarlarına dikkat edin
 Proxy, drone'un kendi internet bağlantısı üzerinden çalışır. Modem, ağ önceliği veya VPN ayarlarını değiştirir ve drone internet bağlantısını kaybederse proxy de onunla birlikte kopar; düzeltmek için yerel erişime ihtiyacınız olur.
 :::
-
-## Open via VPN {/* #open-via-vpn */}
-
-Bilgisayarınızı, kuruluşun VPN'ine yer kontrol istasyonuyla aynı şekilde katın (bkz. [Yer kontrol istasyonunu bağlayın](../connect-gcs.mdx)). Ardından **Open via VPN** drone'un arayüzünü tüm canlı özelliklerle doğrudan açar. Bir ayarı değiştirmenin ötesindeki her iş için bu daha iyi bir seçimdir.

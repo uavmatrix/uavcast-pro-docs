@@ -20,9 +20,8 @@ Begin bij wat u ziet. Elke rij linkt naar de oplossing, hieronder of op de gedee
 | Drone **OFFLINE** | Geen internet, poort 8883 geblokkeerd, of UAVcast-Pro draait niet | [Drone offline in Fleet Manager](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Re-pair required** | Oud verbindingscertificaat | [Een drone opnieuw koppelen](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **NO MAVLINK** op de kaart | UAVcast-Pro heeft geen gegevens van de vluchtcontroller | [Geen MAVLink-heartbeat](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| Streamkoppeling mislukt: **Failed to send configuration to drone - it may be offline** | Drone offline of heeft niet binnen 15 s bevestigd | [Streamkoppeling wordt niet opgeslagen](#binding-wont-save) |
-| Streamkoppeling bestaat, maar er is geen telemetrie of video in het grondstation | Firewall, verkeerde poort, of stream uitgeschakeld | [Geen stream bij het grondstation](#no-stream-at-the-ground-station) |
-| Grondstation is verbonden met het VPN maar bereikt de drone niet | Apparaattype, drone niet op het VPN, of UDP geblokkeerd | [VPN verbonden maar drone niet bereikbaar](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Geen telemetrie of video bij het grondstation | Firewall, verkeerde poort, of stream uitgeschakeld | [Geen stream bij het grondstation](#no-stream-at-the-ground-station) |
+| Grondstation op het VPN maar bereikt de drone niet | Drone niet op het VPN, verkeerd adres, of UDP geblokkeerd | [VPN verbonden maar drone niet bereikbaar](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | Commando's werken niet, **UAVcast Upgrade Required** | Drone offline, Viewer-rol, of oudere UAVcast-Pro | [Commando's mislukken](#commands-fail) |
 | **Request timed out. UAVcast may be unreachable.** bij het op afstand openen van UAVcast-Pro | Trage verbinding via de proxy | [Proxy is traag of onvolledig](#proxy-is-slow-or-incomplete) |
 | Uitnodigingsmail nooit ontvangen | Spamfilter, of verkeerd adres | [Uitnodiging niet ontvangen](#invitation-not-received) |
@@ -46,18 +45,14 @@ Begin bij wat u ziet. Elke rij linkt naar de oplossing, hieronder of op de gedee
 
 De drone heeft 15 minuten na het verlopen van de code de tijd om zijn certificaat op te halen. Daarna koppelt u opnieuw.
 
-## Streamkoppeling wordt niet opgeslagen {/* #binding-wont-save */}
-
-Fleet Manager slaat een streamkoppeling pas op nadat de drone deze heeft bevestigd. Controleer of de drone **ONLINE** toont en probeer het opnieuw. Is de drone online maar mislukken de koppelingen nog steeds, dan staat de drone mogelijk niet op het VPN: controleer onder **Network → Connected Devices** of hij er staat met type **UAV**, of gebruik **Push to Drone**.
-
 ## Geen stream bij het grondstation {/* #no-stream-at-the-ground-station */}
 
 <Steps>
 
-1. Controleer op **Network → Stream Bindings** of **Video** en **Telemetry** zijn ingeschakeld, en noteer de **Ports**.
-2. Controleer of de grondstationsoftware precies op die poorten luistert. Alleen de eerste drone op een laptop gebruikt 5600 / 14550; elke volgende drone heeft eigen poorten.
+1. In UAVcast-Pro op de drone opent u **Grondcontrolestations** en controleert u of de bestemming van het grondstation **Video** en **Telemetry** ingeschakeld heeft, en noteert u de poorten.
+2. Controleer of de grondstationsoftware precies op die poorten luistert. De standaardpoorten zijn 5600 voor video en 14550 voor telemetrie; een tweede drone op dezelfde laptop heeft eigen poorten nodig.
 3. Sta inkomend UDP op die poorten toe in de firewall van de laptop. Op Windows staat u QGroundControl of Mission Planner toe op de netwerken **Private** en **Public**.
-4. Voer `tailscale status` uit op de laptop en controleer of de drone in de lijst staat.
+4. Gebruikt u uw eigen VPN, voer dan `tailscale status` uit op de laptop (of controleer ZeroTier) en bevestig dat de drone in de lijst staat.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Meer details: [Geen telemetrie in het grondstation](../troubleshooting/no-teleme
 
 ## Proxy is traag of onvolledig {/* #proxy-is-slow-or-incomplete */}
 
-**Open via Proxy** stuurt elk paginaverzoek via de verbinding van de drone, met 30 seconden per verzoek, en ondersteunt geen live functies (WebSocket). Wacht bij een zwakke mobiele verbinding tot de pagina volledig is geladen, of verbind met het VPN en gebruik **Open via VPN**. Zie [UAVcast-Pro op afstand openen](./fleet/remote-uavcast.mdx).
+**Open via Proxy** stuurt elk paginaverzoek via de verbinding van de drone, met 30 seconden per verzoek, en ondersteunt geen live functies (WebSocket). Wacht bij een zwakke mobiele verbinding tot de pagina volledig is geladen. Zie [UAVcast-Pro op afstand openen](./fleet/remote-uavcast.mdx).
 
 ## Uitnodiging niet ontvangen {/* #invitation-not-received */}
 

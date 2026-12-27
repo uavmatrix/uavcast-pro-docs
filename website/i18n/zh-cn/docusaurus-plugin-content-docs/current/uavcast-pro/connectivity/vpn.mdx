@@ -1,6 +1,6 @@
 ---
-title: "通过 VPN 让 4G 网络连接无人机：Fleet Manager、Tailscale、ZeroTier"
-description: "使用 Fleet Manager VPN，或您自己的 Tailscale 或 ZeroTier 网络，将无人机与地面站置于同一专用网络中，使遥测和视频可通过 4G/LTE 正常工作。"
+title: "通过 VPN 让 4G 网络连接无人机：Tailscale 或 ZeroTier"
+description: "将无人机与地面站置于您自己的 Tailscale 或 ZeroTier 专用网络中，使遥测和视频可通过 4G/LTE 正常工作。"
 sidebar_position: 2
 sidebar_label: "VPN"
 ---
@@ -9,43 +9,32 @@ sidebar_label: "VPN"
 
 在 4G/LTE 网络下，无人机获得的是移动运营商分配的地址，地面站无法访问该地址。VPN 可以解决这个问题：无人机和地面站加入同一个专用网络，并在其中获得固定地址，无论它们位于何处、使用何种网络。请在侧边栏中打开 **虚拟专用网络**。
 
-最快捷的方式是使用 **Fleet Manager VPN**，它已包含在您的 UAVcast-Pro 许可证中。如果您已经运行自己的 Tailscale tailnet 或 ZeroTier 网络，UAVcast-Pro 也可以改为加入该网络。
+UAVcast-Pro 会将无人机加入您自己的 **Tailscale** tailnet 或 **ZeroTier** 网络。请选择您已在使用的那一个，或对团队而言最容易设置的那一个。
 
-<Screenshot id="uavcast-pro/private-network" alt="虚拟专用网络页面，VPN 已启用，已选择 Tailscale，显示 Fleet Manager 标签页，VPN 信息显示为未连接" caption="在尚未配对或登录的无人机上，选择 Tailscale 后的虚拟专用网络页面。" />
+<Screenshot id="uavcast-pro/private-network" alt="虚拟专用网络页面，VPN 已启用，已选择 Tailscale，VPN 信息显示为未连接" caption="在尚未登录的无人机上，选择 Tailscale 后的虚拟专用网络页面。" />
+
+:::note Fleet Manager 已不再运行自有的 VPN
+Fleet Manager 通过每架无人机自身的加密连接来显示无人机并对其进行控制，无需设置任何 VPN。本页上的 VPN 仅用于将遥测和视频直接发送到 QGroundControl 或 Mission Planner 等地面站。要从地面站飞行已配对的无人机，请参见[将地面控制站连接到 Fleet Manager](../../fleet-manager/connect-gcs.mdx)。
+:::
 
 ## 如何选择？ {/* #which-one-should-i-use */}
 
-| | Fleet Manager VPN | Tailscale | ZeroTier |
-|---|---|---|---|
-| 账户 | 您的 Fleet Manager 组织（包含在许可证中） | 您自己的 Tailscale 账户 | 您自己的 ZeroTier 网络（自行管理） |
-| 无人机端设置 | 配对期间或配对之后一键完成 | 通过浏览器链接登录，或使用认证密钥 | 粘贴网络 ID |
-| 地面站 | 在 Fleet Manager 的 **Network** 页面中加入，流通过流绑定进行设置 | 加入您的 tailnet | 加入您的网络 |
-| 适用于 | 大多数操作员以及所有机队 | 已在使用 Tailscale 的团队 | 已在使用 ZeroTier 的团队 |
+| | Tailscale | ZeroTier |
+|---|---|---|
+| 账户 | 您自己的 Tailscale 账户 | 您自己的 ZeroTier 网络（自行管理） |
+| 无人机端设置 | 通过浏览器链接登录，或使用认证密钥 | 粘贴网络 ID |
+| 地面站 | 加入您的 tailnet | 加入您的网络 |
+| 适用于 | 已在使用 Tailscale 的团队 | 已在使用 ZeroTier 的团队 |
 
 通过此页面，无人机一次只能加入一个 VPN。
 
 :::note UAVnet 即将停用
-UAVnet 是 UAVmatrix 托管的 ZeroTier 控制器，地址为 uavnet.uavmatrix.com，现正停止服务，改由 Fleet Manager 取代。如果您的无人机正在使用 UAVnet 网络，请将它们迁移到 Fleet Manager VPN。本页的 **打开 UAVNet 控制台** 按钮会打开 UAVnet。
+UAVnet 是 UAVmatrix 托管的 ZeroTier 控制器，地址为 uavnet.uavmatrix.com，现正停止服务。如果您的无人机正在使用 UAVnet 网络，请将它们迁移到您自己的 Tailscale 或 ZeroTier 网络。本页的 **打开 UAVNet 控制台** 按钮会打开 UAVnet。
 :::
-
-## Fleet Manager VPN {/* #fleet-manager-vpn */}
-
-Fleet Manager VPN 是您组织的专用网络，由 Fleet Manager 通过 Tailscale 客户端运行。您无需拥有 Tailscale 账户。
-
-<Steps>
-
-1. 在 Fleet Manager 中打开 **Network**，如果尚未启用，请选择 **Enable VPN Network**。参阅 [网络与 VPN](../../fleet-manager/network/index.mdx)。
-2. [配对无人机](../fleet-pairing.mdx)，并在配对向导中保持勾选 **Enable VPN for this UAV**。已配对的无人机可从本页的 **Fleet Manager** 标签页加入（见下文），或在 Fleet Manager 的 **Network** 页面中使用 **Push to Drone**。
-3. 在 Fleet Manager 的 **Network** 页面中将每个地面站加入网络：[连接地面站](../../fleet-manager/connect-gcs.mdx)。
-4. 通过[流绑定](../../fleet-manager/network/stream-bindings.mdx)将流发送到该网络。Fleet Manager 会为您在无人机的[地面控制站](../ground-stations/index.mdx)页面中添加目标地址。
-
-</Steps>
-
-通过 4G 进行飞行的分步设置说明，请参阅[超视距 4G 飞行](../../guides/bvlos-4g.mdx)。
 
 ## Tailscale {/* #tailscale */}
 
-用于您自己的 tailnet，或用于已配对无人机上的 Fleet Manager VPN。UAVcast-Pro 会安装 Tailscale。请在三个标签页中选择一个，设置无人机的登录方式。
+UAVcast-Pro 会安装 Tailscale。请在两个标签页中选择一个，设置无人机的登录方式。
 
 <Tabs groupId="tailscale">
 <TabItem value="web" label="网页登录" default>
@@ -73,22 +62,11 @@ Fleet Manager VPN 是您组织的专用网络，由 Fleet Manager 通过 Tailsca
 如果手边没有浏览器，或者需要以相同方式设置多台无人机，请使用此方法。
 
 </TabItem>
-<TabItem value="fleet" label="Fleet Manager">
-
-如果无人机已[与 Fleet Manager 配对](../fleet-pairing.mdx)，并且您的组织已启用 VPN，请选择 **Connect to Fleet Manager VPN**。连接最多可能需要 30 秒。状态随后会显示 **已连接到 Fleet Manager**。
-
-尚未配对？该标签页会显示 **Not Paired with Fleet Manager**，并链接到 **Go to Fleet Manager Pairing**。
-
-</TabItem>
 </Tabs>
 
 在地面站上安装 Tailscale，登录同一个 tailnet，并在地面控制站中使用其 Tailscale IP（`100.x.y.z`）作为目标地址。
 
 连接后，**关闭接口** 会在不注销的情况下关闭 Tailscale 接口，**启用接口** 会将其重新开启，**注销** 会将设备从 tailnet 中移除。
-
-:::warning Fleet Manager VPN 会替换您自己的 Tailscale 登录
-Fleet Manager VPN 基于 Tailscale 运行，使用的是 Fleet Manager 自己的登录服务器。连接后，无人机会从您自己的 tailnet 中注销。如果您的 SSH 会话经由该 tailnet 进行，连接将中断。请在本地网络中执行此操作。
-:::
 
 ## ZeroTier {/* #zerotier */}
 

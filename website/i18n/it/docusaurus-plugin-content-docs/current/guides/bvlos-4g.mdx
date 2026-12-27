@@ -1,13 +1,15 @@
 ---
-title: "Vola oltre la portata visiva su 4G con la VPN di Fleet Manager"
+title: "Vola oltre la portata visiva su 4G"
 sidebar_label: Vola oltre la portata visiva su 4G
-description: "Fai volare un drone su 4G/LTE con UAVcast-Pro, un modem cellulare e la VPN di Fleet Manager, con telemetria e video dal vivo in QGroundControl o Mission Planner."
+description: "Fai volare un drone su 4G/LTE con UAVcast-Pro, un modem cellulare e una tua VPN Tailscale o ZeroTier, con telemetria e video dal vivo in QGroundControl o Mission Planner."
 sidebar_position: 2
 ---
 
 # Vola oltre la portata visiva su 4G {/* #fly-beyond-visual-range-over-4g */}
 
-Questa guida ti accompagna dal banco di lavoro al volo sulla rete cellulare: telemetria e video dal vivo in QGroundControl o Mission Planner, ovunque entrambe le estremità abbiano copertura. Usa la VPN inclusa in [Fleet Manager](../fleet-manager/index.mdx), compresa nella tua licenza UAVcast-Pro, quindi nessuno dei due lati ha bisogno di un IP pubblico o di port forwarding.
+Questa guida ti accompagna dal banco di lavoro al volo sulla rete cellulare: telemetria e video dal vivo in QGroundControl o Mission Planner, ovunque entrambe le estremità abbiano copertura. Su 4G il drone non ha un indirizzo pubblico raggiungibile dal laptop, quindi il drone e il laptop entrano nella stessa VPN — il tuo tailnet Tailscale o la tua rete ZeroTier — e nessuno dei due lati ha bisogno di un IP pubblico o di port forwarding.
+
+[Fleet Manager](../fleet-manager/index.mdx) mostra e controlla il drone senza alcuna VPN; questa guida serve quando vuoi anche una stazione di controllo a terra tua, in aggiunta.
 
 **Tempo:** circa un'ora. **Ti servono:**
 
@@ -15,8 +17,8 @@ Questa guida ti accompagna dal banco di lavoro al volo sulla rete cellulare: tel
 - Un controllore di volo MAVLink (ArduPilot o PX4), un cavo dati USB oppure il cablaggio TELEM.
 - Un modem USB 4G/LTE e una SIM dati. Disattiva prima il PIN della SIM da un telefono: ti eviterà problemi.
 - Una telecamera, se vuoi il video.
-- Un laptop con QGroundControl o Mission Planner e il [client Tailscale](https://tailscale.com/download).
-- Un'[organizzazione Fleet Manager](../fleet-manager/set-up-organization.mdx) in cui sei Owner o Admin.
+- Un laptop con QGroundControl o Mission Planner e il [client Tailscale](https://tailscale.com/download) o ZeroTier.
+- Il tuo tailnet Tailscale o la tua rete ZeroTier, con un account con cui puoi far accedere i dispositivi.
 
 :::warning Regole per il volo oltre la linea di vista
 Il volo oltre la linea di vista (BVLOS) richiede un'autorizzazione nella maggior parte dei paesi. UAVcast-Pro ti fornisce il collegamento; l'approvazione operativa, la valutazione del rischio e i failsafe sono di tua responsabilità.
@@ -25,17 +27,13 @@ Il volo oltre la linea di vista (BVLOS) richiede un'autorizzazione nella maggior
 ## Come si integra il tutto {/* #how-it-fits-together */}
 
 ```text
-Controllore di volo ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
+Flight controller ──USB/UART── UAVcast-Pro ──4G──► internet ──► laptop
                                     │                               │
-                                    └──── VPN Fleet Manager ────────┘
-                  telemetria e video sulle porte del stream binding
+                                    └──── your VPN (Tailscale/ZeroTier) ────┘
+                           telemetry and video to the laptop's VPN address
 ```
 
 Il drone invia MAVLink e video H.264 all'indirizzo VPN del tuo laptop. La VPN rende il laptop raggiungibile via 4G come se entrambi fossero sulla stessa rete locale.
-
-:::tip Preferisci usare una tua VPN?
-Puoi usare la tua rete ZeroTier o il tuo tailnet Tailscale invece di Fleet Manager: vedi [VPN](../uavcast-pro/connectivity/vpn.mdx) e [Accesso remoto con Tailscale](./remote-access-tailscale.mdx). I passaggi 1, 2 e da 7 a 9 qui sotto restano invariati.
-:::
 
 ## 1. Collega il controllore di volo {/* #1-connect-the-flight-controller */}
 
@@ -61,48 +59,40 @@ Puoi usare la tua rete ZeroTier o il tuo tailnet Tailscale invece di Fleet Manag
 
 Dettagli: [Modem cellulare](../uavcast-pro/connectivity/cellular-modem.mdx). Se il modem si connette ma non carica nulla: [Modem connesso, ma nessun accesso a internet](../troubleshooting/modem-no-internet.mdx).
 
-## 3. Attiva la VPN in Fleet Manager {/* #3-turn-on-the-vpn-in-fleet-manager */}
-
-In Fleet Manager, apri **Network**. Se compare **Enable VPN Network**, selezionalo. Questo crea la rete privata della tua organizzazione. Vedi [Network e VPN](../fleet-manager/network/index.mdx).
-
-## 4. Accoppia il drone e mettilo sulla VPN {/* #4-pair-the-drone-and-put-it-on-the-vpn */}
+## 3. Metti il drone su una VPN {/* #3-put-the-drone-on-a-vpn */}
 
 <Steps>
 
-1. In UAVcast-Pro, vai su **Gestione → Fleet Management** e seleziona **Connect to Fleet Manager**. Annota il codice a 8 cifre.
-2. In Fleet Manager, vai su **Fleet → Connect a drone**, inserisci il codice e conferma il dispositivo.
-3. Nel passaggio **VPN Connection**, lascia spuntato **Enable VPN for this UAV** e seleziona **Complete Pairing**.
-4. Il drone compare in **Network → Connected Devices** con il tipo **UAV** e un indirizzo `100.x.y.z`.
+1. In UAVcast-Pro, apri le impostazioni **VPN** e imposta **Attiva VPN** su **Sì**.
+2. Scegli **Tailscale** o **ZeroTier** e fai accedere il drone: per Tailscale, usa **Login Web → Genera URL di login** oppure una **Chiave di Autenticazione**; per ZeroTier, inserisci il tuo **ID Rete** e autorizza il drone nel tuo controller ZeroTier.
+3. Attendi che **Informazioni VPN** mostri **Connesso** con un indirizzo `100.x.y.z` (Tailscale) o `10.x` (ZeroTier).
 
 </Steps>
 
-Procedura completa: [Aggiungi il tuo primo drone a Fleet Manager](../fleet-manager/pair-uav.mdx).
+Dettagli: [Raggiungi il drone su 4G con una VPN](../uavcast-pro/connectivity/vpn.mdx) e [Accesso remoto con Tailscale](./remote-access-tailscale.mdx).
 
-## 5. Collega il laptop alla VPN {/* #5-put-the-laptop-on-the-vpn */}
+## 4. Metti il laptop sulla stessa VPN {/* #4-put-the-laptop-on-the-same-vpn */}
 
 <Steps>
 
-1. Installa Tailscale sul laptop. Non ti serve un account Tailscale: Fleet Manager gestisce un proprio server VPN.
-2. In Fleet Manager, in **Network → Devices**, copia il **GCS Connection Command** sotto **Connect a Device** ed eseguilo sul laptop come amministratore (`sudo` su macOS e Linux).
-3. Il laptop compare in **Connected Devices**. Nella colonna **Type** seleziona **Configure**, scegli **Ground Control Station (GCS)** e seleziona **Complete Setup**.
-4. Test: `ping <IP VPN del drone>` dal laptop. Ora puoi aprire l'interfaccia web del drone all'indirizzo `http://<IP VPN del drone>/`.
+1. Installa il client Tailscale o ZeroTier sul laptop e unisciti allo stesso tailnet o alla stessa rete.
+2. Annota l'indirizzo VPN del laptop: `tailscale ip` (oppure l'app Tailscale), o l'indirizzo dell'adattatore ZeroTier.
+3. Test: `ping <IP VPN del drone>` dal laptop. Ora puoi aprire l'interfaccia web del drone all'indirizzo `http://<IP VPN del drone>/`.
 
 </Steps>
 
-Dettagli e screenshot: [Collega una stazione di terra](../fleet-manager/connect-gcs.mdx).
-
-## 6. Invia telemetria e video al laptop {/* #6-send-telemetry-and-video-to-the-laptop */}
+## 5. Invia telemetria e video al laptop {/* #5-send-telemetry-and-video-to-the-laptop */}
 
 <Steps>
 
-1. In Fleet Manager, vai su **Network → Stream Bindings** e seleziona **Add Binding**.
-2. Scegli il drone e il laptop, poi seleziona **Create Binding**. Fleet Manager invia la destinazione al drone; compare nella pagina **Ground Control Stations** del drone con un'icona a nuvola.
-3. Leggi le porte video e telemetria del binding nella colonna **Ports**. Per il primo drone su un laptop sono quelle predefinite, `5600` e `14550`.
+1. In UAVcast-Pro, apri **Stazioni di Controllo a Terra** e seleziona **Aggiungi Destinazione**.
+2. In **IP o Host di Destinazione**, inserisci l'indirizzo **VPN** del laptop, non il suo indirizzo Wi-Fi.
+3. Imposta le porte di telemetria e video. I valori predefiniti sono `14550` e `5600`. Attiva **Telemetria** e **Video**.
 4. Sul laptop, consenti l'UDP in entrata su quelle porte nel firewall (comandi in [Nessun video, controllo 3](../troubleshooting/no-video-in-gcs.mdx#check-3)).
 
 </Steps>
 
-## 7. Avvia la telecamera {/* #7-start-the-camera */}
+## 6. Avvia la telecamera {/* #6-start-the-camera */}
 
 <Steps>
 
@@ -112,12 +102,12 @@ Dettagli e screenshot: [Collega una stazione di terra](../fleet-manager/connect-
 
 </Steps>
 
-## 8. Apri la stazione di terra {/* #8-open-the-ground-station */}
+## 7. Apri la stazione di terra {/* #7-open-the-ground-station */}
 
-- **QGroundControl** si connette da solo alla UDP 14550. Per il video, imposta **Source** su **UDP h.264 Video Stream** sulla porta video del binding nelle impostazioni video.
-- **Mission Planner**: scegli **UDP**, premi **Connect** e inserisci la porta di telemetria del binding. Per il video, imposta la sorgente GStreamer come descritto nella pagina [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
+- **QGroundControl** si connette da solo alla UDP 14550. Per il video, imposta **Source** su **UDP h.264 Video Stream** sulla porta video della destinazione nelle impostazioni video.
+- **Mission Planner**: scegli **UDP**, premi **Connect** e inserisci la porta di telemetria della destinazione. Per il video, imposta la sorgente GStreamer come descritto nella pagina [Mission Planner](../uavcast-pro/ground-stations/mission-planner.mdx).
 
-## 9. Prova su 4G prima di volare {/* #9-test-on-4g-before-you-fly */}
+## 8. Prova su 4G prima di volare {/* #8-test-on-4g-before-you-fly */}
 
 <Steps>
 
@@ -133,7 +123,7 @@ Attiva **Registra automaticamente quando armato** sotto **Telecamera → Registr
 :::
 
 :::note UAVnet viene dismesso
-UAVnet, il controller ZeroTier ospitato di UAVmatrix, è in via di dismissione a favore di Fleet Manager. Se oggi i tuoi droni usano una rete UAVnet, spostali sulla VPN di Fleet Manager come descritto sopra.
+UAVnet, il controller ZeroTier ospitato di UAVmatrix, è in via di dismissione. Se oggi i tuoi droni usano una rete UAVnet, spostali sulla tua rete Tailscale o ZeroTier come descritto sopra.
 :::
 
 ## Passaggi successivi {/* #next-steps */}

@@ -24,7 +24,7 @@ UAVcast-Pro, telemetriyi ve videoyu her yer kontrol istasyonuna **gönderir**. Y
 v6.5.0 sürümünden itibaren telemetri yönlendiricisi TCP 5760 portunu dinlemez. Yer kontrol istasyonları, eklediğiniz hedeflere UDP üzerinden bağlanır.
 :::
 
-**Fleet Manager akış bağlamalarında** bir yer kontrol istasyonuna bağlanan ilk drone 5600/14550 portlarını kullanır; her ek drone ise kendi port bloğunu alır: arkasında kamera 2 ve ses için yer bulunan bir video portu ve bir telemetri portu. Portları her bağlamada ayrıca kontrol edin.
+Bir yer kontrol istasyonuna birden çok drone yayın yaptığında, her biri UAVcast-Pro'da kendi portlarını alır: arkasında kamera 2 ve ses için yer bulunan bir video portu ve bir telemetri portu. İlk drone 5600/14550 portlarını kullanır.
 
 ## Drone: bağlandığınız servisler {/* #drone-services-you-connect-to */}
 
@@ -52,7 +52,6 @@ Drone bu bağlantıları kendisi açar. Yalnızca web trafiğine izin veren ağl
 | `install.uavmatrix.com` | 443 | HTTPS | Yükleyici ve güncellemeler |
 | `fleet-manager.uavmatrix.com` | 443 | HTTPS | Fleet Manager eşleştirme |
 | Fleet Manager broker | **8883** | TLS üzerinden MQTT (istemci sertifikaları) | Fleet Manager durumu, telemetri ve komutlar |
-| `vpn-connect.uavmatrix.com` | 443 | HTTPS | Fleet Manager VPN giriş sunucusu |
 | NTRIP caster'ınız | 2101 (veya ayarlandığı gibi) | TCP, isteğe bağlı TLS | RTCM düzeltmeleri |
 | ZeroTier / Tailscale | ZeroTier 9993, Tailscale 41641 (ve 443 yedeği) | UDP | VPN tünelleri |
 | DNS sağlayıcınız | 443 | HTTPS | Dinamik DNS güncellemeleri |
@@ -90,4 +89,4 @@ sudo ufw allow 5600:5602/udp comment 'UAV Video and audio'
 </TabItem>
 </Tabs>
 
-Başka telemetri veya video portları kullanıyorsanız ya da Fleet Manager akış bağlamaları üzerinden birden fazla drone kullanıyorsanız daha fazla port ekleyin.
+Başka telemetri veya video portları kullanıyorsanız ya da bir yer kontrol istasyonuna birden fazla drone bağlıysa daha fazla port ekleyin.

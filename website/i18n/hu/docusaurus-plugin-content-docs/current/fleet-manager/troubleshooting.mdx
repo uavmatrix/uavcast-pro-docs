@@ -20,9 +20,8 @@ Induljon attól, amit lát. Minden sor a megoldáshoz vezet, akár lent, akár a
 | A drón **OFFLINE** | Nincs internet, a 8883-as port blokkolva van, vagy nem fut az UAVcast-Pro | [Drón offline állapot a Fleet Managerben](../troubleshooting/drone-offline-fleet-manager.mdx) |
 | **Újrapárosítás szükséges** | Régi kapcsolati tanúsítvány | [A drón újrapárosítása](./fleet/remove-or-transfer.mdx#re-pair-a-drone) |
 | **NINCS MAVLINK** a térképen | Az UAVcast-Pro nem kap adatot a repülésvezérlőtől | [Nincs MAVLink heartbeat](../troubleshooting/no-mavlink-heartbeat.mdx) |
-| A hozzárendelés sikertelen: **Nem sikerült elküldeni a konfigurációt a drónnak – lehet, hogy offline** | A drón offline, vagy 15 másodpercen belül nem erősítette meg | [A hozzárendelés nem mentődik](#binding-wont-save) |
-| Van hozzárendelés, de nincs telemetria vagy videó a földi állomáson | Tűzfal, rossz port, vagy ki van kapcsolva az adatfolyam | [Nincs adatfolyam a földi állomáson](#no-stream-at-the-ground-station) |
-| A földi állomás csatlakozott a VPN-hez, de nem éri el a drónt | Eszköztípus, a drón nincs a VPN-en, vagy az UDP blokkolva van | [A VPN csatlakozott, de a drón nem érhető el](../troubleshooting/vpn-cant-reach-drone.mdx) |
+| Nincs telemetria vagy videó a földi állomáson | Tűzfal, rossz port, vagy ki van kapcsolva az adatfolyam | [Nincs adatfolyam a földi állomáson](#no-stream-at-the-ground-station) |
+| A földi állomás a VPN-en van, de nem éri el a drónt | A drón nincs a VPN-en, rossz a cím, vagy az UDP blokkolva van | [A VPN csatlakozott, de a drón nem érhető el](../troubleshooting/vpn-cant-reach-drone.mdx) |
 | A parancsok nem működnek, vagy **UAVcast-frissítés szükséges** | A drón offline, megfigyelő szerepkör, vagy régi UAVcast-Pro | [A parancsok nem működnek](#commands-fail) |
 | **A kérés időtúllépés miatt megszakadt. Lehet, hogy az UAVcast nem érhető el.** az UAVcast-Pro szoftver távoli megnyitásakor | Lassú kapcsolat a proxyn keresztül | [A proxy lassú vagy hiányos](#proxy-is-slow-or-incomplete) |
 | A meghívó e-mail nem érkezett meg | Spamszűrő, vagy rossz e-mail-cím | [A meghívó nem érkezett meg](#invitation-not-received) |
@@ -46,18 +45,14 @@ A **PÁROSÍTÁS** azt jelenti, hogy a Fleet Manager elfogadta a kódot, és a d
 
 A drónnak a kód lejárta után 15 perce van a tanúsítványa lekérésére. Ezután párosítsa újra.
 
-## A hozzárendelés nem mentődik {#binding-wont-save}
-
-A Fleet Manager csak azután menti el a hozzárendelést, hogy a drón megerősítette. Ellenőrizze, hogy a drón **ONLINE** állapotot mutat-e, majd próbálja újra. Ha a drón online, de a hozzárendelések továbbra is hibáznak, lehet, hogy a drón nincs a VPN-en. Ilyenkor nézze meg a **Hálózat → Csatlakoztatott eszközök** listában, hogy a **Típus** oszlopban **UAV** szerepel-e, vagy használja a **Küldés a drónra** lehetőséget.
-
 ## Nincs adatfolyam a földi állomáson {#no-stream-at-the-ground-station}
 
 <Steps>
 
-1. A **Hálózat → Adatfolyam-hozzárendelések** oldalon ellenőrizze, hogy a **Videó** és a **Telemetria** be van-e kapcsolva, és jegyezze fel a **Portok** értékeit.
-2. Ellenőrizze, hogy a földi irányítószoftver pontosan ezeken a portokon figyel-e. Egy laptopon csak az első drón használja az 5600 / 14550 portokat, minden további drónnak saját portjai vannak.
+1. Az UAVcast-Pro szoftverben, a drónon nyissa meg a **Ground Control Stations** oldalt, ellenőrizze, hogy a földi állomás céljánál a **Videó** és a **Telemetria** be van-e kapcsolva, és jegyezze fel a portjait.
+2. Ellenőrizze, hogy a földi irányítószoftver pontosan ezeken a portokon figyel-e. Az alapértelmezett érték a videóhoz az 5600, a telemetriához a 14550; egy második drón ugyanazon a laptopon saját portokat igényel.
 3. Engedélyezze a bejövő UDP-forgalmat ezeken a portokon a laptop tűzfalában. Windowson engedélyezze a QGroundControlt vagy a Mission Plannert a **Private** és a **Public** hálózatokon.
-4. Futtassa a `tailscale status` parancsot a laptopon, és ellenőrizze, hogy a drón szerepel-e a listában.
+4. Ha a saját VPN-jén csatlakozik, futtassa a `tailscale status` parancsot a laptopon (vagy ellenőrizze a ZeroTier-t), és erősítse meg, hogy a drón szerepel a listában.
 
 </Steps>
 
@@ -72,7 +67,7 @@ Részletek: [Nincs telemetria a földi irányítóállomáson](../troubleshootin
 
 ## A proxy lassú vagy hiányos {#proxy-is-slow-or-incomplete}
 
-A **Megnyitás proxyn át** minden oldalkérést a drón kapcsolatán visz át, kérésenként 30 másodperccel, és nem viszi át az élő (WebSocket) funkciókat. Gyenge mobilkapcsolatnál várja meg, amíg az oldal betöltődik, vagy csatlakozzon a VPN-hez, és használja a **Megnyitás VPN-en át** lehetőséget. Lásd: [Az UAVcast-Pro szoftver távoli megnyitása](./fleet/remote-uavcast.mdx).
+A **Megnyitás proxyn át** minden oldalkérést a drón kapcsolatán visz át, kérésenként 30 másodperccel, és nem viszi át az élő (WebSocket) funkciókat. Gyenge mobilkapcsolatnál várja meg, amíg az oldal betöltődik. Lásd: [Az UAVcast-Pro szoftver távoli megnyitása](./fleet/remote-uavcast.mdx).
 
 ## A meghívó nem érkezett meg {#invitation-not-received}
 

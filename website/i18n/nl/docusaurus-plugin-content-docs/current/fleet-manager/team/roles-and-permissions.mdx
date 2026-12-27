@@ -1,7 +1,7 @@
 ---
 title: Fleet Manager-rollen en rechten (Owner, Admin, Viewer)
 sidebar_label: Rollen en rechten
-description: "De exacte rechtenmatrix voor de rollen Owner, Admin en Viewer van Fleet Manager: koppelen, vluchtcommando's, terminal, missies, VPN en team."
+description: "De exacte rechtenmatrix voor de rollen Owner, Admin en Viewer van Fleet Manager: koppelen, vluchtcommando's, terminal, missies en team."
 sidebar_position: 2
 ---
 
@@ -12,8 +12,8 @@ Fleet Manager kent drie rollen, die per organisatie worden ingesteld. Een persoo
 | Rol | Kort samengevat |
 |---|---|
 | **Owner** | Alles wat een Admin kan, plus de organisatie verwijderen en het eigendom overdragen. Precies één per organisatie: de persoon die haar heeft aangemaakt, of degene naar wie het eigendom is overgedragen. |
-| **Admin** | Beheert de vloot: koppelt en verwijdert drones, stuurt commando's, opent de terminal, plant en uploadt missies, beheert het VPN en de streamkoppelingen, en beheert het team. |
-| **Viewer** | Alleen-lezen. Ziet het dashboard, de vloot, de live kaart, vluchtgeschiedenis, missies, netwerk en team, maar kan niets wijzigen of aansturen. |
+| **Admin** | Beheert de vloot: koppelt en verwijdert drones, stuurt commando's, opent de terminal, plant en uploadt missies en beheert het team. |
+| **Viewer** | Alleen-lezen. Ziet het dashboard, de vloot, de live kaart, vluchtgeschiedenis, missies, grondstations en team, maar kan niets wijzigen of aansturen. |
 
 Nieuwe leden worden uitgenodigd als Admin of Viewer. De rol Owner wisselt alleen van eigenaar via [Transfer Ownership](./index.mdx#transfer-ownership).
 
@@ -42,13 +42,6 @@ De matrix komt voort uit de rechtenregels die Fleet Manager op de server afdwing
 | Opgeslagen missies bekijken | ✓ | ✓ | ✓ |
 | Missies aanmaken, bewerken en verwijderen | ✓ | ✓ | – |
 | **Upload to Drone** | ✓ | ✓ | – |
-| **Netwerk en VPN** | | | |
-| De pagina Network, apparaten en streamkoppelingen bekijken | ✓ | ✓ | ✓ |
-| De VPN-authenticatiesleutel en het **GCS Connection Command** bekijken | ✓ | ✓ | – |
-| VPN inschakelen, authenticatiesleutels genereren, **Push to Drone** | ✓ | ✓ | – |
-| VPN-apparaten hernoemen, het type wijzigen of verwijderen | ✓ | ✓ | – |
-| Streamkoppelingen toevoegen, pauzeren of verwijderen | ✓ | ✓ | – |
-| Het VPN-netwerk verwijderen | ✓ | ✓ | – |
 | **Team** | | | |
 | Leden en rollen bekijken | ✓ | ✓ | ✓ |
 | Leden uitnodigen (als Admin of Viewer) | ✓ | ✓ | – |
@@ -68,7 +61,7 @@ Een Admin kan nieuwe Admins uitnodigen, een andere Admin degraderen tot Viewer e
 :::
 
 :::info Wat Viewers zien
-Viewers krijgen dezelfde pagina's, zonder de bedieningselementen. Het UAV-bedieningspaneel toont een Viewer de live status en logboeken, maar geen knoppen voor vluchtmodus, missies of armen, en geen tabblad Terminal. Op **Network** zien Viewers de VPN-authenticatiesleutel niet: *Only Owners and Admins can see the VPN auth key.* Fleet Manager controleert ook elk commando op de server, dus een Viewer kan er op geen andere manier een sturen.
+Viewers krijgen dezelfde pagina's, zonder de bedieningselementen. Het UAV-bedieningspaneel toont een Viewer de live status en logboeken, maar geen knoppen voor vluchtmodus, missies of armen, en geen tabblad Terminal. Fleet Manager controleert ook elk commando op de server, dus een Viewer kan er op geen andere manier een sturen.
 :::
 
 ## Rollen kiezen voor een zakelijke vloot {/* #choosing-roles-for-a-business-fleet */}

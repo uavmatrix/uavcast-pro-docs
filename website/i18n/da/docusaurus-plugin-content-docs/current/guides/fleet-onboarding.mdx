@@ -1,13 +1,13 @@
 ---
 title: "Onboarding af en flåde af droner med Fleet Manager"
 sidebar_label: "Onboarding af en flåde"
-description: "Planlæg licenserne, og navngiv, par og forbind derefter 20+ UAVcast-Pro-droner til UAVmatrix Fleet Manager med teamroller, organisationens VPN og stream-bindinger."
+description: "Planlæg licenserne, og navngiv, par og forbind derefter 20+ UAVcast-Pro-droner til UAVmatrix Fleet Manager med teamroller og jordstationer."
 sidebar_position: 9
 ---
 
 # Onboarding af en flåde af droner med Fleet Manager
 
-Denne guide viser, hvordan du får en flåde på, lad os sige, 20 droner ind i [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) på én gang: licenser, navngivning, parring, organisationens VPN og forbindelse af jordstationer til droner. Den forudsætter, at hver drone allerede kører UAVcast-Pro med flycontrolleren forbundet og med internetadgang.
+Denne guide viser, hvordan du får en flåde på, lad os sige, 20 droner ind i [UAVmatrix Fleet Manager](../fleet-manager/index.mdx) på én gang: licenser, navngivning, parring og forbindelse af jordstationer. Den forudsætter, at hver drone allerede kører UAVcast-Pro med flycontrolleren forbundet og med internetadgang.
 
 ## 1. Planlæg licenserne {#1-plan-the-licenses}
 
@@ -44,8 +44,7 @@ Gentag for hver drone. Med to browservinduer side om side (dronens UAVcast-Pro o
 2. I Fleet Manager går du til **Flåde → Par enhed**.
 3. **Vælg organisation**, og derefter **Indtast parringskode**.
 4. **Bekræft enhed**: Kontrollér navn, værtsnavn, arkitektur og UAVcast-version, så du parrer den drone, du tror, du parrer.
-5. **VPN-forbindelse**: markér **Aktivér VPN for denne UAV**, hvis jordstationer skal nå dronen over organisationens VPN. Hvis dronen allerede bruger Tailscale, flytter **Erstat eksisterende VPN med Fleet Manager-netværket** den over på organisationens netværk.
-6. **Fuldfør parring**. I UAVcast-Pro skifter **Fleet-forbindelse** til **Forbundet**.
+5. **Fuldfør parring**. I UAVcast-Pro skifter **Fleet-forbindelse** til **Forbundet**.
 
 </Steps>
 
@@ -59,23 +58,12 @@ Fejl og hvad de betyder: [Parringskode ugyldig eller udløbet](../troubleshootin
 
 ## 6. Forbind jordstationerne {#6-connect-the-ground-stations}
 
-<Steps>
+Fleet Manager viser selv hver drone på det live kort med telemetri og styring, uden VPN og uden noget at opsætte. For at flyve en drone fra jordstationssoftware på en operatørs computer:
 
-1. Gå til **Netværk**, og tryk på **Aktivér VPN-netværk**, hvis organisationens VPN ikke er slået til endnu.
-2. Tryk på **Forbind en enhed**, vælg **Jordstation (GCS)**, og kopiér **GCS-forbindelseskommando**. Kør den i en terminal **på jordstationens laptop**, med Tailscale installeret. Indsæt den ikke i UAVcast-Pro.
-3. Laptoppen vises under **Jordstationer**, når den er forbundet.
-4. Under **Stream-bindinger** trykker du på **Tilføj stream-binding** og forbinder hver drone med den jordstation, der skal modtage den. Dronen skal være online, fordi Fleet Manager sender destinationen til den.
-5. Hver binding får sin egen blok af porte på jordstationen: den første drone bruger standarderne, 5600 (video) og 14550 (telemetri), og hver ekstra drone får den næste ledige blok. Indstil jordstationssoftwaren med de porte, der vises på hver binding.
+- **MavCraft:** kopiér dronens **Connect ID** fra **Connect GCS** i Fleet Manager, og indsæt det i MavCraft. Operatøren godkender forbindelsen på dronen, i UAVcast-Pro under **Ground Control Stations → Direct link**. Ingen VPN og ingen portvideresendelse.
+- **QGroundControl eller Mission Planner:** opsæt dronens egen Tailscale- eller ZeroTier-VPN i UAVcast-Pro, placér laptoppen på samme netværk, og tilføj den som destination på dronens side **Ground Control Stations** med sine egne porte.
 
-</Steps>
-
-<Screenshot id="fleet-manager/network--stream-bindings" alt="Fleet Manager-siden Netværk med stream-bindinger, der forbinder flere droner til én jordstation med automatisk tildelte porte" caption="Netværk → Stream-bindinger: hver binding viser sin jordstation og sine video- og telemetriporte." />
-
-Detaljer: [Forbind en jordstation](../fleet-manager/connect-gcs.mdx) og [Stream-bindinger](../fleet-manager/network/stream-bindings.mdx).
-
-:::note Dobbelt stream og lyd
-Hver binding får sin egen blok af porte på jordstationen, med plads til dronens andet kamera og lyd efter dens videoport, så flere droner kan dele én jordstation.
-:::
+Detaljer: [Forbind en jordstation](../fleet-manager/connect-gcs.mdx).
 
 ## 7. Til daglig brug {#7-day-to-day}
 

@@ -11,7 +11,7 @@ sidebar_position: 5
 
 ## 重新配對無人機 {/* #re-pair-a-drone */}
 
-重新配對會更新無人機的連線憑證。無人機在 Fleet Manager 中的紀錄會保留：名稱、遙測歷史、已儲存的飛行與串流綁定都維持不變。
+重新配對會更新無人機的連線憑證。無人機在 Fleet Manager 中的紀錄會保留：名稱、遙測歷史與已儲存的飛行都維持不變。
 
 以下情況需要重新配對：
 
@@ -41,7 +41,7 @@ sidebar_position: 5
 
 </Steps>
 
-若無人機在線上，Fleet Manager 會先通知 UAVcast-Pro 取消配對，並最多等待 5 秒以取得回應。接著 UAVcast-Pro 會再次顯示 **Connect to Fleet Manager**，並離開組織的 VPN。
+若無人機在線上，Fleet Manager 會先通知 UAVcast-Pro 取消配對，並最多等待 5 秒以取得回應。接著 UAVcast-Pro 會再次顯示 **Connect to Fleet Manager**。
 
 若無人機離線或未回應，**UAVcast Not Responding** 會詢問是否繼續。**Delete Anyway** 只會從 Fleet Manager 移除它。之後，當您能夠連到無人機時，請自行在 UAVcast-Pro 中選擇 **Disconnect from Fleet**。在此之前，它仍會以為自己已配對。
 
@@ -53,8 +53,7 @@ sidebar_position: 5
 |---|---|
 | 無人機紀錄及其名稱 | **Recent Activity** 中的項目 |
 | 所有已儲存的遙測與飛行歷史，包括已儲存的飛行 | 已儲存的任務（它們屬於組織） |
-| 指令歷史與串流綁定 | UAVcast-Pro 授權，它會在無人機上保持啟動 |
-| 無人機的 VPN 裝置 | |
+| 指令歷史 | UAVcast-Pro 授權，它會在無人機上保持啟動 |
 
 :::warning 此操作無法撤銷
 移除無人機前無法匯出飛行歷史。若您需要這些資料，請先在[飛行歷史](../map/flight-history.mdx)中重播或錄下所需內容。
@@ -84,6 +83,6 @@ Fleet Manager 會以 UAVcast-Pro 根據伴隨電腦的 CPU 序號及其開機磁
 
 1. 在 Fleet Manager 中移除舊的無人機（或保留它，直到您不再需要其歷史紀錄）。
 2. 在新電腦上安裝 UAVcast-Pro，並啟動授權。請參閱[啟動您的授權](../../get-started/license-activation.mdx)。
-3. 以新的無人機身分配對，並重新建立其串流綁定。
+3. 以新的無人機身分配對。
 
 </Steps>

@@ -77,7 +77,7 @@ Dòng kết thúc bằng `succeeded!` nghĩa là cổng đã mở. Bất kỳ k�
 
 ## Gửi video và telemetry tới trạm mặt đất {#send-video-and-telemetry-to-a-ground-station}
 
-Ghép nối không bắt đầu luồng nào. Để bay từ QGroundControl hoặc Mission Planner, hãy [kết nối trạm mặt đất](./connect-gcs.mdx) vào VPN và thêm một [liên kết luồng](./network/stream-bindings.mdx). Fleet Manager cấp cho mỗi liên kết một nhóm cổng riêng (video, chỗ cho camera 2 và âm thanh, cùng telemetry), nên nhiều drone có thể truyền luồng tới cùng một trạm mặt đất cùng lúc. Drone đầu tiên dùng mặc định, 5600 và 14550; hãy đọc các cổng của drone khác trong cột **Cổng** của liên kết.
+Ghép nối không bắt đầu luồng nào, và Fleet Manager đã hiển thị drone trên bản đồ trực tiếp cùng telemetry mà không cần thiết lập thêm. Để bay drone bằng phần mềm điều khiển mặt đất riêng trên máy tính của bạn, xem [Kết nối trạm mặt đất](./connect-gcs.mdx): MavCraft kết nối qua Direct link của drone, còn QGroundControl hoặc Mission Planner kết nối qua VPN riêng của drone.
 
 ## Nếu ghép nối thất bại {#if-pairing-fails}
 
@@ -95,4 +95,4 @@ Thêm nguyên nhân và cách kiểm tra: [Mã ghép nối không hợp lệ ho�
 
 ## Ghép nối lại cùng một drone {#pairing-the-same-drone-again}
 
-Ghép nối lại drone vào **cùng** một tổ chức sẽ giữ nguyên tên, lịch sử telemetry và liên kết luồng của nó, chỉ làm mới chứng chỉ. Bạn cần làm việc này sau khi chọn **Ngắt kết nối khỏi Fleet** trong UAVcast-Pro, hoặc khi Fleet Manager hiển thị **Cần ghép nối lại**. Xem [Ghép nối lại drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Ghép nối lại drone vào **cùng** một tổ chức sẽ giữ nguyên tên và lịch sử telemetry của nó, chỉ làm mới chứng chỉ. Bạn cần làm việc này sau khi chọn **Ngắt kết nối khỏi Fleet** trong UAVcast-Pro, hoặc khi Fleet Manager hiển thị **Cần ghép nối lại**. Xem [Ghép nối lại drone](./fleet/remove-or-transfer.mdx#re-pair-a-drone).

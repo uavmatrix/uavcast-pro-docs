@@ -111,20 +111,19 @@ Sekarang Anda sudah punya telemetri dan video di jaringan lokal. Baris **Stasiun
 
 ## 6. Terbang lewat 4G/LTE {#6-fly-over-4glte}
 
-Lewat jaringan seluler, drone tidak punya alamat yang bisa dijangkau laptop Anda, jadi keduanya bergabung ke VPN yang sama. VPN Fleet Manager disertakan dalam lisensi Anda.
+Lewat jaringan seluler, drone tidak punya alamat yang bisa dijangkau laptop Anda, jadi drone dan laptop bergabung ke VPN yang sama: jaringan Tailscale atau ZeroTier Anda sendiri.
 
 <Steps>
 
 1. Pasang modem. Di **Modem**, atur **Jenis modem** ke **HiLink** atau **Tradisional (PPP)**. Biarkan **Access Point Name (opsional)** kosong: UAVcast-Pro akan mencari APN-nya sendiri. Lihat [Modem seluler](../uavcast-pro/connectivity/cellular-modem.mdx).
-2. Masuk ke [Fleet Manager](https://fleet-manager.uavmatrix.com), buka **Jaringan**, lalu pilih **Aktifkan jaringan VPN** jika belum aktif.
-3. Pasangkan drone: di UAVcast-Pro, buka **Manajemen → Manajemen Fleet → Hubungkan ke Fleet Manager**, lalu masukkan kodenya di Fleet Manager pada **Armada → Pasangkan perangkat**. Biarkan **Aktifkan VPN untuk UAV ini** tercentang.
-4. Pasang laptop ke VPN: instal Tailscale, jalankan **Perintah koneksi GCS** dari halaman **Jaringan** di Fleet Manager, lalu tandai laptop sebagai **Stasiun kendali darat (GCS)**.
-5. Di **Jaringan → Binding stream**, tambahkan binding dari drone ke laptop. Fleet Manager mengirim tujuan ke drone, dan kolom **Port** menunjukkan port mana yang harus didengarkan.
-6. Di **Jaringan**, pilih **Prioritas modem (Mode luar ruangan)** agar lalu lintas lewat modem saat Wi-Fi putus.
+2. Di UAVcast-Pro, aktifkan **VPN** dan masukkan drone ke jaringan Tailscale atau ZeroTier Anda. Lihat [VPN](../uavcast-pro/connectivity/vpn.mdx).
+3. Pasang laptop ke VPN yang sama, dan catat alamat VPN-nya.
+4. Di **Ground Control Stations**, tambahkan tujuan dengan alamat VPN laptop beserta port telemetri dan video.
+5. Di **Jaringan**, pilih **Prioritas modem (Mode luar ruangan)** agar lalu lintas lewat modem saat Wi-Fi putus.
 
 </Steps>
 
-Panduan lengkap: [Terbang di luar jangkauan visual (BVLOS) lewat 4G](../guides/bvlos-4g.mdx). Sudah punya jaringan Tailscale atau ZeroTier sendiri? Gabungkan drone dan laptop ke jaringan itu, lalu gunakan IP VPN laptop sebagai tujuan. Lihat [VPN](../uavcast-pro/connectivity/vpn.mdx).
+Panduan lengkap: [Terbang di luar jangkauan visual (BVLOS) lewat 4G](../guides/bvlos-4g.mdx).
 
 :::danger Atur failsafe GCS sebelum terbang lewat LTE
 Link seluler bisa terputus. Pastikan flight controller sudah mengatur failsafe GCS (`FS_GCS_ENABLE` di ArduPilot, `NAV_DLL_ACT` di PX4). Bilah atas menampilkan **Failsafe GCS diaktifkan** atau **Failsafe GCS dinonaktifkan**.

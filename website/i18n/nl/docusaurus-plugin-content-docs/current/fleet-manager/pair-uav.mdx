@@ -77,7 +77,7 @@ Een regel die eindigt op `succeeded!` betekent dat de poort open is. Alles ander
 
 ## Video en telemetrie naar een grondstation sturen {/* #send-video-and-telemetry-to-a-ground-station */}
 
-Koppelen start geen streams. Om te vliegen vanuit QGroundControl of Mission Planner, [koppelt u een grondstation](./connect-gcs.mdx) aan het VPN en voegt u een [streamkoppeling](./network/stream-bindings.mdx) toe. Fleet Manager geeft elke streamkoppeling een eigen blok poorten (video, ruimte voor camera 2 en audio, en telemetrie), zodat meerdere drones tegelijk naar één grondstation kunnen streamen. De eerste drone gebruikt de standaardwaarden, 5600 en 14550; lees de andere af in de kolom **Ports** van de streamkoppeling.
+Koppelen start geen streams, en Fleet Manager toont de drone al op de live kaart met telemetrie en zonder extra instellingen. Om de drone te vliegen vanuit aparte grondsoftware op uw eigen computer, zie [Een grondstation verbinden](./connect-gcs.mdx): MavCraft verbindt via de directe link van de drone, en QGroundControl of Mission Planner via de eigen VPN van de drone.
 
 ## Als koppelen mislukt {/* #if-pairing-fails */}
 
@@ -95,4 +95,4 @@ Meer oorzaken en controles: [Koppelcode ongeldig of verlopen](../troubleshooting
 
 ## Dezelfde drone opnieuw koppelen {/* #pairing-the-same-drone-again */}
 
-Opnieuw koppelen van een drone aan **dezelfde** organisatie behoudt de naam, telemetriegeschiedenis en streamkoppelingen en vernieuwt alleen het certificaat. U hebt dit nodig nadat u **Disconnect from Fleet** hebt geselecteerd in UAVcast-Pro, of wanneer Fleet Manager **Re-pair required** toont. Zie [Een drone opnieuw koppelen](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
+Opnieuw koppelen van een drone aan **dezelfde** organisatie behoudt de naam en telemetriegeschiedenis en vernieuwt alleen het certificaat. U hebt dit nodig nadat u **Disconnect from Fleet** hebt geselecteerd in UAVcast-Pro, of wanneer Fleet Manager **Re-pair required** toont. Zie [Een drone opnieuw koppelen](./fleet/remove-or-transfer.mdx#re-pair-a-drone).
