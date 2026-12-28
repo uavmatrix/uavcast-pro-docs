@@ -43,6 +43,8 @@ await mc.flight.abort(r.job.id); // its drones hold
 Intents: `takeoff {alt_m}`, `goto {lat, lon, alt_m}`, `change_alt {alt_m}`,
 `change_speed {m_s}`, `orbit {lat, lon, radius_m, alt_m?, clockwise?}`,
 `hold`, `pause`, `resume`, `start_mission`, `return_home`, `land`, `disarm`.
+What a drone can do now is in its `intents_now`; `orbit`, for one, is never there
+for ArduPilot copters, which have no orbit command.
 
 A step may add `then_wait_s`, `expect` and `never`. A plan may add an
 `envelope` (`max_alt_m`, `max_radius_m`, `max_speed_m_s`, `min_battery_pct`,
