@@ -9,6 +9,10 @@ sidebar_label: "Egyéni pipeline"
 
 Ha a beépített kameratámogatás nem fedi le a kamerát, adjon az UAVcast-Pro számára saját GStreamer-pipeline-t. Tipikus esetek: RTSP-s IP- vagy gimbalkamera, hőkamera, H.265, vagy küldés fix címre. Az UAVcast-Pro a pipeline-t kameraszolgáltatásként futtatja, újraindítja, ha hibázik, és továbbra is táplálhatja az élő előnézetet és a rögzítőt.
 
+:::tip RTSP-s IP-kamerának vagy gimbalnak nincs szüksége pipeline-ra
+Helyette adja hozzá [hálózati kameraként](./network-camera.mdx). Így a földi állomások listáját, a közvetlen kapcsolatot, a kettős adatfolyamot és az RC-csatornás kameraváltást használja, mint bármelyik más kamera, és magától újracsatlakozik.
+:::
+
 ## Egyéni pipeline beállítása {#set-up-a-custom-pipeline}
 
 <Steps>

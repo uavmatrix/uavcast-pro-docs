@@ -80,7 +80,8 @@ UAVcast-Pro portu ve baud hızını otomatik olarak bulur. Bkz. [Uçuş kontrolc
 | Raspberry Pi kamera modülleri (v1, v2, v3, HQ, Global Shutter) ve diğer libcamera CSI kameraları | En iyi gecikme süresi. Raspberry Pi 5 ve Compute Module'ler iki CSI kamerayı çalıştırabilir. |
 | Logitech C920 veya C615 gibi USB (UVC) web kameraları | Tak ve çalıştır. `/dev/video*` olarak algılanır. |
 | HDMI kaynakları (GoPro, kamera gimbal'leri) | Bir HDMI-CSI köprüsü (CSI kamera olarak görünür) veya bir USB HDMI yakalama çubuğu (USB kamera olarak görünür) üzerinden. |
-| IP kameralar ve GStreamer'ın okuyabildiği diğer her şey | [Özel Pipeline](../uavcast-pro/camera/custom-pipeline.mdx) üzerinden. |
+| IP kameralar ve RTSP'li gimbal'ler | [Ağ kamerası](../uavcast-pro/camera/network-camera.mdx) olarak eklenir. |
+| GStreamer'ın okuyabildiği diğer her şey | [Özel Pipeline](../uavcast-pro/camera/custom-pipeline.mdx) üzerinden. |
 
 İki kamera aynı anda çalışabilir; bir RC kanalıyla değiştirilebilir ya da birlikte akıtılabilir. Bkz. [İki kamera ve RC ile değiştirme](../uavcast-pro/camera/multi-camera.mdx). Ses için herhangi bir USB mikrofon veya yerleşik mikrofonlu bir web kamerası çalışır. Bkz. [Ses](../uavcast-pro/camera/audio.mdx).
 

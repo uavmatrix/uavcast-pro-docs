@@ -80,7 +80,8 @@ UAVcast-Pro tự tìm cổng và tốc độ baud. Xem [Kết nối bộ điều
 | Module camera Raspberry Pi (v1, v2, v3, HQ, Global Shutter) và các camera CSI libcamera khác | Độ trễ thấp nhất. Raspberry Pi 5 và Compute Module có thể chạy hai camera CSI. |
 | Webcam USB (UVC) như Logitech C920 hoặc C615 | Cắm là dùng. Được nhận dạng là `/dev/video*`. |
 | Nguồn HDMI (GoPro, gimbal camera) | Qua cầu nối HDMI sang CSI (được nhận như camera CSI) hoặc thiết bị bắt hình HDMI qua USB (được nhận như camera USB). |
-| Camera IP và mọi nguồn khác mà GStreamer đọc được | Qua một [pipeline tùy chỉnh](../uavcast-pro/camera/custom-pipeline.mdx). |
+| Camera IP và gimbal dùng RTSP | Thêm dưới dạng [camera mạng](../uavcast-pro/camera/network-camera.mdx). |
+| Mọi nguồn khác mà GStreamer đọc được | Qua một [pipeline tùy chỉnh](../uavcast-pro/camera/custom-pipeline.mdx). |
 
 Hai camera có thể chạy cùng lúc, hoặc chuyển bằng kênh RC, hoặc phát luồng cùng nhau. Xem [Hai camera và chuyển bằng kênh RC](../uavcast-pro/camera/multi-camera.mdx). Về âm thanh, mọi micro USB hoặc webcam có micro tích hợp đều dùng được. Xem [Âm thanh](../uavcast-pro/camera/audio.mdx).
 

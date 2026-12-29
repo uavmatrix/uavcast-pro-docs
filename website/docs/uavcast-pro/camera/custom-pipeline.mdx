@@ -9,6 +9,10 @@ sidebar_label: "Custom pipeline"
 
 When the built-in camera support doesn't cover your camera, give UAVcast-Pro your own GStreamer pipeline. Typical cases are an RTSP IP or gimbal camera, a thermal camera, H.265, or sending to a fixed address. UAVcast-Pro runs the pipeline as the camera service, restarts it if it fails, and can still feed the live preview and the recorder.
 
+:::tip An RTSP IP camera or gimbal doesn't need a pipeline
+Add it as a [network camera](./network-camera.mdx) instead. It then uses your ground station list, the direct link, dual stream and RC switching like any other camera, and reconnects by itself.
+:::
+
 ## Set up a custom pipeline
 
 <Steps>

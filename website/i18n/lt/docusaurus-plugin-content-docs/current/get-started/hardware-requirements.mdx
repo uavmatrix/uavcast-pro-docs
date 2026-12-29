@@ -80,7 +80,8 @@ UAVcast-Pro pats suranda prievadą ir perdavimo spartą. Žr. [Skrydžio valdikl
 | Raspberry Pi kamerų moduliai (v1, v2, v3, HQ, Global Shutter) ir kitos libcamera CSI kameros | Mažiausias vėlinimas. Raspberry Pi 5 ir Compute Module gali veikti su dviem CSI kameromis. |
 | USB (UVC) internetinės kameros, pavyzdžiui, Logitech C920 ar C615 | Prijungus veikia be papildomo nustatymo. Atsiranda kaip `/dev/video*`. |
 | HDMI šaltiniai (GoPro, kamerų gimbalai) | Per HDMI–CSI keitiklį (atsiranda kaip CSI kamera) arba USB HDMI užfiksavimo lazdelę (atsiranda kaip USB kamera). |
-| IP kameros ir bet kas kita, ką gali nuskaityti GStreamer | Per [pasirinktinį pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
+| IP kameros ir gimbalai su RTSP | Pridedamos kaip [tinklo kamera](../uavcast-pro/camera/network-camera.mdx). |
+| Bet kas kita, ką gali nuskaityti GStreamer | Per [pasirinktinį pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
 
 Dvi kameros gali veikti vienu metu – arba perjungiamos RC kanalu, arba transliuojamos kartu. Žr. [Dvi kameros ir perjungimas RC kanalu](../uavcast-pro/camera/multi-camera.mdx). Garsui tinka bet koks USB mikrofonas arba internetinė kamera su įmontuotu mikrofonu. Žr. [Garsas](../uavcast-pro/camera/audio.mdx).
 

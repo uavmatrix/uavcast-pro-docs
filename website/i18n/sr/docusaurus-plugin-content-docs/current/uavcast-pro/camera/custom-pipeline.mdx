@@ -9,6 +9,10 @@ sidebar_label: "Prilagođeni pipeline"
 
 Kad ugrađena podrška za kamere ne pokriva vašu kameru, unesite sopstveni GStreamer pipeline. Tipični slučajevi su RTSP IP ili gimbal kamera, termalna kamera, H.265 ili slanje na fiksnu adresu. UAVcast-Pro pokreće pipeline kao servis kamere, ponovo ga pokreće ako otkaže i može i dalje da hrani pregled uživo i snimač.
 
+:::tip RTSP IP kamera ili gimbal ne treba pipeline
+Dodajte je umesto toga kao [mrežnu kameru](./network-camera.mdx). Tada koristi vašu listu zemaljskih stanica, direktnu vezu, dvostruki prenos i prebacivanje preko RC kanala kao svaka druga kamera i sama se ponovo povezuje.
+:::
+
 ## Podesite prilagođeni pipeline {#set-up-a-custom-pipeline}
 
 <Steps>

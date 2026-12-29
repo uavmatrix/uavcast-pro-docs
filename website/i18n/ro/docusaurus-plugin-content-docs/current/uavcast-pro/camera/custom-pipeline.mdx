@@ -9,6 +9,10 @@ sidebar_label: "Pipeline personalizat"
 
 Când suportul încorporat pentru camere nu acoperă camera folosită, îi dați UAVcast-Pro propriul pipeline GStreamer. Cazurile tipice sunt o cameră IP sau o cameră de gimbal cu RTSP, o cameră termică, H.265 sau trimiterea către o adresă fixă. UAVcast-Pro rulează pipeline-ul ca serviciu al camerei, îl repornește dacă eșuează și poate alimenta în continuare previzualizarea în direct și înregistratorul.
 
+:::tip O cameră IP RTSP sau de gimbal nu are nevoie de pipeline
+Adăugați-o ca [cameră de rețea](./network-camera.mdx). Așa folosește lista dvs. de stații la sol, legătura directă, fluxul dublu și comutarea pe canal RC, ca orice altă cameră, și se reconectează singură.
+:::
+
 ## Configurarea unui pipeline personalizat {#set-up-a-custom-pipeline}
 
 <Steps>

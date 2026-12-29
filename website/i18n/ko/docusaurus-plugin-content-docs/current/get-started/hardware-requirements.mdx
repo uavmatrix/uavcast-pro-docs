@@ -80,7 +80,8 @@ UAVcast-Pro는 포트와 보드레이트를 자동으로 찾습니다. [비행 �
 | Raspberry Pi 카메라 모듈(v1, v2, v3, HQ, Global Shutter) 및 기타 libcamera CSI 카메라 | 지연 시간이 가장 짧습니다. Raspberry Pi 5와 Compute Module은 CSI 카메라 두 대를 동시에 사용할 수 있습니다. |
 | Logitech C920 또는 C615 같은 USB(UVC) 웹캠 | 꽂으면 바로 사용할 수 있습니다. `/dev/video*`로 인식됩니다. |
 | HDMI 소스(GoPro, 카메라 짐벌) | HDMI-CSI 변환기(CSI 카메라로 인식됨)나 USB HDMI 캡처 스틱(USB 카메라로 인식됨)을 통해 연결합니다. |
-| IP 카메라와 GStreamer로 읽을 수 있는 기타 장치 | [사용자 지정 파이프라인](../uavcast-pro/camera/custom-pipeline.mdx)을 통해 연결합니다. |
+| RTSP를 지원하는 IP 카메라와 짐벌 | [네트워크 카메라](../uavcast-pro/camera/network-camera.mdx)로 추가합니다. |
+| GStreamer로 읽을 수 있는 그 밖의 장치 | [사용자 지정 파이프라인](../uavcast-pro/camera/custom-pipeline.mdx)을 통해 연결합니다. |
 
 카메라 두 대를 동시에 사용할 수 있습니다. RC 채널로 전환하거나 함께 스트리밍할 수 있습니다. [카메라 두 대와 RC 전환](../uavcast-pro/camera/multi-camera.mdx)을 참고하세요. 오디오는 USB 마이크나 내장 마이크가 있는 웹캠이면 모두 사용할 수 있습니다. [오디오](../uavcast-pro/camera/audio.mdx)를 참고하세요.
 

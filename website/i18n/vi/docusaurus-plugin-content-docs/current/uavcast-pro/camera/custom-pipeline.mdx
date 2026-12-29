@@ -9,6 +9,10 @@ sidebar_label: "Pipeline tùy chỉnh"
 
 Khi tính năng hỗ trợ camera có sẵn không bao gồm camera của bạn, hãy cung cấp cho UAVcast-Pro một pipeline GStreamer riêng. Các trường hợp thường gặp là camera IP hoặc camera gimbal dùng RTSP, camera nhiệt, H.265, hoặc gửi tới một địa chỉ cố định. UAVcast-Pro chạy pipeline như dịch vụ camera, tự khởi động lại nếu lỗi, và vẫn có thể cấp dữ liệu cho xem trước trực tiếp và thiết bị ghi hình.
 
+:::tip Camera IP RTSP hoặc gimbal không cần pipeline
+Hãy thêm nó dưới dạng [camera mạng](./network-camera.mdx). Khi đó camera dùng danh sách trạm mặt đất, kết nối trực tiếp, luồng kép và đổi camera qua RC như mọi camera khác, và tự kết nối lại.
+:::
+
 ## Thiết lập pipeline tùy chỉnh {#set-up-a-custom-pipeline}
 
 <Steps>

@@ -9,6 +9,10 @@ sidebar_label: "Pasirinktinis pipeline"
 
 Kai integruotas kameros palaikymas nepadengia jūsų kameros, UAVcast-Pro galite nurodyti savo GStreamer pipeline. Tipiniai atvejai: RTSP IP ar gimbalo kamera, šiluminė kamera, H.265 arba siuntimas į fiksuotą adresą. UAVcast-Pro paleidžia pipeline kaip kameros paslaugą, paleidžia ją iš naujo, jei ji sugenda, ir vis tiek gali perduoti vaizdą tiesioginei peržiūrai bei įrašymo įrenginiui.
 
+:::tip IP kamera arba gimbalas su RTSP nereikalauja pipeline
+Pridėkite jį kaip [tinklo kamerą](./network-camera.mdx). Tada jis naudoja jūsų antžeminių stočių sąrašą, tiesioginį ryšį, dvigubą srautą ir RC perjungimą kaip bet kuri kita kamera ir prisijungia iš naujo savaime.
+:::
+
 ## Nustatykite pasirinktinį pipeline {#set-up-a-custom-pipeline}
 
 <Steps>

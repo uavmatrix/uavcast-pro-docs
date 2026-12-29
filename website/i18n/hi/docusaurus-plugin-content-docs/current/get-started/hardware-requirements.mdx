@@ -80,7 +80,8 @@ UAVcast-Pro पोर्ट और बॉड रेट अपने-आप ढ�
 | Raspberry Pi कैमरा मॉड्यूल (v1, v2, v3, HQ, Global Shutter) और दूसरे libcamera CSI कैमरे | सबसे कम लेटेंसी। Raspberry Pi 5 और Compute Modules दो CSI कैमरे चला सकते हैं। |
 | USB (UVC) वेबकैम जैसे Logitech C920 या C615 | प्लग और प्ले। `/dev/video*` के रूप में पहचाने जाते हैं। |
 | HDMI स्रोत (GoPro, कैमरा गिंबल) | HDMI-से-CSI ब्रिज के ज़रिए (यह CSI कैमरे जैसा दिखता है) या USB HDMI कैप्चर स्टिक के ज़रिए (यह USB कैमरे जैसा दिखता है)। |
-| IP कैमरे और कुछ भी जिसे GStreamer पढ़ सके | [कस्टम पाइपलाइन](../uavcast-pro/camera/custom-pipeline.mdx) के ज़रिए। |
+| IP कैमरे और RTSP वाले गिंबल | [नेटवर्क कैमरा](../uavcast-pro/camera/network-camera.mdx) के रूप में जोड़ें। |
+| कुछ और भी जिसे GStreamer पढ़ सके | [कस्टम पाइपलाइन](../uavcast-pro/camera/custom-pipeline.mdx) के ज़रिए। |
 
 दो कैमरे एक साथ चल सकते हैं, या तो RC चैनल से बदले जाएँ या एक साथ स्ट्रीम हों। देखें [दो कैमरे और RC से स्विच करना](../uavcast-pro/camera/multi-camera.mdx)। ऑडियो के लिए कोई भी USB माइक्रोफ़ोन या बिल्ट-इन माइक वाला वेबकैम चलेगा। देखें [ऑडियो](../uavcast-pro/camera/audio.mdx)।
 

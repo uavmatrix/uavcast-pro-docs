@@ -9,6 +9,10 @@ sidebar_label: "Özel pipeline"
 
 UAVcast-Pro'nun yerleşik kamera desteği kameranızı kapsamadığında, UAVcast-Pro'ya kendi GStreamer pipeline'ınızı verin. Tipik durumlar: RTSP IP veya gimbal kamera, termal kamera, H.265 veya sabit bir adrese gönderim. UAVcast-Pro pipeline'ı kamera hizmeti olarak çalıştırır, başarısız olursa yeniden başlatır ve yine de canlı önizlemeyi ve kaydediciyi besleyebilir.
 
+:::tip RTSP IP kamera veya gimbal için pipeline gerekmez
+Bunun yerine bir [ağ kamerası](./network-camera.mdx) olarak ekleyin. Böylece yer kontrol istasyonu listenizi, doğrudan bağlantıyı, çift akışı ve RC geçişini diğer kameralar gibi kullanır ve kendiliğinden yeniden bağlanır.
+:::
+
 ## Özel pipeline ayarlama {/* #set-up-a-custom-pipeline */}
 
 <Steps>

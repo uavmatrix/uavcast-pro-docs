@@ -9,6 +9,10 @@ sidebar_label: "Vlastní pipeline"
 
 Když vestavěná podpora kamer nestačí, zadejte do UAVcast-Pro vlastní pipeline GStreameru. Typické případy jsou RTSP IP kamera nebo gimbal kamera, termokamera, H.265 nebo odesílání na pevnou adresu. UAVcast-Pro pipeline spouští jako službu kamery, restartuje ji při selhání a může dál napájet živý náhled i rekordér.
 
+:::tip Kamera IP nebo gimbal s RTSP nepotřebuje pipeline
+Přidejte ji místo toho jako [síťovou kameru](./network-camera.mdx). Použije pak seznam pozemních stanic, přímé spojení, dvojitý stream a přepínání RC jako každá jiná kamera a sama se znovu připojí.
+:::
+
 ## Nastavení vlastní pipeline {#set-up-a-custom-pipeline}
 
 <Steps>

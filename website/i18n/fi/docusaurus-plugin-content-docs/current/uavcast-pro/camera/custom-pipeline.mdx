@@ -9,6 +9,10 @@ sidebar_label: "Mukautettu putki"
 
 Jos sisäänrakennettu kameratuki ei kata kameraasi, anna UAVcast-Prolle oma GStreamer-putki. Tyypillisiä tapauksia ovat RTSP-IP- tai gimbal-kamera, lämpökamera, H.265 tai lähetys kiinteään osoitteeseen. UAVcast-Pro ajaa putken kameran palveluna, käynnistää sen uudelleen, jos se epäonnistuu, ja voi silti syöttää live-esikatselun ja tallentimen.
 
+:::tip RTSP-IP-kamera tai gimbal ei tarvitse putkea
+Lisää se [verkkokamerana](./network-camera.mdx) sen sijaan. Silloin se käyttää maa-asemalistaasi, suoraa yhteyttä, kaksoisvirtaa ja RC-kanavan vaihtoa kuten mikä tahansa muu kamera, ja yhdistää itsestään uudelleen.
+:::
+
 ## Mukautetun putken määrittäminen {#set-up-a-custom-pipeline}
 
 <Steps>

@@ -80,7 +80,8 @@ UAVcast-Pro จะหาพอร์ตและ baud rate ให้อัตโ
 | โมดูลกล้อง Raspberry Pi (v1, v2, v3, HQ, Global Shutter) และกล้อง CSI อื่นที่ใช้ libcamera | ความหน่วงต่ำที่สุด Raspberry Pi 5 และ Compute Module ใช้กล้อง CSI สองตัวได้ |
 | เว็บแคม USB (UVC) เช่น Logitech C920 หรือ C615 | เสียบแล้วใช้งานได้ทันที ระบบจะตรวจพบเป็น `/dev/video*` |
 | แหล่งสัญญาณ HDMI (GoPro, กิมบอลกล้อง) | ผ่านตัวแปลง HDMI-to-CSI (จะแสดงเป็นกล้อง CSI) หรือการ์ดจับภาพ HDMI แบบ USB (จะแสดงเป็นกล้อง USB) |
-| กล้อง IP และอุปกรณ์อื่นที่ GStreamer อ่านได้ | ผ่าน[ไปป์ไลน์กำหนดเอง](../uavcast-pro/camera/custom-pipeline.mdx) |
+| กล้อง IP และกิมบอลที่ใช้ RTSP | เพิ่มเป็น[กล้องเครือข่าย](../uavcast-pro/camera/network-camera.mdx) |
+| อุปกรณ์อื่นที่ GStreamer อ่านได้ | ผ่าน[ไปป์ไลน์กำหนดเอง](../uavcast-pro/camera/custom-pipeline.mdx) |
 
 กล้องสองตัวทำงานพร้อมกันได้ โดยสลับด้วยช่อง RC หรือสตรีมไปพร้อมกัน ดู [กล้องสองตัวและการสลับด้วย RC](../uavcast-pro/camera/multi-camera.mdx) สำหรับเสียง ไมโครโฟน USB หรือเว็บแคมที่มีไมโครโฟนในตัวใช้ได้ ดู [เสียง](../uavcast-pro/camera/audio.mdx)
 
