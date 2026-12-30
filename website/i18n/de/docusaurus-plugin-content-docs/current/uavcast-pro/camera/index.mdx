@@ -32,7 +32,7 @@ Wenn keine Kamera in der Liste erscheint, lesen Sie die **Aktionsprotokolle** un
 | Einstellung | Standard | Werte | Hinweis |
 |---|---|---|---|
 | **Kamera aktivieren?** | **Ja** | **Ja**, **Nein** | **Nein** beendet das Video vollständig. |
-| **CAM 1** | Raspberry-Pi-Kamera | Erkannte Kameras, **Eigene Pipeline eingeben** | Wählen Sie **Eigene Pipeline eingeben**, um eine eigene GStreamer-Pipeline zu schreiben. Siehe [Eigene Pipeline](./custom-pipeline.mdx). |
+| **CAM 1** | Raspberry-Pi-Kamera | Erkannte Kameras, **Netzwerkkamera (RTSP)…**, **Eigene Pipeline eingeben** | Wählen Sie **Netzwerkkamera (RTSP)…** für eine IP-Kamera oder Gimbal-Kamera. Siehe [Netzwerkkameras (IP)](./network-camera.mdx). Wählen Sie **Eigene Pipeline eingeben**, um eine eigene GStreamer-Pipeline zu schreiben. Siehe [Eigene Pipeline](./custom-pipeline.mdx). |
 | **Auflösung** | `640x480` | Größen, die die Kamera meldet | Kann die Kamera die Größe nicht liefern, wählt UAVcast-Pro die größte unterstützte Größe und protokolliert, welche es verwendet hat. |
 | **FPS auswählen** | **Auto** | **Auto** oder die Raten, die die Kamera bei dieser Auflösung unterstützt | **Auto** lässt die Kamera wählen. |
 | **Bitrate** | `0` (**Auto**) | 0–10000 kbps, in Schritten von 100 | Setzen Sie einen festen Wert für Mobilfunkverbindungen. |
@@ -78,6 +78,7 @@ Die Drohne schiebt den Stream zur Bodenstation. Die Bodenstation muss ihn nicht 
 
 ## Verwandt {#related}
 
+- [Netzwerkkameras (IP)](./network-camera.mdx)
 - [Zwei Kameras: RC-Umschaltung und Doppelstream](./multi-camera.mdx)
 - [Audio](./audio.mdx)
 - [Aufnahmen und Flugrückschau](./recordings.mdx)

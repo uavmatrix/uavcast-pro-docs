@@ -80,7 +80,8 @@ UAVcast-Pro vindt de poort en de baudrate automatisch. Zie [De vluchtcontroller 
 | Raspberry Pi-cameramodules (v1, v2, v3, HQ, Global Shutter) en andere libcamera CSI-camera's | Beste latentie. Raspberry Pi 5 en Compute Modules kunnen twee CSI-camera's aansturen. |
 | USB (UVC)-webcams zoals Logitech C920 of C615 | Plug-and-play. Wordt herkend als `/dev/video*`. |
 | HDMI-bronnen (GoPro, camera-gimbals) | Via een HDMI-naar-CSI-brug (verschijnt als CSI-camera) of een USB HDMI-capturestick (verschijnt als USB-camera). |
-| IP-camera's en alles wat GStreamer kan lezen | Via een [aangepaste pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
+| IP-camera's en gimbals met RTSP | Toegevoegd als [netwerkcamera](../uavcast-pro/camera/network-camera.mdx). |
+| Alles wat GStreamer kan lezen | Via een [aangepaste pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
 
 Twee camera's kunnen tegelijk draaien, ofwel omgeschakeld via een RC-kanaal, ofwel samen gestreamd. Zie [Twee camera's en RC-omschakeling](../uavcast-pro/camera/multi-camera.mdx). Voor audio werkt elke USB-microfoon of webcam met ingebouwde microfoon. Zie [Audio](../uavcast-pro/camera/audio.mdx).
 

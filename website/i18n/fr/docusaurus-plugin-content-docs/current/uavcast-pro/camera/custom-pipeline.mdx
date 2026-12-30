@@ -9,6 +9,10 @@ sidebar_label: "Pipeline personnalisé"
 
 Quand la prise en charge intégrée ne couvre pas votre caméra, donnez à UAVcast-Pro votre propre pipeline GStreamer. Les cas typiques sont une caméra IP RTSP ou une caméra sur nacelle, une caméra thermique, le H.265, ou un envoi vers une adresse fixe. UAVcast-Pro exécute le pipeline comme service caméra, le redémarre s’il échoue, et peut toujours alimenter l’aperçu en direct et l’enregistreur.
 
+:::tip Une caméra IP RTSP ou une nacelle n’a pas besoin de pipeline
+Ajoutez-la plutôt comme [caméra réseau](./network-camera.mdx). Elle utilise alors votre liste de stations sol, la liaison directe, le double flux et le changement par canal RC comme n’importe quelle autre caméra, et se reconnecte toute seule.
+:::
+
 ## Configurer un pipeline personnalisé {#set-up-a-custom-pipeline}
 
 <Steps>

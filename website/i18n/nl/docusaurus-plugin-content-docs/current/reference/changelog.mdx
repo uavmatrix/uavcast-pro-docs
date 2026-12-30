@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Alle UAVcast-Pro v6-releases, nieuwste eerst. Werk bij via **Applicatie → Applicatie Bijwerken**, of voer het installatieprogramma opnieuw uit.
 
+## v6.6.7 (30 dec 2026) {/* #v6-6-7 */}
+
+**Nieuw**
+
+- **Netwerkcamera's (IP)**: een IP-camera of gimbal die RTSP verstuurt, op de Ethernet-poort van de drone of achter een switch, kan nu worden toegevoegd zoals elke andere camera. Onder **Camera → Camera-instellingen** kunnen beide camerasloten **Netwerkcamera (RTSP)…** kiezen. Het dialoogvenster vult het adres in voor SIYI-, ViewPro-, Hikvision-, Dahua-, Axis- en andere camera's, en **Verbinding testen** laat zien wat de camera stuurt, of wat er misgaat en wat je moet controleren. Een netwerkcamera gebruikt je lijst met grondstations, de directe verbinding, het live voorbeeld, opnemen, de dubbele stream en RC-wisselen (wisselen tussen twee camera's met een schakelaar op de radiozender), en werkt naast een USB- of CSI-camera. H.264- en H.265-video wordt ongewijzigd doorgegeven, zonder codering op de drone. De beeldinstellingen die dan niet gelden, worden verborgen, en **Opnieuw coderen op de drone** zet ze terug. De drone wacht bij het opstarten op de camera en maakt zelf opnieuw verbinding, en de Camera-pagina toont de status van elke netwerkcamera en waarom die niet verzendt. Het wachtwoord van de camera blijft op de drone en wordt nooit meer getoond. Geluid van een netwerkcamera wordt nog niet doorgegeven. Zie [Netwerkcamera's (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Verbeterd**
+
+- **Vlootbeheer-pagina**: de pagina is opnieuw opgebouwd rond één taak, de drone koppelen aan Fleet Manager. De code blijft bewaard als je de pagina opnieuw laadt, laat zien wanneer hij verlopen is, en opent Fleet Manager met de code al ingevuld. **Verbonden** betekent nu dat Fleet Manager de drone echt hoort, en niet alleen dat de drone gekoppeld is. Zie [Koppelen met Fleet Management](../uavcast-pro/fleet-pairing.mdx).
+
+**Opgelost**
+
+- Na een internetstoring kon de drone stoppen met rapporteren aan Fleet Manager totdat hij opnieuw werd opgestart. Hij begint nu zelf weer te rapporteren als het internet terug is.
+
 ## v6.6.6 (25 dec 2026) {/* #v6-6-6 */}
 
 **Nieuw**

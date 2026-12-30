@@ -32,7 +32,7 @@ If no camera appears in the list, see the **Action Logs** at the bottom of the p
 | Setting | Default | Values | Notes |
 |---|---|---|---|
 | **Enable Camera?** | **Yes** | **Yes**, **No** | **No** stops video entirely. |
-| **CAM 1** | Raspberry Pi camera | Detected cameras, **Enter Custom Pipeline** | Pick **Enter Custom Pipeline** to write your own GStreamer pipeline. See [Custom pipeline](./custom-pipeline.mdx). |
+| **CAM 1** | Raspberry Pi camera | Detected cameras, **Network camera (RTSP)…**, **Enter Custom Pipeline** | Pick **Network camera (RTSP)…** for an IP camera or gimbal. See [Network (IP) cameras](./network-camera.mdx). Pick **Enter Custom Pipeline** to write your own GStreamer pipeline. See [Custom pipeline](./custom-pipeline.mdx). |
 | **Resolution** | `640x480` | Sizes the camera reports | If the camera can't deliver the size, UAVcast-Pro falls back to the largest supported size and logs which one it used. |
 | **Select FPS** | **Auto** | **Auto** or the rates the camera supports at this resolution | **Auto** lets the camera choose. |
 | **Bitrate** | `0` (**Auto**) | 0–10000 kbps, in steps of 100 | Set a fixed value for cellular links. |
@@ -78,6 +78,7 @@ The drone pushes the stream to the ground station. The ground station doesn't ne
 
 ## Related
 
+- [Network (IP) cameras](./network-camera.mdx)
 - [Two cameras: RC switching and dual stream](./multi-camera.mdx)
 - [Audio](./audio.mdx)
 - [Recordings and flight review](./recordings.mdx)

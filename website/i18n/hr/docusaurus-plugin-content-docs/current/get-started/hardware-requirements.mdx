@@ -80,7 +80,8 @@ UAVcast-Pro sam pronalazi port i brzinu prijenosa. Vidi [Spajanje kontrolera let
 | Raspberry Pi kamerski moduli (v1, v2, v3, HQ, Global Shutter) i druge libcamera CSI kamere | Najmanja latencija. Raspberry Pi 5 i Compute Module mogu raditi s dvije CSI kamere. |
 | USB (UVC) web kamere, na primjer Logitech C920 ili C615 | Radi odmah nakon spajanja. Pojavljuje se kao `/dev/video*`. |
 | HDMI izvori (GoPro, kamere na gimbalu) | Preko HDMI-u-CSI mosta (pojavljuje se kao CSI kamera) ili USB HDMI hvatača (pojavljuje se kao USB kamera). |
-| IP kamere i sve što GStreamer može čitati | Preko [prilagođenog cjevovoda](../uavcast-pro/camera/custom-pipeline.mdx). |
+| IP kamere i gimbali s RTSP-om | Dodaju se kao [mrežna kamera](../uavcast-pro/camera/network-camera.mdx). |
+| Sve ostalo što GStreamer može čitati | Preko [prilagođenog cjevovoda](../uavcast-pro/camera/custom-pipeline.mdx). |
 
 Dvije kamere mogu raditi istovremeno, ili se prebacuju RC kanalom ili se zajedno šalju. Vidi [Dvije kamere i prebacivanje RC-om](../uavcast-pro/camera/multi-camera.mdx). Za zvuk radi bilo koji USB mikrofon ili web kamera s ugrađenim mikrofonom. Vidi [Zvuk](../uavcast-pro/camera/audio.mdx).
 

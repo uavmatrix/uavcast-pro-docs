@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Toate versiunile UAVcast-Pro v6, cele mai noi primele. Actualizați din **Aplicație → Actualizează aplicația** sau rulați din nou instalatorul.
 
+## v6.6.7 (30 dec. 2026) {/* #v6-6-7 */}
+
+**Nou**
+
+- **Camere de rețea (IP)**: o cameră IP sau un gimbal care trimite RTSP, pe portul Ethernet al dronei sau printr-un switch, poate fi acum adăugată ca oricare altă cameră. La **Cameră → Setările camerei**, ambele locuri de cameră oferă **Cameră de rețea (RTSP)…**. Fereastra completează adresa pentru camerele SIYI, ViewPro, Hikvision, Dahua, Axis și altele, iar **Testează conexiunea** arată ce trimite camera sau ce nu merge și ce trebuie verificat. O cameră de rețea folosește lista de stații la sol, legătura directă, previzualizarea în direct, înregistrarea, fluxul dublu și comutarea RC (între două camere, cu un comutator de pe emițătorul radio), și funcționează alături de o cameră USB sau CSI. Videoul H.264 și H.265 este trimis mai departe așa cum este, fără codificare pe dronă. Setările de imagine care nu se aplică sunt ascunse, iar **Codifică din nou pe dronă** le aduce înapoi. Drona așteaptă camera la pornire și se reconectează singură, iar pagina Cameră arată starea fiecărei camere de rețea și de ce nu trimite. Parola camerei rămâne pe dronă și nu mai este afișată niciodată. Sunetul de la o cameră de rețea nu este încă trimis mai departe. Vezi [Camere de rețea (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Îmbunătățiri**
+
+- **Gestionarea flotei**: pagina a fost refăcută în jurul unui singur lucru, conectarea dronei la Fleet Manager. Codul rămâne după reîncărcarea paginii, arată când a expirat și deschide Fleet Manager cu codul deja completat. **Conectat** înseamnă acum că Fleet Manager aude chiar drona, nu doar că drona este asociată. Vezi [Asociere cu gestionarea flotei](../uavcast-pro/fleet-pairing.mdx).
+
+**Remedieri**
+
+- După o întrerupere a internetului, drona putea înceta să raporteze către Fleet Manager până la repornire. Acum începe din nou să raporteze singură când internetul revine.
+
 ## v6.6.6 (25 dec. 2026) {/* #v6-6-6 */}
 
 **Nou**

@@ -32,7 +32,7 @@ Hvis ingen kamera vises i listen, se **Handlingslogger** nederst på siden. De v
 | Innstilling | Standard | Verdier | Merknader |
 |---|---|---|---|
 | **Aktiver kamera?** | **Ja** | **Ja**, **Nei** | **Nei** stopper videoen helt. |
-| **KAM 1** | Raspberry Pi-kamera | Oppdagede kameraer, **Skriv inn egendefinert pipeline** | Velg **Skriv inn egendefinert pipeline** for å skrive din egen GStreamer-pipeline. Se [Egendefinert pipeline](./custom-pipeline.mdx). |
+| **KAM 1** | Raspberry Pi-kamera | Oppdagede kameraer, **Nettverkskamera (RTSP)…**, **Skriv inn egendefinert pipeline** | Velg **Nettverkskamera (RTSP)…** for et IP-kamera eller gimbal. Se [Nettverkskameraer (IP)](./network-camera.mdx). Velg **Skriv inn egendefinert pipeline** for å skrive din egen GStreamer-pipeline. Se [Egendefinert pipeline](./custom-pipeline.mdx). |
 | **Oppløsning** | `640x480` | Størrelsene kameraet melder | Hvis kameraet ikke kan levere størrelsen, går UAVcast-Pro til den største støttede størrelsen og logger hvilken den brukte. |
 | **Velg FPS** | **Auto** | **Auto** eller bildefrekvensene kameraet støtter ved denne oppløsningen | **Auto** lar kameraet velge. |
 | **Bitrate** | `0` (**Auto**) | 0–10000 kbps, i steg på 100 | Sett en fast verdi for mobilforbindelser. |
@@ -78,6 +78,7 @@ Dronen sender strømmen til bakkestasjonen. Bakkestasjonen trenger ikke å be om
 
 ## Relatert {#related}
 
+- [Nettverkskameraer (IP)](./network-camera.mdx)
 - [To kameraer: bytte med RC-kanal og dobbel strøm](./multi-camera.mdx)
 - [Lyd](./audio.mdx)
 - [Opptak og flygjennomgang](./recordings.mdx)

@@ -80,7 +80,8 @@ UAVcast-Pro löytää portin ja siirtonopeuden automaattisesti. Katso [Yhdistä 
 | Raspberry Pi -kameramoduulit (v1, v2, v3, HQ, Global Shutter) ja muut libcamera-CSI-kamerat | Pienin viive. Raspberry Pi 5 ja Compute Module -kortit voivat käyttää kahta CSI-kameraa. |
 | USB (UVC) -verkkokamerat, kuten Logitech C920 tai C615 | Toimii heti kytkettynä. Näkyy polkuna `/dev/video*`. |
 | HDMI-lähteet (GoPro, kameran gimbalit) | HDMI-CSI-sillan kautta (näkyy CSI-kamerana) tai USB-HDMI-kaappauskepin kautta (näkyy USB-kamerana). |
-| IP-kamerat ja kaikki muut, joita GStreamer osaa lukea | [Mukautetun putken](../uavcast-pro/camera/custom-pipeline.mdx) kautta. |
+| IP-kamerat ja gimbalit RTSP:llä | Lisätty [verkkokamerana](../uavcast-pro/camera/network-camera.mdx). |
+| Kaikki muu, minkä GStreamer osaa lukea | [Mukautetun putken](../uavcast-pro/camera/custom-pipeline.mdx) kautta. |
 
 Kaksi kameraa voi toimia samaan aikaan: ne vaihdetaan RC-kanavalta tai striimataan yhdessä. Katso [Kaksi kameraa ja RC-vaihto](../uavcast-pro/camera/multi-camera.mdx). Ääntä varten käy mikä tahansa USB-mikrofoni tai verkkokamera, jossa on sisäinen mikrofoni. Katso [Ääni](../uavcast-pro/camera/audio.mdx).
 

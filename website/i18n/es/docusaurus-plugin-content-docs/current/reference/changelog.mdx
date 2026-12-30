@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Todas las versiones de UAVcast-Pro v6, de la más reciente a la más antigua. Actualiza desde **Aplicación → Actualizar Aplicación**, o vuelve a ejecutar el instalador.
 
+## v6.6.7 (30 dic 2026) {/* #v6-6-7 */}
+
+**Novedades**
+
+- **Cámaras de red (IP)**: una cámara IP o de cardán que envía RTSP, en el puerto Ethernet del dron o detrás de un switch, ahora se puede agregar como cualquier otra cámara. En **Cámara → Ajustes de cámara**, las dos posiciones de cámara ofrecen **Cámara de red (RTSP)…**. El diálogo completa la dirección para las cámaras SIYI, ViewPro, Hikvision, Dahua, Axis y otras, y **Probar conexión** muestra lo que envía la cámara, o qué falla y qué revisar. Una cámara de red usa tu lista de estaciones en tierra, el enlace directo, la vista previa en vivo, la grabación, la transmisión doble y el cambio entre dos cámaras con el interruptor del mando RC, y funciona junto con una cámara USB o CSI. El vídeo H.264 y H.265 se pasa tal cual, sin codificarlo en el dron. Los ajustes de imagen que no aplican se ocultan, y **Volver a codificar en el dron** los vuelve a mostrar. El dron espera a la cámara al arrancar y se reconecta solo, y la página Cámara muestra el estado de cada cámara de red y por qué no envía. La contraseña de la cámara se queda en el dron y no se vuelve a mostrar. El sonido de una cámara de red todavía no se pasa. Consulta [Cámaras de red (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Mejoras**
+
+- **Página Gestión de flota**: la página se rehízo alrededor de una sola tarea, conectar el dron con Fleet Manager. El código sigue disponible tras recargar la página, indica cuándo caducó y abre Fleet Manager con el código ya escrito. **Conectado** ahora significa que Fleet Manager recibe de verdad al dron, y no solo que el dron está emparejado. Consulta [Emparejamiento de Fleet Management](../uavcast-pro/fleet-pairing.mdx).
+
+**Correcciones**
+
+- Tras un corte de internet, el dron podía dejar de enviar datos a Fleet Manager hasta que se reiniciara. Ahora vuelve a enviarlos solo cuando regresa internet.
+
 ## v6.6.6 (25 dic 2026) {/* #v6-6-6 */}
 
 **Novedades**

@@ -80,7 +80,8 @@ UAVcast-Pro はポートとボーレートを自動で検出します。[フラ�
 | Raspberry Pi カメラモジュール（v1、v2、v3、HQ、Global Shutter）およびそのほかの libcamera 対応 CSI カメラ | 遅延が最も少ないです。Raspberry Pi 5 と Compute Module は、CSI カメラを 2 台同時に使えます。 |
 | Logitech C920 や C615 などの USB（UVC）Web カメラ | 接続するだけで使えます。`/dev/video*` として認識されます。 |
 | HDMI 入力機器（GoPro、カメラ用ジンバル） | HDMI から CSI への変換基板（CSI カメラとして認識されます）、または USB の HDMI キャプチャースティック（USB カメラとして認識されます）を経由して接続します。 |
-| IP カメラや、GStreamer で読み込めるそのほかの機器 | [カスタムパイプライン](../uavcast-pro/camera/custom-pipeline.mdx)を経由します。 |
+| RTSP 対応の IP カメラとジンバル | [ネットワークカメラ](../uavcast-pro/camera/network-camera.mdx)として追加します。 |
+| GStreamer で読み込めるそのほかの機器 | [カスタムパイプライン](../uavcast-pro/camera/custom-pipeline.mdx)を経由します。 |
 
 2 台のカメラは同時に使えます。プロポの RC チャンネルで切り替えるか、両方を同時に配信できます。[2 台のカメラと RC 切り替え](../uavcast-pro/camera/multi-camera.mdx)を参照してください。音声には、USB マイクや内蔵マイク付きの Web カメラなど、どれでも使えます。[音声](../uavcast-pro/camera/audio.mdx)を参照してください。
 

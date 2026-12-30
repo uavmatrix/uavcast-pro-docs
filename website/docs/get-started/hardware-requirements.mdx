@@ -80,7 +80,8 @@ UAVcast-Pro finds the port and baud rate automatically. See [Connect the flight 
 | Raspberry Pi camera modules (v1, v2, v3, HQ, Global Shutter) and other libcamera CSI cameras | Best latency. Raspberry Pi 5 and Compute Modules can run two CSI cameras. |
 | USB (UVC) webcams such as Logitech C920 or C615 | Plug and play. Picked up as `/dev/video*`. |
 | HDMI sources (GoPro, camera gimbals) | Through an HDMI-to-CSI bridge (shows up as a CSI camera) or a USB HDMI capture stick (shows up as a USB camera). |
-| IP cameras and anything else GStreamer can read | Through a [custom pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
+| IP cameras and gimbals with RTSP | Added as a [network camera](../uavcast-pro/camera/network-camera.mdx). |
+| Anything else GStreamer can read | Through a [custom pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
 
 Two cameras can run at the same time, either switched from an RC channel or streamed together. See [Two cameras and RC switching](../uavcast-pro/camera/multi-camera.mdx). For audio, any USB microphone or a webcam with a built-in mic works. See [Audio](../uavcast-pro/camera/audio.mdx).
 

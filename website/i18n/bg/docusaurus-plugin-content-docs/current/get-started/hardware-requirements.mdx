@@ -80,7 +80,8 @@ UAVcast-Pro открива порта и скоростта автоматичн
 | Модули камери за Raspberry Pi (v1, v2, v3, HQ, Global Shutter) и други CSI камери с libcamera | Най-ниска латентност. Raspberry Pi 5 и Compute Modules могат да работят с две CSI камери. |
 | USB (UVC) уеб камери, като Logitech C920 или C615 | Работят веднага след включване. Показват се като `/dev/video*`. |
 | HDMI източници (GoPro, гимбали с камера) | През HDMI-към-CSI мост (показва се като CSI камера) или USB HDMI флашка за заснемане (показва се като USB камера). |
-| IP камери и всичко друго, което GStreamer може да чете | През [собствен pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
+| IP камери и гимбали с RTSP | Добавят се като [мрежова камера](../uavcast-pro/camera/network-camera.mdx). |
+| Всичко друго, което GStreamer може да чете | През [собствен pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
 
 Две камери могат да работят едновременно: или се превключват по RC канал, или се предават заедно. Вижте [Две камери и превключване с RC канал](../uavcast-pro/camera/multi-camera.mdx). За звук подхожда всеки USB микрофон или уеб камера с вграден микрофон. Вижте [Звук](../uavcast-pro/camera/audio.mdx).
 

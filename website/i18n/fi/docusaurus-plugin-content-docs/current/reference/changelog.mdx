@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Kaikki UAVcast-Pro v6 -julkaisut, uusin ensin. Päivitä kohdasta **Sovellus → Päivitä sovellus** tai aja asennusohjelma uudelleen.
 
+## v6.6.7 (30. joulukuuta 2026) {/* #v6-6-7 */}
+
+**Uutta**
+
+- **Verkkokamerat (IP)**: RTSP-lähetystä tekevä IP-kamera tai gimbal, joka on kytketty dronen Ethernet-porttiin tai kytkimen taakse, voidaan nyt lisätä kuten mikä tahansa muu kamera. Kohdassa **Kamera → Kameran asetukset** molemmat kamerapaikat tarjoavat vaihtoehdon **Verkkokamera (RTSP)…**. Ikkuna täyttää osoitteen SIYI-, ViewPro-, Hikvision-, Dahua-, Axis- ja muille kameroille, ja **Testaa yhteys** näyttää, mitä kamera lähettää, tai mikä on pielessä ja mitä kannattaa tarkistaa. Verkkokamera käyttää maa-asemalistaasi, suoraa yhteyttä, live-esikatselua, tallennusta, kaksoisvirtaa ja kameran vaihtoa RC-lähettimen kytkimellä, ja toimii USB- tai CSI-kameran rinnalla. H.264- ja H.265-video välitetään sellaisenaan, ilman koodausta dronella. Kuva-asetukset, jotka eivät silloin päde, piilotetaan, ja **Koodaa uudelleen dronella** palauttaa ne. Drone odottaa kameraa käynnistyessään ja yhdistää itsestään uudelleen, ja Kamera-sivu näyttää kunkin verkkokameran tilan ja sen, miksi kamera ei lähetä. Kameran salasana jää dronelle eikä sitä näytetä enää uudelleen. Verkkokameran ääntä ei vielä välitetä. Katso [Verkkokamerat (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Parannettu**
+
+- **Laivastonhallinta-sivu**: sivu on rakennettu uudelleen yhden tehtävän ympärille, eli dronen yhdistämiseen Fleet Manageriin. Parituskoodi säilyy sivun uudelleenlatauksen jälkeen, kertoo milloin se on vanhentunut ja avaa Fleet Managerin niin, että koodi on jo täytetty. **Yhdistetty** tarkoittaa nyt, että Fleet Manager oikeasti kuulee dronen, ei pelkästään sitä, että drone on paritettu. Katso [Fleet Management -paritus](../uavcast-pro/fleet-pairing.mdx).
+
+**Korjattu**
+
+- Internet-katkon jälkeen drone saattoi lakata lähettämästä tietoja Fleet Managerille, kunnes se käynnistettiin uudelleen. Nyt se alkaa lähettää taas itsestään, kun internet palaa.
+
 ## v6.6.6 (25. joulukuuta 2026) {/* #v6-6-6 */}
 
 **Uutta**

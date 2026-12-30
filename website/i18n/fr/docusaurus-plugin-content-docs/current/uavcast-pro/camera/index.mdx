@@ -32,7 +32,7 @@ Si aucune caméra n’apparaît dans la liste, consultez les **Journaux des acti
 | Réglage | Par défaut | Valeurs | Remarques |
 |---|---|---|---|
 | **Activer la caméra ?** | **Oui** | **Oui**, **Non** | **Non** arrête complètement la vidéo. |
-| **CAM 1** | Caméra Raspberry Pi | Caméras détectées, **Saisir le pipeline personnalisé** | Choisissez **Saisir le pipeline personnalisé** pour écrire votre propre pipeline GStreamer. Voir [Pipeline personnalisé](./custom-pipeline.mdx). |
+| **CAM 1** | Caméra Raspberry Pi | Caméras détectées, **Caméra réseau (RTSP)…**, **Saisir le pipeline personnalisé** | Choisissez **Caméra réseau (RTSP)…** pour une caméra IP ou un gimbal. Voir [Caméras réseau (IP)](./network-camera.mdx). Choisissez **Saisir le pipeline personnalisé** pour écrire votre propre pipeline GStreamer. Voir [Pipeline personnalisé](./custom-pipeline.mdx). |
 | **Résolution** | `640x480` | Tailles annoncées par la caméra | Si la caméra ne peut pas fournir la taille, UAVcast-Pro passe à la plus grande taille acceptée et indique dans le journal celle qu’il a utilisée. |
 | **Choisir la fréquence** | **Auto** | **Auto** ou les fréquences que la caméra accepte à cette résolution | **Auto** laisse la caméra choisir. |
 | **Débit** | `0` (**Auto**) | 0–10000 kbps, par pas de 100 | Choisissez une valeur fixe pour les liaisons 4G. |
@@ -78,6 +78,7 @@ Le drone pousse le flux vers la station sol. La station sol n’a pas besoin de 
 
 ## Voir aussi {#related}
 
+- [Caméras réseau (IP)](./network-camera.mdx)
 - [Deux caméras : changement par canal RC et double flux](./multi-camera.mdx)
 - [Audio](./audio.mdx)
 - [Enregistrements et revue de vol](./recordings.mdx)

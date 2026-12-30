@@ -80,7 +80,8 @@ Az UAVcast-Pro automatikusan megtalálja a portot és a baud-rátát. Lásd: [A 
 | Raspberry Pi kameramodulok (v1, v2, v3, HQ, Global Shutter) és más libcamera CSI-kamerák | A legjobb a késleltetés. A Raspberry Pi 5 és a Compute Modulok két CSI-kamerát is kezelni tudnak. |
 | USB (UVC) webkamerák, például Logitech C920 vagy C615 | Csatlakoztatás után azonnal működik. `/dev/video*` néven jelenik meg. |
 | HDMI-források (GoPro, kamera-gimbalek) | HDMI–CSI átalakítón keresztül (ez CSI-kameraként jelenik meg), vagy USB HDMI-rögzítő stiken keresztül (ez USB-kameraként jelenik meg). |
-| IP-kamerák és minden más, amit a GStreamer be tud olvasni | [Egyéni pipeline](../uavcast-pro/camera/custom-pipeline.mdx) segítségével. |
+| IP-kamerák és RTSP-s gimbalok | [Hálózati kameraként](../uavcast-pro/camera/network-camera.mdx) adhatók hozzá. |
+| Minden más, amit a GStreamer be tud olvasni | [Egyéni pipeline](../uavcast-pro/camera/custom-pipeline.mdx) segítségével. |
 
 Két kamera egyszerre is futhat: vagy RC-csatornáról váltja őket, vagy együtt streamelheti. Lásd: [Két kamera és RC-kapcsolás](../uavcast-pro/camera/multi-camera.mdx). Hanghoz bármilyen USB-mikrofon vagy beépített mikrofonos webkamera megfelel. Lásd: [Hang](../uavcast-pro/camera/audio.mdx).
 

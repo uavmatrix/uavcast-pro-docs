@@ -32,7 +32,7 @@ Nếu không có camera nào trong danh sách, hãy xem **Nhật ký thao tác**
 | Cài đặt | Mặc định | Giá trị | Ghi chú |
 |---|---|---|---|
 | **Bật camera?** | **Có** | **Có**, **Không** | **Không** dừng hẳn video. |
-| **CAM 1** | Camera Raspberry Pi | Các camera đã phát hiện, **Nhập pipeline tùy chỉnh** | Chọn **Nhập pipeline tùy chỉnh** để viết pipeline GStreamer của riêng bạn. Xem [Pipeline tùy chỉnh](./custom-pipeline.mdx). |
+| **CAM 1** | Camera Raspberry Pi | Các camera đã phát hiện, **Camera mạng (RTSP)…**, **Nhập pipeline tùy chỉnh** | Chọn **Camera mạng (RTSP)…** cho camera IP hoặc gimbal. Xem [Camera mạng (IP)](./network-camera.mdx). Chọn **Nhập pipeline tùy chỉnh** để viết pipeline GStreamer của riêng bạn. Xem [Pipeline tùy chỉnh](./custom-pipeline.mdx). |
 | **Độ phân giải** | `640x480` | Các kích thước camera báo về | Nếu camera không xuất được kích thước này, UAVcast-Pro chuyển về kích thước hỗ trợ lớn nhất và ghi nhật ký kích thước đã dùng. |
 | **Chọn FPS** | **Tự động** | **Tự động** hoặc các tốc độ camera hỗ trợ ở độ phân giải này | **Tự động** để camera tự chọn. |
 | **Tốc độ bit** | `0` (**Tự động**) | 0–10000 kbps, mỗi bước 100 | Đặt giá trị cố định cho kết nối di động. |
@@ -78,6 +78,7 @@ Drone chủ động gửi luồng tới trạm mặt đất. Trạm mặt đất
 
 ## Liên quan {#related}
 
+- [Camera mạng (IP)](./network-camera.mdx)
 - [Hai camera: đổi camera qua RC và luồng kép](./multi-camera.mdx)
 - [Âm thanh](./audio.mdx)
 - [Bản ghi hình và xem lại chuyến bay](./recordings.mdx)

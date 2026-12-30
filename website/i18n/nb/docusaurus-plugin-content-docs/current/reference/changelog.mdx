@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Alle UAVcast-Pro v6-utgivelser, nyeste først. Oppdater fra **App → Oppdater applikasjon**, eller kjør installasjonsprogrammet på nytt.
 
+## v6.6.7 (30. des. 2026) {/* #v6-6-7 */}
+
+**Nytt**
+
+- **Nettverkskameraer (IP)**: et IP-kamera eller gimbal som sender RTSP, enten på dronens Ethernet-port eller bak en svitsj, kan nå legges til som alle andre kameraer. Under **Kamera → Kamerainnstillinger** kan begge kameraplassene velge **Nettverkskamera (RTSP)…**. Dialogen fyller inn adressen for SIYI, ViewPro, Hikvision, Dahua, Axis og andre kameraer, og **Test tilkoblingen** viser hva kameraet sender, eller hva som er galt og hva du bør sjekke. Et nettverkskamera bruker listen over bakkestasjoner, den direkte forbindelsen, forhåndsvisningen, opptak, dobbel strøm og RC-bytte (bytte mellom to kameraer med en bryter på radiosenderen), og det fungerer sammen med et USB- eller CSI-kamera. H.264- og H.265-video videresendes uendret, uten koding på dronen. Bildeinnstillingene som ikke gjelder, skjules, og **Kod på nytt på dronen** henter dem tilbake. Dronen venter på kameraet ved oppstart og kobler seg til igjen av seg selv, og Kamera-siden viser tilstanden til hvert nettverkskamera og hvorfor det ikke sender. Kameraets passord blir på dronen og vises aldri igjen. Lyd fra et nettverkskamera videresendes ikke ennå. Se [Nettverkskameraer (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Forbedret**
+
+- **Flåtestyring-siden**: siden er bygd om rundt én jobb, å koble dronen til Fleet Manager. Koden beholdes når siden lastes inn på nytt, sier fra når den er utløpt, og åpner Fleet Manager med koden fylt inn. **Tilkoblet** betyr nå at Fleet Manager faktisk hører dronen, ikke bare at dronen er paret. Se [Flåtestyring og paring](../uavcast-pro/fleet-pairing.mdx).
+
+**Rettet**
+
+- Etter et internettavbrudd kunne dronen slutte å rapportere til Fleet Manager helt til den ble startet på nytt. Nå begynner den å rapportere igjen av seg selv når internett er tilbake.
+
 ## v6.6.6 (25. des. 2026) {/* #v6-6-6 */}
 
 **Nytt**

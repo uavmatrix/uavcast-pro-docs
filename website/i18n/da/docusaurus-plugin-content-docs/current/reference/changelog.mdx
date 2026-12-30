@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Alle UAVcast-Pro v6-udgivelser, nyeste først. Opdater fra **Applikation → Opdater applikation**, eller kør installationsprogrammet igen.
 
+## v6.6.7 (30. dec. 2026) {/* #v6-6-7 */}
+
+**Nyt**
+
+- **Netværkskameraer (IP)**: Et IP-kamera eller en gimbal, der sender RTSP, enten på dronens Ethernet-port eller bag en switch, kan nu tilføjes som ethvert andet kamera. Under **Kamera → Kameraindstillinger** tilbyder begge kameraplaceringer **Netværkskamera (RTSP)…**. Dialogen udfylder adressen for SIYI, ViewPro, Hikvision, Dahua, Axis og andre kameraer, og **Test forbindelsen** viser, hvad kameraet sender, eller hvad der er galt, og hvad du skal tjekke. Et netværkskamera bruger din liste over jordstationer, den direkte forbindelse, live-forhåndsvisningen, optagelse, dobbelt stream og RC-skift mellem to kameraer med en kontakt på radiosenderen, og det virker sammen med et USB- eller CSI-kamera. H.264- og H.265-video videresendes uændret uden kodning på dronen. De billedindstillinger, der så ikke gælder, skjules, og **Kod igen på dronen** viser dem igen. Dronen venter på kameraet ved opstart og forbinder sig selv igen. Siden Kamera viser hvert netværkskameras status og hvorfor det ikke sender. Kameraets adgangskode bliver på dronen og vises aldrig igen. Lyd fra et netværkskamera videresendes endnu ikke. Se [Netværkskameraer (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Forbedret**
+
+- **Flådestyring**: Siden er bygget om omkring én opgave: at forbinde dronen med Fleet Manager. Koden overlever en genindlæsning af siden, siger til, når den er udløbet, og åbner Fleet Manager med koden udfyldt. **Forbundet** betyder nu, at Fleet Manager faktisk hører dronen, og ikke kun at dronen er parret. Se [Parring med Fleet Management](../uavcast-pro/fleet-pairing.mdx).
+
+**Rettet**
+
+- Efter et internetnedbrud kunne dronen holde op med at melde til Fleet Manager, indtil den blev genstartet. Den begynder nu selv at melde igen, når internettet er tilbage.
+
 ## v6.6.6 (25. dec. 2026) {/* #v6-6-6 */}
 
 **Nyt**

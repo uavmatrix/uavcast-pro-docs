@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Toutes les versions v6 d’UAVcast-Pro, de la plus récente à la plus ancienne. Mettez à jour depuis **Application → Mettre à jour l’application**, ou relancez le programme d’installation.
 
+## v6.6.7 (30 déc. 2026) {/* #v6-6-7 */}
+
+**Nouveau**
+
+- **Caméras réseau (IP)** : une caméra IP ou un gimbal qui envoie du RTSP, sur le port Ethernet du drone ou derrière un switch, peut maintenant être ajouté comme n’importe quelle autre caméra. Dans **Caméra → Réglages caméra**, les deux emplacements de caméra proposent **Caméra réseau (RTSP)…**. La boîte de dialogue remplit l’adresse pour les caméras SIYI, ViewPro, Hikvision, Dahua, Axis et d’autres, et **Tester la connexion** indique ce que la caméra envoie, ou ce qui ne va pas et quoi vérifier. Une caméra réseau utilise votre liste de stations au sol, la liaison directe, l’aperçu en direct, l’enregistrement, le double flux et le basculement entre deux caméras avec un interrupteur de la radiocommande RC, et fonctionne à côté d’une caméra USB ou CSI. La vidéo H.264 et H.265 est transmise telle quelle, sans encodage sur le drone. Les réglages d’image qui ne s’appliquent pas sont alors masqués, et **Réencoder sur le drone** les rétablit. Le drone attend la caméra au démarrage et se reconnecte tout seul, et la page Caméra affiche l’état de chaque caméra réseau et la raison si elle n’envoie rien. Le mot de passe de la caméra reste sur le drone et n’est plus jamais affiché. Le son d’une caméra réseau n’est pas encore transmis. Voir [Caméras réseau (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Amélioré**
+
+- **Page Gestion de flotte** : la page a été refaite autour d’une seule tâche, connecter le drone à Fleet Manager. Le code reste après un rechargement de la page, indique quand il a expiré et ouvre Fleet Manager avec le code déjà rempli. **Connecté** signifie maintenant que Fleet Manager reçoit réellement le drone, et pas seulement que le drone est appairé. Voir [Appairage à Fleet Manager](../uavcast-pro/fleet-pairing.mdx).
+
+**Corrigé**
+
+- Après une coupure d’internet, le drone pouvait cesser d’envoyer ses données à Fleet Manager jusqu’à son redémarrage. Il reprend maintenant l’envoi tout seul dès que l’internet revient.
+
 ## v6.6.6 (25 déc. 2026) {/* #v6-6-6 */}
 
 **Nouveau**

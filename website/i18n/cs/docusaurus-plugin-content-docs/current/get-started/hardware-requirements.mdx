@@ -80,7 +80,8 @@ UAVcast-Pro port a přenosovou rychlost najde automaticky. Viz [Připojení ří
 | Kamerové moduly Raspberry Pi (v1, v2, v3, HQ, Global Shutter) a další kamery CSI s libcamera | Nejnižší latence. Raspberry Pi 5 a Compute Moduly zvládnou dvě kamery CSI. |
 | USB (UVC) webkamery, například Logitech C920 nebo C615 | Stačí připojit. Zařízení se objeví jako `/dev/video*`. |
 | HDMI zdroje (GoPro, kamerové gimbaly) | Přes převodník HDMI na CSI (zobrazí se jako kamera CSI) nebo USB zachytávací kartu HDMI (zobrazí se jako USB kamera). |
-| IP kamery a cokoli dalšího, co umí číst GStreamer | Přes [vlastní pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
+| IP kamery a gimbaly s RTSP | Přidané jako [síťová kamera](../uavcast-pro/camera/network-camera.mdx). |
+| Cokoli dalšího, co umí číst GStreamer | Přes [vlastní pipeline](../uavcast-pro/camera/custom-pipeline.mdx). |
 
 Dvě kamery mohou běžet zároveň, buď se přepínají kanálem RC, nebo se streamují společně. Viz [Dvě kamery a přepínání RC](../uavcast-pro/camera/multi-camera.mdx). Pro zvuk se hodí jakýkoli USB mikrofon nebo webkamera s vestavěným mikrofonem. Viz [Zvuk](../uavcast-pro/camera/audio.mdx).
 

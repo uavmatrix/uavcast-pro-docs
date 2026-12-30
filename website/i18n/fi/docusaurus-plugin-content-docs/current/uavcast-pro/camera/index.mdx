@@ -32,7 +32,7 @@ Jos luettelossa ei näy yhtään kameraa, katso sivun alareunan **Toimintolokit*
 | Asetus | Oletus | Arvot | Huomautukset |
 |---|---|---|---|
 | **Otetaanko kamera käyttöön?** | **Kyllä** | **Kyllä**, **Ei** | **Ei** pysäyttää videon kokonaan. |
-| **KAMERA 1** | Raspberry Pi -kamera | Tunnistetut kamerat, **Syötä mukautettu putki** | Valitse **Syötä mukautettu putki**, jos haluat kirjoittaa oman GStreamer-putken. Katso [Mukautettu putki](./custom-pipeline.mdx). |
+| **KAMERA 1** | Raspberry Pi -kamera | Tunnistetut kamerat, **Verkkokamera (RTSP)…**, **Syötä mukautettu putki** | Valitse **Verkkokamera (RTSP)…**, jos haluat IP-kameran tai gimbalin. Katso [Verkkokamerat (IP)](./network-camera.mdx). Valitse **Syötä mukautettu putki**, jos haluat kirjoittaa oman GStreamer-putken. Katso [Mukautettu putki](./custom-pipeline.mdx). |
 | **Resoluutio** | `640x480` | Kameran ilmoittamat koot | Jos kamera ei pysty tuottamaan kokoa, UAVcast-Pro siirtyy suurimpaan tuettuun kokoon ja kirjaa lokiin, mitä käytettiin. |
 | **Valitse FPS** | **Auto** | **Auto** tai kameran tukemat nopeudet tällä resoluutiolla | **Auto** antaa kameran valita. |
 | **Bittinopeus** | `0` (**Auto**) | 0–10000 kbps, 100 kbps:n askelin | Aseta kiinteä arvo mobiiliyhteyksille. |
@@ -78,6 +78,7 @@ Drone lähettää virran maa-asemalle. Maa-aseman ei tarvitse pyytää sitä, ei
 
 ## Aiheeseen liittyvää {#related}
 
+- [Verkkokamerat (IP)](./network-camera.mdx)
 - [Kaksi kameraa: RC-kanavan vaihto ja kaksoisvirta](./multi-camera.mdx)
 - [Ääni](./audio.mdx)
 - [Tallenteet ja lennon katselu](./recordings.mdx)

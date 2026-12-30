@@ -80,7 +80,8 @@ UAVcast-Pro 会自动查找端口和波特率。参见[连接飞行控制器](..
 | 树莓派摄像头模块（v1、v2、v3、HQ、Global Shutter）及其他 libcamera CSI 摄像头 | 延迟最低。Raspberry Pi 5 和 Compute Module 可同时运行两个 CSI 摄像头。 |
 | USB（UVC）网络摄像头，例如 Logitech C920 或 C615 | 即插即用。以 `/dev/video*` 形式识别。 |
 | HDMI 信号源（GoPro、相机云台） | 通过 HDMI 转 CSI 桥接器（显示为 CSI 摄像头），或通过 USB HDMI 采集棒（显示为 USB 摄像头）。 |
-| IP 摄像头及 GStreamer 可读取的其他任何设备 | 通过[自定义管道](../uavcast-pro/camera/custom-pipeline.mdx)。 |
+| 支持 RTSP 的 IP 摄像头和云台 | 作为[网络摄像头](../uavcast-pro/camera/network-camera.mdx)添加。 |
+| GStreamer 可读取的其他任何设备 | 通过[自定义管道](../uavcast-pro/camera/custom-pipeline.mdx)。 |
 
 两个摄像头可以同时运行，既可以通过 RC 通道切换，也可以一起推流。参见[双摄像头与 RC 切换](../uavcast-pro/camera/multi-camera.mdx)。音频方面，任何 USB 麦克风或内置麦克风的网络摄像头均可使用。参见[音频](../uavcast-pro/camera/audio.mdx)。
 

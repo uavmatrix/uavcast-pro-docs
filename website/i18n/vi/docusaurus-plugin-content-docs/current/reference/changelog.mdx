@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Tất cả các bản phát hành UAVcast-Pro v6, mới nhất trước. Cập nhật từ **Ứng dụng → Cập nhật ứng dụng**, hoặc chạy lại trình cài đặt.
 
+## v6.6.7 (30 tháng 12 năm 2026) {/* #v6-6-7 */}
+
+**Mới**
+
+- **Camera mạng (IP)**: camera IP hoặc gimbal gửi RTSP, nối vào cổng Ethernet của drone hoặc qua switch, nay có thể thêm như mọi camera khác. Trong **Camera → Cài đặt camera**, cả hai khe camera đều có **Camera mạng (RTSP)…**. Hộp thoại tự điền địa chỉ cho camera SIYI, ViewPro, Hikvision, Dahua, Axis và các loại khác, còn **Kiểm tra kết nối** cho biết camera đang gửi gì, hoặc điều gì sai và cần kiểm tra gì. Camera mạng dùng danh sách trạm mặt đất, kết nối trực tiếp, xem trước trực tiếp, ghi hình, luồng kép và chuyển đổi camera bằng công tắc trên RC, và chạy cùng camera USB hoặc CSI. Video H.264 và H.265 được chuyển tiếp nguyên trạng, không mã hóa trên drone. Các cài đặt hình ảnh không áp dụng sẽ bị ẩn, còn **Mã hóa lại trên drone** sẽ hiện lại chúng. Drone đợi camera khi khởi động và tự kết nối lại, còn trang Camera hiển thị trạng thái của từng camera mạng và lý do camera không gửi hình. Mật khẩu của camera được lưu trên drone và không bao giờ hiển thị lại. Âm thanh từ camera mạng hiện chưa được chuyển tiếp. Xem [Camera mạng (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Cải thiện**
+
+- **Trang Quản lý đội bay**: trang được làm lại quanh một việc duy nhất là kết nối drone với Fleet Manager. Mã vẫn còn sau khi tải lại trang, cho biết khi nào đã hết hạn, và mở Fleet Manager với mã đã điền sẵn. **Đã kết nối** giờ có nghĩa là Fleet Manager thực sự nhận được tín hiệu từ drone, chứ không chỉ là drone đã được ghép nối. Xem [Ghép nối Quản lý đội bay](../uavcast-pro/fleet-pairing.mdx).
+
+**Đã sửa**
+
+- Sau khi mất internet, drone có thể ngừng báo cáo lên Fleet Manager cho đến khi được khởi động lại. Giờ khi internet trở lại, drone tự động báo cáo lại.
+
 ## v6.6.6 (25 tháng 12 năm 2026) {/* #v6-6-6 */}
 
 **Mới**

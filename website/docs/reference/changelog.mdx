@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 All UAVcast-Pro v6 releases, newest first. Update from **Application → Update Application**, or run the installer again.
 
+## v6.6.7 (30 Dec 2026) {/* #v6-6-7 */}
+
+**New**
+
+- **Network (IP) cameras**: an IP camera or gimbal that sends RTSP, on the drone's Ethernet port or behind a switch, can now be added like any other camera. On **Camera → Camera settings**, both camera slots offer **Network camera (RTSP)…**. The dialog fills in the address for SIYI, ViewPro, Hikvision, Dahua, Axis and other cameras, and **Test connection** shows what the camera sends, or what is wrong and what to check. A network camera uses your ground station list, the direct link, the live preview, recording, dual stream and RC switching, and works next to a USB or CSI camera. H.264 and H.265 video is passed on as it is, with no encoding on the drone. The picture settings that don't apply then are hidden, and **Encode again on the drone** brings them back. The drone waits for the camera at boot and reconnects by itself, and the Camera page shows each network camera's state and why it isn't sending. The camera's password stays on the drone and is never shown again. Sound from a network camera is not passed on yet. See [Network (IP) cameras](../uavcast-pro/camera/network-camera.mdx).
+
+**Improved**
+
+- **Fleet Management page**: the page is rebuilt around one job, connecting the drone to Fleet Manager. The code survives a page reload, says when it has expired, and opens Fleet Manager with the code filled in. **Connected** now means that Fleet Manager really hears the drone, not only that the drone is paired. See [Fleet Management pairing](../uavcast-pro/fleet-pairing.mdx).
+
+**Fixed**
+
+- After an internet outage the drone could stop reporting to Fleet Manager until it was restarted. It now starts reporting again by itself when the internet is back.
+
 ## v6.6.6 (25 Dec 2026) {/* #v6-6-6 */}
 
 **New**

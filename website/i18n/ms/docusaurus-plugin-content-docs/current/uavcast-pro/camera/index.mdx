@@ -32,7 +32,7 @@ Jika tiada kamera muncul dalam senarai, lihat **Log Tindakan** di bahagian bawah
 | Tetapan | Lalai | Nilai | Catatan |
 |---|---|---|---|
 | **Dayakan Kamera?** | **Ya** | **Ya**, **Tidak** | **Tidak** menghentikan video sepenuhnya. |
-| **CAM 1** | Kamera Raspberry Pi | Kamera yang dikesan, **Masukkan Pipeline Tersuai** | Pilih **Masukkan Pipeline Tersuai** untuk menulis pipeline GStreamer anda sendiri. Lihat [Pipeline tersuai](./custom-pipeline.mdx). |
+| **CAM 1** | Kamera Raspberry Pi | Kamera yang dikesan, **Kamera rangkaian (RTSP)…**, **Masukkan Pipeline Tersuai** | Pilih **Kamera rangkaian (RTSP)…** untuk kamera IP atau gimbal. Lihat [Kamera rangkaian (IP)](./network-camera.mdx). Pilih **Masukkan Pipeline Tersuai** untuk menulis pipeline GStreamer anda sendiri. Lihat [Pipeline tersuai](./custom-pipeline.mdx). |
 | **Resolusi** | `640x480` | Saiz yang dilaporkan oleh kamera | Jika kamera tidak dapat menghasilkan saiz itu, UAVcast-Pro beralih kepada saiz terbesar yang disokong dan mencatat saiz yang digunakan. |
 | **Pilih FPS** | **Auto** | **Auto** atau kadar yang disokong kamera pada resolusi ini | **Auto** membenarkan kamera memilih. |
 | **Kadar bit** | `0` (**Auto**) | 0–10000 kbps, dalam langkah 100 | Tetapkan nilai tetap untuk pautan selular. |
@@ -78,6 +78,7 @@ Drone menolak strim ke stesen darat. Stesen darat tidak perlu memintanya, dan ti
 
 ## Berkaitan {#related}
 
+- [Kamera rangkaian (IP)](./network-camera.mdx)
 - [Dua kamera: pertukaran RC dan strim dua](./multi-camera.mdx)
 - [Audio](./audio.mdx)
 - [Rakaman dan semakan penerbangan](./recordings.mdx)

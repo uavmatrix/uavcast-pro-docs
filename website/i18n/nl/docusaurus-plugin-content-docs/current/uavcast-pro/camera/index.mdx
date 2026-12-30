@@ -32,7 +32,7 @@ Als er geen camera in de lijst verschijnt, bekijk dan het **Actielogboek** onder
 | Instelling | Standaard | Waarden | Opmerkingen |
 |---|---|---|---|
 | **Camera Inschakelen?** | **Ja** | **Ja**, **Nee** | **Nee** stopt de video volledig. |
-| **CAM 1** | Raspberry Pi-camera | Gedetecteerde camera's, **Aangepaste pipeline invoeren** | Kies **Aangepaste pipeline invoeren** om uw eigen GStreamer-pipeline te schrijven. Zie [Aangepaste pipeline](./custom-pipeline.mdx). |
+| **CAM 1** | Raspberry Pi-camera | Gedetecteerde camera's, **Netwerkcamera (RTSP)…**, **Aangepaste pipeline invoeren** | Kies **Netwerkcamera (RTSP)…** voor een IP-camera of gimbal. Zie [Netwerkcamera's (IP)](./network-camera.mdx). Kies **Aangepaste pipeline invoeren** om uw eigen GStreamer-pipeline te schrijven. Zie [Aangepaste pipeline](./custom-pipeline.mdx). |
 | **Resolutie** | `640x480` | Formaten die de camera rapporteert | Als de camera het formaat niet kan leveren, valt UAVcast-Pro terug op het grootste ondersteunde formaat en logt welk formaat is gebruikt. |
 | **Selecteer FPS** | **Auto** | **Auto** of de snelheden die de camera bij deze resolutie ondersteunt | **Auto** laat de camera kiezen. |
 | **Bitsnelheid** | `0` (**Auto**) | 0–10000 kbps, in stappen van 100 | Stel een vaste waarde in voor mobiele verbindingen. |
@@ -78,6 +78,7 @@ De drone stuurt de stream naar het grondstation. Het grondstation hoeft er niet 
 
 ## Gerelateerd {/* #related */}
 
+- [Netwerkcamera's (IP)](./network-camera.mdx)
 - [Twee camera's: RC-kanaalwisseling en dubbele stream](./multi-camera.mdx)
 - [Audio](./audio.mdx)
 - [Opnames en vluchtterugblik](./recordings.mdx)

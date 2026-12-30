@@ -32,7 +32,7 @@ Ako kamera ne postoji na listi, pogledajte **Zapisi akcija** na dnu stranice: pr
 | Podešavanje | Podrazumevano | Vrednosti | Napomene |
 |---|---|---|---|
 | **Uključiti kameru?** | **Da** | **Da**, **Ne** | **Ne** potpuno zaustavlja video. |
-| **CAM 1** | Raspberry Pi kamera | Pronađene kamere, **Unesite prilagođeni pipeline** | Izaberite **Unesite prilagođeni pipeline** da napišete sopstveni GStreamer pipeline. Pogledajte [Prilagođeni pipeline](./custom-pipeline.mdx). |
+| **CAM 1** | Raspberry Pi kamera | Pronađene kamere, **Mrežna kamera (RTSP)…**, **Unesite prilagođeni pipeline** | Izaberite **Mrežna kamera (RTSP)…** za IP kameru ili gimbal. Pogledajte [Mrežne kamere (IP)](./network-camera.mdx). Izaberite **Unesite prilagođeni pipeline** da napišete sopstveni GStreamer pipeline. Pogledajte [Prilagođeni pipeline](./custom-pipeline.mdx). |
 | **Rezolucija** | `640x480` | Veličine koje kamera prijavljuje | Ako kamera ne može da da tu veličinu, UAVcast-Pro prelazi na najveću podržanu veličinu i u zapisu beleži koju je koristio. |
 | **Izaberite FPS** | **Auto** | **Auto** ili brzine koje kamera podržava na toj rezoluciji | **Auto** prepušta izbor kameri. |
 | **Protok** | `0` (**Auto**) | 0–10000 kbps, u koracima od 100 | Za mobilne veze postavite fiksnu vrednost. |
@@ -78,6 +78,7 @@ Dron šalje strim zemaljskoj stanici. Zemaljska stanica ga ne mora zahtevati, a 
 
 ## Povezano {#related}
 
+- [Mrežne kamere (IP)](./network-camera.mdx)
 - [Dve kamere: prebacivanje preko RC kanala i dvostruki prenos](./multi-camera.mdx)
 - [Zvuk](./audio.mdx)
 - [Snimci i pregled leta](./recordings.mdx)

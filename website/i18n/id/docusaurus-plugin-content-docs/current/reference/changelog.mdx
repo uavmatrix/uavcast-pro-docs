@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Semua rilis UAVcast-Pro v6, dari yang terbaru. Perbarui dari **Aplikasi → Perbarui aplikasi**, atau jalankan installer lagi.
 
+## v6.6.7 (30 Des 2026) {/* #v6-6-7 */}
+
+**Baru**
+
+- **Kamera jaringan (IP)**: kamera IP atau gimbal yang mengirim RTSP, lewat port Ethernet drone atau di belakang switch, kini bisa ditambahkan seperti kamera lain. Di **Kamera → Pengaturan kamera**, kedua slot kamera menawarkan **Kamera jaringan (RTSP)…**. Dialog mengisi alamat untuk kamera SIYI, ViewPro, Hikvision, Dahua, Axis, dan lainnya, dan **Uji koneksi** menampilkan apa yang dikirim kamera, atau apa yang salah dan yang perlu dicek. Kamera jaringan memakai daftar stasiun darat Anda, link langsung, pratinjau langsung, perekaman, dual stream, dan perpindahan antarkamera dengan saklar RC di pemancar radio, serta bisa berjalan bersama kamera USB atau CSI. Video H.264 dan H.265 diteruskan apa adanya tanpa pengodean ulang di drone. Pengaturan gambar yang tidak berlaku lalu disembunyikan, dan **Kodekan ulang di drone** memunculkannya lagi. Drone menunggu kamera saat boot dan menyambung ulang sendiri, dan halaman Kamera menampilkan status tiap kamera jaringan beserta alasan jika kamera tidak mengirim. Kata sandi kamera tetap di drone dan tidak ditampilkan lagi. Suara dari kamera jaringan belum diteruskan. Lihat [Kamera jaringan (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Peningkatan**
+
+- **Halaman Manajemen Fleet**: halaman dibangun ulang di sekitar satu tugas, yaitu menghubungkan drone ke Fleet Manager. Kode tetap ada setelah halaman dimuat ulang, menunjukkan kapan kedaluwarsa, dan membuka Fleet Manager dengan kode yang sudah terisi. **Terhubung** sekarang berarti Fleet Manager benar-benar menerima sinyal dari drone, bukan hanya drone sudah dipasangkan. Lihat [Pemasangan Fleet Management](../uavcast-pro/fleet-pairing.mdx).
+
+**Diperbaiki**
+
+- Setelah gangguan internet, drone bisa berhenti melapor ke Fleet Manager sampai dimulai ulang. Sekarang drone mulai melapor lagi sendiri ketika internet kembali.
+
 ## v6.6.6 (25 Des 2026) {/* #v6-6-6 */}
 
 **Baru**

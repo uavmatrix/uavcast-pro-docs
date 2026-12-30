@@ -80,7 +80,8 @@ sidebar_label: "متطلبات الأجهزة"
 | وحدات كاميرا Raspberry Pi (v1 وv2 وv3 وHQ وGlobal Shutter) وكاميرات CSI الأخرى المتوافقة مع libcamera | أقل زمن استجابة. يمكن لـ Raspberry Pi 5 ووحدات Compute تشغيل كاميرتي CSI. |
 | كاميرات الويب USB (UVC) مثل Logitech C920 أو C615 | توصيل وتشغيل مباشر. يتعرّف عليها النظام باسم `/dev/video*`. |
 | مصادر HDMI (GoPro، والجيمبال) | عبر جسر HDMI إلى CSI (يظهر ككاميرا CSI)، أو عصا التقاط HDMI عبر USB (تظهر ككاميرا USB). |
-| كاميرات IP وأي مصدر آخر يستطيع GStreamer قراءته | عبر [خط معالجة مخصص](../uavcast-pro/camera/custom-pipeline.mdx). |
+| كاميرات IP وجيمبالات بـ RTSP | تُضاف [ككاميرا شبكة](../uavcast-pro/camera/network-camera.mdx). |
+| أي مصدر آخر يستطيع GStreamer قراءته | عبر [خط معالجة مخصص](../uavcast-pro/camera/custom-pipeline.mdx). |
 
 يمكن تشغيل كاميرتين في الوقت نفسه، إما بالتبديل من قناة RC أو ببثهما معًا. راجع [كاميرتان والتبديل عبر RC](../uavcast-pro/camera/multi-camera.mdx). أما الصوت، فيعمل معه أي ميكروفون USB أو كاميرا ويب بميكروفون مدمج. راجع [الصوت](../uavcast-pro/camera/audio.mdx).
 

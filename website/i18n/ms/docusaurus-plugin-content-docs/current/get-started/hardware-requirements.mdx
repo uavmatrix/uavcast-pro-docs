@@ -80,7 +80,8 @@ UAVcast-Pro mengesan port dan kadar baud secara automatik. Lihat [Sambungkan pen
 | Modul kamera Raspberry Pi (v1, v2, v3, HQ, Global Shutter) dan kamera CSI libcamera lain | Kependaman terbaik. Raspberry Pi 5 dan Compute Module boleh menjalankan dua kamera CSI. |
 | Webcam USB (UVC) seperti Logitech C920 atau C615 | Pasang dan guna. Dikesan sebagai `/dev/video*`. |
 | Sumber HDMI (GoPro, gimbal kamera) | Melalui jambatan HDMI-ke-CSI (muncul sebagai kamera CSI) atau kad tangkapan HDMI USB (muncul sebagai kamera USB). |
-| Kamera IP dan apa-apa sahaja yang boleh dibaca oleh GStreamer | Melalui [pipeline tersuai](../uavcast-pro/camera/custom-pipeline.mdx). |
+| Kamera IP dan gimbal dengan RTSP | Tambah sebagai [kamera rangkaian](../uavcast-pro/camera/network-camera.mdx). |
+| Apa-apa sahaja lain yang boleh dibaca oleh GStreamer | Melalui [pipeline tersuai](../uavcast-pro/camera/custom-pipeline.mdx). |
 
 Dua kamera boleh berjalan serentak, sama ada ditukar melalui saluran RC atau distrim bersama. Lihat [Dua kamera dan pertukaran RC](../uavcast-pro/camera/multi-camera.mdx). Untuk audio, mana-mana mikrofon USB atau webcam dengan mikrofon terbina dalam boleh digunakan. Lihat [Audio](../uavcast-pro/camera/audio.mdx).
 
