@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">The six checks of the agent command gate, in order</title>
+  <desc id="d">Every agent request passes six checks in order: which vehicle, the operator's permission, what the vehicle can do, a proven recipe for its firmware and version, the vehicle's state, and the operator's and the plan's limits. The first failing check refuses the request and returns the reason to the agent. A request that passes all six becomes one fleet command for one vehicle, which the supervisor then watches.</desc>
+  <rect x="0" y="0" width="1000" height="630" rx="16" fill="#0f172a"/>
+
+  <text x="30" y="40" fill="#f8fafc" font-size="20" font-weight="700">A request passes six checks, in this order</text>
+  <text x="970" y="40" text-anchor="end" fill="#fdba74" font-size="13">The first failing check refuses the request</text>
+
+  <!-- Step connector -->
+  <path d="M62 102 V486" stroke="#475569" stroke-width="2" fill="none"/>
+
+  <!-- 1 -->
+  <rect x="30" y="66" width="940" height="72" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="62" cy="102" r="16" fill="#f97316"/>
+  <text x="62" y="107" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">1</text>
+  <text x="96" y="92" fill="#f8fafc" font-size="16" font-weight="700">Which vehicle</text>
+  <text x="96" y="112" fill="#cbd5e1" font-size="13">The name or id matches exactly one vehicle the agent may see.</text>
+  <rect x="700" y="76" width="258" height="52" rx="6" fill="#2a1215" stroke="#f87171" stroke-width="1"/>
+  <text x="829" y="106" text-anchor="middle" fill="#fca5a5" font-size="12">unknown_vehicle, ambiguous_vehicle</text>
+
+  <!-- 2 -->
+  <rect x="30" y="150" width="940" height="72" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="62" cy="186" r="16" fill="#f97316"/>
+  <text x="62" y="191" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">2</text>
+  <text x="96" y="176" fill="#f8fafc" font-size="16" font-weight="700">Your permission</text>
+  <text x="96" y="196" fill="#cbd5e1" font-size="13">Agent control is on, the vehicle's level allows commands, it is a simulator,</text>
+  <text x="96" y="212" fill="#cbd5e1" font-size="13">not in view only or replay, and no other job holds it.</text>
+  <rect x="700" y="160" width="258" height="52" rx="6" fill="#2a1215" stroke="#f87171" stroke-width="1"/>
+  <text x="829" y="178" text-anchor="middle" fill="#fca5a5" font-size="12">agent_off, read_only, not_simulator,</text>
+  <text x="829" y="196" text-anchor="middle" fill="#fca5a5" font-size="12">view_only, replaying, busy</text>
+
+  <!-- 3 -->
+  <rect x="30" y="234" width="940" height="72" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="62" cy="270" r="16" fill="#f97316"/>
+  <text x="62" y="275" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">3</text>
+  <text x="96" y="260" fill="#f8fafc" font-size="16" font-weight="700">What the vehicle can do</text>
+  <text x="96" y="280" fill="#cbd5e1" font-size="13">The vehicle's own command table, from its firmware, frame and VTOL type,</text>
+  <text x="96" y="296" fill="#cbd5e1" font-size="13">has the action. A rover cannot take off; a plane cannot hover unless QuadPlane.</text>
+  <rect x="700" y="244" width="258" height="52" rx="6" fill="#2a1215" stroke="#f87171" stroke-width="1"/>
+  <text x="829" y="274" text-anchor="middle" fill="#fca5a5" font-size="12">unsupported, vtol_unknown</text>
+
+  <!-- 4 -->
+  <rect x="30" y="318" width="940" height="72" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="62" cy="354" r="16" fill="#f97316"/>
+  <text x="62" y="359" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">4</text>
+  <text x="96" y="344" fill="#f8fafc" font-size="16" font-weight="700">A proven recipe</text>
+  <text x="96" y="364" fill="#cbd5e1" font-size="13">The action is proven in simulation on this firmware, frame and version.</text>
+  <text x="96" y="380" fill="#cbd5e1" font-size="13">Hold, return home, land, pause and disarm skip this check.</text>
+  <rect x="700" y="328" width="258" height="52" rx="6" fill="#2a1215" stroke="#f87171" stroke-width="1"/>
+  <text x="829" y="358" text-anchor="middle" fill="#fca5a5" font-size="12">no_recipe, version_unproven</text>
+
+  <!-- 5 -->
+  <rect x="30" y="402" width="940" height="72" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="62" cy="438" r="16" fill="#f97316"/>
+  <text x="62" y="443" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">5</text>
+  <text x="96" y="428" fill="#f8fafc" font-size="16" font-weight="700">The vehicle's state</text>
+  <text x="96" y="448" fill="#cbd5e1" font-size="13">A fresh link (not for hold, pause, return, land or disarm). For moves: a 3D fix,</text>
+  <text x="96" y="464" fill="#cbd5e1" font-size="13">a home position and battery above the limit. Flying or landed, as the action needs.</text>
+  <rect x="700" y="412" width="258" height="52" rx="6" fill="#2a1215" stroke="#f87171" stroke-width="1"/>
+  <text x="829" y="430" text-anchor="middle" fill="#fca5a5" font-size="12">link_unhealthy, no_position,</text>
+  <text x="829" y="448" text-anchor="middle" fill="#fca5a5" font-size="12">low_battery, wrong_state</text>
+
+  <!-- 6 -->
+  <rect x="30" y="486" width="940" height="72" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="62" cy="522" r="16" fill="#f97316"/>
+  <text x="62" y="527" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">6</text>
+  <text x="96" y="512" fill="#f8fafc" font-size="16" font-weight="700">Your limits</text>
+  <text x="96" y="532" fill="#cbd5e1" font-size="13">Altitude, distance from home, speed and orbit size inside your limits</text>
+  <text x="96" y="548" fill="#cbd5e1" font-size="13">and the plan's. A plan can tighten them, never loosen them.</text>
+  <rect x="700" y="496" width="258" height="52" rx="6" fill="#2a1215" stroke="#f87171" stroke-width="1"/>
+  <text x="829" y="526" text-anchor="middle" fill="#fca5a5" font-size="12">out_of_envelope, bad_argument</text>
+
+  <!-- Passed -->
+  <rect x="30" y="574" width="940" height="44" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="500" y="601" text-anchor="middle" fill="#dcfce7" font-size="14" font-weight="700">Passed: one fleet command for one vehicle goes to the core, and the supervisor watches it</text>
+</svg>
