@@ -11,7 +11,7 @@ O cameră de rețea este o cameră IP sau un gimbal care trimite video-ul prin E
 
 Video-ul H.264 și H.265 este trimis mai departe așa cum este. Drona nu îl decodează și nu îl codifică, deci adaugă aproape nicio întârziere și aproape nicio încărcare a procesorului.
 
-Camerele de rețea necesită o versiune UAVcast-Pro mai nouă decât v6.6.6.
+Camerele de rețea necesită o versiune UAVcast-Pro v6.6.7 sau mai nouă.
 
 ## Conectarea camerei {#connect-the-camera}
 
@@ -84,6 +84,8 @@ La **Video** alegeți ce face drona cu video-ul camerei:
 |---|---|---|
 | **Trimite mai departe așa cum este** (implicit) | Video-ul ajunge la stațiile la sol exact cum îl trimite ea. Cea mai mică întârziere și aproape nicio încărcare a procesorului. | Aproape întotdeauna. Setați dimensiunea, rata de cadre și rata de biți în cameră. |
 | **Codifică din nou pe dronă** | Drona decodează video-ul și îl codifică din nou în H.264, cu **Rezoluție**, **Rata de cadre** și **Rata de biți** alese pe pagina Cameră. Puteți și să răsturnați sau să rotiți imaginea. Folosește procesorul și adaugă puțină întârziere. | Rata de biți a camerei este prea mare pentru legătura dvs. și nu o puteți scădea în cameră, sau stația la sol nu poate reda H.265. |
+
+Cât timp o cameră este trimisă mai departe așa cum este, setările pentru **Rezoluție**, **Rata de cadre**, **Rata de biți**, răsturnare și rotire sunt ascunse pe pagina Cameră, pentru că drona nu schimbă imaginea. Revin când se alege **Codifică din nou pe dronă**.
 
 Video-ul se recodifică întotdeauna în două cazuri:
 

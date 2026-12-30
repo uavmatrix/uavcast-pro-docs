@@ -11,7 +11,7 @@ Verkkokamera on IP-kamera tai gimbal, joka lähettää videonsa Ethernetin yli R
 
 H.264- ja H.265-video välitetään sellaisenaan. Drone ei dekoodaa eikä koodaa sitä uudelleen, joten se lisää lähes ei lainkaan viivettä eikä suorittimen kuormaa.
 
-Verkkokamerat vaativat UAVcast-Pron version, joka on uudempi kuin v6.6.6.
+Verkkokamerat vaativat UAVcast-Pron version, joka on v6.6.7 tai uudempi.
 
 ## Kameran yhdistäminen {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Kohdassa **Video** valitset, mitä drone tekee kameran videolle:
 |---|---|---|
 | **Välitä sellaisenaan** (oletus) | Video menee maa-asemille täsmälleen sellaisena kuin kamera sen lähettää. Pienin viive ja lähes ei suorittimen kuormaa. | Melkein aina. Aseta koko, kuvataajuus ja bittinopeus itse kamerassa. |
 | **Koodaa uudelleen dronella** | Drone dekoodaa videon ja koodaa sen uudelleen H.264-muotoon Kamera-sivulla valitsemillasi arvoilla **Resoluutio**, **Kehysnopeus** ja **Bittinopeus**. Voit myös kääntää tai kiertää kuvaa. Kuluttaa suorittimen kuormaa ja lisää hieman viivettä. | Kameran bittinopeus on liian suuri linkillesi eikä sitä voi laskea kamerassa, tai maa-asema ei osaa toistaa H.265:tä. |
+
+Kun kameran videota välitetään sellaisenaan, Kamera-sivulla piilotetaan asetukset **Resoluutio**, **Kehysnopeus** ja **Bittinopeus** sekä kuvan peilaus- ja kiertoasetukset, koska drone ei muuta kuvaa. Ne tulevat takaisin, kun valitset **Koodaa uudelleen dronella**.
 
 Video koodataan aina uudelleen kahdessa tapauksessa:
 

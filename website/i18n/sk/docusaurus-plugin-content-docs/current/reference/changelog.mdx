@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Všetky vydania UAVcast-Pro v6, od najnovšieho. Aktualizujte cez **Aplikácia → Aktualizovať aplikáciu**, alebo spustite inštalátor znova.
 
+## v6.6.7 (30. decembra 2026) {/* #v6-6-7 */}
+
+**Nové**
+
+- **Sieťové kamery (IP)**: IP kamera alebo gimbal, ktorý posiela RTSP, pripojený k ethernetovému portu dronu alebo cez prepínač, sa teraz pridá ako ktorákoľvek iná kamera. V sekcii **Kamera → Nastavenia kamery** obe kamery ponúkajú **Sieťová kamera (RTSP)…**. Dialóg doplní adresu pre kamery SIYI, ViewPro, Hikvision, Dahua, Axis a ďalšie, a **Otestovať pripojenie** ukáže, čo kamera posiela, alebo čo nie je v poriadku a čo skontrolovať. Sieťová kamera používa váš zoznam pozemných staníc, priame spojenie, živý náhľad, nahrávanie, dvojitý stream a prepínanie kamier prepínačom na vysielačke RC, a funguje vedľa kamery USB alebo CSI. Video H.264 a H.265 sa odovzdáva bez zmeny, bez kódovania na drone. Nepotrebné nastavenia obrazu sa skryjú a **Nové kódovanie v drone** ich vráti. Dron pri štarte čaká na kameru a pripája sa znova sám. Stránka Kamera ukazuje stav každej sieťovej kamery a dôvod, prečo neposiela obraz. Heslo kamery zostáva na drone a už sa nezobrazuje. Zvuk zo sieťovej kamery sa zatiaľ neodovzdáva. Pozrite si [Sieťové kamery (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Vylepšené**
+
+- **Správa flotily**: stránka je prepracovaná okolo jednej úlohy, pripojenia dronu k Fleet Manager. Kód zostane zachovaný aj po obnovení stránky, ukáže, kedy vypršal, a otvorí Fleet Manager s kódom už vyplneným. **Pripojené** teraz znamená, že Fleet Manager naozaj prijíma signál od dronu, nie len to, že je dron spárovaný. Pozrite si [Párovanie s Fleet Management](../uavcast-pro/fleet-pairing.mdx).
+
+**Opravené**
+
+- Po výpadku internetu mohol dron prestať posielať údaje do Fleet Manager, kým sa nereštartoval. Teraz sa po obnovení internetu začne znova hlásiť sám.
+
 ## v6.6.6 (25. decembra 2026) {/* #v6-6-6 */}
 
 **Nové**

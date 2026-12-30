@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Alla UAVcast-Pro v6-utgåvor, nyast först. Uppdatera via **Applikation → Uppdatera applikation**, eller kör installationsprogrammet igen.
 
+## v6.6.7 (30 dec. 2026) {/* #v6-6-7 */}
+
+**Nytt**
+
+- **Nätverkskameror (IP)**: en IP-kamera eller gimbal som skickar RTSP, på dronens Ethernet-port eller bakom en switch, kan nu läggas till som vilken annan kamera som helst. Under **Kamera → Kamerainställningar** erbjuder båda kameraplatserna **Nätverkskamera (RTSP)…**. Dialogrutan fyller i adressen för SIYI, ViewPro, Hikvision, Dahua, Axis och andra kameror, och **Testa anslutningen** visar vad kameran skickar, eller vad som är fel och vad du ska kontrollera. En nätverkskamera använder din lista över markstationer, direktlänken, livevisningen, inspelning, dubbel ström och växling mellan kameror med en omkopplare på radiosändaren, och fungerar bredvid en USB- eller CSI-kamera. Video i H.264 och H.265 vidarebefordras oförändrad, utan kodning på dronen. Bildinställningar som inte gäller döljs då, och **Koda om på dronen** visar dem igen. Dronen väntar på kameran vid start och ansluter om sig själv, och sidan Kamera visar varje nätverkskameras status och varför den inte skickar bild. Kamerans lösenord stannar på dronen och visas aldrig igen. Ljud från en nätverkskamera vidarebefordras inte än. Se [Nätverkskameror (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Förbättrat**
+
+- **Flotthantering**: sidan är byggd om kring en enda uppgift, att koppla dronen till Fleet Manager. Koden finns kvar när sidan laddas om, visar när den har gått ut och öppnar Fleet Manager med koden redan ifylld. **Ansluten** betyder nu att Fleet Manager faktiskt tar emot signaler från dronen, inte bara att dronen är parkopplad. Se [Parkoppling i Flotthantering](../uavcast-pro/fleet-pairing.mdx).
+
+**Rättat**
+
+- Efter ett internetavbrott kunde dronen sluta rapportera till Fleet Manager tills den startades om. Nu börjar den rapportera igen av sig själv när internet är tillbaka.
+
 ## v6.6.6 (25 dec. 2026) {/* #v6-6-6 */}
 
 **Nytt**

@@ -11,7 +11,7 @@ Síťová kamera je IP kamera nebo gimbal, který posílá video přes Ethernet 
 
 Video H.264 a H.265 se předává beze změny. Dron ho nedekóduje ani nekóduje, takže přidává téměř žádné zpoždění a téměř nezatěžuje CPU.
 
-Síťové kamery vyžadují UAVcast-Pro ve verzi novější než v6.6.6.
+Síťové kamery vyžadují UAVcast-Pro v6.6.7 nebo novější.
 
 ## Připojte kameru {#connect-the-camera}
 
@@ -84,6 +84,8 @@ V části **Video** vyberete, co dron udělá s videem z kamery:
 |---|---|---|
 | **Předání beze změny** (výchozí) | Video jde do pozemních stanic přesně tak, jak ho kamera posílá. Nejnižší zpoždění a téměř žádná zátěž CPU. | Téměř vždy. Velikost, snímkovou frekvenci a datový tok nastavte přímo v kameře. |
 | **Nové kódování v dronu** | Dron video dekóduje a znovu zakóduje do H.264 s hodnotami **Rozlišení**, **Snímková frekvence** a **Datový tok** nastavenými na stránce Kamera. Můžete také převrátit nebo otočit obraz. Zatěžuje CPU a přidává trochu zpoždění. | Datový tok kamery je pro vaše spojení příliš vysoký a v kameře ho nelze snížit, nebo pozemní stanice nepřehraje H.265. |
+
+Zatímco je kamera předávána beze změny, skryjí se na stránce Kamera její **Rozlišení**, **Snímková frekvence** a **Datový tok** a také nastavení převrácení a otočení, protože dron obraz nemění. Vrátí se, když zvolíte **Nové kódování v dronu**.
 
 Video se vždy kóduje znovu ve dvou případech:
 

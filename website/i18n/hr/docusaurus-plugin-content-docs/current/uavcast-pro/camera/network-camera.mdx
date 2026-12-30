@@ -11,7 +11,7 @@ Mrežna kamera je IP kamera ili gimbal koji šalje video preko Etherneta pomoću
 
 H.264 i H.265 video prosljeđuje se bez promjene. Dron ga ne dekodira niti kodira, pa gotovo ne dodaje kašnjenje i gotovo ne opterećuje CPU.
 
-Mrežne kamere zahtijevaju UAVcast-Pro noviji od verzije v6.6.6.
+Mrežne kamere zahtijevaju UAVcast-Pro v6.6.7 ili noviji.
 
 ## Spojite kameru {#connect-the-camera}
 
@@ -84,6 +84,8 @@ U odjeljku **Video** birate što dron radi s videom kamere:
 |---|---|---|
 | **Prosljeđivanje bez promjene** (zadano) | Video ide zemaljskim stanicama točno onako kako ga kamera šalje. Najmanje kašnjenje i gotovo nikakvo opterećenje CPU-a. | Gotovo uvijek. Veličinu, brzinu sličica i bitni protok postavite u samoj kameri. |
 | **Ponovno kodiranje na dronu** | Dron dekodira video i ponovno ga kodira u H.264 s **Razlučivost**, **Brzina sličica** i **Bitni protok** koje birate na stranici Kamera. Možete i zrcaliti ili rotirati sliku. Troši CPU i dodaje malo kašnjenja. | Bitni protok kamere je prevelik za vašu vezu, a u kameri ga ne možete smanjiti, ili zemaljska stanica ne može reproducirati H.265. |
+
+Dok se kamera prosljeđuje bez promjene, postavke **Razlučivost**, **Brzina sličica** i **Bitni protok**, kao i postavke okretanja i rotacije, skrivene su na stranici Kamera, jer dron ne mijenja sliku. Vraćaju se kad odaberete **Ponovno kodiranje na dronu**.
 
 Video se uvijek ponovno kodira u dva slučaja:
 

@@ -11,7 +11,7 @@ Et netværkskamera er et IP-kamera eller en gimbal, der sender sin video over Et
 
 H.264- og H.265-video videresendes uændret. Dronen afkoder og koder den ikke, så den tilføjer næsten ingen forsinkelse og næsten ingen CPU-belastning.
 
-Netværkskameraer kræver en UAVcast-Pro-version nyere end v6.6.6.
+Netværkskameraer kræver UAVcast-Pro v6.6.7 eller nyere.
 
 ## Tilslut kameraet {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Under **Video** vælger du, hvad dronen gør med kameraets video:
 |---|---|---|
 | **Videresend uændret** (standard) | Videoen går til jordstationerne, præcis som kameraet sender den. Lavest forsinkelse og næsten ingen CPU-belastning. | Næsten altid. Indstil størrelse, billedhastighed og bitrate i selve kameraet. |
 | **Kod igen på dronen** | Dronen afkoder videoen og koder den til H.264 igen med den **Opløsning**, **Billedhastighed** og **Bitrate**, du vælger på kamerasiden. Du kan også vende eller dreje billedet. Bruger CPU og tilføjer lidt forsinkelse. | Kameraets bitrate er for høj til din forbindelse, og du kan ikke sænke den i kameraet, eller jordstationen kan ikke afspille H.265. |
+
+Mens en kamera videresendes uændret, er dets **Opløsning**, **Billedhastighed** og **Bitrate** samt indstillingerne for vending og rotation skjult på siden Kamera, fordi dronen ikke ændrer billedet. De vises igen, når du vælger **Kod igen på dronen**.
 
 Videoen kodes altid igen i to tilfælde:
 

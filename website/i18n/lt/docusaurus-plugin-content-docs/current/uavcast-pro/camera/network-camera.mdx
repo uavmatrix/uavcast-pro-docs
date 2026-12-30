@@ -11,7 +11,7 @@ Tinklo kamera yra IP kamera arba gimbalas, kurie vaizdą perduoda per Ethernet n
 
 H.264 ir H.265 vaizdas perduodamas nepakeistas. Dronas jo nedekoduoja ir neperkoduoja, todėl vėlavimas beveik nepadidėja, o procesoriaus apkrova beveik nekinta.
 
-Tinklo kameroms reikia UAVcast-Pro versijos, naujesnės nei v6.6.6.
+Tinklo kameroms reikia UAVcast-Pro v6.6.7 arba naujesnės versijos.
 
 ## Kameros prijungimas {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Skiltyje **Vaizdas** pasirinkite, ką dronas daro su kameros vaizdu:
 |---|---|---|
 | **Perduoti nepakeistą** (numatytoji) | Vaizdas patenka į antžemines stotis tiksliai taip, kaip jį siunčia kamera. Mažiausias vėlavimas ir beveik jokios procesoriaus apkrovos. | Beveik visada. Dydį, kadrų dažnį ir bitų srautą nustatykite pačioje kameroje. |
 | **Koduoti iš naujo drone** | Dronas dekoduoja vaizdą ir perkoduoja jį į H.264 su **Skiriamoji geba**, **Kadrų dažnis** ir **Bitų srautas**, kuriuos pasirinkote puslapyje Kamera. Galite ir apversti ar pasukti vaizdą. Naudoja procesorių ir šiek tiek padidina vėlavimą. | Kameros bitų srautas per didelis jūsų ryšiui ir jo negalite sumažinti pačioje kameroje, arba antžeminė stotis negali atkurti H.265. |
+
+Kai kamera perduodama nepakeista, puslapyje Kamera paslepiami nustatymai **Skiriamoji geba**, **Kadrų dažnis** ir **Bitų srautas**, taip pat apvertimo ir sukimo nustatymai, nes dronas vaizdo nekeičia. Jie vėl pasirodo, kai pasirenkate **Koduoti iš naujo drone**.
 
 Vaizdas visada perkoduojamas dviem atvejais:
 

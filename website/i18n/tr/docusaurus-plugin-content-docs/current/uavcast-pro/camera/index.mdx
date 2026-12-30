@@ -32,7 +32,7 @@ Kamera listede görünmüyorsa sayfanın altındaki **İşlem Kayıtları**'na b
 | Ayar | Varsayılan | Değerler | Notlar |
 |---|---|---|---|
 | **Kamera Etkinleştirilsin mi?** | **Evet** | **Evet**, **Hayır** | **Hayır** videoyu tamamen durdurur. |
-| **CAM 1** | Raspberry Pi kamerası | Algılanan kameralar, **Özel Pipeline Gir** | Kendi GStreamer pipeline'ınızı yazmak için **Özel Pipeline Gir** seçeneğini seçin. Bkz. [Özel pipeline](./custom-pipeline.mdx). |
+| **CAM 1** | Raspberry Pi kamerası | Algılanan kameralar, **Ağ kamerası (RTSP)…**, **Özel Pipeline Gir** | IP kamera veya gimbal için **Ağ kamerası (RTSP)…** seçin. Bkz. [Ağ kameraları (IP)](./network-camera.mdx). Kendi GStreamer pipeline'ınızı yazmak için **Özel Pipeline Gir** seçeneğini seçin. Bkz. [Özel pipeline](./custom-pipeline.mdx). |
 | **Çözünürlük** | `640x480` | Kameranın bildirdiği boyutlar | Kamera bu boyutu sağlayamazsa UAVcast-Pro en büyük desteklenen boyuta döner ve kullanılanı günlüğe yazar. |
 | **FPS Seç** | **Otomatik** | **Otomatik** veya kameranın bu çözünürlükte desteklediği hızlar | **Otomatik**, hızı kameranın seçmesine izin verir. |
 | **Bit Hızı** | `0` (**Otomatik**) | 0–10000 kbps, 100'er adımlarla | Hücresel bağlantılar için sabit bir değer belirleyin. |

@@ -32,7 +32,7 @@ Om ingen kamera syns i listan tittar du i **Åtgärdsloggar** längst ned på si
 | Inställning | Standard | Värden | Kommentar |
 |---|---|---|---|
 | **Aktivera kamera?** | **Ja** | **Ja**, **Nej** | **Nej** stoppar videon helt. |
-| **KAM 1** | Raspberry Pi-kamera | Hittade kameror, **Ange anpassad pipeline** | Välj **Ange anpassad pipeline** för att skriva en egen GStreamer-pipeline. Se [Anpassad pipeline](./custom-pipeline.mdx). |
+| **KAM 1** | Raspberry Pi-kamera | Hittade kameror, **Nätverkskamera (RTSP)…**, **Ange anpassad pipeline** | Välj **Nätverkskamera (RTSP)…** för en IP-kamera eller gimbal. Se [Nätverkskameror (IP)](./network-camera.mdx). Välj **Ange anpassad pipeline** för att skriva en egen GStreamer-pipeline. Se [Anpassad pipeline](./custom-pipeline.mdx). |
 | **Upplösning** | `640x480` | Storlekar som kameran rapporterar | Om kameran inte klarar storleken går UAVcast-Pro tillbaka till den största storlek som stöds och loggar vilken den använde. |
 | **Markera FPS** | **Auto** | **Auto** eller de bildhastigheter kameran stöder vid den här upplösningen | **Auto** låter kameran välja. |
 | **Bitrate** | `0` (**Auto**) | 0–10000 kbps, i steg om 100 | Välj ett fast värde för mobillänkar. |

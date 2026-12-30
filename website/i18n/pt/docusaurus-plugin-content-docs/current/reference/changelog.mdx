@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Todas as versões v6 do UAVcast-Pro, da mais recente para a mais antiga. Atualize em **Aplicação → Atualizar Aplicação** ou execute o instalador novamente.
 
+## v6.6.7 (30 dez 2026) {/* #v6-6-7 */}
+
+**Novidades**
+
+- **Câmeras de rede (IP)**: uma câmara IP ou gimbal que envia RTSP, na porta Ethernet do drone ou atrás de um switch, pode agora ser adicionada como qualquer outra câmara. Em **Câmera → Configurações da câmera**, os dois slots de câmara oferecem **Câmera de rede (RTSP)…**. O diálogo preenche o endereço das câmaras SIYI, ViewPro, Hikvision, Dahua, Axis e outras, e **Testar conexão** mostra o que a câmara envia, ou o que está errado e o que verificar. Uma câmara de rede usa a lista de estações de terra, a ligação direta, a pré-visualização ao vivo, a gravação, o fluxo duplo e a troca RC (entre duas câmaras com um interruptor no rádio), e funciona junto com uma câmara USB ou CSI. O vídeo H.264 e H.265 é repassado como está, sem codificação no drone. As definições de imagem que não se aplicam ficam ocultas, e **Codificar de novo no drone** devolve-as. O drone espera pela câmara ao arrancar e volta a ligar-se sozinho, e a página Câmera mostra o estado de cada câmara de rede e o motivo de não estar a enviar. A palavra-passe da câmara fica no drone e nunca mais é mostrada. O som de uma câmara de rede ainda não é repassado. Veja [Câmeras de rede (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Melhorias**
+
+- **Gestão de frota**: a página foi refeita em torno de uma única tarefa, ligar o drone ao Fleet Manager. O código mantém-se depois de recarregar a página, mostra quando expirou e abre o Fleet Manager com o código já preenchido. **Conectado** passa a significar que o Fleet Manager ouve mesmo o drone, e não apenas que o drone está emparelhado. Veja [Pareamento com Fleet Management](../uavcast-pro/fleet-pairing.mdx).
+
+**Correções**
+
+- Depois de uma falha de internet, o drone podia deixar de enviar dados ao Fleet Manager até ser reiniciado. Agora volta a enviar sozinho quando a internet regressa.
+
 ## v6.6.6 (25 dez 2026) {/* #v6-6-6 */}
 
 **Novidades**

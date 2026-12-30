@@ -11,7 +11,7 @@ Une caméra réseau est une caméra IP ou une nacelle qui envoie sa vidéo par E
 
 La vidéo H.264 et H.265 est transmise telle quelle. Le drone ne la décode pas et ne la réencode pas, donc elle ajoute presque aucun délai et presque aucune charge CPU.
 
-Les caméras réseau nécessitent une version d’UAVcast-Pro plus récente que la v6.6.6.
+Les caméras réseau nécessitent une version d’UAVcast-Pro v6.6.7 ou plus récente.
 
 ## Connecter la caméra {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Sous **Vidéo**, vous choisissez ce que fait le drone de la vidéo de la caméra
 |---|---|---|
 | **Transmettre telle quelle** (par défaut) | La vidéo part vers les stations sol exactement comme la caméra l’envoie. Délai le plus court et charge CPU presque nulle. | Presque toujours. Réglez la taille, la fréquence d’images et le débit dans la caméra elle-même. |
 | **Réencoder sur le drone** | Le drone décode la vidéo et la réencode en H.264 avec la **Résolution**, la **Fréquence d'images** et le **Débit** que vous choisissez sur la page Caméra. Vous pouvez aussi retourner ou faire pivoter l’image. Consomme du CPU et ajoute un peu de délai. | Le débit de la caméra est trop élevé pour votre liaison et vous ne pouvez pas le baisser dans la caméra, ou la station sol ne sait pas lire le H.265. |
+
+Pendant qu’une caméra est transmise telle quelle, les réglages **Résolution**, **Fréquence d'images** et **Débit**, ainsi que ceux de retournement et de rotation, sont masqués sur la page Caméra, car le drone ne modifie pas l’image. Ils réapparaissent lorsque vous choisissez **Réencoder sur le drone**.
 
 La vidéo est toujours réencodée dans deux cas :
 

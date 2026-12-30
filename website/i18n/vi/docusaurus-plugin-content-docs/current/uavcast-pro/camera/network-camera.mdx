@@ -11,7 +11,7 @@ Camera mạng là IP camera hoặc gimbal truyền video qua Ethernet bằng RTS
 
 Video H.264 và H.265 được chuyển tiếp nguyên trạng. Drone không giải mã hay mã hóa lại, nên hầu như không thêm độ trễ và gần như không tốn thêm CPU.
 
-Camera mạng cần UAVcast-Pro phiên bản mới hơn v6.6.6.
+Camera mạng cần UAVcast-Pro phiên bản v6.6.7 trở lên.
 
 ## Kết nối camera {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Trong mục **Video**, bạn chọn việc drone sẽ làm với video của cam
 |---|---|---|
 | **Chuyển tiếp nguyên trạng** (mặc định) | Video được gửi tới trạm mặt đất đúng như camera gửi. Độ trễ thấp nhất và hầu như không tốn CPU. | Gần như luôn luôn. Đặt kích thước, tốc độ khung hình và tốc độ bit trong chính camera. |
 | **Mã hóa lại trên drone** | Drone giải mã video rồi mã hóa lại thành H.264 với **Độ phân giải**, **Tốc độ khung hình** và **Tốc độ bit** bạn chọn ở trang Camera. Bạn cũng có thể lật hoặc xoay hình. Tốn CPU và thêm một chút độ trễ. | Tốc độ bit của camera quá cao so với đường truyền và bạn không thể giảm nó trong camera, hoặc trạm mặt đất không phát được H.265. |
+
+Khi camera đang được chuyển tiếp nguyên trạng, các mục **Độ phân giải**, **Tốc độ khung hình** và **Tốc độ bit**, cùng cài đặt lật và xoay, bị ẩn trên trang Camera, vì drone không thay đổi hình ảnh. Chúng sẽ hiện lại khi bạn chọn **Mã hóa lại trên drone**.
 
 Video luôn được mã hóa lại trong hai trường hợp:
 

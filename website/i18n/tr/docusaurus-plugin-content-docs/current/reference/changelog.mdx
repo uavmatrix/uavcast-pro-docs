@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Tüm UAVcast-Pro v6 sürümleri, en yenisi en üstte. **Uygulama → Uygulamayı Güncelle** üzerinden güncelleyin veya yükleyiciyi yeniden çalıştırın.
 
+## v6.6.7 (30 Ara 2026) {/* #v6-6-7 */}
+
+**Yeni**
+
+- **Ağ kameraları (IP)**: RTSP gönderen bir IP kamera veya gimbal, drone'un Ethernet portuna ya da bir switch üzerinden bağlı olsun, artık diğer kameralar gibi eklenebilir. **Kamera → Kamera ayarları** bölümünde iki kamera yuvası da **Ağ kamerası (RTSP)…** seçeneğini sunar. Pencere SIYI, ViewPro, Hikvision, Dahua, Axis ve diğer kameralar için adresi kendisi doldurur. **Bağlantıyı test et** ise kameranın ne gönderdiğini, ya da neyin yanlış olduğunu ve neyi kontrol etmeniz gerektiğini gösterir. Ağ kamerası yer istasyonu listenizi, doğrudan bağlantıyı, canlı önizlemeyi, kaydı, Çift akışı ve RC geçişini kullanır (RC geçişi, kumanda üzerindeki bir anahtarla iki kamera arasında geçiş yapmaktır) ve bir USB veya CSI kamerayla birlikte çalışır. H.264 ve H.265 video, drone'da kodlanmadan olduğu gibi iletilir. Bu durumda uygulanmayan görüntü ayarları gizlenir ve **Drone'da yeniden kodla** bunları geri getirir. Drone açılışta kamerayı bekler ve kendiliğinden yeniden bağlanır. Kamera sayfası her ağ kamerasının durumunu ve göndermeyi neden durdurduğunu gösterir. Kameranın parolası yalnızca drone'da kalır ve bir daha gösterilmez. Ağ kamerasının sesi henüz iletilmiyor. Bkz. [Ağ kameraları (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**İyileştirildi**
+
+- **Filo yönetimi sayfası**: sayfa tek bir iş için yeniden yapıldı: drone'u Fleet Manager'a bağlamak. Kod, sayfa yenilense de kalır, süresinin dolduğunu bildirir ve Fleet Manager'ı kodu doldurulmuş halde açar. **Bağlandı** artık yalnızca drone'un eşleştirildiği anlamına gelmez, Fleet Manager'ın drone'u gerçekten duyduğu anlamına gelir. Bkz. [Fleet Management eşleştirme](../uavcast-pro/fleet-pairing.mdx).
+
+**Düzeltildi**
+
+- İnternet kesintisinden sonra drone, yeniden başlatılana kadar Fleet Manager'a veri göndermeyi durdurabiliyordu. Artık internet geri geldiğinde kendiliğinden yeniden göndermeye başlıyor.
+
 ## v6.6.6 (25 Ara 2026) {/* #v6-6-6 */}
 
 **Yeni**

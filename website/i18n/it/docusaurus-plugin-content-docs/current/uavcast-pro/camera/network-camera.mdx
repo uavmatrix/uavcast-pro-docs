@@ -11,7 +11,7 @@ Una telecamera di rete è una telecamera IP o un gimbal che invia il suo video t
 
 Il video H.264 e H.265 viene inoltrato così com'è. Il drone non lo decodifica né lo ricodifica, quindi aggiunge quasi nessun ritardo e quasi nessun carico della CPU.
 
-Le telecamere di rete richiedono una versione di UAVcast-Pro più recente della v6.6.6.
+Le telecamere di rete richiedono una versione di UAVcast-Pro v6.6.7 o più recente.
 
 ## Collegare la telecamera {/* #connect-the-camera */}
 
@@ -84,6 +84,8 @@ In **Video** scegli cosa fa il drone con il video della telecamera:
 |---|---|---|
 | **Passa così com'è** (predefinito) | Il video va alle stazioni di controllo a terra esattamente come lo invia la telecamera. Ritardo minimo e carico CPU quasi nullo. | Quasi sempre. Imposta dimensione, FPS e bitrate nella telecamera stessa. |
 | **Ricodifica sul drone** | Il drone decodifica il video e lo ricodifica in H.264 con la **Risoluzione**, il valore di **Seleziona FPS** e il **Bitrate** che scegli nella pagina Telecamera. Puoi anche capovolgere o ruotare l'immagine. Usa CPU e aggiunge un po' di ritardo. | Il bitrate della telecamera è troppo alto per il tuo collegamento e non puoi abbassarlo nella telecamera, oppure la stazione di controllo a terra non sa riprodurre H.265. |
+
+Mentre una telecamera passa così com'è, nella pagina Telecamera sono nascoste le impostazioni **Risoluzione**, **Seleziona FPS** e **Bitrate**, insieme al capovolgimento e alla rotazione, perché il drone non cambia l'immagine. Tornano quando scegli **Ricodifica sul drone**.
 
 Il video viene sempre ricodificato in due casi:
 

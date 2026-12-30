@@ -11,7 +11,7 @@ En nätverkskamera är en IP-kamera eller gimbal som skickar sin video över Eth
 
 H.264- och H.265-video vidarebefordras oförändrad. Drönaren avkodar och kodar den inte, så den ger nästan ingen fördröjning och belastar nästan inte processorn.
 
-Nätverkskameror kräver en UAVcast-Pro-version nyare än v6.6.6.
+Nätverkskameror kräver en UAVcast-Pro-version v6.6.7 eller nyare.
 
 ## Anslut kameran {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Under **Video** väljer du vad drönaren gör med kamerans video:
 |---|---|---|
 | **Vidarebefordra oförändrad** (standard) | Videon går till markstationerna precis som kameran skickar den. Lägst fördröjning och nästan ingen processorbelastning. | Nästan alltid. Ställ in storlek, bildfrekvens och bitrate i kameran själv. |
 | **Koda om på dronen** | Drönaren avkodar videon och kodar om den till H.264 med den **Upplösning**, **Bildfrekvens** och **Bitrate** du väljer på kamerasidan. Du kan också spegla eller rotera bilden. Använder processorkraft och ger lite extra fördröjning. | Kamerans bitrate är för hög för din länk och du kan inte sänka den i kameran, eller så kan markstationen inte spela upp H.265. |
+
+Medan en kamera vidarebefordras oförändrad döljs dess inställningar för **Upplösning**, **Bildfrekvens**, **Bitrate** samt spegling och rotation på sidan Kamera, eftersom dronen inte ändrar bilden. De visas igen när du väljer **Koda om på dronen**.
 
 Videon kodas alltid om i två fall:
 

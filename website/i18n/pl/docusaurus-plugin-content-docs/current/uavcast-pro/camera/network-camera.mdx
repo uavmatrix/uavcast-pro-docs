@@ -11,7 +11,7 @@ Kamera sieciowa to kamera IP lub gimbal, który wysyła wideo przez Ethernet w p
 
 Wideo H.264 i H.265 jest przekazywane bez zmian. Dron go nie dekoduje ani nie koduje, więc prawie nie dodaje opóźnienia i prawie nie obciąża procesora.
 
-Kamery sieciowe wymagają UAVcast-Pro w wersji nowszej niż v6.6.6.
+Kamery sieciowe wymagają UAVcast-Pro w wersji v6.6.7 lub nowszej.
 
 ## Podłącz kamerę {/* #connect-the-camera */}
 
@@ -84,6 +84,8 @@ W sekcji **Wideo** wybierasz, co dron robi z wideo z kamery:
 |---|---|---|
 | **Przekaż dalej bez zmian** (domyślnie) | Wideo trafia do stacji naziemnych dokładnie tak, jak wysyła je kamera. Najmniejsze opóźnienie i prawie żadne obciążenie procesora. | Prawie zawsze. Rozmiar, liczbę klatek i bitrate ustaw w samej kamerze. |
 | **Zakoduj ponownie w dronie** | Dron dekoduje wideo i koduje je do H.264 z ustawieniami **Rozdzielczość**, **Wybierz FPS** i **Przepływność** ze strony Kamera. Można też odwrócić lub obrócić obraz. Zużywa procesor i dodaje trochę opóźnienia. | Bitrate kamery jest za wysoki dla łącza, a w kamerze nie da się go obniżyć, albo stacja naziemna nie odtwarza H.265. |
+
+Gdy obraz kamery jest przekazywany dalej bez zmian, ustawienia **Rozdzielczość**, **Wybierz FPS**, **Przepływność**, odbicie i obrót są ukryte na stronie Kamera, ponieważ dron nie zmienia obrazu. Wracają po wybraniu **Zakoduj ponownie w dronie**.
 
 Wideo jest zawsze kodowane ponownie w dwóch przypadkach:
 

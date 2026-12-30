@@ -11,7 +11,7 @@ A hálózati kamera olyan IP-kamera vagy gimbal, amely RTSP-vel, Etherneten kere
 
 A H.264 és H.265 videót a drón változtatás nélkül továbbítja. Nem dekódolja és nem kódolja újra, ezért alig növeli a késleltetést, és alig terheli a processzort.
 
-A hálózati kamerákhoz az UAVcast-Pro v6.6.6-nál újabb verziója kell.
+A hálózati kamerákhoz az UAVcast-Pro v6.6.7-es vagy újabb verziója kell.
 
 ## A kamera csatlakoztatása {#connect-the-camera}
 
@@ -84,6 +84,8 @@ A **Videó** alatt válassza ki, mit tegyen a drón a kamera videójával:
 |---|---|---|
 | **Továbbítás változtatás nélkül** (alapértelmezett) | A videó pontosan úgy jut el a földi állomásokra, ahogy a kamera küldi. A legkisebb a késleltetés, és alig terheli a processzort. | Szinte mindig. A méretet, a képkockasebességet és a bitrátát magában a kamerában állítsa be. |
 | **Újrakódolás a drónon** | A drón dekódolja a videót, és H.264-re kódolja újra a **Felbontás**, a **Képkockasebesség** és a **Bitráta** beállításokkal, amelyeket a Kamera oldalon választott. A képet tükrözheti vagy elforgathatja. Processzort használ, és kis késleltetést ad. | A kamera bitrátája túl magas a kapcsolatához, és a kamerában nem tudja csökkenteni, vagy a földi állomás nem játssza le a H.265-öt. |
+
+Amíg a kamera képe változtatás nélkül megy tovább, a Kamera oldalon el vannak rejtve a **Felbontás**, **Képkockasebesség** és **Bitráta** beállítások, valamint a tükrözés és a forgatás beállításai, mert a drón nem módosítja a képet. Ezek a(z) **Újrakódolás a drónon** kiválasztása után jelennek meg újra.
 
 A drón két esetben mindig újrakódolja a videót:
 

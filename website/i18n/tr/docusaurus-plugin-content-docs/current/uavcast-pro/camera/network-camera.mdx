@@ -11,7 +11,7 @@ Ağ kamerası, videosunu RTSP üzerinden Ethernet ile gönderen bir IP kamera ve
 
 H.264 ve H.265 video olduğu gibi iletilir. Drone videoyu çözmez ve yeniden kodlamaz; bu yüzden neredeyse hiç gecikme eklemez ve CPU yükü de neredeyse olmaz.
 
-Ağ kameraları, UAVcast-Pro'nun v6.6.6'dan daha yeni bir sürümünü gerektirir.
+Ağ kameraları, UAVcast-Pro'nun v6.6.7 veya daha yeni bir sürümünü gerektirir.
 
 ## Kamerayı bağlama {/* #connect-the-camera */}
 
@@ -84,6 +84,8 @@ Bunlar üreticilerin varsayılan adresleridir. Ayarları değiştirilmiş ya da 
 |---|---|---|
 | **Olduğu gibi ilet** (varsayılan) | Video, kameranın gönderdiği haliyle yer kontrol istasyonlarına gider. En düşük gecikme ve neredeyse hiç CPU yükü. | Neredeyse her zaman. Boyutu, kare hızını ve bit hızını kameranın kendisinde ayarlayın. |
 | **Drone'da yeniden kodla** | Drone videoyu çözer ve Kamera sayfasında seçtiğiniz **Çözünürlük**, **FPS Seç** ve **Bit hızı** ile H.264'e yeniden kodlar. Görüntüyü ters çevirebilir ya da döndürebilirsiniz. CPU kullanır ve biraz gecikme ekler. | Kameranın bit hızı bağlantınız için çok yüksekse ve kamerada düşüremiyorsanız ya da yer kontrol istasyonu H.265 oynatamıyorsa. |
+
+Bir kamera olduğu gibi iletilirken, Kamera sayfasında **Çözünürlük**, **FPS Seç**, **Bit hızı** ve çevirme ile döndürme ayarları gizlenir, çünkü drone görüntüyü değiştirmez. **Drone'da yeniden kodla** seçtiğinizde bunlar geri gelir.
 
 Video iki durumda her zaman yeniden kodlanır:
 

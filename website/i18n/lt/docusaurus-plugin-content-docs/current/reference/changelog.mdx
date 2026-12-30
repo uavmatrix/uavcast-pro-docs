@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Visos UAVcast-Pro v6 laidos, naujausios pirmos. Atnaujinkite iš **Programa → Atnaujinti programą** arba dar kartą paleiskite diegimo programą.
 
+## v6.6.7 (2026 m. gruodžio 30 d.) {/* #v6-6-7 */}
+
+**Naujovės**
+
+- **Tinklo (IP) kameros**: IP kamera ar gimbalas, siunčiantis RTSP, prijungtas prie drono Ethernet prievado arba per komutatorių, dabar gali būti pridedamas kaip bet kuri kita kamera. Puslapyje **Kamera → Kameros nustatymai** abiejose kameros vietose siūloma **Tinklo kamera (RTSP)…**. Dialogas užpildo adresą SIYI, ViewPro, Hikvision, Dahua, Axis ir kitų kamerų, o **Patikrinti ryšį** parodo, ką kamera siunčia, arba kas negerai ir ką patikrinti. Tinklo kamera naudoja jūsų antžeminių stočių sąrašą, tiesioginį ryšį, tiesioginę peržiūrą, įrašymą, dvigubą srautą ir perjungimą tarp dviejų kamerų jungikliu RC pulte, ir veikia kartu su USB ar CSI kamera. H.264 ir H.265 vaizdas perduodamas nepakeistas, be kodavimo drone. Tada paslepiami nereikalingi vaizdo nustatymai, o **Koduoti iš naujo drone** juos grąžina. Dronas paleidimo metu laukia kameros ir pats vėl prisijungia. Puslapyje Kamera rodoma kiekvienos tinklo kameros būsena ir priežastis, kodėl ji nesiunčia. Kameros slaptažodis lieka drone ir daugiau neberodomas. Tinklo kameros garso kol kas neperduodame. Plačiau skaitykite: [Tinklo (IP) kameros](../uavcast-pro/camera/network-camera.mdx).
+
+**Patobulinimai**
+
+- **Parko valdymo puslapis**: puslapis perdarytas aplink vieną darbą, prijungti droną prie programos Fleet Manager. Kodas išlieka perkrovus puslapį, parodo, kada jis nebegalioja, ir atidaro programą Fleet Manager su įrašytu kodu. **Prisijungta** dabar reiškia, kad programa Fleet Manager tikrai gauna drono signalą, o ne tik tai, kad dronas susietas. Žr. [Parko valdymo susiejimas](../uavcast-pro/fleet-pairing.mdx).
+
+**Ištaisyta**
+
+- Po interneto nutraukimo dronas galėjo nebesiųsti duomenų programai Fleet Manager, kol nebuvo paleistas iš naujo. Dabar jis pats vėl pradeda siųsti, kai internetas grįžta.
+
 ## v6.6.6 (2026 m. gruodžio 25 d.) {/* #v6-6-6 */}
 
 **Naujovės**

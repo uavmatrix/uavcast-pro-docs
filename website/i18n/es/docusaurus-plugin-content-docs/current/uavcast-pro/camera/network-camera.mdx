@@ -11,7 +11,7 @@ Una cámara de red es una cámara IP o un gimbal que envía su video por Etherne
 
 El video H.264 y H.265 se transmite tal cual. El dron no lo decodifica ni lo recodifica, así que añade casi ningún retardo y casi nada de carga de CPU.
 
-Las cámaras de red necesitan una versión de UAVcast-Pro más nueva que la v6.6.6.
+Las cámaras de red necesitan UAVcast-Pro v6.6.7 o una versión más nueva.
 
 ## Conectar la cámara {/* #connect-the-camera */}
 
@@ -84,6 +84,8 @@ En **Vídeo** eliges qué hace el dron con el video de la cámara:
 |---|---|---|
 | **Pasar tal cual** (predeterminado) | El video va a las estaciones de control en tierra exactamente como lo envía la cámara. Menor retardo y carga de CPU casi nula. | Casi siempre. Configura el tamaño, los FPS y la tasa de bits en la propia cámara. |
 | **Volver a codificar en el dron** | El dron decodifica el video y lo codifica en H.264 con la **Resolución**, el valor de **Seleccionar FPS** y la **Tasa de bits** que elijas en la página Cámara. También puedes voltear o girar la imagen. Usa CPU y añade un poco de retardo. | La tasa de bits de la cámara es demasiado alta para tu enlace y no puedes bajarla en la cámara, o la estación de control en tierra no puede reproducir H.265. |
+
+Mientras una cámara pasa tal cual, sus ajustes de **Resolución**, **Seleccionar FPS** y **Tasa de bits**, así como los de volteo y rotación, se ocultan en la página Cámara, porque el dron no cambia la imagen. Vuelven a aparecer cuando eliges **Volver a codificar en el dron**.
 
 El video se vuelve a codificar siempre en dos casos:
 

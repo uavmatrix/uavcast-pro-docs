@@ -11,7 +11,7 @@ Kamera rangkaian ialah kamera IP atau gimbal yang menghantar videonya melalui Et
 
 Video H.264 dan H.265 dihantar seperti sedia ada. Drone tidak menyahkod atau mengodkannya, jadi ia hampir tidak menambah kependaman dan hampir tidak membebankan CPU.
 
-Kamera rangkaian memerlukan versi UAVcast-Pro yang lebih baharu daripada v6.6.6.
+Kamera rangkaian memerlukan versi UAVcast-Pro v6.6.7 atau yang lebih baharu.
 
 ## Sambungkan kamera {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Di bawah **Video**, anda memilih apa yang dilakukan drone terhadap video kamera:
 |---|---|---|
 | **Hantar seperti sedia ada** (lalai) | Video dihantar kepada stesen darat tepat seperti yang dihantar kamera. Kependaman terendah dan hampir tiada beban CPU. | Hampir selalu. Tetapkan saiz, kadar bingkai dan kadar bit dalam kamera itu sendiri. |
 | **Kodkan semula pada drone** | Drone menyahkod video dan mengodkannya kepada H.264 dengan **Resolusi**, **Kadar bingkai** dan **Kadar bit** yang anda pilih pada halaman Kamera. Anda juga boleh membalikkan atau memutarkan gambar. Menggunakan CPU dan menambah sedikit kependaman. | Kadar bit kamera terlalu tinggi untuk pautan anda dan anda tidak boleh menurunkannya dalam kamera, atau stesen darat tidak boleh memainkan H.265. |
+
+Semasa kamera dihantar seperti sedia ada, tetapan **Resolusi**, **Kadar bingkai** dan **Kadar bit**, serta pembalikan dan putaran, disembunyikan pada halaman Kamera kerana dron tidak menukar imej. Tetapan ini kembali apabila anda pilih **Kodkan semula pada drone**.
 
 Video sentiasa dikodkan semula dalam dua keadaan:
 

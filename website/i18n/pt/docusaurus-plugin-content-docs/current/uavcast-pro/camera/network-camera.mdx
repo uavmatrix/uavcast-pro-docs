@@ -11,7 +11,7 @@ Uma câmera de rede é uma câmera IP ou um gimbal que envia o vídeo pela Ether
 
 O vídeo H.264 e H.265 é repassado como está. O drone não o decodifica nem o codifica, então ele adiciona quase nenhum atraso e quase nenhuma carga de CPU.
 
-As câmeras de rede precisam de uma versão do UAVcast-Pro mais nova que a v6.6.6.
+As câmaras de rede precisam de uma versão do UAVcast-Pro v6.6.7 ou mais recente.
 
 ## Conectar a câmera {/* #connect-the-camera */}
 
@@ -84,6 +84,8 @@ Em **Vídeo**, você escolhe o que o drone faz com o vídeo da câmera:
 |---|---|---|
 | **Repassar como está** (padrão) | O vídeo vai para as estações de controle terrestre exatamente como a câmera o envia. Menor atraso e carga de CPU quase nula. | Quase sempre. Defina o tamanho, o FPS e a taxa de bits na própria câmera. |
 | **Codificar de novo no drone** | O drone decodifica o vídeo e o codifica em H.264 com a **Resolução**, o valor de **Selecionar FPS** e a **Taxa de bits** que você escolher na página Câmera. Você também pode espelhar ou girar a imagem. Usa CPU e adiciona um pouco de atraso. | A taxa de bits da câmera está alta demais para o seu link e você não pode reduzi-la na câmera, ou a estação de controle terrestre não consegue reproduzir H.265. |
+
+Enquanto uma câmara é repassada como está, as definições de **Resolução**, **Selecionar FPS**, **Taxa de bits**, inversão e rotação ficam ocultas na página Câmera, porque o drone não altera a imagem. Voltam a aparecer quando se escolhe **Codificar de novo no drone**.
 
 O vídeo é sempre codificado de novo em dois casos:
 

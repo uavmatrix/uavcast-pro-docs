@@ -11,7 +11,7 @@ Een netwerkcamera is een IP-camera of gimbal die zijn video via RTSP over Ethern
 
 H.264- en H.265-video wordt ongewijzigd doorgegeven. De drone decodeert en codeert hem niet, dus hij voegt bijna geen vertraging toe en belast de CPU nauwelijks.
 
-Netwerkcamera's vereisen een UAVcast-Pro-versie nieuwer dan v6.6.6.
+Netwerkcamera's hebben UAVcast-Pro v6.6.7 of nieuwer nodig.
 
 ## De camera aansluiten {/* #connect-the-camera */}
 
@@ -84,6 +84,8 @@ Onder **Video** kiest u wat de drone met de video van de camera doet:
 |---|---|---|
 | **Ongewijzigd doorgeven** (standaard) | De video gaat ongewijzigd naar de grondstations, zoals de camera hem stuurt. Laagste vertraging en nauwelijks CPU-belasting. | Bijna altijd. Stel de grootte, framesnelheid en bitrate in de camera zelf in. |
 | **Opnieuw coderen op de drone** | De drone decodeert de video en codeert hem opnieuw naar H.264 met de **Resolutie**, **Selecteer FPS** en **Bitrate** die u op de Camerapagina kiest. U kunt het beeld ook spiegelen of draaien. Kost CPU en voegt een beetje vertraging toe. | De bitrate van de camera is te hoog voor uw verbinding en u kunt die in de camera niet verlagen, of het grondstation kan geen H.265 afspelen. |
+
+Terwijl een camera ongewijzigd wordt doorgegeven, zijn de instellingen voor **Resolutie**, **Selecteer FPS**, **Bitrate**, spiegelen en draaien op de Camera-pagina verborgen, omdat de drone het beeld niet verandert. Ze komen terug als je **Opnieuw coderen op de drone** kiest.
 
 De video wordt in twee gevallen altijd opnieuw gecodeerd:
 

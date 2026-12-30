@@ -11,7 +11,7 @@ Ang network camera ay IP camera o gimbal na nagpapadala ng video nito sa Etherne
 
 Ipinapasa nang buo ang H.264 at H.265 video. Hindi ito dine-decode o ini-encode ng drone, kaya halos walang dagdag na delay at halos walang dagdag na load sa CPU.
 
-Kailangan ng network camera ang UAVcast-Pro na mas bago sa v6.6.6.
+Kailangan ng network camera ang UAVcast-Pro v6.6.7 o mas bago.
 
 ## Ikonekta ang camera {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Sa ilalim ng **Video**, pipiliin mo kung ano ang gagawin ng drone sa video ng ca
 |---|---|---|
 | **Ipasa nang buo** (default) | Ipinapadala ang video sa mga ground station nang eksakto kung paano ito ipinapadala ng camera. Pinakamababang delay at halos walang load sa CPU. | Halos palagi. I-set ang size, frame rate, at bitrate sa mismong camera. |
 | **I-encode ulit sa drone** | Dine-decode ng drone ang video at ini-encode ito sa H.264 gamit ang **Resolution**, **Frame rate** at **Bitrate** na pipiliin mo sa Camera page. Maaari mo ring i-flip o i-rotate ang larawan. Gumagamit ng CPU at nagdadagdag ng kaunting delay. | Masyadong mataas ang bitrate ng camera para sa link mo at hindi mo ito mapababa sa camera, o hindi kayang i-play ng ground station ang H.265. |
+
+Habang ipinapasa nang buo ang isang camera, nakatago sa pahina ng Camera ang mga setting na **Resolution**, **Frame rate** at **Bitrate**, pati ang flip at rotation, dahil hindi binabago ng drone ang larawan. Babalik ang mga ito kapag pinili mo ang **I-encode ulit sa drone**.
 
 Laging ini-encode ulit ang video sa dalawang kaso:
 

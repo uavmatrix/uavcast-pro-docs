@@ -32,7 +32,7 @@ Hvis ingen kamera vises på listen, så se **Handlingslogfiler** nederst på sid
 | Indstilling | Standard | Værdier | Noter |
 |---|---|---|---|
 | **Aktivér kamera?** | **Ja** | **Ja**, **Nej** | **Nej** stopper videoen helt. |
-| **CAM 1** | Raspberry Pi-kamera | Fundne kameraer, **Indtast brugerdefineret pipeline** | Vælg **Indtast brugerdefineret pipeline** for at skrive din egen GStreamer-pipeline. Se [Brugerdefineret pipeline](./custom-pipeline.mdx). |
+| **CAM 1** | Raspberry Pi-kamera | Fundne kameraer, **Netværkskamera (RTSP)…**, **Indtast brugerdefineret pipeline** | Vælg **Netværkskamera (RTSP)…** til et IP-kamera eller en gimbal. Se [Netværkskameraer (IP)](./network-camera.mdx). Vælg **Indtast brugerdefineret pipeline** for at skrive din egen GStreamer-pipeline. Se [Brugerdefineret pipeline](./custom-pipeline.mdx). |
 | **Opløsning** | `640x480` | Størrelser kameraet rapporterer | Hvis kameraet ikke kan levere størrelsen, falder UAVcast-Pro tilbage til den største understøttede størrelse og logger, hvilken den brugte. |
 | **Vælg FPS** | **Auto** | **Auto** eller de billedhastigheder, kameraet understøtter ved denne opløsning | **Auto** lader kameraet vælge. |
 | **Bitrate** | `0` (**Auto**) | 0–10000 kbps, i trin på 100 | Sæt en fast værdi til mobilforbindelser. |

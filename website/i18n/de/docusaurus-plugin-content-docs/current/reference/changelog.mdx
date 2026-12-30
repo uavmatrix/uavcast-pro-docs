@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Alle Versionen von UAVcast-Pro v6, die neueste zuerst. Aktualisieren Sie über **Anwendung → Anwendung aktualisieren** oder starten Sie den Installer erneut.
 
+## v6.6.7 (30. Dez. 2026) {/* #v6-6-7 */}
+
+**Neu**
+
+- **Netzwerkkameras (IP)**: Eine IP-Kamera oder Gimbal-Kamera, die RTSP sendet, lässt sich jetzt am Ethernet-Anschluss der Drohne oder über einen Switch wie jede andere Kamera hinzufügen. Unter **Kamera → Kameraeinstellungen** bietet jeder der beiden Kameraplätze **Netzwerkkamera (RTSP)…** an. Der Dialog füllt die Adresse für SIYI, ViewPro, Hikvision, Dahua, Axis und andere Kameras aus, und **Verbindung testen** zeigt, was die Kamera sendet, oder was nicht stimmt und was Sie prüfen sollten. Eine Netzwerkkamera nutzt Ihre Liste der Bodenstationen, die Direktverbindung, die Live-Vorschau, die Aufnahme, den Doppelstream und die Umschaltung zwischen zwei Kameras mit einem Schalter am RC-Sender. Sie funktioniert neben einer USB- oder CSI-Kamera. H.264- und H.265-Video wird unverändert weitergeleitet, ohne Kodierung auf der Drohne. Die Bildeinstellungen, die dann nicht gelten, sind ausgeblendet, und **Auf der Drohne neu kodieren** blendet sie wieder ein. Die Drohne wartet beim Start auf die Kamera und verbindet sich selbstständig neu. Die Seite Kamera zeigt den Status jeder Netzwerkkamera und warum sie nicht sendet. Das Passwort der Kamera bleibt auf der Drohne und wird nie wieder angezeigt. Ton von einer Netzwerkkamera wird noch nicht weitergeleitet. Siehe [Netzwerkkameras (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Verbessert**
+
+- **Flottenverwaltung**: Die Seite ist um eine einzige Aufgabe neu aufgebaut: die Drohne mit Fleet Manager zu verbinden. Der Code bleibt beim Neuladen der Seite erhalten, zeigt an, wenn er abgelaufen ist, und öffnet Fleet Manager mit dem eingetragenen Code. **Verbunden** bedeutet jetzt, dass Fleet Manager die Drohne wirklich hört, und nicht nur, dass die Drohne gekoppelt ist. Siehe [Kopplung Flottenverwaltung](../uavcast-pro/fleet-pairing.mdx).
+
+**Behoben**
+
+- Nach einem Internetausfall konnte die Drohne nicht mehr an Fleet Manager melden, bis sie neu gestartet wurde. Sie meldet sich jetzt von selbst wieder, sobald das Internet zurück ist.
+
 ## v6.6.6 (25. Dez. 2026) {/* #v6-6-6 */}
 
 **Neu**

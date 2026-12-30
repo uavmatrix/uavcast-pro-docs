@@ -32,7 +32,7 @@ Ha nem jelenik meg kamera a listában, az oldal alján lévő **Műveleti napló
 | Beállítás | Alapérték | Értékek | Megjegyzés |
 |---|---|---|---|
 | **Engedélyezi a kamerát?** | **Igen** | **Igen**, **Nem** | A **Nem** teljesen leállítja a videót. |
-| **CAM 1** | Raspberry Pi kamera | Észlelt kamerák, **Egyéni pipeline megadása** | Az **Egyéni pipeline megadása** lehetőséggel saját GStreamer-pipeline-t írhat. Lásd: [Egyéni pipeline](./custom-pipeline.mdx). |
+| **CAM 1** | Raspberry Pi kamera | Észlelt kamerák, **Hálózati kamera (RTSP)…**, **Egyéni pipeline megadása** | Válassza a **Hálózati kamera (RTSP)…** lehetőséget IP-kamerához vagy gimbal kamerához. Lásd: [Hálózati (IP) kamerák](./network-camera.mdx). Az **Egyéni pipeline megadása** lehetőséggel saját GStreamer-pipeline-t írhat. Lásd: [Egyéni pipeline](./custom-pipeline.mdx). |
 | **Felbontás** | `640x480` | A kamera által jelentett méretek | Ha a kamera nem tudja a méretet, az UAVcast-Pro a legnagyobb támogatott méretre vált, és naplózza, melyiket használta. |
 | **Válasszon FPS-t** | **Automatikus** | **Automatikus** vagy a kamera által támogatott sebességek ebben a felbontásban | Az **Automatikus** esetén a kamera dönt. |
 | **Bitráta** | `0` (**Automatikus**) | 0–10000 kbps, 100-as lépésekben | Mobilhálózati kapcsolatokhoz állítson be fix értéket. |

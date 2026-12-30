@@ -11,7 +11,7 @@ Kamera jaringan adalah kamera IP atau gimbal yang mengirim videonya lewat Ethern
 
 Video H.264 dan H.265 diteruskan apa adanya. Drone tidak mendekode atau mengodekannya, sehingga hampir tidak menambah latensi dan hampir tidak membebani CPU.
 
-Kamera jaringan membutuhkan UAVcast-Pro versi yang lebih baru dari v6.6.6.
+Kamera jaringan membutuhkan UAVcast-Pro v6.6.7 atau yang lebih baru.
 
 ## Hubungkan kamera {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Di bawah **Video**, Anda memilih apa yang dilakukan drone terhadap video kamera:
 |---|---|---|
 | **Teruskan apa adanya** (bawaan) | Video dikirim ke stasiun darat persis seperti yang dikirim kamera. Latensi paling rendah dan hampir tanpa beban CPU. | Hampir selalu. Atur ukuran, frame rate, dan bitrate di kamera itu sendiri. |
 | **Kodekan ulang di drone** | Drone mendekode video dan mengodekannya ke H.264 dengan **Resolusi**, **Frame rate**, dan **Bitrate** yang Anda pilih di halaman Kamera. Anda juga bisa membalik atau memutar gambarnya. Memakai CPU dan menambah sedikit latensi. | Bitrate kamera terlalu tinggi untuk link Anda dan Anda tidak bisa menurunkannya di kamera, atau stasiun darat tidak bisa memutar H.265. |
+
+Selagi kamera diteruskan apa adanya, pengaturan **Resolusi**, **Frame rate**, **Bitrate**, serta pengaturan flip dan rotasi disembunyikan di halaman Kamera, karena drone tidak mengubah gambar. Pengaturan itu muncul lagi saat Anda memilih **Kodekan ulang di drone**.
 
 Video selalu dikodekan ulang dalam dua kasus:
 

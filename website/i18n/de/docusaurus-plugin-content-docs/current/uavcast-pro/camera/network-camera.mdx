@@ -11,7 +11,7 @@ Eine Netzwerkkamera ist eine IP-Kamera oder ein Gimbal, der sein Video per RTSP 
 
 H.264- und H.265-Video wird unverändert weitergeleitet. Die Drohne dekodiert und kodiert es nicht, daher fügt es kaum Verzögerung hinzu und belastet die CPU kaum.
 
-Netzwerkkameras brauchen eine UAVcast-Pro-Version neuer als v6.6.6.
+Netzwerkkameras brauchen eine UAVcast-Pro-Version ab v6.6.7.
 
 ## Kamera verbinden {#connect-the-camera}
 
@@ -84,6 +84,8 @@ Unter **Video** wählen Sie, was die Drohne mit dem Video der Kamera macht:
 |---|---|---|
 | **Unverändert weiterleiten** (Standard) | Das Video geht so an die Bodenstationen, wie die Kamera es sendet. Geringste Verzögerung und kaum CPU-Last. | Fast immer. Stellen Sie Größe, Bildrate und Bitrate direkt in der Kamera ein. |
 | **Auf der Drohne neu kodieren** | Die Drohne dekodiert das Video und kodiert es als H.264 neu, mit der **Auflösung**, **Bildrate** und **Bitrate** von der Kameraseite. Sie können das Bild auch spiegeln oder drehen. Braucht CPU und fügt etwas Verzögerung hinzu. | Die Bitrate der Kamera ist zu hoch für Ihre Verbindung, und Sie können sie in der Kamera nicht senken, oder die Bodenstation kann kein H.265 abspielen. |
+
+Während eine Kamera unverändert weitergeleitet wird, sind auf der Seite Kamera ihre **Auflösung**, **Bildrate** und **Bitrate** sowie die Einstellungen zum Spiegeln und Drehen ausgeblendet, weil die Drohne das Bild nicht verändert. Sie erscheinen wieder, wenn Sie **Auf der Drohne neu kodieren** wählen.
 
 Das Video wird in zwei Fällen immer neu kodiert:
 

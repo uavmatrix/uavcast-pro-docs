@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Az UAVcast-Pro összes v6-os kiadása, a legújabbtól a legrégebbi felé. Frissítsen a **Alkalmazás → Alkalmazás frissítése** menüpontból, vagy futtassa újra a telepítőt.
 
+## v6.6.7 (2026. dec. 30.) {/* #v6-6-7 */}
+
+**Újdonságok**
+
+- **Hálózati (IP) kamerák**: IP-kamera vagy gimbal, amely RTSP-t küld, a drón Ethernet portján vagy kapcsolón keresztül, mostantól ugyanúgy hozzáadható, mint bármelyik másik kamera. A **Kamera → Kamerabeállítások** menüben mindkét kameraváltó **Hálózati kamera (RTSP)…** lehetőséget kínál. A párbeszédablak kitölti a címet az SIYI, ViewPro, Hikvision, Dahua, Axis és más kamerákhoz, a **Kapcsolat tesztelése** pedig megmutatja, mit küld a kamera, vagy mi a hiba, és mit érdemes ellenőrizni. A hálózati kamera használja a földi állomások listáját, a közvetlen kapcsolatot, az élő előnézetet, a felvételt, a kettős adatfolyamot és az RC-váltást (két kamera közötti váltás a rádióvezérlő kapcsolójával), és USB- vagy CSI-kamera mellett is működik. A H.264 és H.265 videó változtatás nélkül megy tovább, a drónon nincs újrakódolás. Ilyenkor a nem alkalmazható képbeállítások el vannak rejtve, és a(z) **Újrakódolás a drónon** visszahozza őket. A drón indításkor megvárja a kamerát, és magától újra csatlakozik. A Kamera oldal minden hálózati kamera állapotát megmutatja, és azt is, miért nem küld. A kamera jelszava a drónon marad, és többé nem jelenik meg. A hálózati kamera hangja egyelőre nem megy tovább. Lásd: [Hálózati (IP) kamerák](../uavcast-pro/camera/network-camera.mdx).
+
+**Továbbfejlesztések**
+
+- **Flottakezelés oldal**: az oldal egyetlen feladat köré épült újjá, a drón összekapcsolására a Fleet Managerrel. A kód túléli az oldal újratöltését, jelzi, ha lejárt, és a kóddal együtt nyitja meg a Fleet Managert. A **Csatlakozva** most azt jelenti, hogy a Fleet Manager valóban hallja a drónt, nem csak azt, hogy a drón párosítva van. Lásd: [Flottakezelés párosítása](../uavcast-pro/fleet-pairing.mdx).
+
+**Javítások**
+
+- Internetkimaradás után a drón leállhatott a jelentéssel a Fleet Managernek, amíg újra nem indították. Most már magától újra jelent, amikor visszatér az internet.
+
 ## v6.6.6 (2026. dec. 25.) {/* #v6-6-6 */}
 
 **Újdonságok**

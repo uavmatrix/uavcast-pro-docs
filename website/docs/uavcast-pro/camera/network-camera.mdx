@@ -11,7 +11,7 @@ A network camera is an IP camera or gimbal that sends its video over Ethernet wi
 
 H.264 and H.265 video is passed on as it is. The drone doesn't decode or encode it, so it adds almost no delay and almost no CPU load.
 
-Network cameras need a UAVcast-Pro version newer than v6.6.6.
+Network cameras need UAVcast-Pro v6.6.7 or newer.
 
 ## Connect the camera
 
@@ -84,6 +84,8 @@ Under **Video** you choose what the drone does with the camera's video:
 |---|---|---|
 | **Pass on as it is** (default) | The video goes to the ground stations exactly as the camera sends it. Lowest delay and almost no CPU load. | Nearly always. Set the size, frame rate and bitrate in the camera itself. |
 | **Encode again on the drone** | The drone decodes the video and encodes it to H.264 with the **Resolution**, **Frame rate** and **Bitrate** you pick on the Camera page. You can also flip or rotate the picture. Uses CPU and adds a little delay. | The camera's bitrate is too high for your link and you can't lower it in the camera, or the ground station can't play H.265. |
+
+While a camera is passed on, its **Resolution**, **Frame rate**, **Bitrate**, flip and rotation settings are hidden on the Camera page, because the drone doesn't change the picture. They come back when you choose **Encode again on the drone**.
 
 The video is always encoded again in two cases:
 

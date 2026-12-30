@@ -10,6 +10,20 @@ toc_max_heading_level: 2
 
 Wszystkie wydania UAVcast-Pro v6, od najnowszego. Zaktualizuj z **Aplikacja → Aktualizacja Aplikacji** lub uruchom instalator ponownie.
 
+## v6.6.7 (30 gru 2026) {/* #v6-6-7 */}
+
+**Nowe**
+
+- **Kamery sieciowe (IP)**: kamera IP albo gimbal, który wysyła RTSP, podłączony do portu Ethernet drona lub przez switch, może być teraz dodany jak każda inna kamera. W **Kamera → Ustawienia kamery** obydwa sloty kamer oferują **Kamera sieciowa (RTSP)…**. Okno dialogowe wypełnia adres dla kamer SIYI, ViewPro, Hikvision, Dahua, Axis i innych, a **Testuj połączenie** pokazuje, co wysyła kamera, albo co jest nie tak i co sprawdzić. Kamera sieciowa korzysta z listy stacji naziemnych, bezpośredniego połączenia, podglądu na żywo, nagrywania, podwójnego strumienia i przełączania RC (między dwiema kamerami przełącznikiem na pilocie), i działa obok kamery USB lub CSI. Wideo H.264 i H.265 jest przekazywane dalej bez zmian, bez kodowania na dronie. Ustawienia obrazu, które wtedy nie działają, są ukryte, a **Zakoduj ponownie w dronie** je przywraca. Dron czeka na kamerę przy starcie i łączy się ponownie sam, a strona Kamera pokazuje stan każdej kamery sieciowej i powód, dla którego nie wysyła. Hasło kamery zostaje w dronie i nigdy nie jest już pokazywane. Dźwięk z kamery sieciowej nie jest jeszcze przekazywany dalej. Zobacz [Kamery sieciowe (IP)](../uavcast-pro/camera/network-camera.mdx).
+
+**Ulepszone**
+
+- **Zarządzanie flotą**: strona została przebudowana wokół jednego zadania, czyli podłączenia drona do Fleet Manager. Kod przetrwa przeładowanie strony, pokazuje, kiedy wygasł, i otwiera Fleet Manager z już wpisanym kodem. **Połączono** oznacza teraz, że Fleet Manager naprawdę odbiera sygnał od drona, a nie tylko że dron jest sparowany. Zobacz [Parowanie Fleet Management](../uavcast-pro/fleet-pairing.mdx).
+
+**Poprawki**
+
+- Po przerwie w internecie dron mógł przestać wysyłać dane do Fleet Manager, dopóki nie został ponownie uruchomiony. Teraz sam znowu zaczyna je wysyłać, gdy internet wraca.
+
 ## v6.6.6 (25 gru 2026) {/* #v6-6-6 */}
 
 **Nowe**
